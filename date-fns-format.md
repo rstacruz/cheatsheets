@@ -27,7 +27,7 @@ const date = new Date('2014-06-09T09:32:00Z')
 format(date, 'yyyy-MM-dd') // '2014-06-09'
 format(date, 'h:mm a')     // '9:32 AM'
 ```
-<!-- {: data-highlight="'yyyy-MM-dd'"} -->
+<!-- {: data-highlight="'yyyy-MM-dd'; 'h:mm a'"} -->
 
 **Formats with tokens.** `yyyy` is the year and `h` is a 12-hour clock. See [format](https://date-fns.org/docs/format).
 

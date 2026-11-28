@@ -70,7 +70,7 @@ format(date, "'on' EEEE") // 'on Monday'
 format(date, 'EEEE, MMMM d', { locale: fr })
 // 'lundi, juin 9'
 ```
-<!-- {: data-highlight="'MM/mm'"} -->
+<!-- {: data-highlight="'MM/mm'; { locale: fr }"} -->
 
 Square brackets or quotes escape literal text; locales ship as separate modules.
 
@@ -110,18 +110,32 @@ Missing fields come from the reference date; impossible dates return `Invalid Da
 See: [parse](https://date-fns.org/docs/parse)
 
 ## Date math
+<!-- {: .-three-column} -->
 
 ### Add and subtract
 
 ```js
-import { addBusinessDays, addDays, format, subMonths } from 'date-fns'
+import {
+  addBusinessDays, addDays,
+  format, subMonths
+} from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(
+  '2014-06-09T09:32:00Z'
+)
 
-format(addDays(date, 7), 'yyyy-MM-dd') // '2014-06-16'
-format(subMonths(date, 2), 'yyyy-MM-dd') // '2014-04-09'
+format(addDays(date, 7), 'yyyy-MM-dd')
+// '2014-06-16'
 
-format(addBusinessDays(new Date('2014-06-06'), 3), 'yyyy-MM-dd')
+format(subMonths(date, 2), 'yyyy-MM-dd')
+// '2014-04-09'
+
+const friday = new Date('2014-06-06')
+
+format(
+  addBusinessDays(friday, 3),
+  'yyyy-MM-dd'
+)
 // '2014-06-11'
 ```
 <!-- {: data-highlight="addDays(; subMonths(; addBusinessDays("} -->
@@ -135,16 +149,28 @@ See: [addDays](https://date-fns.org/docs/addDays), [addBusinessDays](https://dat
 ```js
 import {
   endOfDay, endOfMonth, format,
-  startOfDay, startOfISOWeek, startOfMonth
+  startOfDay, startOfISOWeek,
+  startOfMonth
 } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(
+  '2014-06-09T09:32:00Z'
+)
 
-format(startOfDay(date), 'yyyy-MM-dd HH:mm') // '2014-06-09 00:00'
-format(endOfDay(date), 'yyyy-MM-dd HH:mm')   // '2014-06-09 23:59'
-format(startOfMonth(date), 'yyyy-MM-dd')     // '2014-06-01'
-format(endOfMonth(date), 'yyyy-MM-dd')       // '2014-06-30'
-format(startOfISOWeek(date), 'yyyy-MM-dd')   // '2014-06-09'
+format(startOfDay(date), 'HH:mm')
+// '00:00'
+
+format(endOfDay(date), 'HH:mm')
+// '23:59'
+
+format(startOfMonth(date), 'yyyy-MM-dd')
+// '2014-06-01'
+
+format(endOfMonth(date), 'yyyy-MM-dd')
+// '2014-06-30'
+
+format(startOfISOWeek(date), 'yyyy-MM-dd')
+// '2014-06-09'
 ```
 <!-- {: data-highlight="startOfDay; endOfDay; startOfMonth; endOfMonth"} -->
 
@@ -160,13 +186,23 @@ import {
   differenceInDays
 } from 'date-fns'
 
-const start = new Date('2014-06-09T23:00:00Z')
-const end = new Date('2014-06-10T01:00:00Z')
+const start = new Date(
+  '2014-06-09T23:00:00Z'
+)
+const end = new Date(
+  '2014-06-10T01:00:00Z'
+)
 
 differenceInDays(end, start) // 0
-differenceInCalendarDays(end, start) // 1
 
-differenceInDays(new Date('2014-06-16'), new Date('2014-06-09')) // 7
+differenceInCalendarDays(end, start)
+// 1
+
+differenceInDays(
+  new Date('2014-06-16'),
+  new Date('2014-06-09')
+)
+// 7
 ```
 <!-- {: data-highlight="differenceInDays; differenceInCalendarDays"} -->
 
@@ -175,6 +211,7 @@ differenceInDays(new Date('2014-06-16'), new Date('2014-06-09')) // 7
 See: [differenceInDays](https://date-fns.org/docs/differenceInDays), [differenceInCalendarDays](https://date-fns.org/docs/differenceInCalendarDays)
 
 ## Time zones
+<!-- {: .-three-column} -->
 
 ### Format in a zone
 
@@ -198,14 +235,19 @@ See: [tz](https://github.com/date-fns/tz#tz)
 ### Arithmetic in a zone
 
 ```js
-import { addHours, format } from 'date-fns'
+import {
+  addHours, format
+} from 'date-fns'
 import { TZDate } from '@date-fns/tz'
 
 const tokyo = new TZDate(
   '2014-06-09T00:00:00Z', 'Asia/Tokyo'
 )
 
-format(addHours(tokyo, 2), 'yyyy-MM-dd HH:mm')
+format(
+  addHours(tokyo, 2),
+  'yyyy-MM-dd HH:mm'
+)
 // '2014-06-09 11:00'
 ```
 <!-- {: data-highlight="new TZDate("} -->
@@ -222,8 +264,11 @@ import { UTCDate } from '@date-fns/utc'
 
 const day = new UTCDate('2014-06-09')
 
-format(addDays(day, 1), 'yyyy-MM-dd') // '2014-06-10'
-format(day, 'yyyy-MM-dd HH:mmXXX')    // '2014-06-09 00:00Z'
+format(addDays(day, 1), 'yyyy-MM-dd')
+// '2014-06-10'
+
+format(day, 'yyyy-MM-dd HH:mmXXX')
+// '2014-06-09 00:00Z'
 ```
 <!-- {: data-highlight="new UTCDate("} -->
 

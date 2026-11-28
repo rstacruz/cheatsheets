@@ -3,10 +3,8 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 
 /*
- * The Cloudflare adapter emits a Workers layout (dist/client + dist/server),
- * but this site deploys to Pages from dist. Pages advanced mode needs
- * dist/_worker.js and static assets at the output root; without this step,
- * Pages serves no index.html and every route returns 404.
+ * Pages advanced-mode output for ADR 003:
+ * _docs/adrs/adr-003-server-side-rendering.md
  */
 
 const dist = new URL('../dist/', import.meta.url)
@@ -28,7 +26,6 @@ await build({
   external: ['cloudflare:workers', 'node:*'],
   logLevel: 'silent'
 })
-// Keep the Pages output free of the Workers layout and stale redirects.
 await Promise.all([
   rm(new URL('../dist/client/', import.meta.url), {
     recursive: true,

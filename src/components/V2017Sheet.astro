@@ -172,8 +172,10 @@ const headingStyles = {
     </i>
   </div>
   <CommentsArea identifier={page.slug} />
-  <div class="SearchFormFooter mx-auto max-w-content px-[16px] pb-[32px]">
-    <SearchForm isLive size="small" />
+  <div class="SearchFormFooterArea mx-[16px] mb-[16px] rounded-lg bg-muted py-[24px] min-[769px]:mx-[32px] min-[769px]:mb-[32px] min-[481px]:py-[32px]">
+    <div class="SearchFormFooter mx-auto max-w-content px-[16px]">
+      <SearchForm isLive size="small" />
+    </div>
   </div>
   <RelatedPosts page={page} pages={pages} />
 </BaseLayout>

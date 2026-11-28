@@ -13,8 +13,8 @@ fragments:
   - "starter-webmvc"
   - "spring-boot:run"
   - "application.pro"
-  - "profiles.active"
-  - "SPRING_DATASOUR"
+  - "on-profile"
+  - "datasource.url"
   - "@ConfigurationP"
   - "@RestController"
   - "@GetMapping"
@@ -313,13 +313,18 @@ The starter includes JUnit, AssertJ, Mockito, and MockMvc; slices live in featur
 See: [Test scope dependencies](https://docs.spring.io/spring-boot/reference/testing/test-scope-dependencies.html)
 
 ## Operations
+<!-- {: .-three-column} -->
 
 ### Health endpoint
 
-```properties
-management.endpoints.web.exposure.include=health,info
+```yaml
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
 ```
-<!-- {: data-highlight="web.exposure.include"} -->
+<!-- {: data-highlight="include: health,info"} -->
 
 With `spring-boot-starter-actuator`, health is available at `/actuator/health`.
 

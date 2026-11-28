@@ -30,8 +30,7 @@ java -jar app.jar --server.port=9000
 <!-- {: .-snippet} -->
 
 ```sh
-SPRING_DATASOURCE_URL=\
-  jdbc:postgresql://db:5432/app
+SPRING_DATASOURCE_URL=jdbc:h2:mem:app
 ```
 <!-- {: data-highlight="SPRING_DATASOURCE_URL"} -->
 

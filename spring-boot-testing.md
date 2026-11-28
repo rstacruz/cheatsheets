@@ -58,6 +58,28 @@ mvc.perform(get("/users/1"))
 ### Start a Testcontainer
 <!-- {: .-snippet} -->
 
+#### Dependencies
+
+```xml
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>
+    spring-boot-testcontainers
+  </artifactId>
+  <scope>test</scope>
+</dependency>
+<dependency>
+  <groupId>org.testcontainers</groupId>
+  <artifactId>
+    testcontainers-postgresql
+  </artifactId>
+  <scope>test</scope>
+</dependency>
+```
+<!-- {: data-highlight="spring-boot-testcontainers"} -->
+
+#### Test
+
 ```java
 @Testcontainers
 @SpringBootTest

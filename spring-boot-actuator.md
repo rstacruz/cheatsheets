@@ -35,7 +35,7 @@ management.endpoints.web.exposure.include=\
 ```
 <!-- {: data-highlight="web.exposure.include"} -->
 
-**Choices HTTP endpoints.** Use `*` for all endpoints, but secure them before exposing them. See [Exposing endpoints](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.exposing).
+**Exposes HTTP endpoints.** Use `*` for all endpoints, but secure them before exposing them. See [Exposing endpoints](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.exposing).
 
 ### Inspect bound config
 <!-- {: .-snippet} -->

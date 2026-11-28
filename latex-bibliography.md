@@ -1,7 +1,7 @@
 ---
 title: How to add a bibliography in LaTeX
 link_title: LaTeX bibliography
-subtitle: Biblatex, Biber, and citations
+subtitle: biblatex, Biber, and citations
 category: Markup
 layout: snippet
 created_at: 2026-11-29

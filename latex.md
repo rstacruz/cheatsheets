@@ -163,7 +163,7 @@ See: [Lists](https://www.overleaf.com/learn/latex/Lists)
 | `---`            | em dash       |
 <!-- {: .-headers} -->
 
-Reserved characters need a backslash; `~` joins two words across lines.
+Reserved characters need a backslash; `~` joins words, and `--` and `---` make en and em dashes.
 
 See: [Special characters](https://docs.overleaf.com/writing-and-editing/special-characters.md)
 
@@ -193,13 +193,21 @@ See: [Code listing](https://www.overleaf.com/learn/latex/Code_listing)
 
 ### Inline and display math
 
+#### Inline
+
 ```latex
 Euler's identity is $e^{i\pi} + 1 = 0$.
+```
+<!-- {: data-highlight="$"} -->
 
+#### Display
+
+```latex
 \[
   \int_0^1 x^2 \, dx = \frac{1}{3}
 \]
 ```
+<!-- {: data-highlight="\["} -->
 
 Use `$...$` inline and `\[...\]` for display math; `$$...$$` is discouraged.
 
@@ -216,7 +224,7 @@ See: [Mathematical expressions](https://www.overleaf.com/learn/latex/Mathematica
 
 See: [Fractions and binomials](https://www.overleaf.com/learn/latex/Fractions_and_Binomials)
 
-### Greek letters and operators
+### Greek letters and symbols
 
 | Command   | Result      |
 | --------- | ----------- |

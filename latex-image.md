@@ -23,7 +23,7 @@ links:
 \usepackage{graphicx}
 \includegraphics[width=0.6\textwidth]{plot}
 ```
-<!-- {: data-highlight="\includegraphics["} -->
+<!-- {: data-highlight="\includegraphics"} -->
 
 **Scales an image.** Widths are relative to `\textwidth`; omit the extension so TeX finds the file. See [Inserting images](https://www.overleaf.com/learn/latex/Inserting_Images)
 

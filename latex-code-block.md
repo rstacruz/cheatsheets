@@ -51,7 +51,7 @@ def f(x):
 ```
 <!-- {: data-highlight="\begin{lstlisting}"} -->
 
-**Colors code by language.** `listings` also accepts `caption=` and `numbers=left`. See [listings documentation](https://ctan.org/pkg/listings)
+**Highlights code by language.** `listings` also accepts `caption=` and `numbers=left`. See [listings documentation](https://ctan.org/pkg/listings)
 
 ### Code from a file
 <!-- {: .-snippet} -->

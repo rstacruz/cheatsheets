@@ -66,7 +66,7 @@ biber main
 pdflatex main
 pdflatex main
 ```
-<!-- {: data-highlight="biber"} -->
+<!-- {: data-highlight="pdflatex"} -->
 
 Skip `biber` unless the document uses `biblatex`; repeat the final `pdflatex` pass to resolve references.
 
@@ -84,7 +84,7 @@ See: [Compiling your LaTeX document](https://www.overleaf.com/learn/latex/Compil
 \subsection{Background}
 \end{document}
 ```
-<!-- {: data-highlight="\maketitle"} -->
+<!-- {: data-highlight="\maketitle; \section; \subsection"} -->
 
 `\maketitle` uses metadata from the preamble; `\section` and `\subsection` control depth.
 
@@ -114,7 +114,7 @@ See: [Learn LaTeX in 30 minutes](https://www.overleaf.com/learn/latex/Learn_LaTe
 \underline{underlined} and \emph{emphasized}
 \texttt{monospaced} and \textsc{small caps}
 ```
-<!-- {: data-highlight="\textbf; \textit; \emph"} -->
+<!-- {: data-highlight="\emph"} -->
 
 `\emph` flips to upright inside italic text; prefer it for semantic emphasis.
 
@@ -236,7 +236,7 @@ See: [Fractions and binomials](https://www.overleaf.com/learn/latex/Fractions_an
 | `\sin`    | sin         |
 <!-- {: .-headers} -->
 
-Prefix capitals for uppercase Greek letters; use `\sin` so function names stay upright.
+Capitalize the first letter (`\sigma` → `\Sigma`); Latin-shaped letters use `A` or `B`. Use `\sin` so function names stay upright.
 
 See: [List of Greek letters and math symbols](https://www.overleaf.com/learn/latex/List_of_Greek_letters_and_math_symbols)
 
@@ -322,7 +322,7 @@ See: [booktabs documentation](https://ctan.org/pkg/booktabs)
 \usepackage{graphicx}
 \includegraphics[width=0.8\textwidth]{plot}
 ```
-<!-- {: data-highlight="\includegraphics[} -->
+<!-- {: data-highlight="\includegraphics"} -->
 
 Omit the file extension so TeX can find any supported format.
 
@@ -383,9 +383,11 @@ See: [Bibliography management with biblatex](https://www.overleaf.com/learn/late
 ### Links and contents
 
 ```latex
-\usepackage{hyperref}
+\usepackage{hyperref} % preamble
+\begin{document}
 \tableofcontents
 See Figure~\ref{fig:results} on page~\pageref{fig:results}.
+\end{document}
 ```
 <!-- {: data-highlight="\pageref"} -->
 

@@ -30,7 +30,7 @@ links:
   \label{tab:inventory}
 \end{table}
 ```
-<!-- {: data-highlight="\caption"} -->
+<!-- {: data-highlight="\caption; \label"} -->
 
 **Floats a numbered table.** `tabular` holds the cells; `table` makes a float and `\caption` adds the number. See [Tables](https://www.overleaf.com/learn/latex/Tables)
 

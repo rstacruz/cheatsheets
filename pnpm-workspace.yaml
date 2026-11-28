@@ -14,6 +14,8 @@ allowBuilds:
   sharp: true
   workerd: true
 
+# pnpm 10+ reads overrides from this file; package.json's "pnpm" field is
+# ignored by pnpm 12.
 overrides:
   'js-yaml@>=3.0.0 <3.15.2': 3.15.2
   'picomatch@<2.3.2': 2.3.2

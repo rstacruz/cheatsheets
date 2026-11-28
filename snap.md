@@ -348,14 +348,13 @@ See: [refresh.timer](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage
 snap watch --last=refresh
 snap abort --last=install
 ```
-<!-- {: data-highlight="snap watch --last=refresh"} -->
+<!-- {: data-highlight="snap watch; snap abort"} -->
 
 `--last` selects the most recent change of a given type; `abort` stops a pending one.
 
 See: [snap(8) manual](https://manpages.ubuntu.com/manpages/noble/man8/snap.8.html)
 
 ## Back up data
-<!-- {: .-three-column} -->
 
 ### Save a snapshot
 

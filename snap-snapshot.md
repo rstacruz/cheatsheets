@@ -46,7 +46,7 @@ sudo snap restore 30
 ```
 <!-- {: data-highlight="snap restore"} -->
 
-**Restores saved data.** This overwrites current configuration and revision data. See [Restore snapshots](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#restore-snapshots).
+**Restores saved data.** This overwrites current configuration and revision data. See [Restoring a snapshot](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#restoring-a-snapshot).
 
 ### Export a snapshot
 <!-- {: .-snippet} -->

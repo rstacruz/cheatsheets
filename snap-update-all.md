@@ -46,7 +46,7 @@ snap refresh --time
 ```
 <!-- {: data-highlight="--time"} -->
 
-**Shows the refresh schedule.** Reports the timer and the last and next refresh times. See [refresh.timer](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/#refreshtimer).
+**Shows the refresh schedule.** Reports the timer and the last and next refresh times. See [refresh.timer](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/#refresh-timer).
 
 ### Update one snap
 <!-- {: .-snippet} -->
@@ -56,4 +56,4 @@ sudo snap refresh vlc
 ```
 <!-- {: data-highlight="snap refresh vlc"} -->
 
-**Targets a single snap.** A named refresh still works while that snap is held. See [Remove a hold](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/#remove-a-hold).
+**Targets a single snap.** A named refresh still works while that snap is held. See [If snaps are specified](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/#if-snaps-are-specified).

@@ -36,7 +36,7 @@ snap aliases lxd
 ```
 <!-- {: data-highlight="snap aliases"} -->
 
-**Shows each alias.** The output lists its target app and whether it is enabled. See [Application aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#application-aliases).
+**Shows each alias.** The output lists its target app and whether it is enabled. See [Apps and aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#apps-and-aliases).
 
 ### Remove an alias
 <!-- {: .-snippet} -->
@@ -46,7 +46,7 @@ sudo snap unalias my-vlc
 ```
 <!-- {: data-highlight="snap unalias"} -->
 
-**Removes a chosen alias.** Unalias by the alias name, not the snap name. See [Manual aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#manual-aliases).
+**Removes a chosen alias.** Pass an alias or a snap name; the latter disables all its aliases. See [Manual aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#manual-aliases).
 
 ### Resolve a conflict
 <!-- {: .-snippet} -->
@@ -56,4 +56,4 @@ sudo snap prefer lxd
 ```
 <!-- {: data-highlight="snap prefer"} -->
 
-**Enables one snap's aliases.** Use it when two snaps expose the same alias. See [Application aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#application-aliases).
+**Enables one snap's aliases.** Use it when two snaps expose the same alias. See [Apps and aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#apps-and-aliases).

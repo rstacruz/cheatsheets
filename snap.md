@@ -288,7 +288,7 @@ snap aliases lxd
 
 Shows each alias, its target app, and whether it is enabled.
 
-See: [Apps and aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#application-aliases)
+See: [Apps and aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#apps-and-aliases)
 
 ### Create an alias
 
@@ -311,7 +311,7 @@ sudo snap prefer lxd
 
 `prefer` resolves a conflict by enabling one snap's aliases.
 
-See: [Apps and aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#application-aliases)
+See: [Apps and aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#apps-and-aliases)
 
 ## Snapd system
 <!-- {: .-three-column} -->
@@ -324,7 +324,7 @@ snap debug connectivity
 ```
 <!-- {: data-highlight="snap version"} -->
 
-`snap` fails when snapd is absent; install it with your distro's packages.
+`snap version` reports `snapd unavailable` when the daemon is absent; most commands then fail.
 
 See: [Requirements](https://snapcraft.io/docs/tutorials/get-started/#requirements)
 
@@ -340,17 +340,17 @@ snap get system refresh.timer
 
 The default schedule checks four times a day; the minimum interval is 20 minutes.
 
-See: [refresh.timer](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/#refreshtimer)
+See: [refresh.timer](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/#refresh-timer)
 
 ### Track operations
 
 ```sh
-snap changes
 snap watch --last=refresh
+snap abort --last=install
 ```
 <!-- {: data-highlight="snap watch --last=refresh"} -->
 
-`--last` selects the most recent change of a given type.
+`--last` selects the most recent change of a given type; `abort` stops a pending one.
 
 See: [snap(8) manual](https://manpages.ubuntu.com/manpages/noble/man8/snap.8.html)
 
@@ -380,7 +380,7 @@ sudo snap check-snapshot 30
 
 Restores snap data from a saved set; `check-snapshot` verifies it first.
 
-See: [Restore snapshots](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#restore-snapshots)
+See: [Restoring a snapshot](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#restoring-a-snapshot)
 
 ## Also see
 
@@ -389,3 +389,14 @@ See: [Restore snapshots](https://snapcraft.io/docs/how-to-guides/manage-snaps/cr
 - [Pacman cheatsheet](./pacman)
 - [apt-get(8) manual](https://manpages.debian.org/bookworm/apt/apt-get.8.en.html)
 - [Flatpak documentation](https://docs.flatpak.org/en/latest/)
+
+**Companion snippets**
+
+- [Install a snap](./snap-install)
+- [Update all snaps](./snap-update-all)
+- [Pause snap updates](./snap-refresh-hold)
+- [Revert a snap](./snap-revert)
+- [Connect snap interfaces](./snap-connect)
+- [Create a snap alias](./snap-alias)
+- [Manage snap services](./snap-services)
+- [Back up snap data](./snap-snapshot)

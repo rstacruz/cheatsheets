@@ -46,4 +46,4 @@ sudo snap install lxd --unaliased
 ```
 <!-- {: data-highlight="--unaliased"} -->
 
-**Keeps aliases disabled.** The snap's default aliases stay disabled until enabled explicitly. See [Apps and aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#application-aliases).
+**Keeps aliases disabled.** The snap's default aliases stay disabled until enabled explicitly. See [Apps and aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#apps-and-aliases).

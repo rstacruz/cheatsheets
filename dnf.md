@@ -12,7 +12,7 @@ last_verified_with: "DNF 4.14.0, DNF5 5.2.17.0."
 tier: t2
 fragments:
   - "dnf install"
-  - "dnf update"
+  - "dnf upgrade"
   - "dnf repolist"
   - "dnf remove"
   - "dnf autoremove"
@@ -62,11 +62,11 @@ See: [install](https://dnf.readthedocs.io/en/latest/command_ref.html#install-com
 
 ```sh
 dnf check-update
-dnf update
+dnf upgrade
 ```
-<!-- {: data-highlight="dnf update"} -->
+<!-- {: data-highlight="dnf upgrade"} -->
 
-`update` is an alias for `upgrade`; both refresh every installed package.
+Upgrades installed packages to the newest resolvable versions.
 
 See: [upgrade](https://dnf.readthedocs.io/en/latest/command_ref.html#upgrade-command-label)
 
@@ -118,9 +118,9 @@ See: [list](https://dnf.readthedocs.io/en/latest/command_ref.html#list-command-l
 ### Inspect dependencies
 
 ```sh
-dnf repoquery --deplist vim-enhanced
+dnf repoquery --requires vim-enhanced
 ```
-<!-- {: data-highlight="repoquery --deplist"} -->
+<!-- {: data-highlight="repoquery --requires"} -->
 
 See: [repoquery](https://dnf.readthedocs.io/en/latest/command_ref.html#repoquery-command-label)
 
@@ -145,7 +145,7 @@ See: [repolist](https://dnf.readthedocs.io/en/latest/command_ref.html#repolist-c
 dnf config-manager --set-enabled crb
 dnf config-manager --set-disabled crb
 ```
-<!-- {: data-highlight="dnf config-manager"} -->
+<!-- {: data-highlight="--set-enabled; --set-disabled"} -->
 
 DNF 4 needs `dnf-plugins-core`; DNF5 uses `setopt repo.enabled=1` and writes a drop-in.
 
@@ -196,7 +196,7 @@ dnf group remove "Development Tools"
 ```
 <!-- {: data-highlight="dnf group install"} -->
 
-DNF 4 also accepts the old `groupinstall` and `groupremove` aliases.
+DNF5 uses the same `group install` and `group remove` subcommands.
 
 See: [group](https://dnf.readthedocs.io/en/latest/command_ref.html#group-command-label)
 
@@ -256,7 +256,7 @@ See: [history](https://dnf.readthedocs.io/en/latest/command_ref.html#history-com
 
 ```sh
 dnf updateinfo list security
-dnf update --security
+dnf upgrade --security
 ```
 <!-- {: data-highlight="dnf updateinfo"} -->
 
@@ -273,9 +273,9 @@ See: [updateinfo](https://dnf.readthedocs.io/en/latest/command_ref.html#updatein
 | `dnf groupinstall "Development Tools"` | `dnf group install "Development Tools"` |
 | `dnf repolist` | `dnf repo list` |
 | `dnf history 12` | `dnf history info 12` |
-| `dnf deplist vim` | `dnf repoquery --requires vim` |
+| `dnf updateinfo list security` | `dnf advisory list --security` |
 | `dnf config-manager --set-enabled crb` | `dnf config-manager setopt crb.enabled=1` |
-| `dnf install --downloaddir=/tmp vim` | `dnf download --destdir=/tmp vim` |
+| `dnf install --downloadonly --downloaddir=/tmp vim` | `dnf download --destdir=/tmp vim` |
 <!-- {: .-headers} -->
 
 See: [DNF5 changes](https://dnf5.readthedocs.io/en/latest/changes_from_dnf4.7.html)

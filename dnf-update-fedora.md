@@ -21,11 +21,11 @@ links:
 <!-- {: .-snippet} -->
 
 ```sh
-dnf update
+dnf upgrade
 ```
-<!-- {: data-highlight="dnf update"} -->
+<!-- {: data-highlight="dnf upgrade"} -->
 
-**Upgrades every package.** `update` is an alias for `upgrade` in both DNF 4 and DNF5. See [upgrade](https://dnf.readthedocs.io/en/latest/command_ref.html#upgrade-command-label).
+**Upgrades every package.** DNF selects the newest version that resolves cleanly. See [upgrade](https://dnf.readthedocs.io/en/latest/command_ref.html#upgrade-command-label).
 
 ### Preview available upgrades
 <!-- {: .-snippet} -->
@@ -41,7 +41,7 @@ dnf check-update
 <!-- {: .-snippet} -->
 
 ```sh
-dnf update --security
+dnf upgrade --security
 ```
 <!-- {: data-highlight="--security"} -->
 

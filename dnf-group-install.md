@@ -25,7 +25,7 @@ dnf group install "Development Tools"
 ```
 <!-- {: data-highlight="dnf group install"} -->
 
-**Installs the group's packages.** DNF 4 also accepts `groupinstall`; DNF5 dropped that alias. See [group](https://dnf.readthedocs.io/en/latest/command_ref.html#group-command-label).
+**Installs the group's packages.** DNF5 uses the same `group install` subcommand. See [group](https://dnf.readthedocs.io/en/latest/command_ref.html#group-command-label).
 
 ### List available groups
 <!-- {: .-snippet} -->
@@ -45,4 +45,4 @@ dnf group remove "Development Tools"
 ```
 <!-- {: data-highlight="dnf group remove"} -->
 
-**Removes group packages.** DNF 4 also accepts `groupremove`; DNF5 requires `group remove`. See [group](https://dnf.readthedocs.io/en/latest/command_ref.html#group-command-label).
+**Removes group packages.** DNF5 uses the same `group remove` subcommand. See [group](https://dnf.readthedocs.io/en/latest/command_ref.html#group-command-label).

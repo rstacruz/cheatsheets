@@ -528,6 +528,9 @@ See: [CLI options](https://vitest.dev/guide/cli#options)
 [How to mock timers in Vitest cheatsheet](./vitest-mock-timers)
 <!-- {: .-crosslink} -->
 
+[Vitest expect cheatsheet](./vitest-expect)
+<!-- {: .-crosslink} -->
+
 [Jest cheatsheet](./jest)
 <!-- {: .-crosslink} -->
 

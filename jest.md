@@ -471,6 +471,11 @@ fn()    // → 2
 
 See: [mockImplementationOnce()](https://jestjs.io/docs/mock-function-api#mockfnmockimplementationoncefn)
 
+## Also see
+
+[Vitest expect cheatsheet](./vitest-expect)
+<!-- {: .-crosslink} -->
+
 ## References
 
 <!-- {: .-one-column} -->

@@ -30,7 +30,7 @@ differenceInDays(end, start) // 7
 ```
 <!-- {: data-highlight="differenceInDays("} -->
 
-**Counts 24-hour spans.** The result is negative when the second date is later. See [differenceInDays](https://date-fns.org/docs/differenceInDays).
+**Counts 24-hour spans.** Swapping the arguments flips the sign. See [differenceInDays](https://date-fns.org/docs/differenceInDays).
 
 ### Across midnight
 <!-- {: .-snippet} -->

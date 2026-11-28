@@ -51,7 +51,7 @@ format(tokyo, 'HH:mm') // '18:32'
 ```
 <!-- {: data-highlight="new TZDate("} -->
 
-**Keeps wall-clock fields.** Arithmetic follows that zone's DST rules. See [TZDate](https://github.com/date-fns/tz#tzdate).
+**Keeps wall-clock fields.** `HH:mm` reads as Tokyo time regardless of the device zone. See [TZDate](https://github.com/date-fns/tz#tzdate).
 
 ### Format in UTC
 <!-- {: .-snippet} -->

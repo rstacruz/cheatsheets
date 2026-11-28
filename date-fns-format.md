@@ -46,7 +46,7 @@ format(date, 'EEEE, MMMM do')
 
 **Spells out names.** `EEEE` is the weekday, `MMMM` the month, and `do` the ordinal day. See [format](https://date-fns.org/docs/format).
 
-### Literal text
+### Literal text and token case
 <!-- {: .-snippet} -->
 
 ```js
@@ -59,7 +59,7 @@ format(date, 'MM/mm')     // '06/32'
 ```
 <!-- {: data-highlight="'on' EEEE"} -->
 
-**Escapes quoted words.** `MM` means month while `mm` means minute. See [format](https://date-fns.org/docs/format).
+**Quotes and token case.** Single quotes escape literal words; `MM` means month while `mm` means minute. See [format](https://date-fns.org/docs/format).
 
 ### Locale names
 <!-- {: .-snippet} -->

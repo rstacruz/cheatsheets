@@ -52,7 +52,7 @@ format(tokyo, 'HH:mm') // '18:32'
 ```
 <!-- {: data-highlight="new TZDate("} -->
 
-**Uses IANA zone data.** Hermes needs the Format.JS polyfills for full locale support. See [TZDate](https://github.com/date-fns/tz#tzdate).
+**Uses IANA zone data.** `HH:mm` reads as Tokyo time on the device; Hermes needs Format.JS polyfills for locales. See [TZDate](https://github.com/date-fns/tz#tzdate).
 
 ### UTC calendar days
 <!-- {: .-snippet} -->

@@ -72,7 +72,7 @@ format(date, 'EEEE, MMMM d', { locale: fr })
 ```
 <!-- {: data-highlight="'MM/mm'; { locale: fr }"} -->
 
-Square brackets or quotes escape literal text; locales ship as separate modules.
+Quotes escape literal text; locales ship as separate modules.
 
 See: [format](https://date-fns.org/docs/format), [I18n](https://date-fns.org/docs/I18n)
 

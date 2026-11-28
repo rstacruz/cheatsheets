@@ -8,10 +8,10 @@ devhints has always been static-only. Query-driven pages such as `/search?q=<q>`
 
 ## Decision
 
-Keep static output as the default. Add the Cloudflare adapter and opt individual routes into on-demand rendering with `prerender = false`. `/search` is the first such route; sheets, the homepage, and `/search-browse` stay prerendered. Pages deploys the adapter output in advanced mode via `dist/_worker.js`.
+Keep static output as the default. Add the Cloudflare adapter and opt individual routes into on-demand rendering with `prerender = false`. `/search` is the first such route; sheets, the homepage, and `/search-browse` stay prerendered. The site remains on Pages for now, so the adapter output is flattened into Pages advanced mode via `dist/_worker.js`. Migrate to Workers later using [Cloudflare's Pages-to-Workers guide](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/).
 
 ## Consequences
 
 - Existing static pages keep their current build output and caching.
 - New server features add a route instead of a second runtime.
-- The build has a small Pages-specific flattening and bundling step.
+- The `dist/_worker.js` step is a bridge; it should disappear after the Workers migration.

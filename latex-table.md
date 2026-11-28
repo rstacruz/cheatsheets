@@ -32,7 +32,7 @@ links:
 ```
 <!-- {: data-highlight="\caption"} -->
 
-**Floats a numbered table.** `tabular` holds the cells; `table` adds the caption and number. See [Tables](https://www.overleaf.com/learn/latex/Tables)
+**Floats a numbered table.** `tabular` holds the cells; `table` makes a float and `\caption` adds the number. See [Tables](https://www.overleaf.com/learn/latex/Tables)
 
 ### Booktabs rules
 <!-- {: .-snippet} -->
@@ -66,7 +66,7 @@ links:
 ```
 <!-- {: data-highlight="\multirow"} -->
 
-**Spans rows and columns.** `\multicolumn` skips cells; `\multirow` stacks them. See [Tables](https://www.overleaf.com/learn/latex/Tables)
+**Spans rows and columns.** `\multicolumn` spans columns; `\multirow` spans rows. See [Tables](https://www.overleaf.com/learn/latex/Tables)
 
 ### Fixed width
 <!-- {: .-snippet} -->

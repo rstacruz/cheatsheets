@@ -5,7 +5,7 @@ category: Markup
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29
-last_verified_with: "TeX Live 2025, biblatex 3.21, biber 2.21, beamer 3.77, Overleaf docs."
+last_verified_with: "TeX Live 2025, biblatex 3.21, biber 2.21, beamer 3.77."
 tier: t2
 logo: { set: simple-icons, name: latex }
 fragments:
@@ -86,7 +86,7 @@ See: [Compiling your LaTeX document](https://www.overleaf.com/learn/latex/Compil
 ```
 <!-- {: data-highlight="\maketitle"} -->
 
-`\maketitle` uses metadata from the preamble; `\*section` controls the section depth.
+`\maketitle` uses metadata from the preamble; `\section` and `\subsection` control depth.
 
 See: [Learn LaTeX in 30 minutes](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes)
 
@@ -438,3 +438,18 @@ See: [Dividing a document into subfiles](https://www.overleaf.com/learn/latex/Di
 A `frame` can produce more than one slide; `\pause` reveals content step by step.
 
 See: [Beamer](https://www.overleaf.com/learn/latex/Beamer)
+
+## Also see
+
+<!-- {: .-one-column} -->
+
+- [LaTeX align equations cheatsheet](./latex-align-equations)
+- [LaTeX matrix cheatsheet](./latex-matrix)
+- [LaTeX table cheatsheet](./latex-table)
+- [LaTeX insert image cheatsheet](./latex-image)
+- [LaTeX bibliography cheatsheet](./latex-bibliography)
+- [LaTeX strikethrough cheatsheet](./latex-strikethrough)
+- [LaTeX code block cheatsheet](./latex-code-block)
+- [LaTeX custom command cheatsheet](./latex-newcommand)
+- [LaTeX Beamer slides cheatsheet](./latex-beamer)
+

@@ -57,7 +57,7 @@ links:
 ```
 <!-- {: data-highlight="\hfill"} -->
 
-**Places two images together.** Each `minipage` gets half the text width; `\hfill` fills the gap. See [Inserting images](https://www.overleaf.com/learn/latex/Inserting_Images)
+**Places two images together.** Each `minipage` takes 0.48 of the text width; `\hfill` fills the gap. See [Inserting images](https://www.overleaf.com/learn/latex/Inserting_Images)
 
 ### Force here
 <!-- {: .-snippet} -->

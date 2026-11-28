@@ -25,7 +25,7 @@ links:
 ```
 <!-- {: data-highlight="\newcommand"} -->
 
-**Names a reusable snippet.** `\R` now expands to the blackboard-bold real numbers. See [Defining new commands](https://www.overleaf.com/learn/latex/Defining_new_commands_and_environments)
+**Names a reusable macro.** `\R` now expands to the blackboard-bold real numbers. See [Defining new commands](https://www.overleaf.com/learn/latex/Defining_new_commands_and_environments)
 
 ### Add an argument
 <!-- {: .-snippet} -->

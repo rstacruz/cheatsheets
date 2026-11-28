@@ -18,6 +18,7 @@ export async function GET() {
     )
   }
 
+  lines.push(sitemapEntry(`${site.url}/latest`))
   lines.push(`</urlset>`)
 
   const data = lines.join('\n') + '\n'

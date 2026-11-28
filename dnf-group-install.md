@@ -17,16 +17,6 @@ links:
 ## Installing groups
 <!-- {: .-snippets} -->
 
-### List available groups
-<!-- {: .-snippet} -->
-
-```sh
-dnf group list --available
-```
-<!-- {: data-highlight="dnf group list"} -->
-
-**Finds group names.** Quote names with spaces when passing them to later commands. See [group](https://dnf.readthedocs.io/en/latest/command_ref.html#group-command-label).
-
 ### Install a group
 <!-- {: .-snippet} -->
 
@@ -36,6 +26,16 @@ dnf group install "Development Tools"
 <!-- {: data-highlight="dnf group install"} -->
 
 **Installs the group's packages.** DNF 4 also accepts `groupinstall`; DNF5 dropped that alias. See [group](https://dnf.readthedocs.io/en/latest/command_ref.html#group-command-label).
+
+### List available groups
+<!-- {: .-snippet} -->
+
+```sh
+dnf group list --available
+```
+<!-- {: data-highlight="dnf group list"} -->
+
+**Finds group names.** Quote names with spaces when passing them to later commands. See [group](https://dnf.readthedocs.io/en/latest/command_ref.html#group-command-label).
 
 ### Remove a group
 <!-- {: .-snippet} -->

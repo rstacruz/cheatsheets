@@ -91,7 +91,7 @@ See: [remove](https://dnf.readthedocs.io/en/latest/command_ref.html#remove-comma
 dnf search htop
 dnf info htop
 ```
-<!-- {: data-highlight="dnf search"} -->
+<!-- {: data-highlight="dnf search; dnf info"} -->
 
 See: [search](https://dnf.readthedocs.io/en/latest/command_ref.html#search-command-label)
 
@@ -157,7 +157,7 @@ See: [config-manager](https://dnf-plugins-core.readthedocs.io/en/latest/config_m
 dnf --enablerepo=epel install htop
 dnf --disablerepo=updates list vim
 ```
-<!-- {: data-highlight="--enablerepo"} -->
+<!-- {: data-highlight="--enablerepo; --disablerepo"} -->
 
 DNF5 uses `--enable-repo` and `--disable-repo` with hyphens.
 
@@ -169,13 +169,14 @@ See: [options](https://dnf.readthedocs.io/en/latest/command_ref.html#options)
 dnf makecache
 dnf clean all
 ```
-<!-- {: data-highlight="dnf clean all"} -->
+<!-- {: data-highlight="dnf makecache; dnf clean all"} -->
 
 `clean all` removes packages and metadata; `makecache` downloads metadata again.
 
 See: [clean](https://dnf.readthedocs.io/en/latest/command_ref.html#clean-command-label)
 
 ## Groups and modules
+<!-- {: .-three-column} -->
 
 ### List and inspect groups
 
@@ -183,7 +184,7 @@ See: [clean](https://dnf.readthedocs.io/en/latest/command_ref.html#clean-command
 dnf group list --available
 dnf group info "Development Tools"
 ```
-<!-- {: data-highlight="dnf group list"} -->
+<!-- {: data-highlight="dnf group list; dnf group info"} -->
 
 See: [group](https://dnf.readthedocs.io/en/latest/command_ref.html#group-command-label)
 

@@ -17,16 +17,6 @@ links:
 ## Installing with DNF
 <!-- {: .-snippets} -->
 
-### List available versions
-<!-- {: .-snippet} -->
-
-```sh
-dnf --showduplicates list vim-enhanced
-```
-<!-- {: data-highlight="--showduplicates"} -->
-
-**Shows every version.** Older builds stay hidden from a plain `dnf list`. See [list](https://dnf.readthedocs.io/en/latest/command_ref.html#list-command-label).
-
 ### Install one version
 <!-- {: .-snippet} -->
 
@@ -36,6 +26,16 @@ dnf install vim-enhanced-2:8.2.2637-44.el9_9
 <!-- {: data-highlight="dnf install"} -->
 
 **Pins the exact build.** Include the epoch printed by `--showduplicates` when one is present. See [install](https://dnf.readthedocs.io/en/latest/command_ref.html#install-command-label).
+
+### List available versions
+<!-- {: .-snippet} -->
+
+```sh
+dnf --showduplicates list vim-enhanced
+```
+<!-- {: data-highlight="--showduplicates"} -->
+
+**Shows every version.** Older builds stay hidden from a plain `dnf list`. See [list](https://dnf.readthedocs.io/en/latest/command_ref.html#list-command-label).
 
 ### Install a local RPM
 <!-- {: .-snippet} -->

@@ -1,5 +1,5 @@
 ---
-title: How to parse a date in a time zone
+title: How to parse a date in a time zone with Moment Timezone
 link_title: Parse in a time zone
 subtitle: moment.tz wall-clock parsing
 logo: { set: icon-park-outline, name: time }

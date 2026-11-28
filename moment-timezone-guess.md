@@ -1,5 +1,5 @@
 ---
-title: How to detect a user's time zone with Moment
+title: How to detect a user's time zone with Moment Timezone
 link_title: Guess the time zone
 subtitle: Detect and set the zone
 logo: { set: icon-park-outline, name: time }

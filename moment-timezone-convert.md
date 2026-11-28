@@ -1,5 +1,5 @@
 ---
-title: How to convert a date to another time zone
+title: How to convert a date to another time zone with Moment Timezone
 link_title: Convert time zones
 subtitle: Convert an instant or clock
 logo: { set: icon-park-outline, name: time }
@@ -29,7 +29,7 @@ moment.utc('2014-06-09T13:32:00Z')
 
 **Keeps the same instant.** `moment#tz` changes the display zone and its offset; see [Converting to zone](https://momentjs.com/timezone/docs/#/using-timezones/converting-to-zone/).
 
-### Keep the clock
+### Keep the wall clock
 <!-- {: .-snippet} -->
 
 ```js

@@ -1,5 +1,5 @@
 ---
-title: How to list time zones in Moment
+title: How to list time zones in Moment Timezone
 link_title: List time zones
 subtitle: List and inspect zones
 logo: { set: icon-park-outline, name: time }
@@ -40,7 +40,7 @@ moment.tz.zonesForCountry('US').slice(0, 2)
 
 **Takes an ISO country code.** Pass `true` as the second argument to add current offsets; see [Country zones](https://momentjs.com/timezone/docs/#/using-timezones/getting-country-zones/).
 
-### Inspect one zone
+### Inspect a zone
 <!-- {: .-snippet} -->
 
 ```js

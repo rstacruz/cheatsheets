@@ -13,7 +13,7 @@ links:
     url: https://momentjs.com/timezone/docs/#/using-timezones/parsing-ambiguous-inputs/
 ---
 
-## DST transitions
+## Handling DST
 <!-- {: .-snippets} -->
 
 ### Skip the spring gap
@@ -28,7 +28,7 @@ moment.tz('2024-03-10 02:30',
 
 **Shifts missing times forward.** Nonexistent wall times move by the gap, usually one hour; see [Parsing ambiguities](https://momentjs.com/timezone/docs/#/using-timezones/parsing-ambiguous-inputs/).
 
-### Pick an autumn hour
+### Use the earlier hour
 <!-- {: .-snippet} -->
 
 ```js
@@ -40,7 +40,7 @@ moment.tz('2024-11-03 01:30',
 
 **Uses the earlier instance.** A repeated hour defaults to the daylight offset; see [Parsing ambiguities](https://momentjs.com/timezone/docs/#/using-timezones/parsing-ambiguous-inputs/).
 
-### Select the later hour
+### Use the later hour
 <!-- {: .-snippet} -->
 
 ```js

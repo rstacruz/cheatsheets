@@ -1,5 +1,5 @@
 ---
-title: How to format and parse UTC offsets with Moment
+title: How to format and parse UTC offsets with Moment Timezone
 link_title: Format UTC offsets
 subtitle: Read and keep offsets
 logo: { set: icon-park-outline, name: time }
@@ -15,7 +15,7 @@ links:
     url: https://momentjs.com/docs/#/parsing/parse-zone/
 ---
 
-## Offsets
+## Formatting offsets
 <!-- {: .-snippets} -->
 
 ### Format with an offset

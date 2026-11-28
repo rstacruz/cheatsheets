@@ -1,6 +1,6 @@
 ---
 title: How to install Moment Timezone
-link_title: Moment Timezone install
+link_title: Install Moment Timezone
 subtitle: npm install and ESM import
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
@@ -26,7 +26,7 @@ npm install moment-timezone
 
 **Adds the library and zones.** Node preloads all available zones; see [Node.js](https://momentjs.com/timezone/docs/#/use-it/node-js/).
 
-### Import it once
+### Import from moment-timezone
 <!-- {: .-snippet} -->
 
 ```js

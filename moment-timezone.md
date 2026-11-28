@@ -59,7 +59,7 @@ moment.tz('2014-06-09 09:32',
 ```
 <!-- {: data-highlight="moment.tz("} -->
 
-The zone is the last argument. Naive input is read as wall time there, with the DST-aware offset for that date. The flag enables strict parsing.
+The zone is the last argument. Input without an offset is read as wall time there, with the DST-aware offset for that date. Pass `true` before the zone to parse strictly.
 
 See: [Parsing in zone](https://momentjs.com/timezone/docs/#/using-timezones/parsing-in-zone/)
 
@@ -102,6 +102,71 @@ m.clone().tz('Asia/Tokyo', true)
 With `true`, only the zone and offset change: the clock stays at 17:30 but the instant moves. `moment#tz` mutates, so clone before comparing.
 
 See: [Converting to zone](https://momentjs.com/timezone/docs/#/using-timezones/converting-to-zone/)
+
+## Format and parse
+<!-- {: .-three-column} -->
+
+### Format with an offset
+
+```js
+moment.tz('2024-07-04 17:30',
+  'America/New_York')
+  .format('YYYY-MM-DD HH:mm z Z')
+// "2024-07-04 17:30 EDT -04:00"
+
+moment.tz('2024-07-04 17:30',
+  'America/New_York').format('ZZ')
+// "-0400"
+```
+<!-- {: data-highlight="z Z; ZZ"} -->
+
+`z` is the zone abbreviation, or a numeric offset where no abbreviation exists; `Z` is `±HH:mm` and `ZZ` is `±HHmm`. `zoneAbbr()` returns the abbreviation.
+
+See: [Formatting additions](https://momentjs.com/timezone/docs/#/using-timezones/formatting/)
+
+### Parse an offset
+
+```js
+moment.parseZone(
+  '2024-07-04T17:30:00+02:00')
+  .format()
+// "2024-07-04T17:30:00+02:00"
+
+moment.parseZone(
+  '2024-07-04T17:30:00+02:00')
+  .utcOffset()
+// 120
+
+moment.tz('2024-07-04T17:30:00+02:00',
+  'Europe/Paris').format()
+// "2024-07-04T17:30:00+02:00"
+```
+<!-- {: data-highlight="parseZone("} -->
+
+`parseZone()` keeps the string's offset instead of converting to the local zone. `moment.tz(input, zone)` uses an offset in the input for parsing, then displays the named zone.
+
+See: [Parsing in zone](https://momentjs.com/timezone/docs/#/using-timezones/parsing-in-zone/)
+
+### UTC and Unix time
+
+```js
+moment.tz('2024-07-04 17:30',
+  'America/New_York').utc().format()
+// "2024-07-04T21:30:00Z"
+
+moment.tz('2024-07-04 17:30',
+  'America/New_York').toISOString()
+// "2024-07-04T21:30:00.000Z"
+
+moment.tz('2024-07-04 17:30',
+  'America/New_York').unix()
+// 1720128600
+```
+<!-- {: data-highlight="utc(); toISOString(); unix()"} -->
+
+These are the same instant as 17:30 in New York. A display zone never changes the underlying timestamp.
+
+See: [Displaying as UTC](https://momentjs.com/docs/#/displaying/as-utc/)
 
 ## Zones
 <!-- {: .-three-column} -->
@@ -210,71 +275,6 @@ moment.tz('2024-11-03 01:30 -05:00',
 A repeated hour resolves to the earlier instance. Include an offset in the input to select the later one.
 
 See: [Parsing ambiguities](https://momentjs.com/timezone/docs/#/using-timezones/parsing-ambiguous-inputs/)
-
-## Format and parse
-<!-- {: .-three-column} -->
-
-### Format with an offset
-
-```js
-moment.tz('2024-07-04 17:30',
-  'America/New_York')
-  .format('YYYY-MM-DD HH:mm z Z')
-// "2024-07-04 17:30 EDT -04:00"
-
-moment.tz('2024-07-04 17:30',
-  'America/New_York').format('ZZ')
-// "-0400"
-```
-<!-- {: data-highlight="z Z; ZZ"} -->
-
-`z` is the zone abbreviation, or a numeric offset where no abbreviation exists; `Z` is `±HH:mm` and `ZZ` is `±HHmm`. `zoneAbbr()` returns the abbreviation.
-
-See: [Formatting additions](https://momentjs.com/timezone/docs/#/using-timezones/formatting/)
-
-### Parse an offset
-
-```js
-moment.parseZone(
-  '2024-07-04T17:30:00+02:00')
-  .format()
-// "2024-07-04T17:30:00+02:00"
-
-moment.parseZone(
-  '2024-07-04T17:30:00+02:00')
-  .utcOffset()
-// 120
-
-moment.tz('2024-07-04T17:30:00+02:00',
-  'Europe/Paris').format()
-// "2024-07-04T17:30:00+02:00"
-```
-<!-- {: data-highlight="parseZone("} -->
-
-`parseZone()` keeps the string's offset instead of converting to the local zone. `moment.tz(input, zone)` uses an offset in the input for parsing, then displays the named zone.
-
-See: [Parsing in zone](https://momentjs.com/timezone/docs/#/using-timezones/parsing-in-zone/)
-
-### UTC and Unix time
-
-```js
-moment.tz('2024-07-04 17:30',
-  'America/New_York').utc().format()
-// "2024-07-04T21:30:00Z"
-
-moment.tz('2024-07-04 17:30',
-  'America/New_York').toISOString()
-// "2024-07-04T21:30:00.000Z"
-
-moment.tz('2024-07-04 17:30',
-  'America/New_York').unix()
-// 1720128600
-```
-<!-- {: data-highlight="utc(); toISOString(); unix()"} -->
-
-These are the same instant as 17:30 in New York. A display zone never changes the underlying timestamp.
-
-See: [Displaying as UTC](https://momentjs.com/docs/#/displaying/as-utc/)
 
 [Moment.js cheatsheet](./moment)
 <!-- {: .-crosslink} -->

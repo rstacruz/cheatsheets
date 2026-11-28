@@ -153,6 +153,33 @@ test('homepage search button submits the typed query', async ({ page }) => {
   await waitForResults(page, 8)
 })
 
+test('sheet footer search sits between comments and related posts', async ({
+  page
+}) => {
+  await page.goto('/bash')
+
+  const inOrder = await page.evaluate(() => {
+    const comments = document.querySelector('#comments')!
+    const search = document.querySelector('.SearchFormFooter')!
+    const related = document.querySelector('.RelatedPosts__area')!
+    return (
+      Boolean(
+        comments.compareDocumentPosition(search) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+      ) &&
+      Boolean(
+        search.compareDocumentPosition(related) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+      )
+    )
+  })
+  expect(inOrder).toBe(true)
+
+  await page.getByPlaceholder('Search...').fill('git stash')
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
+  await expect(page).toHaveURL(/\/search\?q=git%20stash$/)
+})
+
 function visibleSlugsInGroup(page: Page, heading: string): Promise<string[]> {
   const group = page.locator('[data-js-search-group]').filter({
     has: page.getByRole('heading', { name: heading, exact: true })

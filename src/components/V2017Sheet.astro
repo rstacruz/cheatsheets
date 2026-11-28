@@ -7,6 +7,7 @@ import BaseLayout from './BaseLayout.astro'
 import TopNav from './TopNav.astro'
 import CommentsArea from './V2017Sheet/CommentsArea.astro'
 import RelatedPosts from './V2017Sheet/RelatedPosts.astro'
+import SearchForm from './V2017Sheet/SearchForm.astro'
 import CarbonBox from './V2017/CarbonBox.astro'
 import { getSEOPropsForPage } from '~/lib/seo/seo'
 import { getJSONLDsForPage } from '~/lib/seo/jsonLd'
@@ -171,6 +172,9 @@ const headingStyles = {
     </i>
   </div>
   <CommentsArea identifier={page.slug} />
+  <div class="SearchFormFooter mx-auto max-w-content px-[16px] pb-[32px]">
+    <SearchForm isLive size="small" />
+  </div>
   <RelatedPosts page={page} pages={pages} />
 </BaseLayout>
 

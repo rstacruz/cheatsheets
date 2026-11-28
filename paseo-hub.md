@@ -382,10 +382,8 @@ See: [Hub security](https://paseo.sh/docs/hub/security)
 
 ## Also see
 
-- [Connect a Paseo Hub daemon](./paseo-hub-connect-daemon)
 - [Deploy Paseo Hub triggers](./paseo-hub-deploy-triggers)
 - [Slack triggers in Paseo Hub](./paseo-hub-slack-trigger)
 - [GitHub access in Paseo Hub](./paseo-hub-github-access)
 - [Paseo Hub webhook triggers](./paseo-hub-webhook)
 - [Paseo Hub schedules](./paseo-hub-schedule)
-- [Debug Paseo Hub triggers](./paseo-hub-debug-trigger)

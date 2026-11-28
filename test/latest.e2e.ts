@@ -1,6 +1,8 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
 
-test('/latest shows both chronological lists', async ({ page }) => {
+test('/latest shows new sheets, updated sheets, and recipes', async ({
+  page
+}) => {
   await page.goto('/latest')
 
   await expect(
@@ -27,14 +29,21 @@ test('/latest shows both chronological lists', async ({ page }) => {
 
   const newList = page.locator('#new-pages')
   const updatedList = page.locator('#updated-pages')
-  const featuredHrefs = await featured
-    .locator('.PageListItem__link')
-    .evaluateAll((els) => els.map((el) => el.getAttribute('href')))
-  const newHrefs = await newList
-    .locator('.PageListItem__link')
-    .evaluateAll((els) => els.map((el) => el.getAttribute('href')))
+  const recipes = page.locator('#new-recipes')
+  await expect(page.getByRole('heading', { name: 'New recipes' })).toBeVisible()
+  await expect(
+    recipes.getByRole('link', { name: 'See all recipes' })
+  ).toHaveAttribute('href', '/snippets')
 
+  const hrefs = (locator: Locator) =>
+    locator.evaluateAll((els) => els.map((el) => el.getAttribute('href')))
+  const featuredHrefs = await hrefs(featured.locator('.PageListItem__link'))
+  const newHrefs = await hrefs(newList.locator('.PageListItem__link'))
+  const recipeHrefs = await hrefs(recipes.locator('.SnippetLink__link'))
+
+  expect(recipeHrefs.length).toBeGreaterThan(0)
   expect(featuredHrefs).toEqual(newHrefs.slice(0, 2))
+  for (const href of recipeHrefs) expect(newHrefs).not.toContain(href)
   await expect(newList.locator('.PageListItem__meta').first()).toContainText(
     'Added '
   )

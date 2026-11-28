@@ -51,10 +51,12 @@ type LatestOptions = { maxCount?: number }
 function getPagesByDate(
   pages: Record<string, SheetPage>,
   key: DateKey,
-  maxCount: number
+  maxCount: number,
+  onlySnippets: boolean
 ): SheetPage[] {
   return Object.values(pages)
     .filter((page) => isListed(page) && !isTestFixture(page))
+    .filter((page) => isSnippet(page) === onlySnippets)
     .filter((page) => Boolean(page.frontmatter[key]))
     .sort((a, b) => {
       const byDate =
@@ -69,14 +71,21 @@ export function getNewPages(
   pages: Record<string, SheetPage>,
   options?: LatestOptions
 ): SheetPage[] {
-  return getPagesByDate(pages, 'created_at', options?.maxCount ?? 20)
+  return getPagesByDate(pages, 'created_at', options?.maxCount ?? 20, false)
 }
 
 export function getUpdatedPages(
   pages: Record<string, SheetPage>,
   options?: LatestOptions
 ): SheetPage[] {
-  return getPagesByDate(pages, 'updated', options?.maxCount ?? 20)
+  return getPagesByDate(pages, 'updated', options?.maxCount ?? 20, false)
+}
+
+export function getNewRecipes(
+  pages: Record<string, SheetPage>,
+  options?: LatestOptions
+): SheetPage[] {
+  return getPagesByDate(pages, 'created_at', options?.maxCount ?? 20, true)
 }
 
 /**

@@ -3,23 +3,27 @@ import cx from 'clsx'
 import { site } from '~/config'
 import { formatShortDate } from '~/lib/dates'
 import { getPages } from '~/lib/page'
-import { getNewPages, getUpdatedPages } from '~/lib/page/queries'
+import { getNewPages, getNewRecipes, getUpdatedPages } from '~/lib/page/queries'
 import { typeStyles } from '~/styles/CommonStyles'
 import BaseLayout from '~/components/BaseLayout.astro'
 import TopNav from '~/components/TopNav.astro'
 import PageListItem from '~/components/V2017Home/PageListItem.astro'
 import FeaturedPages from '~/components/V2017Home/FeaturedPages.astro'
+import SnippetLink from '~/components/V2017Home/SnippetLink.astro'
 import SEO from '~/components/SEO/SEO.astro'
 
 const pages = await getPages()
 const newPages = getNewPages(pages)
 const updatedPages = getUpdatedPages(pages)
+const newRecipes = getNewRecipes(pages)
 
 const t = {
   title: 'Latest',
-  description: 'Newest and recently updated cheatsheets.',
+  description: 'Newest and recently updated cheatsheets, plus new recipes.',
   new: 'New cheatsheets',
-  updated: 'Recently updated'
+  updated: 'Recently updated',
+  newRecipes: 'New recipes',
+  allRecipes: 'See all recipes'
 }
 
 const styles = {
@@ -29,7 +33,14 @@ const styles = {
     'mt-[32px] mb-[16px] border-b border-b-border-strong pb-[16px] text-base font-normal text-primary'
   ),
   pagesList:
-    'LatestPage__pagesList pages-list grid grid-cols-2 gap-[16px] min-[481px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]'
+    'LatestPage__pagesList pages-list grid grid-cols-2 gap-[16px] min-[481px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]',
+  recipeList: cx(
+    'LatestPage__recipeList',
+    'grid grid-cols-[minmax(0,1fr)] gap-x-[24px]',
+    'min-[769px]:grid-cols-[repeat(2,minmax(0,1fr))]'
+  ),
+  moreLink:
+    'LatestPage__moreLink mt-[16px] text-center text-sm text-muted-foreground'
 }
 
 const headingStyles = {
@@ -76,6 +87,19 @@ const headingStyles = {
             />
           ))}
         </div>
+      </section>
+      <section id="new-recipes">
+        <h2 class={styles.sectionTitle}>{t.newRecipes}</h2>
+        <div class={styles.recipeList}>
+          {newRecipes.map((page) => (
+            <SnippetLink page={page} />
+          ))}
+        </div>
+        <p class={styles.moreLink}>
+          <a class="text-primary hover:underline" href="/snippets">
+            {t.allRecipes}
+          </a>
+        </p>
       </section>
     </div>
   </div>

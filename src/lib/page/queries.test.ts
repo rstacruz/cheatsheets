@@ -3,6 +3,7 @@ import {
   getArchivedPages,
   getFeaturedPages,
   getListedSheetCount,
+  getNewRecipes,
   getNewPages,
   getPagesByCategory,
   getRecentPages,
@@ -400,7 +401,6 @@ test('new pages sort by creation date with a slug tie-break', () => {
   expect(getNewPages(latestPages).map((page) => page.slug)).toEqual([
     'aardvark',
     'ant',
-    'snippet-x',
     'alpha',
     'zeta'
   ])
@@ -417,12 +417,18 @@ test('new pages skip unlisted sheets and test fixtures', () => {
   expect(slugs).not.toContain('oldie')
   expect(slugs).not.toContain('hidden-x')
   expect(slugs).not.toContain('tests/fixture')
+  expect(slugs).not.toContain('snippet-x')
 })
 
 test('updated pages require an update date', () => {
   expect(getUpdatedPages(latestPages).map((page) => page.slug)).toEqual([
     'alpha',
-    'snippet-x',
     'zeta'
+  ])
+})
+
+test('new recipes are collected separately', () => {
+  expect(getNewRecipes(latestPages).map((page) => page.slug)).toEqual([
+    'snippet-x'
   ])
 })

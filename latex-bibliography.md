@@ -41,7 +41,7 @@ See \cite{einstein} and \autocite{knuth}.
 ### Write a .bib entry
 <!-- {: .-snippet} -->
 
-```bibtex
+```latex
 @article{einstein,
   author  = {Albert Einstein},
   title   = {Zur Elektrodynamik
@@ -59,6 +59,7 @@ See \cite{einstein} and \autocite{knuth}.
 ```bash
 pdflatex main.tex
 biber main
+pdflatex main
 pdflatex main
 ```
 <!-- {: data-highlight="biber"} -->

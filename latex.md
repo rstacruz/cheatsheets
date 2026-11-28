@@ -320,7 +320,7 @@ See: [booktabs documentation](https://ctan.org/pkg/booktabs)
 
 ```latex
 \usepackage{graphicx}
-\includegraphics[width=0.8\textwidth]{plot.pdf}
+\includegraphics[width=0.8\textwidth]{plot}
 ```
 <!-- {: data-highlight="\includegraphics[} -->
 
@@ -333,7 +333,7 @@ See: [Inserting images](https://www.overleaf.com/learn/latex/Inserting_Images)
 ```latex
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{plot.pdf}
+  \includegraphics[width=\linewidth]{plot}
   \caption{Results from the experiment.}
   \label{fig:results}
 \end{figure}
@@ -366,7 +366,7 @@ See: [Bibliography management with biblatex](https://www.overleaf.com/learn/late
 
 ### A bibliography entry
 
-```bibtex
+```latex
 @article{einstein,
   author  = {Albert Einstein},
   title   = {Zur Elektrodynamik bewegter K{\"o}rper},

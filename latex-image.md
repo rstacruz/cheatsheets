@@ -21,7 +21,7 @@ links:
 
 ```latex
 \usepackage{graphicx}
-\includegraphics[width=0.6\textwidth]{plot.pdf}
+\includegraphics[width=0.6\textwidth]{plot}
 ```
 <!-- {: data-highlight="\includegraphics["} -->
 
@@ -33,7 +33,7 @@ links:
 ```latex
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{plot.pdf}
+  \includegraphics[width=\linewidth]{plot}
   \caption{Experiment results.}
   \label{fig:results}
 \end{figure}
@@ -48,10 +48,10 @@ links:
 ```latex
 \begin{figure}[htbp]
   \begin{minipage}{0.48\textwidth}
-    \includegraphics[width=\linewidth]{a.pdf}
+    \includegraphics[width=\linewidth]{a}
   \end{minipage}\hfill
   \begin{minipage}{0.48\textwidth}
-    \includegraphics[width=\linewidth]{b.pdf}
+    \includegraphics[width=\linewidth]{b}
   \end{minipage}
 \end{figure}
 ```
@@ -65,7 +65,7 @@ links:
 ```latex
 \usepackage{float}
 \begin{figure}[H]
-  \includegraphics{plot.pdf}
+  \includegraphics{plot}
 \end{figure}
 ```
 <!-- {: data-highlight="[H]"} -->

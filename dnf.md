@@ -175,7 +175,7 @@ dnf clean all
 
 See: [clean](https://dnf.readthedocs.io/en/latest/command_ref.html#clean-command-label)
 
-## Groups and modules
+## Groups and DNF 4 modules
 <!-- {: .-three-column} -->
 
 ### List and inspect groups
@@ -200,7 +200,7 @@ DNF5 uses the same `group install` and `group remove` subcommands.
 
 See: [group](https://dnf.readthedocs.io/en/latest/command_ref.html#group-command-label)
 
-### List modules
+### List DNF 4 modules
 
 ```sh
 dnf module list
@@ -208,11 +208,11 @@ dnf module list nodejs
 ```
 <!-- {: data-highlight="dnf module list"} -->
 
-Some Fedora releases ship no module metadata; RHEL 8 and 9 list streams.
+DNF5 discontinued modularity on Fedora; RHEL 8 and 9 still list streams with DNF 4.
 
-See: [module](https://dnf.readthedocs.io/en/latest/command_ref.html#module-command-label)
+See: [module](https://dnf.readthedocs.io/en/latest/command_ref.html#module-command-label), [DNF5 migration](https://dnf5.readthedocs.io/en/latest/migrating_to_dnf5.7.html)
 
-### Switch module streams
+### Switch DNF 4 streams
 
 ```sh
 dnf module enable nodejs:20
@@ -234,7 +234,7 @@ See: [module](https://dnf.readthedocs.io/en/latest/command_ref.html#module-comma
 dnf history list
 dnf history info 12
 ```
-<!-- {: data-highlight="dnf history list"} -->
+<!-- {: data-highlight="dnf history list; dnf history info"} -->
 
 DNF5 requires the subcommand: `dnf history 12` is no longer valid.
 

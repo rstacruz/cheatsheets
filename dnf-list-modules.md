@@ -1,7 +1,7 @@
 ---
-title: How to list and switch DNF modules
-link_title: DNF list modules
-subtitle: Inspect available streams
+title: How to list DNF 4 module streams
+link_title: DNF 4 module list
+subtitle: RHEL module streams
 category: Package managers
 layout: snippet
 created_at: 2026-11-29
@@ -12,12 +12,14 @@ links:
     url: https://dnf.readthedocs.io/en/latest/command_ref.html#module-command-label
   - title: DNF modularity
     url: https://dnf.readthedocs.io/en/latest/modularity.html
+  - title: DNF5 migration guide
+    url: https://dnf5.readthedocs.io/en/latest/migrating_to_dnf5.7.html
 ---
 
-## Working with modules
+## Working with DNF 4 modules
 <!-- {: .-snippets} -->
 
-### List module streams
+### List DNF 4 module streams
 <!-- {: .-snippet} -->
 
 ```sh
@@ -25,7 +27,7 @@ dnf module list nodejs
 ```
 <!-- {: data-highlight="dnf module list"} -->
 
-**Shows streams for a package.** `[d]` marks the default stream; RHEL 8 and 9 ship metadata, some Fedora releases ship none. See [module](https://dnf.readthedocs.io/en/latest/command_ref.html#module-command-label).
+**Shows streams for a package.** `[d]` marks the default stream; DNF5 discontinued modularity, so use this with DNF 4 on RHEL 8/9. See [DNF5 migration](https://dnf5.readthedocs.io/en/latest/migrating_to_dnf5.7.html).
 
 ### Inspect one stream
 <!-- {: .-snippet} -->

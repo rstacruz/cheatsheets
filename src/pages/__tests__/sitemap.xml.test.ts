@@ -17,6 +17,10 @@ test('has data', async () => {
   expect(body).toContain('<loc>https://devhints.io/bash</loc>')
 })
 
+test('includes /latest', () => {
+  expect(body).toContain(`<loc>${site.url}/latest</loc>`)
+})
+
 test('adds lastmod from updated', async () => {
   const bash = (await getPages())['bash']
   const updated = bash.frontmatter.updated?.toISOString().slice(0, 10)

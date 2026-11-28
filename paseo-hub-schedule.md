@@ -52,7 +52,7 @@ recurrence:
   rule: "FREQ=DAILY;BYHOUR=9,17"
   timezone: America/New_York
 ```
-<!-- {: data-highlight="FREQ=DAILY"} -->
+<!-- {: data-highlight="FREQ=DAILY;BYHOUR=9,17"} -->
 
 **Uses one rule per trigger.** `BYHOUR` lists each local hour; `INTERVAL` and `COUNT` also work. See [Recurrence rules](https://paseo.sh/docs/hub/triggers/schedules).
 

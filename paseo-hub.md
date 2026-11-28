@@ -79,7 +79,7 @@ See: [Connect a daemon](https://paseo.sh/docs/hub/daemons)
 paseo hub connect
 paseo hub status
 ```
-<!-- {: data-highlight="hub connect"} -->
+<!-- {: data-highlight="paseo hub connect"} -->
 
 Enrollment uses a single-use token; the daemon gets its own credential, not your CLI login.
 
@@ -105,9 +105,9 @@ paseo hub init
 paseo hub deploy --dry-run
 paseo hub deploy
 ```
-<!-- {: data-highlight="hub init"} -->
+<!-- {: data-highlight="paseo hub init"} -->
 
-`init` writes `.paseo/triggers/slack-help.yml`; `deploy` validates every file before installing any.
+`init` writes a starter such as `.paseo/triggers/slack-help.yml`; `deploy` validates every file before installing any.
 
 See: [Deploy from the CLI](https://paseo.sh/docs/hub/configuration)
 
@@ -181,7 +181,7 @@ on:
 ```
 <!-- {: data-highlight="filters"} -->
 
-External triggers need a non-empty `from_users` allowlist; `["*"]` allows everyone on GitHub, Slack, and Discord. All filters compose with AND.
+Provider triggers need a non-empty `from_users` allowlist, except `linear.issue_entered_scope` (uses `filters.project`); schedules and webhooks take no `connection` or `filters`. `["*"]` allows everyone on GitHub, Slack, and Discord. All filters compose with AND.
 
 See: [Filters](https://paseo.sh/docs/hub/triggers)
 
@@ -194,7 +194,7 @@ run:
     mode: full-access
   continuation: { mode: conversation }
 ```
-<!-- {: data-highlight="continuation"} -->
+<!-- {: data-highlight="agent; continuation"} -->
 
 `conversation` reuses the agent per thread or issue; `key` groups by an expression, `new` starts fresh. Defaults: `max_runtime: 2h`, `idle_timeout: 10m`, `startup_timeout: 2m`.
 
@@ -299,7 +299,7 @@ on:
 ```
 <!-- {: data-highlight="slack.mention"} -->
 
-Slack uses team, channel, and member IDs; Discord uses quoted snowflake IDs. Both reply in-thread.
+Slack uses team, channel, and member IDs; Discord uses quoted snowflake IDs. Slack replies in-thread; Discord replies in the source channel or thread.
 
 See: [Slack triggers](https://paseo.sh/docs/hub/triggers/slack) and [Discord triggers](https://paseo.sh/docs/hub/triggers/discord)
 

@@ -35,7 +35,7 @@ paseo hub login https://hub.example.com
 paseo hub connect
 paseo hub status
 ```
-<!-- {: data-highlight="hub connect"} -->
+<!-- {: data-highlight="paseo hub connect"} -->
 
 **Exchanges a single-use token.** The daemon gets its own credential, never your CLI login. See [Connect a daemon](https://paseo.sh/docs/hub/daemons).
 

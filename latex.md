@@ -43,6 +43,7 @@ links:
 ---
 
 ## Start writing
+<!-- {: .-three-column} -->
 
 ### Minimal document
 
@@ -290,6 +291,7 @@ f(x) =
 See: [Matrices](https://www.overleaf.com/learn/latex/Matrices)
 
 ## Tables and figures
+<!-- {: .-three-column} -->
 
 ### Basic table
 
@@ -327,7 +329,7 @@ See: [booktabs documentation](https://ctan.org/pkg/booktabs)
 
 ```latex
 \usepackage{graphicx}
-\includegraphics[width=0.8\textwidth]{plot}
+\includegraphics[width=.8\textwidth]{plot}
 ```
 <!-- {: data-highlight="\includegraphics"} -->
 
@@ -354,11 +356,13 @@ See Figure~\ref{fig:results}.
 See: [Inserting images](https://www.overleaf.com/learn/latex/Inserting_Images)
 
 ## References
+<!-- {: .-three-column} -->
 
 ### Cite with biblatex
 
 ```latex
-\usepackage[backend=biber,style=numeric]{biblatex}
+\usepackage[backend=biber,
+  style=numeric]{biblatex}
 \addbibresource{refs.bib}
 \begin{document}
 See \cite{einstein}.
@@ -376,7 +380,8 @@ See: [Bibliography management with biblatex](https://www.overleaf.com/learn/late
 ```latex
 @article{einstein,
   author  = {Albert Einstein},
-  title   = {Zur Elektrodynamik bewegter K{\"o}rper},
+  title   = {Zur Elektrodynamik
+             bewegter K{\"o}rper},
   journal = {Annalen der Physik},
   year    = {1905}
 }
@@ -393,7 +398,8 @@ See: [Bibliography management with biblatex](https://www.overleaf.com/learn/late
 \usepackage{hyperref} % preamble
 \begin{document}
 \tableofcontents
-See Figure~\ref{fig:results} on page~\pageref{fig:results}.
+See Figure~\ref{fig:results}
+on page~\pageref{fig:results}.
 \end{document}
 ```
 <!-- {: data-highlight="hyperref; \tableofcontents"} -->
@@ -403,6 +409,7 @@ Load `hyperref` last among common packages; `\pageref` prints the referenced pag
 See: [Cross referencing](https://www.overleaf.com/learn/latex/Cross_referencing_sections%2C_equations_and_floats)
 
 ## Reuse and extend
+<!-- {: .-three-column} -->
 
 ### Custom commands
 

@@ -18,16 +18,6 @@ links:
 ## Manage aliases
 <!-- {: .-snippets} -->
 
-### List aliases
-<!-- {: .-snippet} -->
-
-```sh
-snap aliases lxd
-```
-<!-- {: data-highlight="snap aliases"} -->
-
-**Shows each alias.** The output lists its target app and whether it is enabled. See [Application aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#application-aliases).
-
 ### Add a manual alias
 <!-- {: .-snippet} -->
 
@@ -37,6 +27,16 @@ sudo snap alias vlc my-vlc
 <!-- {: data-highlight="snap alias"} -->
 
 **Adds a local command.** Both `my-vlc` and the original `vlc` keep working. See [Manual aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#manual-aliases).
+
+### List aliases
+<!-- {: .-snippet} -->
+
+```sh
+snap aliases lxd
+```
+<!-- {: data-highlight="snap aliases"} -->
+
+**Shows each alias.** The output lists its target app and whether it is enabled. See [Application aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#application-aliases).
 
 ### Remove an alias
 <!-- {: .-snippet} -->

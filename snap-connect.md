@@ -18,16 +18,6 @@ links:
 ## Connect interfaces
 <!-- {: .-snippets} -->
 
-### Find missing connections
-<!-- {: .-snippet} -->
-
-```sh
-snap connections vlc
-```
-<!-- {: data-highlight="snap connections"} -->
-
-**Lists plugs and slots.** A `-` in the slot column means the interface is not connected. See [Snap connections](https://snapcraft.io/docs/how-to-guides/manage-snaps/connect-interfaces/#snap-connections).
-
 ### Connect a plug
 <!-- {: .-snippet} -->
 
@@ -37,6 +27,16 @@ sudo snap connect vlc:camera
 <!-- {: data-highlight="snap connect"} -->
 
 **Connects to a system slot.** With no second argument, snapd uses the slot matching the plug's name. See [Manual connections](https://snapcraft.io/docs/how-to-guides/manage-snaps/connect-interfaces/#manual-connections).
+
+### Find missing connections
+<!-- {: .-snippet} -->
+
+```sh
+snap connections vlc
+```
+<!-- {: data-highlight="snap connections"} -->
+
+**Lists plugs and slots.** A `-` in the slot column means the interface is not connected. See [Snap connections](https://snapcraft.io/docs/how-to-guides/manage-snaps/connect-interfaces/#snap-connections).
 
 ### Disconnect a plug
 <!-- {: .-snippet} -->

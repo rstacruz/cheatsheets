@@ -18,16 +18,6 @@ links:
 ## Pause updates
 <!-- {: .-snippets} -->
 
-### Hold for a day
-<!-- {: .-snippet} -->
-
-```sh
-snap refresh --hold=24h firefox
-```
-<!-- {: data-highlight="--hold=24h"} -->
-
-**Postpones one snap's updates.** Units are seconds, minutes, or hours. See [Pause or stop automatic updates](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/#pause-or-stop-automatic-updates).
-
 ### Hold indefinitely
 <!-- {: .-snippet} -->
 
@@ -37,6 +27,16 @@ snap refresh --hold firefox
 <!-- {: data-highlight="--hold"} -->
 
 **Holds until further notice.** With no duration, `--hold` means `forever`. See [Pause or stop automatic updates](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/#pause-or-stop-automatic-updates).
+
+### Hold for a day
+<!-- {: .-snippet} -->
+
+```sh
+snap refresh --hold=24h firefox
+```
+<!-- {: data-highlight="--hold=24h"} -->
+
+**Postpones one snap's updates.** Units are seconds, minutes, or hours. See [Pause or stop automatic updates](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/#pause-or-stop-automatic-updates).
 
 ### Hold every snap
 <!-- {: .-snippet} -->

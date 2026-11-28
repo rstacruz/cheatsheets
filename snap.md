@@ -105,7 +105,7 @@ See: [Remove a snap](https://snapcraft.io/docs/tutorials/get-started/#remove-a-s
 snap list
 snap list --all
 ```
-<!-- {: data-highlight="snap list --all"} -->
+<!-- {: data-highlight="snap list"} -->
 
 `--all` also shows disabled revisions kept for rollback.
 
@@ -128,7 +128,7 @@ See: [Learn about a snap](https://snapcraft.io/docs/tutorials/get-started/#learn
 snap changes
 snap watch 42
 ```
-<!-- {: data-highlight="snap watch"} -->
+<!-- {: data-highlight="snap changes"} -->
 
 `watch` waits for a change ID; `changes` lists recent operations.
 
@@ -170,7 +170,7 @@ snap refresh --unhold firefox
 ```
 <!-- {: data-highlight="--hold; --unhold"} -->
 
-A named snap stays held until `--unhold`; a targeted refresh still works.
+Holds block automatic refreshes until they expire or are removed; a targeted snap refresh still works.
 
 See: [Pause or stop automatic updates](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage-updates/#pause-or-stop-automatic-updates)
 
@@ -314,6 +314,7 @@ sudo snap prefer lxd
 See: [Apps and aliases](https://snapcraft.io/docs/how-to-guides/manage-snaps/apps-and-aliases/#application-aliases)
 
 ## Snapd system
+<!-- {: .-three-column} -->
 
 ### Check snapd
 
@@ -331,7 +332,8 @@ See: [Requirements](https://snapcraft.io/docs/tutorials/get-started/#requirement
 
 ```sh
 snap refresh --time
-sudo snap set system refresh.timer=4:00-7:00,19:00-22:10
+sudo snap set system \
+  refresh.timer=4:00-7:00,19:00-22:10
 snap get system refresh.timer
 ```
 <!-- {: data-highlight="refresh.timer"} -->

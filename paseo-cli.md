@@ -58,7 +58,7 @@ links:
 npm install -g @getpaseo/cli
 paseo                         # starts daemon, then offers pairing
 ```
-<!-- {: data-highlight="@getpaseo/cli"} -->
+<!-- {: data-highlight="npm install"} -->
 
 The desktop app bundles a daemon; Paseo does not ship a coding agent, so install at least one provider CLI.
 
@@ -88,6 +88,7 @@ paseo run --output-schema schema.json "name this branch"
 paseo run --new-workspace worktree --worktree-mode branch-off \
   --new-branch feature/x --base origin/main "implement feature X"
 ```
+<!-- {: data-highlight="paseo run"} -->
 
 A bare `run` creates a local workspace in the current directory; `--workspace` uses an existing one. `--no-wait` returns early; `--output-schema` cannot combine with `--no-wait`.
 
@@ -102,6 +103,7 @@ paseo ls -a -g --json
 paseo ls --background
 paseo ls -q
 ```
+<!-- {: data-highlight="paseo ls"} -->
 
 `-a` adds archived and background agents; `-g` crosses directories.
 `--background` adds background agents without archived ones.
@@ -116,6 +118,7 @@ paseo logs <id> -f
 paseo logs <id> --tail 10
 paseo logs <id> --filter tools
 ```
+<!-- {: data-highlight="paseo attach; paseo logs"} -->
 
 IDs accept unambiguous prefixes.
 
@@ -129,6 +132,7 @@ paseo send <id> --image screenshot.png "what's wrong here?"
 paseo send <id> --behavior steer "continue on this path"
 paseo send <id> --no-wait "run this task"
 ```
+<!-- {: data-highlight="paseo send"} -->
 
 Agent sends queue until the running turn ends; `--behavior steer` joins that turn. Human sends default to `interrupt`.
 
@@ -142,6 +146,7 @@ paseo wait <id> --timeout 60
 paseo stop <id>
 paseo stop --all
 ```
+<!-- {: data-highlight="paseo wait; paseo stop"} -->
 
 `wait` blocks until the current task finishes; `stop` is a no-op for idle agents.
 
@@ -156,6 +161,7 @@ paseo permit deny <id> --all
 paseo agent mode <id> --list
 paseo agent mode <id> plan
 ```
+<!-- {: data-highlight="paseo permit; paseo agent mode"} -->
 
 Permission requests are per-agent; modes are provider-specific.
 
@@ -172,6 +178,7 @@ paseo project ls
 paseo project rename <project-id> "My app"
 paseo project delete <project-id>
 ```
+<!-- {: data-highlight="paseo project"} -->
 
 `create [path]` defaults to the current directory; with `--host`, the path is resolved on the daemon machine.
 
@@ -187,7 +194,7 @@ paseo workspace create --isolation worktree \
 paseo workspace create --isolation local --background \
   --path /path/to/repo
 ```
-<!-- {: data-highlight="--background"} -->
+<!-- {: data-highlight="paseo workspace create"} -->
 
 `--background` hides a workspace from default discovery; `--no-background` overrides caller inheritance.
 
@@ -203,7 +210,7 @@ paseo workspace create --isolation worktree \
   --mode checkout-branch --branch feature/existing \
   --worktree-slug existing-copy
 ```
-<!-- {: data-highlight="--worktree-mode branch-off"} -->
+<!-- {: data-highlight="--new-workspace worktree; --isolation worktree"} -->
 
 Worktree modes are `branch-off`, `checkout-branch`, and `checkout-pr`; `paseo.json` scripts attach to the worktree.
 
@@ -218,6 +225,7 @@ paseo workspace rename <workspace-id> "Auth rework"
 paseo workspace archive <workspace-id>
 paseo workspace setup <id>
 ```
+<!-- {: data-highlight="paseo workspace"} -->
 
 Inside an agent, `PASEO_WORKSPACE_ID` holds its own workspace ID.
 
@@ -235,6 +243,7 @@ paseo terminal capture <terminal-id>
 paseo terminal ls --workspace <workspace-id> --json
 paseo terminal kill <terminal-id>
 ```
+<!-- {: data-highlight="paseo terminal"} -->
 
 Creation uses the workspace directory unless `--cwd` is given; `ls --all` lists every terminal on the host.
 
@@ -247,6 +256,7 @@ paseo script ls
 paseo script start web
 paseo script stop web
 ```
+<!-- {: data-highlight="paseo script"} -->
 
 Scripts come from the workspace's `paseo.json`; services add port, proxy URL, and health.
 
@@ -262,7 +272,7 @@ agent_id=$(paseo run --no-wait --quiet \
 paseo wait "$agent_id"
 paseo agent detach <id>
 ```
-<!-- {: data-highlight="detach"} -->
+<!-- {: data-highlight="paseo agent detach"} -->
 
 `PASEO_AGENT_ID` makes a new run a subagent in the same workspace unless `--workspace` is set. Detach changes only the parent relationship and the agent keeps running.
 
@@ -308,7 +318,7 @@ paseo schedule create --cron "0 9 * * 1-5" \
   --timezone America/New_York --name morning-triage \
   "Review overnight CI failures."
 ```
-<!-- {: data-highlight="--every"} -->
+<!-- {: data-highlight="paseo schedule create"} -->
 
 `--every` compiles to cron, not a rolling interval; schedules default to UTC and `--run-now` fires once at creation.
 
@@ -327,6 +337,7 @@ paseo schedule update <id> --every 10m --max-runs 6
 paseo schedule update <id> --no-archive-on-finish
 paseo schedule delete <id>
 ```
+<!-- {: data-highlight="paseo schedule"} -->
 
 Each run starts a fresh agent and archives its workspace by default; `--no-archive-on-finish` keeps run workspaces active.
 
@@ -341,7 +352,7 @@ paseo heartbeat create --cron "*/20 * * * *" \
 paseo heartbeat update <id> --cron "*/10 * * * *"
 paseo heartbeat delete <id>
 ```
-<!-- {: data-highlight="--cron"} -->
+<!-- {: data-highlight="paseo heartbeat"} -->
 
 Heartbeats need `PASEO_AGENT_ID` and raw `--cron`. `--every` presets apply only to new-agent schedules.
 
@@ -358,7 +369,7 @@ paseo daemon config set daemon.relay.enabled false \
   --home ~/.paseo
 paseo daemon reload --home ~/.paseo
 ```
-<!-- {: data-highlight="daemon.listen; daemon.relay.enabled"} -->
+<!-- {: data-highlight="paseo daemon config set"} -->
 
 `reload` applies runtime-safe changes and never restarts implicitly.
 
@@ -375,6 +386,7 @@ PASEO_LISTEN=127.0.0.1:6799 \
   PASEO_RELAY_ENABLED=false \
   paseo daemon run --home ~/.paseo
 ```
+<!-- {: data-highlight="paseo daemon"} -->
 
 `start` backgrounds the daemon; `stop --home` waits for exit; `run` stays attached with launch-time env overrides.
 
@@ -387,7 +399,7 @@ paseo daemon pair --relay
 paseo daemon pair --json
 paseo --host "$OFFER_URL" ls
 ```
-<!-- {: data-highlight="--relay"} -->
+<!-- {: data-highlight="paseo daemon pair"} -->
 
 Relay is off by default; `--relay` opts in.
 
@@ -403,7 +415,7 @@ paseo ls --format yaml
 paseo ls -q
 paseo --no-color ls
 ```
-<!-- {: data-highlight="--json"} -->
+<!-- {: data-highlight="--json; --format yaml; -q; --no-color"} -->
 
 Most commands accept these output flags; `-q` prints IDs only.
 
@@ -444,6 +456,7 @@ paseo provider models claude
 paseo provider diagnostic claude
 paseo provider diagnostic codex --json
 ```
+<!-- {: data-highlight="paseo provider"} -->
 
 Provider diagnostics report the daemon's own PATH, binaries, and model count.
 
@@ -457,7 +470,7 @@ paseo usage ls --refresh
 paseo usage inspect <report-id>
 paseo usage ls --json
 ```
-<!-- {: data-highlight="--refresh"} -->
+<!-- {: data-highlight="paseo usage"} -->
 
 Quota reports come from the host and `--refresh` bypasses the five-minute cache.
 
@@ -472,6 +485,7 @@ paseo hub permissions list
 paseo hub permissions grant hub.execute
 paseo hub deploy --dry-run
 ```
+<!-- {: data-highlight="paseo hub"} -->
 
 Grant `hub.execute` only to trusted automations.
 
@@ -486,6 +500,7 @@ paseo plugin logs my-plugin
 paseo plugin update --all
 paseo plugin disable my-plugin
 ```
+<!-- {: data-highlight="paseo plugin"} -->
 
 Plugins run unsandboxed with the daemon user's access: add only trusted sources.
 

@@ -56,7 +56,7 @@ expectTypeOf(1).toBeNumber()
 // @ts-expect-error name is a string
 assertType(mount({ name: 42 }))
 ```
-<!-- {: data-highlight="assertType("} -->
+<!-- {: data-highlight="@ts-expect-error"} -->
 
 **Expects a compiler error.** Run with `vitest --typecheck`. See [Type testing](https://vitest.dev/guide/testing-types).
 

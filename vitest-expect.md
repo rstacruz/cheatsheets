@@ -121,12 +121,15 @@ The second argument replaces the failure message when the assertion fails.
 See: [expect](https://vitest.dev/api/expect)
 
 ## Errors and promises
+<!-- {: .-three-column} -->
 
 ### Thrown errors
 
 ```js
 expect(() => parse('')).toThrow('empty')
-expect(() => parse('')).toThrow(/^empty input$/)
+
+expect(() => parse(''))
+  .toThrow(/^empty input$/)
 ```
 <!-- {: data-highlight="toThrow("} -->
 
@@ -137,18 +140,20 @@ See: [toThrow](https://vitest.dev/api/expect#tothrow)
 ### Error classes
 
 ```js
-expect(() => parse('')).toThrow(ParseError)
+expect(() => parse(''))
+  .toThrow(ParseError)
 ```
 <!-- {: data-highlight="ParseError"} -->
 
-Passing a class checks the thrown value with deep equality.
+Passing a class checks `instanceof`; error objects and other values use deep equality.
 
 See: [toThrow](https://vitest.dev/api/expect#tothrow)
 
 ### Resolved values
 
 ```js
-await expect(load(1)).resolves.toEqual({ id: 1 })
+await expect(load(1)).resolves
+  .toEqual({ id: 1 })
 ```
 <!-- {: data-highlight=".resolves"} -->
 
@@ -159,7 +164,8 @@ See: [resolves](https://vitest.dev/api/expect#resolves)
 ### Rejected values
 
 ```js
-await expect(load(0)).rejects.toThrow('missing')
+await expect(load(0)).rejects
+  .toThrow('missing')
 ```
 <!-- {: data-highlight=".rejects"} -->
 
@@ -222,16 +228,18 @@ expect(name).toEqual(
 ```
 <!-- {: data-highlight="expect.stringMatching"} -->
 
-`stringMatching` takes a regex or substring; `expect.not` negates asymmetric matchers.
+`stringMatching` takes a regex or substring.
 
 See: [expect.stringMatching](https://vitest.dev/api/expect#expect-stringmatching)
 
-## Waiting and retries
+## Waiting, retries and soft assertions
+<!-- {: .-three-column} -->
 
 ### Poll a value
 
 ```js
-await expect.poll(() => queue.size()).toBe(0)
+await expect.poll(() => queue.size())
+  .toBe(0)
 ```
 <!-- {: data-highlight="expect.poll("} -->
 
@@ -269,7 +277,9 @@ See: [expect.soft](https://vitest.dev/api/expect#soft)
 ### When polling does not fit
 
 ```js
-const value = await vi.waitFor(() => getFlakyValue())
+const value = await vi.waitFor(
+  () => getFlakyValue()
+)
 expect(value).toMatchSnapshot()
 ```
 <!-- {: data-highlight="vi.waitFor"} -->

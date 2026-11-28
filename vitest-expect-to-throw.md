@@ -35,7 +35,7 @@ expect(() => parse('')).toThrow()
 expect(() => parse('')).toThrow('empty')
 expect(() => parse('')).toThrow(/^empty input$/)
 ```
-<!-- {: data-highlight="toThrow('empty')"} -->
+<!-- {: data-highlight="toThrow("} -->
 
 **Checks the error message.** A string matches a substring; a regex tests the pattern. See [toThrow](https://vitest.dev/api/expect#tothrow).
 
@@ -47,7 +47,7 @@ expect(() => parse('')).toThrow(ParseError)
 ```
 <!-- {: data-highlight="ParseError"} -->
 
-**Compares the thrown value.** Classes and objects use deep equality. See [toThrow](https://vitest.dev/api/expect#tothrow).
+**Checks the error class.** Classes use `instanceof`; objects and other values use deep equality. See [toThrow](https://vitest.dev/api/expect#tothrow).
 
 ### Async rejection
 <!-- {: .-snippet} -->

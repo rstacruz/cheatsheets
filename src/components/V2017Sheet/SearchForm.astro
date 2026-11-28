@@ -32,8 +32,9 @@ const styles = {
       'SearchForm__box',
       'flex items-center rounded-full bg-field cursor-text',
       small ? 'h-[48px]' : 'h-[64px]',
-      small ? '' : '[box-shadow:var(--shadow-neo)]',
-      'focus-within:[box-shadow:var(--shadow-neo-focus)]'
+      small
+        ? '[box-shadow:var(--shadow-neo-sm)] focus-within:[box-shadow:var(--shadow-neo-sm-focus)]'
+        : '[box-shadow:var(--shadow-neo)] focus-within:[box-shadow:var(--shadow-neo-focus)]'
     ),
   prefix: (small: boolean) =>
     cx(

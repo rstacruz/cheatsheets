@@ -34,7 +34,7 @@ docker run -p 8080:8080 demo:0.0.1
 ```
 <!-- {: data-highlight="docker run"} -->
 
-**Publishes the app port.** The image name defaults to the Maven coordinates. See [Container images](https://docs.spring.io/spring-boot/reference/packaging/container-images/index.html).
+**Publishes the app port.** The image name defaults to the artifact ID and version. See [Container images](https://docs.spring.io/spring-boot/reference/packaging/container-images/index.html).
 
 ### Write a Dockerfile
 <!-- {: .-snippet} -->

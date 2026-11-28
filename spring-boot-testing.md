@@ -53,7 +53,7 @@ mvc.perform(get("/users/1"))
 ```
 <!-- {: data-highlight="mvc.perform("} -->
 
-**Checks status and body.** MockMvc runs requests against the slice without a server. See [Testing Spring Boot applications](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html).
+**Checks the status.** MockMvc runs requests against the slice without a server. See [Testing Spring Boot applications](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html).
 
 ### Start a Testcontainer
 <!-- {: .-snippet} -->
@@ -72,6 +72,13 @@ mvc.perform(get("/users/1"))
   <groupId>org.testcontainers</groupId>
   <artifactId>
     testcontainers-postgresql
+  </artifactId>
+  <scope>test</scope>
+</dependency>
+<dependency>
+  <groupId>org.testcontainers</groupId>
+  <artifactId>
+    testcontainers-junit-jupiter
   </artifactId>
   <scope>test</scope>
 </dependency>

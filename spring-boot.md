@@ -336,7 +336,7 @@ See: [Actuator endpoints](https://docs.spring.io/spring-boot/reference/actuator/
 mvn package
 java -jar target/app.jar
 ```
-<!-- {: data-highlight="mvn package"} -->
+<!-- {: data-highlight="mvn package; java -jar"} -->
 
 The repackaged jar contains the embedded server and all dependencies.
 

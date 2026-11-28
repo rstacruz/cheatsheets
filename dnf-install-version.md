@@ -14,7 +14,7 @@ links:
     url: https://dnf5.readthedocs.io/en/latest/commands/index.html
 ---
 
-## Installing with DNF
+## Installing a specific version
 <!-- {: .-snippets} -->
 
 ### Install one version

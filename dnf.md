@@ -43,7 +43,7 @@ links:
     url: https://dnf5.readthedocs.io/en/latest/changes_from_dnf4.7.html
 ---
 
-## Install and remove
+## Install, update and remove
 <!-- {: .-three-column} -->
 
 ### Install a package
@@ -292,17 +292,6 @@ Command flags must follow the command; global repo flags work on either side.
 
 See: [option placement](https://dnf5.readthedocs.io/en/latest/changes_from_dnf4.7.html#option-placement)
 
-### Download packages
-
-```sh
-dnf download --destdir=/tmp vim-enhanced
-```
-<!-- {: data-highlight="dnf download"} -->
-
-DNF5 drops `--downloaddir` and keeps `--destdir` on the `download` command.
-
-See: [download](https://dnf5.readthedocs.io/en/latest/commands/download.8.html)
-
 ## Also see
 
 ### Yum compatibility
@@ -312,7 +301,7 @@ On RHEL 8 and later, `yum` wraps DNF and accepts most of these commands.
 [Yum cheatsheet](./yum)
 <!-- {: .-crosslink} -->
 
-### APT equivalent
+### Ubuntu cheatsheet
 
 Debian and Ubuntu use APT instead of DNF for the same everyday tasks.
 

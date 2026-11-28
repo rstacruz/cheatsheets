@@ -178,16 +178,23 @@ See: [rejects](https://vitest.dev/api/expect#rejects)
 
 ### Any value
 
+#### By constructor
+
 ```js
 expect({ id: 1 }).toEqual({
   id: expect.any(Number),
 })
+```
+<!-- {: data-highlight="expect.any("} -->
 
+#### Non-null value
+
+```js
 expect({ id: 1 }).toEqual({
   id: expect.anything(),
 })
 ```
-<!-- {: data-highlight="expect.any; expect.anything"} -->
+<!-- {: data-highlight="expect.anything("} -->
 
 `any` checks a constructor; `anything` matches every value except `null` and `undefined`.
 

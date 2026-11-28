@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "devhints-io",
-  "compatibility_date": "2026-11-29",
+  "compatibility_date": "2026-11-23",
   "main": "@astrojs/cloudflare/entrypoints/server",
   "assets": {
     "directory": "./dist/client/",

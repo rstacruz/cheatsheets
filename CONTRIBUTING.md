@@ -40,28 +40,6 @@ Playwright picks a deterministic port (10000-19999) from the worktree path, so p
 
 Site code lives in `src/`; cheatsheets are the Markdown files in the repository root.
 
-## Deploying
-
-Production deploys run through Workers Builds on `master`: `pnpm build`,
-then `npx wrangler deploy`. Preview builds run `npx wrangler preview`.
-Check config changes with `pnpm build && pnpm exec wrangler deploy --dry-run`.
-Static asset rules live in `public/_headers` and `public/_redirects`;
-404 and HTML routing live in `wrangler.jsonc`.
-
-## Domain cutover
-
-The account owner performs these dashboard steps. Keep the old project deployed
-until the new host has soaked for 24–48 hours.
-
-1. Create the `devhints-io` Worker (the name in `wrangler.jsonc`); leave custom domains unbound and `workers.dev` off. Confirm the old project's name and build settings while in the dashboard.
-2. In **Settings → Build**, connect `rstacruz/cheatsheets` on `master`, root `/`; set build to `pnpm build`, deploy to `npx wrangler deploy`, preview to `npx wrangler preview`; enable preview builds.
-3. Verify a preview URL with `curl -sSI` on `/`, `/es2015`, `/no-such-sheet-xyz`, a `/_astro/*` asset, `/sitemap.xml`, `/search`, `/searchindex.json`, `/bash`, `/javascript`, `/snippets` and `/archive`. Status, `Location` and the custom 404 body must match the live site; `Cache-Control` must match on 200s. On 301s and 404s, Pages sends `max-age=10800` while Workers sends `public, max-age=10800, must-revalidate`: same TTL, broader directives.
-4. Remove `devhints.io` from the old project's custom domains and disable its auto-deploys; then add `devhints.io` to the Worker's custom domains. Apex DNS stays as is.
-5. Confirm `curl -sSI https://devhints.io/` returns the Worker response and `curl -sSI https://www.devhints.io/` still returns `301 Location: https://devhints.io/`. If that 301 was served by the old project, create a zone Redirect Rule from `www.devhints.io` to `devhints.io` and a proxied `A` record for `www` pointing to `192.0.2.0`.
-6. Soak 24–48 hours, push a docs-only commit to `master`, confirm it deploys, then delete the old project.
-
-**Rollback:** remove `devhints.io` from the Worker, re-add it to the old project, re-enable its auto-deploys and redeploy. If the hostname is rejected, do this before debugging. Never delete the old project before the soak ends.
-
 ## CSS classes
 
 See <https://devhints.io/cheatsheet-styles> for a reference on styling.

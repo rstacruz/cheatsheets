@@ -83,6 +83,26 @@ moment.tz('2024-07-04 17:30',
 
 See: [Converting to zone](https://momentjs.com/timezone/docs/#/using-timezones/converting-to-zone/)
 
+### Keep the wall clock
+
+```js
+const m = moment.tz('2024-07-04 17:30',
+  'America/New_York')
+
+m.clone().tz('Asia/Tokyo')
+  .format('YYYY-MM-DD HH:mm')
+// "2024-07-05 06:30"
+
+m.clone().tz('Asia/Tokyo', true)
+  .format('YYYY-MM-DD HH:mm')
+// "2024-07-04 17:30"
+```
+<!-- {: data-highlight=".tz('Asia/Tokyo', true)"} -->
+
+With `true`, only the zone and offset change: the clock stays at 17:30 but the instant moves. `moment#tz` mutates, so clone before comparing.
+
+See: [Converting to zone](https://momentjs.com/timezone/docs/#/using-timezones/converting-to-zone/)
+
 ## Zones
 <!-- {: .-three-column} -->
 
@@ -105,7 +125,7 @@ z.utcOffset(Date.UTC(2024, 6, 4))
 ```
 <!-- {: data-highlight="moment.tz.zone("} -->
 
-A `Zone` carries transition data. Offsets are minutes with inverted signs, as IANA requires; `utcOffset()` replaces the deprecated `offset()`.
+A `Zone` carries transition data. Offsets are minutes with inverted signs, as IANA requires; `utcOffset()` returns the offset for a timestamp.
 
 See: [Zone object](https://momentjs.com/timezone/docs/#/zone-object/)
 
@@ -131,21 +151,29 @@ See: [Getting zone names](https://momentjs.com/timezone/docs/#/using-timezones/g
 
 ### Guess the zone
 
+#### Detect
+
 ```js
 moment.tz.guess()
-// "America/New_York"
+// e.g. "America/New_York"
 
 moment.tz.guess(true)  // ignore the cache
+```
+<!-- {: data-highlight="moment.tz.guess("} -->
 
+#### Set a default
+
+```js
 moment.tz.setDefault('UTC')
-moment()  // parses wall time in UTC
+moment('2014-06-09 09:32').format()
+// "2014-06-09T09:32:00Z"
 
 moment.tz.setDefault()
 // restore the environment zone
 ```
-<!-- {: data-highlight="moment.tz.guess("} -->
+<!-- {: data-highlight="setDefault("} -->
 
-`guess()` uses `Intl` where available and caches its answer; pass `true` if the user may have moved. `setDefault()` is global and leaves an explicit `moment.tz(..., zone)` alone.
+`guess()` uses `Intl` where available and caches its answer; pass `true` if the user may have moved. The default is global and leaves an explicit `moment.tz(..., zone)` alone.
 
 See: [Guessing user zone](https://momentjs.com/timezone/docs/#/using-timezones/guessing-user-timezone/)
 
@@ -177,31 +205,11 @@ moment.tz('2024-11-03 01:30 -05:00',
   'America/New_York').format()
 // "2024-11-03T01:30:00-05:00"
 ```
-<!-- {: data-highlight="-05:00"} -->
+<!-- {: data-highlight="'2024-11-03 01:30'"} -->
 
 A repeated hour resolves to the earlier instance. Include an offset in the input to select the later one.
 
 See: [Parsing ambiguities](https://momentjs.com/timezone/docs/#/using-timezones/parsing-ambiguous-inputs/)
-
-### Keep the wall clock
-
-```js
-const m = moment.tz('2024-07-04 17:30',
-  'America/New_York')
-
-m.clone().tz('Asia/Tokyo')
-  .format('YYYY-MM-DD HH:mm')
-// "2024-07-05 06:30"
-
-m.clone().tz('Asia/Tokyo', true)
-  .format('YYYY-MM-DD HH:mm')
-// "2024-07-04 17:30"
-```
-<!-- {: data-highlight=".tz('Asia/Tokyo', true)"} -->
-
-With `true`, only the zone and offset change: the clock stays at 17:30 but the instant moves. `moment#tz` mutates, so clone before comparing.
-
-See: [Converting to zone](https://momentjs.com/timezone/docs/#/using-timezones/converting-to-zone/)
 
 ## Format and parse
 <!-- {: .-three-column} -->

@@ -23,7 +23,7 @@ links:
 
 ```js
 moment.tz.guess()
-// "America/New_York"
+// e.g. "America/New_York"
 ```
 <!-- {: data-highlight="moment.tz.guess("} -->
 
@@ -45,10 +45,11 @@ moment.tz.guess(true)
 
 ```js
 moment.tz.setDefault('UTC')
-moment()  // wall time parsed in UTC
+moment('2014-06-09 09:32').format()
+// "2014-06-09T09:32:00Z"
 
 moment.tz.setDefault()  // restore local
 ```
 <!-- {: data-highlight="setDefault("} -->
 
-**Sets a global default.** It changes `moment()` but not an explicit `moment.tz(..., zone)`; see [Default time zone](https://momentjs.com/timezone/docs/#/using-timezones/default-timezone/).
+**Sets a global default.** It changes plain `moment()` parsing but not an explicit `moment.tz(..., zone)`; see [Default time zone](https://momentjs.com/timezone/docs/#/using-timezones/default-timezone/).

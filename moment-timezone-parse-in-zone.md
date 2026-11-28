@@ -39,7 +39,7 @@ moment.tz('May 12th 2014 8PM',
 ```
 <!-- {: data-highlight="'MMM Do YYYY hA'"} -->
 
-**Matches a custom format.** Naive strings need a format before the zone; see [Parsing in zone](https://momentjs.com/timezone/docs/#/using-timezones/parsing-in-zone/).
+**Matches a custom format.** Non-ISO strings need a format before the zone; see [Parsing in zone](https://momentjs.com/timezone/docs/#/using-timezones/parsing-in-zone/).
 
 ### Parse strictly
 <!-- {: .-snippet} -->

@@ -1,5 +1,15 @@
 import { expect, test, type Page } from '@playwright/test'
 
+test('a one-hit query redirects before the page renders', async ({
+  request
+}) => {
+  const response = await request.get('/search?q=es6', { maxRedirects: 0 })
+
+  expect(response.status()).toBe(302)
+  expect(response.headers()['location']).toMatch(/\/es6$/)
+  expect(response.headers()['cache-control']).toBe('private, no-store')
+})
+
 test('/?q=git+rebase loads ranked search results', async ({ page }) => {
   await page.goto('/?q=git+rebase')
 

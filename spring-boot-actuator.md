@@ -11,6 +11,8 @@ last_verified_with: "Spring Boot 4.2.0."
 links:
   - title: Actuator endpoints
     url: https://docs.spring.io/spring-boot/reference/actuator/endpoints.html
+  - title: Spring Boot cheatsheet
+    url: /spring-boot
 ---
 
 ## Actuator

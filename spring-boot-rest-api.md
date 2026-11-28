@@ -11,6 +11,8 @@ last_verified_with: "Spring Boot 4.2.0."
 links:
   - title: Spring MVC reference
     url: https://docs.spring.io/spring-framework/reference/web/webmvc.html
+  - title: Spring Boot cheatsheet
+    url: /spring-boot
 ---
 
 ## REST API

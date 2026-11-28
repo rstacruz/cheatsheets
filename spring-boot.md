@@ -352,3 +352,12 @@ mvn spring-boot:build-image
 Buildpacks produce an OCI image without a Dockerfile; a running Docker daemon is required.
 
 See: [Build OCI images](https://docs.spring.io/spring-boot/maven-plugin/build-image.html)
+
+## Also see
+
+- [Spring Boot profiles cheatsheet](./spring-boot-profiles)
+- [Spring Boot config order cheatsheet](./spring-boot-config-precedence)
+- [Spring Boot Actuator cheatsheet](./spring-boot-actuator)
+- [Spring Boot REST API cheatsheet](./spring-boot-rest-api)
+- [Spring Boot testing cheatsheet](./spring-boot-testing)
+- [Spring Boot Docker cheatsheet](./spring-boot-docker)

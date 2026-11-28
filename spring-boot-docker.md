@@ -48,13 +48,16 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
 
 **Copies the executable jar.** Use a layered jar for faster rebuilds. See [Dockerfiles](https://docs.spring.io/spring-boot/reference/packaging/container-images/dockerfiles.html).
 
-### Start services with Compose
+### Add Compose support
 <!-- {: .-snippet} -->
 
 ```xml
-<artifactId>
-  spring-boot-docker-compose
-</artifactId>
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>
+    spring-boot-docker-compose
+  </artifactId>
+</dependency>
 ```
 <!-- {: data-highlight="spring-boot-docker-compose"} -->
 

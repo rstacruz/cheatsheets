@@ -11,6 +11,8 @@ last_verified_with: "Spring Boot 4.2.0."
 links:
   - title: Externalized configuration
     url: https://docs.spring.io/spring-boot/reference/features/external-config.html
+  - title: Spring Boot cheatsheet
+    url: /spring-boot
 ---
 
 ## Override config

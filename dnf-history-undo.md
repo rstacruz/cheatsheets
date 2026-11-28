@@ -25,7 +25,7 @@ dnf history undo 12
 ```
 <!-- {: data-highlight="dnf history undo"} -->
 
-**Reverses one transaction.** DNF removes packages it installed and reinstalls packages it changed. See [history](https://dnf.readthedocs.io/en/latest/command_ref.html#history-command-label).
+**Reverses one transaction.** DNF removes packages it installed, restores removed packages, and downgrades upgrades when older versions remain available. See [history](https://dnf.readthedocs.io/en/latest/command_ref.html#history-command-label).
 
 ### Find the transaction ID
 <!-- {: .-snippet} -->

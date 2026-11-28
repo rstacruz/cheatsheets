@@ -45,4 +45,4 @@ dnf update --security
 ```
 <!-- {: data-highlight="--security"} -->
 
-**Limits updates to advisories.** DNF5 uses `dnf advisory list security` and `--advisory-severities` instead. See [updateinfo](https://dnf.readthedocs.io/en/latest/command_ref.html#updateinfo-command-label).
+**Limits updates to advisories.** DNF5 also accepts `--security`; use `dnf advisory list --security` to query them. See [upgrade](https://dnf5.readthedocs.io/en/latest/commands/upgrade.8.html).

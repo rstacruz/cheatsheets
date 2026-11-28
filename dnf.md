@@ -260,22 +260,22 @@ dnf update --security
 ```
 <!-- {: data-highlight="dnf updateinfo"} -->
 
-DNF5 uses `dnf advisory list security` and `--advisory-severities`.
+DNF5 keeps `--security`; use `dnf advisory list --security` to query advisories.
 
 See: [updateinfo](https://dnf.readthedocs.io/en/latest/command_ref.html#updateinfo-command-label)
 
 ## DNF5 differences
 
-### Renamed commands
+### Changed commands and flags
 
 | DNF 4 | DNF5 |
 | --- | --- |
 | `dnf groupinstall "Development Tools"` | `dnf group install "Development Tools"` |
 | `dnf repolist` | `dnf repo list` |
 | `dnf history 12` | `dnf history info 12` |
-| `dnf deplist vim` | `dnf repoquery --deplist vim` |
+| `dnf deplist vim` | `dnf repoquery --requires vim` |
 | `dnf config-manager --set-enabled crb` | `dnf config-manager setopt crb.enabled=1` |
-| `dnf install --downloadonly vim` | `dnf download --destdir=/tmp vim` |
+| `dnf install --downloaddir=/tmp vim` | `dnf download --destdir=/tmp vim` |
 <!-- {: .-headers} -->
 
 See: [DNF5 changes](https://dnf5.readthedocs.io/en/latest/changes_from_dnf4.7.html)

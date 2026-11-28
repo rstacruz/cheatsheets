@@ -10,8 +10,8 @@ last_verified_with: "DNF 4.14.0."
 links:
   - title: DNF module command
     url: https://dnf.readthedocs.io/en/latest/command_ref.html#module-command-label
-  - title: Fedora modularity
-    url: https://docs.fedoraproject.org/en-US/modularity/
+  - title: DNF modularity
+    url: https://dnf.readthedocs.io/en/latest/modularity.html
 ---
 
 ## Working with modules
@@ -45,4 +45,4 @@ dnf module switch-to nodejs:22
 ```
 <!-- {: data-highlight="dnf module switch-to"} -->
 
-**Enables and replaces packages.** `reset` first on a stream that is already enabled. See [module](https://dnf.readthedocs.io/en/latest/command_ref.html#module-command-label).
+**Switches an enabled stream.** `switch-to` handles the change directly; use `reset` to clear a stream before `enable`. See [module](https://dnf.readthedocs.io/en/latest/command_ref.html#module-command-label).

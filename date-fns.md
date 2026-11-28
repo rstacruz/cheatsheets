@@ -22,7 +22,7 @@ fragments:
   - "UTCDate"
   - "import { format"
   - "date-fns/locale"
-  - "formatDistance"
+  - "startOfISOWeek"
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29
@@ -156,7 +156,6 @@ See: [startOfDay](https://date-fns.org/docs/startOfDay), [endOfMonth](https://da
 
 ```js
 import {
-  differenceInBusinessDays,
   differenceInCalendarDays,
   differenceInDays
 } from 'date-fns'
@@ -251,6 +250,7 @@ See: [Getting started](https://date-fns.org/docs/Getting-Started)
 ### Locale imports
 
 ```js
+import { format } from 'date-fns'
 import { fr } from 'date-fns/locale/fr'
 
 format(new Date('2014-06-09'), 'EEEE, MMMM d', { locale: fr })

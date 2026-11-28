@@ -9,7 +9,7 @@ last_verified_at: 2026-11-29
 last_verified_with: "Vitest 5.1.2."
 tier: t2
 fragments:
-  - "vitest --type"
+  - "--typecheck"
   - "expect().toBe()"
   - "expect().toEqual"
   - ".not.toBe()"

@@ -35,7 +35,7 @@ expect(() => parse('')).toThrow()
 expect(() => parse('')).toThrow('empty')
 expect(() => parse('')).toThrow(/^empty input$/)
 ```
-<!-- {: data-highlight="toThrow("} -->
+<!-- {: data-highlight="'empty'; /^empty input$/"} -->
 
 **Checks the error message.** A string matches a substring; a regex tests the pattern. See [toThrow](https://vitest.dev/api/expect#tothrow).
 

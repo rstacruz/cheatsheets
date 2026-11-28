@@ -51,6 +51,15 @@ spring.config.import=\
 ### Trace a resolved value
 <!-- {: .-snippet} -->
 
+#### Expose
+
+```properties
+management.endpoints.web.exposure.include=env
+```
+<!-- {: data-highlight="web.exposure.include"} -->
+
+#### Query
+
 ```sh
 curl -s localhost:8080/actuator/env
 ```

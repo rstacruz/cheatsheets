@@ -59,13 +59,15 @@ mvc.perform(get("/users/1"))
 <!-- {: .-snippet} -->
 
 ```java
+@Testcontainers
 @SpringBootTest
 class IntegrationTests {
+  @Container
   @ServiceConnection
   static PostgreSQLContainer<?> postgres =
       new PostgreSQLContainer<>("postgres:17");
 }
 ```
-<!-- {: data-highlight="@ServiceConnection"} -->
+<!-- {: data-highlight="@Testcontainers; @ServiceConnection"} -->
 
-**Wires container settings.** Boot configures the datasource from the running container. See [Testcontainers](https://docs.spring.io/spring-boot/reference/testing/testcontainers.html).
+**Wires container settings.** JUnit starts the container and Boot configures the datasource from it. See [Testcontainers](https://docs.spring.io/spring-boot/reference/testing/testcontainers.html).

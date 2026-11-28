@@ -40,6 +40,16 @@ management.endpoints.web.exposure.include=\
 ### Inspect bound config
 <!-- {: .-snippet} -->
 
+#### Expose
+
+```properties
+management.endpoints.web.exposure.include=\
+  configprops
+```
+<!-- {: data-highlight="configprops"} -->
+
+#### Query
+
 ```sh
 curl -s localhost:8080/actuator/configprops
 ```
@@ -51,9 +61,10 @@ curl -s localhost:8080/actuator/configprops
 <!-- {: .-snippet} -->
 
 ```properties
+management.info.env.enabled=true
 info.app.name=demo
 info.app.version=1.0.0
 ```
-<!-- {: data-highlight="info.app.name"} -->
+<!-- {: data-highlight="management.info.env.enabled"} -->
 
-**Populates the info endpoint.** Add the `info` endpoint to exposure to see these values. See [Endpoints](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html).
+**Populates the info endpoint.** Enable the env contributor and expose `info` to see these values. See [Endpoints](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html).

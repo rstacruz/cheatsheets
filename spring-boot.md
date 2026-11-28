@@ -10,7 +10,7 @@ last_verified_with: "Spring Boot 4.2.0, Java 21, Maven 3.9.9."
 tier: t2
 fragments:
   - "@SpringBootApp"
-  - "spring-boot-st"
+  - "starter-webmvc"
   - "spring-boot:run"
   - "application.pro"
   - "profiles.active"
@@ -54,11 +54,11 @@ links:
 <dependencies>
   <dependency>
     <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-web</artifactId>
+    <artifactId>spring-boot-starter-webmvc</artifactId>
   </dependency>
 </dependencies>
 ```
-<!-- {: data-highlight="spring-boot-starter-parent"} -->
+<!-- {: data-highlight="spring-boot-starter-webmvc"} -->
 
 Spring Boot 4.2 needs Java 17 or newer. Generate the full build with [Spring Initializr](https://start.spring.io/).
 
@@ -73,7 +73,7 @@ plugins {
   id 'io.spring.dependency-management' version '1.1.7'
 }
 dependencies {
-  implementation 'org.springframework.boot:spring-boot-starter-web'
+  implementation 'org.springframework.boot:spring-boot-starter-webmvc'
 }
 ```
 <!-- {: data-highlight="org.springframework.boot"} -->
@@ -170,10 +170,10 @@ See: [Type-safe configuration](https://docs.spring.io/spring-boot/reference/feat
 ### Override values
 
 ```sh
-SPRING_APP_NAME=demo-prod \
+SPRING_APPLICATION_NAME=demo-prod \
   java -jar app.jar --server.port=9000
 ```
-<!-- {: data-highlight="SPRING_APP_NAME"} -->
+<!-- {: data-highlight="SPRING_APPLICATION_NAME"} -->
 
 Command-line arguments win over environment variables, which win over config files.
 

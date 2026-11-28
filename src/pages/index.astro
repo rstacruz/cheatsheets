@@ -95,7 +95,7 @@ const headingStyles = {
     </script>
   </Fragment>
   <TopNav noEdit />
-  <div class={homeStyles.body}>
+  <div class={styles.body}>
     <div class={headingStyles.root}>
       <h1 class={headingStyles.h1}>{t.title}</h1>
       <p class={headingStyles.tagline} set:html={t.tagline} />
@@ -106,7 +106,7 @@ const headingStyles = {
       <div class="mt-16"></div>
     </div>
 
-    <div class={homeStyles.pagesList} role="main">
+    <div class={styles.pagesList} role="main">
       {/* Featured pages */}
       <FeaturedPages pages={featuredPages} />
 
@@ -151,7 +151,7 @@ const headingStyles = {
               </span>
             </a>
           </h2>
-          <div class={homeStyles.snippetList}>
+          <div class={styles.snippetList}>
             {snippetPages.map((page) => (
               <SnippetLink page={page} />
             ))}
@@ -159,10 +159,10 @@ const headingStyles = {
         </>
       )}
 
-      <div class={homeStyles.missingMessage}>
-        <h3 class={homeStyles.missingTitle}>{t.seeSomethingMissing}</h3>
-        <p class={homeStyles.missingBody}>
-          <a class={homeStyles.pushButton} href={urls.newCheatsheetUrl}>
+      <div class={styles.missingMessage}>
+        <h3 class={styles.missingTitle}>{t.seeSomethingMissing}</h3>
+        <p class={styles.missingBody}>
+          <a class={styles.pushButton} href={urls.newCheatsheetUrl}>
             {t.requestCheatsheet}
           </a>
         </p>

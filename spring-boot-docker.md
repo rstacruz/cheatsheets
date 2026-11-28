@@ -1,0 +1,61 @@
+---
+title: How to containerize a Spring Boot app
+link_title: Spring Boot Docker
+subtitle: Images, Dockerfiles, and Compose
+logo: { src: /assets/logos/spring-boot.svg }
+category: Others
+layout: snippet
+created_at: 2026-11-29
+updated: 2026-11-29
+last_verified_with: "Spring Boot 4.2.0."
+links:
+  - title: Container images
+    url: https://docs.spring.io/spring-boot/reference/packaging/container-images/index.html
+---
+
+## Containers
+<!-- {: .-snippets} -->
+
+### Build an image
+<!-- {: .-snippet} -->
+
+```sh
+mvn spring-boot:build-image
+```
+<!-- {: data-highlight="spring-boot:build-image"} -->
+
+**Builds without a Dockerfile.** Cloud Native Buildpacks create the image; Docker must be running. See [Build OCI images](https://docs.spring.io/spring-boot/maven-plugin/build-image.html).
+
+### Run the image
+<!-- {: .-snippet} -->
+
+```sh
+docker run -p 8080:8080 demo:0.0.1
+```
+<!-- {: data-highlight="docker run"} -->
+
+**Publishes the app port.** The image name defaults to the Maven coordinates. See [Container images](https://docs.spring.io/spring-boot/reference/packaging/container-images/index.html).
+
+### Write a Dockerfile
+<!-- {: .-snippet} -->
+
+```dockerfile
+FROM eclipse-temurin:21-jre
+COPY target/app.jar app.jar
+ENTRYPOINT ["java", "-jar", "/app.jar"]
+```
+<!-- {: data-highlight="eclipse-temurin:21-jre"} -->
+
+**Copies the executable jar.** Use a layered jar for faster rebuilds. See [Dockerfiles](https://docs.spring.io/spring-boot/reference/packaging/container-images/dockerfiles.html).
+
+### Start services with Compose
+<!-- {: .-snippet} -->
+
+```xml
+<artifactId>
+  spring-boot-docker-compose
+</artifactId>
+```
+<!-- {: data-highlight="spring-boot-docker-compose"} -->
+
+**Starts services automatically.** With this module on the classpath, Boot finds `compose.yaml` before startup. See [Docker Compose](https://docs.spring.io/spring-boot/how-to/docker-compose.html).

@@ -1,0 +1,71 @@
+---
+title: How to test a Spring Boot app
+link_title: Spring Boot testing
+subtitle: Slices, mocks, containers
+logo: { src: /assets/logos/spring-boot.svg }
+category: Others
+layout: snippet
+created_at: 2026-11-29
+updated: 2026-11-29
+last_verified_with: "Spring Boot 4.2.0."
+links:
+  - title: Testing reference
+    url: https://docs.spring.io/spring-boot/reference/testing/index.html
+---
+
+## Testing
+<!-- {: .-snippets} -->
+
+### Start the full context
+<!-- {: .-snippet} -->
+
+```java
+@SpringBootTest
+class AppTest {
+  @Autowired UserService service;
+}
+```
+<!-- {: data-highlight="@SpringBootTest"} -->
+
+**Loads the application.** Use `properties` on the annotation to override config for the test. See [Testing Spring Boot applications](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html).
+
+### Test one controller
+<!-- {: .-snippet} -->
+
+```java
+@WebMvcTest(UserController.class)
+class UserControllerTest {
+  @Autowired MockMvc mvc;
+
+  @MockitoBean UserService service;
+}
+```
+<!-- {: data-highlight="@WebMvcTest; @MockitoBean"} -->
+
+**Loads MVC only.** Add `spring-boot-webmvc-test` for the slice; `@MockitoBean` supplies stand-ins. See [Test modules](https://docs.spring.io/spring-boot/reference/testing/test-modules.html).
+
+### Assert a response
+<!-- {: .-snippet} -->
+
+```java
+mvc.perform(get("/users/1"))
+  .andExpect(status().isOk());
+```
+<!-- {: data-highlight="mvc.perform("} -->
+
+**Checks status and body.** MockMvc runs requests against the slice without a server. See [Testing Spring Boot applications](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html).
+
+### Start a Testcontainer
+<!-- {: .-snippet} -->
+
+```java
+@SpringBootTest
+class IntegrationTests {
+  @ServiceConnection
+  static PostgreSQLContainer<?> postgres =
+      new PostgreSQLContainer<>("postgres:17");
+}
+```
+<!-- {: data-highlight="@ServiceConnection"} -->
+
+**Wires container settings.** Boot configures the datasource from the running container. See [Testcontainers](https://docs.spring.io/spring-boot/reference/testing/testcontainers.html).

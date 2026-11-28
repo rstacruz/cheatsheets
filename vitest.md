@@ -229,6 +229,9 @@ expect(() => parse('')).toThrow('empty')
 
 See: [expect](https://vitest.dev/api/expect)
 
+[Vitest expect cheatsheet](./vitest-expect)
+<!-- {: .-crosslink} -->
+
 ### Modifiers
 
 ```js
@@ -526,9 +529,6 @@ See: [CLI options](https://vitest.dev/guide/cli#options)
 ## Also see
 
 [How to mock timers in Vitest cheatsheet](./vitest-mock-timers)
-<!-- {: .-crosslink} -->
-
-[Vitest expect cheatsheet](./vitest-expect)
 <!-- {: .-crosslink} -->
 
 [Jest cheatsheet](./jest)

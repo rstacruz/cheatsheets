@@ -192,6 +192,7 @@ Frees space by deleting runtimes no installed app needs.
 See: [flatpak uninstall](https://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-uninstall)
 
 ## Inspect
+<!-- {: .-three-column} -->
 
 ### List installed apps
 
@@ -238,11 +239,13 @@ Ends a running sandbox by app ID or instance ID.
 See: [flatpak kill](https://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-kill)
 
 ## Permissions
+<!-- {: .-three-column} -->
 
 ### Show an app's permissions
 
 ```bash
-flatpak info --show-permissions org.gimp.GIMP
+flatpak info --show-permissions \
+  org.gimp.GIMP
 ```
 <!-- {: data-highlight="--show-permissions"} -->
 
@@ -265,7 +268,8 @@ See: [Filesystem access](https://docs.flatpak.org/en/latest/sandbox-permissions.
 ### Revoke a socket
 
 ```bash
-flatpak override --user --nosocket=wayland org.gimp.GIMP
+flatpak override --user \
+  --nosocket=wayland org.gimp.GIMP
 ```
 <!-- {: data-highlight="--nosocket=wayland"} -->
 
@@ -276,7 +280,8 @@ See: [Standard permissions](https://docs.flatpak.org/en/latest/sandbox-permissio
 ### Reset overrides
 
 ```bash
-flatpak override --user --reset org.gimp.GIMP
+flatpak override --user --reset \
+  org.gimp.GIMP
 ```
 <!-- {: data-highlight="--reset"} -->
 
@@ -299,40 +304,34 @@ See: [flatpak permission-show](https://docs.flatpak.org/en/latest/flatpak-comman
 
 ### What differs
 
-| | Flatpak | System packages |
-| --- | --- | --- |
-| Updates | From the app's remote | From your distribution |
-| Libraries | Bundled runtimes | Shared system libraries |
-| Isolation | Sandboxed apps | Full system access |
-| Scope | Per user or system | Usually system-wide |
-<!-- {: .-headers} -->
-
-Flatpak updates independently of the distro but may duplicate libraries already on disk. Snap is a similar sandboxed format; see [Snapcraft docs](https://snapcraft.io/docs).
+Flatpak apps are sandboxed and bundle their runtimes, updating from a remote. System packages share the distro's libraries and update with the OS.
 
 See: [Flatpak basics](https://docs.flatpak.org/en/latest/using-flatpak.html)
 
-### Same app, two ways
+### Install scope
 
 ```bash
-# Install GIMP from Flathub
-flatpak install flathub org.gimp.GIMP
+# Install for the current user
+flatpak install --user flathub org.gimp.GIMP
 ```
 
 ```bash
-# Install GIMP from Debian/Ubuntu
-sudo apt install gimp
+# Install for every user
+flatpak install --system flathub org.gimp.GIMP
 ```
 
-Pick the distro package when an app needs deep system integration.
+`--user` needs no root; `--system` applies to every user.
 
-See: [Flatpak on Arch Linux](https://wiki.archlinux.org/title/Flatpak)
+See: [System versus user](https://docs.flatpak.org/en/latest/using-flatpak.html#system-versus-user)
 
 ## Build and bundle
+<!-- {: .-three-column} -->
 
 ### Build from a manifest
 
 ```bash
-flatpak-builder build-dir org.example.App.json
+flatpak-builder build-dir \
+  org.example.App.json
 ```
 <!-- {: data-highlight="flatpak-builder"} -->
 
@@ -354,7 +353,8 @@ See: [flatpak build-export](https://docs.flatpak.org/en/latest/flatpak-command-r
 ### Make a bundle
 
 ```bash
-flatpak build-bundle repo app.flatpak org.example.App
+flatpak build-bundle repo app.flatpak \
+  org.example.App
 ```
 <!-- {: data-highlight="flatpak build-bundle"} -->
 

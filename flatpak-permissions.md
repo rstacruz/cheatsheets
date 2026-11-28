@@ -17,16 +17,6 @@ links:
 ## Permissions
 <!-- {: .-snippets} -->
 
-### Show permissions
-<!-- {: .-snippet} -->
-
-```bash
-flatpak info --show-permissions org.gimp.GIMP
-```
-<!-- {: data-highlight="--show-permissions"} -->
-
-**Shows sandbox access.** Lists sockets, devices, and filesystem paths for one app. See [flatpak info](https://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-info).
-
 ### Grant a folder
 <!-- {: .-snippet} -->
 
@@ -48,3 +38,13 @@ flatpak override --user --nosocket=wayland \
 <!-- {: data-highlight="--nosocket=wayland"} -->
 
 **Blocks a socket.** The app loses access to the Wayland socket. See [Standard permissions](https://docs.flatpak.org/en/latest/sandbox-permissions.html#standard-permissions).
+
+### Show permissions
+<!-- {: .-snippet} -->
+
+```bash
+flatpak info --show-permissions org.gimp.GIMP
+```
+<!-- {: data-highlight="--show-permissions"} -->
+
+**Shows sandbox access.** Lists sockets, devices, and filesystem paths for one app. See [flatpak info](https://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-info).

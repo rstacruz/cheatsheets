@@ -57,8 +57,9 @@ ENTRYPOINT ["java", "-jar", "/app.jar"]
   <artifactId>
     spring-boot-docker-compose
   </artifactId>
+  <optional>true</optional>
 </dependency>
 ```
 <!-- {: data-highlight="spring-boot-docker-compose"} -->
 
-**Starts services automatically.** With this module on the classpath, Boot finds `compose.yaml` before startup. See [Docker Compose](https://docs.spring.io/spring-boot/how-to/docker-compose.html).
+**Starts services automatically.** Mark it optional so it stays a development-time dependency. See [Development-time services](https://docs.spring.io/spring-boot/reference/features/dev-services.html).

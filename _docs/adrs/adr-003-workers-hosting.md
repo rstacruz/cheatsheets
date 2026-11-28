@@ -10,8 +10,10 @@ On-demand rendering is planned for `/search` (see the other ADR 003 on `rico/ast
 
 ## Decision
 
-1. **The Worker uses the adapter entrypoint and serves assets.** `wrangler.jsonc` sets `main` to `@astrojs/cloudflare/entrypoints/server`, `assets.directory` to `./dist/client/` and `assets.binding` to `ASSETS`. The documented package entrypoint is used because `./dist/server/entry.mjs` does not exist when Wrangler validates the config at the start of `pnpm build`. There is no `run_worker_first`.
+1. **The config is prepared for the adapter entrypoint and assets.** `wrangler.jsonc` sets `main` to `@astrojs/cloudflare/entrypoints/server`, `assets.directory` to `./dist/client/` and `assets.binding` to `ASSETS`. The documented package entrypoint is used because `./dist/server/entry.mjs` does not exist when Wrangler validates the config at the start of `pnpm build`. There is no `run_worker_first`.
 2. **Every route stays prerendered.** `astro.config.mjs` adds only `platformProxy: { enabled: true }`, `imageService: 'passthrough'` and `prerenderEnvironment: 'node'`. There is no `output: "server"` and no `prerender = false`; Astro 7 removed `output: "hybrid"`. With all routes prerendered, Astro emits `dist/client/` and leaves `dist/server/` empty.
+
+   Because the build output is fully static, the adapter's generated `dist/client/wrangler.json` is assets-only: it drops root `main` and `assets.binding`. Those fields take effect only when #2537 creates a server-rendered route. This PR therefore deploys assets-only but commits the config and adapter needed for the flip.
 3. **File-based routing rules survive the move.** `public/_redirects` and `public/_headers` stay in the asset directory. A broad 3-hour `Cache-Control` rule is detached and re-set for immutable `/_astro/*` assets.
 4. **Workers Builds replaces Pages Git integration.** Builds run on `master` with `pnpm build`, `npx wrangler deploy` and `npx wrangler preview`. The config, adapter and Wrangler v4 devDependency are committed before connecting so autoconfiguration cannot add different routing.
 5. **The hostname moves in the dashboard, after preview parity.** The account owner verifies the Preview URL, removes `devhints.io` from Pages, adds it to the Worker, soaks for 24–48 hours, then deletes Pages. Rollback reverses the domain binding; no irreversible change is made by the code PR.
@@ -21,7 +23,7 @@ On-demand rendering is planned for `/search` (see the other ADR 003 on `rico/ast
 
 - Static pages keep their URLs, custom 404 and cache TTLs; 301s and 404s keep the 3-hour TTL but gain `public` and `must-revalidate`.
 - Wrangler and the adapter are dev-only dependencies; no client bundle changes.
-- The adapter auto-provisions a `SESSION` KV binding in its generated deploy config; no route uses it yet.
+- The generated deploy config is assets-only today: it drops root `main` and `ASSETS` and auto-provisions a `SESSION` KV binding that no route uses. #2537's server route activates the committed entrypoint and binding.
 - Two projects own the hostname during the cutover, so deletion order matters.
 - Each Worker version has its own asset manifest; hashed assets can briefly 404 during rollout. Accepted for this static site.
 

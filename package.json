@@ -25,6 +25,7 @@
     "test:playwright": "playwright test"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.4.9",
     "@astrojs/partytown": "^2.1.9",
     "@astrojs/ts-plugin": "^1.10.12",
     "@fontsource-variable/geist": "^5.3.0",

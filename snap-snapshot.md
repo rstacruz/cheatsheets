@@ -1,0 +1,59 @@
+---
+title: How to back up snap data
+link_title: Back up snap data
+subtitle: Save and restore a snapshot
+logo: { src: /assets/logos/snapcraft.svg }
+category: Package managers
+layout: snippet
+last_verified_with: "snapd 2.78 (Ubuntu 24.04)."
+created_at: 2026-11-29
+updated: 2026-11-29
+links:
+  - title: Create data snapshots
+    url: https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/
+  - title: Snap cheatsheet
+    url: /snap
+---
+
+## Back up snap data
+<!-- {: .-snippets} -->
+
+### Save every snap
+<!-- {: .-snippet} -->
+
+```sh
+sudo snap save
+```
+<!-- {: data-highlight="snap save"} -->
+
+**Saves all snap data.** Stop each snap's services first for a consistent copy. See [Generating a snapshot](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#generating-a-snapshot).
+
+### Save one snap
+<!-- {: .-snippet} -->
+
+```sh
+sudo snap save vlc
+```
+<!-- {: data-highlight="snap save vlc"} -->
+
+**Saves a single snap.** The `Set` column in `snap saved` gives the snapshot ID. See [Generating a snapshot](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#generating-a-snapshot).
+
+### Restore a set
+<!-- {: .-snippet} -->
+
+```sh
+sudo snap restore 30
+```
+<!-- {: data-highlight="snap restore"} -->
+
+**Restores saved data.** This overwrites current configuration and revision data. See [Restore snapshots](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#restore-snapshots).
+
+### Export a snapshot
+<!-- {: .-snippet} -->
+
+```sh
+sudo snap export-snapshot 30 snap.zip
+```
+<!-- {: data-highlight="snap export-snapshot"} -->
+
+**Writes a portable archive.** Import it elsewhere with `snap import-snapshot`. See [Exporting and importing a snapshot](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#exporting-and-importing-a-snapshot).

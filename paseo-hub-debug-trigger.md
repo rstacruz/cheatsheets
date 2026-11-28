@@ -25,7 +25,7 @@ links:
 Activity → recent trigger runs
 Integrations → Known unrouted events
 ```
-<!-- {: data-highlight="Known unrouted events"} -->
+<!-- {: data-highlight="Activity; Known unrouted events"} -->
 
 **Start with Hub's two views.** An accepted event can appear without starting a run. See [Where to look](https://paseo.sh/docs/hub/activity).
 

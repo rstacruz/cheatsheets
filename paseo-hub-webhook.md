@@ -48,7 +48,7 @@ curl -X POST "$WEBHOOK_URL" \
   -H "Idempotency-Key: alert-123" \
   -d '{"alert":"Disk usage over 95%"}'
 ```
-<!-- {: data-highlight="Idempotency-Key"} -->
+<!-- {: data-highlight="curl -X POST"} -->
 
 **Retries reuse the run.** A `202` response queues the agent with the body framed as untrusted data. See [Send a webhook request](https://paseo.sh/docs/hub/triggers/webhooks).
 

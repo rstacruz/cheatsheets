@@ -18,16 +18,6 @@ links:
 ## Connecting a daemon
 <!-- {: .-snippets} -->
 
-### Log in to Hub
-<!-- {: .-snippet} -->
-
-```sh
-paseo hub login https://hub.example.com
-```
-<!-- {: data-highlight="paseo hub login"} -->
-
-**Opens browser approval.** The CLI stores an organization-scoped login under `PASEO_HOME`. See [Connect a daemon](https://paseo.sh/docs/hub/daemons).
-
 ### Enroll this machine
 <!-- {: .-snippet} -->
 
@@ -38,6 +28,16 @@ paseo hub status
 <!-- {: data-highlight="paseo hub connect"} -->
 
 **Exchanges a single-use token.** The daemon gets its own credential, never your CLI login. See [Connect a daemon](https://paseo.sh/docs/hub/daemons).
+
+### Log in to Hub
+<!-- {: .-snippet} -->
+
+```sh
+paseo hub login https://hub.example.com
+```
+<!-- {: data-highlight="paseo hub login"} -->
+
+**Opens browser approval.** The CLI stores an organization-scoped login under `PASEO_HOME`. See [Connect a daemon](https://paseo.sh/docs/hub/daemons).
 
 ### Allow agent runs
 <!-- {: .-snippet} -->

@@ -76,6 +76,6 @@ run:
   max_runtime: 1h
   idle_timeout: 10m
 ```
-<!-- {: data-highlight="max_runtime"} -->
+<!-- {: data-highlight="max_runtime; idle_timeout"} -->
 
 **Skips newly due ticks.** Hub waits for the active run to finish before scheduling the next one. See [Timing and recovery](https://paseo.sh/docs/hub/triggers/schedules).

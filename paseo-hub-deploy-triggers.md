@@ -18,15 +18,15 @@ links:
 ## Deploying triggers
 <!-- {: .-snippets} -->
 
-### Generate a starter
+### Install the triggers
 <!-- {: .-snippet} -->
 
 ```sh
-paseo hub init
+paseo hub deploy
 ```
-<!-- {: data-highlight="paseo hub init"} -->
+<!-- {: data-highlight="paseo hub deploy"} -->
 
-**Writes a validated starter.** Setup asks for a provider, user ID, and deployment choice. See [Generated starter trigger](https://paseo.sh/docs/hub/configuration).
+**Installs by YAML name.** Every file validates before the first install; redeploying preserves webhook URLs. See [Deploy from the CLI](https://paseo.sh/docs/hub/configuration).
 
 ### Validate before installing
 <!-- {: .-snippet} -->
@@ -38,15 +38,15 @@ paseo hub deploy --dry-run
 
 **Checks every trigger file.** Hub validates YAML and agent settings without writing revisions. See [Deploy from the CLI](https://paseo.sh/docs/hub/configuration).
 
-### Install the triggers
+### Generate a starter
 <!-- {: .-snippet} -->
 
 ```sh
-paseo hub deploy
+paseo hub init
 ```
-<!-- {: data-highlight="paseo hub deploy"} -->
+<!-- {: data-highlight="paseo hub init"} -->
 
-**Installs by YAML name.** Every file validates before the first install; redeploying preserves webhook URLs. See [Deploy from the CLI](https://paseo.sh/docs/hub/configuration).
+**Writes a validated starter.** Setup asks for a provider, user ID, and deployment choice. See [Generated starter trigger](https://paseo.sh/docs/hub/configuration).
 
 ### Use an explicit origin
 <!-- {: .-snippet} -->

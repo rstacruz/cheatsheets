@@ -551,23 +551,23 @@ See [Special parameters](https://www.gnu.org/software/bash/manual/html_node/Spec
 
 ### Conditions
 
-| Condition                | Description           |
-| ------------------------ | --------------------- |
-| `[[ -z STRING ]]`        | Empty string          |
-| `[[ -n STRING ]]`        | Not empty string      |
-| `[[ STRING == STRING ]]` | Equal (glob pattern)  |
-| `[[ STRING != STRING ]]` | Not equal (glob)      |
-| ---                      | ---                   |
-| `[[ NUM -eq NUM ]]`      | Equal                 |
-| `[[ NUM -ne NUM ]]`      | Not equal             |
-| `[[ NUM -lt NUM ]]`      | Less than             |
-| `[[ NUM -le NUM ]]`      | Less than or equal    |
-| `[[ NUM -gt NUM ]]`      | Greater than          |
-| `[[ NUM -ge NUM ]]`      | Greater than or equal |
-| ---                      | ---                   |
-| `[[ STRING =~ STRING ]]` | Regexp match          |
-| ---                      | ---                   |
-| `(( NUM < NUM ))`        | Arithmetic comparison |
+| Condition           | Description           |
+| ------------------- | --------------------- |
+| `[[ -z STR ]]`      | Empty string          |
+| `[[ -n STR ]]`      | Not empty string      |
+| `[[ STR == STR ]]`  | Equal (glob pattern)  |
+| `[[ STR != STR ]]`  | Not equal (glob)      |
+| ---                 | ---                   |
+| `[[ NUM -eq NUM ]]` | Equal                 |
+| `[[ NUM -ne NUM ]]` | Not equal             |
+| `[[ NUM -lt NUM ]]` | Less than             |
+| `[[ NUM -le NUM ]]` | Less than or equal    |
+| `[[ NUM -gt NUM ]]` | Greater than          |
+| `[[ NUM -ge NUM ]]` | Greater than or equal |
+| ---                 | ---                   |
+| `[[ STR =~ STR ]]`  | Regexp match          |
+| ---                 | ---                   |
+| `(( NUM < NUM ))`   | Arithmetic comparison |
 
 `[[` is a shell keyword returning `0` (true) or `1` (false); any command with that exit-status logic works too.
 
@@ -588,20 +588,20 @@ See: [Bash conditional expressions](https://www.gnu.org/software/bash/manual/htm
 
 ### File conditions
 
-| Condition               | Description             |
-| ----------------------- | ----------------------- |
-| `[[ -e FILE ]]`         | Exists                  |
-| `[[ -r FILE ]]`         | Readable                |
-| `[[ -h FILE ]]`         | Symlink                 |
-| `[[ -d FILE ]]`         | Directory               |
-| `[[ -w FILE ]]`         | Writable                |
-| `[[ -s FILE ]]`         | Size is > 0 bytes       |
-| `[[ -f FILE ]]`         | File                    |
-| `[[ -x FILE ]]`         | Executable              |
-| ---                     | ---                     |
-| `[[ FILE1 -nt FILE2 ]]` | 1 is more recent than 2 |
-| `[[ FILE1 -ot FILE2 ]]` | 2 is more recent than 1 |
-| `[[ FILE1 -ef FILE2 ]]` | Same file (inode)       |
+| Condition            | Description       |
+| -------------------- | ----------------- |
+| `[[ -e FILE ]]`      | Exists            |
+| `[[ -r FILE ]]`      | Readable          |
+| `[[ -h FILE ]]`      | Symlink           |
+| `[[ -d FILE ]]`      | Directory         |
+| `[[ -w FILE ]]`      | Writable          |
+| `[[ -s FILE ]]`      | Size is > 0 bytes |
+| `[[ -f FILE ]]`      | File              |
+| `[[ -x FILE ]]`      | Executable        |
+| ---                  | ---               |
+| `[[ FIL1 -nt FIL2 ]]` | 1 is newer than 2 |
+| `[[ FIL1 -ot FIL2 ]]` | 2 is newer than 1 |
+| `[[ FIL1 -ef FIL2 ]]` | Same file (inode) |
 
 See: [Bash conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html)
 

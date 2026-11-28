@@ -36,7 +36,17 @@ sudo snap save vlc
 ```
 <!-- {: data-highlight="snap save vlc"} -->
 
-**Saves a single snap.** The `Set` column in `snap saved` gives the snapshot ID. See [Generating a snapshot](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#generating-a-snapshot).
+**Saves a single snap.** Only the named snap's data is included in the new set. See [Generating a snapshot](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#generating-a-snapshot).
+
+### List saved sets
+<!-- {: .-snippet} -->
+
+```sh
+snap saved
+```
+<!-- {: data-highlight="snap saved"} -->
+
+**Finds a snapshot ID.** The `Set` column holds the ID used by `snap restore`. See [Generating a snapshot](https://snapcraft.io/docs/how-to-guides/manage-snaps/create-data-snapshots/#generating-a-snapshot).
 
 ### Restore a set
 <!-- {: .-snippet} -->

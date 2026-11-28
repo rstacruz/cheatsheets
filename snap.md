@@ -92,7 +92,7 @@ sudo snap remove vlc --purge
 ```
 <!-- {: data-highlight="snap remove"} -->
 
-Removes all revisions and saves a data snapshot unless `--purge` is set.
+Removes all revisions and saves a data snapshot for 31 days; `--purge` also deletes that data.
 
 See: [Remove a snap](https://snapcraft.io/docs/tutorials/get-started/#remove-a-snap)
 
@@ -122,13 +122,13 @@ Shows the publisher, exposed commands, and available channels.
 
 See: [Learn about a snap](https://snapcraft.io/docs/tutorials/get-started/#learn-about-a-snap)
 
-### Show recent changes
+### List and watch changes
 
 ```sh
 snap changes
 snap watch 42
 ```
-<!-- {: data-highlight="snap changes"} -->
+<!-- {: data-highlight="snap changes; snap watch"} -->
 
 `watch` waits for a change ID; `changes` lists recent operations.
 
@@ -348,7 +348,7 @@ See: [refresh.timer](https://snapcraft.io/docs/how-to-guides/manage-snaps/manage
 snap watch --last=refresh
 snap abort --last=install
 ```
-<!-- {: data-highlight="snap watch; snap abort"} -->
+<!-- {: data-highlight="--last"} -->
 
 `--last` selects the most recent change of a given type; `abort` stops a pending one.
 

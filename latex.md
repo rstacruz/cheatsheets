@@ -70,7 +70,7 @@ pdflatex main
 
 Skip `biber` unless the document uses `biblatex`; repeat the final `pdflatex` pass to resolve references.
 
-See: [Compiling your LaTeX document](https://www.overleaf.com/learn/latex/Compiling_your_LaTeX_document)
+See: [Choosing a compiler](https://www.overleaf.com/learn/latex/Choosing_a_LaTeX_Compiler)
 
 ### Title and sections
 
@@ -165,7 +165,7 @@ See: [Lists](https://www.overleaf.com/learn/latex/Lists)
 
 Reserved characters need a backslash; `~` joins two words across lines.
 
-See: [Special characters](https://www.overleaf.com/learn/latex/Special_Characters)
+See: [Special characters](https://docs.overleaf.com/writing-and-editing/special-characters.md)
 
 ### Verbatim text
 
@@ -200,7 +200,6 @@ Euler's identity is $e^{i\pi} + 1 = 0$.
   \int_0^1 x^2 \, dx = \frac{1}{3}
 \]
 ```
-<!-- {: data-highlight="\["} -->
 
 Use `$...$` inline and `\[...\]` for display math; `$$...$$` is discouraged.
 
@@ -209,7 +208,7 @@ See: [Mathematical expressions](https://www.overleaf.com/learn/latex/Mathematica
 ### Fractions and roots
 
 ```latex
-\frac{a+b}{c} \quad x^2 \quad \sqrt[n]{x}
+\[\frac{a+b}{c} \quad x^2 \quad \sqrt[n]{x}\]
 ```
 <!-- {: data-highlight="\frac; \sqrt"} -->
 
@@ -389,11 +388,11 @@ See: [Bibliography management with biblatex](https://www.overleaf.com/learn/late
 See Figure~\ref{fig:results} on page~\pageref{fig:results}.
 \end{document}
 ```
-<!-- {: data-highlight="\pageref"} -->
+<!-- {: data-highlight="hyperref; \tableofcontents"} -->
 
 Load `hyperref` last among common packages; `\pageref` prints the referenced page.
 
-See: [Cross referencing](https://www.overleaf.com/learn/latex/Cross_reference_numbers)
+See: [Cross referencing](https://www.overleaf.com/learn/latex/Cross_referencing_sections%2C_equations_and_floats)
 
 ## Reuse and extend
 
@@ -408,7 +407,7 @@ See: [Cross referencing](https://www.overleaf.com/learn/latex/Cross_reference_nu
 
 `[1]` declares one argument; use `[2][default]` for an optional first argument.
 
-See: [Defining new commands](https://www.overleaf.com/learn/latex/Defining_new_commands_and_environments)
+See: [Defining new commands](https://www.overleaf.com/learn/latex/Commands)
 
 ### Split into files
 
@@ -420,7 +419,7 @@ See: [Defining new commands](https://www.overleaf.com/learn/latex/Defining_new_c
 
 `\input` inserts text in place; `\include` starts a new page and supports `\includeonly`.
 
-See: [Dividing a document into subfiles](https://www.overleaf.com/learn/latex/Dividing_a_document_into_subfiles)
+See: [Large projects](https://www.overleaf.com/learn/latex/Management_in_a_large_project)
 
 ### Beamer slides
 

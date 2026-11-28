@@ -38,7 +38,7 @@ links:
   \label{fig:results}
 \end{figure}
 ```
-<!-- {: data-highlight="\label{fig:results}"} -->
+<!-- {: data-highlight="\caption; \label"} -->
 
 **Numbers a figure.** Put `\label` after `\caption`, then cite it with `\ref{fig:results}`. See [Inserting images](https://www.overleaf.com/learn/latex/Inserting_Images)
 

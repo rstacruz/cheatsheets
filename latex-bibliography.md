@@ -34,7 +34,7 @@ links:
 See \cite{einstein} and \autocite{knuth}.
 \printbibliography
 ```
-<!-- {: data-highlight="\printbibliography"} -->
+<!-- {: data-highlight="\cite; \autocite; \printbibliography"} -->
 
 **Inserts citations and references.** `\autocite` adapts to the chosen style; `\printbibliography` lists cited entries. See [biblatex guide](https://www.overleaf.com/learn/latex/Bibliography_management_with_biblatex)
 

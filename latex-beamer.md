@@ -57,7 +57,7 @@ links:
   \end{itemize}
 \end{frame}
 ```
-<!-- {: data-highlight="\item<1->"} -->
+<!-- {: data-highlight="\item<2->"} -->
 
 **Reveals bullets in steps.** `<2->` shows an item from the second slide onward in that frame. See [Beamer](https://www.overleaf.com/learn/latex/Beamer)
 

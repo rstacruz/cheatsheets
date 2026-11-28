@@ -5,7 +5,7 @@ logo: { src: /assets/logos/html.svg }
 category: HTML
 last_verified_with: "WHATWG HTML Living Standard, MDN Web Docs."
 created_at: 2012-03-16
-updated: 2026-11-24
+updated: 2026-11-28
 tier: t3
 intro: |
   How to write HTML documents: doctype, metadata, landmarks, media, forms, and tables.
@@ -43,6 +43,7 @@ See: [Doctype](https://developer.mozilla.org/en-US/docs/Glossary/Doctype)
 <meta name="viewport"
   content="width=device-width, initial-scale=1">
 ```
+<!-- {: data-highlight='name="viewport"'} -->
 
 Match the device width, and leave out `user-scalable=no`, which blocks zoom. `viewport-fit=cover` extends the page under a notch.
 
@@ -55,6 +56,7 @@ See: [viewport meta](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ```
+<!-- {: data-highlight='rel="icon"'} -->
 
 Browsers pick the best match; the 180×180 PNG is the iOS home screen icon, and the `-precomposed` suffix is gone since iOS 7.
 
@@ -73,6 +75,7 @@ See: [rel="icon"](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/At
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 ```
+<!-- {: data-highlight='name="description"; property="og:title"; name="twitter:card"'} -->
 
 Chat apps and social sites read the Open Graph tags; `twitter:card` picks the large image layout.
 
@@ -85,6 +88,7 @@ See: [The Open Graph protocol](https://ogp.me/)
 <script type="module" src="/app.js"></script>
 <script src="/analytics.js" async></script>
 ```
+<!-- {: data-highlight='defer; type="module"; async'} -->
 
 `defer` keeps execution order after parsing, `type="module"` defers as well and enables imports, and `async` runs whenever the file arrives.
 
@@ -97,6 +101,7 @@ See: [script element](https://developer.mozilla.org/en-US/docs/Web/HTML/Referenc
 <link rel="preload" href="/fonts/inter.woff2" as="font"
   type="font/woff2" crossorigin>
 ```
+<!-- {: data-highlight='rel="preload"'} -->
 
 A font preload needs `crossorigin` even for a same-origin file, or the browser fetches it twice.
 
@@ -120,6 +125,7 @@ See: [rel="preload"](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference
   <footer>...</footer>
 </body>
 ```
+<!-- {: data-highlight="<main>"} -->
 
 Keep one `<main>` per page; a `<header>` or `<footer>` inside `<article>` belongs to that article.
 
@@ -136,6 +142,7 @@ See: [ARIA landmark roles](https://developer.mozilla.org/en-US/docs/Web/Accessib
   <mark>Highlight</mark> and <code>npm test</code>.
 </p>
 ```
+<!-- {: data-highlight="<strong>; <em>"} -->
 
 `<b>` and `<i>` only change appearance; `<strong>` and `<em>` also carry meaning.
 
@@ -151,6 +158,7 @@ See: [Inline text semantics](https://developer.mozilla.org/en-US/docs/Web/HTML/R
   <p>Free over $50.</p>
 </details>
 ```
+<!-- {: data-highlight="<details>"} -->
 
 #### Modal
 
@@ -160,12 +168,14 @@ See: [Inline text semantics](https://developer.mozilla.org/en-US/docs/Web/HTML/R
   <form method="dialog"><button>OK</button></form>
 </dialog>
 ```
+<!-- {: data-highlight="<dialog"} -->
 
 #### Open it
 
 ```js
 document.querySelector("#confirm").showModal()
 ```
+<!-- {: data-highlight="showModal()"} -->
 
 `showModal()` traps focus and adds a backdrop; `show()` opens it without the modal behaviour.
 
@@ -181,6 +191,7 @@ See: [dialog element](https://developer.mozilla.org/en-US/docs/Web/HTML/Referenc
   sizes="(min-width: 40em) 50vw, 100vw"
   width="800" height="533" alt="A cat asleep">
 ```
+<!-- {: data-highlight="srcset; sizes"} -->
 
 Always give `width` and `height` to reserve space, and add `loading="lazy"` below the fold.
 
@@ -194,6 +205,7 @@ See: [Responsive images](https://developer.mozilla.org/en-US/docs/Web/HTML/Guide
   <img src="/hero.jpg" alt="Mountain at dawn">
 </picture>
 ```
+<!-- {: data-highlight="<picture>"} -->
 
 The `<img>` inside is required: it renders when no `<source>` matches.
 
@@ -207,6 +219,7 @@ See: [picture element](https://developer.mozilla.org/en-US/docs/Web/HTML/Referen
   <track kind="captions" src="/clip-en.vtt" srclang="en" default>
 </video>
 ```
+<!-- {: data-highlight="<video"} -->
 
 `playsinline` stops iOS from taking the video full screen; `crossorigin` is only needed to read frames in a canvas.
 
@@ -222,6 +235,7 @@ See: [video element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference
 <a href="https://example.com" target="_blank"
   rel="noreferrer">External</a>
 ```
+<!-- {: data-highlight="<a"} -->
 
 `target="_blank"` already implies `noopener`; add `rel="noreferrer"` to hide the referrer too.
 
@@ -241,6 +255,7 @@ See: [a element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Ele
   <button type="submit">Go</button>
 </form>
 ```
+<!-- {: data-highlight="<input"} -->
 
 A wrapping `<label>` does not need `for`; the `id`/`for` pair covers the rest.
 
@@ -256,6 +271,7 @@ See: [form element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/
 <input type="color" name="brand">
 <input type="file" name="photo" accept="image/*" multiple>
 ```
+<!-- {: data-highlight="type="} -->
 
 #### Common types
 
@@ -281,6 +297,7 @@ See: [input element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference
 <input type="text" pattern="[A-Z]{3}-\d{4}" title="ABC-1234">
 <input type="url" name="site" inputmode="url" required>
 ```
+<!-- {: data-highlight="minlength; pattern; required"} -->
 
 Validation runs on submit; `novalidate` on the form opts out, and `:invalid` styles a failing field.
 
@@ -296,6 +313,7 @@ See: [Constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/G
   <option value="pro" selected>Pro</option>
 </select>
 ```
+<!-- {: data-highlight="<select"} -->
 
 #### Datalist
 
@@ -306,6 +324,7 @@ See: [Constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/G
   <option value="Oslo">
 </datalist>
 ```
+<!-- {: data-highlight="<datalist"} -->
 
 A `<select>` limits the choice; a `<datalist>` only suggests values and still accepts free text.
 
@@ -326,6 +345,7 @@ See: [select element](https://developer.mozilla.org/en-US/docs/Web/HTML/Referenc
   </tbody>
 </table>
 ```
+<!-- {: data-highlight="<table>"} -->
 
 `<caption>` names the table; `scope` binds each header to its row or column.
 
@@ -342,44 +362,9 @@ See: [table element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference
   <td>Next to it</td>
 </tr>
 ```
+<!-- {: data-highlight="colspan; rowspan"} -->
 
 Keep spans small: layout tables and deep nesting confuse screen readers.
 
 See: [td element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/td)
 
-## Legacy
-
-### Obsolete elements
-
-| Element | Use instead |
-| --- | --- |
-| `<marquee>` | CSS animation |
-| `<blink>` | CSS animation |
-| `<center>` | `text-align` |
-| `<font>` | CSS font properties |
-| `<big>` | CSS `font-size` |
-| --- | --- |
-| `<frame>` | `<iframe>` |
-| `<bgsound>` | `<audio>` |
-| `<applet>` | `<object>` |
-| `<keygen>` | `<input>` with WebCrypto |
-| --- | --- |
-| `<acronym>` | `<abbr>` |
-| `<strike>` | `<s>` or `<del>` |
-| `<tt>` | `<code>` |
-
-Browsers still parse most of these so old pages render, but new markup should use the replacement.
-
-See: [Obsolete features](https://html.spec.whatwg.org/multipage/obsolete.html)
-
-### Conditional comments
-
-```html
-<!--[if lt IE 9]>
-<script src="/html5shiv.js"></script>
-<![endif]-->
-```
-
-Downlevel-hidden comments only ran in IE 9 and older; every other browser treats them as comments.
-
-<!-- see: none: conditional comments were an Internet Explorer feature with no current specification -->

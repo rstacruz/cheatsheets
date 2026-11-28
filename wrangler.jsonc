@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "devhints",
+  "name": "devhints-io",
   "compatibility_date": "2026-11-29",
   "assets": {
     "directory": "./dist/",

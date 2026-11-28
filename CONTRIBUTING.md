@@ -53,7 +53,7 @@ Static asset rules live in `public/_headers` and `public/_redirects`;
 The account owner performs these dashboard steps. Keep the old project deployed
 until the new host has soaked for 24–48 hours.
 
-1. Confirm the old project's name and build settings in the dashboard; use that name for the Worker if it conforms to Worker name rules, otherwise update `name` in `wrangler.jsonc`. Create the Worker with no custom domain and `workers.dev` off.
+1. Create the `devhints-io` Worker (the name in `wrangler.jsonc`); leave custom domains unbound and `workers.dev` off. Confirm the old project's name and build settings while in the dashboard.
 2. In **Settings → Build**, connect `rstacruz/cheatsheets` on `master`, root `/`; set build to `pnpm build`, deploy to `npx wrangler deploy`, preview to `npx wrangler preview`; enable preview builds.
 3. Verify a preview URL with `curl -sSI` on `/`, `/es2015`, `/no-such-sheet-xyz`, a `/_astro/*` asset, `/sitemap.xml`, `/search`, `/searchindex.json`, `/bash`, `/javascript`, `/snippets` and `/archive`. Status, `Location` and the custom 404 body must match the live site; `Cache-Control` must match on 200s. On 301s and 404s, Pages sends `max-age=10800` while Workers sends `public, max-age=10800, must-revalidate`: same TTL, broader directives.
 4. Remove `devhints.io` from the old project's custom domains and disable its auto-deploys; then add `devhints.io` to the Worker's custom domains. Apex DNS stays as is.

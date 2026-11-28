@@ -45,7 +45,7 @@ run:
       pull_requests: write
   prompt: Implement the issue and open a PR.
 ```
-<!-- {: data-highlight="github:"} -->
+<!-- {: data-highlight="contents: write; pull_requests: write"} -->
 
 **Mints a short-lived token.** Hub injects `GH_TOKEN` and process-scoped git config. See [GitHub access](https://paseo.sh/docs/hub/github).
 

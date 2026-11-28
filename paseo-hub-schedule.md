@@ -18,7 +18,7 @@ links:
 ## Scheduled triggers
 <!-- {: .-snippets} -->
 
-### Run on a weekly cadence
+### Run on weekdays
 <!-- {: .-snippet} -->
 
 ```yaml
@@ -66,7 +66,7 @@ run:
 ```
 <!-- {: data-highlight="paseo.context"} -->
 
-**Injects schedule details.** The context carries `schedule.trigger_id`, `scheduled_at`, and `timezone`. See [Timing and recovery](https://paseo.sh/docs/hub/triggers/schedules).
+**Injects schedule details.** The context carries `schedule.trigger_id`, `schedule.scheduled_at`, and `schedule.timezone`. See [Timing and recovery](https://paseo.sh/docs/hub/triggers/schedules).
 
 ### Avoid stacked runs
 <!-- {: .-snippet} -->

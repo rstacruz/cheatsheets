@@ -1,2 +1,6 @@
+/*
+  Cache-Control: public, max-age=10800, must-revalidate
+
 /_astro/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable

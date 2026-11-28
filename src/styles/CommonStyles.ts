@@ -44,8 +44,19 @@ export const homeStyles = {
   )
 }
 
-export const headingStyles = {
-  root: cx('SiteHeading__root', 'my-12 text-center'),
-  h1: cx('SiteHeading__h1', typeStyles.manrope, 'text-5xl text-heading'),
-  tagline: cx('SiteHeading__tagline', 'text-xl', 'mt-4')
+export const sectionHeadingStyles = {
+  root: cx(
+    'SectionHeading__root',
+    'col-span-full mt-12 mb-6 flex items-center justify-between text-xl text-heading',
+    typeStyles.manrope
+  ),
+  link: cx(
+    'SectionHeading__link',
+    'inline-flex items-center gap-[8px] rounded-full border border-border-strong px-[14px] py-[6px] no-underline',
+    'text-sm font-normal text-primary transition-colors duration-100 ease-linear',
+    'hover:border-primary-solid hover:bg-primary-solid hover:text-primary-foreground',
+    'focus-visible:border-primary-solid focus-visible:bg-primary-solid focus-visible:text-primary-foreground',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+  ),
+  icon: 'SectionHeading__icon -ml-1 -mr-1 flex items-center'
 }

@@ -71,7 +71,7 @@ export function getNewPages(
   pages: Record<string, SheetPage>,
   options?: LatestOptions
 ): SheetPage[] {
-  return getPagesByDate(pages, 'created_at', options?.maxCount ?? 20, false)
+  return getPagesByDate(pages, 'created_at', options?.maxCount ?? 30, false)
 }
 
 export function getUpdatedPages(

@@ -9,7 +9,7 @@ test('/latest shows new sheets, updated sheets, and recipes', async ({
     page.getByRole('heading', { level: 1, name: 'Latest' })
   ).toBeVisible()
   await expect(
-    page.getByRole('heading', { name: 'New cheatsheets' })
+    page.getByRole('heading', { name: 'Recently added' })
   ).toBeVisible()
   await expect(
     page.getByRole('heading', { name: 'Recently updated' })
@@ -30,10 +30,14 @@ test('/latest shows new sheets, updated sheets, and recipes', async ({
   const newList = page.locator('#new-pages')
   const updatedList = page.locator('#updated-pages')
   const recipes = page.locator('#new-recipes')
+  await expect(page.locator('#new-pages > h2')).toHaveClass(
+    /SectionHeading__root/
+  )
   await expect(page.getByRole('heading', { name: 'New recipes' })).toBeVisible()
-  await expect(
-    recipes.getByRole('link', { name: 'See all recipes' })
-  ).toHaveAttribute('href', '/snippets')
+  await expect(recipes.getByRole('link', { name: 'See all' })).toHaveAttribute(
+    'href',
+    '/snippets'
+  )
 
   const hrefs = (locator: Locator) =>
     locator.evaluateAll((els) => els.map((el) => el.getAttribute('href')))
@@ -44,21 +48,29 @@ test('/latest shows new sheets, updated sheets, and recipes', async ({
   expect(recipeHrefs.length).toBeGreaterThan(0)
   expect(featuredHrefs).toEqual(newHrefs.slice(0, 2))
   for (const href of recipeHrefs) expect(newHrefs).not.toContain(href)
-  await expect(newList.locator('.PageListItem__meta').first()).toContainText(
-    'Added '
+  await expect(newList.locator('.PageListItem__meta').first()).toHaveText(
+    /ago|today/
   )
-  await expect(
-    updatedList.locator('.PageListItem__meta').first()
-  ).toContainText('Updated ')
-  await expect(newList.locator('.PageListItem__link')).toHaveCount(20)
+  await expect(newList.locator('.PageListItem__meta').first()).toHaveClass(
+    /font-mono/
+  )
+  await expect(updatedList.locator('.PageListItem__meta').first()).toHaveText(
+    /ago|today/
+  )
+  await expect(newList.locator('.PageListItem__link')).toHaveCount(30)
 })
 
 test('homepage links to /latest', async ({ page }) => {
   await page.goto('/')
 
-  await expect(
-    page.getByRole('link', { name: 'See all new and updated sheets' })
-  ).toHaveAttribute('href', '/latest')
+  await expect(page.getByRole('link', { name: 'See latest' })).toHaveAttribute(
+    'href',
+    '/latest'
+  )
+  await expect(page.getByRole('link', { name: 'See all' })).toHaveAttribute(
+    'href',
+    '/snippets'
+  )
 
   const homeFeatured = page.locator('.FeaturedPages__root').first()
   const homeOrder = await homeFeatured

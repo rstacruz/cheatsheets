@@ -70,8 +70,10 @@ const styles = {
   ),
   mark: cx('PageListItem__mark flex items-center', markTone),
   markTint: cx(
-    'PageListItem__markTint pointer-events-none absolute top-[40px] z-0 flex items-center',
-    featured ? 'left-[130px] opacity-20' : 'left-[110%] opacity-10',
+    'PageListItem__markTint pointer-events-none absolute z-0 flex items-center',
+    featured
+      ? 'left-[130px] top-[40px] opacity-20'
+      : 'left-1/2 top-[110%] opacity-10',
     '[transform:scale(8)] [filter:blur(256px)]',
     markTone
   ),
@@ -90,7 +92,7 @@ const styles = {
       ? 'text-primary-subtle'
       : 'truncate text-xs text-muted-foreground-subtle'
   ),
-  meta: 'PageListItem__meta text-xs text-muted-foreground-subtle',
+  meta: 'PageListItem__meta absolute right-4 top-4 z-10 font-mono text-xs text-muted-foreground-subtle',
   text: cx('PageListItem__text relative z-10 flex shrink-0 flex-col gap-[8px]')
 }
 ---
@@ -129,10 +131,10 @@ const styles = {
       </span>
     )}
   </span>
+  {props.meta && <span class={styles.meta}>{props.meta}</span>}
   <span class={styles.text}>
     <span class={styles.title}>{title}</span>
     {subtitle && <span class={styles.subtitle}>{subtitle}</span>}
-    {props.meta && <span class={styles.meta}>{props.meta}</span>}
   </span>
 </a>
 

@@ -1,7 +1,7 @@
 ---
 title: Paseo CLI
 subtitle: Multi-agent coding CLI
-logo: { set: icon-park-outline, name: robot }
+logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents
 created_at: 2026-11-21
 updated: 2026-11-28

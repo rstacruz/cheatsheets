@@ -543,7 +543,7 @@ See: [Exit status](https://www.gnu.org/software/bash/manual/html_node/Exit-Statu
 
 **Note**: `$@` and `$*` must be quoted in order to perform as described. Otherwise, they do exactly the same thing (arguments as separate strings).
 
-See [Special parameters](https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html).
+See: [Special parameters](https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html)
 
 ## Conditionals
 

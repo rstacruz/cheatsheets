@@ -184,7 +184,9 @@ describe('twitter card metadata', () => {
     (_label, output) => {
       expect(output.meta['twitter:card']).toBe('summary_large_image')
       expect(output.meta['twitter:title']).toBe(output.title)
-      expect(output.meta['twitter:image']).toBeTruthy()
+      expect(output.meta['twitter:image']).toBe(
+        output.metaProperties['og:image']
+      )
       expect(output.meta['twitter:description']).toBe(output.meta.description)
       expect(output.metaProperties).not.toHaveProperty('twitter:title')
       expect(output.metaProperties).not.toHaveProperty('twitter:image')

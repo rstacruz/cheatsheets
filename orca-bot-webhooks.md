@@ -3,7 +3,7 @@ title: How to inspect Orca bot webhook calls
 link_title: Orca bot webhooks
 subtitle: Read what a hook received
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Agent IDEs
 layout: snippet
 created_at: 2026-11-29
 updated: 2026-11-29

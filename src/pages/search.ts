@@ -49,12 +49,23 @@ function browsePageUrl(url: URL) {
   return new URL(`/search-browse${url.search}`, url)
 }
 
+async function browseResponse(url: URL, fetchAsset: typeof fetch) {
+  const response = await fetchAsset(browsePageUrl(url))
+  const headers = new Headers(response.headers)
+  headers.set('Cache-Control', 'private, no-store')
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  })
+}
+
 export async function GET({ url }: APIContext) {
   const query = url.searchParams.get('q')?.trim() ?? ''
   const fetchAsset = getAssetsFetch() ?? fetch
 
   if (!query || query.length > MAX_QUERY_LENGTH) {
-    return fetchAsset(browsePageUrl(url))
+    return browseResponse(url, fetchAsset)
   }
 
   try {
@@ -71,5 +82,5 @@ export async function GET({ url }: APIContext) {
     }
   } catch {}
 
-  return fetchAsset(browsePageUrl(url))
+  return browseResponse(url, fetchAsset)
 }

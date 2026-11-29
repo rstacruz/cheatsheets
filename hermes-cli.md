@@ -452,4 +452,4 @@ See: [CLI commands](https://hermes-agent.nousresearch.com/docs/reference/cli-com
 
 - [Claude Code](./claude-code)
 - [OpenAI Codex](./codex)
-- [Herdr](./herdr)
+- [Herdr TUI](./herdr-tui)

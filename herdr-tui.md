@@ -1,5 +1,5 @@
 ---
-title: Herdr
+title: Herdr TUI
 subtitle: Terminal workspace manager
 logo: { src: /assets/logos/herdr.svg, mono: true }
 category: Agent IDEs

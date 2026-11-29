@@ -140,10 +140,12 @@ See: [vercel env](https://vercel.com/docs/cli/env)
 
 ```sh
 vercel login
+vercel whoami
+vercel switch my-team
 ```
 <!-- {: data-highlight="vercel login"} -->
 
-Signs in through a browser. Use `vercel whoami` to check the account and `vercel switch` to change teams.
+Signs in through a browser; `whoami` checks the account and `switch` changes teams.
 
 See: [vercel login](https://vercel.com/docs/cli/login)
 

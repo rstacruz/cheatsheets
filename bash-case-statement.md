@@ -5,7 +5,7 @@ subtitle: Match values with glob patterns
 logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
-description: "Use `case` with a matching clause for each value; end each clause with `;;` and the statement with `esac`."
+description: "Use clauses such as `start) echo \"starting\" ;;` in a case statement, and close it with esac."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24
 updated: 2026-11-28

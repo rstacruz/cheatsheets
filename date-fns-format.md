@@ -5,7 +5,7 @@ subtitle: Turn Date values into strings
 logo: { set: icon-park-outline, name: calendar-three }
 category: Date libraries
 layout: snippet
-description: "Call `format(date, 'yyyy-MM-dd')` to turn a Date into a string using `yyyy` for year and `h` for a 12-hour clock."
+description: "Call `format(date, 'yyyy-MM-dd')` or `format(date, 'h:mm a')` to turn a Date into a string."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "date-fns 4.4.0, Node 26.13.1."

@@ -5,7 +5,7 @@ subtitle: Locate and wait for elements
 logo: { set: icon-park-outline, name: code }
 category: JavaScript testing
 layout: snippet
-description: "Pass `By.XPATH` with an expression like `//input[@name='q']` to `find_element()` to locate a node in Selenium."
+description: "Pass `By.XPATH` with an expression like `//input[@name='q']` to Selenium's find_element to locate a node."
 last_verified_with: "Selenium 4.54.0, Playwright 1.65.1."
 created_at: 2026-11-26
 updated: 2026-11-28

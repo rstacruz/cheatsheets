@@ -5,7 +5,7 @@ subtitle: Use 24-bit ANSI colors
 logo: { set: icon-park-outline, name: color-card }
 category: Shell
 layout: snippet
-description: "Run `printf` with `38;2;255;0;0` to print red from RGB values; use `48;2;r;g;b` for backgrounds."
+description: "Use `printf '\\033[38;2;255;0;0mred\\033[0m\\n'` to print red from RGB; `printf '\\033[48;2;0;0;255mblue\\033[0m\\n'` sets a background."
 last_verified_with: "ISO/IEC 8613-6, Bash 5.3.0."
 created_at: 2026-11-28
 updated: 2026-11-28

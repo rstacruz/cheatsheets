@@ -5,7 +5,7 @@ subtitle: Pick colors from the palette
 logo: { set: icon-park-outline, name: color-card }
 category: Shell
 layout: snippet
-description: "Run `printf` with `38;5;196` to print red from palette index 196; use `48;5;n` to set a background color."
+description: "Use `printf '\\033[38;5;196mred\\033[0m\\n'` for palette red; `printf '\\033[48;5;21mblue\\033[0m\\n'` sets a background."
 last_verified_with: "ECMA-48 5th edition, ncurses 6.6."
 created_at: 2026-11-28
 updated: 2026-11-28

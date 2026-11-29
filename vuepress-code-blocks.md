@@ -5,7 +5,7 @@ subtitle: Titles, highlights, and line numbers
 logo: { src: /assets/logos/vue.svg }
 category: JavaScript libraries
 layout: snippet
-description: "Add `title=` after `ts` in a fence info string to show a filename title above the code block in VuePress."
+description: "Add `title=\"config.ts\"` after `ts` in a fence info string to show a filename title above the code block in VuePress."
 last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.142."
 created_at: 2026-11-27
 updated: 2026-11-28

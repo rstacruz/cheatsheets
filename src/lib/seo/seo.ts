@@ -219,6 +219,13 @@ export function getPageURL({ slug }: { slug: string }) {
 
 export function toPlainText(input: string) {
   const html = snarkdown(input)
-  const plainText = html.replace(/<[^>]*>/g, '').replace(/\n/g, ' ')
+  const plainText = html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;|&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\n/g, ' ')
   return plainText
 }

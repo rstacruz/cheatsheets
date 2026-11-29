@@ -4,6 +4,8 @@ import { getDescription, toPlainText } from '../seo/seo'
 import { isSheetSlug } from './baseline'
 
 const MAX_LENGTH = 155
+const BARE_FRAGMENT =
+  /^(?:-{1,2}[a-z][\w-]*|[=!<>~&|+*%]+|\[\[?\s*\]?\]|\d+(?:;\d+)+|[\w.-]+=)$/i
 const CHEATSHEET = /\bcheatsheets?\b/i
 const GENERIC_OPENER =
   /^(?:how\s+to\b|learn\b|this\b|a\s+guide\b|find\s+out\b|discover\b|everything\b|all\s+about\b|the\b|an?\b)/i
@@ -19,6 +21,11 @@ export function findDescriptionIssues(description?: string) {
   const issues: string[] = []
   if (description.length > MAX_LENGTH)
     issues.push(`${description.length} characters (max ${MAX_LENGTH})`)
+  const tokens = [...description.matchAll(/`([^`]+)`/g)].map(
+    (match) => match[1]
+  )
+  if (tokens.some((token) => BARE_FRAGMENT.test(token)))
+    issues.push('bare fragment instead of a complete expression')
   if (CHEATSHEET.test(description)) issues.push('mentions cheatsheet')
   if (GENERIC_OPENER.test(description)) issues.push('generic opener')
   if (!description.endsWith('.')) issues.push('does not end with a period')
@@ -47,6 +54,10 @@ const BAD = [
   [
     `Run \`${'x'.repeat(MAX_LENGTH)}\` to print the value.`,
     '181 characters (max 155)'
+  ],
+  [
+    'Use `-eq` to compare two integers.',
+    'bare fragment instead of a complete expression'
   ]
 ]
 
@@ -81,7 +92,7 @@ test('every snippet has an answer-first description', async () => {
   expect(findings).toEqual([])
 })
 
-test('snippet descriptions reach the meta description and TechArticle', async () => {
+test('snippet descriptions reach the meta description and article schema', async () => {
   const findings: string[] = []
 
   for (const page of await snippetPages()) {
@@ -91,8 +102,8 @@ test('snippet descriptions reach the meta description and TechArticle', async ()
 
     if (getDescription(page) !== plain)
       findings.push(`${page.slug}: meta description differs`)
-    if (article.description !== plain)
-      findings.push(`${page.slug}: TechArticle description differs`)
+    if (!('description' in article) || article.description !== plain)
+      findings.push(`${page.slug}: article description differs`)
   }
 
   expect(findings).toEqual([])

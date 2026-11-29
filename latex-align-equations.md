@@ -4,7 +4,7 @@ link_title: LaTeX align equations
 subtitle: Rows, numbers, and tags
 category: Markup
 layout: snippet
-description: "Use `align` from `amsmath` with `&` to align rows; each numbered row ends with a double backslash."
+description: "Load `\\usepackage{amsmath}` and write rows like `a &= b + c \\\\` inside an align environment to align equations."
 created_at: 2026-11-29
 updated: 2026-11-29
 links:

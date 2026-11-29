@@ -4,27 +4,25 @@ subtitle: Agent development environment
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_at: 2026-11-29
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 last_verified_with: "Orca 1.4.282."
 tier: t1
 fragments:
-  - "orca status"
-  - "orca worktree"
   - "orca repo add"
-  - "orca serve"
-  - "orca automations"
-  - "orca.yaml"
-  - ".worktreeinclude"
-  - "node_modules"
-  - "Annotate AI Diff"
+  - "orca worktree"
+  - "--pr 123"
+  - "--linear-issue"
+  - "orca reference"
   - "Cmd-J"
   - "Cmd-P"
-  - "worker-start"
+  - "Cmd-T"
   - "worker_done"
-  - "orca skills"
-  - "git worktree"
-  - "pairing-address"
+  - "Dispatch"
+  - "Cloud VM"
+  - "Local"
+  - "Mobile"
+  - "Base ref"
 keywords:
   - Orca
   - agent development environment
@@ -189,7 +187,6 @@ The runtime can stay on your laptop or move to a machine that keeps agents alive
 See: [Ways to run Orca](https://orca.dev/docs/ways-to-run)
 
 ## Worktrees
-<!-- {: .-three-column} -->
 
 ### Start from a PR
 
@@ -215,62 +212,6 @@ orca worktree set --worktree active \
 Attaches an issue or review to the current workspace. `orca reference add` takes full GitHub, GitLab, Linear, or Jira URLs.
 
 See: [References](https://orca.dev/docs/cli/reference#references)
-
-### Share dependencies
-
-#### orca.yaml
-
-```yaml
-worktree:
-  sharedDirectories:
-    - node_modules
-    - .cache
-```
-<!-- {: data-highlight="sharedDirectories" } -->
-
-Shares gitignored directories from the primary checkout into new worktrees. Entries must exist and be gitignored; Orca clone-copies them on macOS when possible, otherwise links them.
-
-See: [Shared directories](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)
-
-### Copy local files
-
-#### .worktreeinclude
-
-```text
-.env
-.env.local
-.vscode/settings.json
-```
-<!-- {: data-highlight=".env" } -->
-
-Copies gitignored files into each new worktree so it owns its own copy. Only literal paths work; globs are skipped.
-
-See: [Gitignored files](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)
-
-### Clean up
-
-```sh
-orca worktree rm \
-  --worktree name:fix-login \
-  --delete-branch
-```
-<!-- {: data-highlight="orca worktree rm" } -->
-
-Removes the checkout and, with `--delete-branch`, tries to delete the branch. Orca keeps a branch whose commits it cannot prove merged.
-
-See: [Worktree lifecycle](https://orca.dev/docs/model/worktrees#per-feature-lifecycle)
-
-### Use plain git
-
-- `git status`
-- `git rebase`
-- `git cherry-pick`
-
-<!-- {: .-enum-wide} -->
-
-Orca picks up the changes on the next render.
-
-See: [Using plain git](https://orca.dev/docs/model/worktrees#using-plain-git)
 
 ## Review and ship
 <!-- {: .-three-column} -->
@@ -352,45 +293,6 @@ See: [Commit failures](https://orca.dev/docs/review/commit-push#commit)
 
 See: [Ways to run Orca](https://orca.dev/docs/ways-to-run)
 
-### SSH target
-
-1. Add a host under **Settings → SSH**.
-2. Test the connection.
-3. Pick the host under **Run on** when creating a worktree.
-
-Agents and `git worktree` run on the host; the editor and diff stay local.
-
-See: [SSH worktrees](https://orca.dev/docs/ssh)
-
-### Remote Orca server
-
-```sh
-orca serve --pairing-address 100.64.1.20
-```
-<!-- {: data-highlight="orca serve" } -->
-
-Advertise this app as a server or run `orca serve` headless, then add its pairing URL in **Settings → Remote Orca Servers**. The server owns projects and agents; clients are the UI.
-
-See: [Remote Orca Servers](https://orca.dev/docs/remote-servers)
-
-### Forward a port
-
-- The **Ports** tab scans the workspace's own host.
-- Forward a detected port with one click.
-- Add a forward manually when a port is not detected.
-
-See: [Port forwarding](https://orca.dev/docs/ssh#port-forwarding)
-
-### Cloud VM
-
-- A recipe lives in `orca.yaml` plus lifecycle scripts.
-- It creates, suspends, resumes, and destroys one environment per worktree.
-- Enable **Cloud VM** under Settings → Experimental.
-
-Ask an agent to set up the recipe for the repo.
-
-See: [Cloud VMs](https://orca.dev/docs/ways-to-run#4-cloud-vms-per-workspace-environments)
-
 ### Mobile
 
 - Pair the iOS or Android app.
@@ -400,122 +302,6 @@ See: [Cloud VMs](https://orca.dev/docs/ways-to-run#4-cloud-vms-per-workspace-env
 Mobile is a remote control, not a full editor.
 
 See: [Mobile companion](https://orca.dev/docs/mobile)
-
-## Automate
-<!-- {: .-three-column} -->
-
-### Schedule a prompt
-
-```sh
-orca automations create \
-  --name triage \
-  --trigger weekdays \
-  --prompt "Triage issues" \
-  --provider codex
-```
-<!-- {: data-highlight="orca automations create" } -->
-
-Creates a recurring run; `--time` defaults to 09:00. Add `--disabled` while tuning, then enable it with `orca automations edit <id> --enabled`.
-
-See: [Scheduled automations](https://orca.dev/docs/cli/automations)
-
-### Run it now
-
-```sh
-orca automations list --json
-orca automations run <id> --json
-```
-<!-- {: data-highlight="orca automations run" } -->
-
-Test the prompt and target before waiting for the schedule. `orca automations runs --id <id>` shows run history.
-
-See: [Run on demand](https://orca.dev/docs/cli/automations#run-on-demand)
-
-### Orchestrate workers
-
-```sh
-orca orchestration run-create \
-  --objective "Ship checkout"
-```
-<!-- {: data-highlight="orca orchestration run-create" } -->
-
-Enable orchestration under Settings → Experimental first. Then create tasks and start workers with `worker-start`; a worker must send `worker_done` exactly once with its task and dispatch IDs.
-
-See: [Orchestration](https://orca.dev/docs/cli/orchestration)
-
-### Trigger a bot
-
-- Slack: mention the bot in a channel or DM.
-- GitHub: comment on an issue or pull request.
-- Linear: use `@Orca scout` or the `bot:scout` label.
-- Schedule: attach an automation.
-
-Only people on **Who can ask** can run it; anyone else needs your approval.
-
-See: [Bots quickstart](https://orca.dev/docs/bots)
-
-### Install skills
-
-```sh
-orca skills install --skill orca-cli
-```
-<!-- {: data-highlight="orca skills install" } -->
-
-Installs the version-matched Orca CLI skill into detected agents. Add `--skill orchestration` or use `--all`; `--local` scopes it to the current project.
-
-See: [Skills registry](https://orca.dev/docs/cli/skills)
-
-## CLI
-<!-- {: .-three-column} -->
-
-### Check the runtime
-
-```sh
-command -v orca
-orca status --json
-```
-<!-- {: data-highlight="orca status" } -->
-
-`status` proves the CLI can reach a running Orca runtime. If the app is closed, `orca open --json` starts it first.
-
-See: [Verify the runtime](https://orca.dev/docs/cli/reference#verify-the-runtime)
-
-### Inspect worktrees
-
-```sh
-orca worktree ps --json
-orca worktree current --json
-```
-<!-- {: data-highlight="orca worktree ps" } -->
-
-`ps` gives a compact view across worktrees; `current` resolves the enclosing worktree from the shell's directory.
-
-See: [Worktree commands](https://orca.dev/docs/cli/overview#worktree-commands)
-
-### Drive a terminal
-
-```sh
-orca terminal read --json
-orca terminal send --text "go" --enter
-```
-<!-- {: data-highlight="orca terminal send" } -->
-
-Read before sending when you are unsure what the agent is waiting for. Terminal handles are runtime-scoped, so re-list after a restart.
-
-See: [Terminals](https://orca.dev/docs/cli/reference#terminals)
-
-### Drive the browser
-
-```sh
-orca goto --url \
-  http://localhost:3000
-orca snapshot --json
-```
-<!-- {: data-highlight="orca goto" } -->
-
-Use a snapshot, act, re-snapshot loop. Refs such as `@e3` come from the snapshot and go stale after navigation.
-
-See: [Built-in browser](https://orca.dev/docs/cli/reference#built-in-browser)
 
 ## Also see
 

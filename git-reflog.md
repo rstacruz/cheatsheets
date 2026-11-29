@@ -47,7 +47,7 @@ git branch recovered HEAD@{2}
 ```
 <!-- {: data-highlight="git branch recovered"} -->
 
-**Keeps the commit reachable.** A branch survives the reflog's 90-day expiry. See [git-reflog](https://git-scm.com/docs/git-reflog).
+**Keeps the commit reachable.** A branch stays after the reflog entry expires. See [git-reflog](https://git-scm.com/docs/git-reflog).
 
 ### Move the branch back
 <!-- {: .-snippet} -->

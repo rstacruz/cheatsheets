@@ -45,7 +45,7 @@ git log --merges --oneline -5
 ```bash
 git show --no-patch --format='%h %p' <merge-sha>
 ```
-<!-- {: data-highlight="--no-patch"} -->
+<!-- {: data-highlight="%p"} -->
 
 **Shows both parents.** Parent 1 is usually the target branch; use `-m 2` when that branch is the second parent. See [git-show](https://git-scm.com/docs/git-show).
 

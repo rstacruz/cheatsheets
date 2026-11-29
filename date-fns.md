@@ -134,7 +134,7 @@ See: [format](https://date-fns.org/docs/format)
 | `xxx` | `+00:00` | Offset, with colon              |
 | --- | --- | --- |
 | `O`   | `GMT+0` | GMT offset                        |
-| `z`   | `GMT+0` | Zone name                         |
+| `z`   | `GMT+0` | GMT offset, short                 |
 <!-- {: .-headers} -->
 
 Uppercase `X` tokens print `Z` at UTC; lowercase `x` tokens always print an offset.

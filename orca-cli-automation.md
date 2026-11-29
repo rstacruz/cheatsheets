@@ -3,7 +3,7 @@ title: How to schedule an Orca automation
 link_title: Schedule an Orca automation
 subtitle: Run prompts on a schedule
 logo: { set: icon-park-outline, name: code-brackets }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29

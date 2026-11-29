@@ -3,7 +3,7 @@ title: How to read and send input in an Orca terminal
 link_title: Read and send Orca input
 subtitle: Read, send, and wait
 logo: { set: icon-park-outline, name: code-brackets }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29

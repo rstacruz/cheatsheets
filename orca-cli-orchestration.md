@@ -3,7 +3,7 @@ title: How to run supervised Orca workers
 link_title: Run supervised Orca workers
 subtitle: Coordinate agents with tasks
 logo: { set: icon-park-outline, name: code-brackets }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29

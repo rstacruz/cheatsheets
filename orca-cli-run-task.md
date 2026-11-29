@@ -3,7 +3,7 @@ title: How to run an agent task in an Orca worktree
 link_title: Run an Orca agent task
 subtitle: Start agents in worktrees
 logo: { set: icon-park-outline, name: code-brackets }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29

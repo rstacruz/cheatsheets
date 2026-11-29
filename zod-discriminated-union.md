@@ -4,6 +4,7 @@ link_title: Zod discriminated union
 category: JavaScript libraries
 subtitle: Tagged variant schemas
 layout: snippet
+description: "Use `z.object({ status: z.literal('ok'), data: z.string() })` as a tagged variant; pass it and an error variant to `z.discriminatedUnion`."
 created_at: 2026-11-30
 updated: 2026-11-30
 links:

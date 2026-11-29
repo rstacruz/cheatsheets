@@ -957,7 +957,7 @@ layout: snippet
 
 🤖 Check: `snippet/description-answer-first`.
 
-Open the meta description with the answer: the command, expression, or value the reader needs. Quote the smallest complete expression from the sheet, e.g. `[[ "$a" -eq "$b" ]]` or `git reset --soft HEAD~1`, not a bare operator (`-eq`), flag (`--mixed`), escape parameter (`2J`), or syntax fragment (`[[ ]]`). Write "Run ..." not "Learn how to ..." or a restatement of the title. Backticks are an authoring aid and are stripped from the meta description, so the sentence must read naturally without them. Keep it between 80 and 155 characters and end with a period.
+Open the meta description with the answer: the command, expression, or value the reader needs. Quote the smallest complete expression from the sheet, e.g. `[[ "$a" -eq "$b" ]]` or `git reset --soft HEAD~1`, not a bare operator (`-eq`), flag (`--mixed`), escape parameter (`2J`), or syntax fragment (`[[ ]]`). Write "Run ..." not "Learn how to ..." or a restatement of the title. Backticks are an authoring aid and are stripped from the meta description, so the sentence must read naturally without them. Keep it between 80 and 155 characters and end with a period. The description must not contain `</script>`, which would close the JSON-LD script tag.
 
 ```yaml
 title: How to compare numbers in Bash

@@ -4,6 +4,7 @@ link_title: Deploy a monorepo app
 subtitle: One app, one project
 category: Devops
 layout: snippet
+description: "Run `vercel link --cwd apps/web --project my-web-app` to link one monorepo app to its Vercel project."
 last_verified_with: "Vercel CLI 68.0.0."
 created_at: 2026-11-30
 updated: 2026-11-30

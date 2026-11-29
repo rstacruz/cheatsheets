@@ -4,6 +4,7 @@ link_title: Refine a Zod schema
 category: JavaScript libraries
 subtitle: Custom validation checks
 layout: snippet
+description: "Use `z.number().refine((n) => n % 2 === 0, { error: 'Must be even' })` to add a custom check with its own error message."
 created_at: 2026-11-30
 updated: 2026-11-30
 links:

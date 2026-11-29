@@ -484,6 +484,11 @@ See: [Formatting errors](https://zod.dev/error-formatting)
 ### React Hook Form
 
 ```tsx
+const Profile = z.object({
+  email: z.email(),
+  age: z.number().int().optional()
+})
+
 const form = useForm({
   resolver: zodResolver(Profile),
   defaultValues: { email: '', age: 18 }
@@ -498,9 +503,9 @@ See: [React Hook Form + Zod](https://react-hook-form.com/integrations/zod)
 ### Server route
 
 ```ts
-const Profile = z.object({ email: z.email() })
+const Payload = z.object({ email: z.email() })
 
-const result = Profile.safeParse(await request.json())
+const result = Payload.safeParse(await request.json())
 
 if (!result.success) {
   return Response.json(
@@ -509,7 +514,7 @@ if (!result.success) {
   )
 }
 ```
-<!-- {: data-highlight="Profile.safeParse"} -->
+<!-- {: data-highlight="Payload.safeParse"} -->
 
 Parse untrusted JSON at the boundary, before using it in a handler.
 
@@ -522,3 +527,7 @@ See: [Basics](https://zod.dev/basics)
 - [Infer a Zod type cheatsheet](./zod-schema-to-type)
 - [Safely parse with Zod cheatsheet](./zod-safe-parse)
 - [Zod discriminated union cheatsheet](./zod-discriminated-union)
+- [Refine a Zod schema cheatsheet](./zod-refine)
+- [Transform with Zod cheatsheet](./zod-transform)
+- [Zod to JSON Schema cheatsheet](./zod-to-json-schema)
+- [Validate a React form cheatsheet](./zod-react-hook-form)

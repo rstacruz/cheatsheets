@@ -40,7 +40,10 @@ const Form = z.object({
 })
 
 type Input = z.input<typeof Form>
+// { age: unknown }
+
 type Output = z.output<typeof Form>
+// { age: number }
 ```
 <!-- {: data-highlight="z.input; z.output"} -->
 

@@ -43,14 +43,16 @@ const form = useForm({
 <!-- {: .-snippet} -->
 
 ```tsx
-const form = useForm({
-  resolver: zodResolver(
-    z.object({ email: z.email() })
-  )
-})
-const { errors } = form.formState
+function EmailField() {
+  const form = useForm({
+    resolver: zodResolver(
+      z.object({ email: z.email() })
+    )
+  })
+  const { errors } = form.formState
 
-return <span>{errors.email?.message}</span>
+  return <span>{errors.email?.message}</span>
+}
 ```
 <!-- {: data-highlight="form.formState"} -->
 

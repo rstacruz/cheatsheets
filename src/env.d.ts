@@ -1,11 +1,13 @@
 /// <reference types="astro/client" />
 
-declare namespace App {
-  interface Locals {
-    runtime: {
-      env: {
-        ASSETS?: { fetch: typeof fetch }
-      }
-    }
+declare module 'cloudflare:workers' {
+  interface AssetsFetcher {
+    fetch: typeof fetch
   }
+
+  interface Env {
+    ASSETS?: AssetsFetcher
+  }
+
+  export const env: Env
 }

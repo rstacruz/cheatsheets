@@ -74,10 +74,11 @@ See: [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html)
 
 ```sh
 sudo apt full-upgrade
+sudo apt-get dist-upgrade
 ```
-<!-- {: data-highlight="apt full-upgrade"} -->
+<!-- {: data-highlight="apt full-upgrade; apt-get dist-upgrade"} -->
 
-Removes installed packages when needed for a system-wide upgrade; `dist-upgrade` is the apt-get name.
+Removes installed packages when needed for a system-wide upgrade.
 
 See: [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html)
 

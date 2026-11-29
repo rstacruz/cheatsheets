@@ -4,7 +4,7 @@ subtitle: Sync schema without migrations
 link_title: Prisma push schema
 category: Databases
 layout: snippet
-description: "Run `npx prisma@prev db push` to sync the schema without migrations; add `--accept-data-loss` only when the dropped data is intentional."
+description: "Run `npx prisma@prev db push` to sync the schema without migrations; add `npx prisma@prev db push --accept-data-loss` only when data loss is intentional."
 created_at: 2026-11-30
 updated: 2026-11-30
 last_verified_with: "Prisma ORM 7.10.1."

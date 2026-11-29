@@ -4,7 +4,7 @@ subtitle: Generate schema from database
 link_title: Prisma introspect database
 category: Databases
 layout: snippet
-description: "Run `npx prisma@prev db pull` to write introspected models into the schema; use `--print` to preview them or `--force` to ignore manual edits."
+description: "Run `npx prisma@prev db pull` to write introspected models into the schema; use `npx prisma@prev db pull --print` to preview them first."
 created_at: 2026-11-30
 updated: 2026-11-30
 last_verified_with: "Prisma ORM 7.10.1."

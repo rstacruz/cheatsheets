@@ -4,7 +4,7 @@ subtitle: Build the typed client
 link_title: Prisma generate client
 category: Databases
 layout: snippet
-description: "Run `npx prisma@prev generate` to build the typed client into the generator output path; add `--watch` to regenerate it while the schema changes."
+description: "Run `npx prisma@prev generate` to build the typed client into the generator output path; use `npx prisma@prev generate --watch` while editing the schema."
 created_at: 2026-11-30
 updated: 2026-11-30
 last_verified_with: "Prisma ORM 7.10.1."

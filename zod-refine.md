@@ -1,11 +1,12 @@
 ---
-title: How to refine a Zod schema
-link_title: Refine a Zod schema
+title: How to add custom validation to a Zod schema
+link_title: Custom validation in Zod
 category: JavaScript libraries
 subtitle: Custom validation checks
 layout: snippet
 created_at: 2026-11-30
 updated: 2026-11-30
+keywords: [zod refine, superRefine, custom error message]
 links:
   - title: Refinements
     url: https://zod.dev/api

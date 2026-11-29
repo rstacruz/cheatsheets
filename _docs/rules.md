@@ -957,6 +957,18 @@ layout: snippet
 
 The first card holds the shortest working command. Variants, flags, and edge cases come after. A reader should be able to copy the first block and finish the common task.
 
+### snippet/show-cli-output
+
+For a CLI snippet, add an `#### Output` block under the command when its output teaches the answer, such as `git remote -v` or `git reflog --oneline`. Paste output captured from the real tool; see [workflow/verify-output-against-runtime](#workflowverify-output-against-runtime). Leave it out when the effect is obvious or the output is noisy.
+
+````md
+#### Output
+
+```text
+origin  https://ex.co/me.git (fetch)
+```
+````
+
 ### snippet/size-budget
 
 A snippet sheet holds 1–6 H3 cards and stays under about 120 lines. Split the topic when it grows larger.

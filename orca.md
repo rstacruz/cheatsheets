@@ -439,9 +439,6 @@ See: [Built-in browser](https://orca.dev/docs/cli/reference#built-in-browser)
 [Orca CLI cheatsheet](./orca-cli)
 <!-- {: .-crosslink} -->
 
-[Orca webhook keys and tokens cheatsheet](./orca-keys)
-<!-- {: .-crosslink} -->
-
 [Orca Bots cheatsheet](./orca-bots)
 <!-- {: .-crosslink} -->
 

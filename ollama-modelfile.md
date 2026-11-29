@@ -33,26 +33,6 @@ PARAMETER temperature 0.7
 
 **Defines the base and behavior.** `FROM` is required; `SYSTEM` sets the system message. See [Modelfile reference](https://docs.ollama.com/modelfile.md).
 
-### Create the model
-<!-- {: .-snippet} -->
-
-```bash
-ollama create assistant -f Modelfile
-```
-<!-- {: data-highlight="ollama create"} -->
-
-**Builds a local model.** Try it with `ollama run assistant`. See [CLI reference](https://docs.ollama.com/cli.md#create-a-customized-model).
-
-### Inspect it
-<!-- {: .-snippet} -->
-
-```bash
-ollama show --modelfile assistant
-```
-<!-- {: data-highlight="--modelfile"} -->
-
-**Prints the generated blueprint.** Copy it as a starting point for another model. See [Modelfile reference](https://docs.ollama.com/modelfile.md#notes).
-
 ### Set parameters
 <!-- {: .-snippet} -->
 
@@ -63,3 +43,24 @@ PARAMETER stop "END"
 <!-- {: data-highlight="num_ctx; stop"} -->
 
 **Tunes generation.** Each `PARAMETER` line takes a name and a value. See [Parameters](https://docs.ollama.com/modelfile.md#parameter).
+
+### Create the model
+<!-- {: .-snippet} -->
+
+```bash
+ollama create assistant -f Modelfile
+```
+<!-- {: data-highlight="ollama create"} -->
+
+**Builds a local model.** Try it with `ollama run assistant`. See [CLI reference](https://docs.ollama.com/cli.md#create-a-customized-model).
+
+### Inspect the model
+<!-- {: .-snippet} -->
+
+```bash
+ollama show --modelfile assistant
+```
+<!-- {: data-highlight="--modelfile"} -->
+
+**Prints the generated blueprint.** Copy it as a starting point for another model. See [Modelfile reference](https://docs.ollama.com/modelfile.md#notes).
+

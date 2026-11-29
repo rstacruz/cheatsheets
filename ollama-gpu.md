@@ -31,6 +31,16 @@ CUDA_VISIBLE_DEVICES=0 ollama serve
 
 **Limits NVIDIA GPUs.** Use UUIDs from `nvidia-smi -L` when IDs vary. See [Hardware support](https://docs.ollama.com/gpu.md#gpu-selection).
 
+### CPU only
+<!-- {: .-snippet} -->
+
+```bash
+CUDA_VISIBLE_DEVICES=-1 ollama serve
+```
+<!-- {: data-highlight="-1"} -->
+
+**Forces CPU on NVIDIA hosts.** An invalid GPU ID prevents discovery; AMD uses `ROCR_VISIBLE_DEVICES=-1`. See [Hardware support](https://docs.ollama.com/gpu.md#gpu-selection).
+
 ### AMD
 <!-- {: .-snippet} -->
 
@@ -51,15 +61,6 @@ GGML_VK_VISIBLE_DEVICES=1 ollama serve
 
 **Picks a Vulkan GPU.** Set to `-1` to disable Vulkan devices. See [Hardware support](https://docs.ollama.com/gpu.md#gpu-selection-2).
 
-### NVIDIA CPU only
-<!-- {: .-snippet} -->
-
-```bash
-CUDA_VISIBLE_DEVICES=-1 ollama serve
-```
-<!-- {: data-highlight="-1"} -->
-
-**Forces CPU on NVIDIA hosts.** An invalid GPU ID prevents discovery; AMD uses `ROCR_VISIBLE_DEVICES=-1`. See [Hardware support](https://docs.ollama.com/gpu.md#gpu-selection).
 
 ### Check placement
 <!-- {: .-snippet} -->

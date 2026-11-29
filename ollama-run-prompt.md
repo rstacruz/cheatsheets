@@ -18,7 +18,7 @@ links:
     url: ./ollama
 ---
 
-## Running models
+## Prompting a model
 <!-- {: .-snippets} -->
 
 ### Start a chat

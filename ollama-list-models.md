@@ -29,9 +29,9 @@ ollama list
 ```
 <!-- {: data-highlight="ollama list"} -->
 
-**Lists downloaded models.** The table shows each model's name, ID, size, and modification time. See [CLI reference](https://docs.ollama.com/cli.md#list-models).
+**Lists downloaded models.** Use it to check what is available locally. See [CLI reference](https://docs.ollama.com/cli.md#list-models).
 
-### Short alias
+### Alias for list
 <!-- {: .-snippet} -->
 
 ```bash
@@ -39,7 +39,7 @@ ollama ls
 ```
 <!-- {: data-highlight="ollama ls"} -->
 
-**Runs the same command.** `ls` is an alias for `list` in the CLI. See [CLI reference](https://docs.ollama.com/cli.md#list-models).
+**Alias for `list`.** Both commands print the same table. See [CLI reference](https://docs.ollama.com/cli.md#list-models).
 
 ### Loaded models
 <!-- {: .-snippet} -->
@@ -59,4 +59,4 @@ ollama show qwen3.5:0.8b
 ```
 <!-- {: data-highlight="ollama show"} -->
 
-**Prints model metadata.** Add `--modelfile` to inspect the model's blueprint. See [show model details](https://docs.ollama.com/api-reference/show-model-details.md).
+**Prints model metadata.** Add `--modelfile` to inspect the model's blueprint. See [Show model details](https://docs.ollama.com/api-reference/show-model-details.md).

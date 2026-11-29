@@ -23,16 +23,6 @@ links:
 ## Installing Ollama
 <!-- {: .-snippets} -->
 
-### Windows installer
-<!-- {: .-snippet} -->
-
-```powershell
-.\OllamaSetup.exe /DIR="D:\ollama"
-```
-<!-- {: data-highlight="OllamaSetup.exe"} -->
-
-**Runs the Windows installer.** Download `OllamaSetup.exe` first; `/DIR` picks the install folder. See [Windows install](https://docs.ollama.com/windows.md#changing-install-location).
-
 ### macOS and Linux
 <!-- {: .-snippet} -->
 
@@ -42,6 +32,16 @@ curl -fsSL https://ollama.com/install.sh | sh
 <!-- {: data-highlight="install.sh"} -->
 
 **Installs the CLI and server.** Re-running the script also upgrades an existing install. See [Linux install](https://docs.ollama.com/linux.md#install).
+
+### Windows installer
+<!-- {: .-snippet} -->
+
+```powershell
+.\OllamaSetup.exe /DIR="D:\ollama"
+```
+<!-- {: data-highlight="OllamaSetup.exe"} -->
+
+**Installs without admin rights.** Download `OllamaSetup.exe` first; `/DIR` picks the install folder. See [Windows install](https://docs.ollama.com/windows.md#changing-install-location).
 
 ### Check the install
 <!-- {: .-snippet} -->

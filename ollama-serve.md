@@ -21,7 +21,7 @@ links:
 ## Running the server
 <!-- {: .-snippets} -->
 
-### Start it
+### Start the server
 <!-- {: .-snippet} -->
 
 ```bash
@@ -39,7 +39,7 @@ OLLAMA_HOST=0.0.0.0:11434 ollama serve
 ```
 <!-- {: data-highlight="OLLAMA_HOST"} -->
 
-**Changes the bind address.** Exposing the port removes the local-only boundary. See [Local FAQ](https://docs.ollama.com/faq.md#how-can-i-expose-ollama-on-my-network).
+**Changes the bind address.** Anyone on the network can then reach the API. See [Local FAQ](https://docs.ollama.com/faq.md#how-can-i-expose-ollama-on-my-network).
 
 ### Move model storage
 <!-- {: .-snippet} -->
@@ -49,7 +49,7 @@ OLLAMA_MODELS=/mnt/models ollama serve
 ```
 <!-- {: data-highlight="OLLAMA_MODELS"} -->
 
-**Stores weights elsewhere.** The server user must be able to write the directory. See [Local FAQ](https://docs.ollama.com/faq.md#where-are-models-stored).
+**Stores weights elsewhere.** The server user must be able to write to the directory. See [Local FAQ](https://docs.ollama.com/faq.md#where-are-models-stored).
 
 ### Set context length
 <!-- {: .-snippet} -->

@@ -31,7 +31,7 @@ ollama rm gemma4:e2b
 
 **Deletes local weights.** The model disappears from `ollama list` and frees disk space. See [CLI reference](https://docs.ollama.com/cli.md#remove-a-model).
 
-### Remove several
+### Remove several models
 <!-- {: .-snippet} -->
 
 ```bash
@@ -51,4 +51,4 @@ curl -X DELETE \
 ```
 <!-- {: data-highlight="/api/delete"} -->
 
-**Calls the local server.** Creating and deleting models requires a local Ollama server. See [Delete a model](https://docs.ollama.com/api/delete.md).
+**Deletes over HTTP.** The local server must be running. See [Delete a model](https://docs.ollama.com/api/delete.md).

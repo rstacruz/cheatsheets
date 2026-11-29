@@ -25,9 +25,9 @@ fragments:
   - "/api/chat"
   - "/api/tags"
 keywords:
-  - ollama commands
-  - local LLM
-  - model library
+  - Ollama commands
+  - Local LLM
+  - Model library
 intro: |
   [Ollama](https://ollama.com/) runs open models locally and in the cloud. This reference covers the CLI, Modelfiles, server settings, GPU flags, and API endpoints.
 links:
@@ -70,7 +70,7 @@ ollama run qwen3.5:0.8b "Why is the sky blue?"
 ```
 <!-- {: data-highlight="ollama run"} -->
 
-Type after `>>>` and use `/bye` to exit; Ollama downloads a missing model first.
+Both download a missing model first. In the interactive chat, type after `>>>` and use `/bye` to exit.
 
 See: [CLI reference](https://docs.ollama.com/cli.md#run-a-model), [Quickstart](https://docs.ollama.com/quickstart.md#run-a-model-locally)
 
@@ -94,7 +94,7 @@ ollama list
 ```
 <!-- {: data-highlight="ollama list"} -->
 
-Prints `NAME`, `ID`, `SIZE`, and `MODIFIED` for downloaded models. `ollama ls` is an alias.
+Lists downloaded models; `ollama ls` is an alias.
 
 See: [List models](https://docs.ollama.com/cli.md#list-models)
 
@@ -125,11 +125,11 @@ ollama rm qwen3.5:backup
 ```
 <!-- {: data-highlight="ollama rm"} -->
 
-`rm` deletes local weights and frees disk space; `cp` gives a model another name.
+`cp` gives a model another name; `rm` deletes local weights and frees disk space.
 
 See: [Remove a model](https://docs.ollama.com/cli.md#remove-a-model)
 
-### Running models
+### Loaded models
 
 #### List loaded
 
@@ -162,7 +162,7 @@ On macOS and Windows the desktop app starts the server; on Linux this command se
 
 See: [Start Ollama](https://docs.ollama.com/cli.md#start-ollama)
 
-### Bind and storage
+### Bind address and storage
 
 ```bash
 OLLAMA_HOST=0.0.0.0:11434 \
@@ -213,7 +213,7 @@ See: [Hardware support](https://docs.ollama.com/gpu.md)
 
 ### Modelfile
 
-#### Modelfile
+#### Example
 
 ```text
 FROM qwen3.5:0.8b
@@ -258,7 +258,7 @@ Each parameter takes its own line; repeat `stop` for multiple stop sequences.
 
 See: [Parameters](https://docs.ollama.com/modelfile.md#parameter)
 
-## API
+## Use the API
 
 ### Chat completions
 
@@ -331,3 +331,12 @@ See: [ollama-python](https://github.com/ollama/ollama-python)
 - [Claude Code cheatsheet](./claude-code)
 - [Codex cheatsheet](./codex)
 - [Python cheatsheet](./python)
+
+- [Install Ollama](./ollama-install)
+- [Run Ollama model](./ollama-run-prompt)
+- [List Ollama models](./ollama-list-models)
+- [Delete Ollama model](./ollama-delete-model)
+- [Run Ollama server](./ollama-serve)
+- [Select Ollama GPU](./ollama-gpu)
+- [Create Ollama model](./ollama-modelfile)
+- [Call Ollama API](./ollama-api)

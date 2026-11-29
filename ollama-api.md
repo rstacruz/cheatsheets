@@ -1,6 +1,6 @@
 ---
 title: How to call the Ollama API
-link_title: Ollama API requests
+link_title: Call Ollama API
 subtitle: Chat, generate, and list models
 logo: { set: icon-park-outline, name: api }
 category: Agents
@@ -37,7 +37,7 @@ curl http://localhost:11434/api/chat \
 ```
 <!-- {: data-highlight="/api/chat"} -->
 
-**Posts a chat request.** The reply is in `message.content`; local models need no key. See [Chat API](https://docs.ollama.com/api/chat.md).
+**Sends a message history.** The reply is in `message.content`; local models need no key. See [Chat API](https://docs.ollama.com/api/chat.md).
 
 ### Generate a completion
 <!-- {: .-snippet} -->
@@ -50,9 +50,9 @@ curl http://localhost:11434/api/generate \
 ```
 <!-- {: data-highlight="/api/generate"} -->
 
-**Completes a single prompt.** Use `prompt` instead of a message list. See [Generate a response](https://docs.ollama.com/api/generate.md).
+**Uses one prompt.** Send `prompt` instead of a message list. See [Generate a response](https://docs.ollama.com/api/generate.md).
 
-### Cloud models
+### Cloud API key
 <!-- {: .-snippet} -->
 
 ```bash
@@ -70,4 +70,4 @@ curl http://localhost:11434/api/tags
 ```
 <!-- {: data-highlight="/api/tags"} -->
 
-**Lists available models.** Returns model metadata as JSON. See [List models](https://docs.ollama.com/api/tags.md).
+**Returns model metadata.** Useful for checking what is downloaded. See [List models](https://docs.ollama.com/api/tags.md).

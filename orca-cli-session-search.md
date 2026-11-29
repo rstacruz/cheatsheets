@@ -3,7 +3,7 @@ title: How to search Orca agent sessions
 link_title: Search Orca agent sessions
 subtitle: Find past agent transcripts
 logo: { set: icon-park-outline, name: code-brackets }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29

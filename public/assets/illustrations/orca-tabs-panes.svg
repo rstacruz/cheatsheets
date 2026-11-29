@@ -10,9 +10,10 @@
     .ill-panes .ill-drop { stroke: var(--primary); fill: none; }
     .ill-panes .ill-accent { fill: var(--primary); }
     .ill-panes text {
-      font-family: var(--font-mono);
+      font-family: var(--font-body);
       font-size: 12px;
     }
+    .ill-panes .mono { font-family: var(--font-mono); }
   </style>
 
   <!-- A window with tabs -->
@@ -26,8 +27,8 @@
   <text class="ill-ink" x="129" y="52" text-anchor="middle">browse</text>
 
   <!-- Terminal lines -->
-  <text class="ill-mute" x="20" y="86">$</text>
-  <text class="ill-ink" x="32" y="86">claude</text>
+  <text class="ill-mute mono" x="20" y="86">$</text>
+  <text class="ill-ink mono" x="32" y="86">claude</text>
   <rect class="ill-line" x="20" y="98" width="108" height="6" rx="3" />
   <rect class="ill-line" x="20" y="112" width="78" height="6" rx="3" />
   <rect class="ill-line" x="20" y="126" width="96" height="6" rx="3" />
@@ -53,15 +54,15 @@
   <line class="ill-line" x1="325" y1="66" x2="325" y2="170" stroke-width="2" />
 
   <!-- Left pane -->
-  <text class="ill-mute" x="256" y="86">$</text>
-  <text class="ill-ink" x="268" y="86">claude</text>
+  <text class="ill-mute mono" x="256" y="86">$</text>
+  <text class="ill-ink mono" x="268" y="86">claude</text>
   <rect class="ill-line" x="256" y="98" width="52" height="6" rx="3" />
   <rect class="ill-line" x="256" y="112" width="40" height="6" rx="3" />
   <rect class="ill-line" x="256" y="126" width="56" height="6" rx="3" />
 
   <!-- Right pane -->
-  <text class="ill-ink" x="336" y="86">+12</text>
-  <text class="ill-mute" x="336" y="100" font-size="10">src/login</text>
+  <text class="ill-ink mono" x="336" y="86">+12</text>
+  <text class="ill-mute mono" x="336" y="100" font-size="10">src/login</text>
   <rect class="ill-line" x="336" y="112" width="62" height="6" rx="3" />
   <rect class="ill-line" x="336" y="126" width="44" height="6" rx="3" />
   <rect class="ill-line" x="336" y="140" width="56" height="6" rx="3" />

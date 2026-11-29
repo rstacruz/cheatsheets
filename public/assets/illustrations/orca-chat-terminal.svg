@@ -10,9 +10,10 @@
     .ill-chat .ill-accent { stroke: var(--primary); fill: none; }
     .ill-chat .ill-accent-fill { fill: var(--primary); }
     .ill-chat text {
-      font-family: var(--font-mono);
+      font-family: var(--font-body);
       font-size: 12px;
     }
+    .ill-chat .mono { font-family: var(--font-mono); }
   </style>
 
   <!-- Chat view -->
@@ -39,10 +40,10 @@
   <rect class="ill-chip" x="242" y="34" width="62" height="18" rx="4" />
   <text class="ill-mute" x="273" y="47" text-anchor="middle" font-size="10">terminal</text>
 
-  <text class="ill-mute" x="242" y="76" font-size="11">$</text>
-  <text class="ill-ink" x="254" y="76">claude</text>
-  <text class="ill-mute" x="242" y="96" font-size="11">&gt;</text>
-  <text class="ill-ink" x="254" y="96">fix the login</text>
+  <text class="ill-mute mono" x="242" y="76" font-size="11">$</text>
+  <text class="ill-ink mono" x="254" y="76">claude</text>
+  <text class="ill-mute mono" x="242" y="96" font-size="11">&gt;</text>
+  <text class="ill-ink mono" x="254" y="96">fix the login</text>
 
   <rect class="ill-line" x="242" y="110" width="120" height="5" rx="2.5" />
   <rect class="ill-line" x="242" y="122" width="92" height="5" rx="2.5" />

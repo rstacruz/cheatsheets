@@ -1,0 +1,44 @@
+<svg class="ill-paseo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-paseo .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-paseo .ill-run { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-paseo .ill-ink { fill: var(--foreground); }
+    .ill-paseo .ill-mute { fill: var(--muted-foreground); }
+    .ill-paseo .ill-strong { fill: var(--heading); }
+    .ill-paseo .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-paseo .ill-accent-fill { fill: var(--primary); }
+    .ill-paseo text {
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .ill-paseo .mono { font-family: var(--font-mono); }
+  </style>
+
+  <text class="ill-mute" x="54" y="54" text-anchor="middle" font-size="9">event</text>
+  <text class="ill-mute" x="158" y="54" text-anchor="middle" font-size="9">filters</text>
+  <text class="ill-mute" x="262" y="54" text-anchor="middle" font-size="9">run</text>
+  <text class="ill-mute" x="366" y="54" text-anchor="middle" font-size="9">outcome</text>
+
+  <rect class="ill-frame" x="8" y="70" width="92" height="64" rx="8" />
+  <text class="ill-ink mono" x="54" y="94" text-anchor="middle">github.</text>
+  <text class="ill-ink mono" x="54" y="110" text-anchor="middle" font-size="9">issue_created</text>
+
+  <rect class="ill-frame" x="112" y="70" width="92" height="64" rx="8" />
+  <text class="ill-ink mono" x="158" y="94" text-anchor="middle">repo</text>
+  <text class="ill-ink mono" x="158" y="110" text-anchor="middle" font-size="9">from_users</text>
+
+  <rect class="ill-run" x="216" y="70" width="92" height="64" rx="8" />
+  <text class="ill-strong mono" x="262" y="94" text-anchor="middle" font-size="12">codex</text>
+  <text class="ill-mute mono" x="262" y="110" text-anchor="middle" font-size="9">conversation</text>
+
+  <rect class="ill-frame" x="320" y="70" width="92" height="64" rx="8" />
+  <text class="ill-ink mono" x="366" y="94" text-anchor="middle" font-size="9">worktree</text>
+  <text class="ill-ink mono" x="366" y="110" text-anchor="middle" font-size="9">reply</text>
+
+  <path class="ill-accent" d="M100 102h8" stroke-width="2" />
+  <path class="ill-accent-fill" d="m104 97 6 5-6 5z" />
+  <path class="ill-accent" d="M204 102h8" stroke-width="2" />
+  <path class="ill-accent-fill" d="m208 97 6 5-6 5z" />
+  <path class="ill-accent" d="M308 102h8" stroke-width="2" />
+  <path class="ill-accent-fill" d="m312 97 6 5-6 5z" />
+</svg>

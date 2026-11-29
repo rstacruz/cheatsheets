@@ -4,8 +4,8 @@ subtitle: Event-driven agent automation
 logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents
 created_at: 2026-11-28
-updated: 2026-11-28
-last_verified_at: 2026-11-28
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
 tier: t1
 fragments:
@@ -114,6 +114,9 @@ See: [Deploy from the CLI](https://paseo.sh/docs/hub/configuration)
 ## Author triggers
 
 ### One trigger per file
+
+![A trigger's event passes filters, starts an agent, and posts a reply](/assets/illustrations/paseo-hub-trigger.svg "Each file maps an event and filters to a run target, agent, and optional continuation.")
+<!-- {: .-figure } -->
 
 ```yaml
 name: triage-issue

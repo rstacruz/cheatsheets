@@ -7,8 +7,8 @@ logo: { src: /assets/logos/claude.svg }
 category: Agents
 tags: [Featured]
 created_at: 2025-08-24
-updated: 2026-11-28
-last_verified_at: 2026-11-28
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 last_verified_with: "Claude Code 2.1.330."
 tier: t1
 fragments:
@@ -150,6 +150,9 @@ See: [CLI reference](https://code.claude.com/docs/en/cli-reference)
 See: [CLI reference](https://code.claude.com/docs/en/cli-reference)
 
 ### Headless mode
+
+![Prompt enters a one-shot claude -p run and exits as text, JSON, or a stream](/assets/illustrations/claude-code-headless-pipeline.svg "Keep the run bounded with turn and budget limits, then hand the output to a script.")
+<!-- {: .-figure } -->
 
 | Flag                         | Description                      |
 | ---------------------------- | -------------------------------- |

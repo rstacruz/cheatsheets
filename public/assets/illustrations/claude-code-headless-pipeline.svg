@@ -1,0 +1,44 @@
+<svg class="ill-cc-headless" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-cc-headless .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-cc-headless .ill-source { fill: var(--muted); stroke: var(--border); }
+    .ill-cc-headless .ill-run { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-cc-headless .ill-ink { fill: var(--foreground); }
+    .ill-cc-headless .ill-mute { fill: var(--muted-foreground); }
+    .ill-cc-headless .ill-strong { fill: var(--heading); }
+    .ill-cc-headless .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-cc-headless .ill-accent-fill { fill: var(--primary); }
+    .ill-cc-headless text {
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .ill-cc-headless .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-source" x="8" y="62" width="88" height="72" rx="8" />
+  <text class="ill-ink" x="52" y="96" text-anchor="middle" font-size="12">prompt</text>
+  <text class="ill-mute" x="52" y="110" text-anchor="middle" font-size="8">stdin or arg</text>
+
+  <path class="ill-accent" d="M96 98h22" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m112 93 6 5-6 5z" />
+
+  <rect class="ill-run" x="126" y="48" width="138" height="100" rx="8" />
+  <text class="ill-strong mono" x="195" y="82" text-anchor="middle" font-size="14">claude -p</text>
+  <text class="ill-mute" x="195" y="98" text-anchor="middle" font-size="8">one-shot run</text>
+  <text class="ill-mute" x="195" y="120" text-anchor="middle" font-size="8">turns · budget limits</text>
+  <text class="ill-mute" x="195" y="134" text-anchor="middle" font-size="8">no hooks · no prompts</text>
+
+  <path class="ill-accent" d="M264 98h18" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m276 93 6 5-6 5z" />
+
+  <text class="ill-mute" x="351" y="36" text-anchor="middle" font-size="9">output-format</text>
+  <rect class="ill-frame" x="290" y="46" width="122" height="72" rx="8" />
+  <text class="ill-ink mono" x="351" y="72" text-anchor="middle" font-size="10">text</text>
+  <text class="ill-ink mono" x="351" y="88" text-anchor="middle" font-size="10">json</text>
+  <text class="ill-ink mono" x="351" y="104" text-anchor="middle" font-size="10">stream-json</text>
+
+  <path class="ill-accent" d="M351 118v10" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m346 123 5 6 5-6z" />
+  <rect class="ill-frame" x="290" y="136" width="122" height="40" rx="8" />
+  <text class="ill-strong" x="351" y="160" text-anchor="middle" font-size="11">script / CI</text>
+</svg>

@@ -4,8 +4,8 @@ subtitle: Command-line video downloader
 logo: { set: icon-park-outline, name: video }
 category: Media tools
 created_at: 2026-11-16
-updated: 2026-11-28
-last_verified_at: 2026-11-28
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 last_verified_with: "yt-dlp 2026.11.23."
 tier: t1
 fragments:
@@ -84,6 +84,9 @@ Format IDs are specific to each extractor, so list them before hard-coding one.
 See: [Video format options](https://github.com/yt-dlp/yt-dlp#video-format-options)
 
 ### Pick a format
+
+![Selector fallback chain, with video and audio merged when possible](/assets/illustrations/ytdlp-format-pipeline.svg "Slash picks the first available fallback; + merges a video and audio stream.")
+<!-- {: .-figure } -->
 
 ```bash
 yt-dlp -f 137+140 URL                # IDs from -F

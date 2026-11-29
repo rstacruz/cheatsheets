@@ -1,0 +1,50 @@
+<svg class="ill-ytdlp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210">
+  <style>
+    .ill-ytdlp .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-ytdlp .ill-source { fill: var(--muted); stroke: var(--border); }
+    .ill-ytdlp .ill-out { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-ytdlp .ill-ink { fill: var(--foreground); }
+    .ill-ytdlp .ill-mute { fill: var(--muted-foreground); }
+    .ill-ytdlp .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-ytdlp .ill-accent-fill { fill: var(--primary); }
+    .ill-ytdlp .ill-dashed { stroke: var(--border-strong); fill: none; stroke-dasharray: 4 4; }
+    .ill-ytdlp text {
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .ill-ytdlp .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-source" x="8" y="8" width="404" height="26" rx="5" />
+  <text class="ill-ink mono" x="18" y="25">-f "bv*[height&lt;=720]+ba/b"</text>
+
+  <rect class="ill-source" x="8" y="52" width="104" height="34" rx="6" />
+  <text class="ill-ink mono" x="22" y="69" font-size="12">bv*</text>
+  <text class="ill-mute" x="22" y="80" font-size="8">video, ≤ 720</text>
+
+  <rect class="ill-source" x="8" y="108" width="104" height="34" rx="6" />
+  <text class="ill-ink mono" x="22" y="125" font-size="12">ba</text>
+  <text class="ill-mute" x="22" y="136" font-size="8">best audio</text>
+
+  <rect class="ill-source" x="8" y="164" width="104" height="34" rx="6" />
+  <text class="ill-ink mono" x="22" y="181" font-size="12">b</text>
+  <text class="ill-mute" x="22" y="192" font-size="8">first available</text>
+
+  <path class="ill-accent" d="M112 69h32v28h32M112 125h32v-28" stroke-width="1.5" />
+  <rect class="ill-frame" x="176" y="54" width="104" height="76" rx="6" />
+  <text class="ill-ink" x="228" y="88" text-anchor="middle" font-size="12">merge</text>
+  <text class="ill-mute" x="228" y="102" text-anchor="middle" font-size="8">video + audio</text>
+
+  <path class="ill-accent" d="M280 92h32" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m306 87 6 5-6 5z" />
+  <rect class="ill-out" x="312" y="58" width="100" height="44" rx="6" />
+  <text class="ill-ink mono" x="362" y="79" text-anchor="middle" font-size="12">file.mp4</text>
+  <text class="ill-mute mono" x="362" y="93" text-anchor="middle" font-size="8">mp4 / mkv</text>
+
+  <path class="ill-dashed" d="M112 181h196" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m302 176 6 5-6 5z" />
+  <text class="ill-mute" x="200" y="174" text-anchor="middle" font-size="9">fallback</text>
+  <rect class="ill-frame" x="312" y="146" width="100" height="44" rx="6" />
+  <text class="ill-ink" x="362" y="166" text-anchor="middle" font-size="12">single file</text>
+  <text class="ill-mute" x="362" y="180" text-anchor="middle" font-size="8">no merge</text>
+</svg>

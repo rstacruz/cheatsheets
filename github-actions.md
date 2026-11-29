@@ -7,8 +7,8 @@ tier: t1
 prism_languages: [yaml]
 last_verified_with: "GitHub Actions workflow schema, actions/checkout 7.0.1, actions/cache 6.1.0, actions/upload-artifact 7.0.2."
 created_at: 2026-11-27
-updated: 2026-11-27
-last_verified_at: 2026-11-27
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 fragments:
   - "on: [push]"
   - "dispatch:"
@@ -169,6 +169,9 @@ See: [Skipping workflow runs](https://docs.github.com/en/actions/how-tos/manage-
 ## Jobs
 
 ### Job dependencies
+
+![build and lint start in parallel; deploy waits for build to succeed](/assets/illustrations/github-actions-job-dag.svg "Jobs without needs start together; a dependent job waits for success.")
+<!-- {: .-figure } -->
 
 ```yaml
 jobs:

@@ -114,6 +114,8 @@ Images get the card treatment when they carry `.-figure`:
 - Add `.-mono` alongside `.-figure` to invert fixed-dark artwork in dark mode.
 - Put the figure directly after the H3 so it opens the card.
 
+See [Figures](figures.md) for what earns one and what does not.
+
 ## Tables
 
 Tables use kramdown's dialect, not GFM's.

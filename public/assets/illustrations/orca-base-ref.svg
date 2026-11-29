@@ -10,21 +10,22 @@
     .ill-ref .ill-accent { stroke: var(--primary); fill: none; }
     .ill-ref .ill-accent-fill { fill: var(--primary); }
     .ill-ref text {
-      font-family: var(--font-mono);
+      font-family: var(--font-body);
       font-size: 12px;
     }
+    .ill-ref .mono { font-family: var(--font-mono); }
   </style>
 
   <!-- Start-from choices -->
   <text class="ill-accent-fill" x="76" y="22" text-anchor="middle" font-size="10">base ref</text>
   <rect class="ill-base" x="8" y="30" width="136" height="36" rx="6" />
-  <text class="ill-ink" x="76" y="53" text-anchor="middle">origin/main</text>
+  <text class="ill-ink mono" x="76" y="53" text-anchor="middle">origin/main</text>
 
   <rect class="ill-pill" x="8" y="82" width="136" height="36" rx="6" />
-  <text class="ill-ink" x="76" y="105" text-anchor="middle">v2.1</text>
+  <text class="ill-ink mono" x="76" y="105" text-anchor="middle">v2.1</text>
 
   <rect class="ill-pill" x="8" y="134" width="136" height="36" rx="6" />
-  <text class="ill-ink" x="76" y="157" text-anchor="middle">a1b2c3d</text>
+  <text class="ill-ink mono" x="76" y="157" text-anchor="middle">a1b2c3d</text>
 
   <!-- Merge into one start point -->
   <path class="ill-accent" d="M144 48h36v52" stroke-width="2" />
@@ -36,6 +37,6 @@
   <!-- The worktree that is created -->
   <rect class="ill-frame" x="246" y="55" width="166" height="90" rx="8" />
   <text class="ill-mute" x="329" y="82" text-anchor="middle" font-size="10">new worktree</text>
-  <text class="ill-strong" x="329" y="106" text-anchor="middle" font-size="14">fix-login</text>
+  <text class="ill-strong mono" x="329" y="106" text-anchor="middle" font-size="14">fix-login</text>
   <text class="ill-mute" x="329" y="124" text-anchor="middle" font-size="10">agent + browser</text>
 </svg>

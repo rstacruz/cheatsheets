@@ -19,9 +19,9 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma generate
+npx prisma@prev generate
 ```
-<!-- {: data-highlight="npx prisma generate"} -->
+<!-- {: data-highlight="npx prisma@prev generate"} -->
 
 **Generates typed code.** Reads the generator block and writes the client to `output`. See [prisma generate](https://www.prisma.io/docs/cli/v7/generate).
 
@@ -29,7 +29,7 @@ npx prisma generate
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma generate --watch
+npx prisma@prev generate --watch
 ```
 <!-- {: data-highlight="--watch"} -->
 
@@ -39,8 +39,9 @@ npx prisma generate --watch
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma generate --schema=./db/schema.prisma
+npx prisma@prev generate \
+  --schema=./db/schema.prisma
 ```
 <!-- {: data-highlight="--schema=./db/schema.prisma"} -->
 
-**Points at another file.** The same flag works on other CLI commands. See [prisma generate](https://www.prisma.io/docs/cli/v7/generate).
+**Points at another file.** Most schema and migration commands accept it too. See [prisma generate](https://www.prisma.io/docs/cli/v7/generate).

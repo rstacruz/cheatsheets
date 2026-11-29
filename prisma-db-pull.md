@@ -19,7 +19,7 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma db pull
+npx prisma@prev db pull
 ```
 <!-- {: data-highlight="db pull"} -->
 
@@ -29,7 +29,7 @@ npx prisma db pull
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma db pull --print
+npx prisma@prev db pull --print
 ```
 <!-- {: data-highlight="--print"} -->
 
@@ -39,7 +39,7 @@ npx prisma db pull --print
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma db pull --force
+npx prisma@prev db pull --force
 ```
 <!-- {: data-highlight="--force"} -->
 

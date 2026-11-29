@@ -19,7 +19,7 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma db push
+npx prisma@prev db push
 ```
 <!-- {: data-highlight="db push"} -->
 
@@ -29,7 +29,7 @@ npx prisma db push
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma db push --accept-data-loss
+npx prisma@prev db push --accept-data-loss
 ```
 <!-- {: data-highlight="--accept-data-loss"} -->
 

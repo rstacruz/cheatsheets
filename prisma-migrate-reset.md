@@ -21,7 +21,7 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma migrate reset
+npx prisma@prev migrate reset
 ```
 <!-- {: data-highlight="migrate reset"} -->
 
@@ -31,7 +31,7 @@ npx prisma migrate reset
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma db push --force-reset
+npx prisma@prev db push --force-reset
 ```
 <!-- {: data-highlight="--force-reset"} -->
 

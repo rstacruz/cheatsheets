@@ -21,7 +21,7 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma migrate deploy
+npx prisma@prev migrate deploy
 ```
 <!-- {: data-highlight="migrate deploy"} -->
 
@@ -31,7 +31,7 @@ npx prisma migrate deploy
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma migrate status
+npx prisma@prev migrate status
 ```
 <!-- {: data-highlight="migrate status"} -->
 
@@ -41,7 +41,7 @@ npx prisma migrate status
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma migrate resolve \
+npx prisma@prev migrate resolve \
   --applied 20260101_init
 ```
 <!-- {: data-highlight="--applied"} -->

@@ -2,20 +2,20 @@
 title: Prisma
 subtitle: Type-safe database ORM
 category: Databases
-logo: { src: /assets/logos/prisma.svg }
+logo: { src: /assets/logos/prisma.svg, mono: true }
 created_at: 2026-11-30
 updated: 2026-11-30
 tier: t2
 last_verified_at: 2026-11-30
 last_verified_with: "Prisma ORM 7.10.1."
 fragments:
-  - "npx prisma init"
+  - "prisma@prev init"
   - "migrate dev"
   - "migrate deploy"
   - "db push"
   - "db pull"
   - "db seed"
-  - "prisma generate"
+  - "prisma@prev"
   - "model User"
   - "@id"
   - "@unique"
@@ -26,14 +26,12 @@ fragments:
   - "create:"
   - "@@index"
 intro: |
-  [Prisma ORM 7](https://www.prisma.io/docs/orm/v7) is a type-safe ORM
-  for Node.js and TypeScript. This sheet covers the CLI, schema, migrations,
-  and Prisma Client queries.
+  [Prisma ORM 7](https://www.prisma.io/docs/orm/v7) is a type-safe ORM for Node.js and TypeScript. This sheet covers the CLI, schema, migrations, and Prisma Client queries.
 links:
   - title: Prisma ORM 7 docs
     url: https://www.prisma.io/docs/orm/v7
   - title: CLI reference
-    url: https://www.prisma.io/docs/cli
+    url: https://www.prisma.io/docs/cli/v7
   - title: Prisma schema reference
     url: https://www.prisma.io/docs/orm/v7/reference/prisma-schema-reference
   - title: Prisma Client API
@@ -45,21 +43,27 @@ links:
 ### Initialize
 
 ```bash
-# install the CLI
-npm install -D prisma
+# dev tools
+npm install -D prisma@prev dotenv
+```
+
+```bash
+# runtime packages
+npm install @prisma/client@7 @prisma/adapter-pg@7 pg
 ```
 
 ```bash
 # scaffold schema and config
-npx prisma init --datasource-provider postgresql
+npx prisma@prev init --datasource-provider postgresql
 ```
-<!-- {: data-highlight="npx prisma init"} -->
+<!-- {: data-highlight="npx prisma@prev init"} -->
 
 Creates `prisma/schema.prisma` and `prisma.config.ts`. See: [prisma init](https://www.prisma.io/docs/cli/v7/init)
 
 ### Configure the connection
 
 ```ts
+import 'dotenv/config'
 import { defineConfig, env } from 'prisma/config'
 
 export default defineConfig({
@@ -69,12 +73,12 @@ export default defineConfig({
 ```
 <!-- {: data-highlight="env('DATABASE_URL')"} -->
 
-In v7, the datasource URL lives in the config, not the schema. See: [prisma.config.ts](https://www.prisma.io/docs/orm/v7/prisma-client/setup-and-configuration/databases-connections)
+The config reads `.env` through dotenv; in v7 the URL lives here, not in the schema. See: [prisma.config.ts](https://www.prisma.io/docs/orm/v7/prisma-client/setup-and-configuration/databases-connections)
 
 ### Connect the client
 
 ```ts
-import { PrismaClient } from './generated/client'
+import { PrismaClient } from './generated/prisma/client'
 import { PrismaPg } from '@prisma/adapter-pg'
 
 const adapter = new PrismaPg({
@@ -90,9 +94,9 @@ Requires ESM (`"type": "module"`) and a driver adapter. See: [Database connectio
 ### Generate the client
 
 ```bash
-npx prisma generate
+npx prisma@prev generate
 ```
-<!-- {: data-highlight="npx prisma generate"} -->
+<!-- {: data-highlight="npx prisma@prev generate"} -->
 
 Run it after schema changes; v7 does not generate automatically. See: [prisma generate](https://www.prisma.io/docs/cli/v7/generate)
 
@@ -101,7 +105,7 @@ Run it after schema changes; v7 does not generate automatically. See: [prisma ge
 ### Create and apply
 
 ```bash
-npx prisma migrate dev --name add_email
+npx prisma@prev migrate dev --name add_email
 ```
 <!-- {: data-highlight="migrate dev"} -->
 
@@ -110,7 +114,7 @@ For development only. Writes SQL from schema changes and applies it. See: [prism
 ### Create without applying
 
 ```bash
-npx prisma migrate dev --create-only
+npx prisma@prev migrate dev --create-only
 ```
 <!-- {: data-highlight="--create-only"} -->
 
@@ -119,7 +123,7 @@ Review the SQL, then run `migrate dev` to apply it. See: [prisma migrate dev](ht
 ### Deploy
 
 ```bash
-npx prisma migrate deploy
+npx prisma@prev migrate deploy
 ```
 <!-- {: data-highlight="migrate deploy"} -->
 
@@ -130,23 +134,23 @@ For staging and production. Skips drift checks and resets. See: [prisma migrate 
 #### Status
 
 ```bash
-npx prisma migrate status
+npx prisma@prev migrate status
 ```
 <!-- {: data-highlight="migrate status"} -->
 
 #### Resolve
 
 ```bash
-npx prisma migrate resolve --applied 20260101_init
+npx prisma@prev migrate resolve --applied 20260101_init
 ```
 <!-- {: data-highlight="migrate resolve"} -->
 
-`resolve` records a manual fix as applied or rolled back. See: [migrate status](https://www.prisma.io/docs/cli/v7/migrate/status)
+`resolve` records a manual fix as applied or rolled back. See: [migrate resolve](https://www.prisma.io/docs/cli/v7/migrate/resolve)
 
 ### Reset
 
 ```bash
-npx prisma migrate reset
+npx prisma@prev migrate reset
 ```
 <!-- {: data-highlight="migrate reset"} -->
 
@@ -158,7 +162,7 @@ Drops all data and replays every migration; development only. See: [prisma migra
 ### Push the schema
 
 ```bash
-npx prisma db push
+npx prisma@prev db push
 ```
 <!-- {: data-highlight="db push"} -->
 
@@ -167,7 +171,7 @@ Syncs the schema without migration files. See: [prisma db push](https://www.pris
 ### Introspect
 
 ```bash
-npx prisma db pull
+npx prisma@prev db pull
 ```
 <!-- {: data-highlight="db pull"} -->
 
@@ -176,7 +180,7 @@ Overwrites the schema with models from the database. See: [prisma db pull](https
 ### Seed
 
 ```bash
-npx prisma db seed
+npx prisma@prev db seed
 ```
 <!-- {: data-highlight="db seed"} -->
 
@@ -185,7 +189,8 @@ Runs the seed command from `prisma.config.ts`. See: [Seeding](https://www.prisma
 ### Raw SQL
 
 ```bash
-npx prisma db execute --file ./script.sql
+npx prisma@prev db execute \
+  --file ./script.sql
 ```
 <!-- {: data-highlight="db execute"} -->
 
@@ -195,11 +200,13 @@ Runs a SQL file against the configured database. See: [prisma db execute](https:
 
 ### Model
 
-```prisma
+```graphql
 model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
-  posts Post[]
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  email     String   @unique
+  name      String?
+  posts     Post[]
 }
 ```
 <!-- {: data-highlight="model User"} -->
@@ -208,10 +215,10 @@ A model maps to a table; fields map to columns. See: [Models](https://www.prisma
 
 ### Generator
 
-```prisma
+```graphql
 generator client {
   provider = "prisma-client"
-  output   = "./generated"
+  output   = "../generated/prisma"
 }
 ```
 <!-- {: data-highlight="prisma-client"} -->
@@ -253,14 +260,20 @@ Native types such as `@db.VarChar(255)` refine a scalar. See: [Scalar fields](ht
 
 ### Relations
 
-```prisma
+```graphql
 model User {
-  posts Post[]
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  posts     Post[]
 }
 
 model Post {
-  author   User @relation(fields: [authorId], references: [id])
-  authorId Int
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  published Boolean  @default(false)
+  title     String
+  author    User     @relation(fields: [authorId], references: [id])
+  authorId  Int
 }
 ```
 <!-- {: data-highlight="@relation"} -->
@@ -269,7 +282,7 @@ The child stores the foreign key in `authorId`. See: [Relations](https://www.pri
 
 ### Enums
 
-```prisma
+```graphql
 enum Role {
   USER
   ADMIN
@@ -277,7 +290,7 @@ enum Role {
 ```
 <!-- {: data-highlight="enum Role"} -->
 
-Use an enum field as `role Role @default(USER)`. See: [Enums](https://www.prisma.io/docs/orm/v7/prisma-schema/data-model/models#enums)
+Use an enum field as `role Role @default(USER)`. See: [Enums](https://www.prisma.io/docs/orm/v7/prisma-schema/data-model/models#defining-enums)
 
 ## Queries
 

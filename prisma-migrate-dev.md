@@ -19,9 +19,9 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma migrate dev --name add_email
+npx prisma@prev migrate dev --name add_email
 ```
-<!-- {: data-highlight="--name add_email"} -->
+<!-- {: data-highlight="migrate dev"} -->
 
 **Creates a migration.** Compares the schema with the shadow database, writes SQL, and applies it. See [prisma migrate dev](https://www.prisma.io/docs/cli/v7/migrate/dev).
 
@@ -29,7 +29,7 @@ npx prisma migrate dev --name add_email
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma migrate dev --create-only
+npx prisma@prev migrate dev --create-only
 ```
 <!-- {: data-highlight="--create-only"} -->
 

@@ -18,13 +18,15 @@ links:
 ### One to many
 <!-- {: .-snippet} -->
 
-```prisma
+```graphql
 model User {
+  id    Int    @id @default(autoincrement())
   posts Post[]
 }
 
 model Post {
-  author User @relation(
+  id       Int  @id @default(autoincrement())
+  author   User @relation(
     fields: [authorId], references: [id]
   )
   authorId Int
@@ -37,34 +39,38 @@ model Post {
 ### One to one
 <!-- {: .-snippet} -->
 
-```prisma
+```graphql
 model User {
+  id Int @id @default(autoincrement())
   profile Profile?
 }
 
 model Profile {
-  user User @relation(
+  id     Int  @id @default(autoincrement())
+  user   User @relation(
     fields: [userId], references: [id]
   )
-  userId Int @unique
+  userId Int  @unique
 }
 ```
-<!-- {: data-highlight="Profile?"} -->
+<!-- {: data-highlight="@unique"} -->
 
 **Uses a unique key.** The `@unique` field on `Profile` enforces one row per user. See [One-to-one relations](https://www.prisma.io/docs/orm/v7/prisma-schema/data-model/relations/one-to-one-relations).
 
 ### Many to many
 <!-- {: .-snippet} -->
 
-```prisma
+```graphql
 model Post {
+  id         Int @id @default(autoincrement())
   categories Category[]
 }
 
 model Category {
+  id    Int  @id @default(autoincrement())
   posts Post[]
 }
 ```
-<!-- {: data-highlight="Category[]"} -->
+<!-- {: data-highlight="Category[]; Post[]"} -->
 
 **Uses a join table.** Prisma manages it implicitly when both models have a single `@id`. See [Many-to-many relations](https://www.prisma.io/docs/orm/v7/prisma-schema/data-model/relations/many-to-many-relations).

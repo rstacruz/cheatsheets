@@ -21,6 +21,8 @@ links:
 <!-- {: .-snippet} -->
 
 ```ts
+import { defineConfig } from 'prisma/config'
+
 export default defineConfig({
   migrations: {
     seed: 'tsx prisma/seed.ts'
@@ -35,7 +37,7 @@ export default defineConfig({
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma db seed
+npx prisma@prev db seed
 ```
 <!-- {: data-highlight="db seed"} -->
 
@@ -45,7 +47,7 @@ npx prisma db seed
 <!-- {: .-snippet} -->
 
 ```bash
-npx prisma db seed -- --env dev
+npx prisma@prev db seed -- --env dev
 ```
 <!-- {: data-highlight="-- --env"} -->
 

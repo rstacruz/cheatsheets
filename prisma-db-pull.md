@@ -23,7 +23,7 @@ npx prisma@prev db pull
 ```
 <!-- {: data-highlight="db pull"} -->
 
-**Replaces the schema file.** Commit custom edits first; `db pull` overwrites them. See [prisma db pull](https://www.prisma.io/docs/cli/v7/db/pull).
+**Writes models from the database.** It merges where it can; commit manual edits first. See [prisma db pull](https://www.prisma.io/docs/cli/v7/db/pull).
 
 ### Print instead of writing
 <!-- {: .-snippet} -->
@@ -43,4 +43,4 @@ npx prisma@prev db pull --force
 ```
 <!-- {: data-highlight="--force"} -->
 
-**Overwrites custom edits.** Use when the database should win. See [prisma db pull](https://www.prisma.io/docs/cli/v7/db/pull).
+**Ignores custom edits.** Use when the database should win instead of merging. See [prisma db pull](https://www.prisma.io/docs/cli/v7/db/pull).

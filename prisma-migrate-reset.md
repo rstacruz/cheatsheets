@@ -35,4 +35,4 @@ npx prisma@prev db push --force-reset
 ```
 <!-- {: data-highlight="--force-reset"} -->
 
-**Resets before pushing.** The database is rebuilt from the schema with no migration history. See [prisma db push](https://www.prisma.io/docs/cli/v7/db/push).
+**Drops and rebuilds.** The database is recreated from the schema with no migration history. See [prisma db push](https://www.prisma.io/docs/cli/v7/db/push).

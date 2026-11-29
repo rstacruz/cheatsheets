@@ -31,7 +31,7 @@ export default defineConfig({
 ```
 <!-- {: data-highlight="seed:"} -->
 
-**Configures the script.** `prisma db seed` runs this command as given. See [Seeding](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/seeding).
+**Configures the script.** `prisma db seed` runs this command as given. Keep `schema` and `datasource` in your config. See [Seeding](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/seeding).
 
 ### Run the seed
 <!-- {: .-snippet} -->

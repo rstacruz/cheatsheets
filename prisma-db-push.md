@@ -23,7 +23,7 @@ npx prisma@prev db push
 ```
 <!-- {: data-highlight="db push"} -->
 
-**Syncs without migrations.** Best for prototyping; v7 does not regenerate the client. See [prisma db push](https://www.prisma.io/docs/cli/v7/db/push).
+**Syncs without migrations.** Best for prototyping. In v7, the client is not regenerated automatically. See [prisma db push](https://www.prisma.io/docs/cli/v7/db/push).
 
 ### Accept data loss
 <!-- {: .-snippet} -->

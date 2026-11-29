@@ -25,7 +25,7 @@ npx prisma@prev migrate deploy
 ```
 <!-- {: data-highlight="migrate deploy"} -->
 
-**Applies pending migrations.** The production command skips drift checks and resets. See [prisma migrate deploy](https://www.prisma.io/docs/cli/v7/migrate/deploy).
+**Updates the database.** Pending migrations apply without drift checks or database resets. See [prisma migrate deploy](https://www.prisma.io/docs/cli/v7/migrate/deploy).
 
 ### Check migration status
 <!-- {: .-snippet} -->

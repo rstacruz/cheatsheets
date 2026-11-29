@@ -58,7 +58,7 @@ npx prisma@prev init --datasource-provider postgresql
 ```
 <!-- {: data-highlight="npx prisma@prev init"} -->
 
-Creates `prisma/schema.prisma` and `prisma.config.ts`. See: [prisma init](https://www.prisma.io/docs/cli/v7/init)
+Creates `prisma/schema.prisma` and `prisma.config.ts`. `@prev` points to 7.10.1; `latest` is the 8 RC. See: [prisma init](https://www.prisma.io/docs/cli/v7/init)
 
 ### Configure the connection
 
@@ -75,6 +75,15 @@ export default defineConfig({
 
 The config reads `.env` through dotenv; in v7 the URL lives here, not in the schema. See: [prisma.config.ts](https://www.prisma.io/docs/orm/v7/prisma-client/setup-and-configuration/databases-connections)
 
+### Generate the client
+
+```bash
+npx prisma@prev generate
+```
+<!-- {: data-highlight="npx prisma@prev generate"} -->
+
+Run it after schema changes; v7 does not generate automatically. See: [prisma generate](https://www.prisma.io/docs/cli/v7/generate)
+
 ### Connect the client
 
 ```ts
@@ -90,15 +99,6 @@ const prisma = new PrismaClient({ adapter })
 <!-- {: data-highlight="new PrismaClient"} -->
 
 Requires ESM (`"type": "module"`) and a driver adapter. See: [Database connections](https://www.prisma.io/docs/orm/v7/prisma-client/setup-and-configuration/databases-connections)
-
-### Generate the client
-
-```bash
-npx prisma@prev generate
-```
-<!-- {: data-highlight="npx prisma@prev generate"} -->
-
-Run it after schema changes; v7 does not generate automatically. See: [prisma generate](https://www.prisma.io/docs/cli/v7/generate)
 
 ## Migrations
 
@@ -127,25 +127,35 @@ npx prisma@prev migrate deploy
 ```
 <!-- {: data-highlight="migrate deploy"} -->
 
-For staging and production. Skips drift checks and resets. See: [prisma migrate deploy](https://www.prisma.io/docs/cli/v7/migrate/deploy)
+For staging and production. Skips drift checks and database resets. See: [prisma migrate deploy](https://www.prisma.io/docs/cli/v7/migrate/deploy)
 
-### Check and fix status
-
-#### Status
+### Check status
 
 ```bash
 npx prisma@prev migrate status
 ```
 <!-- {: data-highlight="migrate status"} -->
 
-#### Resolve
+Lists applied and pending migrations. See: [migrate status](https://www.prisma.io/docs/cli/v7/migrate/status)
+
+### Mark a migration applied
+
+#### Applied
 
 ```bash
 npx prisma@prev migrate resolve --applied 20260101_init
 ```
-<!-- {: data-highlight="migrate resolve"} -->
+<!-- {: data-highlight="--applied"} -->
 
-`resolve` records a manual fix as applied or rolled back. See: [migrate resolve](https://www.prisma.io/docs/cli/v7/migrate/resolve)
+#### Rolled back
+
+```bash
+npx prisma@prev migrate resolve --rolled-back 20260101_init
+```
+<!-- {: data-highlight="--rolled-back"} -->
+
+Records a manual fix. See: [migrate resolve](https://www.prisma.io/docs/cli/v7/migrate/resolve)
+
 
 ### Reset
 
@@ -156,7 +166,7 @@ npx prisma@prev migrate reset
 
 Drops all data and replays every migration; development only. See: [prisma migrate reset](https://www.prisma.io/docs/cli/v7/migrate/reset)
 
-## Database actions
+## Database commands
 <!-- {: .-three-column} -->
 
 ### Push the schema
@@ -175,7 +185,7 @@ npx prisma@prev db pull
 ```
 <!-- {: data-highlight="db pull"} -->
 
-Overwrites the schema with models from the database. See: [prisma db pull](https://www.prisma.io/docs/cli/v7/db/pull)
+Adds models from the database; commit manual edits first. See: [prisma db pull](https://www.prisma.io/docs/cli/v7/db/pull)
 
 ### Seed
 
@@ -303,7 +313,7 @@ const user = await prisma.user.create({
 ```
 <!-- {: data-highlight=".create("} -->
 
-Required fields come from the schema. See: [CRUD](https://www.prisma.io/docs/orm/v7/prisma-client/queries/crud)
+`data` must include every field without `?` or a default. See: [CRUD](https://www.prisma.io/docs/orm/v7/prisma-client/queries/crud)
 
 ### Read
 
@@ -386,6 +396,21 @@ await prisma.user.create({
 Nested writes run in one transaction. See: [Relation queries](https://www.prisma.io/docs/orm/v7/prisma-client/queries/relation-queries)
 
 ## Also see
+
+#### Companion recipes
+
+- [Create a Prisma migration](./prisma-migrate-dev)
+- [Deploy Prisma migrations](./prisma-migrate-deploy)
+- [Reset a Prisma database](./prisma-migrate-reset)
+- [Push a Prisma schema](./prisma-db-push)
+- [Introspect a database](./prisma-db-pull)
+- [Seed a Prisma database](./prisma-db-seed)
+- [Generate Prisma Client](./prisma-generate)
+- [Define a Prisma relation](./prisma-relations)
+- [Include Prisma relations](./prisma-include)
+<!-- {: .-also-see} -->
+
+#### Related sheets
 
 - [SQL cheatsheet](./sql)
 - [TypeScript cheatsheet](./typescript)

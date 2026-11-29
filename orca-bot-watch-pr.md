@@ -3,7 +3,7 @@ title: How to make an Orca bot watch a pull request
 link_title: Orca bot watch a PR
 subtitle: Wait for the next step
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Agent IDEs
 layout: snippet
 created_at: 2026-11-29
 updated: 2026-11-29

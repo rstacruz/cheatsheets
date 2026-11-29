@@ -3,7 +3,7 @@ title: How to import a bot into Orca
 link_title: Import an Orca bot
 subtitle: Bring over persona and memory
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Agent IDEs
 layout: snippet
 created_at: 2026-11-29
 updated: 2026-11-29

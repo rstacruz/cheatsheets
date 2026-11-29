@@ -3,7 +3,7 @@ title: How to see what an Orca bot needs from you
 link_title: Orca bot needs you
 subtitle: Find waiting decisions
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Agent IDEs
 layout: snippet
 created_at: 2026-11-29
 updated: 2026-11-29

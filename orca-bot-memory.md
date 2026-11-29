@@ -3,7 +3,7 @@ title: How to clear an Orca bot's memory
 link_title: Clear Orca bot memory
 subtitle: Remove a remembered fact
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Agent IDEs
 layout: snippet
 created_at: 2026-11-29
 updated: 2026-11-29

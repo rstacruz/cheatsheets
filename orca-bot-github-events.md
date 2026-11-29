@@ -3,7 +3,7 @@ title: How to run an Orca bot on GitHub events
 link_title: Orca bot GitHub events
 subtitle: Start work when GitHub changes
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Agent IDEs
 layout: snippet
 created_at: 2026-11-29
 updated: 2026-11-29

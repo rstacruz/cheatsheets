@@ -3,7 +3,7 @@ title: How to add an MCP tool to an Orca bot
 link_title: Orca bot MCP tools
 subtitle: One bot's own MCP server
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Agent IDEs
 layout: snippet
 created_at: 2026-11-29
 updated: 2026-11-29

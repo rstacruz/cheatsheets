@@ -2,7 +2,7 @@
 title: Orca Bots
 subtitle: AI teammates inside Orca
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Agent IDEs
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29

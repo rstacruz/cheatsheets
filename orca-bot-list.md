@@ -3,7 +3,7 @@ title: How to list Orca bots and chats
 link_title: List Orca bots
 subtitle: Find a bot's chats
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Agent IDEs
 layout: snippet
 created_at: 2026-11-29
 updated: 2026-11-29

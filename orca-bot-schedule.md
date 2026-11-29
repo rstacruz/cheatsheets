@@ -3,7 +3,7 @@ title: How to schedule an Orca bot
 link_title: Schedule an Orca bot
 subtitle: Run bots on a schedule
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Agent IDEs
 layout: snippet
 created_at: 2026-11-29
 updated: 2026-11-29

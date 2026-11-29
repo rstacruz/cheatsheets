@@ -61,7 +61,6 @@ GGML_VK_VISIBLE_DEVICES=1 ollama serve
 
 **Picks a Vulkan GPU.** Set to `-1` to disable Vulkan devices. See [Hardware support](https://docs.ollama.com/gpu.md#gpu-selection-2).
 
-
 ### Check placement
 <!-- {: .-snippet} -->
 

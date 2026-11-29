@@ -37,7 +37,7 @@ curl http://localhost:11434/api/chat \
 ```
 <!-- {: data-highlight="/api/chat"} -->
 
-**Sends a message history.** The reply is in `message.content`; local models need no key. See [Chat API](https://docs.ollama.com/api/chat.md).
+**Sends the message list.** The reply is in `message.content`; local models need no key. See [Chat API](https://docs.ollama.com/api/chat.md).
 
 ### Generate a completion
 <!-- {: .-snippet} -->

@@ -39,7 +39,7 @@ ollama ls
 ```
 <!-- {: data-highlight="ollama ls"} -->
 
-**Alias for `list`.** Both commands print the same table. See [CLI reference](https://docs.ollama.com/cli.md#list-models).
+**Alias for `list`.** Both names run the same command. See [CLI reference](https://docs.ollama.com/cli.md#list-models).
 
 ### Loaded models
 <!-- {: .-snippet} -->

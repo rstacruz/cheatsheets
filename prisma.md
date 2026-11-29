@@ -1,6 +1,7 @@
 ---
 title: Prisma
 subtitle: Type-safe database ORM
+description: "Prisma ORM 7 reference: run `npx prisma@prev init`, `migrate dev`, `db push` and `generate`; then query with typed `prisma.user.findMany()`."
 category: Databases
 logo: { src: /assets/logos/prisma.svg, mono: true }
 created_at: 2026-11-30

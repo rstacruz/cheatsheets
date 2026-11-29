@@ -2,6 +2,7 @@
 title: How to review an AI diff in Orca
 link_title: Review an AI diff
 subtitle: Annotate and send notes
+description: Open the worktree diff, press `c` to annotate a line, then use Send to agent to return all notes in one revision pass.
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs
 layout: snippet

@@ -2,6 +2,7 @@
 title: How to run parallel agents in Orca
 link_title: Run parallel agents
 subtitle: Race agents on one task
+description: Create one worktree per agent with `orca worktree create --agent`, then drag their tabs side by side to compare results.
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs
 layout: snippet

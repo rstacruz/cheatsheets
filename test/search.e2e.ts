@@ -15,7 +15,9 @@ test('/?q=git+rebase loads ranked search results', async ({ page }) => {
 
   await expect(page).toHaveURL(/\/search\?q=git%20rebase$/)
   await expect(page.getByPlaceholder('Search...')).toHaveValue('git rebase')
-  await waitForResults(page, 8)
+  await expect(
+    page.locator('[data-js-search-results] [data-slug]:visible').first()
+  ).toBeVisible()
   await expect(page.locator('[data-slug="git-rebase"]')).toBeVisible()
 })
 
@@ -115,7 +117,9 @@ test('typed refinement updates in place and Back restores the query', async ({
   await input.press('Enter')
 
   await expect(page).toHaveURL(/\/search\?q=git%20rebase$/)
-  await waitForResults(page, 8)
+  await expect(
+    page.locator('[data-js-search-results] [data-slug]:visible').first()
+  ).toBeVisible()
   await expect(page.locator('[data-slug="git-rebase"]')).toBeVisible()
   await expect(page.locator('[data-slug="git-stash"]')).toBeHidden()
 

@@ -843,3 +843,12 @@ git feature finish login
 [Git extras cheatsheet](./git-extras)
 <!-- {: .-crosslink} -->
 
+## Also see
+
+- [Revert a merge commit](./git-revert)
+- [Unstage a file](./git-reset)
+- [Add an upstream remote](./git-remote)
+- [Show a commit](./git-show)
+- [Clone one branch](./git-clone-branch)
+- [Recover a lost commit](./git-reflog)
+- [Review staged changes](./git-diff-staged)

@@ -25,7 +25,7 @@ orca bot import sources
 ```
 <!-- {: data-highlight="import sources"} -->
 
-**Finds bots to import.** Scans OpenClaw, Hermes and OpenBot folders on this computer, then use the UI import to read one. See [Import a bot](https://orca.dev/docs/bots/import).
+**Finds bots to import.** Scans OpenClaw, Hermes and OpenBot folders on this computer; then pick one under **New bot → Import from another app…**. See [Import a bot](https://orca.dev/docs/bots/import).
 
 ### Read a folder
 <!-- {: .-snippet} -->

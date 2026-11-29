@@ -41,4 +41,4 @@ orca automations create --bot scout \
 ```
 <!-- {: data-highlight="--once"} -->
 
-**Runs once at a time.** With `--by` and no event, `--once` makes a reminder; the run is deleted afterwards. See [Automations](https://orca.dev/docs/cli/automations#bot-automations-and-events).
+**Runs once at a time.** With `--by` and no event, `--once` makes a reminder; the automation is deleted afterwards. See [Automations](https://orca.dev/docs/cli/automations#bot-automations-and-events).

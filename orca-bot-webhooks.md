@@ -25,7 +25,7 @@ orca webhooks list --bot scout
 ```
 <!-- {: data-highlight="webhooks list"} -->
 
-**Lists a bot's hooks.** Each shows its automation, state and last call; no command prints the URL. See [Webhooks](https://orca.dev/docs/bots/connectors#webhooks).
+**Lists a bot's hooks.** Open one with `orca webhooks show --hook <id>` for its automation, state and last call; no command prints the URL. See [Webhooks](https://orca.dev/docs/bots/connectors#webhooks).
 
 ### Show one call
 <!-- {: .-snippet} -->

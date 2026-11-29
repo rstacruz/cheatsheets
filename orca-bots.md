@@ -49,9 +49,12 @@ links:
 
 ### Enable bots
 
-Bots are on by default. If the sidebar has no **Bots** section, turn on **Settings → Bots → Enable bots**.
+#### Availability
 
-Turning bots off hides them and stops new messages and automation runs; their folders, memory and chats stay.
+- On by default.
+- Missing from the sidebar? Turn on **Settings → Bots → Enable bots**.
+- Turning bots off hides them and stops new messages and automation runs.
+- Their folders, memory and chats stay.
 
 See: [Bots quickstart](https://orca.dev/docs/bots#create-a-bot)
 
@@ -74,7 +77,7 @@ When CI fails on a pull request, say whether it is flaky or real.
 ```
 <!-- {: data-highlight="summarize acme/web changes"} -->
 
-The bot does one small piece of the task now, then writes its purpose to `SOUL.md` so later chats start from the same place.
+The bot does one small piece of the task now, then remembers its purpose so later chats start from the same place.
 
 See: [Give it a first job](https://orca.dev/docs/bots#give-it-a-first-job)
 
@@ -82,11 +85,12 @@ See: [Give it a first job](https://orca.dev/docs/bots#give-it-a-first-job)
 
 | Template | Job |
 | --- | --- |
-| Bug investigation | Reproduce a reported bug |
-| CI failures | Explain a failing check |
-| Pull request review | List risky changes |
-| Daily standup notes | Summarize yesterday |
-| Release notes | Draft notes from merged PRs |
+| **Bug investigation** | Reproduce a reported bug |
+| **CI failures** | Explain a failing check |
+| **Pull request review** | List risky changes |
+| **Daily standup notes** | Summarize yesterday |
+| **Release notes** | Draft notes from merged PRs |
+<!-- {: .-headers} -->
 
 Orca ships 24 templates. Browse them with **+** → **New bot** → **Browse templates**; their schedules start turned off.
 
@@ -113,9 +117,10 @@ See: [What you can review](https://orca.dev/docs/bots/security#what-you-can-revi
 
 | Mode | Behaviour |
 | --- | --- |
-| Ask for approval | Stops before it acts |
-| Accept edits / Approve for me | Fewer prompts; agent-dependent |
-| Full access | Runs without stopping |
+| **Ask for approval** | Stops before it acts |
+| **Accept edits / Approve for me** | Fewer prompts; agent-dependent |
+| **Full access** | Runs without stopping |
+<!-- {: .-headers} -->
 
 New bots start in **Full access**. For a bot other people can ask, or one that reads mail or issues, switch it to **Ask for approval**. With Codex, that keeps it read-only until you approve.
 
@@ -123,25 +128,37 @@ See: [Permissions](https://orca.dev/docs/bots/security#permissions)
 
 ### Look around
 
-A bot on Claude Code or Codex reads what is waiting in Slack, Linear, GitHub and your projects, then lists next steps under **Suggestions**. The run is read-only.
+#### Defaults
 
-By default it runs every 4 hours from 8 AM to 8 PM on weekdays, while Orca is open. Change the cadence or turn it off under **Look around** in the bot's settings.
+- Reads Slack, Linear, GitHub and your projects for what is waiting.
+- Lists next steps under **Suggestions**.
+- Stays read-only: it never posts or changes files.
+- Starts every 4 hours, 8 AM to 8 PM on weekdays, while Orca is open.
+
+Change the cadence or turn it off under **Look around** in the bot's settings.
 
 See: [What runs without you asking](https://orca.dev/docs/bots#what-runs-without-you-asking)
 
 ### Memory upkeep
 
-After a day with new chats, a bot tidies its memory that night after 3 AM, when it is not paused or busy. A run missed while the computer slept can catch up once it wakes.
+#### Schedule
 
-Switch it to weekly or off under **Memory upkeep** in the bot's settings.
+- Runs after 3 AM, when the bot is not paused or busy.
+- Triggered by a day with new chats.
+- A run missed while the computer slept catches up when it wakes.
+- Switch it to weekly or off under **Memory upkeep** in the bot's settings.
 
 See: [Memory upkeep](https://orca.dev/docs/bots#what-runs-without-you-asking)
 
 ### Work in a group
 
-A bot group can include bots from this computer and paired computers. At least one member must live on the hosting computer, and names must be distinct.
+#### Members
 
-Mention a remote member to send it a question on its own computer; its answer appears under your post. Phones and paired windows can read the group, but cannot post to a group with remote members.
+- Members can come from this computer and paired computers.
+- At least one member must live on the hosting computer.
+- Names must be distinct.
+- A remote member answers on its own computer; its answer appears under your post.
+- Phones and paired windows can read the group, but cannot post to a group with remote members.
 
 See: [Work together in a group](https://orca.dev/docs/bots#work-together-in-a-group)
 
@@ -195,15 +212,18 @@ orca automations watch-pr acme/web#482 \
 ```
 <!-- {: data-highlight="watch-pr"} -->
 
-The wait fires once on the next CI, conflict, review or merge event, then deletes itself. Run it again after each fix; without `--for` the deadline is 2 hours.
+The wait fires once on the next CI, review, comment, conflict, close or merge event, then deletes itself. Run it again after each fix; without `--for` the deadline is 2 hours.
 
 See: [watch-pr](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli/references/automations.md)
 
 ### Hand off code to a worker
 
-A code change goes to a worker: a Claude Code or Codex session in its own git worktree, not your checkout. Workers appear under the bot, and their pull requests come back to the bot.
+#### Worktrees
 
-Select a worker to open its worktree with the editor, terminal and browser where it left off.
+- Code work goes to a worker in its own git worktree, not your checkout.
+- Workers appear under the bot.
+- Their pull requests come back to the bot.
+- Select a worker to open its worktree with the editor, terminal and browser where it left off.
 
 See: [Step in](https://orca.dev/docs/bots#step-in)
 
@@ -222,9 +242,12 @@ See: [Slack](https://orca.dev/docs/bots/connectors#slack)
 
 ### GitHub
 
-Install the Orca app on the repositories the bot may work in, then mention it on an issue or pull request using its **How to ask** line.
+#### Setup
 
-Replies where it was asked come from the Orca app; other comments, labels and reviews use your account. It pushes with your own git login.
+- Install the Orca app on the repositories the bot may work in.
+- Mention it on an issue or pull request using its **How to ask** line.
+- Replies where it was asked come from the Orca app.
+- Other comments, labels and reviews use your account; it pushes with your own git login.
 
 See: [GitHub](https://orca.dev/docs/bots/connectors#github)
 
@@ -241,17 +264,26 @@ See: [Linear](https://orca.dev/docs/bots/connectors#linear)
 
 ### Google
 
-A bot can read and draft Gmail, use Calendar, and read or edit Drive, Docs and Sheets. You create your own Google Cloud app, and the bot calls Google directly from your computer.
+#### Services
 
-New-mail and calendar rules are checked about once a minute. The bot is told to draft mail rather than send it unless you ask.
+- Reads Gmail and drafts replies; sends only when you ask.
+- Uses Calendar.
+- Reads or edits Drive, Docs and Sheets.
+- You create your own Google Cloud app; the bot calls Google directly from your computer.
+- New-mail and calendar rules are checked about once a minute.
 
 See: [Google](https://orca.dev/docs/bots/connectors#google)
 
 ### Webhooks
 
-Ask the bot to set up a webhook, then copy the URL from the automation's card with **Copy URL**. Any tool or script that calls it starts the automation.
+#### Safety
 
-Treat the URL like a password. Add a signing secret if the caller supports one, and use **Rotate key…** or **Delete hook…** if it leaks.
+- Ask the bot to set one up.
+- Copy the URL from the automation's card with **Copy URL**.
+- Any tool or script that calls it starts the automation.
+- Treat the URL like a password.
+- Add a signing secret if the caller supports one.
+- If it leaks, use **Rotate key…** or **Delete hook…**.
 
 See: [Webhooks](https://orca.dev/docs/bots/connectors#webhooks)
 
@@ -285,17 +317,25 @@ See: [Talk to it](https://orca.dev/docs/bots#talk-to-it)
 
 ### Who can ask
 
-By default, only you can ask the bot. Add teammates under **Who can ask** to let them ask from Slack, Linear or GitHub.
+#### Access
 
-Their requests run on your access, on your computer, so add only people you would trust at your keyboard. Someone not on the list gets a note to ask you: privately on Slack, publicly on GitHub and Linear.
+- By default, only you can ask the bot.
+- Add teammates under **Who can ask** to let them ask from Slack, Linear or GitHub.
+- Their requests run on your access, on your computer.
+- Add only people you would trust at your keyboard.
+- Someone not on the list gets a note to ask you: privately on Slack, publicly on GitHub and Linear.
 
 See: [Who can ask](https://orca.dev/docs/bots/security#who-can-ask)
 
 ### Review and revoke access
 
-Every chat, automation run and webhook call stays in history. `SOUL.md` and `MEMORY.md` are plain files you can read and edit.
+#### History and access
 
-To take access back, use **Keep only me**, turn off Google, remove a connector, pause an automation, rotate a webhook key, or turn bots off in **Settings → Bots**.
+- Every chat, automation run and webhook call stays in history.
+- `SOUL.md` and `MEMORY.md` are plain files you can read and edit.
+- **Keep only me** removes everyone under **Who can ask**.
+- Turn off Google, remove a connector, pause an automation, or rotate a webhook key.
+- Turn bots off in **Settings → Bots** to stop new messages and runs.
 
 See: [Take access back](https://orca.dev/docs/bots/security#take-access-back)
 
@@ -318,9 +358,10 @@ See: [Import a bot](https://orca.dev/docs/bots/import)
 | `orca bot list` | Bots, purposes and addresses |
 | `orca bot chats --bot scout` | Chats and their IDs |
 | `orca bot new-chat --bot scout` | Start a fresh Home Chat |
-| `orca bot memory forget --fact "…"` | Remove a memory fact |
+| `orca bot memory forget --fact "…" --bot scout` | Remove a memory fact |
 | `orca bot tools --bot scout` | List the bot's tools |
 | `orca automations list` | All automations |
+<!-- {: .-headers} -->
 
 Most bot commands also run from the bot's own chat, where `--bot` is implied.
 
@@ -339,5 +380,5 @@ See: [Bots quickstart](https://orca.dev/docs/bots#put-it-on-a-schedule)
 
 - [Orca cheatsheet](./orca)
 - [Orca CLI cheatsheet](./orca-cli)
-- [Orca shortcuts cheatsheet](./orca-keys)
+- [Orca webhook keys and tokens](./orca-keys)
 <!-- {: .-also-see} -->

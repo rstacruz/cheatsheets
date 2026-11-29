@@ -347,6 +347,36 @@ parse('4.2') // → { ok: true, value: 4.2 }
 Invalid input returns an error object.
 ````
 
+### cards/needs-non-paragraph
+
+🤖 Check: `cards/needs-non-paragraph`.
+
+An H3 card needs at least one block besides paragraphs: a list, table, code block, or blockquote. A card of prose alone reads as a wall and hides the reference. The closing `See:` line does not count.
+
+**Good:** an H4 labels the list, followed by one closing note.
+
+````markdown
+### Create a bot
+
+#### Steps
+
+1. Select **+** → **New bot**.
+2. Name it and pick a computer.
+3. Select **Create**.
+
+A bot stays on the computer you pick.
+````
+
+**Bad:** only paragraphs.
+
+````markdown
+### Create a bot
+
+Select **+** → **New bot**, name it, then select **Create**.
+
+A bot stays on the computer you pick.
+````
+
 ### cards/size-limits
 
 🤖 Check: `cards/size-limits`.
@@ -639,6 +669,30 @@ Keep a card's tables to 20 data rows in total. A reference table past that reads
 | Token | Output |
 | ----- | ------ |
 | `HH`  | `09`   |
+````
+
+### tables/inline-formatting
+
+🤖 Check: `tables/inline-formatting`.
+
+Every table needs inline formatting in at least one body cell: code, bold, italics, or a link. A plain-text table reads as a wall and hides the column that carries the answer. Bold the term a row is about, or put commands and values in code. Formatting in the header row does not count.
+
+**Good:** the mode is bold, so each row scans by its name.
+
+````markdown
+| Mode | Behaviour |
+| --- | --- |
+| **Ask for approval** | Stops before it acts |
+| **Full access** | Runs without stopping |
+````
+
+**Bad:** every cell is plain prose.
+
+````markdown
+| Mode | Behaviour |
+| --- | --- |
+| Ask for approval | Stops before it acts |
+| Full access | Runs without stopping |
 ````
 
 ### tables/label-multiple

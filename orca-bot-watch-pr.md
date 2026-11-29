@@ -27,7 +27,7 @@ orca automations watch-pr acme/web#482 \
 ```
 <!-- {: data-highlight="watch-pr"} -->
 
-**Waits once, then deletes itself.** It fires on the next CI, conflict, review or merge event; run it again after each fix. See [watch-pr](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli/references/automations.md).
+**Waits once, then deletes itself.** It fires on the next CI, review, comment, conflict, close or merge event; run it again after each fix. See [watch-pr](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli/references/automations.md).
 
 ### Watch by URL
 <!-- {: .-snippet} -->

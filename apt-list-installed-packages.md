@@ -43,8 +43,8 @@ apt list --installed 'htop*'
 <!-- {: .-snippet} -->
 
 ```sh
-dpkg-query --list htop
+dpkg-query -W htop
 ```
 <!-- {: data-highlight="dpkg-query"} -->
 
-**Reads the dpkg database.** Its output stays stable across releases. See [dpkg-query(1)](https://manpages.debian.org/stable/dpkg/dpkg-query.1.en.html).
+**Uses a stable format.** `-W` prints one tab-separated name and version line. See [dpkg-query(1)](https://manpages.debian.org/stable/dpkg/dpkg-query.1.en.html).

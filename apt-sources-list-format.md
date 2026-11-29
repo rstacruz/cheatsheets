@@ -39,11 +39,13 @@ Signed-By: /etc/apt/keyrings/example.gpg
 <!-- {: .-snippet} -->
 
 ```sh
-grep -rh '^URIs:' /etc/apt/sources.list.d/
+grep -rhE '^deb(-src)? |^URIs:' \
+  /etc/apt/sources.list \
+  /etc/apt/sources.list.d/
 ```
-<!-- {: data-highlight="URIs:"} -->
+<!-- {: data-highlight="grep -rhE"} -->
 
-**Lists deb822 repository URLs.** One-line `.list` files use `deb` instead. See [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.html).
+**Lists configured repositories.** Covers deb822 URLs and one-line `deb` entries. See [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.html).
 
 ### Refresh package lists
 <!-- {: .-snippet} -->

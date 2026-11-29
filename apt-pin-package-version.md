@@ -51,4 +51,4 @@ sudo rm /etc/apt/preferences.d/htop
 ```
 <!-- {: data-highlight="rm /etc/apt/preferences.d/htop"} -->
 
-**Drops the override.** Run `sudo apt update` so apt re-reads its configuration. See [apt_preferences(5)](https://manpages.debian.org/stable/apt/apt_preferences.5.en.html).
+**Drops the override.** The next apt command uses the default priority again. See [apt_preferences(5)](https://manpages.debian.org/stable/apt/apt_preferences.5.en.html).

@@ -182,11 +182,12 @@ See: [dpkg(1)](https://manpages.debian.org/stable/dpkg/dpkg.1.en.html)
 ### Show configured sources
 
 ```sh
-grep -rh '^URIs:' /etc/apt/sources.list.d/
+grep -rhE '^deb(-src)? |^URIs:' \
+  /etc/apt/sources.list /etc/apt/sources.list.d/
 ```
-<!-- {: data-highlight="URIs:"} -->
+<!-- {: data-highlight="grep -rhE"} -->
 
-Deb822 sources use `URIs:`; older `.list` files use `deb` lines in this directory and `/etc/apt/sources.list`.
+Shows deb822 URLs and one-line `deb` entries from either location.
 
 See: [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.html)
 
@@ -293,7 +294,7 @@ See: [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html)
 
 ```sh
 apt update           # apt-get update
-apt upgrade          # apt-get upgrade
+apt upgrade          # apt-get upgrade --with-new-pkgs
 apt full-upgrade     # apt-get dist-upgrade
 apt search htop      # apt-cache search htop
 apt show htop        # apt-cache show htop
@@ -366,7 +367,7 @@ See: [apt-cache(8)](https://manpages.debian.org/stable/apt/apt-cache.8.en.html)
 ### DNF cheatsheet
 
 - Installs RPM packages with `dnf install htop`.
-- Manages repositories with `dnf repo list`.
+- Lists repositories with `dnf repo list`.
 
 See: [DNF cheatsheet](./dnf)
 

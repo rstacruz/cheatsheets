@@ -38,6 +38,8 @@ Signed-By: /etc/apt/keyrings/example.gpg
 ### Inspect current sources
 <!-- {: .-snippet} -->
 
+#### Command
+
 ```sh
 grep -rhE '^deb(-src)? |^URIs:' \
   /etc/apt/sources.list \
@@ -45,7 +47,15 @@ grep -rhE '^deb(-src)? |^URIs:' \
 ```
 <!-- {: data-highlight="grep -rhE"} -->
 
-**Lists configured repositories.** Covers deb822 URLs and one-line `deb` entries. See [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.html).
+#### Output
+
+```
+URIs: http://archive.ubuntu.com/ubuntu/
+URIs: http://security.ubuntu.com/ubuntu/
+deb http://archive.ubuntu.com/ubuntu jammy main
+```
+
+**Lists configured repositories.** The last line comes from a one-line `.list` file. See [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.html).
 
 ### Refresh package lists
 <!-- {: .-snippet} -->

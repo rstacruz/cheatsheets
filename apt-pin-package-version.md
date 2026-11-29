@@ -36,10 +36,22 @@ Pin-Priority: 1001
 ### Check the priority
 <!-- {: .-snippet} -->
 
+#### Command
+
 ```sh
 apt-cache policy htop
 ```
 <!-- {: data-highlight="apt-cache policy"} -->
+
+#### Output
+
+```
+htop:
+  Installed: 3.3.0-4build1
+  Candidate: 3.3.0-4build1
+  Version table:
+ *** 3.3.0-4build1 1001
+```
 
 **Shows the winning priority.** The installed version is marked with `***`. See [apt-cache(8)](https://manpages.debian.org/stable/apt/apt-cache.8.en.html).
 

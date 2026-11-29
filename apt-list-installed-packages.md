@@ -32,19 +32,36 @@ apt list --installed
 ### Filter by pattern
 <!-- {: .-snippet} -->
 
+#### Command
+
 ```sh
 apt list --installed 'htop*'
 ```
 <!-- {: data-highlight="'htop*'"} -->
 
-**Narrows the list by name.** Ubuntu prints `htop/noble,now 3.3.0-4build1 amd64 [installed]`. See [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html).
+#### Output
+
+```
+Listing...
+htop/noble,now 3.3.0-4build1 amd64 [installed]
+```
+
+**Narrows the list by name.** The matching package is shown above. See [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html).
 
 ### Use a stable query
 <!-- {: .-snippet} -->
+
+#### Command
 
 ```sh
 dpkg-query -W htop
 ```
 <!-- {: data-highlight="dpkg-query"} -->
+
+#### Output
+
+```
+htop	3.3.0-4build1
+```
 
 **Uses a stable format.** `-W` prints one tab-separated name and version line. See [dpkg-query(1)](https://manpages.debian.org/stable/dpkg/dpkg-query.1.en.html).

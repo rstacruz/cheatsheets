@@ -32,15 +32,27 @@ sudo apt install htop=3.3.0-4build1
 ### Check available versions
 <!-- {: .-snippet} -->
 
+#### Command
+
 ```sh
 apt-cache policy htop
 ```
 <!-- {: data-highlight="apt-cache policy"} -->
 
+#### Output
+
+```
+htop:
+  Installed: (none)
+  Candidate: 3.3.0-4build1
+```
+
 **Shows candidate version.** `Candidate:` is what a plain `apt install` picks. See [apt-cache(8)](https://manpages.debian.org/stable/apt/apt-cache.8.en.html).
 
 ### Verify the result
 <!-- {: .-snippet} -->
+
+#### Command
 
 ```sh
 dpkg-query --showformat='${Version}\n' \
@@ -48,4 +60,10 @@ dpkg-query --showformat='${Version}\n' \
 ```
 <!-- {: data-highlight="dpkg-query"} -->
 
-**Prints the installed version.** The result here is `3.3.0-4build1`. See [dpkg-query(1)](https://manpages.debian.org/stable/dpkg/dpkg-query.1.en.html).
+#### Output
+
+```
+3.3.0-4build1
+```
+
+**Prints the installed version.** Ubuntu 24.04 shows the version above. See [dpkg-query(1)](https://manpages.debian.org/stable/dpkg/dpkg-query.1.en.html).

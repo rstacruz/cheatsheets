@@ -926,10 +926,10 @@ If no authoritative page covers the section, use a linkless `See:` line instead 
 
 🤖 Check: `frontmatter/h3-links`.
 
-`See:` must start at column 0 and begin a paragraph; `See also:` and mid-paragraph `See:` do not count. The line may be linkless. Only inline links `[text](url)` count; autolinks, bare URLs, reference-style links, images, links in code, and absolute `devhints.io` links do not, but links to other sheets do.
+`See:` must start at column 0 and begin a paragraph; `See also:` and mid-paragraph `See:` do not count. The line may be linkless, and multiple references may share one line separated by commas. Only inline links `[text](url)` count; autolinks, bare URLs, reference-style links, images, links in code, and absolute `devhints.io` links do not, but links to other sheets do.
 
 ````md
-See: [defaultProps](https://reactjs.org/docs/react-component.html#defaultprops)
+See: [get](/get), [post](/post), [patch](/patch)
 See: `:help motion.txt`
 ````
 
@@ -968,6 +968,18 @@ layout: snippet
 ### snippet/lead-with-answer
 
 The first card holds the shortest working command. Variants, flags, and edge cases come after. A reader should be able to copy the first block and finish the common task.
+
+### snippet/show-cli-output
+
+For a CLI snippet, add an `#### Output` block under the command when its output teaches the answer, such as `git remote -v` or `git reflog --oneline`. Paste output captured from the real tool; see [workflow/verify-output-against-runtime](#workflowverify-output-against-runtime). Leave it out when the effect is obvious or the output is noisy.
+
+````md
+#### Output
+
+```text
+origin  https://ex.co/me.git (fetch)
+```
+````
 
 ### snippet/size-budget
 

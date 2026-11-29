@@ -5,6 +5,7 @@ subtitle: Extract a single archive member
 logo: { set: icon-park-outline, name: file-zip }
 category: CLI
 layout: snippet
+description: "Run `tar -xf archive.tar.gz path/to/file` to extract one member; list names first with `tar -tf archive.tar.gz`."
 last_verified_with: "tar 1.35."
 created_at: 2026-11-23
 updated: 2026-11-23

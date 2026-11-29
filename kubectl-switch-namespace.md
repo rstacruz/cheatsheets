@@ -5,6 +5,7 @@ subtitle: Namespaces per command or default
 logo: { src: /assets/logos/kubernetes.svg }
 category: Containers
 layout: snippet
+description: "Run `kubectl get pods -n staging` to target another namespace for one command without changing the default."
 last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
 created_at: 2026-11-27
 updated: 2026-11-28

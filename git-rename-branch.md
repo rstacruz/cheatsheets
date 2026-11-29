@@ -5,6 +5,7 @@ subtitle: Rename local and remote branches
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+description: "Run `git branch -m new-name` to rename the checked-out branch; add the old name to rename another branch."
 last_verified_with: "git 2.56.0."
 created_at: 2026-11-23
 updated: 2026-11-28

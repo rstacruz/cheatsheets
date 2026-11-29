@@ -158,4 +158,10 @@ describe('toPlainText()', () => {
     const output = toPlainText(input)
     expect(output).toEqual('')
   })
+
+  test('decodes entities left by inline code', () => {
+    expect(toPlainText('Run `echo "hi" & exit`')).toEqual(
+      'Run echo "hi" & exit'
+    )
+  })
 })

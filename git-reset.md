@@ -5,6 +5,7 @@ subtitle: Keep edits, clear index
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+description: "Run `git reset HEAD -- file.txt` to unstage one file while keeping its edits in the working tree."
 last_verified_with: "git 2.56.0."
 created_at: 2026-11-29
 updated: 2026-11-29

@@ -5,6 +5,7 @@ subtitle: Retry web assertions
 logo: { src: /assets/logos/playwright.svg, mono: true }
 category: JavaScript testing
 layout: snippet
+description: "Use `expect(page.getByText('Saved')).toBeVisible()` to retry a web-first visibility assertion until the element appears."
 tier: t3
 last_verified_with: "Playwright 1.65.1."
 created_at: 2026-11-28

@@ -5,6 +5,7 @@ subtitle: Index rows in loops
 logo: { set: icon-park-outline, name: list-numbers }
 category: Python
 layout: snippet
+description: "Print `loop.index` inside a for loop to number rows from one; use `loop.index0` when you need zero-based array indexes."
 last_verified_with: "Jinja 3.1.6."
 created_at: 2026-11-28
 updated: 2026-11-28

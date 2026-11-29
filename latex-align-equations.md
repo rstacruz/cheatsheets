@@ -4,6 +4,7 @@ link_title: LaTeX align equations
 subtitle: Rows, numbers, and tags
 category: Markup
 layout: snippet
+description: "Load `\\usepackage{amsmath}` and write rows like `a &= b + c \\\\` inside an align environment to align equations."
 created_at: 2026-11-29
 updated: 2026-11-29
 links:

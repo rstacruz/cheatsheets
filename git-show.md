@@ -47,6 +47,13 @@ git show --name-only --oneline <sha>
 ```
 <!-- {: data-highlight="--name-only"} -->
 
+#### Output
+
+```text
+a971017 Append line
+f.txt
+```
+
 **Prints just the file names.** `--oneline` keeps the commit subject on one line. See [git-show](https://git-scm.com/docs/git-show).
 
 ### Read a file at a commit

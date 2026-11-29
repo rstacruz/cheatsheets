@@ -47,6 +47,15 @@ git remote -v
 ```
 <!-- {: data-highlight="-v"} -->
 
+#### Output
+
+```text
+origin	https://ex.co/me.git (fetch)
+origin	https://ex.co/me.git (push)
+upstream	https://ex.co/up.git (fetch)
+upstream	https://ex.co/up.git (push)
+```
+
 **Lists remote names and URLs.** Each remote shows a fetch and a push URL. See [git-remote](https://git-scm.com/docs/git-remote).
 
 ### Replace a URL

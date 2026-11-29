@@ -37,6 +37,12 @@ git log --merges --oneline -5
 ```
 <!-- {: data-highlight="--merges"} -->
 
+#### Output
+
+```text
+a379a30 Merge feature
+```
+
 **Lists recent merges.** The newest merge is usually the pull request you want to back out. See [git-log](https://git-scm.com/docs/git-log).
 
 ### Check the mainline parent

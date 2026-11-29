@@ -37,6 +37,12 @@ git diff --staged --name-only
 ```
 <!-- {: data-highlight="--name-only"} -->
 
+#### Output
+
+```text
+f.txt
+```
+
 **Prints only the paths.** Swap `--name-only` for `--stat` to get per-file counts. See [git-diff](https://git-scm.com/docs/git-diff).
 
 ### Include unstaged edits

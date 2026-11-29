@@ -27,6 +27,14 @@ git reflog --oneline
 ```
 <!-- {: data-highlight="git reflog"} -->
 
+#### Output
+
+```text
+87688f9 HEAD@{0}: reset: moving to HEAD~1
+2443dc6 HEAD@{1}: commit: Append line
+87688f9 HEAD@{2}: commit (initial): Add file
+```
+
 **Shows where HEAD has been.** Commits dropped by a reset still appear here. See [git-reflog](https://git-scm.com/docs/git-reflog).
 
 ### Inspect an entry

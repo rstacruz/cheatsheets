@@ -19,6 +19,16 @@ links:
 ## Install a version
 <!-- {: .-snippets} -->
 
+### Install that version
+<!-- {: .-snippet} -->
+
+```sh
+sudo apt install htop=3.3.0-4build1
+```
+<!-- {: data-highlight="htop=3.3.0-4build1"} -->
+
+**Selects an exact version.** Append `=` and a version listed by `apt-cache policy`. See [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html).
+
 ### Check available versions
 <!-- {: .-snippet} -->
 
@@ -28,16 +38,6 @@ apt-cache policy htop
 <!-- {: data-highlight="apt-cache policy"} -->
 
 **Shows candidate version.** `Candidate:` is what a plain `apt install` picks. See [apt-cache(8)](https://manpages.debian.org/stable/apt/apt-cache.8.en.html).
-
-### Install that version
-<!-- {: .-snippet} -->
-
-```sh
-sudo apt install htop=3.3.0-4build1
-```
-<!-- {: data-highlight="apt install"} -->
-
-**Selects an exact version.** Append `=` and a version listed by `apt-cache policy`. See [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html).
 
 ### Verify the result
 <!-- {: .-snippet} -->

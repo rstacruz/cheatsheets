@@ -25,7 +25,7 @@ sudo apt-mark hold htop
 ```
 <!-- {: data-highlight="apt-mark hold"} -->
 
-**Freezes the installed version.** apt prints `htop set on hold.` See [apt-mark(8)](https://manpages.debian.org/stable/apt/apt-mark.8.en.html).
+**Freezes the installed version.** apt-mark prints `htop set on hold.` See [apt-mark(8)](https://manpages.debian.org/stable/apt/apt-mark.8.en.html).
 
 ### List held packages
 <!-- {: .-snippet} -->
@@ -45,4 +45,4 @@ sudo apt-mark unhold htop
 ```
 <!-- {: data-highlight="apt-mark unhold"} -->
 
-**Allows upgrades again.** apt prints `Canceled hold on htop.` See [apt-mark(8)](https://manpages.debian.org/stable/apt/apt-mark.8.en.html).
+**Allows upgrades again.** apt-mark prints `Canceled hold on htop.` See [apt-mark(8)](https://manpages.debian.org/stable/apt/apt-mark.8.en.html).

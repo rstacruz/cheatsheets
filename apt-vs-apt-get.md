@@ -1,7 +1,7 @@
 ---
-title: How to choose between apt and apt-get
+title: How to choose an APT command
 link_title: APT vs apt-get
-subtitle: Interactive and script use
+subtitle: Interactive, script and query use
 category: Package managers
 layout: snippet
 created_at: 2026-11-30
@@ -37,7 +37,7 @@ sudo apt-get install -y htop
 ```
 <!-- {: data-highlight="apt-get install"} -->
 
-**Stable for automation.** apt's output and defaults may change; apt-get's do not. See [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html).
+**Stable for automation.** apt's output and defaults may change; apt-get keeps its interface stable. See [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html).
 
 ### Use apt-cache to query
 <!-- {: .-snippet} -->

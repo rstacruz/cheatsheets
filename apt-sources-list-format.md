@@ -19,16 +19,6 @@ links:
 ## Add a source
 <!-- {: .-snippets} -->
 
-### Inspect current sources
-<!-- {: .-snippet} -->
-
-```sh
-grep -rh '^URIs:' /etc/apt/sources.list.d/
-```
-<!-- {: data-highlight="URIs:"} -->
-
-**Lists deb822 repository URLs.** One-line `.list` files use `deb` instead. See [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.html).
-
 ### Write a .sources file
 <!-- {: .-snippet} -->
 
@@ -45,6 +35,16 @@ Signed-By: /etc/apt/keyrings/example.gpg
 
 **Defines one repository.** `Signed-By` limits the signing key apt trusts. See [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.html).
 
+### Inspect current sources
+<!-- {: .-snippet} -->
+
+```sh
+grep -rh '^URIs:' /etc/apt/sources.list.d/
+```
+<!-- {: data-highlight="URIs:"} -->
+
+**Lists deb822 repository URLs.** One-line `.list` files use `deb` instead. See [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.html).
+
 ### Refresh package lists
 <!-- {: .-snippet} -->
 
@@ -53,4 +53,4 @@ sudo apt update
 ```
 <!-- {: data-highlight="apt update"} -->
 
-**Fetches the new indexes.** A successful run ends with `Reading package lists... Done`. See [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html).
+**Fetches the new indexes.** apt reports each repository it contacts. See [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html).

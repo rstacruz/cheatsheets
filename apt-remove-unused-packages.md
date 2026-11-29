@@ -19,16 +19,6 @@ links:
 ## Remove unused packages
 <!-- {: .-snippets} -->
 
-### Preview the removals
-<!-- {: .-snippet} -->
-
-```sh
-apt-get -s autoremove
-```
-<!-- {: data-highlight="-s autoremove"} -->
-
-**Shows what would go.** `-s` simulates; the run here reported `0 to remove`. See [apt-get(8)](https://manpages.debian.org/stable/apt/apt-get.8.en.html).
-
 ### Remove the packages
 <!-- {: .-snippet} -->
 
@@ -38,6 +28,16 @@ sudo apt autoremove
 <!-- {: data-highlight="apt autoremove"} -->
 
 **Drops orphaned dependencies.** Packages installed only for another package are removed. See [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html).
+
+### Preview the removals
+<!-- {: .-snippet} -->
+
+```sh
+apt-get -s autoremove
+```
+<!-- {: data-highlight="-s autoremove"} -->
+
+**Shows what would go.** `-s` simulates; the run here reported `0 to remove`. See [apt-get(8)](https://manpages.debian.org/stable/apt/apt-get.8.en.html).
 
 ### Keep a dependency
 <!-- {: .-snippet} -->

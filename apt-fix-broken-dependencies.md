@@ -19,6 +19,16 @@ links:
 ## Repair dependencies
 <!-- {: .-snippets} -->
 
+### Repair the dependency graph
+<!-- {: .-snippet} -->
+
+```sh
+sudo apt --fix-broken install
+```
+<!-- {: data-highlight="--fix-broken"} -->
+
+**Installs missing dependencies.** The apt-get form is `apt-get -f install`. See [apt-get(8)](https://manpages.debian.org/stable/apt/apt-get.8.en.html).
+
 ### Check for problems
 <!-- {: .-snippet} -->
 
@@ -38,13 +48,3 @@ sudo dpkg --configure -a
 <!-- {: data-highlight="--configure -a"} -->
 
 **Configures pending packages.** Use this after an interrupted install or upgrade. See [dpkg(1)](https://manpages.debian.org/stable/dpkg/dpkg.1.en.html).
-
-### Repair the dependency graph
-<!-- {: .-snippet} -->
-
-```sh
-sudo apt --fix-broken install
-```
-<!-- {: data-highlight="--fix-broken"} -->
-
-**Installs missing dependencies.** The apt-get form is `apt-get -f install`. See [apt-get(8)](https://manpages.debian.org/stable/apt/apt-get.8.en.html).

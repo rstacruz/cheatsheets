@@ -39,9 +39,9 @@ Pin-Priority: 1001
 ```sh
 apt-cache policy htop
 ```
-<!-- {: data-highlight="policy htop"} -->
+<!-- {: data-highlight="apt-cache policy"} -->
 
-**Shows the winning priority.** The selected version is marked with `***`. See [apt-cache(8)](https://manpages.debian.org/stable/apt/apt-cache.8.en.html).
+**Shows the winning priority.** The installed version is marked with `***`. See [apt-cache(8)](https://manpages.debian.org/stable/apt/apt-cache.8.en.html).
 
 ### Remove the pin
 <!-- {: .-snippet} -->

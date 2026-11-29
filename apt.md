@@ -26,7 +26,7 @@ fragments:
   - "sources.list.d"
   - "Pin-Priority:"
   - "Signed-By:"
-  - "apt-get -y"
+  - "install -y htop"
 keywords:
   - apt commands debian
   - apt update vs upgrade
@@ -210,8 +210,8 @@ See: [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.
 ### Add an Ubuntu PPA
 
 ```sh
-sudo add-apt-repository ppa:example/ppa
-sudo add-apt-repository --remove ppa:example/ppa
+sudo add-apt-repository -P ppa:example/ppa
+sudo add-apt-repository -r -P ppa:example/ppa
 ```
 <!-- {: data-highlight="add-apt-repository"} -->
 
@@ -235,6 +235,7 @@ Set `Enabled: no` to keep a source file without using it.
 See: [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.html)
 
 ## Pin versions and releases
+<!-- {: .-three-column} -->
 
 ### Pin a package version
 
@@ -283,7 +284,6 @@ See: [apt-mark(8)](https://manpages.debian.org/stable/apt/apt-mark.8.en.html)
 sudo apt install htop
 sudo apt-get install -y htop
 ```
-<!-- {: data-highlight="apt-get"} -->
 
 Use `apt` interactively; prefer `apt-get` and `apt-cache` in scripts because apt's output and defaults may change.
 
@@ -358,8 +358,6 @@ See: [apt-cache(8)](https://manpages.debian.org/stable/apt/apt-cache.8.en.html)
 apt-cache show htop
 ```
 <!-- {: data-highlight="apt-cache show"} -->
-
-Prints the full package record, including its description and maintainer.
 
 See: [apt-cache(8)](https://manpages.debian.org/stable/apt/apt-cache.8.en.html)
 

@@ -99,6 +99,21 @@ flowchart LR
 ```
 ````
 
+## Figures
+
+Images get the card treatment when they carry `.-figure`:
+
+````md
+![A tab dragged to the right edge splits the window](/assets/illustrations/orca-tabs-panes.svg "Drag a tab to a pane edge to split.")
+<!-- {: .-figure } -->
+````
+
+- `alt` is the accessible description; `title` becomes a visible `<figcaption>`.
+- An SVG under `public/assets/illustrations/` is inlined at build time, so it can read `var(--foreground)`, `var(--border)`, and the rest of the theme, and follows the light/dark switch.
+- Other files (PNG, WebP, remote SVGs) render as `<img>`. Export HTML or design-tool artwork to SVG or PNG first; don't embed live HTML.
+- Add `.-mono` alongside `.-figure` to invert fixed-dark artwork in dark mode.
+- Put the figure directly after the H3 so it opens the card.
+
 ## Tables
 
 Tables use kramdown's dialect, not GFM's.

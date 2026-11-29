@@ -97,6 +97,9 @@ See: [Quick open and jump palette](https://orca.dev/docs/model/quick-open)
 
 ### Split the view
 
+![A tab dragged from the tab bar to the right edge splits the window into two panes](/assets/illustrations/orca-tabs-panes.svg "Drag a tab to a pane edge to split.")
+<!-- {: .-figure } -->
+
 #### Tabs and panes
 
 - A tab holds one thing: an agent terminal, editor, browser, diff, or PR.

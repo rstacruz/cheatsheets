@@ -657,6 +657,5 @@ See: [Agent habits](https://orca.dev/docs/cli/reference#agent-habits)
 ## Also see
 
 - [Orca cheatsheet](./orca)
-- [Orca webhook keys and tokens](./orca-keys)
 - [Orca bots](./orca-bots)
 <!-- {: .-also-see} -->

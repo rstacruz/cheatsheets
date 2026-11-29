@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+<svg class="ill-panes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
   <style>
-    .ill-frame { fill: var(--card); stroke: var(--border-strong); }
-    .ill-bar { fill: var(--muted); }
-    .ill-tab { fill: var(--card); stroke: var(--border); }
-    .ill-tab-on { fill: var(--primary-surface); stroke: var(--primary-muted); }
-    .ill-ink { fill: var(--foreground); }
-    .ill-mute { fill: var(--muted-foreground); }
-    .ill-line { fill: var(--border-strong); }
-    .ill-drop { stroke: var(--primary); }
-    .ill-accent { fill: var(--primary); }
-    text {
+    .ill-panes .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-panes .ill-bar { fill: var(--muted); }
+    .ill-panes .ill-tab { fill: var(--card); stroke: var(--border); }
+    .ill-panes .ill-tab-on { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-panes .ill-ink { fill: var(--foreground); }
+    .ill-panes .ill-mute { fill: var(--muted-foreground); }
+    .ill-panes .ill-line { fill: var(--border-strong); }
+    .ill-panes .ill-drop { stroke: var(--primary); fill: none; }
+    .ill-panes .ill-accent { fill: var(--primary); }
+    .ill-panes text {
       font-family: var(--font-mono);
       font-size: 12px;
     }

@@ -1,0 +1,35 @@
+<svg class="ill-worktrees" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-worktrees .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-worktrees .ill-ink { fill: var(--foreground); }
+    .ill-worktrees .ill-mute { fill: var(--muted-foreground); }
+    .ill-worktrees .ill-strong { fill: var(--heading); }
+    .ill-worktrees .ill-line { stroke: var(--border-strong); fill: none; }
+    .ill-worktrees text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+  </style>
+
+  <!-- One repo -->
+  <rect class="ill-frame" x="8" y="66" width="100" height="68" rx="8" />
+  <text class="ill-mute" x="58" y="88" text-anchor="middle" font-size="10">repo</text>
+  <text class="ill-strong" x="58" y="108" text-anchor="middle" font-size="14">app</text>
+  <text class="ill-mute" x="58" y="124" text-anchor="middle" font-size="10">origin/main</text>
+
+  <!-- Branches -->
+  <path class="ill-line" d="M108 100h24M132 47v106M132 47h14M132 100h14M132 153h14" stroke-width="1.5" />
+
+  <!-- Worktrees -->
+  <rect class="ill-frame" x="146" y="22" width="266" height="50" rx="8" />
+  <text class="ill-strong" x="160" y="44" font-size="13">fix-login</text>
+  <text class="ill-mute" x="160" y="60" font-size="10">own files · agent · browser</text>
+
+  <rect class="ill-frame" x="146" y="75" width="266" height="50" rx="8" />
+  <text class="ill-strong" x="160" y="97" font-size="13">add-oauth</text>
+  <text class="ill-mute" x="160" y="113" font-size="10">own files · agent · browser</text>
+
+  <rect class="ill-frame" x="146" y="128" width="266" height="50" rx="8" />
+  <text class="ill-strong" x="160" y="150" font-size="13">docs</text>
+  <text class="ill-mute" x="160" y="166" font-size="10">own files · agent · browser</text>
+</svg>

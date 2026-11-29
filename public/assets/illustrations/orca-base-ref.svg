@@ -1,0 +1,41 @@
+<svg class="ill-ref" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-ref .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-ref .ill-pill { fill: var(--muted); stroke: var(--border); }
+    .ill-ref .ill-base { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-ref .ill-ink { fill: var(--foreground); }
+    .ill-ref .ill-mute { fill: var(--muted-foreground); }
+    .ill-ref .ill-strong { fill: var(--heading); }
+    .ill-ref .ill-line { stroke: var(--border-strong); fill: none; }
+    .ill-ref .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-ref .ill-accent-fill { fill: var(--primary); }
+    .ill-ref text {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+  </style>
+
+  <!-- Start-from choices -->
+  <text class="ill-accent-fill" x="76" y="22" text-anchor="middle" font-size="10">base ref</text>
+  <rect class="ill-base" x="8" y="30" width="136" height="36" rx="6" />
+  <text class="ill-ink" x="76" y="53" text-anchor="middle">origin/main</text>
+
+  <rect class="ill-pill" x="8" y="82" width="136" height="36" rx="6" />
+  <text class="ill-ink" x="76" y="105" text-anchor="middle">v2.1</text>
+
+  <rect class="ill-pill" x="8" y="134" width="136" height="36" rx="6" />
+  <text class="ill-ink" x="76" y="157" text-anchor="middle">a1b2c3d</text>
+
+  <!-- Merge into one start point -->
+  <path class="ill-accent" d="M144 48h36v52" stroke-width="2" />
+  <path class="ill-line" d="M144 100h36M144 152h36v-52" stroke-width="1.5" stroke-dasharray="4 4" />
+  <path class="ill-accent" d="M180 100h56" stroke-width="2" />
+  <path class="ill-accent-fill" d="m230 94 6 6-6 6z" />
+  <text class="ill-mute" x="208" y="118" text-anchor="middle" font-size="9">start-from</text>
+
+  <!-- The worktree that is created -->
+  <rect class="ill-frame" x="246" y="55" width="166" height="90" rx="8" />
+  <text class="ill-mute" x="329" y="82" text-anchor="middle" font-size="10">new worktree</text>
+  <text class="ill-strong" x="329" y="106" text-anchor="middle" font-size="14">fix-login</text>
+  <text class="ill-mute" x="329" y="124" text-anchor="middle" font-size="10">agent + browser</text>
+</svg>

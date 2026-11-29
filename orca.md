@@ -128,6 +128,9 @@ See: [Diff viewer](https://orca.dev/docs/review/diff-viewer)
 
 ### One task, one checkout
 
+![One repo feeding three worktrees, each with its own branch, agent, and browser](/assets/illustrations/orca-worktrees.svg "Each worktree gets its own checkout, agents, and browser tabs.")
+<!-- {: .-figure } -->
+
 #### What each worktree gets
 
 - Its own branch and files on disk.
@@ -140,12 +143,18 @@ See: [Worktrees](https://orca.dev/docs/model/worktrees)
 
 ### Base ref
 
+![A new worktree starting from the base ref or another branch or commit](/assets/illustrations/orca-base-ref.svg "The base ref is the default start-from; any branch or commit also works.")
+<!-- {: .-figure } -->
+
 - The repo's base ref decides what new worktrees branch from, usually `origin/main`.
 - A worktree's start-from ref can be the base ref, another branch, a commit, or a remote branch.
 
 See: [Start-from picker](https://orca.dev/docs/model/worktrees#start-from-picker)
 
 ### Chat or terminal
+
+![The same conversation shown as a chat transcript and as a raw terminal session](/assets/illustrations/orca-chat-terminal.svg "Move a supported conversation between chat and terminal from the tab menu.")
+<!-- {: .-figure } -->
 
 - Chat UI gives supported agents a structured transcript with model, effort, and permission controls.
 - The terminal runs the raw CLI for any agent.

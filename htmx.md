@@ -58,7 +58,7 @@ links:
 
 Buttons trigger on `click`; responses are HTML fragments, not JSON.
 
-See: [hx-get](https://four.htmx.org/reference/attributes/hx-get)
+See: [hx-get](https://four.htmx.org/reference/attributes/hx-get), [hx-post](https://four.htmx.org/reference/attributes/hx-post)
 
 ### PUT, PATCH and DELETE
 
@@ -69,7 +69,7 @@ See: [hx-get](https://four.htmx.org/reference/attributes/hx-get)
 ```
 <!-- {: data-highlight="hx-put; hx-patch; hx-delete"} -->
 
-See: [hx-put](https://four.htmx.org/reference/attributes/hx-put)
+See: [hx-put](https://four.htmx.org/reference/attributes/hx-put), [hx-patch](https://four.htmx.org/reference/attributes/hx-patch), [hx-delete](https://four.htmx.org/reference/attributes/hx-delete)
 
 ### Form-style requests
 
@@ -82,7 +82,7 @@ See: [hx-put](https://four.htmx.org/reference/attributes/hx-put)
 
 htmx 4 accepts `hx-action` and `hx-method` as form-style aliases.
 
-See: [hx-action](https://four.htmx.org/reference/attributes/hx-action)
+See: [hx-action](https://four.htmx.org/reference/attributes/hx-action), [hx-method](https://four.htmx.org/reference/attributes/hx-method)
 
 ## Triggers
 
@@ -165,7 +165,7 @@ See: [Targeting elements](https://four.htmx.org/docs/#targeting-elements)
 
 Also available: `find`, `previous`, `this`, `body` and plain CSS selectors.
 
-See: [Targeting with extended selectors](https://four.htmx.org/docs/#targeting-with-extended-selectors)
+See: [hx-target](https://four.htmx.org/reference/attributes/hx-target), [Targeting with extended selectors](https://four.htmx.org/docs/#targeting-with-extended-selectors)
 
 ### Swap modes
 
@@ -185,7 +185,7 @@ See: [Targeting with extended selectors](https://four.htmx.org/docs/#targeting-w
 
 Morph modes `innerMorph` and `outerMorph` preserve existing DOM nodes.
 
-See: [Configuring swaps](https://four.htmx.org/docs/#configuring-swaps)
+See: [hx-swap](https://four.htmx.org/reference/attributes/hx-swap), [Configuring swaps](https://four.htmx.org/docs/#configuring-swaps)
 
 ### Append and replace
 
@@ -224,7 +224,7 @@ See: [Selecting response content](https://four.htmx.org/docs/#selecting-response
 
 Sends `email=joe%40example.com`; a form includes all of its inputs.
 
-See: [Input values](https://four.htmx.org/docs/#input-values)
+See: [hx-post](https://four.htmx.org/reference/attributes/hx-post), [Input values](https://four.htmx.org/docs/#input-values)
 
 ### Include other fields
 
@@ -263,7 +263,7 @@ document.body.addEventListener('htmx:after:swap', (e) => {
 
 htmx 4 event names are colon-separated, eg `htmx:after:swap`.
 
-See: [Events guide](https://four.htmx.org/docs/htmx-events-guide/)
+See: [Events guide](https://four.htmx.org/docs/htmx-events-guide/), [Swap events](https://four.htmx.org/docs/htmx-events-guide/#swap-events)
 
 ### Request context
 
@@ -276,7 +276,7 @@ document.body.addEventListener('htmx:config:request', (e) => {
 
 `detail.ctx` holds the target, swap mode, request and response.
 
-See: [The ctx object](https://four.htmx.org/docs/htmx-events-guide/#the-ctx-object)
+See: [The ctx object](https://four.htmx.org/docs/htmx-events-guide/#the-ctx-object), [Add a value to a request](https://four.htmx.org/docs/htmx-events-guide/#add-a-value-to-every-request)
 
 ### Inline handlers
 
@@ -310,7 +310,7 @@ See: [hx-trigger](https://four.htmx.org/reference/attributes/hx-trigger)
 ```
 <!-- {: data-highlight="hx-sse.js"} -->
 
-See: [Using extensions](https://four.htmx.org/docs/#using-extensions)
+See: [Using extensions](https://four.htmx.org/docs/#using-extensions), [Extensions](https://four.htmx.org/extensions)
 
 ### Stream with SSE
 

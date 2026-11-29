@@ -339,5 +339,4 @@ See: [Bots quickstart](https://orca.dev/docs/bots#put-it-on-a-schedule)
 
 - [Orca cheatsheet](./orca)
 - [Orca CLI cheatsheet](./orca-cli)
-- [Orca shortcuts cheatsheet](./orca-keys)
 <!-- {: .-also-see} -->

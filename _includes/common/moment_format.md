@@ -88,7 +88,7 @@ See: [Format](https://momentjs.com/docs/#/displaying/format/)
 | `SSS` | `000`..`999`    | Millisecond               |
 | --- | --- | --- |
 | `X`   | `1360013296`    | Unix timestamp, seconds   |
-| `x`   | `1360013296123` | Unix timestamp, ms        |
+| `x`   | `1360013296123` | Unix timestamp, milliseconds |
 <!-- {: .-headers} -->
 
 See: [Format](https://momentjs.com/docs/#/displaying/format/)

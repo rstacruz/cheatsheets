@@ -1,0 +1,77 @@
+import type { APIContext } from 'astro'
+import type Fuse from 'fuse.js'
+import {
+  parseFuse,
+  type ExternalSearchData,
+  type Row
+} from '~/lib/fuseSearch/fuseSearch'
+import {
+  getServerRedirectSlug,
+  MAX_QUERY_LENGTH
+} from '~/lib/fuseSearch/serverRedirect'
+
+export const prerender = false
+
+let cachedFuse: Promise<Fuse<Row>> | undefined
+
+function getAssetsFetch(
+  locals: APIContext['locals']
+): typeof fetch | undefined {
+  try {
+    const assets = locals.runtime?.env?.ASSETS
+    if (assets) {
+      return (input, init) => assets.fetch(input, init)
+    }
+  } catch {}
+  return undefined
+}
+
+async function loadFuse(fetchIndex: typeof fetch, url: URL) {
+  const response = await fetchIndex(new URL('/searchindex.json', url))
+  if (!response.ok) {
+    throw new Error(`Failed to load search index: ${response.status}`)
+  }
+  const data = (await response.json()) as ExternalSearchData
+  return parseFuse(data)
+}
+
+function getFuse(fetchIndex: typeof fetch, url: URL) {
+  cachedFuse ??= loadFuse(fetchIndex, url).catch((error) => {
+    cachedFuse = undefined
+    throw error
+  })
+  return cachedFuse
+}
+
+/**
+ * The browse page is prerendered at a different path, so the query string is
+ * passed through for the client-side search UI to pick up.
+ */
+function browsePageUrl(url: URL) {
+  return new URL(`/search-browse${url.search}`, url)
+}
+
+export async function GET({ url, locals }: APIContext) {
+  const query = url.searchParams.get('q')?.trim() ?? ''
+  const fetchAsset = getAssetsFetch(locals) ?? fetch
+
+  if (!query || query.length > MAX_QUERY_LENGTH) {
+    return fetchAsset(browsePageUrl(url))
+  }
+
+  try {
+    const fuse = await getFuse(fetchAsset, url)
+    const slug = getServerRedirectSlug(query, fuse)
+    if (slug) {
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: new URL(`/${slug}`, url).toString(),
+          'Cache-Control': 'private, no-store'
+        }
+      })
+    }
+  } catch {}
+
+  return fetchAsset(browsePageUrl(url))
+}

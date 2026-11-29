@@ -107,13 +107,17 @@ Blank lines start paragraphs; `\\` starts a new line without one.
 See: [Learn LaTeX in 30 minutes](https://www.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes)
 
 ## Text
+<!-- {: .-three-column} -->
 
 ### Emphasis
 
 ```latex
-\textbf{bold} and \textit{italic}
-\underline{underlined} and \emph{emphasized}
-\texttt{monospaced} and \textsc{small caps}
+\textbf{bold}
+\textit{italic}
+\underline{underlined}
+\emph{emphasized}
+\texttt{monospaced}
+\textsc{small caps}
 ```
 <!-- {: data-highlight="\emph"} -->
 
@@ -464,7 +468,6 @@ See: [Beamer](https://www.overleaf.com/learn/latex/Beamer)
 - [LaTeX table cheatsheet](./latex-table)
 - [LaTeX insert image cheatsheet](./latex-image)
 - [LaTeX bibliography cheatsheet](./latex-bibliography)
-- [LaTeX strikethrough cheatsheet](./latex-strikethrough)
 - [LaTeX code block cheatsheet](./latex-code-block)
 - [LaTeX custom command cheatsheet](./latex-newcommand)
 - [LaTeX Beamer slides cheatsheet](./latex-beamer)

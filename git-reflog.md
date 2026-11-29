@@ -1,0 +1,60 @@
+---
+title: How to recover a lost Git commit with reflog
+link_title: Git recover lost commit
+subtitle: Find commits missing from log
+logo: { src: /assets/logos/git.svg }
+category: Git
+layout: snippet
+last_verified_with: "git 2.56.0."
+created_at: 2026-11-29
+updated: 2026-11-29
+tier: t3
+links:
+  - title: git-reflog manual
+    url: https://git-scm.com/docs/git-reflog
+  - title: Git cheatsheet
+    url: /git
+---
+
+## Recovering commits
+<!-- {: .-snippets} -->
+
+### List recent moves
+<!-- {: .-snippet} -->
+
+```bash
+git reflog --oneline
+```
+<!-- {: data-highlight="git reflog"} -->
+
+**Shows local ref moves.** Commits dropped by a reset still appear here. See [git-reflog](https://git-scm.com/docs/git-reflog).
+
+### Inspect an entry
+<!-- {: .-snippet} -->
+
+```bash
+git show HEAD@{2}
+```
+<!-- {: data-highlight="HEAD@{2}"} -->
+
+**Reads that snapshot.** `@{n}` counts reflog entries back from the current tip. See [gitrevisions](https://git-scm.com/docs/gitrevisions).
+
+### Save it as a branch
+<!-- {: .-snippet} -->
+
+```bash
+git branch recovered HEAD@{2}
+```
+<!-- {: data-highlight="git branch recovered"} -->
+
+**Keeps the commit reachable.** A branch survives the reflog's 90-day expiry. See [git-reflog](https://git-scm.com/docs/git-reflog).
+
+### Move the branch back
+<!-- {: .-snippet} -->
+
+```bash
+git reset --hard HEAD@{2}
+```
+<!-- {: data-highlight="--hard"} -->
+
+**Restores that tip.** It discards current edits, so save or branch them first. See [git-reset](https://git-scm.com/docs/git-reset).

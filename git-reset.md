@@ -1,0 +1,60 @@
+---
+title: How to unstage a file in Git
+link_title: Git unstage file
+subtitle: Keep edits, clear index
+logo: { src: /assets/logos/git.svg }
+category: Git
+layout: snippet
+last_verified_with: "git 2.56.0."
+created_at: 2026-11-29
+updated: 2026-11-29
+tier: t3
+links:
+  - title: git-reset manual
+    url: https://git-scm.com/docs/git-reset
+  - title: Git cheatsheet
+    url: /git
+---
+
+## Unstaging files
+<!-- {: .-snippets} -->
+
+### Unstage one file
+<!-- {: .-snippet} -->
+
+```bash
+git reset HEAD -- file.txt
+```
+<!-- {: data-highlight="git reset HEAD"} -->
+
+**Clears one index entry.** The edit stays in the working tree and shows up as unstaged. See [git-reset](https://git-scm.com/docs/git-reset).
+
+### Unstage every file
+<!-- {: .-snippet} -->
+
+```bash
+git reset HEAD -- .
+```
+<!-- {: data-highlight="-- ."} -->
+
+**Empties the index.** All staged changes become unstaged; no file contents change. See [git-reset](https://git-scm.com/docs/git-reset).
+
+### Unstage selected hunks
+<!-- {: .-snippet} -->
+
+```bash
+git reset -p -- file.txt
+```
+<!-- {: data-highlight="-p"} -->
+
+**Unstages interactively.** Answer the prompts to move only part of a file back out. See [git-reset](https://git-scm.com/docs/git-reset).
+
+### Use the newer command
+<!-- {: .-snippet} -->
+
+```bash
+git restore --staged file.txt
+```
+<!-- {: data-highlight="git restore"} -->
+
+**Does the same job.** `restore --staged` is the focused form of a path-limited reset. See [git-restore](https://git-scm.com/docs/git-restore).

@@ -1,7 +1,7 @@
 ---
 title: Orca CLI
 seo_title: Orca CLI cheatsheet — worktrees, agents, automations
-description: "Orca CLI commands: worktrees, agent sessions, terminals, browser control, automations, and flags."
+description: "Orca CLI commands: worktrees, agent sessions, terminals, automations, and flags."
 subtitle: Agent IDE command line
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
@@ -31,7 +31,7 @@ keywords:
   - agent sessions
   - automations
 intro: |
-  [Orca](https://orca.dev/) is an agent IDE from Stably AI. This reference covers its CLI: worktrees, agent sessions, terminals, browser control, and automations.
+  [Orca](https://orca.dev/) is an agent IDE from Stably AI. This reference covers its CLI: worktrees, agent sessions, terminals, automations, and flags.
 links:
   - title: Orca CLI documentation
     url: https://orca.dev/docs/cli/overview

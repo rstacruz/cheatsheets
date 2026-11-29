@@ -1,6 +1,6 @@
 ---
 title: How to trigger htmx requests
-link_title: htmx triggers
+link_title: Trigger htmx requests
 category: JavaScript libraries
 subtitle: Request modifiers
 layout: snippet
@@ -28,7 +28,7 @@ links:
 ```
 <!-- {: data-highlight="hx-trigger"} -->
 
-**Waits for a pause.** `changed` skips repeat values; `delay` resets on each key. See [trigger modifiers](https://four.htmx.org/docs/#trigger-modifiers).
+**Debounces the search.** `changed` skips repeat values; `delay` resets on each key. See [trigger modifiers](https://four.htmx.org/docs/#trigger-modifiers).
 
 ### Poll an endpoint
 <!-- {: .-snippet} -->
@@ -38,14 +38,14 @@ links:
 ```
 <!-- {: data-highlight="every 2s"} -->
 
-**Repeats on a timer.** Each response swaps into the div. See [polling](https://four.htmx.org/docs/#polling).
+**Polls every two seconds.** Each response swaps into the div. See [polling](https://four.htmx.org/docs/#polling).
 
-### Run only once
+### Trigger on first hover
 <!-- {: .-snippet} -->
 
 ```html
 <div hx-post="/view"
-     hx-trigger="mouseenter once"></div>
+     hx-trigger="mouseenter once">Hover me</div>
 ```
 <!-- {: data-highlight="mouseenter once"} -->
 
@@ -60,4 +60,4 @@ links:
 ```
 <!-- {: data-highlight="click[ctrlKey]"} -->
 
-**Checks a condition.** The bracketed expression must evaluate to true. See [trigger filters](https://four.htmx.org/docs/#trigger-filters).
+**Requires Ctrl+click.** The bracketed expression must evaluate to true. See [trigger filters](https://four.htmx.org/docs/#trigger-filters).

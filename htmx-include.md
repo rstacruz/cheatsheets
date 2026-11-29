@@ -1,6 +1,6 @@
 ---
 title: How to include form fields with hx-include
-link_title: htmx include fields
+link_title: Include form fields
 category: JavaScript libraries
 subtitle: Form field values
 layout: snippet
@@ -17,7 +17,7 @@ links:
 ## Include fields
 <!-- {: .-snippets} -->
 
-### Outside the form
+### Include an outside field
 <!-- {: .-snippet} -->
 
 ```html
@@ -29,10 +29,12 @@ links:
 
 **Includes the selected field.** The POST body is `extra=42`. See [hx-include](https://four.htmx.org/reference/attributes/hx-include).
 
-### Multiple fields
+### Include several fields
 <!-- {: .-snippet} -->
 
 ```html
+<input id="title" name="title" value="Hi">
+<textarea id="body" name="body">Text</textarea>
 <button hx-post="/save"
         hx-include="#title, #body">
   Save
@@ -40,9 +42,9 @@ links:
 ```
 <!-- {: data-highlight="#title, #body"} -->
 
-**Takes a selector list.** Every matching input contributes its value. See [hx-include](https://four.htmx.org/reference/attributes/hx-include).
+**Includes a CSS selector list.** Every matching input contributes its value. See [hx-include](https://four.htmx.org/reference/attributes/hx-include).
 
-### A whole form
+### Include a whole form
 <!-- {: .-snippet} -->
 
 ```html

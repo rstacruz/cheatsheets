@@ -1,6 +1,6 @@
 ---
 title: How to stream HTML with htmx SSE
-link_title: htmx SSE
+link_title: Stream HTML with SSE
 category: JavaScript libraries
 subtitle: Server-sent events
 layout: snippet
@@ -26,7 +26,7 @@ links:
 ```
 <!-- {: data-highlight="hx-sse.js"} -->
 
-**Registers hx-sse.** Load it after htmx; see the docs for CDN URLs. See [installing hx-sse](https://four.htmx.org/extensions/hx-sse/#installing).
+**Registers hx-sse.** Load it after htmx. See [installing hx-sse](https://four.htmx.org/extensions/hx-sse/#installing).
 
 ### Connect a stream
 <!-- {: .-snippet} -->

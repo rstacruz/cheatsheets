@@ -1,6 +1,6 @@
 ---
 title: How to swap content with htmx
-link_title: htmx swap modes
+link_title: Swap htmx content
 category: JavaScript libraries
 subtitle: DOM insertion modes
 layout: snippet
@@ -37,6 +37,7 @@ links:
         hx-swap="append">
   More
 </button>
+<div id="list"></div>
 ```
 <!-- {: data-highlight="append"} -->
 
@@ -58,7 +59,8 @@ links:
 ```html
 <button hx-get="/page" hx-target="#result"
         hx-select="#main">
+<output id="result"></output>
 ```
 <!-- {: data-highlight="hx-select"} -->
 
-**Swaps only one part.** `hx-select` runs on the returned HTML. See [hx-select](https://four.htmx.org/reference/attributes/hx-select).
+**Swaps a selected fragment.** `hx-select` runs on the returned HTML. See [hx-select](https://four.htmx.org/reference/attributes/hx-select).

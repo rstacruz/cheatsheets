@@ -1,6 +1,6 @@
 ---
 title: How to listen for htmx events
-link_title: htmx events
+link_title: Listen for htmx events
 category: JavaScript libraries
 subtitle: Lifecycle hooks
 layout: snippet
@@ -17,7 +17,7 @@ links:
 ## Listen for events
 <!-- {: .-snippets} -->
 
-### After a swap
+### Log a swap
 <!-- {: .-snippet} -->
 
 ```js
@@ -30,7 +30,7 @@ document.body.addEventListener(
 
 **Runs after the DOM updates.** htmx 4 uses colon-separated event names. See [swap events](https://four.htmx.org/docs/htmx-events-guide/#swap-events).
 
-### Before a request
+### Set a request header
 <!-- {: .-snippet} -->
 
 ```js
@@ -44,9 +44,9 @@ document.body.addEventListener(
 ```
 <!-- {: data-highlight="htmx:config:request"} -->
 
-**Changes the outgoing request.** `detail.ctx` exposes the target and swap mode. See [the ctx object](https://four.htmx.org/docs/htmx-events-guide/#the-ctx-object).
+**Sets a request header.** `detail.ctx.request` exposes headers and body. See [the ctx object](https://four.htmx.org/docs/htmx-events-guide/#the-ctx-object).
 
-### Inline handler
+### Handle a click inline
 <!-- {: .-snippet} -->
 
 ```html

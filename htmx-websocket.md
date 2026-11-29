@@ -1,6 +1,6 @@
 ---
 title: How to use WebSockets with htmx
-link_title: htmx WebSockets
+link_title: Send WebSocket messages
 category: JavaScript libraries
 subtitle: Two-way messaging
 layout: snippet
@@ -26,7 +26,7 @@ links:
 ```
 <!-- {: data-highlight="hx-ws.js"} -->
 
-**Registers hx-ws.** Load it after htmx; see the docs for CDN URLs. See [installing hx-ws](https://four.htmx.org/extensions/hx-ws/#installing).
+**Registers hx-ws.** Load it after htmx. See [installing hx-ws](https://four.htmx.org/extensions/hx-ws/#installing).
 
 ### Append messages
 <!-- {: .-snippet} -->

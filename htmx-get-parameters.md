@@ -1,6 +1,6 @@
 ---
 title: How to send parameters with hx-get
-link_title: htmx GET parameters
+link_title: Send GET parameters
 category: JavaScript libraries
 subtitle: GET query parameters
 layout: snippet
@@ -17,7 +17,7 @@ links:
 ## Send parameters
 <!-- {: .-snippets} -->
 
-### From an input
+### Send an input's value
 <!-- {: .-snippet} -->
 
 ```html
@@ -29,7 +29,7 @@ links:
 
 **Sends the input's value.** The GET URL becomes `/search?q=...`. See [hx-get](https://four.htmx.org/reference/attributes/hx-get).
 
-### From another field
+### Include another field
 <!-- {: .-snippet} -->
 
 ```html
@@ -40,9 +40,9 @@ links:
 ```
 <!-- {: data-highlight="hx-include"} -->
 
-**Adds external values.** The request goes to `/rows?page=2`. See [hx-include](https://four.htmx.org/reference/attributes/hx-include).
+**Includes a named field.** The request goes to `/rows?page=2`. See [hx-include](https://four.htmx.org/reference/attributes/hx-include).
 
-### Computed values
+### Compute a value
 <!-- {: .-snippet} -->
 
 ```html

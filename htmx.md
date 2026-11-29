@@ -52,6 +52,7 @@ links:
 ```html
 <button hx-get="/messages" hx-target="#list">Refresh</button>
 <button hx-post="/messages" hx-target="#list">Send</button>
+<div id="list"></div>
 ```
 <!-- {: data-highlight="hx-get; hx-post"} -->
 
@@ -68,8 +69,6 @@ See: [hx-get](https://four.htmx.org/reference/attributes/hx-get)
 ```
 <!-- {: data-highlight="hx-put; hx-patch; hx-delete"} -->
 
-Use whichever HTTP verb the endpoint expects.
-
 See: [hx-put](https://four.htmx.org/reference/attributes/hx-put)
 
 ### Form-style requests
@@ -81,7 +80,7 @@ See: [hx-put](https://four.htmx.org/reference/attributes/hx-put)
 ```
 <!-- {: data-highlight="hx-action; hx-method"} -->
 
-htmx 4 also accepts form-style URL and method attributes.
+htmx 4 accepts `hx-action` and `hx-method` as form-style aliases.
 
 See: [hx-action](https://four.htmx.org/reference/attributes/hx-action)
 
@@ -91,7 +90,7 @@ See: [hx-action](https://four.htmx.org/reference/attributes/hx-action)
 
 ```html
 <input name="email" hx-post="/check">
-<select name="plan" hx-get="/price">
+<select name="plan" hx-get="/price"></select>
 <form hx-post="/signup"><button>Sign up</button></form>
 ```
 
@@ -193,6 +192,7 @@ See: [Configuring swaps](https://four.htmx.org/docs/#configuring-swaps)
 ```html
 <button hx-get="/more" hx-target="#list" hx-swap="append">
 <button hx-get="/row/1" hx-swap="outerHTML">
+<div id="list"></div>
 ```
 <!-- {: data-highlight="append; outerHTML"} -->
 
@@ -309,8 +309,6 @@ See: [hx-trigger](https://four.htmx.org/reference/attributes/hx-trigger)
 <script src="/js/ext/hx-sse.js"></script>
 ```
 <!-- {: data-highlight="hx-sse.js"} -->
-
-Load the extension script after htmx; see the docs for CDN URLs.
 
 See: [Using extensions](https://four.htmx.org/docs/#using-extensions)
 

@@ -52,6 +52,7 @@ links:
 
 - **It lives on your computer:** it runs your own Claude Code or Codex, on that plan.
 - **That machine must be awake:** Slack, GitHub and Linear requests wait up to a day if it is asleep.
+- **No Bots section?** turn on **Settings → Bots → Enable bots**.
 
 See: [Create a bot](https://orca.dev/docs/bots#create-a-bot)
 
@@ -142,7 +143,7 @@ orca automations watch-pr acme/web#482 --bot scout \
 ```
 <!-- {: data-highlight="watch-pr"} -->
 
-`--on` replaces `--trigger` and can be repeated; use a second automation for a schedule. `watch-pr` fires once on the next CI, conflict, review or merge event, then deletes itself.
+`--on` replaces `--trigger` and repeats for more events; schedules need a second automation. `watch-pr` fires once on the next CI, conflict or review, then deletes itself. Events silent? Sign in and add the connector.
 
 See: [Bot automations and events](https://orca.dev/docs/cli/automations#bot-automations-and-events)
 
@@ -211,15 +212,6 @@ See: [Permissions](https://orca.dev/docs/bots/security#permissions)
 
 See: [Who can ask](https://orca.dev/docs/bots/security#who-can-ask)
 
-### Troubleshooting
-
-- **Bot is silent:** its computer must be awake; requests wait up to a day.
-- **No Bots section:** turn on **Settings → Bots → Enable bots**.
-- **Events do not fire:** sign in to Orca, add the connector, then check `orca automations trigger-options --bot scout`.
-- **Schedules paused:** template schedules start off, and turning bots off stops new runs.
-
-See: [Bots quickstart](https://orca.dev/docs/bots#put-it-on-a-schedule)
-
 ### Bot CLI
 
 | Command | Purpose |
@@ -229,6 +221,7 @@ See: [Bots quickstart](https://orca.dev/docs/bots#put-it-on-a-schedule)
 | `orca bot new-chat --bot scout` | Start a fresh Home Chat |
 | `orca bot memory forget --fact "…"` | Remove a memory fact |
 | `orca automations list` | All automations |
+| `orca automations trigger-options --bot scout` | Events the bot can start on |
 
 Most bot commands also run from the bot's own chat, where `--bot` is implied.
 

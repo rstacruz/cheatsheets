@@ -17,8 +17,8 @@ fragments:
   - "Cmd-J"
   - "Cmd-P"
   - "Cmd-T"
-  - "worker_done"
-  - "Dispatch"
+  - "Cmd+Shift+]"
+  - "Force push"
   - "Cloud VM"
   - "Local"
   - "Mobile"
@@ -76,7 +76,7 @@ orca worktree create --name fix-login \
 ```
 <!-- {: data-highlight="orca worktree create" } -->
 
-Creates a real git worktree on a new branch and starts the agent in it. Run it inside the repo, or pass `--repo` from elsewhere.
+Click **+** next to the repo and pick an agent, or run the command above. The agent must be installed and signed in on this machine; its work counts against that plan.
 
 See: [Worktrees](https://orca.dev/docs/model/worktrees)
 
@@ -87,6 +87,7 @@ See: [Worktrees](https://orca.dev/docs/model/worktrees)
 | `Cmd-J`  | Jump to a worktree or tab |
 | `Cmd-P`  | Quick-open a file         |
 | `Cmd-T`  | New terminal tab          |
+| `Cmd+Shift+]` / `[` | Next / previous tab |
 
 <!-- {: .-shortcuts} -->
 
@@ -96,15 +97,18 @@ See: [Quick open and jump palette](https://orca.dev/docs/model/quick-open)
 
 ### Split the view
 
-#### Ways to split
+#### Tabs and panes
 
-- Drag a worktree tab to the right or bottom edge of a pane.
-- Drag a terminal or file tab to split that pane.
-- Watch agent tabs for working, waiting, and done states.
+- A tab holds one thing: an agent terminal, editor, browser, diff, or PR.
+- Tabs group into panes; drag a tab to a pane edge to split it.
+- Right edge splits left/right; bottom edge splits top/bottom. Splits nest.
+- Each worktree keeps its own layout, so switching worktrees swaps the panes.
+
+Use splits to watch two agents, or an agent and its diff. See [Run parallel agents](./orca-parallel-agents).
 
 See: [Tabs, panes and splits](https://orca.dev/docs/model/tabs-panes-splits)
 
-### Ship the winner
+### Ship an agent's work
 
 #### Ship it
 
@@ -157,34 +161,6 @@ See: [Chat UI](https://orca.dev/docs/agents/native-chat)
 It hands code changes to workers in new worktrees.
 
 See: [Bots quickstart](https://orca.dev/docs/bots)
-
-### Runs and workers
-
-| Piece | Role |
-| --- | --- |
-| **Run** | Durable namespace and inbox |
-| **Task** | Spec, dependencies, status |
-| **Dispatch** | One attempt on a terminal |
-| **Worker** | Supervised agent |
-
-<!-- {: .-headers} -->
-
-A coordinator waits for `worker_done`, escalations, or questions.
-
-See: [Orchestration](https://orca.dev/docs/cli/orchestration)
-
-### Run modes
-
-- Local desktop
-- SSH target
-- Remote Orca Server
-- Cloud VM
-
-<!-- {: .-enum-wide} -->
-
-The runtime can stay on your laptop or move to a machine that keeps agents alive.
-
-See: [Ways to run Orca](https://orca.dev/docs/ways-to-run)
 
 ## Worktrees
 
@@ -313,6 +289,8 @@ See: [Mobile companion](https://orca.dev/docs/mobile)
 
 - [Create an Orca worktree](./orca-worktree-create)
 - [Run parallel agents](./orca-parallel-agents)
+- [Run supervised workers](./orca-cli-orchestration)
+- [Run Orca headless](./orca-cli-remote-server)
 - [Share worktree dependencies](./orca-share-worktree-deps)
 - [Review an AI diff](./orca-review-ai-diff)
 - [Run a worktree over SSH](./orca-ssh-worktree)

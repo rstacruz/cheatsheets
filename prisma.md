@@ -43,7 +43,7 @@ links:
 ### Initialize
 
 ```bash
-# dev tools
+# dev tools (dotenv loads .env)
 npm install -D prisma@prev dotenv
 ```
 

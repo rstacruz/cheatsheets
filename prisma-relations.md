@@ -4,6 +4,7 @@ subtitle: Model linked data
 link_title: Prisma define relation
 category: Databases
 layout: snippet
+description: "Define a one-to-many relation with `posts Post[]` and `author User @relation(fields: [authorId], references: [id])`; give each model an `@id`."
 created_at: 2026-11-30
 updated: 2026-11-30
 last_verified_with: "Prisma ORM 7.10.1."

@@ -4,6 +4,7 @@ subtitle: Apply migrations in production
 link_title: Prisma deploy migrations
 category: Databases
 layout: snippet
+description: "Run `npx prisma@prev migrate deploy` to apply pending migrations in production, then check them with `npx prisma@prev migrate status`."
 created_at: 2026-11-30
 updated: 2026-11-30
 last_verified_with: "Prisma ORM 7.10.1."
@@ -20,10 +21,27 @@ links:
 ### Apply pending migrations
 <!-- {: .-snippet} -->
 
+#### Command
+
 ```bash
 npx prisma@prev migrate deploy
 ```
 <!-- {: data-highlight="migrate deploy"} -->
+
+
+#### Output
+
+```text
+Applying migration `20261129203505_init`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261129203505_init/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+```
 
 **Updates the database.** Pending migrations apply without drift checks or database resets. See [prisma migrate deploy](https://www.prisma.io/docs/cli/v7/migrate/deploy).
 

@@ -4,6 +4,7 @@ subtitle: Sync schema without migrations
 link_title: Prisma push schema
 category: Databases
 layout: snippet
+description: "Run `npx prisma@prev db push` to sync the schema without migrations; add `--accept-data-loss` only when the dropped data is intentional."
 created_at: 2026-11-30
 updated: 2026-11-30
 last_verified_with: "Prisma ORM 7.10.1."
@@ -18,10 +19,19 @@ links:
 ### Push the schema
 <!-- {: .-snippet} -->
 
+#### Command
+
 ```bash
 npx prisma@prev db push
 ```
 <!-- {: data-highlight="db push"} -->
+
+
+#### Output
+
+```text
+SQLite database x.db created at file:./x.db
+```
 
 **Syncs without migrations.** Best for prototyping. In v7, the client is not regenerated automatically. See [prisma db push](https://www.prisma.io/docs/cli/v7/db/push).
 

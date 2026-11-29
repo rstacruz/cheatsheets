@@ -4,6 +4,7 @@ subtitle: Query related records
 link_title: Prisma include relations
 category: Databases
 layout: snippet
+description: "Query with `include: { posts: true }` to load related rows, or nest `select` to limit the fields returned from each relation."
 created_at: 2026-11-30
 updated: 2026-11-30
 last_verified_with: "Prisma ORM 7.10.1."

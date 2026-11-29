@@ -51,21 +51,3 @@ git clone -b <name> --depth 1 \
 
 **Fetches one commit.** For a local path, use a `file://` URL so the depth applies. See [git-clone](https://git-scm.com/docs/git-clone).
 
-### Fetch another branch later
-<!-- {: .-snippet} -->
-
-#### Track it
-
-```bash
-git remote set-branches --add origin <other>
-```
-<!-- {: data-highlight="set-branches --add"} -->
-
-#### Fetch it
-
-```bash
-git fetch origin <other>
-```
-<!-- {: data-highlight="git fetch origin"} -->
-
-**Adds the remote-tracking ref.** Run `git switch <other>` to create a local branch. See [git-remote](https://git-scm.com/docs/git-remote).

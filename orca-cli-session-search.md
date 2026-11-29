@@ -36,11 +36,12 @@ orca search --query "rate limit" \
 
 ```bash
 orca search --query "migration" \
-  --agent codex --since 30d --json
+  --agent codex --since 2026-11-01T00:00:00Z \
+  --json
 ```
 <!-- {: data-highlight="--agent codex"} -->
 
-**Narrows by agent and time.** `--since` accepts a date or a relative window such as `30d`. See [session search](https://orca.dev/docs/cli/reference#session-search).
+**Narrows by agent and time.** `--since` takes an ISO 8601 timestamp with an offset, such as `2026-11-01T00:00:00Z`. See [session search](https://orca.dev/docs/cli/reference#session-search).
 
 ### Check the index
 <!-- {: .-snippet} -->

@@ -13,8 +13,8 @@ tier: t3
 links:
   - title: Orchestration
     url: https://orca.dev/docs/cli/orchestration
-  - title: Orca CLI reference
-    url: https://orca.dev/docs/cli/reference#worktrees
+  - title: Worker contract
+    url: https://orca.dev/docs/cli/orchestration#worker-contract
 ---
 
 ## Orchestration

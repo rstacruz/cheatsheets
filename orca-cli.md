@@ -6,8 +6,8 @@ subtitle: Agent IDE command line
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_at: 2026-11-29
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 last_verified_with: "Orca 1.4.282."
 tier: t1
 fragments:
@@ -20,13 +20,9 @@ fragments:
   - "terminal send"
   - "terminal wait"
   - "tui-idle"
-  - "orca search"
   - "orca automations"
   - "--trigger daily"
-  - "orca snapshot"
-  - "@e3"
-  - "orchestration"
-  - "worker-start"
+  - "orca skills"
   - "--json"
 keywords:
   - Orca CLI
@@ -52,20 +48,12 @@ links:
 ```bash
 # macOS; AppImage and .deb on GitHub Releases
 brew install --cask stablyai/orca/orca
+command -v orca          # CLI path, once registered
+orca status --json       # fails until the app runs
 ```
-<!-- {: data-highlight="brew install" } -->
+<!-- {: data-highlight="brew install"} -->
 
-```bash
-# prints the CLI path when registered
-command -v orca
-```
-
-```bash
-# fails until the app runs
-orca status --json
-```
-
-The CLI ships with the desktop app; register it under Settings → General → Orca CLI. On Linux the command is `orca-ide`, because bare `orca` is the GNOME screen reader.
+The CLI ships with the desktop app; register it under **Settings → General → Orca CLI**. On Linux the command is `orca-ide`; bare `orca` is the GNOME screen reader.
 
 See: [Install](https://orca.dev/docs/install)
 
@@ -244,25 +232,6 @@ orca agent read <id> --json
 
 See: [Agents and sessions](https://orca.dev/docs/model/agents-sessions)
 
-### Search transcripts
-
-```bash
-# exclude tool output
-orca search --query "rate limit" \
-  --scope conversation --limit 20 --json
-```
-<!-- {: data-highlight="--scope conversation" } -->
-
-```bash
-# narrow by agent and age
-orca search --query "migration" \
-  --agent codex --since 2026-11-01T00:00:00Z --json
-```
-
-Full-text search covers indexed sessions on one host. Enable it under Settings → Agent Session History; `--index-status` reports indexing state without running a query.
-
-See: [Session search](https://orca.dev/docs/cli/reference#session-search)
-
 ## Terminals
 
 ### Read output
@@ -337,142 +306,6 @@ orca terminal split --terminal <handle> \
 `vertical` splits left and right; `horizontal` splits top and bottom. `terminal create` makes a shell terminal, not an agent launch.
 
 See: [Terminals](https://orca.dev/docs/cli/reference#terminals)
-
-## Coordinate agents
-
-### Create a run
-
-```bash
-# durable Run namespace
-orca orchestration run-create \
-  --objective "Split QA and summarize blockers" --json
-```
-<!-- {: data-highlight="run-create" } -->
-
-```bash
-# a work item for a worker
-orca orchestration task-create \
-  --spec "Audit billing settings" \
-  --task-title "Billing audit" --json
-```
-
-Orchestration adds a Run, tasks, dispatches, supervised workers, and decision gates. Enable it under Settings → Experimental before using these commands.
-
-See: [Orchestration](https://orca.dev/docs/cli/orchestration)
-
-### Start a worker
-
-```bash
-orca orchestration worker-start --task <taskId> \
-  --worktree new-child --name billing-audit \
-  --agent codex --setup run --json
-```
-<!-- {: data-highlight="worker-start" } -->
-
-A worker must report `worker_done`, ask blocking questions through the coordinator, and optionally send heartbeats. Use `--worktree current` to reuse the current pane's workspace.
-
-See: [Supervised loop](https://orca.dev/docs/cli/orchestration#preferred-supervised-loop)
-
-### Wait for workers
-
-```bash
-orca orchestration check --wait \
-  --types worker_done,escalation,question \
-  --timeout-ms 900000 --json
-```
-<!-- {: data-highlight="--wait" } -->
-
-`check` returns the oldest unacked delivery; ack it with `--ack <deliveryId>` on the next call. Group addresses such as `@all` and `@codex` broadcast a message.
-
-See: [Messaging notes](https://orca.dev/docs/cli/orchestration#messaging-notes)
-
-### Report done
-
-```bash
-orca orchestration send --type worker_done \
-  --subject "Completed audit" \
-  --body "Fixed footer overlap; no follow-ups." \
-  --task-id <taskId> --dispatch-id <dispatchId> \
-  --outcome succeeded --json
-```
-<!-- {: data-highlight="worker_done" } -->
-
-Send `worker_done` exactly once, even on failure. Include both ids so a stale retry cannot complete the wrong dispatch, and set `--outcome`.
-
-See: [Worker contract](https://orca.dev/docs/cli/orchestration#worker-contract)
-
-## Browser
-
-### Drive a page
-
-```bash
-# open the page
-orca goto --url http://localhost:3000 --worktree active --json
-```
-
-```bash
-# refs for this page
-orca snapshot --worktree active --json
-```
-<!-- {: data-highlight="orca snapshot" } -->
-
-```bash
-# act on a ref
-orca click --element @e3 --worktree active --json
-```
-
-```bash
-# type into a field
-orca fill --element @e1 --value "me@example.com" --json
-```
-
-Refs such as `@e3` come from `snapshot`; re-snapshot after navigation or a stale-ref error. These commands drive Orca's built-in browser, not Chrome.
-
-See: [Built-in browser](https://orca.dev/docs/cli/reference#built-in-browser)
-
-### Capture the page
-
-```bash
-# viewport
-orca screenshot --worktree active --json
-```
-
-```bash
-# whole scrollable page
-orca full-screenshot --worktree active --json
-```
-<!-- {: data-highlight="full-screenshot" } -->
-
-```bash
-# recent console output
-orca console --limit 50 --worktree active --json
-```
-
-```bash
-# recent network requests
-orca network --limit 50 --worktree active --json
-```
-
-`full-screenshot` captures the whole scrollable page. `console` and `network` return recent entries from the active tab.
-
-See: [Built-in browser](https://orca.dev/docs/cli/reference#built-in-browser)
-
-### Emulate a device
-
-```bash
-# switch the active tab's viewport
-orca set device --name "iPhone 12" --worktree active --json
-```
-<!-- {: data-highlight="set device" } -->
-
-```bash
-# capture the device-sized page
-orca screenshot --worktree active --json
-```
-
-Device profiles set the viewport for responsive checks and apply to the active tab.
-
-See: [Browser device emulation](https://orca.dev/docs/cli/reference#built-in-browser)
 
 ## Automations
 
@@ -600,28 +433,6 @@ orca skills update --all
 `skills get` prints the version-matched guide from the running binary; `install` and `update` wrap `npx skills` and need no runtime. Prefer `--json` only for listing commands.
 
 See: [Skills registry](https://orca.dev/docs/cli/skills)
-
-### Run a headless server
-
-```bash
-# foreground server
-orca serve --port 6768 --json
-```
-<!-- {: data-highlight="orca serve" } -->
-
-```bash
-# restart under a service manager
-orca serve --supervise --json
-```
-
-```bash
-# preview the unit or agent
-orca serve service install --port 6768 --dry-run
-```
-
-`serve` runs the runtime without the desktop window for remote or headless hosts. The supervisor restarts after failures, and `service install` writes a per-user LaunchAgent or systemd unit.
-
-See: [Runtime commands](https://orca.dev/docs/cli/reference#runtime-commands)
 
 ## Reference
 

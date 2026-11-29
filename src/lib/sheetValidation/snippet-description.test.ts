@@ -4,7 +4,6 @@ import { getDescription, toPlainText } from '../seo/seo'
 import { isSheetSlug } from './baseline'
 
 const MAX_LENGTH = 155
-const CODE_TOKEN = /`[^`]+`/
 const CHEATSHEET = /\bcheatsheets?\b/i
 const GENERIC_OPENER =
   /^(?:how\s+to\b|learn\b|this\b|a\s+guide\b|find\s+out\b|discover\b|everything\b|all\s+about\b|the\b|an?\b)/i
@@ -20,7 +19,6 @@ export function findDescriptionIssues(description?: string) {
   const issues: string[] = []
   if (description.length > MAX_LENGTH)
     issues.push(`${description.length} characters (max ${MAX_LENGTH})`)
-  if (!CODE_TOKEN.test(description)) issues.push('no backticked token')
   if (CHEATSHEET.test(description)) issues.push('mentions cheatsheet')
   if (GENERIC_OPENER.test(description)) issues.push('generic opener')
   if (!description.endsWith('.')) issues.push('does not end with a period')
@@ -30,14 +28,14 @@ export function findDescriptionIssues(description?: string) {
 const GOOD = [
   'Run `psql --version` to print the client version, or `SELECT version();` on the server.',
   'Use `display: grid` with `grid-template-columns` to lay items out in columns.',
-  '`git reset --soft HEAD~1` moves the last commit back to the index.'
+  '`git reset --soft HEAD~1` moves the last commit back to the index.',
+  'English has no zero plural category; branch on the count instead.'
 ]
 
 const BAD = [
   ['How to check the PostgreSQL version', 'generic opener'],
   ['Learn how to loop over an array.', 'generic opener'],
   ['A guide to clearing the terminal.', 'generic opener'],
-  ['Clears the terminal screen.', 'no backticked token'],
   [
     'Run `clear` to clear the terminal and reset it. A cheatsheet for shells.',
     'mentions cheatsheet'

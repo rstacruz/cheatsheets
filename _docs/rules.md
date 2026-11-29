@@ -957,7 +957,7 @@ layout: snippet
 
 🤖 Check: `snippet/description-answer-first`.
 
-Open the meta description with the answer: the command, flag, property, or value the reader needs. Write "Run `psql --version` to…" or "Use `display: grid` to…", not "Learn how to…" or a restatement of the title. Include at least one backticked token from the sheet, keep it under 155 characters, and end with a period.
+Open the meta description with the answer: the command, flag, property, or value the reader needs. Write "Run `psql --version` to…" or "Use `display: grid` to…", not "Learn how to…" or a restatement of the title. Include the exact command or value when it is the answer; backticks are an authoring aid and are stripped from the meta description, so the sentence must read naturally without them. Keep it under 155 characters and end with a period.
 
 ```yaml
 title: How to check the PostgreSQL version

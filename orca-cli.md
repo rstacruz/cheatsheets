@@ -50,11 +50,20 @@ links:
 ### Install
 
 ```bash
+# macOS; AppImage and .deb on GitHub Releases
 brew install --cask stablyai/orca/orca
-command -v orca
-orca status --json
 ```
 <!-- {: data-highlight="brew install" } -->
+
+```bash
+# prints the CLI path when registered
+command -v orca
+```
+
+```bash
+# fails until the app runs
+orca status --json
+```
 
 The CLI ships with the desktop app; register it under Settings → General → Orca CLI. On Linux the command is `orca-ide`, because bare `orca` is the GNOME screen reader.
 
@@ -63,12 +72,17 @@ See: [Install](https://orca.dev/docs/install)
 ### Verify the runtime
 
 ```bash
+# must reach the running app
 orca status --json
-orca open --json
 ```
 <!-- {: data-highlight="orca status" } -->
 
-`status` must reach a running Orca before any other command works. Use `open` only when Orca is closed; it brings the desktop window forward.
+```bash
+# brings the window forward; use only when closed
+orca open --json
+```
+
+`status` must reach a running Orca before any other runtime command works. Use `open` only when Orca is closed; it brings the desktop window forward.
 
 See: [CLI reference](https://orca.dev/docs/cli/reference#verify-the-runtime)
 
@@ -105,12 +119,25 @@ See: [Launch an agent](https://orca.dev/docs/cli/reference#launch-an-agent-in-an
 ### Select a workspace
 
 ```bash
+# enclosing workspace
 orca worktree show --worktree active --json
-orca worktree show --worktree path:/projects/app --json
-orca worktree show --worktree branch:fix-login --json
-orca worktree show --worktree issue:123 --json
 ```
 <!-- {: data-highlight="active" } -->
+
+```bash
+# absolute path
+orca worktree show --worktree path:/projects/app --json
+```
+
+```bash
+# branch name
+orca worktree show --worktree branch:fix-login --json
+```
+
+```bash
+# linked issue number
+orca worktree show --worktree issue:123 --json
+```
 
 Most commands take a selector instead of an id. Use `active` or `current` from inside a workspace; scripts should pass an explicit selector.
 
@@ -119,11 +146,20 @@ See: [Selectors](https://orca.dev/docs/cli/reference#selectors)
 ### Inspect
 
 ```bash
+# one repo's worktrees
 orca worktree list --repo id:<repoId> --json
+```
+
+```bash
+# every workspace, folders included
 orca worktree ps --json
-orca worktree current --json
 ```
 <!-- {: data-highlight="orca worktree ps" } -->
+
+```bash
+# the workspace enclosing this shell
+orca worktree current --json
+```
 
 `ps` lists every workspace, folder workspaces included, while `list` returns one repo's worktrees. Copy the whole `id` field, `<repoId>::<path>`, for later commands.
 
@@ -132,12 +168,17 @@ See: [Worktrees](https://orca.dev/docs/cli/reference#worktrees)
 ### Link a review
 
 ```bash
+# create a worktree for a PR
 orca worktree create --name review-api \
   --pr 123 --json
+```
+<!-- {: data-highlight="--pr 123" } -->
+
+```bash
+# attach an existing review or issue
 orca reference add https://github.com/acme/api/pull/5123 \
   --worktree active --json
 ```
-<!-- {: data-highlight="--pr 123" } -->
 
 `--pr` links a GitHub pull request. `reference add` takes pull request, issue, or Linear URLs, and `reference find STA-1234` maps an issue key to its workspaces.
 
@@ -162,7 +203,7 @@ See: [Worktree checkpoints](https://orca.dev/docs/cli/worktree-checkpoints)
 orca worktree rm --worktree id:<repoId>::<path> \
   --force --json
 ```
-<!-- {: data-highlight="--force" } -->
+<!-- {: data-highlight="orca worktree rm" } -->
 
 `rm` refuses `active` and `current`, so pass an exact selector. `--force` skips the confirmation.
 
@@ -173,11 +214,20 @@ See: [Worktrees](https://orca.dev/docs/model/worktrees)
 ### Discover agents
 
 ```bash
+# ids accepted by --agent
 orca agent installed --json
-orca agent list --json
-orca agent show <id> --json
 ```
 <!-- {: data-highlight="orca agent installed" } -->
+
+```bash
+# running and sleeping sessions
+orca agent list --json
+```
+
+```bash
+# one session's location and state
+orca agent show <id> --json
+```
 
 `installed` lists ids valid for `--agent`, including the default agent. `list` covers running and sleeping sessions on this host, with `orcaSessionId`, kind, state, and last reply.
 
@@ -197,12 +247,17 @@ See: [Agents and sessions](https://orca.dev/docs/model/agents-sessions)
 ### Search transcripts
 
 ```bash
+# exclude tool output
 orca search --query "rate limit" \
   --scope conversation --limit 20 --json
+```
+<!-- {: data-highlight="--scope conversation" } -->
+
+```bash
+# narrow by agent and age
 orca search --query "migration" \
   --agent codex --since 30d --json
 ```
-<!-- {: data-highlight="--scope conversation" } -->
 
 Full-text search covers indexed sessions on one host. Enable it under Settings → Agent Session History; `--index-status` reports indexing state without running a query.
 
@@ -213,8 +268,17 @@ See: [Session search](https://orca.dev/docs/cli/reference#session-search)
 ### Read output
 
 ```bash
+# terminals in this worktree
 orca terminal list --json
+```
+
+```bash
+# accumulated stream
 orca terminal read --terminal <handle> --json
+```
+
+```bash
+# rendered screen
 orca terminal read --terminal <handle> --screen --json
 ```
 <!-- {: data-highlight="--screen" } -->
@@ -226,8 +290,13 @@ See: [Terminals](https://orca.dev/docs/cli/reference#terminals)
 ### Send input
 
 ```bash
+# input accepted, turn unproven
 orca terminal send --terminal <handle> \
   --text "run the focused tests" --enter --json
+```
+
+```bash
+# wait for submission proof
 orca terminal send --terminal <handle> \
   --text "yes, continue" --enter --wait-submit 30 --json
 ```
@@ -252,8 +321,14 @@ See: [Terminals](https://orca.dev/docs/cli/reference#terminals)
 ### Create and split
 
 ```bash
+# a shell terminal, not an agent
 orca terminal create --worktree active \
   --title "tests" --command "pnpm test" --json
+```
+<!-- {: data-highlight="orca terminal create" } -->
+
+```bash
+# vertical splits left/right
 orca terminal split --terminal <handle> \
   --direction vertical --command "pnpm dev" --json
 ```
@@ -268,13 +343,18 @@ See: [Terminals](https://orca.dev/docs/cli/reference#terminals)
 ### Create a run
 
 ```bash
+# durable Run namespace
 orca orchestration run-create \
   --objective "Split QA and summarize blockers" --json
+```
+<!-- {: data-highlight="run-create" } -->
+
+```bash
+# a work item for a worker
 orca orchestration task-create \
   --spec "Audit billing settings" \
   --task-title "Billing audit" --json
 ```
-<!-- {: data-highlight="run-create" } -->
 
 Orchestration adds a Run, tasks, dispatches, supervised workers, and decision gates. Enable it under Settings → Experimental before using these commands.
 
@@ -326,12 +406,25 @@ See: [Worker contract](https://orca.dev/docs/cli/orchestration#worker-contract)
 ### Drive a page
 
 ```bash
+# open the page
 orca goto --url http://localhost:3000 --worktree active --json
+```
+
+```bash
+# refs for this page
 orca snapshot --worktree active --json
-orca click --element @e3 --worktree active --json
-orca fill --element @e1 --value "me@example.com" --json
 ```
 <!-- {: data-highlight="orca snapshot" } -->
+
+```bash
+# act on a ref
+orca click --element @e3 --worktree active --json
+```
+
+```bash
+# type into a field
+orca fill --element @e1 --value "me@example.com" --json
+```
 
 Refs such as `@e3` come from `snapshot`; re-snapshot after navigation or a stale-ref error. These commands drive Orca's built-in browser, not Chrome.
 
@@ -340,12 +433,25 @@ See: [Built-in browser](https://orca.dev/docs/cli/reference#built-in-browser)
 ### Capture the page
 
 ```bash
+# viewport
 orca screenshot --worktree active --json
+```
+
+```bash
+# whole scrollable page
 orca full-screenshot --worktree active --json
-orca console --limit 50 --worktree active --json
-orca network --limit 50 --worktree active --json
 ```
 <!-- {: data-highlight="full-screenshot" } -->
+
+```bash
+# recent console output
+orca console --limit 50 --worktree active --json
+```
+
+```bash
+# recent network requests
+orca network --limit 50 --worktree active --json
+```
 
 `full-screenshot` captures the whole scrollable page. `console` and `network` return recent entries from the active tab.
 
@@ -354,10 +460,15 @@ See: [Built-in browser](https://orca.dev/docs/cli/reference#built-in-browser)
 ### Emulate a device
 
 ```bash
+# switch the active tab's viewport
 orca set device --name "iPhone 12" --worktree active --json
-orca screenshot --worktree active --json
 ```
 <!-- {: data-highlight="set device" } -->
+
+```bash
+# capture the device-sized page
+orca screenshot --worktree active --json
+```
 
 Device profiles set the viewport for responsive checks and apply to the active tab.
 
@@ -397,12 +508,25 @@ See: [Choose where runs happen](https://orca.dev/docs/cli/automations#choose-whe
 ### Run and inspect
 
 ```bash
+# schedules on this host
 orca automations list --json
+```
+
+```bash
+# one schedule's details
 orca automations show <automationId> --json
+```
+
+```bash
+# start a manual run
 orca automations run <automationId> --json
-orca automations edit <automationId> --enabled --json
 ```
 <!-- {: data-highlight="orca automations run" } -->
+
+```bash
+# enable or change it
+orca automations edit <automationId> --enabled --json
+```
 
 `run` triggers a manual run before the next scheduled time. `edit` changes the schedule, prompt, target, or enabled state; `remove` deletes the automation and its history.
 
@@ -413,20 +537,34 @@ See: [Review and enable](https://orca.dev/docs/cli/automations#review-and-enable
 ### Choose a host
 
 ```bash
+# every reachable machine
 orca host list --json
+```
+
+```bash
+# one SSH target
 orca worktree ps --host ssh:<target-id> --json
+```
+
+```bash
+# a paired Orca server
 orca worktree ps --environment <server-name> --json
 ```
 <!-- {: data-highlight="--environment <server-name>" } -->
 
-`--host` targets this machine, an SSH target, or a paired server; `--environment` selects which Orca receives the command. Remote scripts should use full server-side selectors.
+`--host` targets this machine or an SSH target; `--environment` routes the command to a paired server. Remote scripts should use full server-side selectors.
 
 See: [Choose a host](https://orca.dev/docs/cli/reference#choose-a-host)
 
 ### Set repo defaults
 
 ```bash
+# registered repos
 orca repo list --json
+```
+
+```bash
+# default base for new worktrees
 orca repo set-base-ref --repo id:<repoId> \
   --ref origin/main --json
 ```
@@ -439,12 +577,25 @@ See: [Repos](https://orca.dev/docs/cli/reference#repos)
 ### Install skills
 
 ```bash
+# bundled guides
 orca skills list
+```
+
+```bash
+# version-matched guide
 orca skills get orca-cli
+```
+
+```bash
+# install into agent dirs
 orca skills install --skill orca-cli --skill orchestration
+```
+<!-- {: data-highlight="orca skills install" } -->
+
+```bash
+# refresh installed skills
 orca skills update --all
 ```
-<!-- {: data-highlight="orca skills get" } -->
 
 `skills get` prints the version-matched guide from the running binary; `install` and `update` wrap `npx skills` and need no runtime. Prefer `--json` only for listing commands.
 
@@ -453,11 +604,20 @@ See: [Skills registry](https://orca.dev/docs/cli/skills)
 ### Run a headless server
 
 ```bash
+# foreground server
 orca serve --port 6768 --json
-orca serve --supervise --json
-orca serve service install --port 6768 --dry-run
 ```
 <!-- {: data-highlight="orca serve" } -->
+
+```bash
+# restart under a service manager
+orca serve --supervise --json
+```
+
+```bash
+# preview the unit or agent
+orca serve service install --port 6768 --dry-run
+```
 
 `serve` runs the runtime without the desktop window for remote or headless hosts. The supervisor restarts after failures, and `service install` writes a per-user LaunchAgent or systemd unit.
 
@@ -471,7 +631,7 @@ See: [Runtime commands](https://orca.dev/docs/cli/reference#runtime-commands)
 | --- | --- |
 | `--json` | Machine-readable output |
 | `--worktree <selector>` | Target a workspace |
-| `--host <host>` | local, ssh:<id>, or paired server |
+| `--host <host>` | local or ssh:<id> |
 | `--environment <name>` | Route to a paired runtime |
 | --- | --- |
 | `--terminal <handle>` | Target a terminal |
@@ -497,6 +657,6 @@ See: [Agent habits](https://orca.dev/docs/cli/reference#agent-habits)
 ## Also see
 
 - [Orca cheatsheet](./orca)
-- [Orca keyboard shortcuts](./orca-keys)
+- [Orca webhook keys and tokens](./orca-keys)
 - [Orca bots](./orca-bots)
 <!-- {: .-also-see} -->

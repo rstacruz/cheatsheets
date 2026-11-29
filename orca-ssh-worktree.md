@@ -21,6 +21,19 @@ links:
 ## Use a remote host
 <!-- {: .-snippets} -->
 
+### Create on the host
+<!-- {: .-snippet} -->
+
+```sh
+orca worktree create --name fix \
+  --project app \
+  --host ssh:dev-box \
+  --agent codex
+```
+<!-- {: data-highlight="--host ssh:dev-box"} -->
+
+**Runs everything remotely.** `--host` needs a project set up on that host, so pass `--project` (or `--project-host-setup`). The worktree, agent, and git commands run there; the editor and diff stay local. See [SSH worktrees](https://orca.dev/docs/ssh).
+
 ### List hosts
 <!-- {: .-snippet} -->
 
@@ -30,18 +43,6 @@ orca host list --json
 <!-- {: data-highlight="orca host list"} -->
 
 **Prints host selectors.** The list includes this machine, SSH targets, and paired Orca servers. See [choose a host](https://orca.dev/docs/cli/reference#choose-a-host).
-
-### Create on the host
-<!-- {: .-snippet} -->
-
-```sh
-orca worktree create --name fix \
-  --host ssh:dev-box \
-  --agent codex
-```
-<!-- {: data-highlight="--host ssh:dev-box"} -->
-
-**Runs everything remotely.** The worktree, agent, and git commands run on the host; the editor and diff stay local. See [SSH worktrees](https://orca.dev/docs/ssh).
 
 ### Check the prerequisite
 <!-- {: .-snippet} -->

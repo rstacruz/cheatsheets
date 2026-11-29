@@ -38,9 +38,18 @@ const BAD = [
   ['Learn how to loop over an array.', 'generic opener'],
   ['A guide to clearing the terminal.', 'generic opener'],
   ['Clears the terminal screen.', 'no backticked token'],
-  ['Run `clear` to clear the terminal and reset it. A cheatsheet for shells.', 'mentions cheatsheet'],
-  ['Run `clear` to clear the terminal without text', 'does not end with a period'],
-  [`Run \`${'x'.repeat(MAX_LENGTH)}\` to print the value.`, '181 characters (max 155)']
+  [
+    'Run `clear` to clear the terminal and reset it. A cheatsheet for shells.',
+    'mentions cheatsheet'
+  ],
+  [
+    'Run `clear` to clear the terminal without text',
+    'does not end with a period'
+  ],
+  [
+    `Run \`${'x'.repeat(MAX_LENGTH)}\` to print the value.`,
+    '181 characters (max 155)'
+  ]
 ]
 
 it.each(GOOD)('accepts an answer-first description: %s', (description) => {

@@ -4,6 +4,7 @@ link_title: Trigger htmx requests
 category: JavaScript libraries
 subtitle: Request modifiers
 layout: snippet
+description: "Use `hx-trigger=\"keyup changed delay:500ms\"` to debounce a search by 500 milliseconds."
 last_verified_with: "htmx 4.0.2."
 created_at: 2026-11-30
 updated: 2026-11-30

@@ -5,6 +5,7 @@ subtitle: Move files with kubectl cp
 logo: { src: /assets/logos/kubernetes.svg }
 category: Containers
 layout: snippet
+description: "Run `kubectl cp web-0:/app/log.txt ./log.txt` to copy a file out of a pod; swap the paths to copy one in."
 last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
 created_at: 2026-11-27
 updated: 2026-11-28

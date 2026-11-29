@@ -5,6 +5,7 @@ subtitle: Numeric, not lexicographic
 logo: { set: icon-park-outline, name: sort }
 category: Internationalization
 layout: snippet
+description: "Call `numbers.toSorted((a, b) => a - b)` to sort numbers ascending instead of lexicographically."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

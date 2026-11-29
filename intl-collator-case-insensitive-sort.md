@@ -5,6 +5,7 @@ subtitle: Ignore case while sorting
 logo: { set: icon-park-outline, name: sort }
 category: Internationalization
 layout: snippet
+description: "Use `sensitivity: 'accent'` in `Intl.Collator` to ignore case while keeping `cafe` and `café` distinct."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

@@ -5,6 +5,7 @@ subtitle: Restore unreachable stash commits
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+description: "Run `git fsck --unreachable | grep commit` to list unreachable stash commits after a drop."
 last_verified_with: "git 2.56.0."
 tier: t3
 created_at: 2026-11-27

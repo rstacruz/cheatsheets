@@ -5,6 +5,7 @@ subtitle: Snap dates to period boundaries
 logo: { set: icon-park-outline, name: calendar-three }
 category: Date libraries
 layout: snippet
+description: "Run `format(startOfMonth(date), 'yyyy-MM-dd')` to snap a date to the first of its month at midnight."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "date-fns 4.4.0, Node 26.13.1."

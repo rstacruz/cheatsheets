@@ -5,6 +5,7 @@ subtitle: Await tasks concurrently
 logo: { src: /assets/logos/csharp.svg }
 category: C-like
 layout: snippet
+description: "Start each async task, then `await Task.WhenAll(a, b)` to run them concurrently and collect the results."
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28

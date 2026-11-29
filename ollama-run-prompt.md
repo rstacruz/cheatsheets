@@ -5,6 +5,7 @@ subtitle: Chat, prompt, and pipe input
 logo: { set: icon-park-outline, name: play }
 category: Agents
 layout: snippet
+description: "Run `ollama run gemma4:e2b` to open an interactive chat, then type a message; use `/bye` to exit."
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30
 updated: 2026-11-30

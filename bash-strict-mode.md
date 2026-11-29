@@ -5,6 +5,7 @@ subtitle: Fail fast in shell scripts
 logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
+description: "Run `set -euo pipefail` to exit on errors, reject unset variables, and catch failures in pipelines."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-23
 updated: 2026-11-28

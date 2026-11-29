@@ -5,6 +5,7 @@ subtitle: Enter, exit, and list motion
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+description: "Add `transition:fade` to a block to animate it in and out; Svelte waits for the out transition before removing the node."
 last_verified_with: "Svelte 5.59.2."
 created_at: 2026-11-26
 updated: 2026-11-28

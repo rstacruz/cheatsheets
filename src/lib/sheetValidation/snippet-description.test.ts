@@ -3,6 +3,7 @@ import { getJSONLDsForPage } from '../seo/jsonLd'
 import { getDescription, toPlainText } from '../seo/seo'
 import { isSheetSlug } from './baseline'
 
+const MIN_LENGTH = 80
 const MAX_LENGTH = 155
 const BARE_FRAGMENT =
   /^(?:-{1,2}[a-z][\w-]*|[=!<>~&|+*%]+|\[\[?\s*\]?\]|\d+(?:;\d+)+|[\w.-]+=)$/i
@@ -19,6 +20,8 @@ export function findDescriptionIssues(description?: string) {
   if (!description) return ['missing description']
 
   const issues: string[] = []
+  if (description.length < MIN_LENGTH)
+    issues.push(`${description.length} characters (min ${MIN_LENGTH})`)
   if (description.length > MAX_LENGTH)
     issues.push(`${description.length} characters (max ${MAX_LENGTH})`)
   const tokens = [...description.matchAll(/`([^`]+)`/g)].map(
@@ -34,9 +37,9 @@ export function findDescriptionIssues(description?: string) {
 
 const GOOD = [
   'Run `psql --version` to print the client version, or `SELECT version();` on the server.',
-  'Use `display: grid` with `grid-template-columns` to lay items out in columns.',
-  '`git reset --soft HEAD~1` moves the last commit back to the index.',
-  'English has no zero plural category; branch on the count instead.'
+  'Use `display: grid` with `grid-template-columns` to lay items out in columns; `gap` spaces them.',
+  '`git reset --soft HEAD~1` moves the last commit back to the index; add `git reset --hard` to discard the changes.',
+  'English has no zero plural category; branch on the count instead of calling `select(0)`.'
 ]
 
 const BAD = [
@@ -58,7 +61,8 @@ const BAD = [
   [
     'Use `-eq` to compare two integers.',
     'bare fragment instead of a complete expression'
-  ]
+  ],
+  ['Run `clear`.', '12 characters (min 80)']
 ]
 
 it.each(GOOD)('accepts an answer-first description: %s', (description) => {

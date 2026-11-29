@@ -77,7 +77,7 @@ See: [Hooks reference](https://code.claude.com/docs/en/hooks)
   "hooks": {
     "Notification": [
       {
-        "matcher": "permission_prompt",
+        "matcher": "permission_prompt|idle_prompt",
         "hooks": [
           { "type": "command",
             "command": "notify-send 'Claude Code' 'Needs input'" }
@@ -89,7 +89,7 @@ See: [Hooks reference](https://code.claude.com/docs/en/hooks)
 ```
 <!-- {: data-highlight='"Notification"'} -->
 
-Run `/hooks` to confirm the hook loaded. On macOS, use `osascript` instead of `notify-send`.
+Run `/hooks` to confirm the hook loaded. `permission_prompt` waits about six seconds; `idle_prompt` about 60 seconds. On macOS, use `osascript` instead of `notify-send`.
 
 See: [Set up your first hook](https://code.claude.com/docs/en/hooks-guide#set-up-your-first-hook)
 
@@ -160,29 +160,6 @@ exit 0
 Exit 2 blocks the edit and shows stderr to Claude. Use the permission system for hard allow and deny rules.
 
 See: [Block edits to protected files](https://code.claude.com/docs/en/hooks-guide#block-edits-to-protected-files)
-
-### Notify when needed
-
-```json
-{
-  "hooks": {
-    "Notification": [
-      {
-        "matcher": "permission_prompt|idle_prompt",
-        "hooks": [
-          { "type": "command",
-            "command": "notify-send 'Claude Code' 'Needs input'" }
-        ]
-      }
-    ]
-  }
-}
-```
-<!-- {: data-highlight="permission_prompt|idle_prompt"} -->
-
-`permission_prompt` waits about six seconds; `idle_prompt` about 60 seconds.
-
-See: [Get notified when Claude needs input](https://code.claude.com/docs/en/hooks-guide#get-notified-when-claude-needs-input)
 
 ### Add context
 

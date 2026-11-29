@@ -499,17 +499,6 @@ function Toolbar() {
 
 Context passes data down without prop drilling; v19 renders `<Context>` itself as the provider. See: [useContext](https://react.dev/reference/react/useContext)
 
-### Provider variants
-
-```jsx
-<ThemeContext value="dark">…</ThemeContext>  // v19+
-<ThemeContext.Provider value="dark">…</ThemeContext.Provider>
-// ^ still works in v19; docs plan to deprecate
-```
-<!-- {: data-highlight="ThemeContext.Provider"} -->
-
-The `Provider` element still works in v19; docs plan to deprecate it. See: [createContext](https://react.dev/reference/react/createContext)
-
 ### Custom context hook
 
 ```jsx

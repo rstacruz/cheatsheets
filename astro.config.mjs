@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config'
+import cloudflare from '@astrojs/cloudflare'
 import partytown from '@astrojs/partytown'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -10,6 +11,13 @@ const viteCacheDir = process.env.ASTRO_VITE_CACHE_DIR
 // https://astro.build/config
 export default defineConfig({
   site: 'https://devhints.io',
+  session: false,
+  adapter: cloudflare({
+    platformProxy: { enabled: true },
+    imageService: 'passthrough',
+    // Static pages read Markdown includes from the filesystem at build time.
+    prerenderEnvironment: 'node'
+  }),
   compressHTML: true,
   build: {
     format: 'file' /* generate /my-post.html instead of /my-post/index.html */,

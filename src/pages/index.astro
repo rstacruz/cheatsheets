@@ -89,6 +89,10 @@ const headingStyles = {
 <BaseLayout>
   <Fragment slot="head">
     <SEO {...seoProps} />
+    <script is:inline>
+      var q = new URLSearchParams(location.search).get('q')?.trim()
+      if (q) location.replace('/search?q=' + encodeURIComponent(q))
+    </script>
   </Fragment>
   <TopNav noEdit />
   <div class={styles.body}>
@@ -99,7 +103,7 @@ const headingStyles = {
     <div role="banner">
       <SearchForm isLive />
 
-      <div class="mt-8"></div>
+      <div class="mt-16"></div>
     </div>
 
     <div class={styles.pagesList} role="main">

@@ -18,12 +18,7 @@ const { identifier } = props
 
 const styles = {
   root: 'CommentsArea__root mt-[32px] mb-[16px]',
-  inner: cx(
-    'CommentsArea__inner',
-    'mx-auto max-w-content px-[16px]',
-    "before:block before:h-[1px] before:content-['']",
-    'before:bg-linear-[to_right,var(--border-strong)_50%,transparent]'
-  ),
+  inner: cx('CommentsArea__inner', 'mx-auto max-w-content px-[16px]'),
   details: 'CommentsArea__details -mb-[16px] open:mb-0',
   summary:
     'CommentsArea__summary group cursor-pointer whitespace-nowrap py-[24px] text-base text-primary hover:text-primary-strong focus:text-primary-strong',

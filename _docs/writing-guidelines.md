@@ -108,7 +108,7 @@ Run `pnpm vitest run src/lib/categories.test.ts` after moving sheets.
 
 See [Snippets](snippets.md) for the format and rules.
 
-Set `layout: snippet` for a microsheet built from one-command cards. Set `title` to an article-style heading; it becomes both the `<title>` and the H1, without a "cheatsheet" suffix. Set `description` to the answer, not a summary; see [snippet/description-answer-first](rules.md#snippetdescription-answer-first). Set `link_title` to the short label used in homepage links. `intro:` is not needed; a **Related links** card is generated from `links` at the end of the page. Use exactly one H2 marked `.-snippets`, and mark every H3 `.-snippet`. Each H3 holds one or more code blocks (with optional H4 labels) followed by one explanation paragraph that opens with a bold summary and includes the upstream documentation link.
+Set `layout: snippet` for a microsheet built from one-command cards. Set `title` to an article-style heading; it becomes both the `<title>` and the H1, without a "cheatsheet" suffix. Set `link_title` to the short label used in homepage links. `intro:` is not needed; a **Related links** card is generated from `links` at the end of the page. Use exactly one H2 marked `.-snippets`, and mark every H3 `.-snippet`. Each H3 holds one or more code blocks (with optional H4 labels) followed by one explanation paragraph that opens with a bold summary and includes the upstream documentation link.
 
 ```yaml
 ---

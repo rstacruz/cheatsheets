@@ -41,8 +41,8 @@ links:
     url: https://herdr.dev/tui/docs/agent-automation/
   - title: Integrations
     url: https://herdr.dev/tui/docs/integrations/
-  - title: Herdr cheatsheet
-    url: "./herdr"
+  - title: Herdr TUI cheatsheet
+    url: "./herdr-tui"
 ---
 
 ## Agents

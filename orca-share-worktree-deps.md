@@ -3,7 +3,7 @@ title: How to share node_modules with Orca worktrees
 link_title: Share worktree dependencies
 subtitle: node_modules and .env
 logo: { src: /assets/logos/orca.svg, mono: true }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_at: 2026-11-29
 last_verified_with: "Orca 1.4.282."

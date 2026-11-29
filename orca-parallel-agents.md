@@ -3,7 +3,7 @@ title: How to run parallel agents in Orca
 link_title: Run parallel agents
 subtitle: Race agents on one task
 logo: { src: /assets/logos/orca.svg, mono: true }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_at: 2026-11-29
 last_verified_with: "Orca 1.4.282."

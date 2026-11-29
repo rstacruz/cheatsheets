@@ -3,7 +3,7 @@ title: How to run an Orca worktree on an SSH host
 link_title: Run a worktree over SSH
 subtitle: Remote compute over SSH
 logo: { src: /assets/logos/orca.svg, mono: true }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_at: 2026-11-29
 last_verified_with: "Orca 1.4.282."

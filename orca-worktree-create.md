@@ -3,7 +3,7 @@ title: How to create an Orca worktree
 link_title: Create an Orca worktree
 subtitle: One task, one worktree
 logo: { src: /assets/logos/orca.svg, mono: true }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_at: 2026-11-29
 last_verified_with: "Orca 1.4.282."

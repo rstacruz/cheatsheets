@@ -2,7 +2,7 @@
 title: Orca
 subtitle: Agent development environment
 logo: { src: /assets/logos/orca.svg, mono: true }
-category: Agents
+category: Agent IDEs
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29

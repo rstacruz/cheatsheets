@@ -3,7 +3,7 @@ title: How to review an AI diff in Orca
 link_title: Review an AI diff
 subtitle: Annotate and send notes
 logo: { src: /assets/logos/orca.svg, mono: true }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_at: 2026-11-29
 last_verified_with: "Orca 1.4.282."

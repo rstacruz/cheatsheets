@@ -38,6 +38,7 @@ export const carbon = {
 // Others holds at most 12. Enforced by src/lib/categories.test.ts.
 export const categories = [
   'Agents',
+  'Agent IDEs',
   'JavaScript',
   'Browser APIs',
   'Internationalization',

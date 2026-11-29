@@ -5,6 +5,7 @@ subtitle: Work in IANA time zones
 logo: { set: icon-park-outline, name: calendar-three }
 category: Date libraries
 layout: snippet
+description: "Pass `in: tz('Asia/Tokyo')` to `format` to render a date in another IANA time zone."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "date-fns 4.4.0, @date-fns/tz 1.5.0, @date-fns/utc 2.1.1, Node 26.13.1."

@@ -5,6 +5,7 @@ subtitle: Tokens and locale presets
 logo: { src: /assets/logos/luxon.svg }
 category: Date libraries
 layout: snippet
+description: "Use `toFormat` with token strings like `yyyy-MM-dd HH:mm` to render a date; tokens are case-sensitive."
 last_verified_with: "Luxon 3.7.2, Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

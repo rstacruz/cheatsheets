@@ -4,6 +4,7 @@ link_title: Vercel preview deploy
 subtitle: CLI preview builds
 category: Devops
 layout: snippet
+description: "Run `vercel` to build and deploy the project to the Preview Environment after the first deploy."
 last_verified_with: "Vercel CLI 68.0.0."
 created_at: 2026-11-30
 updated: 2026-11-30

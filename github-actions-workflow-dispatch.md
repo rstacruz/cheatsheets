@@ -4,6 +4,7 @@ link_title: Manual workflow trigger
 subtitle: Add a Run workflow button
 category: Devops
 layout: snippet
+description: "Add `workflow_dispatch:` under `on:` to show a Run workflow button for manual runs on the default branch."
 last_verified_with: "GitHub Actions workflow schema, gh 2.104.0."
 created_at: 2026-11-27
 updated: 2026-11-28

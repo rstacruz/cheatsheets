@@ -5,6 +5,7 @@ subtitle: Throttle requests per client
 logo: { src: /assets/logos/nginx.svg }
 category: Devops
 layout: snippet
+description: "Add `limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s` and `limit_req zone=api burst=20 nodelay` to throttle each IP."
 last_verified_with: "nginx 1.30.8."
 created_at: 2026-11-25
 updated: 2026-11-28

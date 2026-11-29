@@ -5,6 +5,7 @@ subtitle: Retry until values settle
 logo: { src: /assets/logos/vitest.svg }
 category: JavaScript testing
 layout: snippet
+description: "`await expect.poll(() => queue.size()).toBe(0)` retries the assertion until the matcher passes; the callback can be async."
 last_verified_with: "Vitest 5.1.2."
 created_at: 2026-11-29
 updated: 2026-11-29

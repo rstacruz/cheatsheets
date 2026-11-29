@@ -5,6 +5,7 @@ subtitle: Swedish, German, and Spanish order
 logo: { set: icon-park-outline, name: sort }
 category: Internationalization
 layout: snippet
+description: "Use `Intl.Collator('sv')` with `words.sort(swedish.compare)` to sort `å`, `ä`, `ö` after `z` in Swedish order."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

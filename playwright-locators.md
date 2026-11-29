@@ -5,6 +5,7 @@ subtitle: Locate elements reliably
 logo: { src: /assets/logos/playwright.svg, mono: true }
 category: JavaScript testing
 layout: snippet
+description: "Use `page.getByRole('button', { name: 'Sign in' })` to find an element by its accessible role and name before clicking it."
 tier: t3
 last_verified_with: "Playwright 1.65.1."
 created_at: 2026-11-28

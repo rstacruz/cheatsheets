@@ -4,6 +4,7 @@ link_title: Send GET parameters
 category: JavaScript libraries
 subtitle: GET query parameters
 layout: snippet
+description: "Use `hx-get=\"/search\"` on a named input to send its value as a URL query parameter."
 last_verified_with: "htmx 4.0.2."
 created_at: 2026-11-30
 updated: 2026-11-30

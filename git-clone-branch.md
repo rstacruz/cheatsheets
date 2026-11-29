@@ -5,6 +5,7 @@ subtitle: Check out one branch
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+description: "Run `git clone -b <name> --single-branch <url>` to check out one branch without cloning the rest."
 last_verified_with: "git 2.56.0."
 created_at: 2026-11-29
 updated: 2026-11-29

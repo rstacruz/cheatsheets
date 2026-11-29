@@ -256,7 +256,7 @@ orca search --query "rate limit" \
 ```bash
 # narrow by agent and age
 orca search --query "migration" \
-  --agent codex --since 30d --json
+  --agent codex --since 2026-11-01T00:00:00Z --json
 ```
 
 Full-text search covers indexed sessions on one host. Enable it under Settings → Agent Session History; `--index-status` reports indexing state without running a query.
@@ -631,7 +631,7 @@ See: [Runtime commands](https://orca.dev/docs/cli/reference#runtime-commands)
 | --- | --- |
 | `--json` | Machine-readable output |
 | `--worktree <selector>` | Target a workspace |
-| `--host <host>` | local or ssh:<id> |
+| `--host <host>` | `local` or `ssh:<id>` |
 | `--environment <name>` | Route to a paired runtime |
 | --- | --- |
 | `--terminal <handle>` | Target a terminal |

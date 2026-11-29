@@ -2,6 +2,7 @@
 title: How to automate Orca's built-in browser
 link_title: Automate Orca's browser
 subtitle: Drive pages from the CLI
+description: Drive the built-in browser with `orca goto`, `orca snapshot`, `orca click --element`, and `orca fill`; re-snapshot after each navigation.
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet

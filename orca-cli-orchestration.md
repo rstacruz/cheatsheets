@@ -2,6 +2,7 @@
 title: How to run supervised Orca workers
 link_title: Run supervised Orca workers
 subtitle: Coordinate agents with tasks
+description: Create a Run with `orca orchestration run-create`, dispatch a worker with `worker-start`, then wait for `worker_done` deliveries.
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet

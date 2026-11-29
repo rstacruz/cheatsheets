@@ -2,6 +2,7 @@
 title: How to read and send input in an Orca terminal
 link_title: Read and send Orca input
 subtitle: Read, send, and wait
+description: Read `orca terminal read` before sending input with `orca terminal send --text`, then wait with `orca terminal wait --for tui-idle`.
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet

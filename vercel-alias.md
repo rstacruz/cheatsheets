@@ -27,7 +27,7 @@ vercel alias set \
 ```
 <!-- {: data-highlight="vercel alias set"} -->
 
-**Targets one deployment.** Omit the protocol prefix; the hostname must belong to your team. See [vercel alias](https://vercel.com/docs/cli/alias).
+**Targets one deployment.** Omit the protocol prefix; `vercel alias` can add an existing domain and assign it in one step. See [vercel alias](https://vercel.com/docs/cli/alias).
 
 ### List aliases
 <!-- {: .-snippet} -->
@@ -35,7 +35,7 @@ vercel alias set \
 ```sh
 vercel alias list --limit 100
 ```
-<!-- {: data-highlight="--limit"} -->
+<!-- {: data-highlight="vercel alias list"} -->
 
 **Shows assignments.** The default limit is 20; use `--next` to page through more. See [vercel alias](https://vercel.com/docs/cli/alias).
 
@@ -44,11 +44,12 @@ vercel alias list --limit 100
 
 ```sh
 vercel alias remove \
-  preview.example.com --yes
+  preview.example.com \
+  --confirm-name preview.example.com
 ```
 <!-- {: data-highlight="vercel alias remove"} -->
 
-**Detaches the hostname.** `--yes` skips the confirmation prompt. See [vercel alias](https://vercel.com/docs/cli/alias).
+**Detaches the hostname.** `--confirm-name` repeats the hostname to approve removal; `--yes` is deprecated. See [vercel alias](https://vercel.com/docs/cli/alias).
 
 ### Promote production instead
 <!-- {: .-snippet} -->

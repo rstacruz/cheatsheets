@@ -47,9 +47,9 @@ vercel pull --yes \
 vercel build
 vercel deploy --prebuilt
 ```
-<!-- {: data-highlight="vercel build"} -->
+<!-- {: data-highlight="--prebuilt"} -->
 
-**Builds then uploads output.** `--prebuilt` deploys `.vercel/output` from your pipeline. See [deploying from CLI](https://vercel.com/docs/cli/deploying-from-cli#deploying-from-a-cicd-pipeline).
+**Builds then uploads output.** `--prebuilt` deploys `.vercel/output` from your pipeline. See [deploying from CLI](https://vercel.com/docs/cli/deploying-from-cli#deploying-from-a-ci/cd-pipeline).
 
 ### Deploy production
 <!-- {: .-snippet} -->
@@ -62,4 +62,4 @@ vercel deploy --prebuilt --prod
 ```
 <!-- {: data-highlight="--prod"} -->
 
-**Targets production.** Add `--skip-domain` to stage first, then `vercel promote` when checks pass. See [deploying from CLI](https://vercel.com/docs/cli/deploying-from-cli#deploying-from-a-cicd-pipeline).
+**Targets production.** Add `--skip-domain` to stage first, then `vercel promote` when checks pass. See [deploying from CLI](https://vercel.com/docs/cli/deploying-from-cli#deploying-from-a-ci/cd-pipeline).

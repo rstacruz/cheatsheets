@@ -35,7 +35,7 @@ vercel
 ```
 <!-- {: data-highlight="vercel"} -->
 
-The first deploy of a new project is production, even without `--prod`. `stdout` holds the deployment URL.
+The first deploy of a new project is production, even without `--prod`. `stdout` is the URL unless `--json` or non-interactive mode is set.
 
 See: [vercel deploy](https://vercel.com/docs/cli/deploy)
 
@@ -200,7 +200,7 @@ See: [vercel env](https://vercel.com/docs/cli/env)
 ```sh
 vercel env list --environment production
 ```
-<!-- {: data-highlight="--environment"} -->
+<!-- {: data-highlight="vercel env list"} -->
 
 Lists a chosen environment. Secret values stay masked.
 
@@ -235,7 +235,7 @@ See: [vercel domains](https://vercel.com/docs/cli/domains)
 ```sh
 vercel domains list --limit 100
 ```
-<!-- {: data-highlight="--limit"} -->
+<!-- {: data-highlight="vercel domains list"} -->
 
 Lists domains in the current scope; `--scope` selects another team.
 
@@ -299,7 +299,7 @@ See: [vercel logs](https://vercel.com/docs/cli/logs)
 vercel project list
 vercel project inspect my-app
 ```
-<!-- {: data-highlight="vercel project"} -->
+<!-- {: data-highlight="vercel project list; vercel project inspect"} -->
 
 The command is `project`, singular; `list` is the default subcommand.
 
@@ -387,7 +387,12 @@ See: [Global options](https://vercel.com/docs/cli/global-options)
 
 ## Also see
 
-[Next.js cheatsheet](./nextjs)
-<!-- {: .-crosslink} -->
-
+- [Next.js cheatsheet](./nextjs)
 - [npm cheatsheet](./npm)
+- [Vercel preview deploy](./vercel-deploy-preview)
+- [Pull Vercel env vars](./vercel-env-pull)
+- [Alias a Vercel deployment](./vercel-alias)
+- [Filter Vercel logs](./vercel-logs)
+- [Deploy a monorepo app](./vercel-monorepo)
+- [Deploy to Vercel from CI](./vercel-ci-token)
+- [Add a Vercel domain](./vercel-domains)

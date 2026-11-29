@@ -1,7 +1,7 @@
 ---
-title: How to filter Vercel runtime logs
+title: How to query Vercel logs
 link_title: Filter Vercel logs
-subtitle: Query runtime records
+subtitle: Runtime and request records
 category: Devops
 layout: snippet
 last_verified_with: "Vercel CLI 68.0.0."

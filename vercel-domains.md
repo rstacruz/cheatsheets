@@ -26,7 +26,7 @@ vercel domains add \
 ```
 <!-- {: data-highlight="vercel domains add"} -->
 
-**Assigns a domain.** The domain must already belong to the current team. See [vercel domains](https://vercel.com/docs/cli/domains).
+**Assigns a domain.** Add a domain you control; one used by another account needs TXT verification. See [vercel domains](https://vercel.com/docs/cli/domains).
 
 ### Check DNS
 <!-- {: .-snippet} -->

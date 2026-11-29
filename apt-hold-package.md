@@ -4,6 +4,7 @@ link_title: APT hold package
 subtitle: Freeze an installed version
 category: Package managers
 layout: snippet
+description: "Run `apt-mark hold htop` to freeze the installed version so upgrades leave it untouched; use `apt-mark showhold` to list held packages."
 created_at: 2026-11-30
 updated: 2026-11-30
 last_verified_with: "APT 2.8.4 (Ubuntu 24.04)."

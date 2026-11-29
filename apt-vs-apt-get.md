@@ -4,6 +4,7 @@ link_title: APT vs apt-get
 subtitle: Interactive, script and query use
 category: Package managers
 layout: snippet
+description: "Run `apt install htop` for everyday interactive use, `apt-get install -y htop` for stable scripts, and `apt-cache policy htop` for metadata queries."
 created_at: 2026-11-30
 updated: 2026-11-30
 last_verified_with: "APT 2.8.4 (Ubuntu 24.04)."

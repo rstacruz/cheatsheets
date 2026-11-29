@@ -4,6 +4,7 @@ link_title: APT pin version
 subtitle: Set a package priority
 category: Package managers
 layout: snippet
+description: "Add `Pin: version 3.3.0-4build1` with `Pin-Priority: 1001` in /etc/apt/preferences.d/htop to choose that version; a priority above 1000 allows downgrades."
 created_at: 2026-11-30
 updated: 2026-11-30
 last_verified_with: "APT 2.8.4 (Ubuntu 24.04)."

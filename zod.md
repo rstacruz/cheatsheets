@@ -39,6 +39,7 @@ links:
 ---
 
 ## Validate input
+<!-- {: .-three-column} -->
 
 ### Parse a value
 
@@ -65,7 +66,10 @@ const User = z.object({
   age: z.number().int().positive()
 })
 
-const result = User.safeParse({ name: 'A', age: -1 })
+const result = User.safeParse({
+  name: 'A',
+  age: -1
+})
 
 result.success
 // false
@@ -87,10 +91,15 @@ const User = z.object({
   age: z.number().int().positive()
 })
 
-const result = User.safeParse({ name: 'Ada', age: -1 })
+const result = User.safeParse({
+  name: 'Ada',
+  age: -1
+})
 
 if (!result.success) {
-  console.log(z.prettifyError(result.error))
+  console.log(
+    z.prettifyError(result.error)
+  )
 }
 // ✖ Too small: expected number to be >0
 //   → at age
@@ -105,10 +114,11 @@ See: [Formatting errors](https://zod.dev/error-formatting)
 
 ```ts
 const AsyncName = z.string().refine(
-  async (v) => (await Promise.resolve(v !== 'taken')) === true
+  async (v) => v !== 'taken'
 )
 
-const result = await AsyncName.safeParseAsync('taken')
+const result = await AsyncName
+  .safeParseAsync('taken')
 
 result.success
 // false
@@ -249,6 +259,7 @@ Each variant needs a literal (or a set of literals) as its discriminator, which 
 See: [Discriminated unions](https://zod.dev/api)
 
 ## Refine and transform
+<!-- {: .-three-column} -->
 
 ### Add a check
 
@@ -258,7 +269,10 @@ const Password = z.object({
   confirm: z.string()
 }).refine(
   (v) => v.password === v.confirm,
-  { error: 'Passwords do not match', path: ['confirm'] }
+  {
+    error: 'Passwords do not match',
+    path: ['confirm']
+  }
 )
 ```
 <!-- {: data-highlight=".refine("} -->
@@ -275,10 +289,16 @@ const Account = z.object({
   bio: z.string()
 }).superRefine((v, ctx) => {
   if (v.name.length < 3) {
-    ctx.addIssue({ code: 'custom', message: 'Name too short' })
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Name too short'
+    })
   }
   if (!v.bio) {
-    ctx.addIssue({ code: 'custom', message: 'Bio required' })
+    ctx.addIssue({
+      code: 'custom',
+      message: 'Bio required'
+    })
   }
 })
 ```
@@ -291,7 +311,9 @@ See: [Refinements](https://zod.dev/api)
 ### Change the output
 
 ```ts
-const Count = z.string().transform((v) => Number(v))
+const Count = z.string().transform(
+  (v) => Number(v)
+)
 
 Count.parse('42')
 // 42
@@ -306,7 +328,8 @@ See: [Transforms](https://zod.dev/api)
 
 ```ts
 const LooseNumber = z.preprocess(
-  (v) => (typeof v === 'string' ? Number(v) : v),
+  (v) =>
+    typeof v === 'string' ? Number(v) : v,
   z.number()
 )
 

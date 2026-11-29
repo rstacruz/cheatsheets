@@ -54,7 +54,7 @@ prefix = "ctrl+a"   # or "f12"
 
 Herdr reserves one key instead of dozens. Press it (default `ctrl+b`), release, then press an action key: `prefix+c` is `ctrl+b`, then `c`. `prefix+?` lists every active binding; `/` filters that list and `ctrl+u` clears it.
 
-[Herdr cheatsheet](./herdr)
+[Herdr TUI cheatsheet](./herdr-tui)
 <!-- {: .-crosslink} -->
 
 ### Learn these first

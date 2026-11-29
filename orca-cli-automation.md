@@ -2,6 +2,7 @@
 title: How to schedule an Orca automation
 link_title: Schedule an Orca automation
 subtitle: Run prompts on a schedule
+description: Create a recurring prompt with `orca automations create --trigger`, inspect it with `orca automations list`, then run it once with `orca automations run`.
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet

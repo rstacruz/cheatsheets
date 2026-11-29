@@ -2,6 +2,7 @@
 title: How to search Orca agent sessions
 link_title: Search Orca agent sessions
 subtitle: Find past agent transcripts
+description: Search indexed agent transcripts with `orca search --query`, narrowing by `--agent`, `--since`, and `--scope conversation`.
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet

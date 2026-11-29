@@ -2,6 +2,7 @@
 title: How to run an Orca worktree on an SSH host
 link_title: Run a worktree over SSH
 subtitle: Remote compute over SSH
+description: Run `orca worktree create` on an SSH host so agents and git worktrees execute remotely while the Orca UI stays local.
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs
 layout: snippet

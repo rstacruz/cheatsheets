@@ -2,6 +2,7 @@
 title: How to run Orca headless on a remote machine
 link_title: Run Orca headless
 subtitle: Serve the runtime remotely
+description: Start `orca serve` headless, install it as a user service, and pair a remote Orca client to the runtime.
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet

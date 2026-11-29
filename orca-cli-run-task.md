@@ -2,6 +2,7 @@
 title: How to run an agent task in an Orca worktree
 link_title: Run an Orca agent task
 subtitle: Start agents in worktrees
+description: Run `orca worktree create --prompt` to start an agent on a task in an isolated worktree; add `--model` and `--effort` to pick a model.
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet

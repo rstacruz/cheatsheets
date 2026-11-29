@@ -2,6 +2,7 @@
 title: How to share node_modules with Orca worktrees
 link_title: Share worktree dependencies
 subtitle: node_modules and .env
+description: List `node_modules` and other gitignored paths under `sharedDirectories` in `orca.yaml` so new worktrees reuse them.
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs
 layout: snippet

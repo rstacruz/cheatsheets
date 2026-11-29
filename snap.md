@@ -387,7 +387,7 @@ See: [Restoring a snapshot](https://snapcraft.io/docs/how-to-guides/manage-snaps
 - [Homebrew cheatsheet](./homebrew)
 - [Pacman cheatsheet](./pacman)
 - [apt-get(8) manual](https://manpages.debian.org/bookworm/apt/apt-get.8.en.html)
-- [Flatpak documentation](https://docs.flatpak.org/en/latest/)
+- [Flatpak cheatsheet](./flatpak)
 
 **Companion snippets**
 

@@ -18,7 +18,7 @@ Prefer, in order:
 
 ```yaml
 logo: { src: /assets/logos/git.svg }
-logo: { src: /assets/logos/codex.svg, mono: true }
+logo: { src: /assets/logos/codex-v2.svg, mono: true }
 ```
 
 - Source the mark from the project's site, repository, or press kit. CC0
@@ -32,6 +32,9 @@ logo: { src: /assets/logos/codex.svg, mono: true }
 - Add `mono: true` when the artwork is fixed dark; it is inverted in dark mode.
 - Reuse one file across a family: `git.svg` for `git`, `git-stash`,
   `git-rebase`, and the other `git-*` sheets.
+- Published images are immutable: add a versioned file (`codex-v2.svg`) and
+  update `logo.src` instead of overwriting an SVG. See
+  [`public/assets/logos/AGENTS.md`](../public/assets/logos/AGENTS.md).
 
 ### Glyphs
 

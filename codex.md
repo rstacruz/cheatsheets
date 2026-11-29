@@ -1,7 +1,7 @@
 ---
 title: OpenAI Codex
 subtitle: Terminal coding agent
-logo: { src: /assets/logos/codex.svg, mono: true }
+logo: { src: /assets/logos/codex-v2.svg, mono: true }
 category: Agents
 created_at: 2026-10-03
 updated: 2026-11-28

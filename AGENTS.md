@@ -26,6 +26,10 @@
 - **Error handling**: Distinguish operational (expected) vs unexpected errors; return error objects for operational errors
 - **Testing**: Vitest with globals enabled; use `it.each()` for repeated test cases; prefer object constants over helper functions
 
+## Assets
+
+- **Images are immutable:** see [`public/assets/logos/AGENTS.md`](public/assets/logos/AGENTS.md) before changing an SVG.
+
 ## Sheet authoring
 
 Consult @_docs/writing-guidelines.md for sheet authoring and formatting, @_docs/rules.md for rule slugs and examples, @_docs/markdown-dialect.md for the sheet syntax (attribute lists, tables, fences), @_docs/archiving.md for when to archive a sheet, and @_docs/tiers.md for review cadence. Reviewers and skills cite rule slugs from `_docs/rules.md`.

@@ -5,6 +5,7 @@ subtitle: Drop duplicate items
 logo: { src: /assets/logos/csharp.svg }
 category: C-like
 layout: snippet
+description: "Call `Distinct()` on a sequence to drop repeated values using ordinal equality by default."
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28

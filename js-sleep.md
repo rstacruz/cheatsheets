@@ -5,6 +5,7 @@ subtitle: Pause async code with timers
 logo: { src: /assets/logos/javascript.svg }
 category: JavaScript
 layout: snippet
+description: "Call `await sleep(1000)` with a `setTimeout`-based promise to pause async code without blocking the event loop."
 tier: t3
 last_verified_with: "Node.js 26.13.1."
 created_at: 2026-11-28

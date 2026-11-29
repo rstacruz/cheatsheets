@@ -5,6 +5,7 @@ subtitle: Run commands inside a pod
 logo: { src: /assets/logos/kubernetes.svg }
 category: Containers
 layout: snippet
+description: "Run `kubectl exec -it web-0 -- sh` to open an interactive shell in a pod, or `kubectl exec web-0 -- ls /app` to run one command."
 last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
 created_at: 2026-11-27
 updated: 2026-11-28

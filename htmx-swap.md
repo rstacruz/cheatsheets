@@ -4,6 +4,7 @@ link_title: Swap htmx content
 category: JavaScript libraries
 subtitle: DOM insertion modes
 layout: snippet
+description: "Use `hx-target=\"#result\"` on a button to place response HTML in a different element."
 last_verified_with: "htmx 4.0.2."
 created_at: 2026-11-30
 updated: 2026-11-30

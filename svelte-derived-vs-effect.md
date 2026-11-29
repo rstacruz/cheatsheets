@@ -5,6 +5,7 @@ subtitle: Values vs side effects
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+description: "Use `$derived` for values computed from state; it re-evaluates lazily and also runs during server rendering, unlike an effect."
 last_verified_with: "Svelte 5.59.2."
 created_at: 2026-11-26
 updated: 2026-11-28

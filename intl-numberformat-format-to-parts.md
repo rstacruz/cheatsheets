@@ -5,6 +5,7 @@ subtitle: Wrap currency or digits
 logo: { set: icon-park-outline, name: list-numbers }
 category: Internationalization
 layout: snippet
+description: "Call `formatToParts()` to split a formatted number into typed parts; join the `value` fields to rebuild the string."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

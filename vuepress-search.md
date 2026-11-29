@@ -5,6 +5,7 @@ subtitle: Local search for docs
 logo: { src: /assets/logos/vue.svg }
 category: JavaScript libraries
 layout: snippet
+description: "Run `pnpm add -D @vuepress/plugin-search@next` to add local, build-time search to a VuePress site."
 last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/plugin-search 2.0.0-rc.142."
 created_at: 2026-11-27
 updated: 2026-11-28

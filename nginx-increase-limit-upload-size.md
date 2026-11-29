@@ -5,6 +5,7 @@ subtitle: Allow larger request bodies
 logo: { src: /assets/logos/nginx.svg }
 category: Devops
 layout: snippet
+description: "Set `client_max_body_size 20m` in the server block to allow 20 MB request bodies; larger uploads get `413`."
 last_verified_with: "nginx 1.30.8."
 created_at: 2026-11-25
 updated: 2026-11-28

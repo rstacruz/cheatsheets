@@ -5,6 +5,7 @@ subtitle: Grant access to resources
 logo: { src: /assets/logos/snapcraft.svg }
 category: Package managers
 layout: snippet
+description: "Run `sudo snap connect vlc:camera` to grant an app access to a system slot; omit the slot to match the plug name."
 last_verified_with: "snapd 2.78 (Ubuntu 24.04)."
 created_at: 2026-11-29
 updated: 2026-11-29

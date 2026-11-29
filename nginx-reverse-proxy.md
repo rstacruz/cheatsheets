@@ -5,6 +5,7 @@ subtitle: Proxy requests to an app
 logo: { src: /assets/logos/nginx.svg }
 category: Networking
 layout: snippet
+description: "Add `proxy_pass http://127.0.0.1:3000;` in a location block to forward requests to an upstream app."
 last_verified_with: "nginx 1.30.8."
 created_at: 2026-11-25
 updated: 2026-11-28

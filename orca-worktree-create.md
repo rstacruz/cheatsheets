@@ -1,14 +1,14 @@
 ---
-title: How to create an Orca worktree
-link_title: Create an Orca worktree
-subtitle: One task, one worktree
+title: How to create an Orca worktree from a PR or branch
+link_title: Create worktree from PR or branch
+subtitle: PR and branch options
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs
 layout: snippet
-last_verified_at: 2026-11-29
+last_verified_at: 2026-11-30
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 links:
   - title: Worktrees
     url: https://orca.dev/docs/model/worktrees
@@ -20,17 +20,6 @@ links:
 
 ## Create a worktree
 <!-- {: .-snippets} -->
-
-### From the current repo
-<!-- {: .-snippet} -->
-
-```sh
-orca worktree create --name fix-login \
-  --agent claude
-```
-<!-- {: data-highlight="orca worktree create"} -->
-
-**Creates and starts an agent.** Orca infers the repo from the current checkout and launches Claude in the worktree's first terminal. See [worktrees](https://orca.dev/docs/model/worktrees).
 
 ### From a pull request
 <!-- {: .-snippet} -->

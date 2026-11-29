@@ -65,6 +65,10 @@ const BAD = [
     'Use `-eq` to compare two integers.',
     'bare fragment instead of a complete expression'
   ],
+  [
+    'Run `echo "</script>"` to break the page.',
+    'contains a closing script tag'
+  ],
   ['Run `clear`.', '12 characters (min 80)']
 ]
 

@@ -38,17 +38,6 @@ vercel domains verify example.com
 
 **Validates DNS.** The command reports misconfiguration and what to fix. See [vercel domains](https://vercel.com/docs/cli/domains).
 
-### Search for names
-<!-- {: .-snippet} -->
-
-```sh
-vercel domains search acme \
-  --available
-```
-<!-- {: data-highlight="vercel domains search"} -->
-
-**Finds registrable names.** `--available` keeps only unregistered candidates. See [vercel domains](https://vercel.com/docs/cli/domains).
-
 ### List domains
 <!-- {: .-snippet} -->
 
@@ -57,4 +46,4 @@ vercel domains list --limit 100
 ```
 <!-- {: data-highlight="vercel domains list"} -->
 
-**Lists the scope.** Use `--scope` to inspect another team. See [vercel domains](https://vercel.com/docs/cli/domains).
+**Lists domains in the scope.** Use `--scope` to inspect another team. See [vercel domains](https://vercel.com/docs/cli/domains).

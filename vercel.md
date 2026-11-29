@@ -35,7 +35,7 @@ vercel
 ```
 <!-- {: data-highlight="vercel"} -->
 
-The first deploy of a new project is production, even without `--prod`. `stdout` is the URL unless `--json` or non-interactive mode is set.
+The first deploy of a new project is a production deployment, even without `--prod`. `stdout` is the URL unless `--json` or non-interactive mode is set.
 
 See: [vercel deploy](https://vercel.com/docs/cli/deploy)
 
@@ -82,7 +82,7 @@ vercel deploy --prebuilt
 ```
 <!-- {: data-highlight="--prebuilt"} -->
 
-`--prebuilt` uploads `.vercel/output` instead of source. Build-time system variables are missing in this flow.
+It uploads `.vercel/output` instead of source. System Environment Variables are missing at build time with `--prebuilt`.
 
 See: [Deploying from CLI](https://vercel.com/docs/cli/deploying-from-cli)
 
@@ -99,6 +99,7 @@ vercel promote dpl_abc123
 See: [vercel promote](https://vercel.com/docs/cli/promote)
 
 ## Local development
+<!-- {: .-three-column} -->
 
 ### Dev server
 
@@ -129,7 +130,7 @@ vercel env run -- next dev
 ```
 <!-- {: data-highlight="vercel env run"} -->
 
-Fetches variables from the linked project without writing them to disk. `--` separates CLI flags from the command.
+Fetches variables without writing a file. Defaults to Development; use `-e preview` for Preview values. `--` separates CLI flags.
 
 See: [vercel env](https://vercel.com/docs/cli/env)
 
@@ -254,6 +255,7 @@ Points a hostname at one deployment. Omit the protocol prefix; `vercel alias lis
 See: [vercel alias](https://vercel.com/docs/cli/alias)
 
 ## Logs
+<!-- {: .-three-column} -->
 
 ### Runtime logs
 
@@ -292,6 +294,7 @@ CDN request records are a separate source, with status, route, and cache fields.
 See: [vercel logs](https://vercel.com/docs/cli/logs)
 
 ## Projects
+<!-- {: .-three-column} -->
 
 ### List and inspect
 
@@ -387,8 +390,6 @@ See: [Global options](https://vercel.com/docs/cli/global-options)
 
 ## Also see
 
-- [Next.js cheatsheet](./nextjs)
-- [npm cheatsheet](./npm)
 - [Vercel preview deploy](./vercel-deploy-preview)
 - [Pull Vercel env vars](./vercel-env-pull)
 - [Alias a Vercel deployment](./vercel-alias)
@@ -396,3 +397,5 @@ See: [Global options](https://vercel.com/docs/cli/global-options)
 - [Deploy a monorepo app](./vercel-monorepo)
 - [Deploy to Vercel from CI](./vercel-ci-token)
 - [Add a Vercel domain](./vercel-domains)
+- [Next.js cheatsheet](./nextjs)
+- [npm cheatsheet](./npm)

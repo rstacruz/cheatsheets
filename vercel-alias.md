@@ -27,7 +27,7 @@ vercel alias set \
 ```
 <!-- {: data-highlight="vercel alias set"} -->
 
-**Targets one deployment.** Omit the protocol prefix; `vercel alias` can add an existing domain and assign it in one step. See [vercel alias](https://vercel.com/docs/cli/alias).
+**Points a hostname at it.** Omit the protocol prefix; `vercel alias` can add an existing domain and assign it in one step. See [vercel alias](https://vercel.com/docs/cli/alias).
 
 ### List aliases
 <!-- {: .-snippet} -->

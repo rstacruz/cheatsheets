@@ -49,13 +49,3 @@ vercel env pull \
 <!-- {: data-highlight="--git-branch=feature-x"} -->
 
 **Fetches branch values.** Preview variables can be scoped to one Git branch. See [vercel env](https://vercel.com/docs/cli/env).
-
-### Run without a file
-<!-- {: .-snippet} -->
-
-```sh
-vercel env run -- next dev
-```
-<!-- {: data-highlight="vercel env run"} -->
-
-**Reads cloud values.** `vercel env run` passes variables straight to a command; `--` separates its flags. See [vercel env](https://vercel.com/docs/cli/env).

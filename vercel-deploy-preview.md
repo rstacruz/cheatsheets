@@ -25,9 +25,9 @@ vercel
 ```
 <!-- {: data-highlight="vercel"} -->
 
-**Creates a preview.** After the first deploy, bare `vercel` builds and deploys to the Preview Environment. See [vercel deploy](https://vercel.com/docs/cli/deploy).
+**Deploys the project.** After the first deploy, bare `vercel` builds and deploys to the Preview Environment. See [vercel deploy](https://vercel.com/docs/cli/deploy).
 
-### Name the project
+### Target a project
 <!-- {: .-snippet} -->
 
 ```sh
@@ -46,7 +46,7 @@ vercel > deployment-url.txt
 ```
 <!-- {: data-highlight=">"} -->
 
-**Saves the URL.** Stdout is the deployment URL unless `--json` or non-interactive mode is set. See [vercel deploy](https://vercel.com/docs/cli/deploy#deploying-to-a-custom-domain).
+**Saves the URL.** Stdout is the deployment URL unless `--json` or non-interactive mode is set. See [vercel deploy](https://vercel.com/docs/cli/deploy#standard-output-usage).
 
 ### Force a rebuild
 <!-- {: .-snippet} -->

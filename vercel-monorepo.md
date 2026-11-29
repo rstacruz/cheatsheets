@@ -32,11 +32,12 @@ vercel link --cwd apps/web \
 <!-- {: .-snippet} -->
 
 ```sh
-vercel --cwd apps/web --yes
+vercel --cwd apps/web \
+  --project my-web-app --yes
 ```
 <!-- {: data-highlight="--cwd"} -->
 
-**Selects the app.** `--cwd` runs the deploy there without changing your shell directory. See [global options](https://vercel.com/docs/cli/global-options#current-working-directory).
+**Runs in the app directory.** `--cwd` changes directory; `--project` names the target project. See [global options](https://vercel.com/docs/cli/global-options#current-working-directory).
 
 ### Pick a project by ID
 <!-- {: .-snippet} -->

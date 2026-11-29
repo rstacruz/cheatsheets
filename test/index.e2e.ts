@@ -108,9 +108,10 @@ test('/sinon', async ({ page }) => {
   const ldJsonPayloads = await getLdJsonPayloads(page)
 
   const payload2 = ldJsonPayloads[1] as JsonLdBreadcrumbList
-  expect(payload2.itemListElement[0].item['@id']).toEqual(
-    'https://devhints.io/#javascript-testing'
-  )
+  expect(payload2.itemListElement[0].item).toEqual({
+    '@id': 'https://devhints.io',
+    name: 'Home'
+  })
 })
 
 test('/tests/keywords_test', async ({ page }) => {

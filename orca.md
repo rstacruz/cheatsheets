@@ -55,7 +55,7 @@ brew install --cask stablyai/orca/orca
 ```
 <!-- {: data-highlight="brew install" } -->
 
-Installs the app and its bundled CLI. Windows and Linux use the installers on [orca.dev/download](https://orca.dev/download); on Linux the CLI is `orca-ide`.
+Installs the app; register its bundled CLI under **Settings → General → Orca CLI**. Windows and Linux use the installers on [orca.dev/download](https://orca.dev/download); on Linux the CLI is `orca-ide`.
 
 See: [Install](https://orca.dev/docs/install)
 
@@ -66,7 +66,7 @@ orca repo add --path ~/code/app
 ```
 <!-- {: data-highlight="orca repo add" } -->
 
-**Add Repo** in the sidebar does the same. Orca reads git state and uses `origin/main` as the repo's base ref, which you can change per repo.
+**Add Repo** in the sidebar does the same. Orca picks up the repo's default branch as its base ref (usually `origin/main`), which you can change per repo.
 
 See: [Your first session](https://orca.dev/docs/first-session)
 
@@ -251,7 +251,7 @@ See: [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff)
 
 ### Send notes in one batch
 
-Click **Send to agent** when the review is done. Orca composes one line-anchored prompt and lets you pick which agent should revise; batching avoids whack-a-mole revisions.
+Click **Send to agent** when the review is done. Orca composes one line-anchored prompt and lets you pick which agent should revise, so the feedback lands in one revision pass.
 
 See: [Send the batch](https://orca.dev/docs/review/annotate-ai-diff#send-the-batch)
 
@@ -444,3 +444,9 @@ See: [Built-in browser](https://orca.dev/docs/cli/reference#built-in-browser)
 
 [Orca Bots cheatsheet](./orca-bots)
 <!-- {: .-crosslink} -->
+
+- [Create an Orca worktree](./orca-worktree-create)
+- [Run parallel agents](./orca-parallel-agents)
+- [Share worktree dependencies](./orca-share-worktree-deps)
+- [Review an AI diff](./orca-review-ai-diff)
+- [Run a worktree over SSH](./orca-ssh-worktree)

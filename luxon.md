@@ -24,8 +24,8 @@ fragments:
   - ".toISODate()"
   - "invalidReason"
 created_at: 2026-11-26
-updated: 2026-11-26
-last_verified_at: 2026-11-26
+updated: 2026-11-29
+last_verified_at: 2026-11-29
 last_verified_with: "Luxon 3.7.2, Node 26.13.1."
 intro: |
   [Luxon](https://moment.github.io/luxon/) is a date and time library built on `Intl`. This reference covers parsing, formatting, arithmetic, time zones, intervals and durations.
@@ -91,19 +91,19 @@ See: [Math](https://moment.github.io/luxon/#/math)
 
 ### Date tokens
 
-| Token  | Meaning                  | Output   |
-| ------ | ------------------------ | -------- |
-| `yyyy` | Year, four digits        | `2014`   |
-| `yy`   | Year, two digits         | `14`     |
-| `LLLL` | Month name, full         | `June`   |
-| `LLL`  | Month name, short        | `Jun`    |
-| `MM`   | Month, two digits        | `06`     |
+| Token  | Output   | Description              |
+| ------ | -------- | ------------------------ |
+| `yyyy` | `2014`   | Year, four digits        |
+| `yy`   | `14`     | Year, two digits         |
+| `LLLL` | `June`   | Month name, full         |
+| `LLL`  | `Jun`    | Month name, short        |
+| `MM`   | `06`     | Month, two digits        |
 | --- | --- | --- |
-| `M`    | Month, no leading zero   | `6`      |
-| `dd`   | Day of month, two digits | `09`     |
-| `d`    | Day of month             | `9`      |
-| `cccc` | Weekday name, full       | `Monday` |
-| `ccc`  | Weekday name, short      | `Mon`    |
+| `M`    | `6`      | Month, no leading zero   |
+| `dd`   | `09`     | Day of month, two digits |
+| `d`    | `9`      | Day of month             |
+| `cccc` | `Monday` | Weekday name, full       |
+| `ccc`  | `Mon`    | Weekday name, short      |
 <!-- {: .-headers} -->
 
 Tokens are case-sensitive: `yyyy` is the year and `YYYY` prints literally.
@@ -112,30 +112,30 @@ See: [Formatting](https://moment.github.io/luxon/#/formatting)
 
 ### Time tokens
 
-| Token | Meaning                  | Output  |
-| ----- | ------------------------ | ------- |
-| `HH`  | Hour, 24-hour, two digits | `09`   |
-| `H`   | Hour, 24-hour            | `9`     |
-| `hh`  | Hour, 12-hour, two digits | `09`   |
-| `h`   | Hour, 12-hour            | `9`     |
-| `mm`  | Minute, two digits       | `32`    |
+| Token | Output  | Description               |
+| ----- | ------- | ------------------------- |
+| `HH`  | `09`    | Hour, 24-hour, two digits |
+| `H`   | `9`     | Hour, 24-hour             |
+| `hh`  | `09`    | Hour, 12-hour, two digits |
+| `h`   | `9`     | Hour, 12-hour             |
+| `mm`  | `32`    | Minute, two digits        |
 | --- | --- | --- |
-| `ss`  | Second, two digits       | `05`    |
-| `SSS` | Millisecond, three digits | `123`  |
-| `a`   | Meridiem                 | `AM`    |
+| `ss`  | `05`    | Second, two digits        |
+| `SSS` | `123`   | Millisecond, three digits |
+| `a`   | `AM`    | Meridiem                  |
 <!-- {: .-headers} -->
 
 See: [Formatting](https://moment.github.io/luxon/#/formatting)
 
 ### Zone and epoch tokens
 
-| Token  | Meaning                      | Output          |
-| ------ | ---------------------------- | --------------- |
-| `ZZZZ` | Zone name, short             | `UTC`           |
-| `ZZ`   | Offset, with colon           | `+00:00`        |
-| `Z`    | Offset, narrow               | `+0`            |
-| `X`    | Unix timestamp, seconds      | `1402306325`    |
-| `x`    | Unix timestamp, milliseconds | `1402306325123` |
+| Token  | Output          | Description                  |
+| ------ | --------------- | ---------------------------- |
+| `ZZZZ` | `UTC`           | Zone name, short             |
+| `ZZ`   | `+00:00`        | Offset, with colon           |
+| `Z`    | `+0`            | Offset, narrow               |
+| `X`    | `1402306325`    | Unix timestamp, seconds      |
+| `x`    | `1402306325123` | Unix timestamp, milliseconds |
 <!-- {: .-headers} -->
 
 The outputs assume a UTC instance.

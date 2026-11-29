@@ -76,6 +76,71 @@ Quotes escape literal text; locales ship as separate modules.
 
 See: [format](https://date-fns.org/docs/format), [I18n](https://date-fns.org/docs/I18n)
 
+## Tokens
+<!-- {: .-three-column} -->
+
+### Date tokens
+
+| Token  | Output   | Description              |
+| ------ | -------- | ------------------------ |
+| `yyyy` | `2014`   | Year, four digits        |
+| `yy`   | `14`     | Year, two digits         |
+| `MMMM` | `June`   | Month name, full         |
+| `MMM`  | `Jun`    | Month name, short        |
+| `MM`   | `06`     | Month, two digits        |
+| --- | --- | --- |
+| `M`    | `6`      | Month, no leading zero   |
+| `dd`   | `09`     | Day of month, two digits |
+| `d`    | `9`      | Day of month             |
+| `do`   | `9th`    | Day of month, ordinal    |
+| `EEEE` | `Monday` | Weekday name, full       |
+| `EEE`  | `Mon`    | Weekday name, short      |
+<!-- {: .-headers} -->
+
+Outputs assume 9 June 2014, 09:32:05 UTC.
+
+See: [format](https://date-fns.org/docs/format)
+
+### Time tokens
+
+| Token | Output | Description               |
+| ----- | ------ | ------------------------- |
+| `HH`  | `09`   | Hour, 24-hour, two digits |
+| `H`   | `9`    | Hour, 24-hour             |
+| `hh`  | `09`   | Hour, 12-hour, two digits |
+| `h`   | `9`    | Hour, 12-hour             |
+| --- | --- | --- |
+| `mm`  | `32`   | Minute, two digits        |
+| `m`   | `32`   | Minute                    |
+| `ss`  | `05`   | Second, two digits        |
+| `s`   | `5`    | Second                    |
+| --- | --- | --- |
+| `SSS` | `123`  | Millisecond, three digits |
+| `a`   | `AM`   | Meridiem                  |
+<!-- {: .-headers} -->
+
+See: [format](https://date-fns.org/docs/format)
+
+### Zone tokens
+
+| Token | Output  | Description                       |
+| ----- | ------- | --------------------------------- |
+| `X`   | `Z`     | Offset, narrow, `Z` at UTC        |
+| `XX`  | `Z`     | Offset, without colon, `Z` at UTC |
+| `XXX` | `Z`     | Offset, with colon, `Z` at UTC    |
+| --- | --- | --- |
+| `x`   | `+00`   | Offset, narrow                    |
+| `xx`  | `+0000` | Offset, without colon             |
+| `xxx` | `+00:00` | Offset, with colon              |
+| --- | --- | --- |
+| `O`   | `GMT+0` | GMT offset                        |
+| `z`   | `GMT+0` | Zone name                         |
+<!-- {: .-headers} -->
+
+Uppercase `X` tokens print `Z` at UTC; lowercase `x` tokens always print an offset.
+
+See: [format](https://date-fns.org/docs/format)
+
 ## Parsing
 
 ### Parse an ISO string

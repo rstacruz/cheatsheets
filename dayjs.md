@@ -24,8 +24,8 @@ fragments:
   - ".fromNow()"
   - ".locale('fr')"
 created_at: 2026-11-26
-updated: 2026-11-26
-last_verified_at: 2026-11-26
+updated: 2026-11-29
+last_verified_at: 2026-11-29
 last_verified_with: "Day.js 1.11.23, Node 26.13.1."
 intro: |
   [Day.js](https://day.js.org/) is a small date library with a Moment-compatible API. This reference covers parsing, formatting, math, time zones, locales and durations.
@@ -136,40 +136,40 @@ See: [Conversion](https://day.js.org/docs/en/display/as-iso-string)
 
 ### Date tokens
 
-| Token  | Meaning                 | Output   |
-| ------ | ----------------------- | -------- |
-| `YYYY` | Year, four digits       | `2014`   |
-| `YY`   | Year, two digits        | `14`     |
-| `MMMM` | Month name, full        | `June`   |
-| `MMM`  | Month name, short       | `Jun`    |
-| `MM`   | Month, two digits       | `06`     |
+| Token  | Output   | Description               |
+| ------ | -------- | ------------------------- |
+| `YYYY` | `2014`   | Year, four digits         |
+| `YY`   | `14`     | Year, two digits          |
+| `MMMM` | `June`   | Month name, full          |
+| `MMM`  | `Jun`    | Month name, short         |
+| `MM`   | `06`     | Month, two digits         |
 | --- | --- | --- |
-| `M`    | Month, no leading zero  | `6`      |
-| `DD`   | Day of month, two digits | `09`    |
-| `D`    | Day of month            | `9`      |
-| `dddd` | Weekday name, full      | `Monday` |
-| `ddd`  | Weekday name, short     | `Mon`    |
+| `M`    | `6`      | Month, no leading zero    |
+| `DD`   | `09`     | Day of month, two digits  |
+| `D`    | `9`      | Day of month              |
+| `dddd` | `Monday` | Weekday name, full        |
+| `ddd`  | `Mon`    | Weekday name, short       |
 <!-- {: .-headers} -->
 
 See: [Format](https://day.js.org/docs/en/display/format)
 
 ### Time tokens
 
-| Token | Meaning                  | Output     |
-| ----- | ------------------------ | ---------- |
-| `HH`  | Hour, 24-hour, two digits | `09`      |
-| `H`   | Hour, 24-hour            | `9`        |
-| `hh`  | Hour, 12-hour, two digits | `09`      |
-| `h`   | Hour, 12-hour            | `9`        |
-| `mm`  | Minute, two digits       | `32`       |
-| `m`   | Minute                   | `32`       |
-| `ss`  | Second, two digits       | `05`       |
+| Token | Output   | Description               |
+| ----- | -------- | ------------------------- |
+| `HH`  | `09`     | Hour, 24-hour, two digits |
+| `H`   | `9`      | Hour, 24-hour             |
+| `hh`  | `09`     | Hour, 12-hour, two digits |
+| `h`   | `9`      | Hour, 12-hour             |
+| `mm`  | `32`     | Minute, two digits        |
+| `m`   | `32`     | Minute                    |
 | --- | --- | --- |
-| `SSS` | Millisecond, three digits | `123`     |
-| `A`   | Meridiem, uppercase      | `AM`       |
-| `a`   | Meridiem, lowercase      | `am`       |
-| `Z`   | Offset, with colon       | `+00:00`   |
-| `ZZ`  | Offset, without colon    | `+0000`    |
+| `ss`  | `05`     | Second, two digits        |
+| `SSS` | `123`    | Millisecond, three digits |
+| `A`   | `AM`     | Meridiem, uppercase       |
+| `a`   | `am`     | Meridiem, lowercase       |
+| `Z`   | `+00:00` | Offset, with colon        |
+| `ZZ`  | `+0000`  | Offset, without colon     |
 <!-- {: .-headers} -->
 
 See: [Format](https://day.js.org/docs/en/display/format)
@@ -203,12 +203,12 @@ dayjs('2014-06-09T09:32:05Z')
 
 #### Tokens
 
-| Token | Meaning                      | Output          |
-| ----- | ---------------------------- | --------------- |
-| `Do`  | Day of month, ordinal        | `9th`           |
-| `Q`   | Quarter                      | `2`             |
-| `X`   | Unix timestamp, seconds      | `1402306325`    |
-| `x`   | Unix timestamp, milliseconds | `1402306325123` |
+| Token | Output          | Description                  |
+| ----- | --------------- | ---------------------------- |
+| `Do`  | `9th`           | Day of month, ordinal        |
+| `Q`   | `2`             | Quarter                      |
+| `X`   | `1402306325`    | Unix timestamp, seconds      |
+| `x`   | `1402306325123` | Unix timestamp, milliseconds |
 <!-- {: .-headers} -->
 
 `Do` adds the ordinal suffix, `Q` emits the quarter, and `X`/`x` emit Unix seconds and milliseconds.

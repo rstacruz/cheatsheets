@@ -22,73 +22,74 @@ Moment.js tokens; [date-fns](https://date-fns.org/docs/format) and Java [SimpleD
 
 See: [Format](https://momentjs.com/docs/#/displaying/format/)
 
-### Date
+### Date tokens
 
-| Symbol | Example                 | Area             |
-| ---    | ---                     | ---              |
-| `d`    | `0`..`6`                | **Weekday**      |
-| `dd`   | `Su`                    |                  |
-| `ddd`  | `Sun`                   |                  |
-| `dddd` | `Sunday`                |                  |
-| ---    | ---                     | ---              |
-| `YY`   | `13`                    | **Year**         |
-| `YYYY` | `2013`                  |                  |
-| ---    | ---                     | ---              |
-| `M`    | `1`..`12` _(Jan is 1)_  | **Month**        |
-| `Mo`   | `1st`..`12th`           |                  |
-| `MM`   | `01`..`12` _(Jan is 1)_ |                  |
-| `MMM`  | `Jan`                   |                  |
-| `MMMM` | `January`               |                  |
-| ---    | ---                     | ---              |
-| `Q`    | `1`..`4`                | **Quarter**      |
-| `Qo`   | `1st`..`4th`            |                  |
-| ---    | ---                     | ---              |
-| `D`    | `1`..`31`               | **Day**          |
-| `Do`   | `1st`..`31st`           |                  |
-| `DD`   | `01`..`31`              |                  |
-| ---    | ---                     | ---              |
-| `DDD`  | `1`..`365`              | **Day of year**  |
-| `DDDo` | `1st`..`365th`          |                  |
-| `DDDD` | `001`..`365`            |                  |
-| ---    | ---                     | ---              |
-| `w`    | `1`..`53`               | **Week of year** |
-| `wo`   | `1st`..`53rd`           |                  |
-| `ww`   | `01`..`53`              |                  |
-
-<!-- {: .-shortcuts} -->
+| Token  | Output          | Description               |
+| ------ | --------------- | ------------------------- |
+| `d`    | `0`..`6`        | Weekday, Sunday is 0      |
+| `dd`   | `Su`            | Weekday, two letters      |
+| `ddd`  | `Sun`           | Weekday, short            |
+| `dddd` | `Sunday`        | Weekday, full             |
+| --- | --- | --- |
+| `YY`   | `13`            | Year, two digits          |
+| `YYYY` | `2013`          | Year, four digits         |
+| --- | --- | --- |
+| `M`    | `1`..`12`       | Month, January is 1       |
+| `Mo`   | `1st`..`12th`   | Month, ordinal            |
+| `MM`   | `01`..`12`      | Month, two digits         |
+| `MMM`  | `Jan`           | Month name, short         |
+| `MMMM` | `January`       | Month name, full          |
+| --- | --- | --- |
+| `D`    | `1`..`31`       | Day of month              |
+| `Do`   | `1st`..`31st`   | Day of month, ordinal     |
+| `DD`   | `01`..`31`      | Day of month, two digits  |
+<!-- {: .-headers} -->
 
 See: [Format](https://momentjs.com/docs/#/displaying/format/)
 
-### Time
+### Quarter and week tokens
 
-| Symbol | Example         | Area                       |
-| ---    | ---             | ---                        |
-| `H`    | `0`..`23`       | **24h hour**               |
-| `HH`   | `00`..`23`      |                            |
-| ---    | ---             | ---                        |
-| `h`    | `1`..`12`       | **12h hour**               |
-| `hh`   | `01`..`12`      |                            |
-| ---    | ---             | ---                        |
-| `m`    | `0`..`59`       | **Minutes**                |
-| `mm`   | `00`..`59`      |                            |
-| ---    | ---             | ---                        |
-| `s`    | `0`..`59`       | **Seconds**                |
-| `ss`   | `00`..`59`      |                            |
-| ---    | ---             | ---                        |
-| `a`    | `am`            | **AM/PM**                  |
-| `A`    | `AM`            |                            |
-| ---    | ---             | ---                        |
-| `Z`    | `+07:00`        | **Zone offset**            |
-| `ZZ`   | `+0730`         |                            |
-| ---    | ---             | ---                        |
-| `S`    | `0`..`9`        | Deciseconds                |
-| `SS`   | `00`..`99`      | Centiseconds               |
-| `SSS`  | `000`..`999`    | Milliseconds               |
-| ---    | ---             | ---                        |
-| `X`    | `1360013296`    | Unix timestamp             |
-| `x`    | `1360013296123` | Unix ms timestamp          |
+| Token  | Output       | Description              |
+| ------ | ------------ | ------------------------ |
+| `Q`    | `1`..`4`     | Quarter                  |
+| `Qo`   | `1st`..`4th` | Quarter, ordinal         |
+| --- | --- | --- |
+| `DDD`  | `1`..`365`   | Day of year              |
+| `DDDo` | `1st`..`365th` | Day of year, ordinal   |
+| `DDDD` | `001`..`365` | Day of year, three digits |
+| --- | --- | --- |
+| `w`    | `1`..`53`    | Week of year             |
+| `wo`   | `1st`..`53rd` | Week of year, ordinal   |
+| `ww`   | `01`..`53`   | Week of year, two digits |
+<!-- {: .-headers} -->
 
-<!-- {: .-shortcuts} -->
+See: [Format](https://momentjs.com/docs/#/displaying/format/)
+
+### Time tokens
+
+| Token | Output          | Description               |
+| ----- | --------------- | ------------------------- |
+| `H`   | `0`..`23`       | Hour, 24-hour             |
+| `HH`  | `00`..`23`      | Hour, 24-hour, two digits |
+| `h`   | `1`..`12`       | Hour, 12-hour             |
+| `hh`  | `01`..`12`      | Hour, 12-hour, two digits |
+| `m`   | `0`..`59`       | Minute                    |
+| `mm`  | `00`..`59`      | Minute, two digits        |
+| `s`   | `0`..`59`       | Second                    |
+| `ss`  | `00`..`59`      | Second, two digits        |
+| --- | --- | --- |
+| `a`   | `am`            | Meridiem, lowercase       |
+| `A`   | `AM`            | Meridiem, uppercase       |
+| `Z`   | `+07:00`        | Offset, with colon        |
+| `ZZ`  | `+0730`         | Offset, without colon     |
+| --- | --- | --- |
+| `S`   | `0`..`9`        | Decisecond                |
+| `SS`  | `00`..`99`      | Centisecond               |
+| `SSS` | `000`..`999`    | Millisecond               |
+| --- | --- | --- |
+| `X`   | `1360013296`    | Unix timestamp, seconds   |
+| `x`   | `1360013296123` | Unix timestamp, ms        |
+<!-- {: .-headers} -->
 
 See: [Format](https://momentjs.com/docs/#/displaying/format/)
 

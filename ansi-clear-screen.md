@@ -5,6 +5,7 @@ subtitle: Erase terminal output
 logo: { set: icon-park-outline, name: color-card }
 category: Shell
 layout: snippet
+description: "Run `printf` with `2J` to clear the screen and `H` to home the cursor to row 1, column 1."
 last_verified_with: "ECMA-48 5th edition, ncurses 6.6."
 created_at: 2026-11-28
 updated: 2026-11-28

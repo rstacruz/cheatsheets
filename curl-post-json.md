@@ -5,6 +5,7 @@ subtitle: Send JSON request bodies
 logo: { src: /assets/logos/curl.svg, mono: true }
 category: Networking
 layout: snippet
+description: "Run `curl -X POST` with `-d` to send a JSON body and `-H` to set the content type header."
 last_verified_with: "curl 8.23.0."
 created_at: 2026-11-23
 updated: 2026-11-28

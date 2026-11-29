@@ -5,6 +5,7 @@ subtitle: Test strings in shell scripts
 logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
+description: "Use `==` inside `[[ ]]` to check two strings for equality; quote both sides so the right one is not read as a glob."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24
 updated: 2026-11-28

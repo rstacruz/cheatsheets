@@ -5,6 +5,7 @@ subtitle: Reset or revert commits
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+description: "Run `git reset --soft HEAD~1` to undo the last commit while keeping changes staged; use `--mixed` to unstage them."
 last_verified_with: "git 2.56.1."
 tier: t3
 created_at: 2026-11-23

@@ -5,6 +5,7 @@ subtitle: Static HTML at build time
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+description: "Set `export const prerender = true` in `+page.ts` to write the route as static HTML at build time."
 last_verified_with: "SvelteKit 3.4.1."
 created_at: 2026-11-26
 updated: 2026-11-28

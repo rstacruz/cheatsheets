@@ -5,6 +5,7 @@ subtitle: Colorize terminal output
 logo: { set: icon-park-outline, name: color-card }
 category: Shell
 layout: snippet
+description: "Run `printf` with `31` to print red text and `0` to reset the style afterwards; `sed -n l` shows the escapes."
 last_verified_with: "Bash 5.3.0, ECMA-48 5th edition."
 created_at: 2026-11-28
 updated: 2026-11-28

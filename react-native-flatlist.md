@@ -5,6 +5,7 @@ subtitle: Keys, separators, pagination
 logo: { set: icon-park-outline, name: list }
 category: JavaScript frameworks
 layout: snippet
+description: "Use `data={items}` and `renderItem` in a `FlatList` to render a row for every item in the list."
 tier: t3
 last_verified_with: "React Native 0.88.1."
 last_verified_at: 2026-11-28

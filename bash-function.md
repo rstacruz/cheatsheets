@@ -5,6 +5,7 @@ subtitle: Reusable shell commands
 logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
+description: "Use `greet() {` to define a function and call it by name; the body runs in the current shell and can change variables."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24
 updated: 2026-11-28

@@ -5,6 +5,7 @@ subtitle: Control cursor visibility in scripts
 logo: { set: icon-park-outline, name: color-card }
 category: Shell
 layout: snippet
+description: "Run `printf` with `?25l` to hide the terminal cursor; use `?25h` to restore it, ideally from an `EXIT` trap."
 last_verified_with: "ECMA-48 5th edition, Bash 5.3.0."
 created_at: 2026-11-28
 updated: 2026-11-28

@@ -5,6 +5,7 @@ subtitle: Test integers in shell scripts
 logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
+description: "Use `-eq` inside `[[ ]]` to test two integers for equality; both sides are arithmetic, so `010` is octal."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24
 updated: 2026-11-24

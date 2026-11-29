@@ -5,6 +5,7 @@ subtitle: Validate and submit forms
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+description: "Export `actions` in `+page.server.ts` and read fields from `request.formData()` to handle form posts."
 last_verified_with: "SvelteKit 3.4.1, Svelte 5.59.2."
 created_at: 2026-11-26
 updated: 2026-11-28

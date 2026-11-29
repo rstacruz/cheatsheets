@@ -5,6 +5,7 @@ subtitle: Inspect apps and shared runtimes
 logo: { set: icon-park-outline, name: app-store }
 category: Package managers
 layout: snippet
+description: "Run `flatpak list --app` to print installed apps with IDs, versions, branches, and installations; use `--runtime` for runtimes."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Flatpak 1.18.4."

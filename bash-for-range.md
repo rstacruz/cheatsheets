@@ -5,6 +5,7 @@ subtitle: Count between two numbers
 logo: { src: /assets/logos/bash.svg }
 category: Shell
 layout: snippet
+description: "Use `{1..10}` in a `for` loop to count from 1 to 10; brace expansion runs in the shell without any command."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-27
 updated: 2026-11-28

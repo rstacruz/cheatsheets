@@ -23,7 +23,7 @@ export function findDescriptionIssues(description?: string) {
   if (!CODE_TOKEN.test(description)) issues.push('no backticked token')
   if (CHEATSHEET.test(description)) issues.push('mentions cheatsheet')
   if (GENERIC_OPENER.test(description)) issues.push('generic opener')
-  if (!/\.$/.test(description)) issues.push('does not end with a period')
+  if (!description.endsWith('.')) issues.push('does not end with a period')
   return issues
 }
 

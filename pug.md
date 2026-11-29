@@ -98,6 +98,12 @@ ul
 
 See: [each](https://pugjs.org/language/iteration.html#each)
 
+```jade
+ul
+  each val, index in {1:'one',2:'two',3:'three'}
+    li= index + ': ' + val
+```
+
 ### Layouts
 
 #### Page

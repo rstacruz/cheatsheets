@@ -2,6 +2,7 @@
 title: How to create an Orca worktree from a PR or branch
 link_title: Create worktree from PR or branch
 subtitle: PR and branch options
+description: Run `orca worktree create --pr 123` to branch from a pull request, or pass `--branch` to name the git branch yourself.
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs
 layout: snippet

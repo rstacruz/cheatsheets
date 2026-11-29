@@ -1,6 +1,6 @@
 ---
 title: How to add an upstream Git remote
-link_title: Git upstream remote
+link_title: Git add upstream
 subtitle: Track a fork's original
 logo: { src: /assets/logos/git.svg }
 category: Git

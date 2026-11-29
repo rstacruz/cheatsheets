@@ -1,6 +1,6 @@
 ---
 title: How to see staged Git changes
-link_title: Git staged changes
+link_title: Git review staged changes
 subtitle: Review the index first
 logo: { src: /assets/logos/git.svg }
 category: Git
@@ -37,7 +37,7 @@ git diff --staged --name-only
 ```
 <!-- {: data-highlight="--name-only"} -->
 
-**Prints only the paths.** Add `--stat` for a per-file summary. See [git-diff](https://git-scm.com/docs/git-diff).
+**Prints only the paths.** Swap `--name-only` for `--stat` to get per-file counts. See [git-diff](https://git-scm.com/docs/git-diff).
 
 ### Include unstaged edits
 <!-- {: .-snippet} -->
@@ -57,4 +57,4 @@ git diff
 ```
 <!-- {: data-highlight="git diff"} -->
 
-**Diffs worktree against index.** These are the changes you could still stage. See [git-diff](https://git-scm.com/docs/git-diff).
+**Diffs the working tree.** It compares your files with the index; these are changes you could still stage. See [git-diff](https://git-scm.com/docs/git-diff).

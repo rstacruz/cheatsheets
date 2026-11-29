@@ -47,9 +47,9 @@ git reset -p -- file.txt
 ```
 <!-- {: data-highlight="-p"} -->
 
-**Unstages interactively.** Answer the prompts to move only part of a file back out. See [git-reset](https://git-scm.com/docs/git-reset).
+**Unstages interactively.** Answer the prompts to unstage only part of a file. See [git-reset](https://git-scm.com/docs/git-reset).
 
-### Use the newer command
+### Use git restore
 <!-- {: .-snippet} -->
 
 ```bash
@@ -57,4 +57,4 @@ git restore --staged file.txt
 ```
 <!-- {: data-highlight="git restore"} -->
 
-**Does the same job.** `restore --staged` is the focused form of a path-limited reset. See [git-restore](https://git-scm.com/docs/git-restore).
+**Unstages the path.** `restore --staged` is the focused form of a path-limited reset. See [git-restore](https://git-scm.com/docs/git-restore).

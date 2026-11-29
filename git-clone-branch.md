@@ -66,5 +66,6 @@ git remote set-branches --add origin <other>
 ```bash
 git fetch origin <other>
 ```
+<!-- {: data-highlight="git fetch origin"} -->
 
-**Adds a tracked branch.** A single-branch clone otherwise ignores new branches on fetch. See [git-remote](https://git-scm.com/docs/git-remote).
+**Adds the remote-tracking ref.** Run `git switch <other>` to create a local branch. See [git-remote](https://git-scm.com/docs/git-remote).

@@ -27,7 +27,7 @@ git reflog --oneline
 ```
 <!-- {: data-highlight="git reflog"} -->
 
-**Shows local ref moves.** Commits dropped by a reset still appear here. See [git-reflog](https://git-scm.com/docs/git-reflog).
+**Shows where HEAD has been.** Commits dropped by a reset still appear here. See [git-reflog](https://git-scm.com/docs/git-reflog).
 
 ### Inspect an entry
 <!-- {: .-snippet} -->

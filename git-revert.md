@@ -47,7 +47,7 @@ git show --no-patch --format='%h %p' <merge-sha>
 ```
 <!-- {: data-highlight="%p"} -->
 
-**Shows both parents.** Parent 1 is usually the target branch; use `-m 2` when that branch is the second parent. See [git-show](https://git-scm.com/docs/git-show).
+**Shows both parents.** The first parent is usually the branch you merged into; if it is second instead, use `-m 2`. See [git-show](https://git-scm.com/docs/git-show).
 
 ### Stage without committing
 <!-- {: .-snippet} -->

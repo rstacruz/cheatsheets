@@ -650,7 +650,9 @@ See: [CLI reference](https://orca.dev/docs/cli/reference)
 
 ### Agent habits
 
-Prefer `--json`, selectors over UI labels, and `terminal read` before `terminal send`. Post worktree comments at checkpoints, and use orchestration when another agent must report completion.
+- Prefer `--json`, selectors over UI labels, and `terminal read` before `terminal send`.
+- Post worktree comments at checkpoints.
+- Use orchestration when another agent must report completion.
 
 See: [Agent habits](https://orca.dev/docs/cli/reference#agent-habits)
 

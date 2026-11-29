@@ -97,7 +97,7 @@ See: [format](https://date-fns.org/docs/format), [I18n](https://date-fns.org/doc
 | `EEE`  | `Mon`    | Weekday name, short      |
 <!-- {: .-headers} -->
 
-Outputs assume 9 June 2014, 09:32:05 UTC.
+Outputs assume 9 June 2014, 09:32:05.123 UTC.
 
 See: [format](https://date-fns.org/docs/format)
 

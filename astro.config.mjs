@@ -11,6 +11,7 @@ const viteCacheDir = process.env.ASTRO_VITE_CACHE_DIR
 // https://astro.build/config
 export default defineConfig({
   site: 'https://devhints.io',
+  session: false,
   adapter: cloudflare({
     platformProxy: { enabled: true },
     imageService: 'passthrough',

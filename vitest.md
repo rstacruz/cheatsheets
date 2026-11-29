@@ -229,6 +229,9 @@ expect(() => parse('')).toThrow('empty')
 
 See: [expect](https://vitest.dev/api/expect)
 
+[Vitest expect cheatsheet](./vitest-expect)
+<!-- {: .-crosslink} -->
+
 ### Modifiers
 
 ```js

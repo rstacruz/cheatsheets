@@ -1,8 +1,10 @@
 # build output
 dist/
-.wrangler/
 # generated types
 .astro/
+
+# wrangler local state
+.wrangler/
 
 # dependencies
 node_modules/

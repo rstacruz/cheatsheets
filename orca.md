@@ -98,13 +98,23 @@ See: [Quick open and jump palette](https://orca.dev/docs/model/quick-open)
 
 ### Split the view
 
-Drag a worktree or tab to the right or bottom edge of a pane to split. Agent tabs show working, waiting, and done states, so you can watch several runs at once.
+#### Ways to split
+
+- Drag a worktree tab to the right or bottom edge of a pane.
+- Drag a terminal or file tab to split that pane.
+- Watch agent tabs for working, waiting, and done states.
 
 See: [Tabs, panes and splits](https://orca.dev/docs/model/tabs-panes-splits)
 
 ### Ship the winner
 
-Open a worktree's diff, annotate the lines that need work, then commit, push, and open the PR without leaving Orca.
+#### Ship it
+
+1. Open the worktree's diff.
+2. Annotate the lines that need work.
+3. Commit, push, and open the PR.
+
+Orca keeps all three in the same window.
 
 See: [Diff viewer](https://orca.dev/docs/review/diff-viewer)
 
@@ -113,37 +123,68 @@ See: [Diff viewer](https://orca.dev/docs/review/diff-viewer)
 
 ### One task, one checkout
 
-Every task gets its own worktree, branch, files on disk, agent terminals, and browser tabs. Agents never share a checkout, so parallel work does not collide.
+#### What each worktree gets
+
+- Its own branch and files on disk.
+- Its own agent terminals.
+- Its own browser tabs.
+
+Agents never share a checkout, so parallel work does not collide.
 
 See: [Worktrees](https://orca.dev/docs/model/worktrees)
 
 ### Base ref
 
-Each repo has a base ref, usually `origin/main`. Each worktree has a start-from ref, which can be the base ref, another branch, a commit, or a remote branch.
+- The repo's base ref decides what new worktrees branch from, usually `origin/main`.
+- A worktree's start-from ref can be the base ref, another branch, a commit, or a remote branch.
 
 See: [Start-from picker](https://orca.dev/docs/model/worktrees#start-from-picker)
 
 ### Chat or terminal
 
-Chat UI gives supported agents a structured transcript with model, effort, and permission controls. Other agents run as the raw CLI. You can move a supported conversation between chat and terminal from the tab menu.
+- Chat UI gives supported agents a structured transcript with model, effort, and permission controls.
+- The terminal runs the raw CLI for any agent.
+- Move a supported conversation between them from the tab menu.
 
 See: [Chat UI](https://orca.dev/docs/agents/native-chat)
 
 ### Bots
 
-A bot is a named teammate with a purpose, memory, and automations, living in a folder on one computer. It takes jobs from chat, Slack, Linear, GitHub, or a schedule and hands code changes to workers in new worktrees.
+#### What a bot has
+
+- A name, purpose, and memory.
+- One folder on one computer.
+- Connectors for Slack, Linear, GitHub, schedules, and chat.
+
+It hands code changes to workers in new worktrees.
 
 See: [Bots quickstart](https://orca.dev/docs/bots)
 
 ### Runs and workers
 
-Orchestration adds a durable Run, Tasks with dependencies, Dispatches, and supervised workers. A coordinator starts workers, then waits for `worker_done`, escalations, or questions.
+| Piece | Role |
+| --- | --- |
+| **Run** | Durable namespace and inbox |
+| **Task** | Spec, dependencies, status |
+| **Dispatch** | One attempt on a terminal |
+| **Worker** | Supervised agent |
+
+<!-- {: .-headers} -->
+
+A coordinator waits for `worker_done`, escalations, or questions.
 
 See: [Orchestration](https://orca.dev/docs/cli/orchestration)
 
 ### Run modes
 
-Local, SSH target, Remote Orca Server, and per-workspace Cloud VM. The runtime can stay on your laptop or move to a machine that keeps agents alive when it sleeps.
+- Local desktop
+- SSH target
+- Remote Orca Server
+- Cloud VM
+
+<!-- {: .-enum-wide} -->
+
+The runtime can stay on your laptop or move to a machine that keeps agents alive.
 
 See: [Ways to run Orca](https://orca.dev/docs/ways-to-run)
 
@@ -221,7 +262,13 @@ See: [Worktree lifecycle](https://orca.dev/docs/model/worktrees#per-feature-life
 
 ### Use plain git
 
-Every worktree is a normal git worktree. Open a terminal in it and run `git status`, `git rebase`, or `git cherry-pick`; Orca picks up the changes on the next render.
+- `git status`
+- `git rebase`
+- `git cherry-pick`
+
+<!-- {: .-enum-wide} -->
+
+Orca picks up the changes on the next render.
 
 See: [Using plain git](https://orca.dev/docs/model/worktrees#using-plain-git)
 
@@ -230,7 +277,9 @@ See: [Using plain git](https://orca.dev/docs/model/worktrees#using-plain-git)
 
 ### Read the diff
 
-The diff compares the worktree with its start-from ref. Switch the comparison to another branch or commit from the toolbar; stage by hunk or line when it looks right.
+- Combined diff across staged, unstaged, and untracked files.
+- Switch the comparison branch or commit from the toolbar.
+- Stage by hunk or line once it looks right.
 
 See: [Diff viewer](https://orca.dev/docs/review/diff-viewer)
 
@@ -251,25 +300,40 @@ See: [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff)
 
 ### Send notes in one batch
 
-Click **Send to agent** when the review is done. Orca composes one line-anchored prompt and lets you pick which agent should revise, so the feedback lands in one revision pass.
+#### Batch review
+
+1. Click **Send to agent**.
+2. Pick the agent that should revise.
+3. Orca sends one line-anchored prompt.
+
+Batching keeps the feedback in one revision pass.
 
 See: [Send the batch](https://orca.dev/docs/review/annotate-ai-diff#send-the-batch)
 
 ### Commit and push
 
-Stage by hunk, write a message or use **Generate with AI**, then commit. Push sets upstream on the first run; force push is a separate **Force push with lease** action.
+- Stage by hunk.
+- Write a message or use **Generate with AI**.
+- Commit; the first push sets upstream.
+- Force push is a separate **Force push with lease** action.
 
 See: [Commit and push](https://orca.dev/docs/review/commit-push)
 
 ### Open a PR
 
-Create the pull request from Source Control. **Generate pull request details with AI** drafts the title and body from the branch diff, and an existing base PR offers **Stack this PR above #N**.
+- Create the pull request from Source Control.
+- Use **Generate pull request details with AI** for the title and body.
+- Use **Stack this PR above #N** when the base already has a PR.
 
 See: [Open a hosted review](https://orca.dev/docs/review/commit-push#open-a-hosted-review)
 
 ### Fix a failed hook
 
-When a pre-commit hook fails, the failure details offer **Fix with AI**. It starts the default agent with the hook output, message, and staged files, without telling it to bypass hooks.
+1. Open the failure details.
+2. Choose **Fix with AI**.
+3. The agent gets the hook output, message, and staged files.
+
+It is not asked to bypass hooks or commit.
 
 See: [Commit failures](https://orca.dev/docs/review/commit-push#commit)
 
@@ -277,12 +341,12 @@ See: [Commit failures](https://orca.dev/docs/review/commit-push#commit)
 
 ### Choose a mode
 
-| Mode            | Where agents run                   | Best for                  |
-| --------------- | ---------------------------------- | ------------------------- |
-| Local           | This computer                      | Fast iteration            |
-| SSH target      | A host you reach over SSH          | Dev boxes and GPU hosts   |
-| Remote server   | A machine running `orca serve`     | Always-on sessions, phone |
-| Cloud VM        | A per-workspace recipe environment | Disposable sandboxes      |
+| Mode              | Where agents run                   | Best for                  |
+| ----------------- | ---------------------------------- | ------------------------- |
+| **Local**         | This computer                      | Fast iteration            |
+| **SSH target**    | A host you reach over SSH          | Dev boxes and GPU hosts   |
+| **Remote server** | A machine running `orca serve`     | Always-on sessions, phone |
+| **Cloud VM**      | A per-workspace recipe environment | Disposable sandboxes      |
 
 <!-- {: .-headers} -->
 
@@ -290,7 +354,11 @@ See: [Ways to run Orca](https://orca.dev/docs/ways-to-run)
 
 ### SSH target
 
-Add a host under **Settings → SSH**, test it, then pick it under **Run on** when creating a worktree. Agents and `git worktree` run on the host; the editor and diff stay local.
+1. Add a host under **Settings → SSH**.
+2. Test the connection.
+3. Pick the host under **Run on** when creating a worktree.
+
+Agents and `git worktree` run on the host; the editor and diff stay local.
 
 See: [SSH worktrees](https://orca.dev/docs/ssh)
 
@@ -307,19 +375,29 @@ See: [Remote Orca Servers](https://orca.dev/docs/remote-servers)
 
 ### Forward a port
 
-For remote worktrees, the **Ports** tab scans the workspace's own host, not your laptop. Forward a detected port with one click, or add a forward manually.
+- The **Ports** tab scans the workspace's own host.
+- Forward a detected port with one click.
+- Add a forward manually when a port is not detected.
 
 See: [Port forwarding](https://orca.dev/docs/ssh#port-forwarding)
 
 ### Cloud VM
 
-A recipe checked into the repo (`orca.yaml` plus lifecycle scripts) can create, suspend, resume, and destroy an environment per worktree. Enable **Cloud VM** under Settings → Experimental, then ask an agent to set up the recipe.
+- A recipe lives in `orca.yaml` plus lifecycle scripts.
+- It creates, suspends, resumes, and destroys one environment per worktree.
+- Enable **Cloud VM** under Settings → Experimental.
+
+Ask an agent to set up the recipe for the repo.
 
 See: [Cloud VMs](https://orca.dev/docs/ways-to-run#4-cloud-vms-per-workspace-environments)
 
 ### Mobile
 
-Pair the iOS or Android app and answer agents from your phone. The paired desktop still owns the sessions; mobile is a remote control with chat, terminal, source control, and push notifications.
+- Pair the iOS or Android app.
+- Answer agents from your phone.
+- The paired desktop still owns the sessions.
+
+Mobile is a remote control, not a full editor.
 
 See: [Mobile companion](https://orca.dev/docs/mobile)
 
@@ -367,7 +445,12 @@ See: [Orchestration](https://orca.dev/docs/cli/orchestration)
 
 ### Trigger a bot
 
-Mention the bot in Slack, comment on GitHub, use `@Orca scout` or the `bot:scout` label in Linear, or attach a schedule. Only people on **Who can ask** can run it; anyone else is asked to get your approval.
+- Slack: mention the bot in a channel or DM.
+- GitHub: comment on an issue or pull request.
+- Linear: use `@Orca scout` or the `bot:scout` label.
+- Schedule: attach an automation.
+
+Only people on **Who can ask** can run it; anyone else needs your approval.
 
 See: [Bots quickstart](https://orca.dev/docs/bots)
 

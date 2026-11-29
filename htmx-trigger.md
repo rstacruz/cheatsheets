@@ -24,6 +24,7 @@ links:
 <input name="q" hx-get="/search"
        hx-trigger="keyup changed delay:500ms"
        hx-target="#results">
+<output id="results"></output>
 ```
 <!-- {: data-highlight="hx-trigger"} -->
 
@@ -44,11 +45,11 @@ links:
 
 ```html
 <div hx-post="/view"
-     hx-trigger="revealed once"></div>
+     hx-trigger="mouseenter once"></div>
 ```
-<!-- {: data-highlight="revealed once"} -->
+<!-- {: data-highlight="mouseenter once"} -->
 
-**Fires on first visibility.** `once` prevents later requests. See [special events](https://four.htmx.org/docs/#special-events).
+**Fires on first hover.** `once` skips later events. See [trigger modifiers](https://four.htmx.org/docs/#trigger-modifiers).
 
 ### Filter by event data
 <!-- {: .-snippet} -->

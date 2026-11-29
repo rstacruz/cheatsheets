@@ -45,10 +45,12 @@ links:
 <!-- {: .-snippet} -->
 
 ```html
-<form hx-ws:send>
-  <input name="message">
-  <button>Send</button>
-</form>
+<div hx-ws:connect="/chat">
+  <form hx-ws:send>
+    <input name="message">
+    <button>Send</button>
+  </form>
+</div>
 ```
 <!-- {: data-highlight="hx-ws:send"} -->
 

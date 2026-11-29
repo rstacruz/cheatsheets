@@ -23,6 +23,7 @@ links:
 ```html
 <input name="q" hx-get="/search"
        hx-target="#results">
+<output id="results"></output>
 ```
 <!-- {: data-highlight="hx-get"} -->
 

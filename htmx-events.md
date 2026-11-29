@@ -28,7 +28,7 @@ document.body.addEventListener(
 ```
 <!-- {: data-highlight="htmx:after:swap"} -->
 
-**Runs after the DOM updates.** htmx 4 uses colon-separated event names. See [request events](https://four.htmx.org/docs/htmx-events-guide/#request-events).
+**Runs after the DOM updates.** htmx 4 uses colon-separated event names. See [swap events](https://four.htmx.org/docs/htmx-events-guide/#swap-events).
 
 ### Before a request
 <!-- {: .-snippet} -->
@@ -37,8 +37,8 @@ document.body.addEventListener(
 document.body.addEventListener(
   'htmx:config:request',
   (e) => {
-    e.detail.ctx.request.headers
-      .set('X-Token', token)
+    const headers = e.detail.ctx.request.headers
+    headers['X-Token'] = token
   }
 )
 ```

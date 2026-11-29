@@ -155,8 +155,12 @@ See: [Targeting elements](https://four.htmx.org/docs/#targeting-elements)
 ### Extended selectors
 
 ```html
-<button hx-get="/info" hx-target="closest .card">Info</button>
+<div class="card">
+  <button hx-get="/info" hx-target="closest .card">Info</button>
+  <output></output>
+</div>
 <button hx-get="/next" hx-target="next">Next</button>
+<output></output>
 ```
 <!-- {: data-highlight="closest .card; next"} -->
 
@@ -265,7 +269,7 @@ See: [Events guide](https://four.htmx.org/docs/htmx-events-guide/)
 
 ```js
 document.body.addEventListener('htmx:config:request', (e) => {
-  e.detail.ctx.request.headers.set('X-Token', token)
+  e.detail.ctx.request.headers['X-Token'] = token
 })
 ```
 <!-- {: data-highlight="htmx:config:request"} -->
@@ -288,11 +292,11 @@ See: [hx-on attributes](https://four.htmx.org/docs/#the-hx-on-attributes)
 ### Trigger from events
 
 ```html
-<div hx-get="/refresh" hx-trigger="htmx:after:swap from:body">
+<button hx-get="/refresh" hx-trigger="refresh from:body">
 ```
 <!-- {: data-highlight="from:body"} -->
 
-Other elements' events can trigger a request with `from:`.
+Any custom event can trigger a request; `from:` listens on another element.
 
 See: [hx-trigger](https://four.htmx.org/reference/attributes/hx-trigger)
 
@@ -325,6 +329,7 @@ See: [hx-sse](https://four.htmx.org/extensions/hx-sse/)
 
 ```html
 <div hx-ws:connect="/chat" hx-target="#messages" hx-swap="append">
+  <div id="messages"></div>
   <form hx-ws:send><input name="message"><button>Send</button></form>
 </div>
 ```

@@ -143,7 +143,6 @@ See: [SSL certificate verification](https://curl.se/docs/sslcerts.html)
 --connect-timeout 2  # limit the connection phase
 --max-time 10        # limit the whole transfer
 --no-progress-meter  # hide progress, keep errors
---retry 3            # retry transient errors
 --retry-all-errors   # retry any error (with --retry)
 -C -                 # --continue-at: resume a partial file
 --parallel           # run transfers in parallel

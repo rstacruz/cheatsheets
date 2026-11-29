@@ -43,9 +43,6 @@ links:
 | `npm install --omit=dev`        | Skip devDependencies                  |
 | `npm install --min-release-age=7` | Only install releases older than 7 days |
 | `npm install -g pkg`            | Install a package globally            |
-| `npm ci`                        | Clean install from package-lock.json  |
-
-`--production` is deprecated; use `--omit=dev`.
 
 See: [npm install](https://docs.npmjs.com/cli/v12/commands/npm-install/)
 
@@ -93,9 +90,8 @@ See: [npm uninstall](https://docs.npmjs.com/cli/v12/commands/npm-uninstall/)
 | `npm ls -g --depth=0`       | Top-level global packages   |
 | `npm view lodash`           | Registry metadata           |
 | `npm view lodash versions`  | Published versions          |
-| `npm query '.prod'`         | Query production dependencies |
 
-See: [npm ls](https://docs.npmjs.com/cli/v12/commands/npm-ls/), [npm query](https://docs.npmjs.com/cli/v12/commands/npm-query/)
+See: [npm ls](https://docs.npmjs.com/cli/v12/commands/npm-ls/)
 
 ### Outdated and audit
 
@@ -125,8 +121,6 @@ See: [npm explain](https://docs.npmjs.com/cli/v12/commands/npm-explain/)
 
 ```bash
 npm doctor
-npm cache verify
-npm cache clean --force
 ```
 <!-- {: data-highlight="npm doctor"} -->
 

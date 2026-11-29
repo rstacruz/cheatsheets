@@ -211,7 +211,6 @@ hermes sessions export sessions.jsonl
 | `archive`         | Soft-hide sessions matching filters       |
 | `rename <id> <title>` | Set or change a session title           |
 | `stats`           | Show session-store statistics             |
-| `optimize`        | Merge FTS5 segments and VACUUM            |
 
 <!-- {: .-shortcuts} -->
 
@@ -382,7 +381,6 @@ See: [`hermes profile`](https://hermes-agent.nousresearch.com/docs/reference/cli
 | -------------------------- | ----------------------------------- |
 | `--ignore-user-config`     | Skip `config.yaml`; `.env` still loads |
 | `--ignore-rules`           | Skip AGENTS.md, memory, and skills  |
-| `--safe-mode`              | Disable all customizations; needs explicit `--model` |
 
 <!-- {: .-shortcuts} -->
 

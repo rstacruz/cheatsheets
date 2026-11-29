@@ -180,7 +180,6 @@ See: [Background service](https://opencode.ai/docs/cli#background-service)
 | `/compact`        | Summarize to free up context         |
 | `/btw <question>` | Ask a side question                  |
 | `/editor`         | Edit the prompt in `$EDITOR`         |
-| `/highlights`     | Replay the release notes             |
 | `/automation`     | Schedule a recurring run             |
 
 
@@ -396,8 +395,6 @@ Last match wins; unmatched actions ask. Defaults allow everything except `.env` 
 
 Actions include `shell`, `edit`, `read`, `glob`, `grep`, `subagent`, `skill`, `webfetch`, `websearch`, `external_directory`, and MCP tools.
 
-v1's `permission`, `bash`, and `task` names are retired.
-
 See: [Permissions](https://opencode.ai/docs/permissions)
 
 ### Instructions
@@ -450,17 +447,6 @@ opencode run --format json "list the TODO comments" | jq
 <!-- {: data-highlight="--format json"} -->
 
 `--format json` emits newline-delimited JSON, so piping into `jq` works.
-
-See: [run](https://opencode.ai/docs/cli/commands#run)
-
-### Archived runs
-
-```bash
-opencode run --archived "review this diff"
-```
-<!-- {: data-highlight="--archived"} -->
-
-`--archived` keeps a run out of the session picker and inbox; `opencode session list` still shows it.
 
 See: [run](https://opencode.ai/docs/cli/commands#run)
 

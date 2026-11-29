@@ -112,7 +112,7 @@ import { describe, it, expect } from 'vitest'
 
 describe('cart', () => {
   it('adds items', () => {
-    expect(1 + 1).toBe(2)
+    expect('a' + 'b').toBe('ab')
   })
 })
 ```
@@ -519,7 +519,6 @@ See: [CLI commands](https://vitest.dev/guide/cli#commands)
 | `--bail 1` | Stop after the first failure |
 | `--shard 2/4` | One CI shard, run mode only |
 | `--changed` | Tests affected by git changes |
-| `--update` | Rewrite snapshots |
 | `--project unit` | One project only |
 
 `vitest --help` lists every flag.

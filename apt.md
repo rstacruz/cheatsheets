@@ -178,12 +178,14 @@ Prints the package that owns a file; install `apt-file` for files not yet instal
 See: [dpkg(1)](https://manpages.debian.org/stable/dpkg/dpkg.1.en.html)
 
 ## Sources
+<!-- {: .-three-column} -->
 
 ### Show configured sources
 
 ```sh
 grep -rhE '^deb(-src)? |^URIs:' \
-  /etc/apt/sources.list /etc/apt/sources.list.d/
+  /etc/apt/sources.list \
+  /etc/apt/sources.list.d/
 ```
 <!-- {: data-highlight="grep -rhE"} -->
 
@@ -212,11 +214,10 @@ See: [sources.list(5)](https://manpages.debian.org/stable/apt/sources.list.5.en.
 
 ```sh
 sudo add-apt-repository -P ppa:example/ppa
-sudo add-apt-repository -r -P ppa:example/ppa
 ```
 <!-- {: data-highlight="add-apt-repository"} -->
 
-The Ubuntu helper adds the source and imports its signing key.
+The Ubuntu helper adds the source and imports its signing key; `-r` removes it.
 
 See: [add-apt-repository(1)](https://manpages.ubuntu.com/manpages/noble/man1/add-apt-repository.1.html)
 
@@ -278,6 +279,7 @@ Holds freeze the installed version across upgrades.
 See: [apt-mark(8)](https://manpages.debian.org/stable/apt/apt-mark.8.en.html)
 
 ## apt and apt-get
+<!-- {: .-three-column} -->
 
 ### Which command to use
 
@@ -293,14 +295,14 @@ See: [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html)
 ### Command equivalents
 
 ```sh
-apt update           # apt-get update
-apt upgrade          # apt-get upgrade --with-new-pkgs
-apt full-upgrade     # apt-get dist-upgrade
-apt search htop      # apt-cache search htop
-apt show htop        # apt-cache show htop
+apt update       # apt-get update
+apt upgrade      # apt-get upgrade
+apt full-upgrade # apt-get dist-upgrade
+apt search       # apt-cache search
+apt show         # apt-cache show
 ```
 
-Most apt subcommands wrap `apt-get` or `apt-cache`.
+Most apt subcommands wrap `apt-get` or `apt-cache`. `apt upgrade` can add packages; use `apt-get upgrade --with-new-pkgs` for parity.
 
 See: [apt(8)](https://manpages.debian.org/stable/apt/apt.8.en.html)
 
@@ -367,7 +369,7 @@ See: [apt-cache(8)](https://manpages.debian.org/stable/apt/apt-cache.8.en.html)
 ### DNF cheatsheet
 
 - Installs RPM packages with `dnf install htop`.
-- Lists repositories with `dnf repo list`.
+- Lists repositories with `dnf repolist`.
 
 See: [DNF cheatsheet](./dnf)
 

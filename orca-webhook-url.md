@@ -3,7 +3,7 @@ title: How to find an Orca bot webhook URL
 link_title: Find an Orca webhook URL
 subtitle: Copy without exposing the key
 logo: { set: icon-park-outline, name: key }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29

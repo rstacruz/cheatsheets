@@ -3,7 +3,7 @@ title: How to connect Linear to Orca from a server
 link_title: Connect Linear to Orca
 subtitle: Pipe a Linear API key
 logo: { set: icon-park-outline, name: key }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29

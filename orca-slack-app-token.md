@@ -3,7 +3,7 @@ title: How to set up Orca's Slack App Configuration Token
 link_title: Set up Orca Slack token
 subtitle: Connect a workspace once
 logo: { set: icon-park-outline, name: key }
-category: Agents
+category: Agent IDEs
 layout: snippet
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29

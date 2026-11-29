@@ -2,7 +2,7 @@
 title: Orca keys
 subtitle: Bot webhook keys and tokens
 logo: { set: icon-park-outline, name: key }
-category: Agents
+category: Agent IDEs
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29

@@ -49,9 +49,9 @@ links:
 
 ### Enable bots
 
-Bots are on by default. If the sidebar has no **Bots** section, turn on **Settings → Bots → Enable bots**.
-
-Turning bots off hides them and stops new messages and automation runs; their folders, memory and chats stay.
+- **On by default:** enable **Settings → Bots → Enable bots** if the sidebar has no **Bots** section.
+- **Turning bots off:** hides them and stops new messages and automation runs.
+- **Nothing is deleted:** folders, memory and chats stay where they are.
 
 See: [Bots quickstart](https://orca.dev/docs/bots#create-a-bot)
 
@@ -80,13 +80,13 @@ See: [Give it a first job](https://orca.dev/docs/bots#give-it-a-first-job)
 
 ### Start from a template
 
-| Template | Job |
+| **Template** | Job |
 | --- | --- |
-| Bug investigation | Reproduce a reported bug |
-| CI failures | Explain a failing check |
-| Pull request review | List risky changes |
-| Daily standup notes | Summarize yesterday |
-| Release notes | Draft notes from merged PRs |
+| **Bug investigation** | Reproduce a reported bug |
+| **CI failures** | Explain a failing check |
+| **Pull request review** | List risky changes |
+| **Daily standup notes** | Summarize yesterday |
+| **Release notes** | Draft notes from merged PRs |
 
 Orca ships 24 templates. Browse them with **+** → **New bot** → **Browse templates**; their schedules start turned off.
 
@@ -111,11 +111,11 @@ See: [What you can review](https://orca.dev/docs/bots/security#what-you-can-revi
 
 ### Agent and permissions
 
-| Mode | Behaviour |
+| **Mode** | Behaviour |
 | --- | --- |
-| Ask for approval | Stops before it acts |
-| Accept edits / Approve for me | Fewer prompts; agent-dependent |
-| Full access | Runs without stopping |
+| **Ask for approval** | Stops before it acts |
+| **Accept edits / Approve for me** | Fewer prompts; agent-dependent |
+| **Full access** | Runs without stopping |
 
 New bots start in **Full access**. For a bot other people can ask, or one that reads mail or issues, switch it to **Ask for approval**. With Codex, that keeps it read-only until you approve.
 
@@ -123,25 +123,25 @@ See: [Permissions](https://orca.dev/docs/bots/security#permissions)
 
 ### Look around
 
-A bot on Claude Code or Codex reads what is waiting in Slack, Linear, GitHub and your projects, then lists next steps under **Suggestions**. The run is read-only.
-
-By default it runs every 4 hours from 8 AM to 8 PM on weekdays, while Orca is open. Change the cadence or turn it off under **Look around** in the bot's settings.
+- **What it reads:** Slack, Linear, GitHub and your projects; it lists next steps under **Suggestions**.
+- **Read-only:** the run cannot write, run commands or send messages.
+- **Default cadence:** every 4 hours from 8 AM to 8 PM on weekdays, while Orca is open; change it under **Look around**.
 
 See: [What runs without you asking](https://orca.dev/docs/bots#what-runs-without-you-asking)
 
 ### Memory upkeep
 
-After a day with new chats, a bot tidies its memory that night after 3 AM, when it is not paused or busy. A run missed while the computer slept can catch up once it wakes.
-
-Switch it to weekly or off under **Memory upkeep** in the bot's settings.
+- **When:** after a day with new chats, that night after 3 AM, when the bot is not paused or busy.
+- **Catch-up:** a run missed while the computer slept can run once it wakes.
+- **Control:** switch it to weekly or off under **Memory upkeep**.
 
 See: [Memory upkeep](https://orca.dev/docs/bots#what-runs-without-you-asking)
 
 ### Work in a group
 
-A bot group can include bots from this computer and paired computers. At least one member must live on the hosting computer, and names must be distinct.
-
-Mention a remote member to send it a question on its own computer; its answer appears under your post. Phones and paired windows can read the group, but cannot post to a group with remote members.
+- **Members:** bots from this computer and paired computers; one must live on the hosting computer, and names must be distinct.
+- **Remote members:** mention one to send a question to its own computer; its answer appears under your post.
+- **Phones and paired windows:** can read the group, but cannot post when it has remote members.
 
 See: [Work together in a group](https://orca.dev/docs/bots#work-together-in-a-group)
 
@@ -201,9 +201,9 @@ See: [watch-pr](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli
 
 ### Hand off code to a worker
 
-A code change goes to a worker: a Claude Code or Codex session in its own git worktree, not your checkout. Workers appear under the bot, and their pull requests come back to the bot.
-
-Select a worker to open its worktree with the editor, terminal and browser where it left off.
+- **Where:** a Claude Code or Codex session in its own git worktree, not your checkout.
+- **How it reports:** workers appear under the bot, and their pull requests come back to it.
+- **Step in:** select a worker to open its worktree with the editor, terminal and browser where it left off.
 
 See: [Step in](https://orca.dev/docs/bots#step-in)
 
@@ -222,9 +222,9 @@ See: [Slack](https://orca.dev/docs/bots/connectors#slack)
 
 ### GitHub
 
-Install the Orca app on the repositories the bot may work in, then mention it on an issue or pull request using its **How to ask** line.
-
-Replies where it was asked come from the Orca app; other comments, labels and reviews use your account. It pushes with your own git login.
+- **Setup:** install the Orca app on the repositories the bot may work in, then mention it as its **How to ask** line shows.
+- **Replies:** come from the Orca app where it was asked.
+- **Other work:** comments, labels and reviews use your account; pushes use your git login.
 
 See: [GitHub](https://orca.dev/docs/bots/connectors#github)
 
@@ -241,17 +241,17 @@ See: [Linear](https://orca.dev/docs/bots/connectors#linear)
 
 ### Google
 
-A bot can read and draft Gmail, use Calendar, and read or edit Drive, Docs and Sheets. You create your own Google Cloud app, and the bot calls Google directly from your computer.
-
-New-mail and calendar rules are checked about once a minute. The bot is told to draft mail rather than send it unless you ask.
+- **Reach:** Gmail, Calendar, Drive, Docs and Sheets; you create the Google Cloud app, and the bot calls Google from your computer.
+- **Rules:** new mail and calendar events are checked about once a minute.
+- **Default:** the bot drafts mail rather than sending it unless you ask.
 
 See: [Google](https://orca.dev/docs/bots/connectors#google)
 
 ### Webhooks
 
-Ask the bot to set up a webhook, then copy the URL from the automation's card with **Copy URL**. Any tool or script that calls it starts the automation.
-
-Treat the URL like a password. Add a signing secret if the caller supports one, and use **Rotate key…** or **Delete hook…** if it leaks.
+- **Setup:** ask the bot to set one up, then copy the URL from its automation card with **Copy URL**.
+- **Trigger:** any tool or script that calls the URL starts the automation.
+- **Safety:** treat the URL like a password, add a signing secret, and use **Rotate key…** or **Delete hook…** if it leaks.
 
 See: [Webhooks](https://orca.dev/docs/bots/connectors#webhooks)
 
@@ -285,17 +285,17 @@ See: [Talk to it](https://orca.dev/docs/bots#talk-to-it)
 
 ### Who can ask
 
-By default, only you can ask the bot. Add teammates under **Who can ask** to let them ask from Slack, Linear or GitHub.
-
-Their requests run on your access, on your computer, so add only people you would trust at your keyboard. Someone not on the list gets a note to ask you: privately on Slack, publicly on GitHub and Linear.
+- **Default:** only you can ask; add teammates under **Who can ask** to let them ask from Slack, Linear or GitHub.
+- **Access:** their requests run on your access and your computer, so add only people you trust at your keyboard.
+- **Others:** get a note to ask you — privately on Slack, publicly on GitHub and Linear.
 
 See: [Who can ask](https://orca.dev/docs/bots/security#who-can-ask)
 
 ### Review and revoke access
 
-Every chat, automation run and webhook call stays in history. `SOUL.md` and `MEMORY.md` are plain files you can read and edit.
-
-To take access back, use **Keep only me**, turn off Google, remove a connector, pause an automation, rotate a webhook key, or turn bots off in **Settings → Bots**.
+- **History:** every chat, automation run and webhook call stays in the bot's history.
+- **Memory:** `SOUL.md` and `MEMORY.md` are plain files you can read and edit.
+- **Take access back:** use **Keep only me**, turn off Google, remove a connector, pause an automation, rotate a webhook key, or turn bots off in **Settings → Bots**.
 
 See: [Take access back](https://orca.dev/docs/bots/security#take-access-back)
 

@@ -47,8 +47,8 @@ ollama rm llama3.2 qwen3.5:2b
 ```bash
 curl -X DELETE \
   http://localhost:11434/api/delete \
-  -d '{"name":"gemma4:e2b"}'
+  -d '{"model":"gemma4:e2b"}'
 ```
 <!-- {: data-highlight="/api/delete"} -->
 
-**Calls the local server.** Cloud models use `https://ollama.com/api` and need a key. See [Delete a model](https://docs.ollama.com/api/delete.md).
+**Calls the local server.** Creating and deleting models requires a local Ollama server. See [Delete a model](https://docs.ollama.com/api/delete.md).

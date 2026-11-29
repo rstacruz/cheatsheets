@@ -51,7 +51,7 @@ GGML_VK_VISIBLE_DEVICES=1 ollama serve
 
 **Picks a Vulkan GPU.** Set to `-1` to disable Vulkan devices. See [Hardware support](https://docs.ollama.com/gpu.md#gpu-selection-2).
 
-### CPU only
+### NVIDIA CPU only
 <!-- {: .-snippet} -->
 
 ```bash
@@ -59,7 +59,7 @@ CUDA_VISIBLE_DEVICES=-1 ollama serve
 ```
 <!-- {: data-highlight="-1"} -->
 
-**Forces CPU inference.** An invalid GPU ID prevents GPU discovery. See [Hardware support](https://docs.ollama.com/gpu.md#gpu-selection).
+**Forces CPU on NVIDIA hosts.** An invalid GPU ID prevents discovery; AMD uses `ROCR_VISIBLE_DEVICES=-1`. See [Hardware support](https://docs.ollama.com/gpu.md#gpu-selection).
 
 ### Check placement
 <!-- {: .-snippet} -->

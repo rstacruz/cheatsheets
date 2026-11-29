@@ -29,7 +29,7 @@ links:
 ```powershell
 .\OllamaSetup.exe /DIR="D:\ollama"
 ```
-<!-- {: data-highlight="/DIR"} -->
+<!-- {: data-highlight="OllamaSetup.exe"} -->
 
 **Runs the Windows installer.** Download `OllamaSetup.exe` first; `/DIR` picks the install folder. See [Windows install](https://docs.ollama.com/windows.md#changing-install-location).
 

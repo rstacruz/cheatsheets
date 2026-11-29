@@ -17,7 +17,6 @@ fragments:
   - "ollama ps"
   - "ollama serve"
   - "ollama show"
-  - "--format json"
   - "-f Modelfile"
   - "FROM qwen3.5"
   - "SYSTEM"

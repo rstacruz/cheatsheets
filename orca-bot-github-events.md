@@ -2,6 +2,7 @@
 title: How to run an Orca bot on GitHub events
 link_title: Orca bot GitHub events
 subtitle: Start work when GitHub changes
+description: Start a bot on GitHub changes with `orca automations create --on github.ci_failed`, or another event listed by `trigger-options`.
 logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs
 layout: snippet

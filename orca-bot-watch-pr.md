@@ -2,6 +2,7 @@
 title: How to make an Orca bot watch a pull request
 link_title: Orca bot watch a PR
 subtitle: Wait for the next step
+description: Watch one pull request with `orca automations watch-pr`, which fires once on the next CI, review, conflict, or merge event.
 logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs
 layout: snippet

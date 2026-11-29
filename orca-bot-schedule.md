@@ -2,6 +2,7 @@
 title: How to schedule an Orca bot
 link_title: Schedule an Orca bot
 subtitle: Run bots on a schedule
+description: Schedule a bot with `orca automations create --bot scout --trigger weekdays`, or use cron and RRULE strings for custom cadence.
 logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs
 layout: snippet

@@ -2,6 +2,7 @@
 title: How to see what an Orca bot needs from you
 link_title: Orca bot needs you
 subtitle: Find waiting decisions
+description: List work waiting on you with `orca bot item list --status needs-you`, then open one with `orca bot item show`.
 logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs
 layout: snippet

@@ -2,6 +2,7 @@
 title: How to read and fix an Orca bot's memory
 link_title: Fix Orca bot memory
 subtitle: Edit MEMORY.md
+description: Read or edit `~/.orca/bots/scout/MEMORY.md` to fix a bot's memory, or remove a fact with `orca bot memory forget`.
 logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs
 layout: snippet

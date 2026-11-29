@@ -5,6 +5,7 @@ subtitle: Install the CLI and server
 logo: { set: icon-park-outline, name: download }
 category: Agents
 layout: snippet
+description: "Run `curl -fsSL https://ollama.com/install.sh | sh` to install the CLI and server; rerun it to upgrade the install."
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30
 updated: 2026-11-30

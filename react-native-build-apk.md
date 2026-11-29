@@ -5,6 +5,7 @@ subtitle: Expo and EAS builds
 logo: { set: icon-park-outline, name: android }
 category: JavaScript frameworks
 layout: snippet
+description: "Run `npx expo run:android --variant release` to compile a release APK locally for testing on a device."
 tier: t3
 last_verified_with: "Expo SDK 58.1.0."
 last_verified_at: 2026-11-28

@@ -5,6 +5,7 @@ subtitle: Shorten import paths
 logo: { src: /assets/logos/vite.svg }
 category: Build tools
 layout: snippet
+description: "Set `resolve.alias` with `fileURLToPath(new URL('./src', import.meta.url))` to import files as `@/lib/date.js`."
 last_verified_with: "Vite 8.3.8, Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

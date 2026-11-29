@@ -5,6 +5,7 @@ subtitle: Reply to mentions in threads
 logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents
 layout: snippet
+description: "Set `slack.mention` with `from_users` filters to reply to a member's mention and keep thread follow-ups in one agent conversation."
 last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
 created_at: 2026-11-28
 updated: 2026-11-28

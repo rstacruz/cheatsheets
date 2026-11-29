@@ -4,6 +4,7 @@ link_title: Listen for htmx events
 category: JavaScript libraries
 subtitle: Lifecycle hooks
 layout: snippet
+description: "Use `'htmx:after:swap'` to run a listener after the DOM updates and log the swapped target element."
 last_verified_with: "htmx 4.0.2."
 created_at: 2026-11-30
 updated: 2026-11-30

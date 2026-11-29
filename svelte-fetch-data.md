@@ -5,6 +5,7 @@ subtitle: Loading remote data
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+description: "Run `fetch('/api/user')` inside `$effect` to load data once on mount; the effect tracks no state, and SvelteKit projects use `load` instead."
 last_verified_with: "Svelte 5.59.2."
 created_at: 2026-11-26
 updated: 2026-11-28

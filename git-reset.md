@@ -33,11 +33,11 @@ git reset HEAD -- file.txt
 <!-- {: .-snippet} -->
 
 ```bash
-git reset HEAD -- .
+git reset
 ```
-<!-- {: data-highlight="-- ."} -->
+<!-- {: data-highlight="git reset"} -->
 
-**Empties the index.** All staged changes become unstaged; no file contents change. See [git-reset](https://git-scm.com/docs/git-reset).
+**Unstages everything.** With no arguments, `reset` matches the index to `HEAD` from any directory; file contents stay unchanged. See [git-reset](https://git-scm.com/docs/git-reset).
 
 ### Unstage selected hunks
 <!-- {: .-snippet} -->

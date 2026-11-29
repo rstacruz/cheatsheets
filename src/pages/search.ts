@@ -1,3 +1,4 @@
+import { env } from 'cloudflare:workers'
 import type { APIContext } from 'astro'
 import type Fuse from 'fuse.js'
 import {
@@ -14,15 +15,12 @@ export const prerender = false
 
 let cachedFuse: Promise<Fuse<Row>> | undefined
 
-function getAssetsFetch(
-  locals: APIContext['locals']
-): typeof fetch | undefined {
-  try {
-    const assets = locals.runtime?.env?.ASSETS
-    if (assets) {
-      return (input, init) => assets.fetch(input, init)
-    }
-  } catch {}
+function getAssetsFetch() {
+  const assets = env.ASSETS
+  if (assets) {
+    return (input: RequestInfo | URL, init?: RequestInit) =>
+      assets.fetch(input, init)
+  }
   return undefined
 }
 
@@ -51,9 +49,9 @@ function browsePageUrl(url: URL) {
   return new URL(`/search-browse${url.search}`, url)
 }
 
-export async function GET({ url, locals }: APIContext) {
+export async function GET({ url }: APIContext) {
   const query = url.searchParams.get('q')?.trim() ?? ''
-  const fetchAsset = getAssetsFetch(locals) ?? fetch
+  const fetchAsset = getAssetsFetch() ?? fetch
 
   if (!query || query.length > MAX_QUERY_LENGTH) {
     return fetchAsset(browsePageUrl(url))

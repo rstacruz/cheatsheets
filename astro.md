@@ -45,6 +45,7 @@ links:
 ---
 
 ## Quick start
+<!-- {: .-three-column} -->
 
 ### Create a project
 
@@ -230,7 +231,6 @@ const { title } = Astro.props
   <body><slot /></body>
 </html>
 ```
-<!-- {: data-highlight="<html>"} -->
 
 A layout is a component whose `<slot />` receives the page body.
 
@@ -398,7 +398,6 @@ src/pages/blog/[slug].astro     → /blog/hello
 src/pages/docs/[...path].astro  → /docs/a/b
 src/pages/api/users.json.ts     → /api/users.json
 ```
-<!-- {: data-highlight="[slug]"} -->
 
 `_`-prefixed files and folders are excluded. Route params are not URL-decoded automatically.
 
@@ -454,7 +453,6 @@ See: [Endpoints](https://docs.astro.build/en/guides/endpoints/)
 export const prerender = false
 ---
 ```
-<!-- {: data-highlight="prerender"} -->
 
 #### astro.config.mjs
 
@@ -466,7 +464,7 @@ export default defineConfig({
   redirects: { '/old': '/new' },
 })
 ```
-<!-- {: data-highlight="redirects"} -->
+<!-- {: data-highlight="output: 'server'"} -->
 
 `output: 'server'` needs an adapter; `prerender = true` pins one route back to static.
 
@@ -498,7 +496,7 @@ import '../styles/global.css'
 ---
 <h1 class="text-3xl font-bold">Hi</h1>
 ```
-<!-- {: data-highlight="font-bold"} -->
+<!-- {: data-highlight="global.css"} -->
 
 The Vite plugin replaces `@astrojs/tailwind`; Tailwind 4 configuration lives in CSS.
 

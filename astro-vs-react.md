@@ -29,7 +29,6 @@ const title = 'Blog'
 ---
 <h1>{title}</h1>
 ```
-<!-- {: data-highlight="<h1>"} -->
 
 **Ships zero JavaScript.** `.astro` renders HTML at build time by default. See [Astro components](https://docs.astro.build/en/basics/astro-components/).
 

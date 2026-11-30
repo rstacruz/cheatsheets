@@ -5,7 +5,7 @@ subtitle: Typed values and defaults
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript frameworks
 layout: snippet
-description: 'Read props with `Astro.props`, type them with `interface Props`, set defaults while destructuring, and spread objects with `<Card {...data} />`.'
+description: 'Pass values as attributes, read them with `Astro.props`, type them with `interface Props`, and spread objects with `<Card {...data} />`.'
 tier: t3
 last_verified_with: "Astro 7.4.13."
 created_at: 2026-12-01
@@ -19,6 +19,19 @@ links:
 
 ## Props
 <!-- {: .-snippets} -->
+
+### Pass values
+<!-- {: .-snippet} -->
+
+```html
+---
+import Card from '../components/Card.astro'
+---
+<Card title="Posts" count={3} />
+```
+<!-- {: data-highlight="<Card"} -->
+
+**Passes values as attributes.** Strings are quoted; expression values use braces. See [Component props](https://docs.astro.build/en/basics/astro-components/#component-props).
 
 ### Type the props
 <!-- {: .-snippet} -->
@@ -35,20 +48,6 @@ const { title, count = 0 } = Astro.props
 <!-- {: data-highlight="interface Props"} -->
 
 **Types the component API.** A local `Props` interface is picked up without an export. See [Component props](https://docs.astro.build/en/basics/astro-components/#component-props).
-
-### Pass values
-<!-- {: .-snippet} -->
-
-```html
----
-import Card from '../components/Card.astro'
-const data = { title: 'Posts', count: 3 }
----
-<Card {...data} />
-```
-<!-- {: data-highlight="{...data}"} -->
-
-**Spreads an object.** Expression values use braces; spread attributes become props. See [Component props](https://docs.astro.build/en/basics/astro-components/#component-props).
 
 ### Read them in a layout
 <!-- {: .-snippet} -->

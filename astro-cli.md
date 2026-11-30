@@ -24,9 +24,9 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-astro dev --port 4322 --host
+astro dev
 ```
-<!-- {: data-highlight="--port"} -->
+<!-- {: data-highlight="astro dev"} -->
 
 **Serves locally with HMR.** Port 4321 is the default; `--host` exposes the server on the LAN. See [astro dev](https://docs.astro.build/en/reference/cli-reference/#astro-dev).
 

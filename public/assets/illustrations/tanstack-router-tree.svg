@@ -1,0 +1,47 @@
+<svg class="ill-router-tree" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-router-tree .ill-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-router-tree .ill-region { fill: var(--card); stroke: var(--border); }
+    .ill-router-tree .ill-bar { fill: var(--border); }
+    .ill-router-tree .ill-chip { fill: var(--card); stroke: var(--border); }
+    .ill-router-tree .ill-seam { stroke: var(--primary); stroke-dasharray: 4 4; fill: none; }
+    .ill-router-tree .ill-ink { fill: var(--foreground); }
+    .ill-router-tree .ill-mute { fill: var(--muted-foreground); }
+    .ill-router-tree .ill-accent { fill: var(--primary); }
+    .ill-router-tree text { font-family: var(--font-body); font-size: 11px; }
+    .ill-router-tree .mono { font-family: var(--font-mono); font-size: 10px; }
+  </style>
+
+  <rect class="ill-frame" x="8" y="8" width="404" height="184" rx="8" />
+  <path class="ill-bar" d="M8 16a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v18H8z" />
+  <circle class="ill-mute" cx="20" cy="24" r="3" />
+  <circle class="ill-mute" cx="30" cy="24" r="3" />
+  <circle class="ill-mute" cx="40" cy="24" r="3" />
+  <rect class="ill-chip" x="56" y="14" width="176" height="16" rx="4" />
+  <text class="mono ill-ink" x="64" y="26">myapp.test/posts/42</text>
+
+  <rect class="ill-region" x="20" y="42" width="380" height="142" rx="6" />
+  <rect class="ill-chip" x="28" y="36" width="76" height="14" rx="3" />
+  <text class="mono ill-ink" x="32" y="47">__root.tsx</text>
+  <text class="ill-ink" x="32" y="66">My app</text>
+
+  <path class="ill-seam" d="M28 76h147M245 76h147" />
+  <rect class="ill-chip" x="175" y="69" width="70" height="14" rx="3" />
+  <text class="mono ill-accent" x="210" y="80" text-anchor="middle">&lt;Outlet /&gt;</text>
+
+  <rect class="ill-region" x="32" y="86" width="356" height="90" rx="6" />
+  <rect class="ill-chip" x="40" y="80" width="98" height="14" rx="3" />
+  <text class="mono ill-ink" x="44" y="91">posts/route.tsx</text>
+  <text class="ill-ink" x="44" y="114">Posts</text>
+
+  <path class="ill-seam" d="M40 124h135M245 124h135" />
+  <rect class="ill-chip" x="175" y="117" width="70" height="14" rx="3" />
+  <text class="mono ill-accent" x="210" y="128" text-anchor="middle">&lt;Outlet /&gt;</text>
+
+  <rect class="ill-region" x="44" y="134" width="332" height="34" rx="5" />
+  <rect class="ill-chip" x="52" y="128" width="112" height="14" rx="3" />
+  <text class="mono ill-ink" x="56" y="139">posts/$postId.tsx</text>
+  <text class="ill-ink" x="52" y="161">Post 42</text>
+  <rect class="ill-bar" x="112" y="153" width="86" height="4" rx="2" />
+  <rect class="ill-bar" x="112" y="162" width="58" height="4" rx="2" />
+</svg>

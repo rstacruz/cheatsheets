@@ -169,6 +169,9 @@ export const Route = createFileRoute('/posts/$postId')({
 
 ### Generated tree
 
+![The root, posts layout, and post route render as three nested regions for /posts/42](/assets/illustrations/tanstack-router-tree.svg "Each route file owns one layer; Outlet marks the seam")
+<!-- {: .-figure } -->
+
 ```text
 src/
 ├── routeTree.gen.ts   (generated)

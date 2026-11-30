@@ -1,0 +1,44 @@
+<svg class="ill-query-cache" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-query-cache .ill-fresh { stroke: var(--primary); stroke-width: 4; stroke-linecap: round; fill: none; }
+    .ill-query-cache .ill-stale { stroke: var(--border); stroke-width: 4; fill: none; }
+    .ill-query-cache .ill-idle { stroke: var(--muted-foreground); stroke-width: 3; stroke-dasharray: 5 4; fill: none; }
+    .ill-query-cache .ill-tick { stroke: var(--foreground); stroke-width: 1.5; fill: none; }
+    .ill-query-cache .ill-refetch { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .ill-query-cache .ill-head { fill: var(--primary); }
+    .ill-query-cache .ill-bracket { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .ill-query-cache .ill-ink { fill: var(--foreground); }
+    .ill-query-cache .ill-mute { fill: var(--muted-foreground); }
+    .ill-query-cache .ill-accent { fill: var(--primary); }
+    .ill-query-cache text { font-family: var(--font-body); font-size: 13px; }
+    .ill-query-cache .mono { font-family: var(--font-mono); }
+  </style>
+
+  <text class="ill-mute" x="91" y="24" text-anchor="middle">fresh</text>
+  <text class="ill-mute" x="216" y="24" text-anchor="middle">stale</text>
+  <text class="ill-mute" x="340" y="24" text-anchor="middle">inactive</text>
+
+  <path class="ill-fresh" d="M36 72h110" />
+  <path class="ill-stale" d="M146 72h154" />
+  <path class="ill-idle" d="M300 72h80" />
+
+  <path class="ill-tick" d="M36 64v16M146 64v16M300 64v16" />
+  <path class="ill-refetch" d="M186 64v16M236 64v16" />
+  <path class="ill-refetch" d="m376 68 8 8m0-8-8 8" />
+
+  <text class="ill-ink" x="36" y="56" text-anchor="middle">fetch now</text>
+  <text class="ill-ink" x="146" y="42" text-anchor="middle">stale</text>
+  <text class="ill-accent" x="186" y="56" text-anchor="middle">mount</text>
+  <text class="ill-accent" x="236" y="56" text-anchor="middle">focus</text>
+  <text class="ill-ink" x="300" y="56" text-anchor="middle">unmount</text>
+  <text class="ill-ink" x="380" y="56" text-anchor="middle">gc</text>
+
+  <path class="ill-refetch" d="M186 80v16M236 80v16" />
+  <path class="ill-head" d="m180 96 6 6 6-6zm50 0 6 6 6-6z" />
+  <text class="ill-accent" x="211" y="116" text-anchor="middle">refetch</text>
+  <text class="ill-mute" x="380" y="116" text-anchor="middle">collected</text>
+
+  <path class="ill-bracket" d="M36 134v8h110v-8M300 134v8h80v-8" />
+  <text class="mono ill-accent" x="91" y="158" text-anchor="middle">staleTime</text>
+  <text class="mono ill-accent" x="340" y="158" text-anchor="middle">gcTime</text>
+</svg>

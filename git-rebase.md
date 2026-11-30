@@ -61,6 +61,9 @@ See: [Interactive mode](https://git-scm.com/docs/git-rebase#_interactive_mode)
 
 ### The todo list
 
+![Squashing two commits and dropping the third leaves a two-commit chain](/assets/illustrations/git-rebase-todo.svg "Pick, squash, and drop rewrite the chain")
+<!-- {: .-figure } -->
+
 ```text
 pick 877bace # add feature
 pick adc2cdb # add docs

@@ -1,5 +1,7 @@
 ---
 title: AWS S3
+seo_title: AWS S3 cheatsheet — commands, sync, buckets
+description: "AWS S3 CLI commands cover uploads, downloads, sync, presigned URLs, buckets, policies and static websites."
 subtitle: Object storage service
 logo: { src: /assets/logos/s3.svg }
 category: Devops

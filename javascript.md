@@ -1,5 +1,7 @@
 ---
 title: JavaScript
+seo_title: JavaScript cheatsheet — arrays, promises, modules
+description: "JavaScript reference covers strings, arrays, objects, dates, promises, async work, modules and modern syntax."
 subtitle: Core scripting language
 logo: { src: /assets/logos/javascript.svg }
 category: JavaScript

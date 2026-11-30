@@ -1,5 +1,7 @@
 ---
 title: Intl.DateTimeFormat
+seo_title: Intl.DateTimeFormat cheatsheet — format, options, time zones
+description: "Intl.DateTimeFormat formats dates by locale, time zone and calendar, with field options, output parts and parsing pitfalls."
 subtitle: Locale-aware date formatter
 logo: { set: icon-park-outline, name: globe }
 category: Internationalization

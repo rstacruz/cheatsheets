@@ -1,5 +1,7 @@
 ---
 title: Vim
+seo_title: Vim cheatsheet — shortcuts, diff, navigation
+description: "Vim editing covers modes, navigation, clipboard, search and replace, windows, folds and text objects, with key sequences."
 subtitle: Modal text editor
 logo: { src: /assets/logos/vim.svg }
 category: Vim

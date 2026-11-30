@@ -1,5 +1,7 @@
 ---
 title: Bash scripting
+seo_title: Bash scripting cheatsheet — syntax, commands, variables
+description: "Bash scripting covers variables, conditionals, loops, functions, arrays, parameter expansions and command substitution, with examples."
 subtitle: Shell scripting language
 logo: { src: /assets/logos/bash.svg }
 category: Shell

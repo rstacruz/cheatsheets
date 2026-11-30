@@ -1,0 +1,48 @@
+<svg class="ill-async-updates" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-async-updates .ill-frame { fill: var(--card); stroke: var(--border); }
+    .ill-async-updates .ill-ink { fill: var(--foreground); }
+    .ill-async-updates .ill-mute { fill: var(--muted-foreground); }
+    .ill-async-updates .ill-primary { fill: var(--primary); }
+    .ill-async-updates .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-async-updates text {
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .ill-async-updates .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- First load: the fallback stands in for the profile -->
+  <rect class="ill-frame" x="15" y="26" width="175" height="58" rx="7" />
+  <path class="ill-accent" d="M102 36a10 10 0 1 1-10 10" stroke-width="2" />
+  <text class="ill-mute" x="102" y="68" text-anchor="middle">Loading…</text>
+
+  <!-- Answer A replaces the fallback -->
+  <rect class="ill-frame" x="230" y="26" width="175" height="58" rx="7" />
+  <circle class="ill-primary" cx="254" cy="49" r="9" />
+  <text class="ill-ink" x="270" y="53">Ada</text>
+  <text class="ill-mute" x="270" y="66">answer A</text>
+
+  <path class="ill-accent" d="M190 55H230" stroke-width="1.6" />
+  <path class="ill-primary" d="M224 51l6 4-6 4z" />
+
+  <!-- Input change: A stays put while B loads -->
+  <rect class="ill-frame" x="230" y="112" width="175" height="58" rx="7" />
+  <circle class="ill-primary" cx="264" cy="136" r="9" />
+  <text class="ill-ink" x="280" y="140">Ada</text>
+  <text class="ill-mute" x="280" y="153">held · B loading</text>
+  <path class="ill-accent" d="M384 127a5 5 0 1 1-5 5" stroke-width="1.6" />
+
+  <path class="ill-accent" d="M317 84V112" stroke-width="1.6" />
+  <path class="ill-primary" d="M312 106l5 6 5-6z" />
+  <text class="ill-mute mono" x="330" y="103" font-size="9">id() changed</text>
+
+  <!-- Answer B replaces A -->
+  <rect class="ill-frame" x="15" y="112" width="175" height="58" rx="7" />
+  <circle class="ill-primary" cx="49" cy="136" r="9" />
+  <text class="ill-ink" x="65" y="140">Grace</text>
+  <text class="ill-mute" x="65" y="153">answer B</text>
+
+  <path class="ill-accent" d="M230 141H190" stroke-width="1.6" />
+  <path class="ill-primary" d="M196 137l-6 4 6 4z" />
+</svg>

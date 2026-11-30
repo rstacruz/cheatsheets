@@ -10,7 +10,6 @@ created_at: 2014-06-14
 updated: 2026-11-23
 last_verified_with: "HTTPie CLI 3.2.4."
 tier: t3
-  $ http POST http://example.com name="John" Host:example.com — JSON, cookies, files, auth, and other httpie examples.
 intro: |
   [HTTPie](https://httpie.io/) is a command-line HTTP client.
 links:

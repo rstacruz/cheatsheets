@@ -24,8 +24,8 @@ links:
 
 ```js
 createEffect(
-  () => userId(),
-  id => console.log('user', id)
+  () => userId(),               // compute
+  id => console.log('user', id) // apply
 )
 ```
 <!-- {: data-highlight="createEffect"} -->
@@ -37,10 +37,10 @@ createEffect(
 
 ```js
 createEffect(
-  () => roomId(),
+  () => roomId(),               // compute
   id => {
     const room = connect(id)
-    return () => room.close()
+    return () => room.close()   // cleanup
   }
 )
 ```
@@ -55,7 +55,7 @@ createEffect(
 createEffect(
   () => count(),
   n => log(n),
-  { defer: true }
+  { defer: true } // skip first run
 )
 ```
 <!-- {: data-highlight="defer: true"} -->
@@ -67,9 +67,9 @@ createEffect(
 
 ```js
 createEffect(
-  () => loadUser(id()),
+  () => loadUser(id()), // compute
   {
-    effect: user => render(user),
+    effect: user => render(user), // apply
     error: err => console.error(err)
   }
 )

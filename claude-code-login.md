@@ -5,6 +5,7 @@ subtitle: Authenticate the CLI and scripts
 logo: { src: /assets/logos/claude.svg }
 category: Agents
 layout: snippet
+parent: /claude-code
 description: "Sign in with `claude auth login` or `claude auth login --console`; check `claude auth status`, log out, and use `ANTHROPIC_API_KEY` in headless runs."
 last_verified_with: "Claude Code 2.1.330."
 created_at: 2026-12-01
@@ -71,4 +72,4 @@ ANTHROPIC_API_KEY=... \
 ```
 <!-- {: data-highlight="ANTHROPIC_API_KEY"} -->
 
-**Authenticates non-interactive runs.** Print mode always uses `ANTHROPIC_API_KEY`; interactive mode asks once. An expired login needs `/login` to renew. See [environment variables](https://code.claude.com/docs/en/env-vars).
+**Authenticates non-interactive runs.** Print mode uses `ANTHROPIC_API_KEY` when set; interactive mode asks once. An expired login needs `/login` to renew. See [environment variables](https://code.claude.com/docs/en/env-vars).

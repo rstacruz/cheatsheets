@@ -5,6 +5,7 @@ subtitle: Review diffs, branches, and PRs
 logo: { src: /assets/logos/claude.svg }
 category: Agents
 layout: snippet
+parent: /claude-code
 description: "Review a diff with `git diff | claude -p`, run `/code-review --fix` for a branch, PR, range, or path, or request a GitHub review with `@claude review`."
 last_verified_with: "Claude Code 2.1.330."
 created_at: 2026-12-01

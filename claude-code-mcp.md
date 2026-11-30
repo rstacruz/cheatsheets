@@ -5,6 +5,7 @@ subtitle: Connect tools over MCP
 logo: { src: /assets/logos/claude.svg }
 category: Agents
 layout: snippet
+parent: /claude-code
 description: "Add an MCP server with `claude mcp add` at local, project, or user scope, load one with `claude --mcp-config mcp.json`, and verify with `claude mcp list`."
 last_verified_with: "Claude Code 2.1.330."
 created_at: 2026-12-01

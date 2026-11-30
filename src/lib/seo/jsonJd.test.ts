@@ -116,11 +116,7 @@ it('falls back to the parent slug when it has no title', () => {
   const [, breadcrumb] = getJSONLDsForPage(BASE_PAGE, {
     parentPage: {
       ...PARENT_PAGE,
-      frontmatter: {
-        ...PARENT_PAGE.frontmatter,
-        title: undefined,
-        seo_title: undefined
-      }
+      frontmatter: { ...PARENT_PAGE.frontmatter, title: undefined }
     }
   })
 

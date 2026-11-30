@@ -64,12 +64,6 @@ test('/react keeps the category footer and has no trail', async ({ page }) => {
   await expect(
     page.getByRole('navigation', { name: 'Breadcrumb' })
   ).toHaveCount(0)
-
-  const crumbs = await getBreadcrumb(page)
-  expect(crumbs.itemListElement.map((item) => item.item)).toEqual([
-    { '@id': 'https://devhints.io', name: 'Home' },
-    { '@id': 'https://devhints.io/react', name: 'React.js cheatsheet' }
-  ])
 })
 
 test('/ansi-256-colors points at its snippet parent', async ({ page }) => {

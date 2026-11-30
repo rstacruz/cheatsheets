@@ -18,8 +18,10 @@ links:
 ## Devtools
 <!-- {: .-snippets} -->
 
-### Floating panel
+### Show the panel
 <!-- {: .-snippet} -->
+
+#### Render
 
 ```tsx
 <QueryClientProvider client={queryClient}>
@@ -29,17 +31,14 @@ links:
 ```
 <!-- {: data-highlight="<ReactQueryDevtools"} -->
 
-**Shows a floating panel.** Mount near the app root; the toggle sits in a corner. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
-
-### Install
-<!-- {: .-snippet} -->
+#### Install
 
 ```sh
 pnpm add -D @tanstack/react-query-devtools
 ```
 <!-- {: data-highlight="pnpm add -D @tanstack/react-query-devtools"} -->
 
-**Adds the package.** Devtools are excluded from production bundles by default. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
+**Shows a floating panel.** Mount near the app root; devtools are excluded from production. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
 
 ### Position and theme
 <!-- {: .-snippet} -->

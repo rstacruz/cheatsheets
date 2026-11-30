@@ -53,7 +53,7 @@ const todoKeys = {
   detail: (id: number) => ['todos', id] as const,
 }
 ```
-<!-- {: data-highlight="as const"} -->
+<!-- {: data-highlight="todoKeys"} -->
 
 **Shares one pattern.** Reuse the factory in queries and invalidations. See [query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys).
 

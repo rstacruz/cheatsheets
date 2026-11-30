@@ -330,7 +330,7 @@ Prefetch on the server and serialize the cache into the response. See [server re
 ```
 <!-- {: data-highlight="HydrationBoundary"} -->
 
-`useQuery` reads the hydrated data without an immediate refetch. See [server rendering](https://tanstack.com/query/latest/docs/framework/react/guides/ssr).
+With a non-zero `staleTime`, `useQuery` reads hydrated data without an immediate refetch. See [server rendering](https://tanstack.com/query/latest/docs/framework/react/guides/ssr).
 
 ## Devtools
 

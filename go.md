@@ -1,5 +1,7 @@
 ---
 title: Go
+seo_title: Go cheatsheet — commands, concurrency, types
+description: "Go syntax covers types, control flow, functions, generics, modules, concurrency, error handling and build commands."
 subtitle: Compiled language for services
 logo: { src: /assets/logos/go.svg }
 prism_languages: [go, bash]

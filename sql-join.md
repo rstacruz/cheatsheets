@@ -1,5 +1,7 @@
 ---
 title: SQL joins
+seo_title: SQL joins cheatsheet — joins, left, full outer
+description: "SQL joins combine rows across tables; examples cover inner, outer, cross and self joins, ON and USING clauses."
 subtitle: Combine rows across tables
 logo: { set: icon-park-outline, name: database-network }
 category: Databases

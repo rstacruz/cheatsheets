@@ -1,5 +1,7 @@
 ---
 title: Kotlin
+seo_title: Kotlin cheatsheet — null safety, collections, functions
+description: "Kotlin covers null safety, collections, functions, classes, control flow and destructuring declarations for JVM and Android."
 subtitle: JVM programming language
 logo: { src: /assets/logos/kotlin.svg }
 category: C-like

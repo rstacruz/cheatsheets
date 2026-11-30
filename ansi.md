@@ -1,5 +1,7 @@
 ---
 title: Ansi codes
+seo_title: ANSI codes cheatsheet — colors, cursor, styles
+description: "ANSI escape codes set terminal colors, styles and cursor positions, with 256-color, truecolor and screen erase sequences."
 subtitle: ANSI terminal codes
 logo: { set: icon-park-outline, name: color-card }
 category: Shell

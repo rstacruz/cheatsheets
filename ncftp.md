@@ -1,5 +1,7 @@
 ---
 title: ncftp
+seo_title: ncftp cheatsheet — bookmarks, uploads, downloads
+description: ncftp is an interactive FTP client with bookmarks and recursive transfers. Bulk downloads, bulk uploads, and changed-file uploads are covered.
 subtitle: Command-line FTP client
 logo: { set: icon-park-outline, name: transfer-data }
 category: Networking

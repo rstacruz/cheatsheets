@@ -1,5 +1,7 @@
 ---
 title: Perl-pie
+seo_title: Perl-pie cheatsheet — replace, backreferences
+description: Perl one-liners edit files in place with search and replace across many files. Back-referencing patterns and inline substitution are shown.
 subtitle: In-place file editing
 logo: { set: icon-park-outline, name: edit }
 category: CLI

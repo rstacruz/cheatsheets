@@ -1,5 +1,7 @@
 ---
 title: JavaScript Arrays
+seo_title: JavaScript Arrays cheatsheet — methods, slicing, iteration
+description: JavaScript arrays support indexing, slicing, and adding or removing items. Common methods and iteration patterns come with short examples.
 subtitle: Array manipulation reference
 logo: { set: icon-park-outline, name: list }
 category: JavaScript

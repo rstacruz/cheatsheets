@@ -1,5 +1,7 @@
 ---
 title: PlantUML
+seo_title: PlantUML cheatsheet — classes, relations, activities
+description: PlantUML draws diagrams from a compact markup language. Class methods, associations, notes, namespaces, and activity flows are covered.
 category: Markup
 subtitle: Diagram markup language
 logo: { src: /assets/logos/plantuml.svg }

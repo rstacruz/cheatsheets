@@ -1,5 +1,7 @@
 ---
 title: Pacman
+seo_title: Pacman cheatsheet — install, query, orphans
+description: Pacman installs and manages packages on Arch Linux. Common commands, queries, orphan detection, and reference links are covered.
 subtitle: Arch Linux package manager
 logo: { src: /assets/logos/archlinux.svg }
 category: Linux

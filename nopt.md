@@ -1,5 +1,7 @@
 ---
 title: Nopt
+seo_title: Nopt cheatsheet — schemas, shorthands, help
+description: Nopt parses command-line options with type definitions and shorthands from npm. Option schemas, examples, and help handling are covered.
 subtitle: Option parsing library
 logo: { set: icon-park-outline, name: config }
 category: Node.js libraries

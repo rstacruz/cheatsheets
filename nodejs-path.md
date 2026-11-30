@@ -1,5 +1,7 @@
 ---
 title: Node.js path API
+seo_title: Node.js path API cheatsheet — functions, references
+description: Node.js path API handles file paths across platforms. Functions for joining, resolving, and parsing paths are covered with a reference list.
 subtitle: Path manipulation module
 logo: { set: icon-park-outline, name: map-road }
 category: Node.js

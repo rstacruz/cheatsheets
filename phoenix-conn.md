@@ -1,5 +1,7 @@
 ---
 title: "Phoenix: Plug.Conn"
+seo_title: "Phoenix: Plug.Conn cheatsheet — fields, responses, session"
+description: Phoenix Plug.Conn carries request data and the response being built. Request fields, response helpers, accepts, assigns, and sessions are covered.
 subtitle: Plug connection struct
 logo: { set: icon-park-outline, name: plug }
 category: Elixir

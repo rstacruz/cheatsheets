@@ -1,5 +1,7 @@
 ---
 title: Mixpanel
+seo_title: Mixpanel cheatsheet — events, profiles, properties
+description: Mixpanel browser SDK tracks events and user profiles in JavaScript apps. Initialization, super properties, identify calls, and resets are covered.
 subtitle: Product analytics service
 logo: { src: /assets/logos/mixpanel.svg }
 category: Apps

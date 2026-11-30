@@ -1,5 +1,7 @@
 ---
 title: Less.js
+seo_title: Less.js cheatsheet — functions, conditionals, mixins
+description: Less.js extends CSS with variables, mixins, and functions. Built-in functions and conditional rules are covered with examples.
 category: CSS
 subtitle: CSS preprocessor
 logo: { src: /assets/logos/less.svg, mono: true }

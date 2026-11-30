@@ -1,5 +1,7 @@
 ---
 title: Pry
+seo_title: Pry cheatsheet — navigation, gems, Rails console
+description: Pry is a runtime development console for Ruby. Navigation, code inspection, gems, Rails integration, shell plugins, and hirb are covered.
 subtitle: Runtime console for Ruby
 logo: { set: icon-park-outline, name: bug }
 category: Ruby libraries

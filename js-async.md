@@ -1,5 +1,7 @@
 ---
 title: JavaScript Async
+seo_title: JavaScript Async cheatsheet — await, parallel, timers
+description: JavaScript async and await let you write promise-based code that reads like synchronous code. Examples cover parallel calls, timers, and cancellation.
 subtitle: Syntax for async functions
 logo: { set: icon-park-outline, name: loading }
 category: JavaScript

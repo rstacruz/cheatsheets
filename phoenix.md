@@ -1,5 +1,7 @@
 ---
 title: Phoenix
+seo_title: Phoenix cheatsheet — routing, controllers, LiveView
+description: Phoenix builds server-rendered pages, JSON APIs, and real-time features in Elixir. Generators, routes, controllers, Ecto, and LiveView are covered.
 subtitle: Web framework for Elixir
 logo: { src: /assets/logos/phoenix.svg }
 category: Elixir

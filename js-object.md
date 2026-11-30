@@ -1,5 +1,7 @@
 ---
 title: JavaScript Objects
+seo_title: JavaScript Objects cheatsheet — keys, methods, copying
+description: JavaScript objects hold key-value pairs with string or symbol keys. Access, key checks, iteration, copying, comparison, and static methods are covered.
 subtitle: Key-value object reference
 logo: { set: icon-park-outline, name: data-all }
 category: JavaScript

@@ -1,5 +1,7 @@
 ---
 title: Knex
+seo_title: Knex cheatsheet — queries, migrations, seeds
+description: Knex builds SQL queries for Node.js with connections, table creation, select, insert, and update. Migrations, seeds, and URL-based connections are covered.
 subtitle: SQL query builder
 logo: { src: /assets/logos/knex.svg }
 last_verified_with: "Knex 3.3.0."

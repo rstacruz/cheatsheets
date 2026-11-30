@@ -1,5 +1,7 @@
 ---
 title: Pass
+seo_title: Pass cheatsheet — passwords, OTP, git sync
+description: pass stores passwords as GPG-encrypted files tracked in Git. Initialization, insertion, generation, search, one-time passwords, and syncing are covered.
 subtitle: Command-line password store
 logo: { set: icon-park-outline, name: lock }
 category: CLI

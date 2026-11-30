@@ -1,5 +1,7 @@
 ---
 title: process
+seo_title: process cheatsheet — streams, argv, exit
+description: Node.js process exposes arguments, environment, exit status, and standard streams. Streams, directories, and reference links are covered.
 subtitle: Process global reference
 logo: { set: icon-park-outline, name: cpu }
 category: Node.js

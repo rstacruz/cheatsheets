@@ -1,5 +1,7 @@
 ---
 title: fs
+seo_title: fs cheatsheet — reading, writing, directories
+description: Node.js fs offers promise, sync, and callback APIs for files and directories. Reading, writing, inspection, watching, and removal are covered.
 subtitle: File system module
 logo: { set: icon-park-outline, name: file-cabinet }
 category: Node.js

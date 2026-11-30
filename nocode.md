@@ -1,5 +1,7 @@
 ---
 title: Nocode
+seo_title: Nocode cheatsheet — nothing, no deployment
+description: Nocode is a satirical project that advocates writing no code. Its empty setup, lack of deployment, and zero-code philosophy are presented.
 category: Others
 subtitle: Satirical zero-code project
 logo: { set: icon-park-outline, name: forbid }

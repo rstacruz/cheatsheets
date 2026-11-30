@@ -1,5 +1,7 @@
 ---
 title: "Phoenix: Routing"
+seo_title: "Phoenix: Routing cheatsheet — resources, helpers, scopes"
+description: Phoenix routes map URLs to controller actions. Single routes, resources, path helpers, nested resources, and scopes are covered.
 subtitle: URL routing DSL
 logo: { set: icon-park-outline, name: router }
 category: Elixir

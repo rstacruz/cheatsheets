@@ -1,5 +1,7 @@
 ---
 title: Ledger queries
+seo_title: Ledger queries cheatsheet — filters, operators, examples
+description: Ledger filters transactions with complex expressions. Payee, tag, note, and code prefixes plus boolean operators are covered with query examples.
 subtitle: Query syntax for Ledger
 logo: { set: icon-park-outline, name: filter }
 category: Plain-text accounting

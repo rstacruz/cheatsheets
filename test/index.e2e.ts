@@ -85,7 +85,7 @@ test('/knex', async ({ page }) => {
   await expectMeta(page, {
     name: 'description',
     content:
-      'Knex cheatsheet. Knex is an SQL query builder for Node.js. This guide targets Knex 3.3.0.'
+      'Knex builds SQL queries for Node.js with connections, table creation, select, insert, and update. Migrations, seeds, and URL-based connections are covered.'
   })
 
   // Share buttons

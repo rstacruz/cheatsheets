@@ -1,5 +1,7 @@
 ---
 title: PSD.rb
+seo_title: PSD.rb cheatsheet — layers, text, effects
+description: PSD.rb parses Photoshop documents in Ruby. Layer traversal, text and effects, masks, and reference details are covered with examples.
 subtitle: Photoshop file parser
 logo: { set: icon-park-outline, name: picture }
 category: Ruby libraries

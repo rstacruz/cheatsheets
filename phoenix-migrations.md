@@ -1,5 +1,7 @@
 ---
 title: "Phoenix: Ecto migrations"
+seo_title: "Phoenix: Ecto migrations cheatsheet — tables, indices, SQL"
+description: Phoenix Ecto migrations change an app database schema over time. Generators, table operations, indices, and raw SQL execution are covered.
 subtitle: Database migration tasks
 logo: { set: icon-park-outline, name: database-sync }
 category: Elixir

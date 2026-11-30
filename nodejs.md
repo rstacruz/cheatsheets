@@ -1,5 +1,7 @@
 ---
 title: Node.js API
+seo_title: Node.js API cheatsheet — globals, processes, modules
+description: Node.js runtime APIs cover module globals, child processes, and ES modules. Examples show exec, spawn, piping, and reading package.json.
 subtitle: Server-side JavaScript API
 logo: { src: /assets/logos/nodejs.svg }
 category: Node.js

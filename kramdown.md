@@ -1,5 +1,7 @@
 ---
 title: Kramdown
+seo_title: Kramdown cheatsheet — options, footnotes, classes
+description: Kramdown parses Markdown in Ruby and extends it with configuration options. Footnotes, abbreviations, classes, IDs, and Jekyll setup are covered.
 subtitle: Ruby Markdown parser
 logo: { src: /assets/logos/markdown.svg, mono: true }
 category: Markup

@@ -1,5 +1,7 @@
 ---
 title: JavaScript lazy shortcuts
+seo_title: JavaScript lazy shortcuts cheatsheet — coercion, idioms
+description: JavaScript lazy shortcuts use type coercion as compact alternatives to explicit calls. Examples show the idioms and the expressions they replace.
 subtitle: Type coercion shorthand
 logo: { set: icon-park-outline, name: hourglass }
 category: JavaScript

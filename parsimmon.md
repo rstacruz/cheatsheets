@@ -1,5 +1,7 @@
 ---
 title: Parsimmon
+seo_title: Parsimmon cheatsheet — combinators, atoms, API
+description: Parsimmon builds parsers by composing small atoms and combinators. Basic usage, atoms, formatting, and the API reference are covered.
 subtitle: Parser combinator library
 logo: { set: icon-park-outline, name: tree-diagram }
 category: Node.js libraries

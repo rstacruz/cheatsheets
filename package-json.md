@@ -1,5 +1,7 @@
 ---
 title: package.json
+seo_title: package.json cheatsheet — dependencies, scripts, fields
+description: package.json declares a Node.js package's metadata, dependencies, scripts, and entry points. Common fields and version ranges are covered.
 subtitle: Manifest for npm packages
 logo: { src: /assets/logos/npm.svg }
 category: Node.js libraries

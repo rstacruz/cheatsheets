@@ -1,5 +1,7 @@
 ---
 title: Ledger periods
+seo_title: Ledger periods cheatsheet — expressions, ranges, examples
+description: Ledger period expressions select date ranges for reports. Intervals, begin and end dates, and worked examples are covered with syntax notes.
 subtitle: Period expression syntax
 logo: { set: icon-park-outline, name: timeline }
 category: Plain-text accounting

@@ -1,5 +1,7 @@
 ---
 title: Linux
+seo_title: Linux cheatsheet — files, processes, disks
+description: Linux commands manage files, processes, disks, and sudo access. Coreutils, procps, and util-linux tools are covered with common examples.
 subtitle: Unix-like operating system
 logo: { src: /assets/logos/linux.svg }
 category: Linux

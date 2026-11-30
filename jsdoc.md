@@ -1,5 +1,7 @@
 ---
 title: JSDoc
+seo_title: JSDoc cheatsheet — tags, types, typedefs
+description: JSDoc annotates JavaScript with doc comments for functions, variables, and types. Tags, typedefs, shorthand forms, and type imports are covered.
 subtitle: Doc comment annotation syntax
 logo: { set: icon-park-outline, name: file-code }
 category: JavaScript

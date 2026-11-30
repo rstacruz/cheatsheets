@@ -1,5 +1,7 @@
 ---
 title: JavaScript speech synthesis
+seo_title: JavaScript speech synthesis cheatsheet — voices, API
+description: JavaScript speech synthesis builds utterances and selects voices before calling speechSynthesis.speak(). Voice selection and playback are covered.
 subtitle: Speech synthesis API
 logo: { set: icon-park-outline, name: voice }
 category: Browser APIs

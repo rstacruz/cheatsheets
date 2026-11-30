@@ -1,5 +1,7 @@
 ---
 title: minimist
+seo_title: minimist cheatsheet — options, aliases, parsing
+description: minimist parses Node.js command-line arguments into an object. Option definitions, aliases, parsing results, and help output are covered.
 subtitle: CLI argument parser
 logo: { set: icon-park-outline, name: command }
 category: Node.js libraries

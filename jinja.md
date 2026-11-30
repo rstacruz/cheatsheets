@@ -1,5 +1,7 @@
 ---
 title: Jinja
+seo_title: Jinja cheatsheet — syntax, inheritance, templates
+description: Jinja renders Python templates with expressions, control structures, and inheritance. Examples cover whitespace control, macros, and rendering.
 subtitle: Python templating engine
 logo: { src: /assets/logos/jinja.svg, mono: true }
 category: Python

@@ -1,5 +1,7 @@
 ---
 title: Ledger format
+seo_title: Ledger format cheatsheet — journal syntax, assertions
+description: Ledger stores double-entry transactions in plain-text journals. Journal syntax, balance assertions, account names, and directives are covered.
 subtitle: Plain-text accounting format
 logo: { set: icon-park-outline, name: book-open }
 category: Plain-text accounting

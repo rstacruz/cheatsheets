@@ -1,5 +1,7 @@
 ---
 title: Minitest
+seo_title: Minitest cheatsheet — assertions, specs, mocks
+description: Minitest is a lightweight Ruby testing library. Spec syntax, assertions, mocks, reporters, and test setup are covered with examples.
 subtitle: Lightweight Ruby test suite
 logo: { set: icon-park-outline, name: test-tube }
 category: Ruby

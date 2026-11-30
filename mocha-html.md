@@ -1,5 +1,7 @@
 ---
 title: Mocha HTML
+seo_title: Mocha HTML cheatsheet — template, browser tests
+description: Mocha HTML template loads Mocha and Chai in the browser and runs ES module tests. Minimal page setup is shown in one copyable example.
 subtitle: Browser test page template
 logo: { src: /assets/logos/mocha.svg }
 category: JavaScript testing

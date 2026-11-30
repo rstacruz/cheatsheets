@@ -1,5 +1,7 @@
 ---
 title: Qunit
+seo_title: Qunit cheatsheet — assertions, hooks, tests
+description: QUnit is a JavaScript test framework with a compact assertion API. Basics, hooks, and assertions are covered with short examples.
 subtitle: JavaScript test framework
 logo: { src: /assets/logos/qunit.svg }
 category: JavaScript testing

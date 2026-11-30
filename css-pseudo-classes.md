@@ -5,6 +5,7 @@ subtitle: Style elements by state
 logo: { src: /assets/logos/css.svg, mono: true }
 category: CSS
 layout: snippet
+parent: /css
 description: "Use `:focus-visible` to show a keyboard focus ring on links and buttons without ringing mouse clicks."
 last_verified_with: "Selectors Level 4."
 created_at: 2026-11-24

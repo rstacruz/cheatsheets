@@ -5,6 +5,7 @@ subtitle: Files, versions, and IDs
 logo: { set: icon-park-outline, name: sort }
 category: Internationalization
 layout: snippet
+parent: /intl-collator
 description: "Set `numeric: true` in `Intl.Collator` so `files.sort(collator.compare)` orders `file 1`, `file 2`, `file 10` naturally."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26

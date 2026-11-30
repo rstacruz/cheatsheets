@@ -4,6 +4,7 @@ link_title: Alias a Vercel deployment
 subtitle: Point a hostname
 category: Devops
 layout: snippet
+parent: /vercel
 description: "Run `vercel alias set my-app-a1b2c3.vercel.app preview.example.com` to point a hostname at that deployment."
 last_verified_with: "Vercel CLI 68.0.0."
 created_at: 2026-11-30

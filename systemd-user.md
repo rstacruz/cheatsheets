@@ -5,6 +5,7 @@ subtitle: Run services per user
 logo: { set: icon-park-outline, name: key }
 category: Linux
 layout: snippet
+parent: /systemd
 description: "Write a unit in `~/.config/systemd/user/hello.service` with `WantedBy=default.target` to run a service per user."
 tier: t3
 last_verified_with: "systemd 262."

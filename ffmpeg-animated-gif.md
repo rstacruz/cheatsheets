@@ -5,6 +5,7 @@ subtitle: Video to GIF conversion
 logo: { src: /assets/logos/ffmpeg.svg, mono: true }
 category: Media tools
 layout: snippet
+parent: /ffmpeg
 description: "Run `ffmpeg -i in.mp4 out.gif` to convert a whole clip into an animated GIF; use a palette for better colors and a smaller file."
 last_verified_with: "ffmpeg 9.0.2."
 created_at: 2026-11-25

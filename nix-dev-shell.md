@@ -5,6 +5,7 @@ subtitle: Reproducible project tools
 logo: { set: icon-park-outline, name: terminal }
 category: Package managers
 layout: snippet
+parent: /nix
 description: "Declare `devShells.${system}.default = pkgs.mkShell` with `packages = [ pkgs.hello ]`, then run `nix develop` to enter it."
 tier: t3
 last_verified_with: "Nix 2.35.6."

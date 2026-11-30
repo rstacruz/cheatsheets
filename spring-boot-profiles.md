@@ -5,6 +5,7 @@ subtitle: Environment-specific configuration
 logo: { src: /assets/logos/spring-boot.svg }
 category: Others
 layout: snippet
+parent: /spring-boot
 description: "Set `spring.profiles.active=dev,local` to activate profiles; the last profile wins when values overlap."
 created_at: 2026-11-29
 updated: 2026-11-29

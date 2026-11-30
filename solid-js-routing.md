@@ -5,6 +5,7 @@ subtitle: Pages and navigation
 logo: { src: /assets/logos/solid.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /solid
 description: "Create routes with `createRouter`, use plain `<a>` links, and read `props.params.id` inside JSX in Solid Router 2."
 last_verified_with: "@solidjs/router 2.0.1."
 created_at: 2026-12-01

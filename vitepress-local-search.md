@@ -5,6 +5,7 @@ subtitle: Local index without a service
 logo: { src: /assets/logos/vitepress.svg }
 category: JavaScript libraries
 layout: snippet
+parent: /vitepress
 description: "Set `provider: 'local'` under the VitePress search config to build a local search index with no account or external service."
 tier: t3
 last_verified_with: "VitePress 1.6.4, Node 26.13.1."

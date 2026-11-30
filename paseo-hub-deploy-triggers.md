@@ -5,6 +5,7 @@ subtitle: Validate and install YAML rules
 logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents
 layout: snippet
+parent: /paseo-hub
 description: "Run `paseo hub deploy` to validate every trigger YAML file and install triggers by name while preserving webhook URLs."
 last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
 created_at: 2026-11-28

@@ -6,6 +6,7 @@ description: Run `orca worktree create --pr 123` to branch from a pull request, 
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs
 layout: snippet
+parent: /orca
 last_verified_at: 2026-11-30
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29

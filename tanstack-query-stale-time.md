@@ -5,6 +5,7 @@ subtitle: Freshness window for queries
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-query
 description: 'Use `staleTime: 60_000` to keep TanStack Query data fresh for one minute; invalidation still refetches it.'
 last_verified_with: "TanStack Query 5.108.4."
 tier: t3

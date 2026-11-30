@@ -5,6 +5,7 @@ subtitle: Native font stacks
 logo: { src: /assets/logos/css.svg, mono: true }
 category: CSS
 layout: snippet
+parent: /css
 description: "Set `font-family: system-ui, sans-serif` to use the operating system's UI font without a webfont."
 last_verified_with: "CSS Fonts Module Level 4."
 created_at: 2016-06-19

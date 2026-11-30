@@ -3,6 +3,7 @@ title: JavaScript Date
 subtitle: Date and time API
 logo: { set: icon-park-outline, name: calendar-dot }
 category: JavaScript
+parent: /javascript
 weight: -3
 created_at: 2015-01-16
 updated: 2026-11-25

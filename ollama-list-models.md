@@ -5,6 +5,7 @@ subtitle: Inspect local and loaded models
 logo: { set: icon-park-outline, name: list }
 category: Agents
 layout: snippet
+parent: /ollama
 description: "Run `ollama list` to show downloaded models, `ollama ps` for loaded ones, and `ollama show qwen3.5:0.8b` for details."
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30

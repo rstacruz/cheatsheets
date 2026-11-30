@@ -5,6 +5,7 @@ subtitle: Guards and redirects
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-router
 description: "Throw `redirect({ to: '/login', search: { redirect: location.href } })` from `beforeLoad` to guard a route and return after login."
 created_at: 2026-12-01
 updated: 2026-12-01

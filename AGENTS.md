@@ -34,6 +34,8 @@
 
 Consult @_docs/writing-guidelines.md for sheet authoring and formatting, @_docs/rules.md for rule slugs and examples, @_docs/markdown-dialect.md for the sheet syntax (attribute lists, tables, fences), @_docs/archiving.md for when to archive a sheet, and @_docs/tiers.md for review cadence. Reviewers and skills cite rule slugs from `_docs/rules.md`.
 
+- **Frontmatter:** a family member declares `parent: /<index-sheet>`; the index page's member list is generated from those pointers, and every published snippet must declare one.
+
 Verify example outputs against the runtime: run the snippet, capture its real output, and paste it verbatim; watch for NBSP and other invisible characters.
 
 Sheet checks live in `src/lib/sheetValidation/`. Run them with `pnpm vitest run src/lib/sheetValidation`; check names follow their rule slugs.

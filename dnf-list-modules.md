@@ -4,6 +4,7 @@ link_title: DNF 4 module list
 subtitle: RHEL module streams
 category: Package managers
 layout: snippet
+parent: /dnf
 description: "Run `dnf module list nodejs` in DNF 4 to show available streams and mark the default with `[d]`."
 created_at: 2026-11-29
 updated: 2026-11-29

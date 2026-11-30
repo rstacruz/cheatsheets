@@ -6,6 +6,7 @@ description: Create one worktree per agent with `orca worktree create --agent`, 
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs
 layout: snippet
+parent: /orca
 last_verified_at: 2026-11-29
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29

@@ -5,6 +5,7 @@ subtitle: Property sources and overrides
 logo: { src: /assets/logos/spring-boot.svg }
 category: Others
 layout: snippet
+parent: /spring-boot
 description: "Run `java -jar app.jar --server.port=9000` to override config from the command line, which outranks files and env vars."
 created_at: 2026-11-29
 updated: 2026-11-29

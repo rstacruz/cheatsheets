@@ -5,6 +5,7 @@ subtitle: Alphabetical order by locale
 logo: { set: icon-park-outline, name: sort }
 category: Internationalization
 layout: snippet
+parent: /intl-collator
 description: "Call `fruit.sort(collator.compare)` with `new Intl.Collator('en')` to sort strings by locale rules."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26

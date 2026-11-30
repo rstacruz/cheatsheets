@@ -5,6 +5,7 @@ subtitle: APIs in route.ts
 logo: { src: /assets/logos/nextjs.svg, mono: true }
 category: JavaScript libraries
 layout: snippet
+parent: /nextjs
 description: "Add `route.ts` with `export async function GET()` returning `Response.json({ ok: true })` to serve a JSON endpoint."
 last_verified_with: "Next.js 16.4.6."
 created_at: 2026-11-27

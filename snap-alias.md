@@ -5,6 +5,7 @@ subtitle: Add a local command name
 logo: { src: /assets/logos/snapcraft.svg }
 category: Package managers
 layout: snippet
+parent: /snap
 description: "Run `sudo snap alias vlc my-vlc` to add a local command name; both `my-vlc` and the original `vlc` keep working."
 last_verified_with: "snapd 2.78 (Ubuntu 24.04)."
 created_at: 2026-11-29

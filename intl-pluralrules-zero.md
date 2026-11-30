@@ -5,6 +5,7 @@ subtitle: English has no zero form
 logo: { set: icon-park-outline, name: translate }
 category: Internationalization
 layout: snippet
+parent: /intl-pluralrules
 description: "Branch on `n === 0` before calling `pr.select(n)`, since English has no `zero` category and returns `other`; print a phrase like `No items` instead."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26

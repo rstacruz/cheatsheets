@@ -4,6 +4,7 @@ link_title: Schedule a workflow
 subtitle: Cron triggers in UTC
 category: Devops
 layout: snippet
+parent: /github-actions
 description: "Set `cron: '0 6 * * 1-5'` under `schedule` to run the workflow at 06:00 UTC on weekdays."
 last_verified_with: "GitHub Actions workflow schema."
 created_at: 2026-11-27

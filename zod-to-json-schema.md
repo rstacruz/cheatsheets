@@ -4,6 +4,7 @@ link_title: Zod to JSON Schema
 category: JavaScript libraries
 subtitle: Schema conversion reference
 layout: snippet
+parent: /zod
 description: "Use `z.toJSONSchema(User)` to convert a Zod object into JSON Schema draft 2020-12 without an external package."
 created_at: 2026-11-30
 updated: 2026-11-30

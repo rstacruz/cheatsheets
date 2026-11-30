@@ -4,6 +4,7 @@ link_title: Safely parse with Zod
 category: JavaScript libraries
 subtitle: Result-based validation
 layout: snippet
+parent: /zod
 description: "Use `User.safeParse({ age: 'x' })` to validate without throwing, returning `{ success, data }` or `{ success, error }` instead."
 created_at: 2026-11-30
 updated: 2026-11-30

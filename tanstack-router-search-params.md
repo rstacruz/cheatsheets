@@ -5,6 +5,7 @@ subtitle: Type-safe URL state
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-router
 description: "Use `validateSearch: Search` to parse URL state, read it with `Route.useSearch()`, and write it with `search={{ page: 2, q: 'router' }}`."
 created_at: 2026-12-01
 updated: 2026-12-01

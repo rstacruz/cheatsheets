@@ -5,6 +5,7 @@ subtitle: Find commits missing from log
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+parent: /git
 description: "Run `git reflog --oneline` to find commits dropped by a reset, then save one with `git branch recovered HEAD@{2}`."
 last_verified_with: "git 2.56.0."
 created_at: 2026-11-29

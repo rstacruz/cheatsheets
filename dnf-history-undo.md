@@ -4,6 +4,7 @@ link_title: DNF undo transaction
 subtitle: Reverse a transaction
 category: Package managers
 layout: snippet
+parent: /dnf
 description: "Run `dnf history undo 12` to reverse a past transaction by removing, restoring, or downgrading packages."
 created_at: 2026-11-29
 updated: 2026-11-29

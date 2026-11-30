@@ -3,6 +3,7 @@ title: ES2015+
 subtitle: Modern JavaScript features
 logo: { set: icon-park-outline, name: lightning }
 category: JavaScript
+parent: /javascript
 last_verified_with: "ECMAScript 2018."
 created_at: 2015-01-20
 updated: 2026-11-25

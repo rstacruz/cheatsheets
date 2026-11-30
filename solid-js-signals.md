@@ -5,6 +5,7 @@ subtitle: Reactive values
 logo: { src: /assets/logos/solid.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /solid
 description: "Call `createSignal(0)` for a getter and setter; read with `count()` and write with `setCount(c => c + 1)` in Solid."
 last_verified_with: "Solid 2.0.4."
 created_at: 2026-12-01

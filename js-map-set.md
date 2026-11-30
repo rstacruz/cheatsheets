@@ -3,6 +3,7 @@ title: JavaScript Map and Set
 subtitle: Keyed and unique-value collections
 logo: { set: icon-park-outline, name: map-two }
 category: JavaScript
+parent: /javascript
 weight: -3
 created_at: 2026-10-04
 updated: 2026-11-25

@@ -5,6 +5,7 @@ subtitle: Inspect queries and mutations
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-query
 description: 'Install `@tanstack/react-query-devtools` and render `<ReactQueryDevtools initialIsOpen={false} />` inside the provider.'
 last_verified_with: "TanStack Query 5.108.4."
 tier: t3

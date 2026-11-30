@@ -3,6 +3,7 @@ title: "Phoenix: Plug.Conn"
 subtitle: Plug connection struct
 logo: { set: icon-park-outline, name: plug }
 category: Elixir
+parent: /phoenix
 weight: -5
 tier: t3
 last_verified_with: "Plug 1.20.4, Phoenix 1.8.17."

@@ -5,6 +5,7 @@ subtitle: Default, named and fallback content
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /astro
 description: 'Use `<slot />` for default children, `<slot name="head" />` for named content, markup inside a slot as fallback, and `Astro.slots.has()` to check it.'
 tier: t3
 last_verified_with: "Astro 7.4.13."

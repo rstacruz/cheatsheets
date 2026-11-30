@@ -4,6 +4,7 @@ link_title: Deploy to Vercel from CI
 subtitle: Token-based deploys
 category: Devops
 layout: snippet
+parent: /vercel
 description: "Set `export VERCEL_TOKEN=vcp_xxx` so CI authenticates without exposing the token in process lists."
 last_verified_with: "Vercel CLI 68.0.0."
 created_at: 2026-11-30

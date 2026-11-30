@@ -5,6 +5,7 @@ subtitle: Mint a scoped repository token
 logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents
 layout: snippet
+parent: /paseo-hub
 description: "Set `permissions` with `contents: write` and `pull_requests: write` to give a Hub agent scoped GitHub write access via `GH_TOKEN`."
 last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
 created_at: 2026-11-28

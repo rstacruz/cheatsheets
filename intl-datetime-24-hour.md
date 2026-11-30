@@ -5,6 +5,7 @@ subtitle: Force a 24-hour clock
 logo: { set: icon-park-outline, name: globe }
 category: Browser APIs
 layout: snippet
+parent: /intl-datetime
 description: "Set `hourCycle: 'h23'` to force a 24-hour clock in any locale; `h23` prints midnight as `00:00`."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26

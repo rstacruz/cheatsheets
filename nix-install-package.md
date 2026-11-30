@@ -5,6 +5,7 @@ subtitle: Add or try a package
 logo: { set: icon-park-outline, name: box }
 category: Package managers
 layout: snippet
+parent: /nix
 description: "Run `nix profile add nixpkgs#hello` to install a package into your profile for new shells."
 tier: t3
 last_verified_with: "Nix 2.35.6."

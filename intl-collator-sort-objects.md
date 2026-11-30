@@ -5,6 +5,7 @@ subtitle: By name and second key
 logo: { set: icon-park-outline, name: sort }
 category: Internationalization
 layout: snippet
+parent: /intl-collator
 description: "Pass `collator.compare(a.name, b.name)` to `users.toSorted(byName)` to sort objects by a string property."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26

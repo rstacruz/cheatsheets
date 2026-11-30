@@ -4,6 +4,7 @@ link_title: Include form fields
 category: JavaScript libraries
 subtitle: Form field values
 layout: snippet
+parent: /htmx
 description: "Use `hx-include=\"#extra\"` on a button to post an outside field's value with its request."
 last_verified_with: "htmx 4.0.2."
 created_at: 2026-11-30

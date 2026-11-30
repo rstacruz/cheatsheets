@@ -3,6 +3,7 @@ title: JavaScript Modules
 subtitle: Syntax for ES modules
 logo: { set: icon-park-outline, name: cube }
 category: JavaScript
+parent: /javascript
 weight: -3
 created_at: 2026-10-04
 updated: 2026-11-25

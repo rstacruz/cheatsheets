@@ -4,6 +4,7 @@ link_title: APT add source
 subtitle: Configure a deb822 repository
 category: Package managers
 layout: snippet
+parent: /apt
 description: "Write `URIs: https://example.com/debian` and `Signed-By: /etc/apt/keyrings/example.gpg` in a .sources file, then run `sudo apt update` to fetch indexes."
 created_at: 2026-11-30
 updated: 2026-11-30

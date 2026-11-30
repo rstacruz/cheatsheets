@@ -5,6 +5,7 @@ subtitle: HTML templates, zero client JS
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /astro
 description: 'Put TypeScript in a `---` fence above an HTML template; `.astro` scopes `<style>` and ships no client JavaScript.'
 tier: t3
 last_verified_with: "Astro 7.4.13."

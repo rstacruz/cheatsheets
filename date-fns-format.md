@@ -5,6 +5,7 @@ subtitle: Turn Date values into strings
 logo: { set: icon-park-outline, name: calendar-three }
 category: Date libraries
 layout: snippet
+parent: /date-fns
 description: "Call `format(date, 'yyyy-MM-dd')` or `format(date, 'h:mm a')` to turn a Date into a string."
 created_at: 2026-11-29
 updated: 2026-11-29

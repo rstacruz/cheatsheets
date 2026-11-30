@@ -5,6 +5,7 @@ subtitle: Build a custom model
 logo: { set: icon-park-outline, name: file-text }
 category: Agents
 layout: snippet
+parent: /ollama
 description: "Add `FROM qwen3.5:0.8b` to a Modelfile, set `PARAMETER temperature 0.7`, then build with `ollama create assistant -f Modelfile`."
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30

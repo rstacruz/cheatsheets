@@ -5,6 +5,7 @@ subtitle: Day-first date output
 logo: { set: icon-park-outline, name: globe }
 category: Browser APIs
 layout: snippet
+parent: /intl-datetime
 description: "Set `year: 'numeric', month: '2-digit', day: '2-digit'` with `en-GB` to print dates as DD/MM/YYYY."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26

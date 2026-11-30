@@ -1,5 +1,7 @@
 ---
 title: Herdr keys
+seo_title: "Herdr keys cheatsheet — shortcuts, keybindings"
+description: "Herdr keyboard shortcuts: prefix bindings, pane and tab keys, navigate and copy modes, text editing, and custom keybindings."
 subtitle: Terminal keyboard shortcuts
 logo: { src: /assets/logos/herdr.svg, mono: true }
 category: Agent IDEs

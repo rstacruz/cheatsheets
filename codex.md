@@ -1,5 +1,7 @@
 ---
 title: OpenAI Codex
+seo_title: "Codex cheatsheet — commands, flags, doctor"
+description: "Codex CLI commands, flags, sandbox modes, approvals, slash commands, config, MCP servers, and code review workflows."
 subtitle: Terminal coding agent
 logo: { src: /assets/logos/codex-v2.svg, mono: true }
 category: Agents

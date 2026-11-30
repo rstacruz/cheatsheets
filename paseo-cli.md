@@ -1,5 +1,7 @@
 ---
 title: Paseo CLI
+seo_title: "Paseo CLI cheatsheet — agents, schedules, daemon"
+description: "Paseo CLI commands: run and attach agents, create workspaces and terminals, schedule tasks, and manage the daemon."
 subtitle: Multi-agent coding CLI
 logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents

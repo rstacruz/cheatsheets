@@ -1,5 +1,7 @@
 ---
 title: GitHub Actions
+seo_title: "GitHub Actions cheatsheet — syntax, jobs, steps"
+description: "GitHub Actions workflow syntax: triggers, jobs, steps, matrix builds, secrets, caching, reusable workflows, and runners."
 subtitle: CI/CD workflow automation
 logo: { src: /assets/logos/github.svg, mono: true }
 category: Devops

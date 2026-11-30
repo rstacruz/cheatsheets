@@ -1,5 +1,7 @@
 ---
 title: mise
+seo_title: "mise cheatsheet — activate, use, tasks, env"
+description: "mise commands: install tool versions, activate shims, run tasks, manage env vars, and configure settings in mise.toml."
 subtitle: Dev tool version manager
 logo: { src: /assets/logos/mise.svg, mono: true }
 category: Package managers

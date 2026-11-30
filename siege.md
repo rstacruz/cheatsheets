@@ -2,8 +2,8 @@
 title: Siege
 seo_title: Siege cheatsheet — load testing, options, usage
 description: >-
-  Siege load-tests HTTP and HTTPS servers: basic usage, concurrent users, request
-  options, and result summaries.
+  Siege load-tests HTTP and HTTPS servers: basic usage, repetitions, modes,
+  configuration, headers, and other command options.
 subtitle: HTTP load testing tool
 logo: { set: icon-park-outline, name: speed }
 category: Networking

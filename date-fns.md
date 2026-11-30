@@ -61,16 +61,13 @@ See: [format](https://date-fns.org/docs/format)
 
 ```js
 import { format } from 'date-fns'
-import { fr } from 'date-fns/locale/fr'
 
 const date = new Date('2014-06-09T09:32:00Z')
 
 format(date, 'MM/mm')     // '06/32'
 format(date, "'on' EEEE") // 'on Monday'
-format(date, 'EEEE, MMMM d', { locale: fr })
-// 'lundi, juin 9'
 ```
-<!-- {: data-highlight="'MM/mm'; { locale: fr }"} -->
+<!-- {: data-highlight="'MM/mm'"} -->
 
 Quotes escape literal text; locales ship as separate modules.
 

@@ -260,19 +260,6 @@ Use `--watch` in development; production restarts belong to reloads and deploys.
 
 See: [Watch & restart](https://pm2.keymetrics.io/docs/usage/watch-and-restart/)
 
-### Restart policies
-
-| Flag                        | Effect                       |
-| ---                         | ---                          |
-| `--max-memory-restart 200M` | Restart above 200 MB RSS     |
-| `--cron '0 30 9 * * *'`     | Restart daily at 09:30       |
-| `--update-env`              | Apply new env vars on restart |
-| `--no-autorestart`          | Leave crashed processes down |
-
-PM2 restarts a process that exits by default.
-
-See: [Watch & restart](https://pm2.keymetrics.io/docs/usage/watch-and-restart/)
-
 ### Signals
 
 | Command                     | Effect                      |

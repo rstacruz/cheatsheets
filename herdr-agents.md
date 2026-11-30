@@ -185,22 +185,6 @@ PANE=$(herdr pane split --current --direction right --cwd "$PWD" \
   -- --model sonnet
 ```
 
-#### Prompt, then read
-
-```bash
-herdr agent prompt reviewer "Summarize the failing tests." --wait \
-  --timeout 120000
-herdr agent read reviewer --source recent-unwrapped --lines 120
-```
-
-#### Wait until blocked
-
-```bash
-herdr agent wait reviewer --until blocked --timeout 120000
-herdr agent get reviewer
-herdr agent read reviewer --source detection --lines 40
-```
-
 Herdr returns JSON; extract IDs with `jq`, and target a live agent name or explicit pane ID rather than the UI-focused pane.
 
 See: [Agent automation](https://herdr.dev/tui/docs/agent-automation/#recipes)

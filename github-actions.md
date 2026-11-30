@@ -437,7 +437,7 @@ permissions:
 ```
 <!-- {: data-highlight="permissions:"} -->
 
-Setting any permission turns all the others off, so `secrets.GITHUB_TOKEN` gets exactly this access.
+Setting any permission turns all the others off, so `secrets.GITHUB_TOKEN` gets exactly this access. Start from `permissions: {}` and grant them per job, so a compromised action cannot push.
 
 See: [permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions)
 
@@ -694,21 +694,6 @@ See: [Create a composite action](https://docs.github.com/en/actions/tutorials/cr
 A tag can move; a full SHA cannot. Read the SHA from the action's release page.
 
 See: [Using third-party actions](https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions)
-
-### Least-privilege token
-
-```yaml
-permissions: {}
-jobs:
-  release:
-    permissions:
-      contents: write
-```
-<!-- {: data-highlight="permissions: {}"} -->
-
-Start with no permissions and grant them per job, so a compromised action cannot push.
-
-See: [Secure use](https://docs.github.com/en/actions/reference/security/secure-use)
 
 ### Avoid pull_request_target with forks
 

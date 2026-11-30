@@ -71,12 +71,6 @@ See: [Getting started](https://learn.chatgpt.com/docs/codex/cli#getting-started)
 
 ### Sign in
 
-#### First run
-
-```bash
-codex
-```
-
 #### Sign in again
 
 ```bash
@@ -465,11 +459,8 @@ Project files merge from the repo root down to the current directory; CLI flags 
 | Variable               | Purpose                              |
 | ---------------------- | ------------------------------------ |
 | `CODEX_HOME`           | State directory (default `~/.codex`) |
-| `CODEX_SQLITE_HOME`    | Where SQLite-backed state lives      |
 | `CODEX_API_KEY`        | API key for non-interactive runs     |
 | `CODEX_ACCESS_TOKEN`   | Access token for trusted automation  |
-| `CODEX_CA_CERTIFICATE` | PEM CA bundle for corporate TLS      |
-| `RUST_LOG`             | Log verbosity for debugging          |
 
 See: [Environment variables](https://learn.chatgpt.com/docs/config-file/environment-variables)
 
@@ -495,12 +486,6 @@ Each directory contributes one file — `AGENTS.override.md` if present, else `A
 ### Scripting and CI
 
 ```bash
-# Machine-readable events for scripts
-codex exec --json "list the failing tests" | jq
-```
-<!-- {: data-highlight="--json"} -->
-
-```bash
 # Capture the final message in a file
 codex exec -o summary.md "summarize this repo"
 ```
@@ -517,8 +502,6 @@ See: [Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)
 ### Reviewing code
 
 ```bash
-codex review --uncommitted
-codex review --base main
 git diff | codex exec "review this diff for bugs"
 ```
 

@@ -167,7 +167,7 @@ music.mp3
 music.txt
 ```
 
-`-f` prints matches without opening the UI. The letters only need to appear in order.
+`-f` (`--filter`) prints matches without opening the UI. The letters only need to appear in order.
 
 See: [Search syntax](https://github.com/junegunn/fzf#search-syntax)
 
@@ -332,23 +332,6 @@ export FZF_DEFAULT_COMMAND='fd --type f --strip-cwd-prefix'
 See: [Respecting .gitignore](https://github.com/junegunn/fzf#respecting-gitignore)
 
 ## Scripting
-
-### Filter without a UI
-
-```bash
-printf 'core.go\ncore.rb\n' | fzf --filter go
-```
-<!-- {: data-highlight='--filter go'} -->
-
-#### Output
-
-```text
-core.go
-```
-
-`--filter` exits after printing the matches for its argument.
-
-See: `fzf --help` (--filter)
 
 ### Auto-select and exit
 

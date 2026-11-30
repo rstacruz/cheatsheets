@@ -1,5 +1,7 @@
 ---
 title: Solid
+seo_title: Solid cheatsheet — signals, effects, stores
+description: "Solid uses fine-grained signals, memos and effects for reactivity, with JSX components, stores, control flow and router integration."
 subtitle: Fine-grained reactive UI library
 logo: { src: /assets/logos/solid.svg }
 category: JavaScript frameworks

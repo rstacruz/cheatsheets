@@ -1,0 +1,21 @@
+---
+type Props = { siteKey: string }
+const props = Astro.props as Props
+const siteKey = props.siteKey
+---
+
+<script is:inline data-fullres-site-key={siteKey} id="fullres-init">
+  ;(function () {
+    var fullres = document.createElement('script')
+    var siteKey = document
+      .getElementById('fullres-init')
+      .getAttribute('data-fullres-site-key')
+    fullres.async = true
+    fullres.src =
+      'https://t.fullres.net/' +
+      siteKey +
+      '.js?' +
+      (new Date() - (new Date() % 43200000))
+    document.head.appendChild(fullres)
+  })()
+</script>

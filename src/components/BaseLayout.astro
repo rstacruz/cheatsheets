@@ -8,7 +8,8 @@ import '@fontsource/cousine/700.css'
 import '@fontsource/manrope/800.css'
 import '@fontsource-variable/geist'
 import GoogleAnalytics from '~/analytics/GoogleAnalytics.astro'
-import { googleAnalytics } from '~/config'
+import Fullres from '~/analytics/Fullres.astro'
+import { fullres, googleAnalytics } from '~/config'
 
 export type Props = {
   title?: string
@@ -43,6 +44,9 @@ const analyticsEnabled = googleAnalytics.enabled
     <slot name="head" />
   </head>
   <body class={props.bodyClass ?? ''}>
+    {fullres.enabled && fullres.siteKey ? (
+      <Fullres siteKey={fullres.siteKey} />
+    ) : null}
     <slot />
   </body>
 </html>

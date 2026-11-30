@@ -22,7 +22,8 @@
     "sheets:due": "tsx scripts/list-due-sheets.ts",
     "start": "astro dev",
     "test": "vitest",
-    "test:playwright": "playwright test"
+    "test:playwright": "playwright test",
+    "og:preview": "tsx scripts/og-preview.ts"
   },
   "dependencies": {
     "@astrojs/partytown": "^2.1.9",
@@ -71,12 +72,15 @@
     "@iconify-json/logos": "^1.2.20",
     "@iconify-json/simple-icons": "^1.2.102",
     "@iconify/utils": "^3.1.7",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
+    "@types/react": "^19.3.3",
     "@types/unist": "^3.0.3",
     "mdast-util-to-hast": "^13.2.1",
     "oxfmt": "0.75.0",
     "oxlint": "1.90.0",
+    "satori": "^0.63.2",
     "stylelint": "^18.1.0",
     "stylelint-config-recommended": "^19.1.0",
     "wrangler": "^4.168.0"

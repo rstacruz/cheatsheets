@@ -12,10 +12,10 @@ created_at: 2026-12-01
 updated: 2026-12-01
 last_verified_at: 2026-12-01
 fragments:
-  - "zsh --shims"
+  - "activate zsh"
   - "activate bash"
   - "activate fish"
-  - "eval \"$(\""
+  - "eval \"$(mise"
   - "| source"
   - "--shims"
   - "mise doctor"
@@ -47,11 +47,11 @@ links:
 eval "$(mise activate zsh)"  # ~/.zshrc
 eval "$(mise activate bash)" # ~/.bashrc
 mise activate fish | source  # config.fish
-eval "$(~/.local/bin/mise activate zsh)"
+eval "$(~/.local/bin/mise activate zsh)" # PATH
 ```
 <!-- {: data-highlight="mise activate"} -->
 
-**Activates on every prompt.** Add one line to the interactive startup file and restart the shell; move activation last if system tools still win. See [shell setup](https://mise.jdx.dev/shell-setup.html).
+**Activates on every prompt.** Add one line to your interactive startup file; use the absolute path when mise is off `PATH`, and move activation last if system tools win. See [shell setup](https://mise.jdx.dev/shell-setup.html).
 
 ### Use shims instead
 <!-- {: .-snippet} -->

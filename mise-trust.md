@@ -55,7 +55,7 @@ mise trust --show              # current status
 <!-- {: .-snippet} -->
 
 ```bash
-mise trust --all       # dir and subdirs
+mise trust --all       # dir, parents, subdirs
 mise trust --ignore    # skip this config
 mise untrust mise.toml # undo trust
 ```
@@ -80,4 +80,4 @@ trusted_config_paths = ["~/work/trusted"]
 MISE_PARANOID=1 mise trust mise.toml
 ```
 
-**Pre-approves known paths.** `trusted_config_paths` only works in global config; paranoid mode requires content-bound trust for other files. Outside paranoid mode, trust in the main checkout also covers the same path in git worktrees. See [configuration trust](https://mise.jdx.dev/security.html#configuration-trust).
+**Pre-approves known paths.** `trusted_config_paths` is global-only. Paranoid mode requires explicit, content-bound trust for each non-global config; normal-mode checkout trust also covers git worktrees. See [configuration trust](https://mise.jdx.dev/security.html#configuration-trust).

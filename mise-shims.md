@@ -5,7 +5,7 @@ subtitle: Stable paths for editors
 logo: { src: /assets/logos/mise.svg, mono: true }
 category: Package managers
 layout: snippet
-description: 'Run `mise activate zsh --shims` or export `PATH="$HOME/.local/share/mise/shims:$PATH"` so editors find tools; `mise reshim` rebuilds shims after installs.'
+description: 'Use `eval "$(mise activate zsh --shims)"` for editors; `PATH="$HOME/.local/share/mise/shims:$PATH"` is the fallback; `mise reshim` rebuilds shims.'
 tier: t1
 last_verified_with: 'mise 2026.10.17 APIs.'
 created_at: 2026-12-01
@@ -43,12 +43,12 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-eval "$(mise activate zsh --shims)"
+eval "$(mise activate zsh --shims)" # GUI apps
 export PATH="$HOME/.local/share/mise/shims:$PATH"
 ```
 <!-- {: data-highlight="--shims"} -->
 
-**Gives tools a fixed path.** Editors and GUI apps find the version selected for the current directory; your shell still needs `mise activate` for `[env]`. See [add shims to PATH](https://mise.jdx.dev/dev-tools/shims.html#how-to-add-mise-shims-to-path).
+**Gives tools a fixed path.** Put `eval` in `~/.zprofile` for GUI apps; a direct `PATH` export is a fallback. Activation still exports `[env]`. See [shims](https://mise.jdx.dev/dev-tools/shims.html#how-to-add-mise-shims-to-path).
 
 ### Rebuild shims
 <!-- {: .-snippet} -->

@@ -44,11 +44,11 @@ links:
 
 ```bash
 mise uninstall node@22.0.0
-mise unuse node@20 # also edits config
+mise unuse node@20 # edits config
 ```
 <!-- {: data-highlight="mise uninstall"} -->
 
-**Removes installed tools.** `uninstall` leaves `mise.toml` alone; `unuse` drops the matching request and prunes the install. See [mise uninstall](https://mise.jdx.dev/cli/uninstall.html).
+**Removes installed tools.** `uninstall` leaves `mise.toml` alone; `unuse` drops the matching request and removes the install. See [mise uninstall](https://mise.jdx.dev/cli/uninstall.html).
 
 ### Remove all versions
 <!-- {: .-snippet} -->

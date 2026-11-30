@@ -72,4 +72,4 @@ mise shell --unset node
 ```
 <!-- {: data-highlight="mise run; mise shell"} -->
 
-**Picks the right scope.** `run` executes a named task with dependencies; `shell` needs `mise activate` and lasts until you unset it or close the shell. See [mise run](https://mise.jdx.dev/cli/run.html), [mise shell](https://mise.jdx.dev/cli/shell.html).
+**Runs tasks or shell tools.** `run` executes a named task with dependencies; `shell` needs `mise activate` and lasts until you unset it or close the shell. See [mise run](https://mise.jdx.dev/cli/run.html), [mise shell](https://mise.jdx.dev/cli/shell.html).

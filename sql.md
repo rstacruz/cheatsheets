@@ -1,5 +1,7 @@
 ---
 title: SQL
+seo_title: SQL cheatsheet — joins, aggregates, indexes
+description: "SQL selects and filters rows, joins tables, groups and aggregates values, inserts and updates records, and defines tables and indexes."
 subtitle: Relational query language
 logo: { set: icon-park-outline, name: data }
 category: Databases

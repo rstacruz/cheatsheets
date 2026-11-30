@@ -1,5 +1,7 @@
 ---
 title: SSH
+seo_title: SSH cheatsheet — keys, config, forwarding
+description: "SSH opens encrypted shells, installs keys, defines host aliases in ssh config, forwards ports, and troubleshoots changed host keys."
 subtitle: Encrypted remote shell client
 logo: { set: icon-park-outline, name: link }
 category: Networking

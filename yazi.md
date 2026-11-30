@@ -1,5 +1,7 @@
 ---
 title: Yazi
+seo_title: Yazi cheatsheet — navigation, previews, config
+description: "Yazi navigates directories and tabs, previews files, and configures keymaps and openers in yazi.toml, keymap.toml, and theme.toml."
 subtitle: Terminal file manager
 logo: { set: icon-park-outline, name: folder-open }
 category: Terminal

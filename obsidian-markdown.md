@@ -1,5 +1,7 @@
 ---
 title: Obsidian Markdown
+seo_title: Obsidian Markdown cheatsheet — wikilinks, callouts, embeds
+description: "Obsidian Markdown adds wikilinks, callouts, note and block embeds, YAML properties, tags, tasks, highlights, comments, and footnotes."
 subtitle: Wikilink, callout, and embed syntax
 logo: { src: /assets/logos/obsidian.svg }
 category: Apps

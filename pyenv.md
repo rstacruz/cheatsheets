@@ -1,5 +1,7 @@
 ---
 title: pyenv
+seo_title: pyenv cheatsheet — versions, shims, virtualenv
+description: "pyenv installs Python versions, selects global, local, and shell versions, inspects shims, manages virtualenvs, and adds plugins."
 subtitle: Python version manager
 logo: { src: /assets/logos/pyenv.svg }
 category: Package managers

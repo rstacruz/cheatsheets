@@ -5,6 +5,7 @@ subtitle: Stub and inspect traffic
 logo: { src: /assets/logos/playwright.svg, mono: true }
 category: JavaScript testing
 layout: snippet
+description: "Use `page.route` with `route.fulfill` to stub a matching request and return a response without calling the server."
 tier: t3
 last_verified_with: "Playwright 1.65.1."
 created_at: 2026-11-28

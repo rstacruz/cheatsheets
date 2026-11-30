@@ -5,6 +5,7 @@ subtitle: AppState in React Native
 logo: { set: icon-park-outline, name: data }
 category: JavaScript frameworks
 layout: snippet
+description: "Check `AppState.currentState` to read 'active', 'background', or iOS 'inactive' for the app's current phase."
 tier: t3
 last_verified_with: "React Native 0.88.1."
 last_verified_at: 2026-11-28

@@ -5,6 +5,7 @@ subtitle: Find past commands interactively
 logo: { set: icon-park-outline, name: search }
 category: Terminal
 layout: snippet
+description: "Run `history | fzf` to filter past commands as you type and print the chosen line with Enter."
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28
 updated: 2026-11-28

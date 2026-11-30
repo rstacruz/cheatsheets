@@ -4,6 +4,7 @@ link_title: LaTeX Beamer slides
 subtitle: Frames, overlays, and themes
 category: Markup
 layout: snippet
+description: "Use `beamer` as the document class and place `titlepage` inside a `frame` to create a title slide."
 created_at: 2026-11-29
 updated: 2026-11-29
 links:

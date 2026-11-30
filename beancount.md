@@ -79,12 +79,6 @@ option "operating_currency" "USD"
   Assets:Bank:Checking
 ```
 
-#### Check it
-
-```bash
-bean-check ledger.beancount    # silent when valid
-```
-
 Entries are sorted by date, so the order in the file does not matter.
 
 See: [Getting started](https://beancount.github.io/docs/getting_started_with_beancount/)

@@ -240,6 +240,10 @@ d.format('YYYY-MM-DD')
 // "2014-06-09"
 ```
 
+### Illustrations
+
+Put a `.-figure` image directly under the H3, before the first example, so it opens the card. Keep `alt` descriptive and use `title` only for a caption; see [Figures](markdown-dialect.md#figures).
+
 ## Quick starts
 
 - Show the default interactive flow first (keys, TUI). CLI and automation recipes belong in later sections.

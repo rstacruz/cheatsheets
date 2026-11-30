@@ -5,6 +5,7 @@ subtitle: Join lists with LINQ
 logo: { src: /assets/logos/csharp.svg }
 category: C-like
 layout: snippet
+description: "Use `join c in cities on p.Item2 equals c.Item1` to match rows by key; unmatched rows drop out of the result."
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-26

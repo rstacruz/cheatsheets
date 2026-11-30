@@ -5,6 +5,7 @@ subtitle: Fetch options and use cache
 logo: { src: /assets/logos/nextjs.svg, mono: true }
 category: JavaScript libraries
 layout: snippet
+description: "Pass `cache: 'force-cache'` to `fetch` to reuse a stored response; with no cache option, requests are not cached."
 last_verified_with: "Next.js 16.4.6."
 created_at: 2026-11-27
 updated: 2026-11-27

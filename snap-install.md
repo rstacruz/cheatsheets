@@ -5,6 +5,7 @@ subtitle: From the Snap Store
 logo: { src: /assets/logos/snapcraft.svg }
 category: Package managers
 layout: snippet
+description: "Run `sudo snap install vlc` to install an app from the Snap Store with its required base snaps."
 last_verified_with: "snapd 2.78 (Ubuntu 24.04)."
 created_at: 2026-11-29
 updated: 2026-11-29

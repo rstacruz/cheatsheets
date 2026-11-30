@@ -1,0 +1,44 @@
+<svg class="ill-ollama" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-ollama .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-ollama .ill-chip { fill: var(--muted); stroke: var(--border); }
+    .ill-ollama .ill-ink { fill: var(--foreground); }
+    .ill-ollama .ill-mute { fill: var(--muted-foreground); }
+    .ill-ollama .ill-primary { fill: var(--primary); }
+    .ill-ollama .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-ollama .ill-accent-fill { fill: var(--primary); }
+    .ill-ollama text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-ollama .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-frame" x="8" y="66" width="100" height="68" rx="8" />
+  <text class="ill-mute" x="20" y="84">client</text>
+  <text class="ill-ink mono" x="20" y="106" font-size="8">CLI / API</text>
+
+  <rect class="ill-frame" x="160" y="50" width="110" height="100" rx="8" />
+  <text class="ill-mute" x="172" y="68">server</text>
+  <text class="ill-ink mono" x="172" y="90" font-size="8">ollama serve</text>
+  <text class="ill-ink mono" x="172" y="106" font-size="8">:11434</text>
+  <rect class="ill-chip" x="172" y="118" width="70" height="16" rx="3" />
+  <text class="ill-mute mono" x="207" y="129" text-anchor="middle" font-size="7">keep_alive</text>
+
+  <rect class="ill-frame" x="320" y="66" width="92" height="68" rx="8" />
+  <text class="ill-mute" x="332" y="84">model</text>
+  <text class="ill-ink mono" x="332" y="106" font-size="8">gemma4:e2b</text>
+  <text class="ill-mute mono" x="332" y="120" font-size="8">loaded</text>
+
+  <path class="ill-accent" d="M108 100h44" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m152 95 6 5-6 5z" />
+  <text class="ill-mute" x="134" y="92" text-anchor="middle" font-size="8">request</text>
+
+  <path class="ill-accent" d="M270 100h42" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m312 95 6 5-6 5z" />
+  <text class="ill-mute" x="294" y="92" text-anchor="middle" font-size="8">load</text>
+
+  <path class="ill-accent" d="M156 130h-40" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m116 125-6 5 6 5z" />
+  <text class="ill-mute" x="134" y="148" text-anchor="middle" font-size="8">response</text>
+</svg>

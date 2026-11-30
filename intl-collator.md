@@ -136,16 +136,6 @@ collator.compare('a', 'b')
 ```
 <!-- {: data-highlight="sensitivity: 'base'"} -->
 
-#### Values
-
-| Value | Distinguishes |
-| --- | --- |
-| `base` | Letters only |
-| `accent` | Accents, not case |
-| `case` | Case, not accents |
-| `variant` | Accents and case (default) |
-<!-- {: .-headers} -->
-
 `base` is the usual choice for case- and accent-insensitive matching.
 
 See: [sensitivity](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator/Collator#sensitivity)

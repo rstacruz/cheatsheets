@@ -112,11 +112,6 @@ mvn spring-boot:run
 ```
 <!-- {: data-highlight="bootRun"} -->
 
-```sh
-# Packaged jar
-java -jar target/app.jar
-```
-
 See: [Running with Maven](https://docs.spring.io/spring-boot/maven-plugin/run.html)
 
 ## Configuration

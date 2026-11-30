@@ -85,8 +85,6 @@ paseo run "fix the tests"
 paseo run --workspace <workspace-id> "review the current diff"
 paseo run --provider codex --no-wait "run the focused test suite"
 paseo run --output-schema schema.json "name this branch"
-paseo run --new-workspace worktree --worktree-mode branch-off \
-  --new-branch feature/x --base origin/main "implement feature X"
 ```
 <!-- {: data-highlight="paseo run"} -->
 
@@ -189,8 +187,6 @@ See: [Projects](https://paseo.sh/docs/cli#projects)
 ```bash
 paseo workspace create --isolation local \
   --path ~/dev/my-app --title main
-paseo workspace create --isolation worktree \
-  --path ~/dev/my-app --mode checkout-pr --pr-number 2186
 paseo workspace create --isolation local --background \
   --path /path/to/repo
 ```
@@ -426,7 +422,6 @@ See: [Global options](https://paseo.sh/docs/cli#global-options)
 ```bash
 paseo --home ~/.paseo ls
 paseo --host devbox:6767 project ls
-paseo --host "$OFFER_URL" run "fix the failing tests"
 ```
 <!-- {: data-highlight="--home; --host"} -->
 

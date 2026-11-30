@@ -1,0 +1,73 @@
+<svg class="ill-ytdlp-table" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210">
+  <style>
+    .ill-ytdlp-table .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-ytdlp-table .ill-row { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-ytdlp-table .ill-source { fill: var(--muted); stroke: var(--border); }
+    .ill-ytdlp-table .ill-ink { fill: var(--foreground); }
+    .ill-ytdlp-table .ill-mute { fill: var(--muted-foreground); }
+    .ill-ytdlp-table .ill-strong { fill: var(--heading); }
+    .ill-ytdlp-table .ill-rule { stroke: var(--border); }
+    .ill-ytdlp-table .ill-accent { fill: var(--primary); }
+    .ill-ytdlp-table .ill-stroke { stroke: var(--primary); fill: none; }
+    .ill-ytdlp-table .ill-dot { fill: none; stroke: var(--border-strong); }
+    .ill-ytdlp-table text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-ytdlp-table .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Format table -->
+  <rect class="ill-frame" x="8" y="16" width="404" height="150" rx="8" />
+  <text class="ill-mute" x="40" y="36" font-size="8">ID</text>
+  <text class="ill-mute" x="90" y="36" font-size="8">EXT</text>
+  <text class="ill-mute" x="140" y="36" font-size="8">RES</text>
+  <text class="ill-mute" x="220" y="36" font-size="8">CODEC</text>
+  <text class="ill-mute" x="330" y="36" font-size="8">SIZE</text>
+  <path class="ill-rule" d="M20 44h380" stroke-width="1" fill="none" />
+
+  <rect class="ill-row" x="16" y="48" width="388" height="20" rx="4" />
+  <circle class="ill-accent" cx="24" cy="58" r="3" />
+  <text class="ill-ink mono" x="40" y="62">137</text>
+  <text class="ill-ink mono" x="90" y="62">mp4</text>
+  <text class="ill-ink mono" x="140" y="62">1080p</text>
+  <text class="ill-ink mono" x="220" y="62">avc1</text>
+  <text class="ill-mute mono" x="330" y="62">68 MiB</text>
+
+  <rect class="ill-row" x="16" y="70" width="388" height="20" rx="4" />
+  <circle class="ill-accent" cx="24" cy="80" r="3" />
+  <text class="ill-ink mono" x="40" y="84">140</text>
+  <text class="ill-ink mono" x="90" y="84">m4a</text>
+  <text class="ill-ink mono" x="140" y="84">audio</text>
+  <text class="ill-ink mono" x="220" y="84">aac</text>
+  <text class="ill-mute mono" x="330" y="84">3 MiB</text>
+
+  <circle class="ill-dot" cx="24" cy="104" r="3" />
+  <text class="ill-ink mono" x="40" y="108">22</text>
+  <text class="ill-ink mono" x="90" y="108">mp4</text>
+  <text class="ill-ink mono" x="140" y="108">720p</text>
+  <text class="ill-ink mono" x="220" y="108">avc1+aac</text>
+  <text class="ill-mute mono" x="330" y="108">42 MiB</text>
+
+  <circle class="ill-dot" cx="24" cy="126" r="3" />
+  <text class="ill-ink mono" x="40" y="130">251</text>
+  <text class="ill-ink mono" x="90" y="130">webm</text>
+  <text class="ill-ink mono" x="140" y="130">audio</text>
+  <text class="ill-ink mono" x="220" y="130">opus</text>
+  <text class="ill-mute mono" x="330" y="130">2 MiB</text>
+
+  <circle class="ill-dot" cx="24" cy="148" r="3" />
+  <text class="ill-ink mono" x="40" y="152">18</text>
+  <text class="ill-ink mono" x="90" y="152">mp4</text>
+  <text class="ill-ink mono" x="140" y="152">360p</text>
+  <text class="ill-ink mono" x="220" y="152">avc1+aac</text>
+  <text class="ill-mute mono" x="330" y="152">12 MiB</text>
+
+  <!-- Selection -->
+  <rect class="ill-source" x="8" y="176" width="404" height="26" rx="5" />
+  <text class="ill-ink mono" x="20" y="193">-f "137+140"</text>
+  <path class="ill-stroke" d="M96 189h14" stroke-width="1.5" />
+  <path class="ill-accent" d="m116 184 6 5-6 5z" />
+  <text class="ill-strong mono" x="130" y="193">file.mp4</text>
+  <text class="ill-mute" x="400" y="193" text-anchor="end" font-size="8">merged</text>
+</svg>

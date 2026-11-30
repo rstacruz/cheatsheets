@@ -4,8 +4,8 @@ subtitle: Dev tool version manager
 logo: { src: /assets/logos/mise.svg, mono: true }
 category: Package managers
 created_at: 2026-10-04
-updated: 2026-11-28
-last_verified_at: 2026-11-28
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 last_verified_with: "mise v2026.11.14 APIs."
 tier: t1
 fragments:
@@ -297,6 +297,9 @@ Commit `mise.toml`; put machine-local overrides in `mise.local.toml` and gitigno
 See: [Configuration](https://mise.jdx.dev/configuration.html)
 
 ### Config files
+
+![A file tree with a local override and the merged effective config beside it](/assets/illustrations/mise-config-tree.svg "Each key resolves to the nearest file; local overrides win.")
+<!-- {: .-figure } -->
 
 ```text
 mise.toml                    # project config, committed

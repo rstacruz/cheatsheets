@@ -153,6 +153,9 @@ See: [FAQ](https://docs.ollama.com/faq.md#how-can-i-tell-if-my-model-was-loaded-
 
 ### Start the server
 
+![A client calling the Ollama server, which loads a model and returns a response](/assets/illustrations/ollama-topology.svg "The server owns the loaded model; clients reach it on port 11434.")
+<!-- {: .-figure } -->
+
 ```bash
 ollama serve
 ```

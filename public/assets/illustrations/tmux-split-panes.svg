@@ -1,0 +1,42 @@
+<svg class="ill-tmux" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-tmux .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-tmux .ill-bar { fill: var(--muted); }
+    .ill-tmux .ill-pane { fill: var(--card); stroke: var(--border); }
+    .ill-tmux .ill-ink { fill: var(--foreground); }
+    .ill-tmux .ill-mute { fill: var(--muted-foreground); }
+    .ill-tmux .ill-primary { fill: var(--primary); }
+    .ill-tmux text {
+      font-family: var(--font-body);
+      font-size: 8px;
+    }
+    .ill-tmux .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-frame" x="8" y="20" width="404" height="168" rx="8" />
+  <path class="ill-bar" d="M8 28a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v16H8z" />
+  <text class="ill-ink mono" x="20" y="40" font-size="9">zsh</text>
+  <text class="ill-mute" x="400" y="40" text-anchor="end" font-size="9">tmux</text>
+
+  <rect class="ill-pane" x="16" y="52" width="222" height="94" rx="4" />
+  <text class="ill-ink mono" x="26" y="70">$ vim</text>
+  <text class="ill-mute mono" x="26" y="84">~</text>
+  <text class="ill-mute mono" x="26" y="96">~</text>
+  <text class="ill-mute mono" x="26" y="108">"src/app.ts"</text>
+  <text class="ill-primary mono" x="26" y="128">-- INSERT --</text>
+
+  <rect class="ill-pane" x="246" y="52" width="158" height="44" rx="4" />
+  <text class="ill-ink mono" x="256" y="70">$ npm test</text>
+  <text class="ill-primary mono" x="256" y="84">PASS</text>
+
+  <rect class="ill-pane" x="246" y="104" width="158" height="42" rx="4" />
+  <text class="ill-ink mono" x="256" y="122">$ git status</text>
+  <text class="ill-mute mono" x="256" y="136">clean</text>
+
+  <text class="ill-primary" x="242" y="48" text-anchor="middle" font-size="7">C-b %</text>
+  <text class="ill-primary" x="326" y="101" text-anchor="middle" font-size="7">C-b "</text>
+
+  <path class="ill-bar" d="M8 152h404v20a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" />
+  <text class="ill-mute mono" x="20" y="174">[0] 0:zsh* 1:vim 2:server</text>
+  <text class="ill-mute" x="400" y="174" text-anchor="end" font-size="8">"tmux"</text>
+</svg>

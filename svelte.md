@@ -1,5 +1,7 @@
 ---
 title: Svelte
+seo_title: Svelte cheatsheet — runes, bindings, snippets
+description: "Svelte 5 uses runes for state and effects, plus markup blocks, component props, bindings, snippets, styling, and shared state."
 subtitle: Compiled UI framework
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks

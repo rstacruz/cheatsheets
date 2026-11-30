@@ -1,5 +1,7 @@
 ---
 title: Xargs
+seo_title: Xargs cheatsheet — batching, placeholders, parallel
+description: "Xargs builds commands from standard input, batches items, handles NUL-delimited names, replaces placeholders, and runs parallel jobs."
 subtitle: Command-line argument builder
 logo: { set: icon-park-outline, name: command }
 category: Shell

@@ -1,5 +1,7 @@
 ---
 title: PHP
+seo_title: PHP cheatsheet — arrays, functions, classes
+description: "PHP covers variables and types, arrays, strings, control flow, functions, classes and traits, exceptions, JSON, dates, and file handling."
 subtitle: General-purpose scripting language
 logo: { src: /assets/logos/php.svg, mono: true }
 category: C-like

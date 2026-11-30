@@ -1,5 +1,6 @@
 ---
 title: Terraform
+seo_title: Terraform cheatsheet — state, modules, plan
 subtitle: Infrastructure as code tool
 logo: { src: /assets/logos/terraform.svg }
 category: Devops

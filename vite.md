@@ -1,5 +1,7 @@
 ---
 title: Vite
+seo_title: Vite cheatsheet — config, plugins, hmr
+description: "Vite runs the dev server and builds, configured through vite.config.ts with plugins, proxy rules, environment variables, and HMR."
 subtitle: Frontend dev server and bundler
 logo: { src: /assets/logos/vite.svg }
 category: Build tools

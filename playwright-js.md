@@ -1,5 +1,7 @@
 ---
 title: Playwright
+seo_title: Playwright cheatsheet — locators, assertions, config
+description: "Playwright writes browser tests with locators, assertions, fixtures, config projects, network mocking, retries, sharding, and CI installs."
 subtitle: Browser automation and testing
 logo: { src: /assets/logos/playwright.svg, mono: true }
 category: JavaScript testing

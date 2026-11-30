@@ -1,5 +1,7 @@
 ---
 title: Spring Boot
+seo_title: Spring Boot cheatsheet — starters, properties, tests
+description: "Spring Boot sets up starters, properties and YAML profiles, web controllers and validation, data repositories, tests, and actuator health checks."
 subtitle: Java framework for standalone apps
 logo: { src: /assets/logos/spring-boot.svg }
 category: Others

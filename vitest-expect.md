@@ -1,5 +1,7 @@
 ---
 title: Vitest expect
+seo_title: Vitest expect cheatsheet — matchers, polling, types
+description: "Vitest expect checks equality, object subsets, thrown errors, resolved promises, asymmetric matchers, soft assertions, and custom types."
 subtitle: Assertions and matchers
 logo: { src: /assets/logos/vitest.svg }
 category: JavaScript testing

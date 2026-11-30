@@ -1,5 +1,7 @@
 ---
 title: Zellij
+seo_title: Zellij cheatsheet — panes, tabs, layouts
+description: "Zellij sessions keep panes, tabs, and layouts running after disconnect; keybindings cover pane mode, resize, search, and script actions."
 subtitle: Terminal workspace with panes
 logo: { src: /assets/logos/zellij.svg }
 category: Terminal

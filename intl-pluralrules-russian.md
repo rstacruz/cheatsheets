@@ -5,6 +5,7 @@ subtitle: One, few, and many
 logo: { set: icon-park-outline, name: translate }
 category: Internationalization
 layout: snippet
+description: "Use `forms[ru.select(n)]` to pick among Russian's `one`, `few`, `many`, and `other` forms, then join the count to the chosen word."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26
 updated: 2026-11-28

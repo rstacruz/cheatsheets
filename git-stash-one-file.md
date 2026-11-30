@@ -5,6 +5,7 @@ subtitle: Shelve chosen paths
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+description: "Run `git stash push -- app.txt` to stash that file alone and leave the rest of the working tree untouched."
 last_verified_with: "git 2.56.0."
 tier: t3
 created_at: 2026-11-27

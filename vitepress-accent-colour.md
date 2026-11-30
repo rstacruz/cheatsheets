@@ -5,6 +5,7 @@ subtitle: Brand tokens in custom CSS
 logo: { src: /assets/logos/vitepress.svg }
 category: JavaScript libraries
 layout: snippet
+description: "Override brand tokens such as `--vp-c-brand-1: #0d9488;` in `custom.css` and load them with `import './custom.css'` to recolour VitePress."
 tier: t3
 last_verified_with: "VitePress 1.6.4, Node 26.13.1."
 created_at: 2026-11-27

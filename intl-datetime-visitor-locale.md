@@ -5,6 +5,7 @@ subtitle: Locale-aware date output
 logo: { set: icon-park-outline, name: globe }
 category: Browser APIs
 layout: snippet
+description: "Pass `undefined` to `Intl.DateTimeFormat` to use the runtime's default locale, from `LANG` or `navigator.language`."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26
 updated: 2026-11-28

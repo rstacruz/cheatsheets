@@ -6,4 +6,6 @@ Set `title` to the article heading ("How to undo a Git commit") and `link_title`
 
 Keep each snippet to 1–6 H3 cards and under about 120 lines. Code lines stay at 49 characters or fewer, and the page ends with a Related links card.
 
+For CLI snippets, show the command's real output in an `#### Output` block when it makes the answer clearer, such as listing remotes or reflog entries. Capture the output from the installed tool and paste it verbatim; see [workflow/verify-output-against-runtime](rules.md#workflowverify-output-against-runtime). Leave it out when the effect is obvious or the output is noisy.
+
 See: [Writing guidelines](writing-guidelines.md) · [Review tiers](tiers.md)

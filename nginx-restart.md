@@ -5,6 +5,7 @@ subtitle: Reload config and service
 logo: { src: /assets/logos/nginx.svg }
 category: Networking
 layout: snippet
+description: "Run `nginx -s reload` to apply a config change without dropping connections; the master starts new workers and drains old ones."
 last_verified_with: "nginx 1.30.8, systemd 262."
 created_at: 2026-11-25
 updated: 2026-11-28

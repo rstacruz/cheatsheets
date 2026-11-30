@@ -24,8 +24,8 @@ fragments:
   - "docker system df"
 tags: [Featured]
 created_at: 2013-08-24
-updated: 2026-11-28
-last_verified_at: 2026-11-28
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 keywords:
   - docker build
   - docker run
@@ -58,6 +58,9 @@ Downloads an image from a registry. `docker run` pulls missing images automatica
 See: [docker pull](https://docs.docker.com/reference/cli/docker/image/pull/)
 
 ### `run` - Start a container
+
+![An image starting a container with a mounted volume and published port](/assets/illustrations/docker-anatomy.svg "A container comes from an image; volumes and networks attach to it.")
+<!-- {: .-figure } -->
 
 ```bash
 docker run -it debian:trixie-slim /bin/bash

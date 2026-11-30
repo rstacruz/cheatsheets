@@ -5,6 +5,7 @@ subtitle: Remove apps and unused runtimes
 logo: { set: icon-park-outline, name: app-store }
 category: Package managers
 layout: snippet
+description: "Run `flatpak uninstall org.gimp.GIMP` to remove an app, or `flatpak uninstall --unused` to remove unused runtimes."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Flatpak 1.18.4."

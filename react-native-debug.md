@@ -5,6 +5,7 @@ subtitle: DevTools and native logs
 logo: { set: icon-park-outline, name: bug }
 category: JavaScript frameworks
 layout: snippet
+description: "Run `npx expo start`, then press `J` in that terminal to open React Native DevTools for the running app."
 tier: t3
 last_verified_with: "React Native 0.88.1, Expo SDK 58.1.0."
 last_verified_at: 2026-11-28

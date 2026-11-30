@@ -5,6 +5,7 @@ subtitle: Start runs from HTTP POST
 logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents
 layout: snippet
+description: "Set `webhook.received` in a trigger to accept authenticated HTTP POSTs and queue an agent run for each delivery."
 last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
 created_at: 2026-11-28
 updated: 2026-11-28

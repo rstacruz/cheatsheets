@@ -339,18 +339,6 @@ Changes the current context, so later commands use `staging` without `-n`.
 
 See: [kubectl config set-context](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_config/kubectl_config_set-context/)
 
-### Per-command namespace
-
-```bash
-kubectl get pods -n staging
-kubectl get pods --all-namespaces
-```
-<!-- {: data-highlight="-n staging"} -->
-
-`-n` applies to one command; `--all-namespaces` covers every namespace.
-
-See: [Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)
-
 ## Debug
 <!-- {: .-three-column} -->
 

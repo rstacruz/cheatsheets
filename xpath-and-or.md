@@ -5,6 +5,7 @@ subtitle: Combine predicates
 logo: { set: icon-park-outline, name: code }
 category: HTML
 layout: snippet
+description: "Use `and` in a predicate like `//a[@href and @target='_blank']` to require both conditions on a node."
 last_verified_with: "XPath 1.0."
 created_at: 2026-11-26
 updated: 2026-11-28

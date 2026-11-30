@@ -75,7 +75,6 @@ See: [Immutability](https://day.js.org/docs/en/parse/parse)
 ### ISO strings
 
 ```js
-dayjs('2014-06-09')                  // local midnight
 dayjs('2014-06-09T09:32:00Z')        // UTC instant
 dayjs('2014-06-09T09:32:00+02:00')   // fixed offset
 ```
@@ -484,9 +483,6 @@ See: [Time zone](https://day.js.org/docs/en/plugin/timezone)
 
 ```js
 const d = dayjs.utc('2026-03-08T09:00Z')
-
-d.tz('America/New_York').format()
-// "2026-03-08T05:00:00-04:00"
 
 d.tz('America/New_York', true).format()
 // "2026-03-08T09:00:00-04:00"

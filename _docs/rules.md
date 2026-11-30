@@ -347,6 +347,36 @@ parse('4.2') // → { ok: true, value: 4.2 }
 Invalid input returns an error object.
 ````
 
+### cards/needs-non-paragraph
+
+🤖 Check: `cards/needs-non-paragraph`.
+
+An H3 card needs at least one block besides paragraphs: a list, table, code block, or blockquote. A card of prose alone reads as a wall and hides the reference. The closing `See:` line does not count.
+
+**Good:** an H4 labels the list, followed by one closing note.
+
+````markdown
+### Create a bot
+
+#### Steps
+
+1. Select **+** → **New bot**.
+2. Name it and pick a computer.
+3. Select **Create**.
+
+A bot stays on the computer you pick.
+````
+
+**Bad:** only paragraphs.
+
+````markdown
+### Create a bot
+
+Select **+** → **New bot**, name it, then select **Create**.
+
+A bot stays on the computer you pick.
+````
+
 ### cards/size-limits
 
 🤖 Check: `cards/size-limits`.
@@ -641,6 +671,30 @@ Keep a card's tables to 20 data rows in total. A reference table past that reads
 | `HH`  | `09`   |
 ````
 
+### tables/inline-formatting
+
+🤖 Check: `tables/inline-formatting`.
+
+Every table needs inline formatting in at least one body cell: code, bold, italics, or a link. A plain-text table reads as a wall and hides the column that carries the answer. Bold the term a row is about, or put commands and values in code. Formatting in the header row does not count.
+
+**Good:** the mode is bold, so each row scans by its name.
+
+````markdown
+| Mode | Behaviour |
+| --- | --- |
+| **Ask for approval** | Stops before it acts |
+| **Full access** | Runs without stopping |
+````
+
+**Bad:** every cell is plain prose.
+
+````markdown
+| Mode | Behaviour |
+| --- | --- |
+| Ask for approval | Stops before it acts |
+| Full access | Runs without stopping |
+````
+
 ### tables/label-multiple
 
 🤖 Check: `tables/label-multiple`.
@@ -872,10 +926,10 @@ If no authoritative page covers the section, use a linkless `See:` line instead 
 
 🤖 Check: `frontmatter/h3-links`.
 
-`See:` must start at column 0 and begin a paragraph; `See also:` and mid-paragraph `See:` do not count. The line may be linkless. Only inline links `[text](url)` count; autolinks, bare URLs, reference-style links, images, links in code, and absolute `devhints.io` links do not, but links to other sheets do.
+`See:` must start at column 0 and begin a paragraph; `See also:` and mid-paragraph `See:` do not count. The line may be linkless, and multiple references may share one line separated by commas. Only inline links `[text](url)` count; autolinks, bare URLs, reference-style links, images, links in code, and absolute `devhints.io` links do not, but links to other sheets do.
 
 ````md
-See: [defaultProps](https://reactjs.org/docs/react-component.html#defaultprops)
+See: [get](/get), [post](/post), [patch](/patch)
 See: `:help motion.txt`
 ````
 
@@ -899,9 +953,33 @@ link_title: Undo a Git commit
 layout: snippet
 ```
 
+### snippet/description-answer-first
+
+🤖 Check: `snippet/description-answer-first`.
+
+Open the meta description with the answer: the command, expression, or value the reader needs. Quote the smallest complete expression from the sheet, e.g. `[[ "$a" -eq "$b" ]]` or `git reset --soft HEAD~1`, not a bare operator (`-eq`), flag (`--mixed`), escape parameter (`2J`), or syntax fragment (`[[ ]]`). Write "Run ..." not "Learn how to ..." or a restatement of the title. Backticks are an authoring aid and are stripped from the meta description, so the sentence must read naturally without them. Keep it between 80 and 155 characters and end with a period. The description must not contain `</script>`, which would close the JSON-LD script tag.
+
+```yaml
+title: How to compare numbers in Bash
+description: 'Use `[[ "$a" -eq "$b" ]]` to test two integers for equality; both sides are arithmetic, so `010` is octal.'
+layout: snippet
+```
+
 ### snippet/lead-with-answer
 
 The first card holds the shortest working command. Variants, flags, and edge cases come after. A reader should be able to copy the first block and finish the common task.
+
+### snippet/show-cli-output
+
+For a CLI snippet, add an `#### Output` block under the command when its output teaches the answer, such as `git remote -v` or `git reflog --oneline`. Paste output captured from the real tool; see [workflow/verify-output-against-runtime](#workflowverify-output-against-runtime). Leave it out when the effect is obvious or the output is noisy.
+
+````md
+#### Output
+
+```text
+origin  https://ex.co/me.git (fetch)
+```
+````
 
 ### snippet/size-budget
 

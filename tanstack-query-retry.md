@@ -13,6 +13,8 @@ updated: 2026-12-01
 links:
   - title: Query retries
     url: https://tanstack.com/query/latest/docs/framework/react/guides/query-retries
+  - title: Mutations
+    url: https://tanstack.com/query/latest/docs/framework/react/guides/mutations
 ---
 
 ## Retries
@@ -39,8 +41,11 @@ useQuery({
 useQuery({
   queryKey: ['todos'],
   queryFn: getTodos,
-  retry: (count, error) =>
-    error.status !== 404 && count < 2,
+  retry: (count, error) => {
+    const status =
+      (error as { status?: number }).status
+    return status !== 404 && count < 2
+  },
 })
 ```
 <!-- {: data-highlight="count < 2"} -->
@@ -61,3 +66,16 @@ useQuery({
 <!-- {: data-highlight="retryDelay:"} -->
 
 **Spaces out attempts.** The default doubles from one second, capped at 30 seconds. See [query retries](https://tanstack.com/query/latest/docs/framework/react/guides/query-retries).
+
+### Mutation retries
+<!-- {: .-snippet} -->
+
+```tsx
+useMutation({
+  mutationFn: addTodo,
+  retry: 3,
+})
+```
+<!-- {: data-highlight="retry: 3"} -->
+
+**Retries mutations too.** Mutations never retry by default; `retry` opts in. See [mutations](https://tanstack.com/query/latest/docs/framework/react/guides/mutations).

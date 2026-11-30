@@ -317,7 +317,7 @@ await queryClient.query({
 
 const state = dehydrate(queryClient)
 ```
-<!-- {: data-highlight="dehydrate("} -->
+<!-- {: data-highlight="queryClient.query(; dehydrate("} -->
 
 Prefetch on the server and serialize the cache into the response. See [server rendering](https://tanstack.com/query/latest/docs/framework/react/guides/ssr).
 
@@ -339,7 +339,7 @@ Prefetch on the server and serialize the cache into the response. See [server re
 ```sh
 pnpm add -D @tanstack/react-query-devtools
 ```
-<!-- {: data-highlight="@tanstack/react-query-devtools"} -->
+<!-- {: data-highlight="pnpm add -D @tanstack/react-query-devtools"} -->
 
 The package is excluded from production bundles by default. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
 
@@ -350,7 +350,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 <ReactQueryDevtools initialIsOpen={false} />
 ```
-<!-- {: data-highlight="initialIsOpen"} -->
+<!-- {: data-highlight="<ReactQueryDevtools"} -->
 
 Mount near the app root, inside the provider. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
 

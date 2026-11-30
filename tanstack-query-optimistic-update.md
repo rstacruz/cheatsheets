@@ -1,11 +1,11 @@
 ---
-title: How to do optimistic updates in TanStack Query
-link_title: TanStack Query optimistic updates
-subtitle: Update the cache before mutations
+title: How to roll back an optimistic update in TanStack Query
+link_title: TanStack Query optimistic rollback
+subtitle: Restore cached data on failure
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
 layout: snippet
-description: 'Use `onMutate` with `setQueryData` to update the cache before a mutation, then roll back in `onError`.'
+description: 'Use `onMutate` to snapshot the cache and `onError` to restore it when a mutation fails.'
 last_verified_with: "TanStack Query 5.108.4."
 tier: t3
 created_at: 2026-12-01
@@ -18,27 +18,12 @@ links:
 ## Optimistic updates
 <!-- {: .-snippets} -->
 
-### Via variables
-<!-- {: .-snippet} -->
-
-```tsx
-const { isPending, variables } = useMutation({
-  mutationFn: addTodo,
-  onSettled: () =>
-    queryClient.invalidateQueries({
-      queryKey: ['todos'],
-    }),
-})
-```
-<!-- {: data-highlight="variables"} -->
-
-**Shows a pending row.** Render `variables` while `isPending`; no rollback is needed. See [optimistic updates](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates).
-
-### Via cache
+### Snapshot and restore
 <!-- {: .-snippet} -->
 
 ```tsx
 useMutation({
+  mutationKey: ['addTodo'],
   mutationFn: updateTodo,
   onMutate: async (todo) => {
     await queryClient.cancelQueries({
@@ -64,3 +49,35 @@ useMutation({
 <!-- {: data-highlight="onMutate; onError; onSettled"} -->
 
 **Rolls back on error.** Snapshot in `onMutate`, restore in `onError`, then refetch. See [optimistic updates](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates).
+
+### Pending UI
+<!-- {: .-snippet} -->
+
+```tsx
+const { isPending, variables } = useMutation({
+  mutationFn: addTodo,
+  onSettled: () =>
+    queryClient.invalidateQueries({
+      queryKey: ['todos'],
+    }),
+})
+```
+<!-- {: data-highlight="variables"} -->
+
+**Shows a pending row.** Render `variables` while `isPending`; no rollback is needed. See [optimistic updates](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates).
+
+### Across components
+<!-- {: .-snippet} -->
+
+```tsx
+const pending = useMutationState({
+  filters: {
+    mutationKey: ['addTodo'],
+    status: 'pending',
+  },
+  select: (m) => m.state.variables,
+})
+```
+<!-- {: data-highlight="useMutationState"} -->
+
+**Shows pending values globally.** Other components read variables from the same mutation key. See [optimistic updates](https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates).

@@ -5,7 +5,7 @@ subtitle: Name cached queries reliably
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
 layout: snippet
-description: 'Use array keys with variables, such as `["todo", id]`, so each query caches independently and invalidates by prefix.'
+description: "Use `queryKey: ['todo', todoId]` so each item caches separately and `['todos']` still invalidates by prefix."
 last_verified_with: "TanStack Query 5.108.4."
 tier: t3
 created_at: 2026-12-01
@@ -43,6 +43,19 @@ useQuery({
 <!-- {: data-highlight="todoId"} -->
 
 **Separates each item.** Changing `todoId` fetches a new cache entry. See [query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys).
+
+### Key factory
+<!-- {: .-snippet} -->
+
+```tsx
+const todoKeys = {
+  all: ['todos'] as const,
+  detail: (id: number) => ['todos', id] as const,
+}
+```
+<!-- {: data-highlight="as const"} -->
+
+**Shares one pattern.** Reuse the factory in queries and invalidations. See [query keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys).
 
 ### Object options
 <!-- {: .-snippet} -->

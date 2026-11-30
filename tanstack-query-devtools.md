@@ -18,16 +18,6 @@ links:
 ## Devtools
 <!-- {: .-snippets} -->
 
-### Install
-<!-- {: .-snippet} -->
-
-```sh
-pnpm add -D @tanstack/react-query-devtools
-```
-<!-- {: data-highlight="@tanstack/react-query-devtools"} -->
-
-**Adds the package.** Devtools are excluded from production bundles by default. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
-
 ### Floating panel
 <!-- {: .-snippet} -->
 
@@ -37,9 +27,32 @@ pnpm add -D @tanstack/react-query-devtools
   <ReactQueryDevtools initialIsOpen={false} />
 </QueryClientProvider>
 ```
-<!-- {: data-highlight="initialIsOpen"} -->
+<!-- {: data-highlight="<ReactQueryDevtools"} -->
 
-**Shows a floating panel.** Its toggle sits in a corner of the app. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
+**Shows a floating panel.** Mount near the app root; the toggle sits in a corner. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
+
+### Install
+<!-- {: .-snippet} -->
+
+```sh
+pnpm add -D @tanstack/react-query-devtools
+```
+<!-- {: data-highlight="pnpm add -D @tanstack/react-query-devtools"} -->
+
+**Adds the package.** Devtools are excluded from production bundles by default. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
+
+### Position and theme
+<!-- {: .-snippet} -->
+
+```tsx
+<ReactQueryDevtools
+  buttonPosition="top-right"
+  theme="dark"
+/>
+```
+<!-- {: data-highlight="buttonPosition"} -->
+
+**Moves the toggle.** `position` places the panel; `theme` overrides the saved theme. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
 
 ### Embedded panel
 <!-- {: .-snippet} -->

@@ -5,7 +5,7 @@ subtitle: Refresh stale cached data
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
 layout: snippet
-description: 'Call `queryClient.invalidateQueries({ queryKey: ["todos"] })` to mark matching queries stale and refetch active ones.'
+description: "Call `queryClient.invalidateQueries({ queryKey: ['todos'] })` to mark matching queries stale and refetch active ones."
 last_verified_with: "TanStack Query 5.108.4."
 tier: t3
 created_at: 2026-12-01
@@ -13,8 +13,8 @@ updated: 2026-12-01
 links:
   - title: Query invalidation
     url: https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation
-  - title: Mutations
-    url: https://tanstack.com/query/latest/docs/framework/react/guides/mutations
+  - title: QueryClient reference
+    url: https://tanstack.com/query/latest/docs/framework/react/reference/classes/QueryClient
 ---
 
 ## Invalidation
@@ -28,7 +28,7 @@ queryClient.invalidateQueries({
   queryKey: ['todos'],
 })
 ```
-<!-- {: data-highlight="queryKey:"} -->
+<!-- {: data-highlight="['todos']"} -->
 
 **Matches a prefix.** `['todos']` also invalidates `['todos', { page: 1 }]`. See [query invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation).
 
@@ -45,18 +45,15 @@ queryClient.invalidateQueries({
 
 **Limits the match.** Only the `['todos']` key is invalidated. See [query invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation).
 
-### After a mutation
+### Skip the refetch
 <!-- {: .-snippet} -->
 
 ```tsx
-useMutation({
-  mutationFn: addTodo,
-  onSuccess: () =>
-    queryClient.invalidateQueries({
-      queryKey: ['todos'],
-    }),
+queryClient.invalidateQueries({
+  queryKey: ['todos'],
+  refetchType: 'none',
 })
 ```
-<!-- {: data-highlight="onSuccess:"} -->
+<!-- {: data-highlight="refetchType: 'none'"} -->
 
-**Refetches active queries.** Return the promise to keep the mutation pending. See [mutations](https://tanstack.com/query/latest/docs/framework/react/guides/mutations).
+**Marks data stale only.** Active queries keep their current data until something else refetches them. See the [QueryClient reference](https://tanstack.com/query/latest/docs/framework/react/reference/classes/QueryClient).

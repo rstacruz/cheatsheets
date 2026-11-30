@@ -39,9 +39,9 @@
   <text class="ill-accent" x="172" y="26" text-anchor="middle" font-size="10">drop</text>
 
   <!-- Drag arrow -->
-  <path class="ill-drop" d="M186 104h38" stroke-width="2" />
-  <path class="ill-accent" d="m222 98 6 6-6 6z" />
-  <text class="ill-mute" x="203" y="94" text-anchor="middle" font-size="10">drag</text>
+  <path class="ill-drop" d="M186 102h38" stroke-width="2" />
+  <path class="ill-accent" d="m222 96 6 6-6 6z" />
+  <text class="ill-mute" x="203" y="92" text-anchor="middle" font-size="10">drag</text>
 
   <!-- The same window, split into two panes -->
   <rect class="ill-frame" x="244" y="34" width="168" height="136" rx="8" />

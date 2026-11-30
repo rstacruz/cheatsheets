@@ -31,19 +31,19 @@
   <text class="ill-mute" x="22" y="192" font-size="8">first available</text>
 
   <path class="ill-accent" d="M112 69h32v28h32M112 125h32v-28" stroke-width="1.5" />
-  <rect class="ill-frame" x="176" y="54" width="104" height="76" rx="6" />
-  <text class="ill-ink" x="228" y="88" text-anchor="middle" font-size="12">merge</text>
-  <text class="ill-mute" x="228" y="102" text-anchor="middle" font-size="8">video + audio</text>
+  <rect class="ill-frame" x="176" y="59" width="104" height="76" rx="6" />
+  <text class="ill-ink" x="228" y="93" text-anchor="middle" font-size="12">merge</text>
+  <text class="ill-mute" x="228" y="107" text-anchor="middle" font-size="8">video + audio</text>
 
-  <path class="ill-accent" d="M280 92h32" stroke-width="1.5" />
-  <path class="ill-accent-fill" d="m306 87 6 5-6 5z" />
-  <rect class="ill-out" x="312" y="58" width="100" height="44" rx="6" />
-  <text class="ill-ink mono" x="362" y="79" text-anchor="middle" font-size="12">file.mp4</text>
-  <text class="ill-mute mono" x="362" y="93" text-anchor="middle" font-size="8">mp4 / mkv</text>
+  <path class="ill-accent" d="M280 97h32" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m306 92 6 5-6 5z" />
+  <rect class="ill-out" x="312" y="75" width="100" height="44" rx="6" />
+  <text class="ill-ink mono" x="362" y="96" text-anchor="middle" font-size="12">file.mp4</text>
+  <text class="ill-mute mono" x="362" y="110" text-anchor="middle" font-size="8">mp4 / mkv</text>
 
-  <path class="ill-dashed" d="M112 181h196" stroke-width="1.5" />
-  <path class="ill-accent-fill" d="m302 176 6 5-6 5z" />
-  <text class="ill-mute" x="200" y="174" text-anchor="middle" font-size="9">fallback</text>
+  <path class="ill-dashed" d="M112 181h100v-13h94" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m306 163 6 5-6 5z" />
+  <text class="ill-mute" x="250" y="161" text-anchor="middle" font-size="9">fallback</text>
   <rect class="ill-frame" x="312" y="146" width="100" height="44" rx="6" />
   <text class="ill-ink" x="362" y="166" text-anchor="middle" font-size="12">single file</text>
   <text class="ill-mute" x="362" y="180" text-anchor="middle" font-size="8">no merge</text>

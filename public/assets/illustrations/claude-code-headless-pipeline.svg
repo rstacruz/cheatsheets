@@ -31,14 +31,14 @@
   <path class="ill-accent" d="M264 98h18" stroke-width="1.5" />
   <path class="ill-accent-fill" d="m276 93 6 5-6 5z" />
 
-  <text class="ill-mute" x="351" y="36" text-anchor="middle" font-size="9">output-format</text>
-  <rect class="ill-frame" x="290" y="46" width="122" height="72" rx="8" />
-  <text class="ill-ink mono" x="351" y="72" text-anchor="middle" font-size="10">text</text>
-  <text class="ill-ink mono" x="351" y="88" text-anchor="middle" font-size="10">json</text>
-  <text class="ill-ink mono" x="351" y="104" text-anchor="middle" font-size="10">stream-json</text>
+  <text class="ill-mute" x="351" y="52" text-anchor="middle" font-size="9">output-format</text>
+  <rect class="ill-frame" x="290" y="62" width="122" height="72" rx="8" />
+  <text class="ill-ink mono" x="351" y="88" text-anchor="middle" font-size="10">text</text>
+  <text class="ill-ink mono" x="351" y="104" text-anchor="middle" font-size="10">json</text>
+  <text class="ill-ink mono" x="351" y="120" text-anchor="middle" font-size="10">stream-json</text>
 
-  <path class="ill-accent" d="M351 118v10" stroke-width="1.5" />
-  <path class="ill-accent-fill" d="m346 123 5 6 5-6z" />
-  <rect class="ill-frame" x="290" y="136" width="122" height="40" rx="8" />
-  <text class="ill-strong" x="351" y="160" text-anchor="middle" font-size="11">script / CI</text>
+  <path class="ill-accent" d="M351 134v10" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m346 144 5 6 5-6z" />
+  <rect class="ill-frame" x="290" y="150" width="122" height="40" rx="8" />
+  <text class="ill-strong" x="351" y="174" text-anchor="middle" font-size="11">script / CI</text>
 </svg>

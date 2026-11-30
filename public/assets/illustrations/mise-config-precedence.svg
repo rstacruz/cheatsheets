@@ -13,9 +13,9 @@
     .ill-mise .mono { font-family: var(--font-mono); }
   </style>
 
-  <text class="ill-accent-fill" x="330" y="14" font-size="9">nearest wins</text>
-  <path class="ill-accent" d="M330 26v142" stroke-width="2" />
-  <path class="ill-accent-fill" d="m324 162 6 6-6 6z" />
+  <text class="ill-accent-fill" x="330" y="14" text-anchor="middle" font-size="9">nearest wins</text>
+  <path class="ill-accent" d="M330 26v129" stroke-width="2" />
+  <path class="ill-accent-fill" d="m324 149 6 6-6 6z" />
 
   <rect class="ill-frame" x="8" y="20" width="300" height="26" rx="5" />
   <text class="ill-ink mono" x="18" y="37">/etc/mise/config.toml</text>

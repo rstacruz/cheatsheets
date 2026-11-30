@@ -30,8 +30,8 @@
   <!-- Merge into one start point -->
   <path class="ill-accent" d="M144 48h36v52" stroke-width="2" />
   <path class="ill-line" d="M144 100h36M144 152h36v-52" stroke-width="1.5" stroke-dasharray="4 4" />
-  <path class="ill-accent" d="M180 100h56" stroke-width="2" />
-  <path class="ill-accent-fill" d="m230 94 6 6-6 6z" />
+  <path class="ill-accent" d="M180 100h60" stroke-width="2" />
+  <path class="ill-accent-fill" d="m240 94 6 6-6 6z" />
   <text class="ill-mute" x="208" y="118" text-anchor="middle" font-size="9">start-from</text>
 
   <!-- The worktree that is created -->

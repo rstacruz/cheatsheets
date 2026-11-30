@@ -12,8 +12,8 @@ fragments:
   - "FastAPI()"
   - "@app.get("
   - "APIRouter("
-  - "Path(ge=1)"
-  - "Query(max_len"
+  - "item_id: int"
+  - "q: str | None"
   - "BaseModel"
   - "Field(gt=0)"
   - "Depends("
@@ -26,7 +26,7 @@ fragments:
   - "lifespan"
   - "TestClient"
   - "dependency_over"
-  - "websocket.accept"
+  - "app.mount("
   - "UploadFile"
 keywords: [FastAPI, Python, Pydantic, dependency injection, REST API]
 intro: |
@@ -223,7 +223,7 @@ Filters the output to declared fields and documents the schema.
 
 See: [Response model](https://fastapi.tiangolo.com/tutorial/response-model/)
 
-### Hide unset fields
+### Omit None fields
 ```python
 @app.get(
     "/out",
@@ -269,6 +269,7 @@ See: [Handling errors](https://fastapi.tiangolo.com/tutorial/handling-errors/)
 ### Validation errors
 ```python
 from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 @app.exception_handler(RequestValidationError)
 async def invalid(request, exc):

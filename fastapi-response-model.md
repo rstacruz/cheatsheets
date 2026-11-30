@@ -47,7 +47,7 @@ def read(item_id: int): ...
 ```
 <!-- {: data-highlight="response_model_exclude_none"} -->
 
-**Omits unset fields.** Fields whose value is `None` leave the response. See [Exclude unset fields](https://fastapi.tiangolo.com/tutorial/response-model/#use-the-response_model_exclude_unset-parameter).
+**Omits null fields.** Fields whose value is `None` leave the response. See [Response model](https://fastapi.tiangolo.com/tutorial/response-model/).
 
 ### Exclude a field
 <!-- {: .-snippet} -->

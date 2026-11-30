@@ -151,6 +151,8 @@ See: [Bigger applications](https://fastapi.tiangolo.com/tutorial/bigger-applicat
 
 ### JSON body
 ```python
+from pydantic import BaseModel
+
 class Item(BaseModel):
     name: str
     price: float
@@ -167,7 +169,7 @@ See: [Request body](https://fastapi.tiangolo.com/tutorial/body/)
 
 ### Field constraints
 ```python
-from pydantic import Field
+from pydantic import BaseModel, Field
 
 class Item(BaseModel):
     name: str = Field(min_length=1)
@@ -210,6 +212,8 @@ See: [Request files](https://fastapi.tiangolo.com/tutorial/request-files/)
 
 ### Response model
 ```python
+from pydantic import BaseModel
+
 class ItemOut(BaseModel):
     name: str
     note: str | None = None
@@ -260,7 +264,7 @@ def read(item_id: int):
         raise HTTPException(404, "Item not found")
     return {"item_id": item_id}
 ```
-<!-- {: data-highlight="HTTPException"} -->
+<!-- {: data-highlight="HTTPException("} -->
 
 The exception becomes a JSON response with a `detail` field.
 
@@ -369,7 +373,7 @@ app.add_middleware(
 ```
 <!-- {: data-highlight="add_middleware"} -->
 
-Browsers send a preflight request before cross-origin calls.
+Browsers preflight non-simple cross-origin requests before the real call.
 
 See: [CORS](https://fastapi.tiangolo.com/tutorial/cors/)
 
@@ -399,7 +403,7 @@ app.mount(
     name="static",
 )
 ```
-<!-- {: data-highlight="StaticFiles"} -->
+<!-- {: data-highlight="StaticFiles("} -->
 
 Mounted apps are left out of the OpenAPI schema.
 
@@ -408,7 +412,6 @@ See: [Static files](https://fastapi.tiangolo.com/tutorial/static-files/)
 ## Testing
 
 ### TestClient
-<!-- {: data-highlight="TestClient("} -->
 
 #### Send a request
 
@@ -418,6 +421,7 @@ from fastapi.testclient import TestClient
 with TestClient(app) as client:
     response = client.get("/")
 ```
+<!-- {: data-highlight="TestClient("} -->
 
 #### Inspect the response
 
@@ -445,4 +449,4 @@ app.dependency_overrides.clear()
 
 Swap external services without changing route code.
 
-See: [Override dependencies](https://fastapi.tiangolo.com/tutorial/testing/#overriding-dependencies)
+See: [Override dependencies](https://fastapi.tiangolo.com/advanced/testing-dependencies/)

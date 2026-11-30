@@ -6,7 +6,7 @@ logo: { set: simple-icons, name: fastapi }
 category: Python
 layout: snippet
 parent: /fastapi
-description: 'Use `Annotated[str | None, Query(max_length=10)]` to make a FastAPI query parameter optional and validate it.'
+description: 'Use `q: str | None = None` to make a FastAPI query parameter optional; add `Query(max_length=10)` to validate its length.'
 created_at: 2026-12-01
 updated: 2026-12-01
 last_verified_with: "FastAPI 0.165.0."
@@ -61,4 +61,4 @@ def search(
 ```
 <!-- {: data-highlight='alias="q"'} -->
 
-**Maps a different URL name.** The client sends `q`, the function receives `term`. See [Query parameter aliases](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#alias-parameter).
+**Maps a different URL name.** The client sends `q`, the function receives `term`. See [Query parameter aliases](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#alias-parameters).

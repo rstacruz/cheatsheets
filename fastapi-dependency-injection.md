@@ -63,4 +63,4 @@ app.dependency_overrides[get_db] = (
 ```
 <!-- {: data-highlight="dependency_overrides"} -->
 
-**Swaps the provider.** Overrides apply while set; clear them after each test. See [Override dependencies](https://fastapi.tiangolo.com/tutorial/testing/#overriding-dependencies).
+**Swaps the provider.** Overrides apply while set; clear them after each test. See [Override dependencies](https://fastapi.tiangolo.com/advanced/testing-dependencies/).

@@ -56,6 +56,6 @@ try:
 except WebSocketDisconnect:
     await websocket.close()
 ```
-<!-- {: data-highlight="WebSocketDisconnect"} -->
+<!-- {: data-highlight="websocket.close("} -->
 
 **Handles client disconnects.** The exception fires when the peer leaves. See [WebSockets](https://fastapi.tiangolo.com/advanced/websockets/).

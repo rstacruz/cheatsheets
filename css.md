@@ -1,7 +1,7 @@
 ---
 title: CSS
 seo_title: CSS cheatsheet — selectors, shorthand, properties
-description: "CSS selectors, combinators, pseudo-classes, fonts, backgrounds, and shorthand properties form the core of stylesheet rules."
+description: "CSS stylesheets use selectors, combinators, pseudo-classes, fonts, backgrounds, and shorthand properties."
 subtitle: Stylesheet language
 logo: { src: /assets/logos/css.svg, mono: true }
 category: CSS

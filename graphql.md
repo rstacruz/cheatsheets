@@ -1,7 +1,7 @@
 ---
 title: GraphQL
 seo_title: GraphQL cheatsheet — queries, mutations, schema
-description: "GraphQL queries fetch nested fields and aliases, mutations change data, and schemas define types over HTTP GET and POST requests."
+description: "GraphQL queries fetch nested fields and aliases, mutations change data, and schemas define types; requests use HTTP GET or POST."
 subtitle: API query language
 logo: { src: /assets/logos/graphql.svg }
 created_at: 2016-12-28

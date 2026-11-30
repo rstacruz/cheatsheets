@@ -1,7 +1,7 @@
 ---
 title: Ansible examples
 seo_title: Ansible examples cheatsheet — playbooks, roles
-description: "Ansible examples include sample playbooks and roles that install Ruby, PostgreSQL, and GitLab on managed hosts."
+description: "Ansible examples include playbooks and roles that install Ruby, PostgreSQL, and GitLab on managed hosts."
 subtitle: Sample playbooks and roles
 logo: { set: icon-park-outline, name: file-code-one }
 category: Ansible

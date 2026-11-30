@@ -24,7 +24,12 @@ const styles = {
 ---
 
 <a href={`/${page.slug}`} data-slug={page.slug} class={styles.link}>
-  <Logo logo={page.frontmatter.logo} size={20} class="self-center" />
+  <Logo
+    logo={page.frontmatter.logo}
+    size={20}
+    class="self-center"
+    alt={page.frontmatter.title ?? page.slug}
+  />
   <span class={styles.title}>
     {page.frontmatter.link_title ?? page.frontmatter.title ?? page.slug}
   </span>

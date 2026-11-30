@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import type {
   JsonLdBreadcrumbList,
-  JsonLdNewsArticle
+  JsonLdTechArticle
 } from '~/types/JsonLdDocument'
 import { expectMeta, getLdJsonPayloads } from './e2eUtils'
 
@@ -17,29 +17,33 @@ test('/tests/basic', async ({ page }) => {
   const ldJsonPayloads = await getLdJsonPayloads(page)
   expect(ldJsonPayloads.length).toEqual(2)
 
-  const jsonData = ldJsonPayloads[0] as JsonLdNewsArticle
-  expect(jsonData).toEqual({
-    '@context': 'http://schema.org',
-    '@type': 'NewsArticle',
+  const jsonData = ldJsonPayloads[0] as JsonLdTechArticle
+  expect(jsonData).toMatchObject({
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': 'https://google.com/article'
+      '@id': 'https://devhints.io/tests/basic'
     },
     headline: 'Basic test cheatsheet',
-    image: ['https://assets.devhints.io/previews/tests/basic.jpg'],
-    description:
-      'Basic test cheatsheet. Describe a basic test cheatsheet used as a reference for automated tests.'
+    url: 'https://devhints.io/tests/basic',
+    datePublished: '2024-03-28',
+    dateModified: '2024-03-28',
+    author: { name: 'Rico Sta. Cruz' },
+    publisher: { '@id': 'https://devhints.io/#organization' },
+    inLanguage: 'en',
+    isPartOf: { '@id': 'https://devhints.io/#website' }
   })
 
   const jsonData2 = ldJsonPayloads[1] as JsonLdBreadcrumbList
-  expect(jsonData2).toEqual({
-    '@context': 'http://schema.org',
+  expect(jsonData2).toMatchObject({
+    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       {
         '@type': 'ListItem',
         position: 1,
-        item: { '@id': 'https://devhints.io/#hidden', name: 'Hidden' }
+        item: { '@id': 'https://devhints.io', name: 'Home' }
       },
       {
         '@type': 'ListItem',

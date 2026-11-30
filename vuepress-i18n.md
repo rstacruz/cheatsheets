@@ -5,6 +5,7 @@ subtitle: Locales and language menus
 logo: { src: /assets/logos/vue.svg }
 category: JavaScript libraries
 layout: snippet
+description: "Add a `zh/` folder with translated pages so `docs/zh/README.md` serves at `/zh/` as a second language."
 last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.142."
 created_at: 2026-11-27
 updated: 2026-11-28

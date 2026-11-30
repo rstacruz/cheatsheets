@@ -1,0 +1,11 @@
+---
+import { serializeJsonLd } from '~/lib/seo/jsonLd'
+import type { JsonLdDocument } from '~/types/JsonLdDocument'
+
+export type Props = { schemas: JsonLdDocument[] }
+const { schemas } = Astro.props
+---
+
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
+))}

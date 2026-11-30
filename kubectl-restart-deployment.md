@@ -5,6 +5,7 @@ subtitle: Restart pods without a rebuild
 logo: { src: /assets/logos/kubernetes.svg }
 category: Containers
 layout: snippet
+description: "Run `kubectl rollout restart deploy/web` to roll the deployment's pods gradually without editing a manifest."
 last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
 created_at: 2026-11-27
 updated: 2026-11-28

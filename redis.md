@@ -585,25 +585,6 @@ The named volume keeps AOF files when the container is replaced.
 
 See: [Redis persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
 
-### Connect to the container
-
-#### Interactive shell
-
-```bash
-docker exec -it redis redis-cli
-```
-
-#### One-shot command
-
-```bash
-docker exec redis redis-cli PING
-# PONG
-```
-<!-- {: data-highlight="docker exec"} -->
-Runs `redis-cli` inside the container, interactively or for one command.
-
-See: [docker exec](https://docs.docker.com/reference/cli/docker/container/exec/)
-
 ### Docker Compose
 
 ```yaml

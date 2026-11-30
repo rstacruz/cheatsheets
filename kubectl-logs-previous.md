@@ -5,6 +5,7 @@ subtitle: Logs from a crashed container
 logo: { src: /assets/logos/kubernetes.svg }
 category: Containers
 layout: snippet
+description: "Run `kubectl logs --previous web-0` to read a crashed container's last logs before the restart cleared the current ones."
 last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
 created_at: 2026-11-27
 updated: 2026-11-28

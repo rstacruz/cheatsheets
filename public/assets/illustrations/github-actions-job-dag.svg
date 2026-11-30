@@ -1,0 +1,37 @@
+<svg class="ill-gha" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-gha .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-gha .ill-needs { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-gha .ill-ink { fill: var(--foreground); }
+    .ill-gha .ill-mute { fill: var(--muted-foreground); }
+    .ill-gha .ill-strong { fill: var(--heading); }
+    .ill-gha .ill-line { stroke: var(--border-strong); fill: none; }
+    .ill-gha .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-gha .ill-accent-fill { fill: var(--primary); }
+    .ill-gha text {
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .ill-gha .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Jobs without needs start together -->
+  <path class="ill-line" d="M160 18h160M160 18v10M320 18v10" stroke-width="1.5" />
+  <text class="ill-mute" x="240" y="12" text-anchor="middle" font-size="9">parallel</text>
+
+  <rect class="ill-frame" x="100" y="28" width="120" height="46" rx="8" />
+  <text class="ill-strong mono" x="160" y="56" text-anchor="middle" font-size="12">build</text>
+
+  <rect class="ill-frame" x="260" y="28" width="120" height="46" rx="8" />
+  <text class="ill-strong mono" x="320" y="52" text-anchor="middle" font-size="12">lint</text>
+  <text class="ill-mute" x="320" y="66" text-anchor="middle" font-size="8">no needs</text>
+
+  <!-- The dependent job waits -->
+  <path class="ill-accent" d="M160 74v56" stroke-width="2" />
+  <path class="ill-accent-fill" d="m154 130 6 6 6-6z" />
+  <text class="ill-mute" x="170" y="108" font-size="9">after success</text>
+
+  <rect class="ill-needs" x="100" y="136" width="120" height="46" rx="8" />
+  <text class="ill-strong mono" x="160" y="160" text-anchor="middle" font-size="12">deploy</text>
+  <text class="ill-mute mono" x="160" y="174" text-anchor="middle" font-size="8">needs: build</text>
+</svg>

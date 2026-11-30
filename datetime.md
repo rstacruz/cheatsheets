@@ -85,7 +85,6 @@ See: [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html)
 ### RFC 3339
 
 ```
-2013-06-05T23:05:00Z
 2013-06-05T23:05:00.123+02:00
 2013-06-05 23:05:00Z        # Space instead of T
 ```

@@ -5,6 +5,7 @@ subtitle: Run Codex from scripts
 logo: { src: /assets/logos/codex-v2.svg, mono: true }
 category: Agents
 layout: snippet
+description: "Run `codex exec` with a prompt to print the final agent message to stdout in one non-interactive pass."
 last_verified_with: "codex-cli 0.171.0."
 created_at: 2026-11-23
 updated: 2026-11-23

@@ -48,13 +48,32 @@
       list-style-type: none;
     }
 
+    & > ol {
+      counter-reset: ordered-list;
+      margin: 0;
+      padding: 0;
+      list-style-type: none;
+    }
+
     & > ul > li {
       padding: 8px;
       padding-left: 36px;
       position: relative;
     }
 
+    & > ol > li {
+      padding: 8px;
+      padding-left: 36px;
+      position: relative;
+      counter-increment: ordered-list;
+    }
+
     & > ul > li > p {
+      margin: 0;
+      padding: 0;
+    }
+
+    & > ol > li > p {
       margin: 0;
       padding: 0;
     }
@@ -71,7 +90,25 @@
       top: 18px;
     }
 
+    & > ol > li::before {
+      content: counter(ordered-list, decimal-leading-zero);
+      position: absolute;
+      left: 8px;
+      top: 11px;
+      width: 22px;
+      color: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.6;
+      text-align: left;
+    }
+
     & > ul > li + li {
+      border-top: solid 1px var(--border);
+    }
+
+    & > ol > li + li {
       border-top: solid 1px var(--border);
     }
 

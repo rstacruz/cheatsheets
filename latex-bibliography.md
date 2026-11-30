@@ -4,6 +4,7 @@ link_title: LaTeX bibliography
 subtitle: biblatex, Biber, and citations
 category: Markup
 layout: snippet
+description: "Configure `biblatex` with the `biber` backend and list `refs.bib` as the resource to enable citations."
 created_at: 2026-11-29
 updated: 2026-11-29
 links:

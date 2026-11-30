@@ -1,59 +1,89 @@
-import type { JsonLdDocument } from '~/types/JsonLdDocument'
-import { site } from '../../config'
+import type {
+  JsonLdBreadcrumbList,
+  JsonLdDocument,
+  JsonLdOrganization,
+  JsonLdTechArticle
+} from '~/types/JsonLdDocument'
+import { github, site } from '../../config'
+import type { SheetPage } from '../page'
 import { getDescription, getPageImage, getPageTitle, getPageURL } from './seo'
 
-export function getJSONLDsForPage(page: {
-  // TODO: rename getJsonLdSchemasForPage
-  slug: string
-  frontmatter: {
-    title?: string
-    seo_title?: string
-    layout?: string
-    description?: string
-    category?: string
+const websiteId = `${site.url}/#website`
+const organizationId = `${site.url}/#organization`
+
+function getOrganization(): JsonLdOrganization {
+  return {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: site.name,
+    url: site.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.url}/assets/favicon.png`,
+      width: 256,
+      height: 256
+    },
+    sameAs: [github.repositoryUrl]
   }
-}): Array<JsonLdDocument> {
+}
+
+export function getJSONLDsForPage(
+  page: Pick<SheetPage, 'slug' | 'frontmatter'>
+): [JsonLdTechArticle, JsonLdBreadcrumbList] {
   const description = getDescription(page)
   const image = getPageImage(page)
   const url = getPageURL(page)
-  const category = page.frontmatter.category ?? 'Others'
-  const categoryAnchor = category.toLowerCase().replace(/ /g, '-')
   const headline = getPageTitle(page)
+  const { created_at, updated, last_verified_at, category } = page.frontmatter
 
-  const newsArticle: JsonLdDocument = {
-    '@context': 'http://schema.org',
-    '@type': 'NewsArticle',
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': 'https://google.com/article'
-    },
+  const article: JsonLdTechArticle = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     headline,
+    description,
     image: [image],
-    description: description
+    url,
+    datePublished: created_at.toISOString().slice(0, 10),
+    dateModified: (updated ?? last_verified_at ?? created_at)
+      .toISOString()
+      .slice(0, 10),
+    author: {
+      '@type': 'Person',
+      name: site.author.name,
+      url: site.author.url
+    },
+    publisher: getOrganization(),
+    inLanguage: 'en',
+    ...(category ? { articleSection: category } : {}),
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: site.name,
+      url: site.url
+    }
   }
 
-  const breadcrumb: JsonLdDocument = {
-    '@context': 'http://schema.org',
+  const breadcrumb: JsonLdBreadcrumbList = {
+    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       {
         '@type': 'ListItem',
         position: 1,
-        item: {
-          '@id': `${site.url}/#${categoryAnchor}`,
-          name: category
-        }
+        item: { '@id': site.url, name: 'Home' }
       },
       {
         '@type': 'ListItem',
         position: 2,
-        item: {
-          '@id': url,
-          name: headline
-        }
+        item: { '@id': url, name: headline }
       }
     ]
   }
 
-  return [newsArticle, breadcrumb]
+  return [article, breadcrumb]
+}
+
+export function serializeJsonLd(value: JsonLdDocument) {
+  return JSON.stringify(value).replace(/</g, '\\u003c')
 }

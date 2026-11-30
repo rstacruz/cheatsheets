@@ -4,6 +4,7 @@ link_title: LaTeX custom command
 subtitle: Macros with arguments
 category: Markup
 layout: snippet
+description: "Use `newcommand` with `amssymb` to define a shortcut for blackboard-bold real numbers."
 created_at: 2026-11-29
 updated: 2026-11-29
 links:

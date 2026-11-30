@@ -5,6 +5,7 @@ subtitle: Recurring runs in a timezone
 logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents
 layout: snippet
+description: "Set `schedule.tick` with `recurrence` and `timezone` to run a Hub agent on a weekday schedule in local wall-clock time."
 last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
 created_at: 2026-11-28
 updated: 2026-11-28

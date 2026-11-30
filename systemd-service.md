@@ -5,6 +5,7 @@ subtitle: Run a program at boot
 logo: { set: icon-park-outline, name: file-code }
 category: Linux
 layout: snippet
+description: "Create a unit in `/etc/systemd/system/hello.service` with `ExecStart` and `Restart=on-failure` to run a program at boot."
 tier: t3
 last_verified_with: "systemd 262."
 created_at: 2026-11-28

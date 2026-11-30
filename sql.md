@@ -220,9 +220,8 @@ See: [PostgreSQL DELETE](https://www.postgresql.org/docs/current/sql-delete.html
 
 ```sql
 BEGIN;
-UPDATE accounts
-SET balance = balance + 10
-WHERE id = 1;
+INSERT INTO accounts (id, balance)
+VALUES (1, 10);
 COMMIT;
 ```
 <!-- {: data-highlight="BEGIN"} -->

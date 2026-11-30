@@ -5,6 +5,7 @@ subtitle: Transform values in templates
 logo: { set: icon-park-outline, name: filter }
 category: Python
 layout: snippet
+description: "Chain filters with pipes so `trim` strips whitespace before `title` capitalizes the value; chained filters run left to right in a Jinja expression."
 last_verified_with: "Jinja 3.1.6."
 created_at: 2026-11-28
 updated: 2026-11-28

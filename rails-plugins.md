@@ -1,5 +1,9 @@
 ---
 title: Rails plugins
+seo_title: Rails plugins cheatsheet — generators, initializers, routes
+description: >-
+  Rails plugin and engine authoring: plugin generation, initializers, custom routes,
+  generators, NamedBase, and acts_as mixins.
 subtitle: Engine plugin authoring
 logo: { set: icon-park-outline, name: components }
 category: Rails

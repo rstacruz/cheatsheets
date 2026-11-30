@@ -1,5 +1,9 @@
 ---
 title: Rails models
+seo_title: Rails models cheatsheet — queries, persistence, associations
+description: >-
+  ActiveRecord model reference: query and finder methods, persistence, dirty tracking,
+  validations, calculations, and associations.
 subtitle: ActiveRecord model reference
 logo: { set: icon-park-outline, name: data }
 category: Rails

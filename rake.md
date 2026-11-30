@@ -1,5 +1,9 @@
 ---
 title: Rake
+seo_title: Rake cheatsheet — tasks, syntax, arguments
+description: >-
+  Rake task runner: basic task syntax, defining tasks, invoking tasks from the CLI, and
+  passing arguments to tasks.
 subtitle: Ruby build task runner
 logo: { set: icon-park-outline, name: hammer-and-anvil }
 category: Ruby

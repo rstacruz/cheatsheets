@@ -1,5 +1,9 @@
 ---
 title: Vim Easyalign
+seo_title: Vim Easyalign cheatsheet — delimiters, regex, options
+description: >-
+  vim-easy-align aligns text in Vim by delimiters or regular expressions, with command
+  mode, interactive mode, and alignment options.
 subtitle: Interactive alignment plugin
 logo: { set: icon-park-outline, name: align-horizontally }
 html_class: key-codes

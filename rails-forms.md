@@ -1,5 +1,9 @@
 ---
 title: Rails form helpers
+seo_title: Rails form helpers cheatsheet — fields, selects, options
+description: >-
+  Rails form builder helpers for form_with, text fields, checkboxes, radio buttons,
+  labels, hidden fields, and select dropdowns.
 subtitle: Form builder field reference
 logo: { set: icon-park-outline, name: form }
 category: Rails

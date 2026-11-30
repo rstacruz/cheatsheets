@@ -1,5 +1,9 @@
 ---
 title: Spreadsheet functions
+seo_title: Spreadsheet functions cheatsheet — IF, VLOOKUP, math
+description: >-
+  Spreadsheet formulas for Calc and Google Sheets: logic and comparisons, IF, math and
+  trigonometry, rounding, summing, VLOOKUP, and date conversion.
 category: Others
 subtitle: Spreadsheet formula reference
 logo: { set: icon-park-outline, name: table }

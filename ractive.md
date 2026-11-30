@@ -1,5 +1,9 @@
 ---
 title: Ractive.js
+seo_title: Ractive.js cheatsheet — components, events, templates
+description: >-
+  Ractive.js template-driven UI: initialization options, instance methods, updating
+  values, components, partials, events, and lifecycle hooks.
 subtitle: Template-driven UI library
 logo: { src: /assets/logos/ractive.svg }
 category: JavaScript libraries

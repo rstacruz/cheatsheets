@@ -1,5 +1,9 @@
 ---
 title: Stylus
+seo_title: Stylus cheatsheet — mixins, variables, functions
+description: >-
+  Stylus CSS preprocessor syntax: indentation, variables, mixins with and without
+  arguments, block mixins, rest params, and function definitions.
 subtitle: Indentation-based CSS preprocessor
 logo: { src: /assets/logos/stylus.svg, mono: true }
 category: CSS

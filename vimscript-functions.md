@@ -1,5 +1,9 @@
 ---
 title: Vimscript functions
+seo_title: Vimscript functions cheatsheet — lists, buffers, strings
+description: >-
+  Built-in Vimscript functions for dictionaries and lists, buffers, marks and cursor
+  positions, file paths, strings, registers, and syntax.
 subtitle: Built-in function reference
 logo: { set: icon-park-outline, name: code-brackets }
 category: Vim

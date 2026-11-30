@@ -1,5 +1,9 @@
 ---
 title: Sublime Text
+seo_title: Sublime Text cheatsheet — shortcuts, selection, folding
+description: >-
+  Sublime Text editor shortcuts for editing, selecting and expanding selections, code
+  folding, finding and opening files, goto, and command-line use.
 subtitle: Text editor shortcuts
 logo: { src: /assets/logos/sublimetext.svg }
 category: Apps

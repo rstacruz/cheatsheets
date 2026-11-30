@@ -1,5 +1,9 @@
 ---
 title: Vagrantfile
+seo_title: Vagrantfile cheatsheet — boxes, networking, provisioning
+description: >-
+  Vagrantfile configuration for development boxes: networking, SSH and synced folders,
+  providers, Puppet provisioning, and Chef solo or server.
 subtitle: Vagrant configuration file
 logo: { src: /assets/logos/vagrant.svg }
 category: Devops

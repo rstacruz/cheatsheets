@@ -1,5 +1,9 @@
 ---
 title: StimulusReflex
+seo_title: StimulusReflex cheatsheet — morphs, callbacks, forms
+description: >-
+  StimulusReflex updates Rails pages over WebSockets with reflexes declared in data
+  attributes or controllers, DOM morphs, callbacks, and forms.
 subtitle: Rails reactive page updates
 logo: { src: /assets/logos/stimulus-reflex.svg }
 category: Ruby

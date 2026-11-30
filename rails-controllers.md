@@ -1,5 +1,9 @@
 ---
 title: Rails controllers
+seo_title: Rails controllers cheatsheet — filters, auth, redirects
+description: >-
+  Rails controller methods for requests and responses: filters, authentication, session
+  and flash, formats, redirects, and rendering.
 subtitle: Request handling classes
 logo: { set: icon-park-outline, name: control }
 category: Rails

@@ -1,5 +1,9 @@
 ---
 title: Yarn
+seo_title: Yarn cheatsheet — install, workspaces, commands
+description: >-
+  Yarn commands for installing and pinning Yarn, migrating from version 1, upgrades,
+  workspaces, running scripts, and npm equivalents.
 subtitle: JavaScript package manager
 logo: { src: /assets/logos/yarn.svg }
 category: Package managers

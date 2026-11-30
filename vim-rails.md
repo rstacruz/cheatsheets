@@ -1,5 +1,9 @@
 ---
 title: Vim-rails
+seo_title: Vim-rails cheatsheet — alternate files, navigation
+description: >-
+  vim-rails commands jump between alternate Rails files: abbreviations, prefixes,
+  models, controllers, view helpers, extraction, and app or db files.
 subtitle: Rails navigation plugin
 logo: { set: icon-park-outline, name: train }
 category: Vim

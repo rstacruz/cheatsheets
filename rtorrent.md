@@ -1,5 +1,9 @@
 ---
 title: rTorrent
+seo_title: rTorrent cheatsheet — shortcuts, views, throttling
+description: >-
+  rTorrent terminal client keyboard shortcuts for global commands, the main and download
+  views, file lists, and throttling controls.
 subtitle: Terminal BitTorrent client
 logo: { set: icon-park-outline, name: download }
 category: Networking

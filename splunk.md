@@ -1,5 +1,9 @@
 ---
 title: Splunk
+seo_title: Splunk cheatsheet — SPL searches, stats, filters
+description: >-
+  Splunk SPL search reference: basic searches, time ranges, subsearches, filtering,
+  fields and tables, sorting, deduplication, and stats reporting.
 subtitle: Machine data search platform
 logo: { src: /assets/logos/splunk.svg, mono: true }
 category: Devops

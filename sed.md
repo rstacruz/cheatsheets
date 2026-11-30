@@ -1,5 +1,9 @@
 ---
 title: sed
+seo_title: sed cheatsheet — replacements, ranges, printing
+description: >-
+  sed stream editing with substitutions, line ranges, selective printing, append,
+  insert, delete operations, and in-place file edits.
 subtitle: Stream text editor
 logo: { set: icon-park-outline, name: edit }
 category: CLI

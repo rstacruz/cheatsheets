@@ -1,5 +1,9 @@
 ---
 title: Routes
+seo_title: Rails routes cheatsheet — resources, match, scopes
+description: >-
+  Rails routing draws URLs to controller actions with resources, resource, match,
+  redirects, constraints, scopes, and rack middleware.
 subtitle: URL routing reference
 logo: { set: icon-park-outline, name: router }
 category: Rails

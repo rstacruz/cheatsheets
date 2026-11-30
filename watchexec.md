@@ -1,5 +1,9 @@
 ---
 title: Watchexec
+seo_title: Watchexec cheatsheet — file watching, filters, globs
+description: >-
+  Watchexec runs commands when files change: watching paths and extensions, include and
+  ignore globs, debounce and polling, and filter diagnostics.
 subtitle: Runs commands when files change
 logo: { src: /assets/logos/watchexec.svg, mono: true }
 category: CLI

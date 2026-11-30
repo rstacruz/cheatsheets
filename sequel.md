@@ -1,5 +1,9 @@
 ---
 title: Sequel
+seo_title: Sequel cheatsheet — datasets, queries, filters
+description: >-
+  Sequel database toolkit for Ruby: opening databases, logging SQL, building chainable
+  datasets, inserting and retrieving rows, filtering, and ordering.
 subtitle: Ruby database toolkit
 logo: { set: icon-park-outline, name: data-server }
 category: Ruby libraries

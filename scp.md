@@ -1,5 +1,9 @@
 ---
 title: scp
+seo_title: scp cheatsheet — uploads, downloads, options
+description: >-
+  scp copies files over SSH: single-file uploads and downloads, recursive copies,
+  connection options, and default or legacy transfer protocols.
 subtitle: Secure file copy
 logo: { set: icon-park-outline, name: copy }
 category: Networking

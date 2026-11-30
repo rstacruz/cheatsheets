@@ -1,5 +1,9 @@
 ---
 title: RSpec
+seo_title: RSpec cheatsheet — describe blocks, expectations, hooks
+description: >-
+  RSpec test structure with describe blocks, before and after hooks, subjects,
+  expectations, compound matchers, and control flow.
 subtitle: Ruby testing library
 logo: { set: icon-park-outline, name: experiment }
 category: Ruby

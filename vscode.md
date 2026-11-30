@@ -1,5 +1,9 @@
 ---
 title: Visual Studio Code
+seo_title: Visual Studio Code cheatsheet — shortcuts, search, editing
+description: >-
+  Visual Studio Code macOS keyboard shortcuts for the command palette, file editing,
+  multi-cursor, search across files, views, and code navigation.
 subtitle: Extensible code editor
 logo: { src: /assets/logos/vscode.svg }
 category: Apps

@@ -1,5 +1,9 @@
 ---
 title: Vim digraphs
+seo_title: Vim digraphs cheatsheet — typing, symbols, Greek
+description: >-
+  Vim digraphs type characters outside the keyboard with Ctrl-K sequences: listing
+  digraphs, math symbols, Greek letters, arrows, and triangles.
 subtitle: Special character input reference
 logo: { set: icon-park-outline, name: text-style }
 category: Vim

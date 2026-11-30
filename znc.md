@@ -1,5 +1,9 @@
 ---
 title: ZNC bouncer
+seo_title: ZNC bouncer cheatsheet — commands, start, away
+description: >-
+  ZNC IRC bouncer commands for starting a session, setting away status, watching
+  connections, and controlling the bouncer.
 category: Networking
 subtitle: IRC bouncer
 logo: { set: icon-park-outline, name: connection }

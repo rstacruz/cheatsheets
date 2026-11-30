@@ -1,5 +1,9 @@
 ---
 title: Rails
+seo_title: Rails cheatsheet — helpers, controllers, rendering
+description: >-
+  Rails controller and view reference: helpers, asset tags, forms, layouts, before
+  actions, sessions, formats, redirects, and rendering.
 subtitle: Web framework for Ruby
 logo: { src: /assets/logos/rails.svg }
 category: Rails

@@ -1,5 +1,9 @@
 ---
 title: Tomdoc
+seo_title: Tomdoc cheatsheet — tags, methods, signatures
+description: >-
+  TomDoc Ruby documentation format: method sections, tags, option descriptions, yields,
+  signatures, and comment basics.
 subtitle: Ruby documentation format
 logo: { set: icon-park-outline, name: comments }
 category: Markup

@@ -1,5 +1,9 @@
 ---
 title: Rails i18n
+seo_title: Rails i18n cheatsheet — translations, plural, dates
+description: >-
+  Rails I18n translations with interpolation, lazy lookup, plural rules, localized dates
+  and times, ActiveRecord names, and error messages.
 subtitle: Translation and localization
 logo: { set: icon-park-outline, name: translate }
 category: Rails

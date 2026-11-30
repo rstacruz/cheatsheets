@@ -1,5 +1,9 @@
 ---
 title: Tig
+seo_title: Tig cheatsheet — shortcuts, views, navigation
+description: >-
+  Tig terminal Git browser: invocation, keyboard shortcuts, switching between main,
+  status, stage, diff and stash views, cursor navigation, and toggles.
 subtitle: Terminal Git repository browser
 logo: { set: icon-park-outline, name: view-list }
 category: Git

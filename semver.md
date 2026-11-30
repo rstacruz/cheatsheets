@@ -1,5 +1,9 @@
 ---
 title: Semver
+seo_title: Semver cheatsheet — ranges, prereleases, versions
+description: >-
+  Semantic versioning rules and node-semver range syntax: exact versions, tilde and
+  caret ranges, hyphen ranges, combining ranges, and prereleases.
 category: Others
 subtitle: Version numbering convention
 logo: { set: icon-park-outline, name: tag }

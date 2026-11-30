@@ -1,5 +1,9 @@
 ---
 title: Webpack
+seo_title: Webpack cheatsheet — config, loaders, plugins
+description: >-
+  Webpack 5 bundling reference: install and CLI, config anatomy, entry and output,
+  modes, plugins, loaders, Babel, CSS, PostCSS, and asset modules.
 subtitle: Asset and module bundler
 logo: { src: /assets/logos/webpack.svg }
 category: Build tools

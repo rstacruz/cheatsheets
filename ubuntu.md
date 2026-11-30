@@ -1,5 +1,9 @@
 ---
 title: Ubuntu
+seo_title: Ubuntu cheatsheet — apt packages, services, admin
+description: >-
+  Ubuntu system administration commands for apt and aptitude package management, apt
+  archive paths, and listing running services.
 subtitle: Linux distribution
 logo: { src: /assets/logos/ubuntu.svg }
 category: Linux

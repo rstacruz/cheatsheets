@@ -1,5 +1,9 @@
 ---
 title: Travis.yml
+seo_title: Travis.yml cheatsheet — config, lifecycle, branches
+description: >-
+  Travis CI YAML build configuration for Node.js and Ruby: build lifecycle, branches,
+  environment variables, custom test commands, and apt packages.
 subtitle: Travis CI YAML configuration
 logo: { src: /assets/logos/travisci.svg }
 category: Devops

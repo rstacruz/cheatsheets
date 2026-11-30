@@ -1,5 +1,9 @@
 ---
 title: Rails migrations
+seo_title: Rails migrations cheatsheet — tables, columns, indices
+description: >-
+  Rails migrations for creating tables, adding and removing columns, defining
+  associations and indices, and running schema changes.
 subtitle: Database schema migrations
 logo: { set: icon-park-outline, name: update-rotation }
 category: Rails

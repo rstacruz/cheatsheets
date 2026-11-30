@@ -1,5 +1,9 @@
 ---
 title: RDoc
+seo_title: RDoc cheatsheet — markup, directives, comments
+description: >-
+  RDoc documentation markup for Ruby: inline formatting, headings, lists, links,
+  directives, calling sequences, and section structure.
 subtitle: Ruby documentation markup
 logo: { set: icon-park-outline, name: book }
 category: Markup

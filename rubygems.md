@@ -1,5 +1,9 @@
 ---
 title: Rubygems
+seo_title: Rubygems cheatsheet — build, query, publish
+description: >-
+  RubyGems CLI commands to build and publish gems, query remote and local gems, open a
+  gem, and change into a gem directory.
 subtitle: Ruby gem package manager
 logo: { set: icon-park-outline, name: mail-package }
 category: Ruby

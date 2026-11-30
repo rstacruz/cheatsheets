@@ -1,5 +1,9 @@
 ---
 title: Universal JS module loader
+seo_title: UMD cheatsheet — patterns, dependencies, AMD
+description: >-
+  UMD JavaScript module templates for browser globals, CommonJS, and AMD: patterns with
+  and without dependencies, and circular reference support.
 subtitle: Universal module definition pattern
 logo: { set: icon-park-outline, name: puzzle }
 category: Build tools

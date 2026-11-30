@@ -774,6 +774,25 @@ intro: |
   React is a JavaScript library for building web user interfaces.
 ````
 
+### frontmatter/seo-fields
+
+🤖 Check: `frontmatter/seo-fields`.
+
+Give listed t1 and t2 sheets explicit `seo_title` and `description`. Snippets keep their `title` and need no `seo_title`. Every present field must be unique across listed sheets.
+
+- `seo_title`: `<Name> cheatsheet — <token>, <token>, <token>`, with the word `cheatsheet` and a ` — ` separator. Keep it under 60 characters; t1 keeps 49 so the ` (Nov 2026)` suffix fits.
+- `description`: 80–155 characters, one or two complete sentences ending in `.`, opening with the subject rather than `How to`, `Learn`, `This`, `A guide`, or an article. Backticked tokens are complete expressions; see [frontmatter/seo-descriptions](#frontmatterseo-descriptions) for the generated fallback.
+- Ground tokens in the sheet's headings or its top GSC queries; `pnpm sheets:seo --tier t1,t2` lists the gaps.
+- Leave `updated`, `last_verified_at` and `last_verified_with` unchanged.
+
+```yaml
+title: Bash scripting
+seo_title: Bash scripting cheatsheet — syntax, commands, examples
+description: >-
+  Bash syntax: variables, loops, conditionals, functions, arrays and
+  one-liners, with copy-paste examples.
+```
+
 ### cards/h4-subheadings
 
 Use H4s to split an H3 into labelled segments: concept variants, topics, or reference groups. Keep labels short and use 2–4 segments.

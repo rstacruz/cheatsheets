@@ -1,5 +1,7 @@
 ---
 title: Claude Code commands
+seo_title: "Claude Code cheatsheet — commands, review"
+description: "Claude Code slash commands: conversation, review, background work, settings, skills, and project integrations."
 subtitle: Slash command reference
 logo: { src: /assets/logos/claude.svg }
 category: Agents

@@ -1,5 +1,7 @@
 ---
 title: Vitest
+seo_title: "Vitest cheatsheet — commands, mocks, snapshots"
+description: "Vitest commands and APIs: run tests, write assertions, mock modules, use snapshots, and configure coverage and projects."
 subtitle: Vite-powered test runner
 logo: { src: /assets/logos/vitest.svg }
 category: JavaScript testing

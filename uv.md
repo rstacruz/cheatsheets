@@ -1,5 +1,7 @@
 ---
 title: uv
+seo_title: "uv cheatsheet — commands, lockfiles, tools"
+description: "uv commands: create projects, add dependencies, pin Python versions, lock and sync environments, run tools, and publish."
 subtitle: Python package and project manager
 logo: { src: /assets/logos/uv.svg }
 category: Package managers

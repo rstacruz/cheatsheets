@@ -1,5 +1,7 @@
 ---
 title: Herdr agents
+seo_title: "Herdr agents cheatsheet — states, wait, inspect"
+description: "Herdr agent commands: start agents, prompt and wait, read idle and blocked states, inspect output, and configure integrations."
 subtitle: Coding agent state detection
 logo: { src: /assets/logos/herdr.svg, mono: true }
 category: Agent IDEs

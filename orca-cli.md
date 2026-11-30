@@ -1,6 +1,6 @@
 ---
 title: Orca CLI
-seo_title: Orca CLI cheatsheet — worktrees, agents, automations
+seo_title: "Orca CLI cheatsheet — worktrees, agents"
 description: "Orca CLI commands: worktrees, agent sessions, terminals, automations, and flags."
 subtitle: Agent IDE command line
 logo: { set: icon-park-outline, name: code-brackets }

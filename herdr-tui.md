@@ -1,5 +1,7 @@
 ---
 title: Herdr TUI
+seo_title: "Herdr TUI cheatsheet — workspaces, panes, keys"
+description: "Herdr TUI commands: manage workspaces, tabs, panes, and agent sessions, plus keyboard shortcuts, config, and server controls."
 subtitle: Terminal workspace manager
 logo: { src: /assets/logos/herdr.svg, mono: true }
 category: Agent IDEs

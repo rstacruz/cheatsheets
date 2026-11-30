@@ -1,5 +1,7 @@
 ---
 title: Claude Code hooks
+seo_title: "Claude Code hooks cheatsheet — events, matchers"
+description: "Claude Code hooks: lifecycle events, matchers, handler types, settings.json locations, decisions, and JSON output."
 subtitle: Lifecycle automation
 logo: { src: /assets/logos/claude.svg }
 category: Agents

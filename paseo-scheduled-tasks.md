@@ -5,6 +5,7 @@ subtitle: Run agents on a schedule
 logo: { set: icon-park-outline, name: schedule }
 category: Agents
 layout: snippet
+parent: /paseo-cli
 description: "Run `paseo schedule create --every 30m` with a prompt to schedule an agent task on a cron cadence in UTC."
 tier: t1
 last_verified_with: "Paseo 0.17.4."

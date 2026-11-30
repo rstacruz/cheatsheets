@@ -5,6 +5,7 @@ subtitle: Combine rows from two tables
 logo: { src: /assets/logos/sqlite.svg, mono: true }
 category: Databases
 layout: snippet
+parent: /sqlite
 description: "Use `LEFT JOIN` with `ON posts.user_id = users.id` to count posts per user while keeping users with none."
 tier: t3
 last_verified_with: "SQLite 3.54.0."

@@ -4,6 +4,7 @@ link_title: DNF install group
 subtitle: Install a package set
 category: Package managers
 layout: snippet
+parent: /dnf
 description: 'Run `dnf group install "Development Tools"` to install every package in the group.'
 created_at: 2026-11-29
 updated: 2026-11-29

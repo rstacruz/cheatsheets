@@ -5,6 +5,7 @@ subtitle: Match class tokens
 logo: { set: icon-park-outline, name: code }
 category: HTML
 layout: snippet
+parent: /xpath
 description: "Use `contains(concat(' ', normalize-space(@class), ' '), ' card ')` to match `card` as a whole class token."
 last_verified_with: "XPath 1.0."
 created_at: 2026-11-26

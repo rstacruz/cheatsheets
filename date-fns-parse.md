@@ -5,6 +5,7 @@ subtitle: Read strings as Date values
 logo: { set: icon-park-outline, name: calendar-three }
 category: Date libraries
 layout: snippet
+parent: /date-fns
 description: "Call `parseISO('2014-06-09T09:32:00Z')` to read an ISO 8601 string into a Date with an explicit offset."
 created_at: 2026-11-29
 updated: 2026-11-29

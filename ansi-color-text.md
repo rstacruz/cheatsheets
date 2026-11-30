@@ -5,6 +5,7 @@ subtitle: Colorize terminal output
 logo: { set: icon-park-outline, name: color-card }
 category: Shell
 layout: snippet
+parent: /ansi
 description: "Use `printf '\\033[31mred\\033[0m\\n'` to print red text and reset the style afterwards."
 last_verified_with: "Bash 5.3.0, ECMA-48 5th edition."
 created_at: 2026-11-28

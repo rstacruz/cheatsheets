@@ -3,6 +3,7 @@ title: JavaScript Async
 subtitle: Syntax for async functions
 logo: { set: icon-park-outline, name: loading }
 category: JavaScript
+parent: /javascript
 weight: -3
 created_at: 2026-10-04
 updated: 2026-11-25

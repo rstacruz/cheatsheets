@@ -4,6 +4,7 @@ link_title: Use an action
 subtitle: Call, pin, and reuse actions
 category: Devops
 layout: snippet
+parent: /github-actions
 description: "Call `actions/setup-node@v7` with `with` to pass inputs like `node-version: 24` to a published action."
 last_verified_with: "actions/setup-node 7.1.0, actions/checkout 7.0.1, codeql-action 4."
 created_at: 2026-11-27

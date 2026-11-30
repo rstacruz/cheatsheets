@@ -3,6 +3,7 @@ title: JavaScript Strings
 subtitle: String manipulation reference
 logo: { set: icon-park-outline, name: quote }
 category: JavaScript
+parent: /javascript
 weight: -3
 created_at: 2026-10-04
 updated: 2026-11-25

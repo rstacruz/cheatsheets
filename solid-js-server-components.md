@@ -5,6 +5,7 @@ subtitle: Server-only rendering
 logo: { src: /assets/logos/solid.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /solid
 description: "Mark a function with `'use server'` to keep it on the server, then mount returned components with `dynamicComponent` in Solid."
 last_verified_with: "Solid 2.0.4, @solidjs/web 2.0.1."
 created_at: 2026-12-01

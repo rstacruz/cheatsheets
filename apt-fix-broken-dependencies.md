@@ -4,6 +4,7 @@ link_title: APT fix dependencies
 subtitle: Repair a broken install
 category: Package managers
 layout: snippet
+parent: /apt
 description: "Run `apt --fix-broken install` to install missing dependencies and repair a broken apt install; the apt-get form is `apt-get -f install`."
 created_at: 2026-11-30
 updated: 2026-11-30

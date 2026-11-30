@@ -5,6 +5,7 @@ subtitle: Sessions and user state
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /sveltekit
 description: "Call `cookies.set` to write a `Set-Cookie` header; `httpOnly` defaults to true, `secure` to true outside development, and `path` to `/`."
 last_verified_with: "SvelteKit 3.4.1."
 created_at: 2026-11-26

@@ -5,6 +5,7 @@ subtitle: Write query results to CSV
 logo: { src: /assets/logos/sqlite.svg, mono: true }
 category: Databases
 layout: snippet
+parent: /sqlite
 description: "Run `sqlite3 app.db` with `.mode csv` and `.once users.csv` to write one query's result to a CSV file with headers."
 tier: t3
 last_verified_with: "SQLite 3.54.0."

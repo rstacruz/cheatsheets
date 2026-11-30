@@ -5,6 +5,7 @@ subtitle: Comma-grouped digits
 logo: { set: icon-park-outline, name: list-numbers }
 category: Internationalization
 layout: snippet
+parent: /intl-numberformat
 description: "Use `new Intl.NumberFormat('en-US')` to group digits in threes by default; the locale sets the grouping rule."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26

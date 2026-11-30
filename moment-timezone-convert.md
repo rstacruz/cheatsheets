@@ -5,6 +5,7 @@ subtitle: Convert an instant or clock
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+parent: /moment-timezone
 description: "Use `.tz('Europe/Paris')` to display the same instant in another zone with the correct offset."
 created_at: 2026-11-29
 updated: 2026-11-29

@@ -5,6 +5,7 @@ subtitle: Comments in components
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /svelte
 description: "Add `<!-- a note for the next editor -->` in markup to leave a note that compiles away unless `preserveComments` is on."
 last_verified_with: "Svelte 5.59.2."
 created_at: 2026-11-26

@@ -4,6 +4,7 @@ subtitle: Apply migrations in production
 link_title: Prisma deploy migrations
 category: Databases
 layout: snippet
+parent: /prisma
 description: "Run `npx prisma@prev migrate deploy` to apply pending migrations in production, then check them with `npx prisma@prev migrate status`."
 created_at: 2026-11-30
 updated: 2026-11-30

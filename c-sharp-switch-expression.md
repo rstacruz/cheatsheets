@@ -5,6 +5,7 @@ subtitle: Pattern-based branching
 logo: { src: /assets/logos/csharp.svg }
 category: C-like
 layout: snippet
+parent: /c-sharp
 description: "Use `1 or 2 => \"small\",` arms to match several values in a C# switch expression; `_ => \"other\",` catches the rest."
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26

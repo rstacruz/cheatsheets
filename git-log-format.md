@@ -3,6 +3,7 @@ title: Git log format string
 subtitle: Log format placeholder reference
 logo: { set: icon-park-outline, name: format }
 category: Git
+parent: /git
 created_at: 2014-10-07
 updated: 2026-11-23
 tier: t3

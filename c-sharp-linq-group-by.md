@@ -5,6 +5,7 @@ subtitle: Group with LINQ
 logo: { src: /assets/logos/csharp.svg }
 category: C-like
 layout: snippet
+parent: /c-sharp
 description: "Call `GroupBy(w => w[0])` to split items into groups; each group exposes `Key` and enumerates its items."
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26

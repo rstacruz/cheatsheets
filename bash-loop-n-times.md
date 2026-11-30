@@ -5,6 +5,7 @@ subtitle: Repeat a command N times
 logo: { src: /assets/logos/bash.svg }
 category: Shell
 layout: snippet
+parent: /bash
 description: "Run `for _ in {1..5}; do` with a body before `done` to repeat it five times; call `seq` for a variable count."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-27

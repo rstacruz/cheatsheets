@@ -5,6 +5,7 @@ subtitle: Undo a merge safely
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+parent: /git
 description: "Run `git revert -m 1 <merge-sha>` to undo a merge by keeping the first parent as the mainline."
 last_verified_with: "git 2.56.0."
 created_at: 2026-11-29

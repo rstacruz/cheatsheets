@@ -5,6 +5,7 @@ subtitle: Load and switch locales
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+parent: /dayjs
 description: "Import `dayjs/locale/fr.js` and call `dayjs.locale('fr')` to set French as the global default."
 last_verified_with: "Day.js 1.11.23, Node 26.13.1."
 created_at: 2026-11-26

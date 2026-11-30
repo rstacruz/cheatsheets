@@ -4,6 +4,7 @@ subtitle: Create and apply migrations
 link_title: Prisma create migration
 category: Databases
 layout: snippet
+parent: /prisma
 description: "Run `npx prisma@prev migrate dev --name add_email` to create and apply a migration; use `npx prisma@prev migrate dev --create-only` to review SQL first."
 created_at: 2026-11-30
 updated: 2026-11-30

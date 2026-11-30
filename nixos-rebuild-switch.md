@@ -5,6 +5,7 @@ subtitle: Rebuild and activate a system
 logo: { set: icon-park-outline, name: toolkit }
 category: Linux
 layout: snippet
+parent: /nix
 description: "Run `sudo nixos-rebuild switch` to activate the current config and set it as the boot default for the next restart."
 tier: t3
 last_verified_with: "NixOS 26.05."

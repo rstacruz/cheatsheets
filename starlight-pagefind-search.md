@@ -5,6 +5,7 @@ subtitle: Tune Pagefind
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript libraries
 layout: snippet
+parent: /starlight
 description: "Set `pagefind: false` in the Starlight config to remove the search box and skip building the Pagefind index."
 created_at: 2026-11-27
 updated: 2026-11-28

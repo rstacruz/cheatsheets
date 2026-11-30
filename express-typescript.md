@@ -5,6 +5,7 @@ subtitle: Typed handlers and bodies
 logo: { src: /assets/logos/express.svg, mono: true }
 category: Node.js libraries
 layout: snippet
+parent: /express
 description: "Run `npm i express` and `npm i -D typescript @types/express @types/node` to install Express with type definitions for editors."
 created_at: 2026-11-26
 updated: 2026-11-28

@@ -4,6 +4,7 @@ subtitle: Populate development data
 link_title: Prisma seed database
 category: Databases
 layout: snippet
+parent: /prisma
 description: "Set `migrations.seed` in `prisma.config.ts` to a seed command, then run `npx prisma@prev db seed` to populate the database from that script."
 created_at: 2026-11-30
 updated: 2026-11-30

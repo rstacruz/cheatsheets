@@ -3,6 +3,7 @@ title: Git extras
 subtitle: Collection of Git utilities
 logo: { set: icon-park-outline, name: puzzle }
 category: Git
+parent: /git
 intro: |
   Quick reference to some utilities in the [git-extras](https://github.com/tj/git-extras) utilities.
 last_verified_with: "git-extras 7.5."

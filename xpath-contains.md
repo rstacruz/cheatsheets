@@ -5,6 +5,7 @@ subtitle: Match text and attributes
 logo: { set: icon-park-outline, name: code }
 category: HTML
 layout: snippet
+parent: /xpath
 description: "Use `//button[contains(text(), 'Go')]` to match buttons whose direct text contains the string `Go`."
 last_verified_with: "XPath 1.0."
 created_at: 2026-11-26

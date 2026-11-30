@@ -5,6 +5,7 @@ subtitle: Run Claude Code from scripts
 logo: { src: /assets/logos/claude.svg }
 category: Agents
 layout: snippet
+parent: /claude-code
 description: "Run `claude -p` with a prompt to get one answer and exit; pipe context in through stdin."
 last_verified_with: "Claude Code 2.1.330."
 created_at: 2026-11-23

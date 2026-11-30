@@ -5,6 +5,7 @@ subtitle: Iterate arrays safely
 logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
+parent: /bash
 description: "Use `${fruits[@]}` in a `for` loop to iterate array values; quote the expansion to keep element spaces intact."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-23

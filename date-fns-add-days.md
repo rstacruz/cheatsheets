@@ -4,6 +4,7 @@ link_title: Add days with date-fns
 subtitle: Shift dates by days
 category: Date libraries
 layout: snippet
+parent: /date-fns
 description: "Call `addDays(date, 7)` to return a new Date shifted forward; negative amounts move backward without mutating the input."
 created_at: 2026-11-29
 updated: 2026-11-29

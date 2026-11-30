@@ -5,6 +5,7 @@ subtitle: Effects and cleanup
 logo: { src: /assets/logos/solid.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /solid
 description: "Use `createEffect(compute, apply)` in Solid 2: read signals in compute, run side effects in apply, and return cleanup."
 last_verified_with: "Solid 2.0.4."
 created_at: 2026-12-01

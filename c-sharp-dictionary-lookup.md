@@ -5,6 +5,7 @@ subtitle: Read and write keys
 logo: { src: /assets/logos/csharp.svg }
 category: C-like
 layout: snippet
+parent: /c-sharp
 description: "Call `TryGetValue` to look up a key and get its value in one step; it returns false instead of throwing when the key is missing."
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26

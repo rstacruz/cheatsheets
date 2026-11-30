@@ -5,6 +5,7 @@ subtitle: Hydrate server-fetched data
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-query
 description: "Use `await queryClient.query({ queryKey: ['posts'], queryFn: getPosts })` on the server, then dehydrate and hydrate."
 last_verified_with: "TanStack Query 5.108.4."
 tier: t3

@@ -5,6 +5,7 @@ subtitle: Locale folders and labels
 logo: { src: /assets/logos/vitepress.svg }
 category: JavaScript libraries
 layout: snippet
+parent: /vitepress
 description: "Create an `fr/` folder for each language in the source tree; pages there are served from `/fr/` while the root locale stays at `/`."
 tier: t3
 last_verified_with: "VitePress 1.6.4, Node 26.13.1."

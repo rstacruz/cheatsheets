@@ -5,6 +5,7 @@ subtitle: Assert compile-time types
 logo: { src: /assets/logos/vitest.svg }
 category: JavaScript testing
 layout: snippet
+parent: /vitest-expect
 description: "Use `expectTypeOf(add(1, 2)).toEqualTypeOf<number>()` in a `*.test-d.ts` file to assert an exact compile-time type."
 last_verified_with: "Vitest 5.1.2."
 created_at: 2026-11-29

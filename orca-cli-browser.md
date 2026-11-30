@@ -6,6 +6,7 @@ description: Drive the built-in browser with `orca goto`, `orca snapshot`, `orca
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet
+parent: /orca-cli
 last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29
 updated: 2026-11-29

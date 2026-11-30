@@ -4,6 +4,7 @@ link_title: Add a Vercel domain
 subtitle: Attach a hostname
 category: Devops
 layout: snippet
+parent: /vercel
 description: "Run `vercel domains add example.com my-app` to attach a domain you own to that project."
 last_verified_with: "Vercel CLI 68.0.0."
 created_at: 2026-11-30

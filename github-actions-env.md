@@ -4,6 +4,7 @@ link_title: Set env variables
 subtitle: Env, secrets, and GITHUB_ENV
 category: Devops
 layout: snippet
+parent: /github-actions
 description: "Set `NODE_ENV: test` under `env` to define a variable for every job; step and job `env` values override it."
 last_verified_with: "GitHub Actions workflow schema."
 created_at: 2026-11-27

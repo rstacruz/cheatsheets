@@ -5,6 +5,7 @@ subtitle: Secrets and public values
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /sveltekit
 description: "Configure `defineEnvVars` in `src/env.ts` to declare app variables; add `{ public: true }` to expose one and a `schema` to validate at startup."
 last_verified_with: "SvelteKit 3.4.1."
 created_at: 2026-11-26

@@ -5,6 +5,7 @@ subtitle: Fetch data before rendering
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /sveltekit
 description: "Export a `PageServerLoad` function in `+page.server.ts` to fetch database or private data before rendering."
 last_verified_with: "SvelteKit 3.4.1, Svelte 5.59.2."
 created_at: 2026-11-26

@@ -4,6 +4,7 @@ link_title: LaTeX insert image
 subtitle: Scaling, captions, and placement
 category: Markup
 layout: snippet
+parent: /latex
 description: "Use `graphicx` and set a relative width to scale an image; omit the file extension so TeX finds it."
 created_at: 2026-11-29
 updated: 2026-11-29

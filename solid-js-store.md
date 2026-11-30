@@ -5,6 +5,7 @@ subtitle: Nested reactive state
 logo: { src: /assets/logos/solid.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /solid
 description: "Use `setCart(draft => { draft.items.push({ id: 'mug', qty: 1 }) })` to change nested state; direct writes to the store proxy are ignored."
 last_verified_with: "Solid 2.0.4."
 created_at: 2026-12-01

@@ -5,6 +5,7 @@ subtitle: npm install and ESM import
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+parent: /moment-timezone
 description: "Run `npm install moment-timezone` to add the library and zone data, then import `moment-timezone` directly."
 created_at: 2026-11-29
 updated: 2026-11-29

@@ -118,8 +118,6 @@ See: [Shims](https://mise.jdx.dev/dev-tools/shims.html)
 | `mise config ls`    | Show loaded config files |
 | `mise tasks ls`     | List project tasks       |
 | `mise doctor`       | Check the install        |
-| `mise deps install` | Install project dependencies (experimental) |
-| `mise skills ls`    | List skills shipped by active tools          |
 
 `mise exec` and `mise run` load tools and env without activation — use them in scripts and CI.
 
@@ -257,25 +255,9 @@ See: [Tool registry](https://mise.jdx.dev/registry.html)
 | `go:`     | Go modules (`go:github.com/DarthSim/hivemind`) |
 | `asdf:`   | asdf plugins (`asdf:owner/plugin`)             |
 
-Package backends need their runtime declared — e.g. `mise use rust@stable cargo:starship`.
+Package backends need their runtime declared — e.g. `mise use rust@stable cargo:starship`. Add a version the same way: `mise use github:BurntSushi/ripgrep@14`.
 
 See: [Backends](https://mise.jdx.dev/dev-tools/backends/), [Registry](https://mise.jdx.dev/registry.html)
-
-### Examples
-
-```bash
-mise use aqua:aws/aws-cli             # Aqua registry
-mise use github:BurntSushi/ripgrep    # GitHub releases
-mise use npm:prettier                 # npm package
-mise use pypi:ruff                    # Python package
-mise use cargo:starship               # crates.io crate
-```
-
-<!-- {: data-highlight=":BurntSushi"} -->
-
-Add a version the same way: `mise use github:BurntSushi/ripgrep@14`.
-
-See: [Aqua](https://mise.jdx.dev/dev-tools/backends/aqua.html), [GitHub](https://mise.jdx.dev/dev-tools/backends/github.html)
 
 ### One-off and session tools
 
@@ -309,14 +291,6 @@ NODE_ENV = "development"
 run = "echo hello"
 ```
 <!-- {: data-highlight="[tools]; [env]; [tasks.hello]"} -->
-
-#### Inspect config
-
-```bash
-mise config ls      # files mise loaded, in order
-mise ls --current
-```
-<!-- {: data-highlight="mise config ls"} -->
 
 Commit `mise.toml`; put machine-local overrides in `mise.local.toml` and gitignore it.
 
@@ -386,7 +360,6 @@ See: [Settings](https://mise.jdx.dev/configuration/settings.html)
 | `MISE_PARANOID=1`           | require explicit trust             |
 | `MISE_LOCKED=1`             | require lockfile installs          |
 | `MISE_LOG_LEVEL=debug`      | trace/debug/info/warn/error        |
-| `MISE_CEILING_PATHS=~/src`  | stop config search upwards         |
 
 `MISE_NO_CONFIG=1`, `MISE_NO_ENV=1`, and `MISE_NO_HOOKS=1` skip config, env, and hooks for one invocation.
 

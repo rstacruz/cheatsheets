@@ -240,7 +240,7 @@ prefix = "ctrl+a"
 new_tab = ["prefix+c", "ctrl+alt+c"]
 ```
 
-Every binding is configurable, including the prefix. A binding can be a key or an array of keys; `prefix+?` lists bindings. `herdr config reset-keys` backs up `config.toml` and drops custom `[keys]` and `[[keys.command]]`; restart or `herdr server reload-config` to apply.
+Every binding is configurable, including the prefix. A binding can be a key or an array of keys; `prefix+?` lists bindings. `herdr config reset-keys` backs up `config.toml` and drops custom `[keys]` and `[[keys.command]]`; restart to apply.
 
 See: [Keybindings](https://herdr.dev/tui/docs/configuration/#keybindings)
 

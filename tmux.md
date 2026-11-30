@@ -214,7 +214,7 @@ See: [copy-mode](https://man.openbsd.org/tmux#copy-mode)
 ### Search and scroll
 
 ```
-C-b [               # Enter copy mode
+C-b [
 C-s                 # Search forward
 C-r                 # Search backward
 n  N                # Next / previous match

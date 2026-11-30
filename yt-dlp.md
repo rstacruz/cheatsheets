@@ -258,11 +258,12 @@ See: [Video selection](https://github.com/yt-dlp/yt-dlp#video-selection)
 yt-dlp --write-subs --sub-langs en URL
 yt-dlp --write-subs --sub-langs "en.*,ja" URL
 yt-dlp --write-auto-subs --sub-langs en URL
+yt-dlp --skip-download --write-subs URL
 yt-dlp --list-subs URL
 ```
 <!-- {: data-highlight="--write-subs; --write-auto-subs"} -->
 
-`--write-subs` takes uploaded captions, while `--write-auto-subs` takes machine-generated ones. `--sub-langs` accepts regex.
+`--write-subs` takes uploaded captions, while `--write-auto-subs` takes machine-generated ones. `--sub-langs` accepts regex, and `--skip-download` fetches subtitles without the video.
 
 See: [Subtitle options](https://github.com/yt-dlp/yt-dlp#subtitle-options)
 
@@ -436,65 +437,4 @@ Command-line flags override the config file, and `--config-locations` can be rep
 
 See: [Configuration](https://github.com/yt-dlp/yt-dlp#configuration)
 
-## Recipes
-
-### Music from a playlist
-
-```bash
-yt-dlp -x --audio-format mp3 \
-  --embed-thumbnail --embed-metadata \
-  -o "%(playlist_index)02d - %(title)s.%(ext)s" \
-  "PLAYLIST_URL"
-```
-
-See: [Post-processing options](https://github.com/yt-dlp/yt-dlp#post-processing-options)
-
-### Offline playlist
-
-```bash
-yt-dlp -f "bv*[height<=1080]+ba/b" \
-  --download-archive archive.txt \
-  -o "%(title)s [%(id)s].%(ext)s" \
-  "PLAYLIST_URL"
-```
-
-See: [Format selection](https://github.com/yt-dlp/yt-dlp#format-selection)
-
-### Clip a section
-
-```bash
-yt-dlp --download-sections "*00:01:00-00:02:30" \
-  -f "bv*+ba/b" "URL"
-```
-
-See: [Download options](https://github.com/yt-dlp/yt-dlp#download-options)
-
-### Subtitles only
-
-```bash
-yt-dlp --skip-download --write-subs \
-  --sub-langs "en,ja" "URL"
-```
-
-See: [Subtitle options](https://github.com/yt-dlp/yt-dlp#subtitle-options)
-
-### Embed everything
-
-```bash
-yt-dlp -f "bv*+ba/b" --merge-output-format mkv \
-  --embed-subs --embed-metadata --embed-thumbnail \
-  --sub-langs "en.*" "URL"
-```
-
-See: [Post-processing options](https://github.com/yt-dlp/yt-dlp#post-processing-options)
-
-### Archive a channel
-
-```bash
-yt-dlp --download-archive archive.txt \
-  --playlist-items 1-50 \
-  -f "bv*[height<=720]+ba/b" \
-  "CHANNEL_URL"
-```
-
-See: [Video selection](https://github.com/yt-dlp/yt-dlp#video-selection)
+## Also see

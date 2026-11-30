@@ -83,13 +83,7 @@ git bisect bad     # current commit fails
 ```
 <!-- {: data-highlight="bisect good; bisect bad"} -->
 
-#### Result
-
-```
-d093306e4c74e27178f4332bc119b125a541d286 is the first 'bad' commit
-```
-
-`refs/bisect/bad` points at that commit until the session is reset.
+The first bad commit is reported when a mark leaves zero candidates; `refs/bisect/bad` points at it until the session is reset.
 
 See: [Basic bisect commands](https://git-scm.com/docs/git-bisect#_basic_bisect_commands_start_bad_good)
 

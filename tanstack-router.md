@@ -1,5 +1,7 @@
 ---
 title: TanStack Router
+seo_title: TanStack Router cheatsheet — routes, params, loaders
+description: "TanStack Router builds a typed route tree with file routes, links, params, search validation, loaders, redirects and devtools."
 subtitle: Type-safe React routing
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks

@@ -1,5 +1,7 @@
 ---
 title: Astro
+seo_title: Astro cheatsheet — components, islands, content
+description: "Astro builds content-first sites with components, content collections and file routes, shipping JavaScript only for interactive islands."
 subtitle: Content-first web framework
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript frameworks

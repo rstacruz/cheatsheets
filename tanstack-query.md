@@ -1,5 +1,7 @@
 ---
 title: TanStack Query
+seo_title: TanStack Query cheatsheet — caching, mutations, retries
+description: "TanStack Query fetches, caches and invalidates async data with useQuery and useMutation, plus retries, stale times and server rendering."
 subtitle: Async state and cache management
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks

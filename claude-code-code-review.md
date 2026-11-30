@@ -5,7 +5,7 @@ subtitle: Review diffs, branches, and PRs
 logo: { src: /assets/logos/claude.svg }
 category: Agents
 layout: snippet
-description: "Review a diff with `git diff | claude -p`, run `/code-review --fix` in a session with targets, or request a GitHub review with `@claude review`."
+description: "Review a diff with `git diff | claude -p`, run `/code-review --fix` for a branch, PR, range, or path, or request a GitHub review with `@claude review`."
 last_verified_with: "Claude Code 2.1.330."
 created_at: 2026-12-01
 updated: 2026-12-01
@@ -57,7 +57,7 @@ git diff | claude -p "review this diff for bugs"
 ```
 <!-- {: data-highlight="/code-review"} -->
 
-**Reviews a chosen target.** Targets `/code-review 1234` (PR), `/code-review main...feature` (range), and `/code-review src/auth` (path). `/review` is an alias; `--comment` posts findings. It reads `CLAUDE.md`, not `REVIEW.md`. See [Review locally](https://code.claude.com/docs/en/code-review-local).
+**Reviews a chosen target.** No target covers the current branch; `/code-review 1234` (PR), `/code-review main...feature` (range), and `/code-review src/auth` (path) target other work. `/review` is an alias; `--comment` posts findings. It reads `CLAUDE.md`, not `REVIEW.md`. See [Review locally](https://code.claude.com/docs/en/code-review-local).
 
 ### On GitHub
 <!-- {: .-snippet} -->

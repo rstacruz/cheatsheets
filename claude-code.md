@@ -25,6 +25,7 @@ fragments:
   - "claude doctor"
   - "claude update"
   - "/permissions"
+  - "--max-turns"
   - "auth logout"
 keywords:
   - AI assistant
@@ -160,6 +161,7 @@ See: [CLI reference](https://code.claude.com/docs/en/cli-reference)
 | `-p, --print`                | Print the response and exit      |
 | `--output-format json`       | `text`, `json`, or `stream-json` |
 | `--json-schema schema`       | Constrain output to a schema     |
+| `--max-turns 3`              | Limit agentic turns              |
 | --- | --- |
 | `--max-budget-usd 5`         | Stop the run at a spend cap      |
 | `--bare`                     | Skip hooks, plugins, and memory  |

@@ -1,7 +1,5 @@
 ---
 title: Heroku
-seo_title: Heroku cheatsheet — commands, apps, deployments
-description: "Heroku CLI commands create apps, link repositories, deploy code, manage releases, scale processes, and read logs."
 subtitle: Cloud application hosting platform
 logo: { src: /assets/logos/heroku.svg, mono: true }
 category: Devops
@@ -9,6 +7,8 @@ created_at: 2012-03-16
 updated: 2026-11-25
 tier: t3
 last_verified_with: "Heroku CLI 11.14.0."
+description: |
+  A one-page reference to common Heroku CLI commands.
 intro: |
   [Heroku](https://heroku.com/) is a web hosting platform supporting many languages. This guide is a reference to the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli-commands).
 links:

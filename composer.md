@@ -1,7 +1,5 @@
 ---
 title: composer
-seo_title: Composer cheatsheet — commands, require, update
-description: "Composer manages PHP dependencies with commands to install, require, update, remove, verify packages, and refresh autoloaders."
 subtitle: PHP package manager
 logo: { src: /assets/logos/composer.svg, mono: true }
 category: Package managers
@@ -12,6 +10,8 @@ created_at: 2017-10-31
 updated: 2020-02-23
 tier: t3
 last_verified_with: "Composer 2.11.2."
+description: |
+  Basic guide on how to use Composer, the PHP Package manager.
 intro: |
   Composer reference for installing, updating, requiring, removing, and verifying PHP package dependencies.
 links:

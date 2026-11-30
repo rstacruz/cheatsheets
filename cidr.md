@@ -1,7 +1,7 @@
 ---
 title: CIDR
 seo_title: CIDR cheatsheet — ranges, prefixes, IPv4
-description: "CIDR notation groups IPv4 addresses into ranges with prefix lengths, host counts, and calculator resources for network planning."
+description: "CIDR notation groups IPv4 addresses into ranges with prefix lengths, first and last addresses, and a calculator link for network planning."
 subtitle: IP address range notation
 logo: { set: icon-park-outline, name: globe }
 category: Networking

@@ -1,5 +1,7 @@
 ---
 title: MySQL
+seo_title: MySQL cheatsheet — query, joins, functions
+description: "MySQL SQL covers queries, joins, transactions, schema changes, indexes, users, backups and data types in version 9.7."
 subtitle: Relational database server
 logo: { src: /assets/logos/mysql.svg }
 created_at: 2018-11-19

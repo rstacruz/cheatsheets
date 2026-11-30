@@ -1,5 +1,6 @@
 ---
 title: HTTP Status
+seo_title: HTTP status codes cheatsheet — codes, redirects, errors
 subtitle: Three-digit response code list
 logo: { set: icon-park-outline, name: info }
 category: API

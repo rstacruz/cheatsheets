@@ -1,5 +1,7 @@
 ---
 title: Curl
+seo_title: Curl cheatsheet — http, headers, options
+description: "Curl requests cover headers, JSON and form data, uploads, downloads, retries, TLS and HTTP versions through CLI options."
 subtitle: Command-line HTTP client
 logo: { src: /assets/logos/curl.svg, mono: true }
 category: Networking

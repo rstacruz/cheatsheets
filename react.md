@@ -1,5 +1,7 @@
 ---
 title: React.js
+seo_title: React.js cheatsheet — hooks, JSX, state
+description: "React components cover JSX, props, state hooks, effects, refs, context, Suspense and server rendering in version 19."
 subtitle: UI library
 logo: { src: /assets/logos/react.svg }
 category: JavaScript frameworks

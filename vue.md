@@ -1,5 +1,7 @@
 ---
 title: Vue.js
+seo_title: Vue.js cheatsheet — syntax, components, routing
+description: "Vue 3 components cover the Composition API, template directives, reactivity, props, routing, Pinia state and lifecycle hooks."
 subtitle: Progressive UI framework
 logo: { src: /assets/logos/vue.svg }
 category: JavaScript frameworks

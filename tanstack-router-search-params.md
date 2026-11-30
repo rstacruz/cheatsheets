@@ -1,7 +1,7 @@
 ---
 title: How to validate TanStack Router search params
-link_title: Router search params
-subtitle: Typed URL state
+link_title: TanStack Router search params
+subtitle: Type-safe URL state
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
@@ -48,9 +48,9 @@ function Results() {
 ```
 <!-- {: data-highlight="Route.useSearch("} -->
 
-**Returns parsed values.** Numbers and arrays survive a URL round trip. See [useSearch](https://tanstack.com/router/latest/docs/framework/react/api/router/useSearchHook).
+**Returns parsed values.** Numbers survive a URL round trip. See [useSearch](https://tanstack.com/router/latest/docs/framework/react/api/router/useSearchHook).
 
-### Update from a link
+### Write from a link
 <!-- {: .-snippet} -->
 
 ```tsx
@@ -65,7 +65,7 @@ function Results() {
 
 **Writes search state.** `Link` accepts a value or a function of the previous search. See [Navigation](https://tanstack.com/router/latest/docs/framework/react/guide/navigation).
 
-### Keep other values
+### Increment with the previous value
 <!-- {: .-snippet} -->
 
 ```tsx

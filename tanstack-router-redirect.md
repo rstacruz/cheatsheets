@@ -15,7 +15,7 @@ links:
     url: /tanstack-router
 ---
 
-## Redirect from routes
+## Guard and redirect
 <!-- {: .-snippets} -->
 
 ### Guard a layout
@@ -39,7 +39,7 @@ export const Route = createFileRoute(
 
 **Blocks child routes.** The guard needs a child route and a `/login` route that validates `redirect`. See [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes).
 
-### Redirect from a loader
+### Redirect inside a loader
 <!-- {: .-snippet} -->
 
 ```tsx
@@ -51,9 +51,9 @@ loader: async ({ params }) => {
 ```
 <!-- {: data-highlight="throw redirect"} -->
 
-**Sends users elsewhere.** Return or throw `redirect()` from a loader. See [redirect](https://tanstack.com/router/latest/docs/framework/react/api/router/redirectFunction).
+**Stops the load.** Return or throw `redirect()` from a loader. See [redirect](https://tanstack.com/router/latest/docs/framework/react/api/router/redirectFunction).
 
-### Return after login
+### Return to the saved URL
 <!-- {: .-snippet} -->
 
 ```tsx
@@ -67,7 +67,7 @@ router.history.push(search.redirect)
 ```
 <!-- {: data-highlight="router.history.push("} -->
 
-**Resumes the original trip.** Push the saved `location.href` into history. See [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes).
+**Restores the original page.** Push the saved URL into history. See [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes).
 
 ### Redirect off-site
 <!-- {: .-snippet} -->

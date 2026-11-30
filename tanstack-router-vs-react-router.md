@@ -1,6 +1,6 @@
 ---
 title: TanStack Router vs React Router
-link_title: TanStack Router vs React Router
+link_title: Router vs React Router
 subtitle: Routing model differences
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
@@ -89,7 +89,7 @@ loader: ({ params }) => (
 
 **No built-in form API.** TanStack Router leaves mutations to your data layer, then you can call `router.invalidate()`. See [Comparison](https://tanstack.com/router/latest/docs/framework/react/comparison).
 
-### File names
+### Route file layout
 <!-- {: .-snippet} -->
 
 ```text

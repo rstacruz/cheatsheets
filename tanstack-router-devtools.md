@@ -1,7 +1,7 @@
 ---
 title: How to add TanStack Router devtools
 link_title: TanStack Router devtools
-subtitle: Inspect routes in dev
+subtitle: Route inspection in dev
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
@@ -36,9 +36,9 @@ export const Route = createRootRoute({
 ```
 <!-- {: data-highlight="<TanStackRouterDevtools"} -->
 
-**Connects automatically.** Rendering inside the root route passes the router instance. See [Devtools](https://tanstack.com/router/latest/docs/framework/react/devtools).
+**Connects automatically.** The root route supplies its router instance to the panel. See [Devtools](https://tanstack.com/router/latest/docs/framework/react/devtools).
 
-### Change the position
+### Move the panel
 <!-- {: .-snippet} -->
 
 ```tsx
@@ -57,6 +57,7 @@ export const Route = createRootRoute({
 import { TanStackRouterDevtoolsInProd }
   from '@tanstack/react-router-devtools'
 
+// in the root route component
 <TanStackRouterDevtoolsInProd />
 ```
 <!-- {: data-highlight="<TanStackRouterDevtoolsInProd"} -->

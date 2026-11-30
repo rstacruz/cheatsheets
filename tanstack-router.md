@@ -150,9 +150,9 @@ Every route file exports a value named `Route`. See: [File-based routing](https:
 | `src/routes/_layout.tsx`       | `/_layout`         |
 <!-- {: .-headers} -->
 
-Filenames derive the route id; `route.tsx` wraps child routes. See: [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing)
+The filename supplies the route id; `route.tsx` wraps child routes. See: [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing)
 
-### Dynamic segments
+### Path param files
 
 #### src/routes/posts/$postId.tsx
 
@@ -183,7 +183,7 @@ The plugin writes `routeTree.gen.ts`; do not edit it by hand. See: [File-based r
 
 ## Navigation
 
-### Link
+### Link and params
 
 ```tsx
 <Link to="/posts">Posts</Link>
@@ -195,7 +195,7 @@ The plugin writes `routeTree.gen.ts`; do not edit it by hand. See: [File-based r
 
 Pass params in `params`, never inside `to`. See: [Navigation](https://tanstack.com/router/latest/docs/framework/react/guide/navigation)
 
-### Link with search
+### Link with search params
 
 ```tsx
 <Link to="/search" search={{ q: 'router', page: 2 }}>
@@ -217,7 +217,7 @@ Pass params in `params`, never inside `to`. See: [Navigation](https://tanstack.c
 
 `activeProps` applies while the route matches; use `activeOptions={{ exact: true }}` for exact matches. See: [Navigation](https://tanstack.com/router/latest/docs/framework/react/guide/navigation)
 
-### useNavigate
+### Navigate in code
 
 ```tsx
 const navigate = useNavigate({ from: '/posts/$postId' })
@@ -226,7 +226,7 @@ navigate({ to: '/posts', search: { page: 2 }, replace: true })
 ```
 <!-- {: data-highlight="useNavigate("} -->
 
-Use `useNavigate()` for side effects; prefer `Link` for clicks. See: [Navigation](https://tanstack.com/router/latest/docs/framework/react/guide/navigation)
+`useNavigate({ from })` resolves relative paths; `from` is the route navigation is relative to. Prefer `Link` for clicks. See: [Navigation](https://tanstack.com/router/latest/docs/framework/react/guide/navigation)
 
 ## Params and search
 
@@ -292,7 +292,7 @@ function Results() {
 ```
 <!-- {: data-highlight="search={("} -->
 
-`prev` is partial with Zod `.catch()`; default its fields before doing arithmetic. See: [Search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params)
+Spread `prev`, then default each field before computing the next value. See: [Search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params)
 
 ### Splat and optional params
 
@@ -352,9 +352,9 @@ export const Route = createFileRoute('/posts')({
 ```
 <!-- {: data-highlight="loaderDeps"} -->
 
-Declare only the search values the loader reads; returning all of `search` invalidates too often. See: [Data loading](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading)
+Declare only the search values the loader reads; including all of `search` re-runs the loader on unrelated changes. See: [Data loading](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading)
 
-### Route API
+### Avoid circular imports
 
 ```tsx
 import { getRouteApi } from '@tanstack/react-router'
@@ -364,7 +364,7 @@ const post = route.useLoaderData()
 ```
 <!-- {: data-highlight="getRouteApi("} -->
 
-`getRouteApi()` avoids circular imports in split route components. See: [getRouteApi](https://tanstack.com/router/latest/docs/framework/react/api/router/getRouteApiFunction)
+Use `getRouteApi()` in split components so the loader hook does not import the route module. See: [getRouteApi](https://tanstack.com/router/latest/docs/framework/react/api/router/getRouteApiFunction)
 
 ### Preload
 
@@ -399,7 +399,7 @@ export const Route = createFileRoute('/_authenticated')({
 ```
 <!-- {: data-highlight="throw redirect"} -->
 
-Give the layout at least one child, and make `/login` validate a `redirect` string. See: [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
+Give the layout at least one child, and make `/login` validate a `redirect` string. `beforeLoad` runs before child loaders. See: [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
 
 ### Typed context
 
@@ -414,7 +414,7 @@ export const Route = createRootRouteWithContext<{
 ```
 <!-- {: data-highlight="createRootRouteWithContext"} -->
 
-#### Router
+#### createRouter
 
 ```tsx
 const router = createRouter({
@@ -424,48 +424,53 @@ const router = createRouter({
 ```
 <!-- {: data-highlight="context"} -->
 
-#### Provider
+#### RouterProvider
 
 ```tsx
 <RouterProvider router={router} context={{ auth }} />
 ```
 <!-- {: data-highlight="context={{ auth }}"} -->
 
-Hooks cannot run inside `beforeLoad`; pass auth state through context. See: [Router context](https://tanstack.com/router/latest/docs/framework/react/guide/router-context)
+`AuthState` is your own auth type. Hooks cannot run inside `beforeLoad`; pass auth state through context. See: [Router context](https://tanstack.com/router/latest/docs/framework/react/guide/router-context)
 
-### Missing data
+### Not found
 
 ```tsx
-import { notFound } from '@tanstack/react-router'
+import { createFileRoute, notFound }
+  from '@tanstack/react-router'
 
-loader: async ({ params }) => {
-  const post = await fetchPost(params.postId)
-  if (!post) throw notFound()
-  return post
-}
+export const Route = createFileRoute(
+  '/posts/$postId',
+)({
+  loader: async ({ params }) => {
+    const post = await fetchPost(params.postId)
+    if (!post) throw notFound()
+    return post
+  },
+})
 ```
 <!-- {: data-highlight="throw notFound()"} -->
 
 `notFound()` renders the nearest not-found component. See: [Not found](https://tanstack.com/router/latest/docs/framework/react/guide/not-found-errors)
 
-### External redirect
+### Redirect off-site
 
 ```tsx
 throw redirect({ href: 'https://example.com' })
 ```
 <!-- {: data-highlight="href"} -->
 
-Use `href` for off-site URLs; use `to` for internal routes. See: [redirect](https://tanstack.com/router/latest/docs/framework/react/api/router/redirectFunction)
+Use `href` for external URLs and `to` for internal routes. See: [redirect](https://tanstack.com/router/latest/docs/framework/react/api/router/redirectFunction)
 
-### Guard limits
+### Server-side checks
 
 > A route guard hides UI; APIs must still authorize the request on the server.
 
-`beforeLoad` runs before child loaders. See: [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
+See: [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
 
 ## Devtools
 
-### Add devtools
+### Mount in the root route
 
 ```tsx
 import { TanStackRouterDevtools }
@@ -482,9 +487,9 @@ export const Route = createRootRoute({
 ```
 <!-- {: data-highlight="<TanStackRouterDevtools"} -->
 
-Mounting inside the root route connects it to the router automatically. See: [Devtools](https://tanstack.com/router/latest/docs/framework/react/devtools)
+The root route supplies its router instance to the panel. See: [Devtools](https://tanstack.com/router/latest/docs/framework/react/devtools)
 
-### Configure devtools
+### Move the panel
 
 ```tsx
 <TanStackRouterDevtools position="bottom-right" />
@@ -527,7 +532,7 @@ Forms and mutations stay outside the router. See: [Comparison](https://tanstack.
 
 ## Also see
 
-### Related pages
+### Snippets
 
 - [File routes](./tanstack-router-file-based-routing)
 - [Links](./tanstack-router-link)
@@ -537,5 +542,8 @@ Forms and mutations stay outside the router. See: [Comparison](https://tanstack.
 - [Nested layouts](./tanstack-router-nested-layouts)
 - [Devtools](./tanstack-router-devtools)
 - [vs React Router](./tanstack-router-vs-react-router)
+
+### Related
+
 - [React cheatsheet](./react)
 - [TanStack Query documentation](https://tanstack.com/query/latest)

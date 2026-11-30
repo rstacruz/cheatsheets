@@ -1,7 +1,7 @@
 ---
 title: How to create a link in TanStack Router
 link_title: TanStack Router links
-subtitle: Typed navigation
+subtitle: Type-safe navigation
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
@@ -41,7 +41,7 @@ links:
 ```
 <!-- {: data-highlight="params={{"} -->
 
-**Fills dynamic segments.** Never interpolate params into `to`. See [Path params](https://tanstack.com/router/latest/docs/framework/react/guide/path-params).
+**Fills path params.** Never interpolate params into `to`. See [Path params](https://tanstack.com/router/latest/docs/framework/react/guide/path-params).
 
 ### Pass search params
 <!-- {: .-snippet} -->
@@ -80,4 +80,4 @@ navigate({ to: '/posts', replace: true })
 ```
 <!-- {: data-highlight="navigate("} -->
 
-**Navigates from an event.** `replace: true` swaps the history entry instead of pushing. See [useNavigate](https://tanstack.com/router/latest/docs/framework/react/api/router/useNavigateHook).
+**Navigates from an event handler.** `replace: true` swaps the history entry instead of pushing. See [useNavigate](https://tanstack.com/router/latest/docs/framework/react/api/router/useNavigateHook).

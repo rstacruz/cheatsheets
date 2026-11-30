@@ -1,11 +1,11 @@
 ---
 title: How to build nested layouts in TanStack Router
-link_title: Router nested layouts
-subtitle: Shared route chrome
+link_title: TanStack Router nested layouts
+subtitle: Shared layouts
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
-description: "Wrap child routes in a `route.tsx` file and render `<Outlet />`; pathless layouts use an underscore filename like `_layout.tsx`."
+description: "Wrap child routes in a `route.tsx` file and render `<Outlet />`; pathless layouts use an underscore prefix, like `_authenticated.tsx`."
 created_at: 2026-12-01
 updated: 2026-12-01
 links:
@@ -18,7 +18,7 @@ links:
 ## Build layouts
 <!-- {: .-snippets} -->
 
-### Share chrome across siblings
+### Wrap sibling routes
 <!-- {: .-snippet} -->
 
 #### src/routes/posts/route.tsx
@@ -38,7 +38,7 @@ export const Route = createFileRoute('/posts')({
 ```
 <!-- {: data-highlight="<Outlet"} -->
 
-**Wraps child routes.** A `route.tsx` file is the layout for sibling route files. See [Outlets](https://tanstack.com/router/latest/docs/framework/react/guide/outlets).
+**Wraps child routes.** A `route.tsx` file is the layout for child route files. See [Outlets](https://tanstack.com/router/latest/docs/framework/react/guide/outlets).
 
 ### Add a child route
 <!-- {: .-snippet} -->

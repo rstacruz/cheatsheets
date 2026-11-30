@@ -1,7 +1,7 @@
 ---
-title: How to set up TanStack Router file routes
+title: How to set up file routes in TanStack Router
 link_title: TanStack Router file routes
-subtitle: Generate routes from files
+subtitle: Routes from filenames
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
@@ -38,7 +38,7 @@ export default defineConfig({
 
 **Registers the plugin.** It must come before `react()` so generated routes are available. See [Installation with Vite](https://tanstack.com/router/latest/docs/framework/react/installation/with-vite).
 
-### Create the root route
+### Add the root route
 <!-- {: .-snippet} -->
 
 #### src/routes/__root.tsx
@@ -72,7 +72,7 @@ export const Route = createFileRoute('/')({
 
 **Matches the root URL.** Each route file exports a value named `Route`. See [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing).
 
-### Add a dynamic route
+### Add a path param route
 <!-- {: .-snippet} -->
 
 #### src/routes/posts/$postId.tsx
@@ -88,7 +88,7 @@ export const Route = createFileRoute(
 
 **Matches one segment.** `$postId` becomes a typed `params.postId`. See [Path params](https://tanstack.com/router/latest/docs/framework/react/guide/path-params).
 
-### Import the generated tree
+### Create the router
 <!-- {: .-snippet} -->
 
 #### src/main.tsx
@@ -101,4 +101,4 @@ const router = createRouter({ routeTree })
 ```
 <!-- {: data-highlight="routeTree.gen"} -->
 
-**Imports generated routes.** The plugin writes that file; do not edit it by hand. See [Creating a router](https://tanstack.com/router/latest/docs/framework/react/guide/creating-a-router).
+**Wires up generated routes.** The plugin writes `routeTree.gen.ts`; do not edit it by hand. See [Creating a router](https://tanstack.com/router/latest/docs/framework/react/guide/creating-a-router).

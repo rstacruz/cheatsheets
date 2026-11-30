@@ -1,5 +1,5 @@
 ---
-title: How to load route data with TanStack Router
+title: How to load route data in TanStack Router
 link_title: TanStack Router loaders
 subtitle: Route data loading
 logo: { set: simple-icons, name: tanstack }
@@ -35,7 +35,7 @@ export const Route = createFileRoute(
 
 **Fetches before render.** The loader result is cached for the route. See [Data loading](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading).
 
-### Read the data
+### Read in the component
 <!-- {: .-snippet} -->
 
 ```tsx

@@ -5,6 +5,7 @@ subtitle: Remove versions and clean up
 logo: { src: /assets/logos/mise.svg, mono: true }
 category: Package managers
 layout: snippet
+parent: /mise
 description: 'Run `mise uninstall node@22.0.0` for one version, `mise uninstall --all node` for all, `mise prune` for unused ones, and `mise implode` for mise itself.'
 tier: t1
 last_verified_with: 'mise 2026.10.17 APIs.'

@@ -5,6 +5,7 @@ subtitle: Binary, tools and auto-updates
 logo: { src: /assets/logos/mise.svg, mono: true }
 category: Package managers
 layout: snippet
+parent: /mise
 description: 'Run `mise self-update` for the binary, `mise upgrade` for tools, and `mise upgrade --bump node` past a range; `self_update.auto` enables auto-updates.'
 tier: t1
 last_verified_with: 'mise 2026.10.17 APIs.'

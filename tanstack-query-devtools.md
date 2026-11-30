@@ -51,7 +51,7 @@ pnpm add -D @tanstack/react-query-devtools
 ```
 <!-- {: data-highlight="buttonPosition"} -->
 
-**Moves the toggle.** `position` places the panel; `theme` overrides the saved theme. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
+**Moves the toggle.** `buttonPosition` places the toggle; `theme` overrides the saved theme. See [devtools](https://tanstack.com/query/latest/docs/framework/react/devtools).
 
 ### Embedded panel
 <!-- {: .-snippet} -->

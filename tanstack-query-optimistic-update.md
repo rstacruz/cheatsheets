@@ -23,7 +23,7 @@ links:
 
 ```tsx
 useMutation({
-  mutationKey: ['addTodo'],
+  mutationKey: ['updateTodo'],
   mutationFn: updateTodo,
   onMutate: async (todo) => {
     await queryClient.cancelQueries({
@@ -55,7 +55,8 @@ useMutation({
 
 ```tsx
 const { isPending, variables } = useMutation({
-  mutationFn: addTodo,
+  mutationKey: ['updateTodo'],
+  mutationFn: updateTodo,
   onSettled: () =>
     queryClient.invalidateQueries({
       queryKey: ['todos'],
@@ -72,7 +73,7 @@ const { isPending, variables } = useMutation({
 ```tsx
 const pending = useMutationState({
   filters: {
-    mutationKey: ['addTodo'],
+    mutationKey: ['updateTodo'],
     status: 'pending',
   },
   select: (m) => m.state.variables,

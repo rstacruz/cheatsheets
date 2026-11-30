@@ -10,7 +10,6 @@ description: "Run `git remote add upstream <url>` to register a fork's original 
 last_verified_with: "git 2.56.0."
 created_at: 2026-11-29
 updated: 2026-11-29
-tier: t3
 links:
   - title: git-remote manual
     url: https://git-scm.com/docs/git-remote

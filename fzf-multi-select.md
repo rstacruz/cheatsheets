@@ -10,7 +10,6 @@ description: "Run `fzf -m` to mark several results with `Tab` and print every ma
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: Using the finder
     url: https://github.com/junegunn/fzf#using-the-finder

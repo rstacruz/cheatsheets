@@ -7,7 +7,6 @@ category: JavaScript libraries
 layout: snippet
 parent: /vitepress
 description: "Add sidebar entries such as `{ text: 'Install', link: '/install' }` to list links under a heading; paths start with `/` and map to a page."
-tier: t3
 last_verified_with: "VitePress 1.6.4, Node 26.13.1."
 created_at: 2026-11-27
 updated: 2026-11-28

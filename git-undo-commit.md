@@ -8,7 +8,6 @@ layout: snippet
 parent: /git-branch
 description: "Run `git reset --soft HEAD~1` to undo the last commit with changes staged, or `git reset --mixed HEAD~1` to unstage them."
 last_verified_with: "git 2.56.1."
-tier: t3
 created_at: 2026-11-23
 updated: 2026-11-28
 intro: |

@@ -10,7 +10,6 @@ description: "Set `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoot
 last_verified_with: "WebKit CSS extensions (non-standard), MDN font-smooth."
 created_at: 2014-06-04
 updated: 2026-11-28
-tier: t3
 links:
   - title: MDN font-smooth
     url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-smooth

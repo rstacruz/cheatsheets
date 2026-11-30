@@ -10,7 +10,6 @@ description: "Run `for f in *.txt` to loop over matching paths; quote the variab
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-27
 updated: 2026-11-28
-tier: t3
 links:
   - title: Bash for loop cheatsheet
     url: /bash-for-loop

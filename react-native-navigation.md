@@ -7,7 +7,6 @@ category: JavaScript frameworks
 layout: snippet
 parent: /react-native
 description: "Run `npx expo install @react-navigation/native` plus the native stack, screens, and safe-area packages to set up navigation."
-tier: t3
 last_verified_with: "React Navigation 7.5.2, Expo SDK 58.1.0."
 last_verified_at: 2026-11-28
 created_at: 2026-11-28

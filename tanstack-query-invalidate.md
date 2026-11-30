@@ -8,7 +8,6 @@ layout: snippet
 parent: /tanstack-query
 description: "Call `queryClient.invalidateQueries({ queryKey: ['todos'] })` to mark matching queries stale and refetch active ones."
 last_verified_with: "TanStack Query 5.108.4."
-tier: t3
 created_at: 2026-12-01
 updated: 2026-12-01
 links:

@@ -10,7 +10,6 @@ description: "Call `Distinct()` on a sequence to drop repeated values using ordi
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28
-tier: t3
 links:
   - title: Enumerable.Distinct
     url: https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.distinct

@@ -10,7 +10,6 @@ description: "Run `ollama serve` to start the local API on 127.0.0.1:11434, or u
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30
 updated: 2026-11-30
-tier: t3
 links:
   - title: CLI reference
     url: https://docs.ollama.com/cli.md

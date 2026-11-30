@@ -10,7 +10,6 @@ description: "Check two strings for equality with `[[ \"$a\" == \"$b\" ]] && ech
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24
 updated: 2026-11-28
-tier: t3
 links:
   - title: Bash conditional expressions
     url: https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html

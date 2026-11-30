@@ -10,7 +10,6 @@ description: "Use `:focus-visible` to show a keyboard focus ring on links and bu
 last_verified_with: "Selectors Level 4."
 created_at: 2026-11-24
 updated: 2026-11-28
-tier: t3
 links:
   - title: MDN pseudo-classes
     url: https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes

@@ -7,7 +7,6 @@ category: JavaScript frameworks
 layout: snippet
 parent: /react-native
 description: "Check `AppState.currentState` to read 'active', 'background', or iOS 'inactive' for the app's current phase."
-tier: t3
 last_verified_with: "React Native 0.88.1."
 last_verified_at: 2026-11-28
 created_at: 2026-11-28

@@ -7,7 +7,6 @@ category: Linux
 layout: snippet
 parent: /systemd
 description: "Run `journalctl -u ssh.service -f` to stream new log lines for one service until `Ctrl+C`."
-tier: t3
 last_verified_with: "systemd 262."
 created_at: 2026-11-28
 updated: 2026-11-28

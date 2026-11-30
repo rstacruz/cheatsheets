@@ -7,7 +7,6 @@ category: JavaScript frameworks
 layout: snippet
 parent: /react-native
 description: "Create named styles with `StyleSheet.create`, then apply them by reference with `styles.title` on a component."
-tier: t3
 last_verified_with: "React Native 0.88.1."
 last_verified_at: 2026-11-28
 created_at: 2026-11-28

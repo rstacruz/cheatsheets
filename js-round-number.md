@@ -7,7 +7,6 @@ category: JavaScript
 layout: snippet
 parent: /js-number
 description: "Call `Math.round(4.6)` to round to the nearest integer; use `Math.ceil`, `Math.floor`, or `Math.trunc` to pick a direction."
-tier: t3
 last_verified_with: "Node.js 26.13.1."
 created_at: 2026-11-28
 updated: 2026-11-28

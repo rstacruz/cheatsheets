@@ -10,7 +10,6 @@ description: "Use `printf '\\033[38;5;196mred\\033[0m\\n'` for palette red; `pri
 last_verified_with: "ECMA-48 5th edition, ncurses 6.6."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: ANSI escape code
     url: https://en.wikipedia.org/wiki/ANSI_escape_code

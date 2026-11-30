@@ -10,7 +10,6 @@ description: "Call `GroupBy(w => w[0])` to split items into groups; each group e
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28
-tier: t3
 links:
   - title: GroupBy
     url: https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.groupby

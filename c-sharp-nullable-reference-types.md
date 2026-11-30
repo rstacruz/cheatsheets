@@ -10,7 +10,6 @@ description: "Set `<Nullable>enable</Nullable>` in the project file to check nul
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28
-tier: t3
 links:
   - title: Nullable reference types
     url: https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references

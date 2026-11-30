@@ -2,7 +2,8 @@
 
 A sheet's `tier:` frontmatter is a reminder of how often its advice needs
 checking. It is a guideline, not a guarantee: check any sheet when its tool
-changes, whatever its tier.
+changes, whatever its tier. Snippets do not declare a tier: they inherit the
+tier of the index sheet named by their `parent:`.
 
 | Tier   | Check cadence       | Typical sheets                                 |
 | ------ | ------------------- | ---------------------------------------------- |
@@ -33,6 +34,7 @@ metadata commits); these are proxies, not recorded checks. Recheck
 Run `pnpm sheets:due --tier t1` or `--tier t2` after pulling `origin/master`.
 It prints a one-sentence summary, a blank line, then TSV rows under the
 `slug`, `last_verified_at`, `age` header; `--json` prints a pure array instead.
+Both full sheets and snippets appear, with snippets on their parent's cadence.
 A sheet is due when its stamp is 14 days (t1) or 28 days (t2) old or older,
 oldest first. Sheets in open PRs labelled `sheet-refresh` are excluded by
 default. Create the label once:
@@ -64,7 +66,7 @@ when it is complete enough to validate but does not warrant a cadence.
 ## Layouts
 
 Layouts are separate from review tiers. A snippet sheet sets
-`layout: snippet`; check it on its tier's cadence. See
+`layout: snippet` and inherits its parent's tier; see
 [snippet layout](writing-guidelines.md#snippet-layout) for the authoring rules.
 
 ## Checking a sheet

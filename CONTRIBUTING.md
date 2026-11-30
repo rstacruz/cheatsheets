@@ -75,8 +75,9 @@ See `_docs/tiers.md` for what T1 and T2 mean and when a sheet needs a check.
 sheets and cannot precede `updated`; the due cadences are 14 days (T1) and 42
 days (T2). After pulling `origin/master`, run `pnpm sheets:due --tier t1` (or
 `t2`) to print a one-sentence summary, a blank line, then TSV rows with the
-`slug`, `last_verified_at`, and `age` columns. `--json` prints a pure array and
-`--limit N` caps the list. Open PRs labelled `sheet-refresh` are excluded by
+`slug`, `last_verified_at`, and `age` columns for both sheets and snippets.
+`--json` prints a pure array and `--limit N` caps the list. Snippets follow
+their parent sheet's tier. Open PRs labelled `sheet-refresh` are excluded by
 default; `--exclude-label` overrides the label. A clean check still needs a
 stamp-only PR on T1/T2. See [_docs/tiers.md](_docs/tiers.md).
 

@@ -10,7 +10,6 @@ description: "Use `flatpak override --user --filesystem=xdg-documents` to grant 
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Flatpak 1.18.4."
-tier: t3
 links:
   - title: Sandbox permissions
     url: https://docs.flatpak.org/en/latest/sandbox-permissions.html

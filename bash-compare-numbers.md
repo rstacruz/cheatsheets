@@ -10,7 +10,6 @@ description: "Use `[[ \"$a\" -eq \"$b\" ]]` to test two integers for equality; b
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24
 updated: 2026-11-24
-tier: t3
 links:
   - title: Bash conditional expressions
     url: https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html

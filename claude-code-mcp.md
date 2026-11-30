@@ -11,7 +11,6 @@ last_verified_with: "Claude Code 2.1.330."
 created_at: 2026-12-01
 updated: 2026-12-01
 last_verified_at: 2026-12-01
-tier: t1
 fragments:
   - "claude mcp add"
   - "mcp list"

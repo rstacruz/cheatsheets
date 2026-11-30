@@ -10,7 +10,6 @@ description: "Add an error handler after your routes to catch `next(err)` errors
 created_at: 2026-11-26
 updated: 2026-11-28
 last_verified_with: "Express 5.3.0, Node 26.13.1."
-tier: t3
 keywords: [express error handling, express error middleware, express 404]
 links:
   - title: Error handling guide

@@ -7,7 +7,6 @@ category: Databases
 layout: snippet
 parent: /sqlite
 description: "Run `sqlite3 app.db` with `.mode csv` and `.once users.csv` to write one query's result to a CSV file with headers."
-tier: t3
 last_verified_with: "SQLite 3.54.0."
 created_at: 2026-11-27
 updated: 2026-11-28

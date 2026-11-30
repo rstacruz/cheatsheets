@@ -10,7 +10,6 @@ description: "Use `printf '\\033[?25l'` to hide the cursor; `printf '\\033[?25h'
 last_verified_with: "ECMA-48 5th edition, Bash 5.3.0."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: console_codes(4)
     url: https://man7.org/linux/man-pages/man4/console_codes.4.html

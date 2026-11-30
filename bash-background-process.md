@@ -10,7 +10,6 @@ description: "Run `sleep 60 &` to start a job without waiting; the shell prints 
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24
 updated: 2026-11-28
-tier: t3
 links:
   - title: Bash job control
     url: https://www.gnu.org/software/bash/manual/html_node/Job-Control.html

@@ -7,7 +7,6 @@ category: Linux
 layout: snippet
 parent: /systemd
 description: "Write a oneshot `backup.service` and a `backup.timer` with `OnCalendar=*-*-* 02:00:00` to schedule a daily job."
-tier: t3
 last_verified_with: "systemd 262."
 created_at: 2026-11-28
 updated: 2026-11-28

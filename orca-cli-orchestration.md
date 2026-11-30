@@ -11,7 +11,6 @@ last_verified_with: "Orca 1.4.282."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29
-tier: t3
 links:
   - title: Orchestration
     url: https://orca.dev/docs/cli/orchestration

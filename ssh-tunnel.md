@@ -5,6 +5,7 @@ subtitle: Forward local and remote ports
 logo: { set: icon-park-outline, name: link }
 category: Networking
 layout: snippet
+description: "Run `ssh -N -L 8080:localhost:80 user@host` to forward local port 8080 to port 80 on the remote host."
 last_verified_with: "OpenSSH 10.6p1."
 created_at: 2026-11-23
 updated: 2026-11-28

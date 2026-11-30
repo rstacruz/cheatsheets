@@ -5,6 +5,7 @@ subtitle: Fixed fraction digits
 logo: { set: icon-park-outline, name: list-numbers }
 category: Internationalization
 layout: snippet
+description: "Set `minimumFractionDigits: 2` and `maximumFractionDigits: 2` to round numbers to exactly two decimal places."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

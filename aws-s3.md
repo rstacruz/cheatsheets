@@ -321,8 +321,6 @@ aws s3 website s3://mybucket/ --index-document index.html \
   --error-document error.html
 aws s3api put-public-access-block --bucket mybucket \
   --public-access-block-configuration file://pab.json
-aws s3api put-bucket-policy --bucket mybucket \
-  --policy file://policy.json
 ```
 <!-- {: data-highlight="--index-document index.html; --error-document error.html"} -->
 

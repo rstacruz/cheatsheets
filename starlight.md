@@ -441,12 +441,11 @@ See: [Theming](https://starlight.astro.build/guides/css-and-tailwind/#theming)
   --sl-font: 'Inter', sans-serif;
   --sl-font-mono: 'JetBrains Mono';
   --sl-sidebar-width: 20rem;
-  --sl-content-width: 50rem;
 }
 ```
-<!-- {: data-highlight="--sl-font:; --sl-font-mono; --sl-sidebar-width"} -->
+<!-- {: data-highlight="--sl-font:; --sl-font-mono:; --sl-sidebar-width"} -->
 
-These properties set body type, code type, sidebar width and content width.
+These properties set body type, code type, and sidebar width.
 
 See: [props.css](https://github.com/withastro/starlight/blob/main/packages/starlight/src/style/props.css)
 

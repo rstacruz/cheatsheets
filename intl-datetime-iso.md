@@ -5,6 +5,7 @@ subtitle: ISO date output
 logo: { set: icon-park-outline, name: globe }
 category: Browser APIs
 layout: snippet
+description: "Call `toISOString().slice(0, 10)` to get YYYY-MM-DD from a UTC date; the slice keeps ten characters."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26
 updated: 2026-11-28

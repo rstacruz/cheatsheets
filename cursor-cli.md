@@ -342,7 +342,6 @@ See: [Modes](https://cursor.com/docs/cli/using#modes)
 | `Ctrl+J`      | Newline in any terminal                |
 | `\+Enter`     | Newline in any terminal                |
 | ------------- | -------------------------------------- |
-| `Ctrl+R`      | Review the turn's changes              |
 | `ArrowUp`     | Recall earlier messages                |
 | `Ctrl+O`      | Expand truncated output                |
 | `Enter`       | Steer a running turn                   |
@@ -607,11 +606,10 @@ See: [Worktrees](https://cursor.com/docs/configuration/worktrees)
 | `NODE_USE_ENV_PROXY`  | Use proxy env vars for streams  |
 | `NODE_EXTRA_CA_CERTS` | Trust a TLS-inspecting proxy CA |
 | `CURSOR_LOGIN_SHELL`  | `0` skips shell login scripts   |
-| `COLORFGBG`           | Force the dark or light theme   |
 
 <!-- {: .-shortcuts} -->
 
-`CURSOR_CONFIG_DIR` wins over `XDG_CONFIG_HOME`. Set `COLORFGBG="15;0"` for a dark theme or `"0;15"` for a light one.
+`CURSOR_CONFIG_DIR` wins over `XDG_CONFIG_HOME`.
 
 See: [Configuration](https://cursor.com/docs/cli/reference/configuration)
 
@@ -622,32 +620,12 @@ See: [Configuration](https://cursor.com/docs/cli/reference/configuration)
 ```bash
 agent -p "review this diff for bugs"
 agent -p --force "fix the failing tests"
-agent -p --output-format json "list the TODOs" | jq .result
 ```
-<!-- {: data-highlight="jq .result"} -->
+<!-- {: data-highlight="--force"} -->
 
-A failed run exits non-zero and writes the error to stderr; `json` emits no object in that case, so check the exit code before parsing.
+A failed run exits non-zero and writes the error to stderr.
 
 See: [Headless CLI](https://cursor.com/docs/cli/headless)
-
-### GitHub Actions
-
-```yaml
-- name: Install Cursor CLI
-  run: |
-    curl https://cursor.com/install -fsS | bash
-    echo "$HOME/.local/bin" >> $GITHUB_PATH
-
-- name: Run the agent
-  env:
-    CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
-  run: agent -p --force "fix the failing tests"
-```
-<!-- {: data-highlight="CURSOR_API_KEY; $GITHUB_PATH"} -->
-
-Store the key with `gh secret set CURSOR_API_KEY`. For CI, encode restrictions in `permissions.allow`/`deny` instead of relying on prompts.
-
-See: [GitHub Actions](https://cursor.com/docs/cli/github-actions)
 
 ### Cloud handoff
 

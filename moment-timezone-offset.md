@@ -5,6 +5,7 @@ subtitle: Read and keep offsets
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+description: "Call `format('YYYY-MM-DD HH:mm z Z')` to print a zoned date's abbreviation and numeric UTC offset."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Moment Timezone 0.6.6, Node 26.13.1."

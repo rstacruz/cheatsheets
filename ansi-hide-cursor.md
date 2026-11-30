@@ -5,6 +5,7 @@ subtitle: Control cursor visibility in scripts
 logo: { set: icon-park-outline, name: color-card }
 category: Shell
 layout: snippet
+description: "Use `printf '\\033[?25l'` to hide the cursor; `printf '\\033[?25h'` restores it, ideally from an EXIT trap."
 last_verified_with: "ECMA-48 5th edition, Bash 5.3.0."
 created_at: 2026-11-28
 updated: 2026-11-28

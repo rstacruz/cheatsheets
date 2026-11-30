@@ -4,6 +4,7 @@ link_title: Choose a runner
 subtitle: Hosted and self-hosted labels
 category: Devops
 layout: snippet
+description: "Set `runs-on: ubuntu-latest` to run a job on GitHub's hosted Ubuntu image; pin `ubuntu-24.04` to freeze it."
 last_verified_with: "GitHub Actions runner images, ubuntu 24.04 and macos 15 labels."
 created_at: 2026-11-27
 updated: 2026-11-28

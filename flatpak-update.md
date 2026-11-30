@@ -5,6 +5,7 @@ subtitle: Refresh apps and runtimes
 logo: { set: icon-park-outline, name: app-store }
 category: Package managers
 layout: snippet
+description: "Run `flatpak update` to refresh all installed apps, runtimes, and extensions from their configured remotes."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Flatpak 1.18.4."

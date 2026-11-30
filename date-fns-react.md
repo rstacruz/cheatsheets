@@ -5,6 +5,7 @@ subtitle: Render dates in components
 logo: { set: icon-park-outline, name: calendar-three }
 category: Date libraries
 layout: snippet
+description: "Render a formatted date in React with `format(date, 'MMM d, yyyy')` inside `<time dateTime={createdAt}>`; keep the ISO value machine-readable."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "date-fns 4.4.0, React 19.2, Node 26.13.1."

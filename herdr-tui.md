@@ -1,8 +1,8 @@
 ---
-title: Herdr
+title: Herdr TUI
 subtitle: Terminal workspace manager
 logo: { src: /assets/logos/herdr.svg, mono: true }
-category: Agents
+category: Agent IDEs
 created_at: 2026-10-31
 updated: 2026-11-28
 last_verified_at: 2026-11-28
@@ -240,7 +240,7 @@ prefix = "ctrl+a"
 new_tab = ["prefix+c", "ctrl+alt+c"]
 ```
 
-Every binding is configurable, including the prefix. A binding can be a key or an array of keys; `prefix+?` lists bindings. `herdr config reset-keys` backs up `config.toml` and drops custom `[keys]` and `[[keys.command]]`; restart or `herdr server reload-config` to apply.
+Every binding is configurable, including the prefix. A binding can be a key or an array of keys; `prefix+?` lists bindings. `herdr config reset-keys` backs up `config.toml` and drops custom `[keys]` and `[[keys.command]]`; restart to apply.
 
 See: [Keybindings](https://herdr.dev/tui/docs/configuration/#keybindings)
 

@@ -5,6 +5,7 @@ subtitle: Track page views with GA4
 logo: { src: /assets/logos/vue.svg }
 category: JavaScript libraries
 layout: snippet
+description: "Run `pnpm add -D @vuepress/plugin-google-analytics@next` to install the GA4 plugin for VuePress 2."
 last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/plugin-google-analytics 2.0.0-rc.142."
 created_at: 2026-11-27
 updated: 2026-11-28

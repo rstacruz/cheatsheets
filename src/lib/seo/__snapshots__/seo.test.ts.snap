@@ -8,6 +8,10 @@ exports[`getSEOPropsForPage() > title only 1`] = `
   "meta": {
     "app:pageurl": "https://devhints.io/react",
     "description": "React cheatsheet: usage, examples, and snippets.",
+    "twitter:card": "summary_large_image",
+    "twitter:description": "React cheatsheet: usage, examples, and snippets.",
+    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
+    "twitter:title": "React cheatsheet",
   },
   "metaProperties": {
     "article:tag": [],
@@ -19,9 +23,6 @@ exports[`getSEOPropsForPage() > title only 1`] = `
     "og:title": "React cheatsheet",
     "og:type": "article",
     "og:url": "https://devhints.io/react",
-    "twitter:description": "React cheatsheet: usage, examples, and snippets.",
-    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
-    "twitter:title": "React cheatsheet",
   },
   "title": "React cheatsheet",
 }
@@ -35,6 +36,10 @@ exports[`getSEOPropsForPage() > with Markdown description 1`] = `
   "meta": {
     "app:pageurl": "https://devhints.io/react",
     "description": "A React cheatsheet (Markdown text)",
+    "twitter:card": "summary_large_image",
+    "twitter:description": "A React cheatsheet (Markdown text)",
+    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
+    "twitter:title": "React cheatsheet",
   },
   "metaProperties": {
     "article:tag": [],
@@ -46,9 +51,6 @@ exports[`getSEOPropsForPage() > with Markdown description 1`] = `
     "og:title": "React cheatsheet",
     "og:type": "article",
     "og:url": "https://devhints.io/react",
-    "twitter:description": "A React cheatsheet (Markdown text)",
-    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
-    "twitter:title": "React cheatsheet",
   },
   "title": "React cheatsheet",
 }
@@ -62,6 +64,10 @@ exports[`getSEOPropsForPage() > with description 1`] = `
   "meta": {
     "app:pageurl": "https://devhints.io/react",
     "description": "A React cheatsheet",
+    "twitter:card": "summary_large_image",
+    "twitter:description": "A React cheatsheet",
+    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
+    "twitter:title": "React cheatsheet",
   },
   "metaProperties": {
     "article:tag": [],
@@ -73,9 +79,6 @@ exports[`getSEOPropsForPage() > with description 1`] = `
     "og:title": "React cheatsheet",
     "og:type": "article",
     "og:url": "https://devhints.io/react",
-    "twitter:description": "A React cheatsheet",
-    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
-    "twitter:title": "React cheatsheet",
   },
   "title": "React cheatsheet",
 }
@@ -89,6 +92,10 @@ exports[`getSEOPropsForPage() > with description, keywords 1`] = `
   "meta": {
     "app:pageurl": "https://devhints.io/react",
     "description": "A React cheatsheet",
+    "twitter:card": "summary_large_image",
+    "twitter:description": "A React cheatsheet",
+    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
+    "twitter:title": "React cheatsheet",
   },
   "metaProperties": {
     "article:tag": [],
@@ -100,9 +107,6 @@ exports[`getSEOPropsForPage() > with description, keywords 1`] = `
     "og:title": "React cheatsheet",
     "og:type": "article",
     "og:url": "https://devhints.io/react",
-    "twitter:description": "A React cheatsheet",
-    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
-    "twitter:title": "React cheatsheet",
   },
   "title": "React cheatsheet",
 }
@@ -116,6 +120,10 @@ exports[`getSEOPropsForPage() > with keywords 1`] = `
   "meta": {
     "app:pageurl": "https://devhints.io/react",
     "description": "React cheatsheet: hooks, components, props.",
+    "twitter:card": "summary_large_image",
+    "twitter:description": "React cheatsheet: hooks, components, props.",
+    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
+    "twitter:title": "React cheatsheet",
   },
   "metaProperties": {
     "article:tag": [],
@@ -127,9 +135,6 @@ exports[`getSEOPropsForPage() > with keywords 1`] = `
     "og:title": "React cheatsheet",
     "og:type": "article",
     "og:url": "https://devhints.io/react",
-    "twitter:description": "React cheatsheet: hooks, components, props.",
-    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
-    "twitter:title": "React cheatsheet",
   },
   "title": "React cheatsheet",
 }
@@ -143,6 +148,10 @@ exports[`getSEOPropsForPage() > with seo_title 1`] = `
   "meta": {
     "app:pageurl": "https://devhints.io/react",
     "description": "React cheatsheet: usage, examples, and snippets.",
+    "twitter:card": "summary_large_image",
+    "twitter:description": "React cheatsheet: usage, examples, and snippets.",
+    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
+    "twitter:title": "React cheatsheet — hooks",
   },
   "metaProperties": {
     "article:tag": [],
@@ -154,9 +163,6 @@ exports[`getSEOPropsForPage() > with seo_title 1`] = `
     "og:title": "React cheatsheet — hooks",
     "og:type": "article",
     "og:url": "https://devhints.io/react",
-    "twitter:description": "React cheatsheet: usage, examples, and snippets.",
-    "twitter:image": "https://assets.devhints.io/previews/react.jpg",
-    "twitter:title": "React cheatsheet — hooks",
   },
   "title": "React cheatsheet — hooks",
 }

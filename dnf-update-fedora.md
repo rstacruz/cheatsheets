@@ -4,6 +4,7 @@ link_title: DNF update Fedora
 subtitle: Upgrade installed packages
 category: Package managers
 layout: snippet
+description: "Run `dnf upgrade` to upgrade every installed package to the newest version that resolves cleanly."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "DNF 4.14.0, DNF5 5.2.17.0."

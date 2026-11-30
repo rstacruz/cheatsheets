@@ -5,6 +5,7 @@ subtitle: Defaults and strict errors
 logo: { set: icon-park-outline, name: info }
 category: Python
 layout: snippet
+description: "Use `default` on an undefined name to print a fallback value, as in a missing `name` rendering as `guest`."
 last_verified_with: "Jinja 3.1.6."
 created_at: 2026-11-28
 updated: 2026-11-28

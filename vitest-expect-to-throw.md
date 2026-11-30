@@ -5,6 +5,7 @@ subtitle: Match sync and async errors
 logo: { src: /assets/logos/vitest.svg }
 category: JavaScript testing
 layout: snippet
+description: "Call `expect(() => parse('')).toThrow()` to match any thrown error; wrap the call in a function so Vitest can catch it."
 last_verified_with: "Vitest 5.1.2."
 created_at: 2026-11-29
 updated: 2026-11-29

@@ -5,6 +5,7 @@ subtitle: Fix conflicts after applying
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+description: "Run `git status --short` to list conflicted files after a stash apply; `UU` marks both sides modified."
 last_verified_with: "git 2.56.0."
 tier: t3
 created_at: 2026-11-27

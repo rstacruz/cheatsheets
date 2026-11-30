@@ -2,7 +2,12 @@ const isProd = Boolean(import.meta.env.PROD)
 
 export const site = {
   url: 'https://devhints.io',
-  title: 'Devhints.io cheatsheets'
+  title: 'Devhints.io cheatsheets',
+  name: 'Devhints',
+  author: {
+    name: 'Rico Sta. Cruz',
+    url: 'https://ricostacruz.com'
+  }
 } as const
 
 export const disqus = {
@@ -29,7 +34,7 @@ export const carbon = {
   enabled: isProd,
   // src: 'https://cdn.carbonads.com/carbon.js?serve=CE7IK5QM&placement=devhintsio'
   src: 'https://pubsrv.devhints.io/carbon.js?serve=CE7IK5QM&placement=devhintsio',
-  // Cover format, A/B tested against the zone above
+  // Cover format used on the homepage
   coverSrc:
     'https://pubsrv.devhints.io/carbon.js?serve=CWYIL2JI&placement=devhintsio&format=cover'
 } as const
@@ -38,6 +43,7 @@ export const carbon = {
 // Others holds at most 12. Enforced by src/lib/categories.test.ts.
 export const categories = [
   'Agents',
+  'Agent IDEs',
   'JavaScript',
   'Browser APIs',
   'Internationalization',

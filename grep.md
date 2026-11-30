@@ -1,5 +1,7 @@
 ---
 title: GNU grep
+seo_title: GNU grep cheatsheet — regex, patterns, options
+description: "GNU grep searches files with regular expressions, matching and pattern options, context lines, and output controls."
 subtitle: Pattern search utility
 logo: { set: icon-park-outline, name: search }
 category: CLI

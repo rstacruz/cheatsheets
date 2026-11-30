@@ -1,5 +1,7 @@
 ---
 title: Chef
+seo_title: Chef cheatsheet — cookbooks, knife, recipes
+description: "Chef Infra automates infrastructure with cookbooks, knife commands, recipes, resources, conditions, and chef-solo runs."
 subtitle: Infrastructure automation platform
 logo: { src: /assets/logos/chef.svg }
 category: Devops

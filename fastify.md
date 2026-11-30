@@ -1,5 +1,7 @@
 ---
 title: Fastify
+seo_title: Fastify cheatsheet — routes, plugins, options
+description: "Fastify builds Node.js services with routing, shorthand declarations, route options, error handling, plugins, and encapsulation."
 subtitle: Fast Node.js web framework
 logo: { src: /assets/logos/fastify.svg, mono: true }
 category: Node.js libraries

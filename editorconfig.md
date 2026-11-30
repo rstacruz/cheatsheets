@@ -1,5 +1,7 @@
 ---
 title: editorconfig
+seo_title: EditorConfig cheatsheet — properties, example, format
+description: "EditorConfig files keep indentation, line endings, and character sets consistent across editors with section-based properties."
 subtitle: Editor config format
 logo: { src: /assets/logos/editorconfig.svg, mono: true }
 prism_languages: [ini]

@@ -1,5 +1,7 @@
 ---
 title: Chunky PNG
+seo_title: Chunky PNG cheatsheet — loading, drawing, saving
+description: "ChunkyPNG loads, saves, draws on, crops, and transforms PNG images in Ruby through canvas objects and drawing methods."
 subtitle: Ruby PNG manipulation library
 logo: { set: icon-park-outline, name: picture }
 category: Ruby libraries

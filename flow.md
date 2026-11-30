@@ -1,5 +1,7 @@
 ---
 title: Flow
+seo_title: Flow cheatsheet — types, annotations, inference
+description: "Flow adds static types to JavaScript through annotations, inference, aliases, unions, optionals, object types, and imports."
 subtitle: JavaScript type checker
 logo: { src: /assets/logos/flow.svg }
 category: Build tools

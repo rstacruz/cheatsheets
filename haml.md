@@ -1,5 +1,7 @@
 ---
 title: Haml
+seo_title: Haml cheatsheet — markup, attributes, filters
+description: "Haml templates use indentation for markup, classes, IDs, attributes, Ruby code, interpolation, escaping, and filters."
 subtitle: Indentation-based HTML templating
 logo: { src: /assets/logos/haml.svg }
 category: Markup

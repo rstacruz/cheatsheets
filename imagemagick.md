@@ -1,5 +1,7 @@
 ---
 title: Imagemagick
+seo_title: ImageMagick cheatsheet — commands, resize, convert
+description: "ImageMagick converts and edits images with commands for resizing, format conversion, PDF creation, and common options."
 category: Media tools
 subtitle: Image conversion and editing suite
 logo: { src: /assets/logos/imagemagick.svg }

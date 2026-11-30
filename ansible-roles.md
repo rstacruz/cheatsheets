@@ -1,5 +1,7 @@
 ---
 title: Ansible roles
+seo_title: Ansible roles cheatsheet — structure, tasks, vars
+description: "Ansible roles organize tasks, handlers, templates, vars, and defaults into reusable directory structures for playbooks."
 subtitle: Role directory structure
 logo: { set: icon-park-outline, name: user-business }
 category: Ansible

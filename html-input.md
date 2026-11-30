@@ -1,5 +1,7 @@
 ---
 title: Input tag
+seo_title: Input tag cheatsheet — types, attributes, examples
+description: "HTML input elements define form controls through types and attributes, with examples for dates, numbers, text, and validation."
 subtitle: Type and attribute reference
 logo: { set: icon-park-outline, name: textarea }
 category: HTML

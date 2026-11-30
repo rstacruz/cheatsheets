@@ -1,5 +1,7 @@
 ---
 title: HTML
+seo_title: HTML cheatsheet — structure, elements, metadata
+description: "HTML documents use doctypes, metadata, landmarks, inline semantics, media, images, scripts, and accessible structure."
 subtitle: Document markup language
 logo: { src: /assets/logos/html.svg }
 category: HTML

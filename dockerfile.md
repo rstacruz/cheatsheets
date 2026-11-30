@@ -1,5 +1,7 @@
 ---
 title: Dockerfile
+seo_title: Dockerfile cheatsheet — instructions, builds, stages
+description: "Dockerfile instructions such as FROM, RUN, COPY, ENV, and CMD build container images, with multi-stage builds and cache mounts."
 subtitle: Container image build file
 logo: { src: /assets/logos/docker.svg }
 category: Containers

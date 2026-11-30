@@ -1,5 +1,7 @@
 ---
 title: Git log format string
+seo_title: Git log format cheatsheet — placeholders, pretty
+description: "Git log format strings place commit hashes, authors, dates, refs, and bodies into custom pretty output for history listings."
 subtitle: Log format placeholder reference
 logo: { set: icon-park-outline, name: format }
 category: Git

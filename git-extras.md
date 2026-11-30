@@ -1,5 +1,7 @@
 ---
 title: Git extras
+seo_title: Git extras cheatsheet — commands, branches, tags
+description: "Git extras adds utilities for branches, tags, inspection, GitHub workflows, and convenience commands to everyday Git use."
 subtitle: Collection of Git utilities
 logo: { set: icon-park-outline, name: puzzle }
 category: Git

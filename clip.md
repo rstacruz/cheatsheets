@@ -1,5 +1,7 @@
 ---
 title: Command Line Interface Pages
+seo_title: CLI Pages cheatsheet — layout, tags, placeholders
+description: "CLI Pages documents commands with page layout, summary tags, placeholders, and syntax rules for reusable command-line reference pages."
 subtitle: CLI cheatsheet format
 logo: { set: icon-park-outline, name: page }
 category: CLI

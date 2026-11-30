@@ -1,5 +1,7 @@
 ---
 title: Git revisions
+seo_title: Git revisions cheatsheet — refs, ranges, commits
+description: "Git revisions identify commits and ranges through refs, ancestry operators, search expressions, and checkout-compatible syntax."
 subtitle: Revision syntax reference
 logo: { set: icon-park-outline, name: list }
 category: Git
@@ -7,7 +9,6 @@ last_verified_with: "Git 2.56.0."
 created_at: 2015-09-10
 updated: 2026-11-22
 tier: t3
-description: ""
 intro: |
   A list of revision specifications you can use with `git log` and many other Git commands. Summarized from `gitrevisions(7)` man page.
 links:

@@ -1,5 +1,7 @@
 ---
 title: ExUnit
+seo_title: ExUnit cheatsheet — assertions, setup, async
+description: "ExUnit writes Elixir tests with assertions, setup callbacks, async cases, pattern matching, and IO and log capture."
 subtitle: Elixir test framework
 logo: { set: icon-park-outline, name: flask }
 category: Elixir

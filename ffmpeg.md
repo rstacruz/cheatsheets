@@ -1,5 +1,7 @@
 ---
 title: ffmpeg
+seo_title: FFmpeg cheatsheet — commands, options, formats
+description: "FFmpeg transcodes audio and video with codec and bitrate options, stream selection, filters, and conversion examples."
 subtitle: Audio and video transcoder
 logo: { src: /assets/logos/ffmpeg.svg, mono: true }
 category: Media tools

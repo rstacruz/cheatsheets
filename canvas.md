@@ -1,5 +1,7 @@
 ---
 title: Canvas
+seo_title: Canvas cheatsheet — drawing, shapes, gradients
+description: "Canvas 2D context draws shapes, paths, images, gradients, and text with transformations, styles, shadows, and animation loops."
 subtitle: HTML canvas drawing API
 logo: { set: icon-park-outline, name: paint }
 category: Browser APIs

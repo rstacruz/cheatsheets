@@ -1,5 +1,7 @@
 ---
 title: Find
+seo_title: Find cheatsheet — conditions, actions, examples
+description: "GNU find searches directories by name, type, size, access time, and conditions, then runs actions on matching paths."
 subtitle: File search utility
 logo: { set: icon-park-outline, name: file-search }
 category: CLI

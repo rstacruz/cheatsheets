@@ -1,5 +1,7 @@
 ---
 title: git log
+seo_title: git log cheatsheet — filters, ranges, formatting
+description: "git log reviews commit history with revision ranges, search filters, limiting and ordering options, and custom output formats."
 subtitle: Commit history viewer
 logo: { set: icon-park-outline, name: history }
 category: Git

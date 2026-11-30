@@ -1,5 +1,7 @@
 ---
 title: Ansible modules
+seo_title: Ansible modules cheatsheet — tasks, packages, copy
+description: "Ansible modules perform playbook work with fully qualified names such as ansible.builtin.apt, covering packages, files, services, and source control."
 subtitle: Module reference for playbooks
 logo: { set: icon-park-outline, name: puzzle }
 category: Ansible

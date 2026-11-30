@@ -1,5 +1,7 @@
 ---
 title: Command line stuff
+seo_title: Command line cheatsheet — ls, tail, sudo
+description: "Command-line basics cover ls listing formats and options, tail, sudo, wc, file descriptors, and common Unix shell commands."
 subtitle: Unix shell basics
 logo: { set: icon-park-outline, name: terminal }
 category: Shell

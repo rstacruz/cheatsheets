@@ -1,5 +1,7 @@
 ---
 title: "Ansible quickstart"
+seo_title: Ansible quickstart cheatsheet — inventory, playbooks
+description: "Ansible quickstart covers installing Ansible, writing an inventory and first playbook, and running ansible-playbook against hosts."
 subtitle: First-playbook walkthrough
 logo: { src: /assets/logos/ansible.svg }
 category: Ansible
@@ -7,7 +9,6 @@ last_verified_with: "ansible-core 2.22."
 created_at: 2014-02-25
 updated: 2026-11-25
 tier: t3
-description: |
   A quick guide to getting started with your first Ansible playbook.
 intro: |
   Walkthrough for installing Ansible, creating an inventory and playbook, and running your first playbook.

@@ -1,5 +1,7 @@
 ---
 title: Git branches
+seo_title: Git branches cheatsheet — create, delete, remotes
+description: "Git branches create, list, rename, merge, and delete local and remote branches, with worktrees and undo workflows."
 subtitle: Branch management workflow
 logo: { set: icon-park-outline, name: branch }
 category: Git

@@ -1,5 +1,7 @@
 ---
 title: Elixir metaprogramming
+seo_title: Elixir metaprogramming cheatsheet — macros, quote
+description: "Elixir metaprogramming generates code at compile time with quote and unquote, macro definitions, pseudo-variables, and environment data."
 subtitle: Macro-based code generation
 logo: { src: /assets/logos/elixir.svg, mono: true }
 category: Elixir

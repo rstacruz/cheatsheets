@@ -1,5 +1,7 @@
 ---
 title: Applinks
+seo_title: Applinks cheatsheet — metadata, deep links, iOS
+description: "Applinks metadata connects web pages to mobile apps through iOS and Android deep links, web fallbacks, and app meta tags."
 subtitle: Deep-link metadata standard
 logo: { set: icon-park-outline, name: deeplink }
 category: HTML

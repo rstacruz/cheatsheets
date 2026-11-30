@@ -1,5 +1,7 @@
 ---
 title: Handlebars.js
+seo_title: Handlebars.js cheatsheet — templates, helpers, partials
+description: "Handlebars.js compiles templates, escapes values, renders partials, and registers built-in or custom helpers for pages."
 subtitle: JavaScript templating engine
 logo: { src: /assets/logos/handlebars.svg, mono: true }
 category: JavaScript libraries

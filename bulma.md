@@ -1,5 +1,7 @@
 ---
 title: Bulma
+seo_title: Bulma cheatsheet — columns, modifiers, breakpoints
+description: "Bulma provides responsive screen sizes, flexbox columns, modifiers, typography helpers, and WYSIWYG content styles for CSS layouts."
 subtitle: Flexbox-based CSS framework
 logo: { src: /assets/logos/bulma.svg }
 category: CSS
@@ -11,7 +13,6 @@ updated: 2018-11-19
 tier: t3
 authors:
   - github: benolot
-description: |
   Basic guide on how to use Bulma, the lightweight css flexbox framework.
 intro: |
   Bulma reference for responsive breakpoints, columns, modifiers, typography helpers, and WYSIWYG content.

@@ -1,5 +1,7 @@
 ---
 title: Apache Cordova
+seo_title: Cordova cheatsheet — commands, plugins, builds
+description: "Apache Cordova builds cross-platform mobile apps with CLI commands for platforms, plugins, builds, and emulator runs."
 category: JavaScript libraries
 subtitle: Cross-platform mobile app builder
 logo: { src: /assets/logos/cordova.svg, mono: true }

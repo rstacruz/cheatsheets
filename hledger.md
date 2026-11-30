@@ -1,5 +1,7 @@
 ---
 title: Hledger
+seo_title: Hledger cheatsheet — reports, queries, periods
+description: "Hledger produces plain-text accounting reports with queries, status filters, periods, intervals, display formats, and commands."
 subtitle: Ledger-compatible accounting tool
 logo: { set: icon-park-outline, name: book }
 category: Plain-text accounting

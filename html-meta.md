@@ -1,5 +1,7 @@
 ---
 title: HTML meta tags
+seo_title: HTML meta tags cheatsheet — Open Graph, icons
+description: "HTML meta tags declare charset, description, Open Graph metadata, Apple tags, theme colors, manifests, and app icons."
 subtitle: Document metadata tags
 logo: { set: icon-park-outline, name: label }
 category: HTML

@@ -1,5 +1,7 @@
 ---
 title: DOM Range
+seo_title: DOM Range cheatsheet — createRange, methods, offsets
+description: "DOM Range selects parts of a document with createRange, boundary methods, collapsing, string extraction, and read-only attributes."
 subtitle: Document range API
 logo: { set: icon-park-outline, name: browser }
 category: Browser APIs

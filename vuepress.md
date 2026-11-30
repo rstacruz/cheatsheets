@@ -425,49 +425,6 @@ Set `base` to `/<repo>/` for a project site, or `/` for a user site or custom do
 
 See: [GitHub Pages](https://v2.vuepress.vuejs.org/guide/deployment.html#github-pages)
 
-### Pages workflow
-
-```yaml
-name: docs
-on:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 12
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm docs:build
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: docs/.vuepress/dist
-      - id: deployment
-        uses: actions/deploy-pages@v5
-```
-<!-- {: data-highlight="actions/deploy-pages@v5"} -->
-
-Builds and deploys on pushes to `main`. Choose GitHub Actions as the Pages source.
-
-See: [GitHub Pages](https://v2.vuepress.vuejs.org/guide/deployment.html#github-pages)
-
 ### Netlify and Vercel
 
 #### Netlify

@@ -236,7 +236,6 @@ See: [Modelfile reference](https://docs.ollama.com/modelfile.md)
 ### Parameters
 
 ```text
-PARAMETER temperature 0.7
 PARAMETER num_ctx 8192
 PARAMETER stop "END"
 ```
@@ -300,31 +299,6 @@ curl http://localhost:11434/api/tags
 Local requests need no key; cloud requests use `https://ollama.com/api` with `Authorization: Bearer $OLLAMA_API_KEY`.
 
 See: [API introduction](https://docs.ollama.com/api/introduction.md)
-
-### Python library
-
-#### Install
-
-```bash
-pip install ollama
-```
-
-#### Chat
-
-```python
-from ollama import chat
-
-response = chat(
-    model='qwen3.5:0.8b',
-    messages=[{'role': 'user', 'content': 'Hi'}]
-)
-print(response.message.content)
-```
-<!-- {: data-highlight="chat("} -->
-
-The same calls work against a local server or the hosted API.
-
-See: [ollama-python](https://github.com/ollama/ollama-python)
 
 ## Also see
 

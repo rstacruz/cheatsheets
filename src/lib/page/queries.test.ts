@@ -604,19 +604,13 @@ test('family pages put the parent first and skip the page itself', () => {
 
 test('family pages on an index sheet list its members', () => {
   expect(
-    getFamilyPages(familyPages, familyPages.javascript).map(
-      (page) => page.slug
-    )
+    getFamilyPages(familyPages, familyPages.javascript).map((page) => page.slug)
   ).toEqual(['js-string', 'js-array'])
   expect(
-    getFamilyPages(familyPages, familyPages.javascript).map(
-      (page) => page.slug
-    )
+    getFamilyPages(familyPages, familyPages.javascript).map((page) => page.slug)
   ).not.toContain('hidden-member')
   expect(
-    getFamilyPages(familyPages, familyPages.javascript).map(
-      (page) => page.slug
-    )
+    getFamilyPages(familyPages, familyPages.javascript).map((page) => page.slug)
   ).not.toContain('tests/member')
 })
 

@@ -35,7 +35,7 @@ const { name = 'Astronaut' } = Astro.props
 
 **Runs on the server.** Frontmatter is TypeScript; the template is HTML with `{}` expressions. See [Astro components](https://docs.astro.build/en/basics/astro-components/).
 
-### Render it in a page
+### Use a component in a page
 <!-- {: .-snippet} -->
 
 ```html

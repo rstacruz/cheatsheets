@@ -72,7 +72,7 @@ npx astro add mdx
 ```
 <!-- {: data-highlight="astro add mdx"} -->
 
-**Installs and configures.** The command adds dependencies and edits Astro's config files. See [astro add](https://docs.astro.build/en/reference/cli-reference/#astro-add).
+**Adds and configures the integration.** The command adds dependencies and edits Astro's config files. See [astro add](https://docs.astro.build/en/reference/cli-reference/#astro-add).
 
 ### Run in the background
 <!-- {: .-snippet} -->

@@ -533,7 +533,7 @@ See: [Framework components](https://docs.astro.build/en/guides/framework-compone
 ![A browser page of static .astro regions with one bounded React island carrying a client:load badge](/assets/illustrations/astro-islands.svg "Only the bordered island ships JavaScript; the rest of the page is static HTML.")
 <!-- {: .-figure } -->
 
-| Component | When to use |
+| Choice | When to use |
 | --- | --- |
 | `.astro` | Static markup, layouts, data fetching |
 | `client:load` | Interactive UI needed immediately |
@@ -546,13 +546,7 @@ See: [Islands](https://docs.astro.build/en/concepts/islands/)
 
 ## CLI
 
-### Commands
-
-```bash
-astro check
-```
-
-#### Common commands
+### Common commands
 
 | Command | Purpose |
 | --- | --- |
@@ -611,9 +605,9 @@ See: [Integrations](https://docs.astro.build/en/guides/integrations-guide/)
 
 - [Vite cheatsheet](./vite)
 - [SvelteKit cheatsheet](./sveltekit)
-- [Astro CLI](./astro-cli)
-- [Astro components](./astro-components)
-- [Astro props](./astro-props)
+- [Astro CLI commands](./astro-cli)
+- [Create Astro components](./astro-components)
+- [Astro component props](./astro-props)
 - [Astro slots and children](./astro-slots)
 - [Components in Astro Markdown](./astro-mdx)
 - [Tailwind in Astro](./astro-tailwind)

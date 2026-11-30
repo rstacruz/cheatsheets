@@ -49,7 +49,7 @@ const { title, count = 0 } = Astro.props
 
 **Types the component API.** A local `Props` interface is picked up without an export. See [Component props](https://docs.astro.build/en/basics/astro-components/#component-props).
 
-### Read them in a layout
+### Read props in a layout
 <!-- {: .-snippet} -->
 
 ```html

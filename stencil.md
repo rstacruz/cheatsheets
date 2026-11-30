@@ -3,7 +3,7 @@ title: Stencil
 seo_title: Stencil cheatsheet — components, state, slots
 description: >-
   Stencil web component compiler: component setup, DOM events, state and array updates,
-  slots, lifecycle hooks, and deployment examples.
+  slots, lifecycle hooks, and an example component.
 subtitle: Web component compiler
 logo: { src: /assets/logos/stencil.svg }
 category: Build tools

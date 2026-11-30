@@ -27,7 +27,8 @@ fragments:
   - "Connected"
   - "local"
   - "claude mcp"
-  - "mcp.notion.com"
+  - "npx -y"
+  - "airtable"
 links:
   - title: Claude Code cheatsheet
     url: /claude-code
@@ -44,12 +45,13 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-claude mcp add --transport http notion \
-  https://mcp.notion.com/mcp
+claude mcp add airtable \
+  --env AIRTABLE_API_KEY=... \
+  -- npx -y airtable-mcp-server
 ```
 <!-- {: data-highlight="claude mcp add"} -->
 
-**Adds a remote HTTP server.** Stdio servers use `claude mcp add <name> --env KEY=... -- <command>`; `--` separates Claude's flags from the server command. See [MCP](https://code.claude.com/docs/en/mcp).
+**Adds a local stdio server.** `--` separates Claude's flags from the command; `--env` passes credentials. HTTP servers use `--transport http <name> <url>`. See [MCP](https://code.claude.com/docs/en/mcp).
 
 ### Choose a scope
 <!-- {: .-snippet} -->
@@ -62,12 +64,13 @@ claude mcp add --scope project \
 
 **Chooses where it loads.** `local` is private to this project in `~/.claude.json`; `project` writes `.mcp.json` and needs approval; `--scope user` loads everywhere. `-s` is short. See [installation scopes](https://code.claude.com/docs/en/mcp#mcp-installation-scopes).
 
-### Verify the connection
+### Load and verify
 <!-- {: .-snippet} -->
 
 ```bash
+claude --mcp-config mcp.json
 claude mcp list
 ```
-<!-- {: data-highlight="claude mcp list"} -->
+<!-- {: data-highlight="claude --mcp-config mcp.json; claude mcp list"} -->
 
-**Checks the connection.** Statuses include `✔ Connected` and `⏸ Pending approval`; use `claude mcp get notion` for details. In-session `/mcp` manages connections. `claude --mcp-config mcp.json` loads servers for one run. See [server status](https://code.claude.com/docs/en/mcp#server-status).
+**Loads and checks servers.** `--mcp-config` loads servers for one run; `mcp list` shows `✔ Connected` or `⏸ Pending approval`. Use `claude mcp get notion` for details; in-session `/mcp` manages them. See [server status](https://code.claude.com/docs/en/mcp#server-status).

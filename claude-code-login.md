@@ -61,7 +61,7 @@ claude auth logout
 ```
 <!-- {: data-highlight="claude auth status; claude auth logout"} -->
 
-**Shows the active credential.** `--text` prints plain status, including `Sign-in ends` on recent versions; `logout` clears it. In a session, use `/login`, `/logout`, or `/status` instead. See [authentication](https://code.claude.com/docs/en/authentication#check-when-a-stored-login-ends).
+**Checks and clears auth.** `claude auth status --text` prints plain status with `Sign-in ends` on recent versions; `claude auth logout` clears it. In a session, use `/login`, `/logout`, or `/status`. See [authentication](https://code.claude.com/docs/en/authentication#check-when-a-stored-login-ends).
 
 ### Headless runs and expiry
 <!-- {: .-snippet} -->

@@ -5,7 +5,7 @@ subtitle: Typed URL state
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
-description: "Use `validateSearch: Search` to parse URL state, read it with `Route.useSearch()`, and write it with `search={{ q: 'router' }}`."
+description: "Use `validateSearch: Search` to parse URL state, read it with `Route.useSearch()`, and write it with `search={{ page: 2, q: 'router' }}`."
 created_at: 2026-12-01
 updated: 2026-12-01
 links:
@@ -54,7 +54,10 @@ function Results() {
 <!-- {: .-snippet} -->
 
 ```tsx
-<Link to="/search" search={{ page: 2 }}>
+<Link
+  to="/search"
+  search={{ page: 2, q: 'router' }}
+>
   Page 2
 </Link>
 ```

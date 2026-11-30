@@ -36,7 +36,7 @@ export const Route = createFileRoute('/posts')({
   ),
 })
 ```
-<!-- {: data-highlight="Outlet"} -->
+<!-- {: data-highlight="<Outlet"} -->
 
 **Wraps child routes.** A `route.tsx` file is the layout for sibling route files. See [Outlets](https://tanstack.com/router/latest/docs/framework/react/guide/outlets).
 
@@ -62,6 +62,9 @@ export const Route = createFileRoute(
 #### src/routes/_authenticated.tsx
 
 ```tsx
+import { createFileRoute, Outlet }
+  from '@tanstack/react-router'
+
 export const Route = createFileRoute(
   '/_authenticated',
 )({

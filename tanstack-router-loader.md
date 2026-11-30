@@ -61,7 +61,7 @@ export const Route = createFileRoute('/posts')({
 ```
 <!-- {: data-highlight="loaderDeps"} -->
 
-**Controls cache keys.** Declare only the search values the loader reads. See [Data loading](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading).
+**Controls cache keys.** Requires a `validateSearch` that defines `page`; declare only the values the loader reads. See [Data loading](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading).
 
 ### Avoid circular imports
 <!-- {: .-snippet} -->

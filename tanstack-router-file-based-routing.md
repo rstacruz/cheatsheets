@@ -41,6 +41,8 @@ export default defineConfig({
 ### Create the root route
 <!-- {: .-snippet} -->
 
+#### src/routes/__root.tsx
+
 ```tsx
 import { createRootRoute, Outlet }
   from '@tanstack/react-router'
@@ -55,6 +57,8 @@ export const Route = createRootRoute({
 
 ### Add an index route
 <!-- {: .-snippet} -->
+
+#### src/routes/index.tsx
 
 ```tsx
 import { createFileRoute }
@@ -71,6 +75,8 @@ export const Route = createFileRoute('/')({
 ### Add a dynamic route
 <!-- {: .-snippet} -->
 
+#### src/routes/posts/$postId.tsx
+
 ```tsx
 export const Route = createFileRoute(
   '/posts/$postId',
@@ -85,7 +91,7 @@ export const Route = createFileRoute(
 ### Import the generated tree
 <!-- {: .-snippet} -->
 
-#### main.tsx
+#### src/main.tsx
 
 ```tsx
 import { routeTree }

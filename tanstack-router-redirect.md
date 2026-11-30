@@ -17,6 +17,7 @@ links:
 
 ## Redirect from routes
 <!-- {: .-snippets} -->
+
 ### Guard a layout
 <!-- {: .-snippet} -->
 
@@ -60,9 +61,9 @@ import { useRouter }
   from '@tanstack/react-router'
 
 const router = useRouter()
-const { redirect } = Route.useSearch()
+const search = Route.useSearch()
 
-router.history.push(redirect)
+router.history.push(search.redirect)
 ```
 <!-- {: data-highlight="router.history.push("} -->
 

@@ -34,7 +34,7 @@ export const Route = createRootRoute({
   ),
 })
 ```
-<!-- {: data-highlight="TanStackRouterDevtools"} -->
+<!-- {: data-highlight="<TanStackRouterDevtools"} -->
 
 **Connects automatically.** Rendering inside the root route passes the router instance. See [Devtools](https://tanstack.com/router/latest/docs/framework/react/devtools).
 
@@ -59,6 +59,6 @@ import { TanStackRouterDevtoolsInProd }
 
 <TanStackRouterDevtoolsInProd />
 ```
-<!-- {: data-highlight="TanStackRouterDevtoolsInProd"} -->
+<!-- {: data-highlight="<TanStackRouterDevtoolsInProd"} -->
 
 **Opts into a production panel.** The regular devtools component only runs in development. See [Devtools](https://tanstack.com/router/latest/docs/framework/react/devtools).

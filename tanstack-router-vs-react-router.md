@@ -5,7 +5,7 @@ subtitle: Routing model differences
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
-description: "Compare `createRouter({ routeTree })` with `createBrowserRouter()`, typed `Route.useSearch()` with `useSearchParams()`, and route loaders."
+description: "Use `createRouter({ routeTree })` for a generated typed tree, versus `createBrowserRouter(routes)` for a route object tree in React Router."
 created_at: 2026-12-01
 updated: 2026-12-01
 links:
@@ -76,7 +76,7 @@ loader: ({ params }) => (
 )
 ```
 
-**Both load before render.** TanStack Router adds stale-time caching and preloading. See [Data loading](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading).
+**Both load before render.** TanStack Router adds stale-time loader caching; both routers support prefetching. See [Data loading](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading).
 
 ### Forms and actions
 <!-- {: .-snippet} -->

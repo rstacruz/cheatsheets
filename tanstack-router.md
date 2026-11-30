@@ -21,7 +21,7 @@ fragments:
   - "Route.useSearch"
   - "Route.useParams"
   - "loader: async"
-  - "Route.useLoader"
+  - "useLoaderData"
   - "beforeLoad"
   - "throw redirect"
   - "<Outlet />"
@@ -150,7 +150,7 @@ Every route file exports a value named `Route`. See: [File-based routing](https:
 | `src/routes/_layout.tsx`       | `/_layout`         |
 <!-- {: .-headers} -->
 
-Filenames derive the route id; `route.tsx` wraps sibling routes. See: [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing)
+Filenames derive the route id; `route.tsx` wraps child routes. See: [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing)
 
 ### Dynamic segments
 
@@ -403,6 +403,8 @@ Give the layout at least one child, and make `/login` validate a `redirect` stri
 
 ### Typed context
 
+#### Context type
+
 ```tsx
 export const Route = createRootRouteWithContext<{
   auth: AuthState | undefined
@@ -412,7 +414,7 @@ export const Route = createRootRouteWithContext<{
 ```
 <!-- {: data-highlight="createRootRouteWithContext"} -->
 
-#### Router setup
+#### Router
 
 ```tsx
 const router = createRouter({
@@ -421,6 +423,13 @@ const router = createRouter({
 })
 ```
 <!-- {: data-highlight="context"} -->
+
+#### Provider
+
+```tsx
+<RouterProvider router={router} context={{ auth }} />
+```
+<!-- {: data-highlight="context={{ auth }}"} -->
 
 Hooks cannot run inside `beforeLoad`; pass auth state through context. See: [Router context](https://tanstack.com/router/latest/docs/framework/react/guide/router-context)
 
@@ -471,7 +480,7 @@ export const Route = createRootRoute({
   ),
 })
 ```
-<!-- {: data-highlight="TanStackRouterDevtools"} -->
+<!-- {: data-highlight="<TanStackRouterDevtools"} -->
 
 Mounting inside the root route connects it to the router automatically. See: [Devtools](https://tanstack.com/router/latest/docs/framework/react/devtools)
 

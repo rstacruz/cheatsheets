@@ -68,4 +68,4 @@ const hasAside = Astro.slots.has('aside')
 ```
 <!-- {: data-highlight="Astro.slots.has"} -->
 
-**Tests supplied content.** `render()` returns a slot's HTML as a string. See [Slots](https://docs.astro.build/en/basics/astro-components/).
+**Tests supplied content.** `Astro.slots.render()` returns `Promise<string>`. See [Slots](https://docs.astro.build/en/basics/astro-components/).

@@ -58,7 +58,7 @@ npx astro check
 npx astro sync
 ```
 
-**Catches type errors.** `check` needs `@astrojs/check` and TypeScript 6; `sync` regenerates `.astro/types.d.ts`. See [astro check](https://docs.astro.build/en/reference/cli-reference/#astro-check).
+**Catches type errors.** `check` needs `@astrojs/check` and TypeScript 5 or 6; `sync` regenerates `.astro/types.d.ts`. See [astro check](https://docs.astro.build/en/reference/cli-reference/#astro-check).
 
 ### Add an integration
 <!-- {: .-snippet} -->

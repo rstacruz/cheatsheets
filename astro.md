@@ -439,7 +439,7 @@ export const GET: APIRoute = () =>
     headers: { 'Content-Type': 'application/json' },
   })
 ```
-<!-- {: data-highlight="APIRoute"} -->
+<!-- {: data-highlight="GET: APIRoute"} -->
 
 Export `GET`, `POST`, `PUT` and others; `HEAD` is derived from `GET`.
 
@@ -566,7 +566,7 @@ astro check
 | `astro add react` | Install an integration |
 | `astro info` | Show project setup |
 
-`astro check` needs `@astrojs/check` and TypeScript 6; TS 7 is unsupported in Astro 7.4. `sync` writes `.astro/types.d.ts`.
+`astro check` needs `@astrojs/check` and TypeScript 5 or 6; TS 7 is outside its peer range. `sync` writes `.astro/types.d.ts`.
 
 See: [CLI reference](https://docs.astro.build/en/reference/cli-reference/)
 

@@ -1,5 +1,7 @@
 ---
 title: docker-compose
+seo_title: Docker Compose cheatsheet — commands, config, volumes
+description: "Docker Compose defines multi-container apps; this reference covers the file format, service commands, networking and volumes."
 subtitle: Multi-container app definition
 logo: { src: /assets/logos/docker.svg }
 category: Containers

@@ -1,5 +1,7 @@
 ---
 title: bat
+seo_title: bat cheatsheet — highlighting, themes, ranges
+description: "bat prints files with syntax highlighting, line numbers and Git change markers, plus themes, line ranges and pager behavior in pipelines."
 subtitle: Cat clone with syntax highlighting
 logo: { src: /assets/logos/bat.svg, mono: true }
 category: Shell

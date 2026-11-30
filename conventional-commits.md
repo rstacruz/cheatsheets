@@ -1,5 +1,7 @@
 ---
 title: Conventional Commits
+seo_title: Conventional Commits cheatsheet — types, scopes, semver
+description: "Conventional Commits messages use types, scopes, breaking changes and footers, mapped to SemVer releases by commitlint and semantic-release."
 subtitle: Structured messages that drive releases
 logo: { set: icon-park-outline, name: message }
 category: Git

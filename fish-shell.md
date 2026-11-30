@@ -1,7 +1,7 @@
 ---
 title: Fish shell
 seo_title: Fish shell cheatsheet — syntax, variables, functions
-description: "Fish shell syntax: variables, functions, control flow and history. Reference."
+description: "Fish shell syntax covers variables, lists, strings, control flow and functions, with autosuggestions, key bindings and completions."
 subtitle: Interactive shell with autosuggestions
 logo: { src: /assets/logos/fishshell.svg }
 category: Shell

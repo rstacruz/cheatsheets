@@ -1,5 +1,6 @@
 ---
 title: HTTP Status
+seo_title: HTTP status codes cheatsheet — codes, redirects, errors
 subtitle: Three-digit response code list
 logo: { set: icon-park-outline, name: info }
 category: API
@@ -24,7 +25,7 @@ updated: 2026-11-28
 last_verified_at: 2026-11-28
 last_verified_with: "RFC 9110, RFC 4918, IANA HTTP Status Code Registry."
 description: |
-  List of HTTP Status codes and links to description.
+  HTTP status codes list the 1xx–5xx response classes, redirects, client errors and server errors, with RFC 9110 and IANA registry links.
 intro: |
   Three-digit responses listed in the [IANA registry](https://www.iana.org/assignments/http-status-codes); [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes) defines most of them.
 links:

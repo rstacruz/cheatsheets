@@ -1,5 +1,6 @@
 ---
 title: regexp
+seo_title: regexp cheatsheet — character classes, groups, quantifiers
 subtitle: Regular expression syntax
 logo: { set: icon-park-outline, name: find }
 category: Others
@@ -23,7 +24,7 @@ created_at: 2014-02-25
 updated: 2026-11-26
 last_verified_with: "Node 26.13.1, PCRE2 10.49."
 description: |
-  Regular expression syntax reference with patterns, anchors, groups, and flags.
+  Regular expressions cover character classes, anchors, escaped characters, groups, quantifiers and lookarounds in JavaScript and PCRE2.
 ---
 
 ## RegExp

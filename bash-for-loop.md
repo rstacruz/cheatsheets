@@ -1,5 +1,7 @@
 ---
 title: Bash for loop
+seo_title: Bash for loop cheatsheet — ranges, files, arrays
+description: "Bash for loops iterate lists, brace ranges, arrays, globs and command output, with quoting rules, null-delimited reads and loop control."
 subtitle: Iterate lists, ranges, and files
 logo: { src: /assets/logos/bash.svg }
 category: Shell

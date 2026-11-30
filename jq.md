@@ -1,5 +1,7 @@
 ---
 title: jq
+seo_title: jq cheatsheet — filters, select, sort_by
+description: "jq filters JSON on the command line: access fields, iterate arrays, select and map values, sort groups, build objects and export CSV."
 subtitle: JSON processor
 logo: { set: icon-park-outline, name: terminal }
 category: CLI

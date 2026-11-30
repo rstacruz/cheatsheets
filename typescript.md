@@ -1,5 +1,7 @@
 ---
 title: TypeScript
+seo_title: TypeScript cheatsheet — types, generics, compiler options
+description: "TypeScript types cover primitives, aliases, unions, generics, keyof and compiler options in version 7."
 subtitle: Typed superset of JavaScript
 logo: { src: /assets/logos/typescript.svg }
 category: Build tools

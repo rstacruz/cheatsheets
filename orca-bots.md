@@ -1,5 +1,7 @@
 ---
 title: Orca Bots
+seo_title: "Orca Bots cheatsheet — triggers, chat, CLI"
+description: "Orca Bots commands: create bots, chat from Slack and GitHub, schedule prompts, start on events, and manage permissions."
 subtitle: AI teammates inside Orca
 logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs

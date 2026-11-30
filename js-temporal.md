@@ -1,5 +1,7 @@
 ---
 title: JavaScript Temporal
+seo_title: JavaScript Temporal cheatsheet — dates, zones, durations
+description: "JavaScript Temporal API for dates and times: PlainDate, Instant and ZonedDateTime values, arithmetic, time zones, durations and formatting."
 subtitle: Modern date and time API
 logo: { set: icon-park-outline, name: calendar }
 category: JavaScript

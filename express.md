@@ -1,5 +1,7 @@
 ---
 title: Express
+seo_title: Express cheatsheet — routing, middleware, request
+description: "Express routing and middleware cover request parameters, JSON bodies, static files, templates and error handlers in version 5."
 subtitle: Node.js web framework
 logo: { src: /assets/logos/express.svg, mono: true }
 category: Node.js libraries

@@ -1,5 +1,7 @@
 ---
 title: Intl.DurationFormat
+seo_title: Intl.DurationFormat cheatsheet — styles, units, locales
+description: "Intl.DurationFormat renders duration records with long, short, narrow or digital styles, per-unit options, fractional seconds and locale output."
 subtitle: Locale-aware duration formatter
 logo: { set: icon-park-outline, name: stopwatch }
 category: Internationalization

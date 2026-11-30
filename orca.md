@@ -1,5 +1,7 @@
 ---
 title: Orca
+seo_title: "Orca cheatsheet — worktrees, review, ship"
+description: "Orca worktrees: start tasks in isolated checkouts, review diffs, commit and push, open PRs, and run agents remotely."
 subtitle: Agent development environment
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs

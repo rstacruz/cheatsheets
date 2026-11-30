@@ -1,5 +1,7 @@
 ---
 title: Rollup.js
+seo_title: Rollup.js cheatsheet — bundling, plugins, formats
+description: "Rollup bundles ES modules with tree-shaking; the reference covers CLI flags, config files, output formats and plugins."
 subtitle: JavaScript module bundler with tree-shaking
 logo: { src: /assets/logos/rollup.svg }
 category: Build tools

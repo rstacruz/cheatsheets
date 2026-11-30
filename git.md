@@ -1,5 +1,7 @@
 ---
 title: Git
+seo_title: Git cheatsheet — status, branches, undo
+description: "Git commands for staging and committing changes, branching and merging, undoing mistakes, searching history and syncing with remotes."
 subtitle: Everyday version control
 logo: { src: /assets/logos/git.svg }
 category: Git

@@ -1,5 +1,7 @@
 ---
 title: npm
+seo_title: "npm cheatsheet — commands, install, list"
+description: "npm commands: install packages, list dependencies, run scripts, audit, update versions, manage workspaces, and publish."
 subtitle: Node.js package manager
 logo: { src: /assets/logos/npm.svg }
 category: Package managers

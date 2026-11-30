@@ -25,7 +25,7 @@ updated: 2026-11-28
 last_verified_at: 2026-11-28
 last_verified_with: "Terraform 1.17.2."
 description: |
-  A practical reference for Terraform configuration and CLI workflows.
+  Terraform commands and configuration cover providers, resources, variables, state, modules and workflows from init through apply.
 intro: |
   [Terraform](https://developer.hashicorp.com/terraform) is an infrastructure-as-code tool for building, changing, and versioning infrastructure safely and efficiently. This reference covers the CLI, configuration, state, and modules.
 links:

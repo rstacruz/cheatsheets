@@ -1,5 +1,7 @@
 ---
 title: Next.js
+seo_title: Next.js cheatsheet — app router, caching, actions
+description: "Next.js App Router covers pages, layouts, Server and Client Components, fetch caching, route handlers and server actions."
 subtitle: React framework for the web
 logo: { src: /assets/logos/nextjs.svg, mono: true }
 category: JavaScript libraries

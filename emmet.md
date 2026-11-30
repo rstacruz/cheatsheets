@@ -1,7 +1,7 @@
 ---
 title: Emmet
 seo_title: Emmet cheatsheet — abbreviations, HTML, CSS
-description: "Emmet abbreviations: HTML and CSS nesting, numbering and attributes. Reference."
+description: "Emmet abbreviations expand into HTML and CSS: child, sibling and climb-up operators, grouping, numbering, attributes and text."
 subtitle: HTML abbreviation expander
 logo: { src: /assets/logos/emmet.svg }
 category: Markup

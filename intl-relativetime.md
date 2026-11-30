@@ -1,5 +1,7 @@
 ---
 title: Intl.RelativeTimeFormat
+seo_title: Intl.RelativeTimeFormat cheatsheet — time ago, locale, style
+description: "Intl.RelativeTimeFormat formats signed numbers and units as locale-aware phrases, with style options, locale differences and a time-ago helper."
 subtitle: Locale-aware relative time
 logo: { set: icon-park-outline, name: time }
 category: Internationalization

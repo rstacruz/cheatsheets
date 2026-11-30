@@ -1,5 +1,7 @@
 ---
 title: Git worktrees
+seo_title: Git worktrees cheatsheet — add, list, remove
+description: "Git worktrees create parallel checkouts that share objects and refs, with commands to add, list, prune, lock and remove them."
 subtitle: Parallel checkouts from one repository
 logo: { set: icon-park-outline, name: folder }
 category: Git

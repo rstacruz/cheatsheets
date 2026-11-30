@@ -1,5 +1,7 @@
 ---
 title: Git rebase
+seo_title: Git rebase cheatsheet — interactive, squash, onto
+description: "Git rebase replays commits onto a new base: reorder, reword, squash, fixup and edit in interactive mode, then resolve conflicts or recover."
 subtitle: Replay and rewrite commits
 logo: { set: icon-park-outline, name: refresh }
 category: Git

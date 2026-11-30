@@ -1,5 +1,7 @@
 ---
 title: Packs (ruby)
+seo_title: Ruby packs cheatsheet — packs, validate, lint
+description: "Packs modularize Ruby apps; the reference covers creating packs, public files, dependencies, validation and linting."
 subtitle: Modular packaging for Ruby apps
 logo: { set: icon-park-outline, name: toolkit }
 category: Ruby libraries

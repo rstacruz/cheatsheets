@@ -1,5 +1,7 @@
 ---
 title: OpenCode
+seo_title: "OpenCode cheatsheet — commands, config, keys"
+description: "OpenCode CLI commands, slash commands, TUI keys, providers, agents, permissions, MCP servers, and JSON output workflows."
 subtitle: Open-source coding agent
 logo: { src: /assets/logos/opencode.svg, mono: true }
 category: Agents

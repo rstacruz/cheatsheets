@@ -39,7 +39,7 @@ it('emits a complete TechArticle', () => {
     },
     headline: 'React cheatsheet',
     description: 'A React cheatsheet',
-    image: ['https://assets.devhints.io/previews/react.jpg'],
+    image: ['https://devhints.io/og/react.8b429832868f1b76.png'],
     url: 'https://devhints.io/react',
     datePublished: '2014-03-22',
     dateModified: '2014-03-22',

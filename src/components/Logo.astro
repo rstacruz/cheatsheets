@@ -6,9 +6,10 @@ export type Props = {
   logo?: SheetLogo
   size?: number
   class?: string
+  alt?: string
 }
 
-const { logo: source, size = 56, class: className } = Astro.props as Props
+const { logo: source, size = 56, class: className, alt } = Astro.props as Props
 const logo = resolveLogo(source ?? null)
 
 const styles = {
@@ -22,12 +23,19 @@ const styles = {
   <span
     class:list={[styles.root, source?.mono && styles.mono, className]}
     style={`width:${size}px;height:${size}px`}
-    aria-hidden="true"
+    aria-hidden={alt ? undefined : 'true'}
   >
     {logo.kind === 'svg' ? (
-      <svg {...logo.attributes} set:html={logo.body} class={styles.media} />
+      <svg
+        {...logo.attributes}
+        role={alt ? 'img' : undefined}
+        class={styles.media}
+      >
+        {alt && <title>{alt}</title>}
+        <Fragment set:html={logo.body} />
+      </svg>
     ) : (
-      <img src={logo.src} alt="" class={styles.media} />
+      <img src={logo.src} alt={alt ?? ''} class={styles.media} />
     )}
   </span>
 )}

@@ -43,7 +43,10 @@ export default defineConfig({
       // SearchForm.script is only reached via a dynamic import, so its deps
       // are not in the initial scan; pre-bundle them so the dev server never
       // re-optimizes deps mid-session.
-      include: ['autocompleter', 'fuse.js']
+      include: ['autocompleter', 'fuse.js'],
+      // The share-card route imports a native .node binary; the optimizer
+      // tries to parse it as UTF-8 and fails on a cold cache.
+      exclude: ['@resvg/resvg-js']
     }
   },
   integrations: [

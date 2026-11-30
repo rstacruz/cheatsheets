@@ -1,5 +1,6 @@
 ---
 title: Prisma
+seo_title: Prisma cheatsheet — migrations, schema, queries
 subtitle: Type-safe database ORM
 description: "Prisma ORM 7 reference: run `npx prisma@prev init`, `migrate dev`, `db push` and `generate`; then query with typed `prisma.user.findMany()`."
 category: Databases

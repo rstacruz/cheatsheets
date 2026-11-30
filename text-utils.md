@@ -1,5 +1,7 @@
 ---
 title: Shell text utilities
+seo_title: Shell text utilities cheatsheet — sort, cut, tee
+description: "Coreutils sort and count lines, extract fields by delimiter, translate characters, and save output with tee while pipelines keep running."
 subtitle: Filter and transform text streams
 logo: { set: icon-park-outline, name: text }
 category: Shell

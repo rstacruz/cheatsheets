@@ -1,5 +1,7 @@
 ---
 title: TOML
+seo_title: TOML cheatsheet — keys, strings, tables
+description: "TOML config files use bare and dotted keys, quoted and multiline strings, numbers, dates, arrays, and tables for unambiguous data."
 subtitle: Minimal config file format
 logo: { src: /assets/logos/toml.svg, mono: true }
 category: Markup

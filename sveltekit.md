@@ -1,5 +1,7 @@
 ---
 title: SvelteKit
+seo_title: SvelteKit cheatsheet — routing, forms, hooks
+description: "SvelteKit covers file routing, server and universal loads, form actions, remote functions, hooks, cookies, and adapter deployment."
 subtitle: Full-stack framework for Svelte
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks

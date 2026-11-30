@@ -1,5 +1,7 @@
 ---
 title: Starlight
+seo_title: Starlight cheatsheet — sidebar, content, theming
+description: "Starlight configures Astro docs with sidebar groups, content collections, asides, custom CSS, accent colors, locales, and search."
 subtitle: Documentation theme for Astro
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript libraries

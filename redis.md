@@ -1,5 +1,7 @@
 ---
 title: Redis
+seo_title: Redis cheatsheet — data types, ttl, persistence
+description: "Redis stores strings, lists, hashes, sets, and streams, with key expiry, pub/sub channels, snapshots, append-only files, and Docker setup."
 subtitle: In-memory data store and cache
 logo: { src: /assets/logos/redis.svg }
 category: Databases

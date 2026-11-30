@@ -1,5 +1,7 @@
 ---
 title: VuePress
+seo_title: VuePress cheatsheet — config, theme, plugins
+description: "VuePress 2 builds docs from Markdown: config.ts, default theme navigation and sidebar, plugins, and deployment."
 subtitle: Markdown documentation site generator
 logo: { src: /assets/logos/vue.svg }
 category: JavaScript libraries

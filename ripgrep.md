@@ -1,5 +1,7 @@
 ---
 title: ripgrep
+seo_title: ripgrep cheatsheet — patterns, globs, context
+description: "ripgrep searches files recursively with regex or fixed patterns, include and exclude globs, context lines, replacements, and PCRE2."
 subtitle: Fast recursive search tool
 logo: { set: icon-park-outline, name: search }
 category: Shell

@@ -1,5 +1,7 @@
 ---
 title: Agent skills
+seo_title: Agent skills cheatsheet — frontmatter, workflows, evals
+description: "Agent skills: SKILL.md instructions and frontmatter, plus scripts, references, progressive disclosure, workflows, and trigger evals."
 subtitle: On-demand agent instructions
 logo: { set: icon-park-outline, name: layers }
 category: Agents

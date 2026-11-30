@@ -1,5 +1,7 @@
 ---
 title: React Native
+seo_title: React Native cheatsheet — components, styling, expo
+description: "React Native builds Android and iOS apps with components, StyleSheet and Flexbox styling, Expo CLI, navigation, native logs, and release builds."
 subtitle: Cross-platform mobile framework
 logo: { set: icon-park-outline, name: components }
 category: JavaScript frameworks

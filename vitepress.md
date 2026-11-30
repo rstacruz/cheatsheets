@@ -1,5 +1,7 @@
 ---
 title: VitePress
+seo_title: VitePress cheatsheet — config, sidebar, search
+description: "VitePress builds static docs from Markdown: config.mts, sidebar, containers, theme overrides, local or Algolia search, and deployment."
 subtitle: Static site generator for docs
 logo: { src: /assets/logos/vitepress.svg }
 category: JavaScript libraries

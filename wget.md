@@ -1,5 +1,7 @@
 ---
 title: Wget
+seo_title: Wget cheatsheet — downloads, mirrors, filters
+description: "Wget downloads files over HTTP, HTTPS, and FTP, resumes partial transfers, mirrors sites, filters by domain, and limits rate and retries."
 subtitle: Non-interactive network downloader
 logo: { src: /assets/logos/wget.svg, mono: true }
 category: Networking

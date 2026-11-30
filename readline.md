@@ -1,5 +1,7 @@
 ---
 title: Readline
+seo_title: Readline cheatsheet — editing, history, config
+description: "Readline edits input lines in bash and REPLs with movement and kill commands, history search and expansion, inputrc settings, macros, and vi mode."
 subtitle: Line editing for CLI prompts
 logo: { set: icon-park-outline, name: enter-key }
 category: Shell

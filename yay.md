@@ -1,5 +1,7 @@
 ---
 title: Yay
+seo_title: Yay cheatsheet — aur, install, options
+description: "Yay wraps pacman to search and install Arch packages, build local PKGBUILDs, manage development packages, and save configuration options."
 subtitle: AUR helper for Arch Linux
 logo: { src: /assets/logos/archlinux.svg }
 category: Package managers

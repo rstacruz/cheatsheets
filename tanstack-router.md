@@ -56,7 +56,7 @@ links:
 npm i @tanstack/react-router @tanstack/react-router-devtools
 npm i -D @tanstack/router-plugin
 ```
-<!-- {: data-highlight="@tanstack/react-router"} -->
+<!-- {: data-highlight="npm i"} -->
 
 The devtools package is optional; the plugin generates the route tree from files. See: [Installation with Vite](https://tanstack.com/router/latest/docs/framework/react/installation/with-vite)
 
@@ -141,16 +141,16 @@ Every route file exports a value named `Route`. See: [File-based routing](https:
 
 ### File names
 
-| File                           | URL                |
+| File                           | Route id           |
 | ------------------------------ | ------------------ |
 | `src/routes/index.tsx`         | `/`                |
 | `src/routes/posts.tsx`         | `/posts`           |
 | `src/routes/posts/$postId.tsx` | `/posts/$postId`   |
-| `src/routes/posts/route.tsx`   | `posts/` layout    |
-| `src/routes/_layout.tsx`       | pathless layout    |
+| `src/routes/posts/route.tsx`   | `/posts`           |
+| `src/routes/_layout.tsx`       | `/_layout`         |
 <!-- {: .-headers} -->
 
-Filenames derive the route path; `route.tsx` wraps sibling routes. See: [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing)
+Filenames derive the route id; `route.tsx` wraps sibling routes. See: [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing)
 
 ### Dynamic segments
 
@@ -279,23 +279,40 @@ function Results() {
 ### Update search
 
 ```tsx
-<Link to="/search" search={(prev) => ({
-  ...prev,
-  page: prev.page + 1,
-})}>
+<Link
+  to="/search"
+  search={(prev) => ({
+    ...prev,
+    page: (prev.page ?? 1) + 1,
+    q: prev.q ?? '',
+  })}
+>
   Next
 </Link>
 ```
 <!-- {: data-highlight="search={("} -->
 
-The updater keeps other search values intact. See: [Search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params)
+`prev` is partial with Zod `.catch()`; default its fields before doing arithmetic. See: [Search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params)
 
 ### Splat and optional params
 
+#### Splat
+
 ```tsx
-// /files/$ → params._splat
-// /shop/{-$category} → params.category?: string
+export const Route = createFileRoute('/files/$')({
+  component: () => <p>Files</p>,
+})
 ```
+<!-- {: data-highlight="$"} -->
+
+#### Optional segment
+
+```tsx
+export const Route = createFileRoute('/shop/{-$category}')({
+  component: () => <p>Shop</p>,
+})
+```
+<!-- {: data-highlight="{-$category}"} -->
 
 `$` matches the rest of the path; `{-$name}` is optional. See: [Path params](https://tanstack.com/router/latest/docs/framework/react/guide/path-params)
 
@@ -382,7 +399,7 @@ export const Route = createFileRoute('/_authenticated')({
 ```
 <!-- {: data-highlight="throw redirect"} -->
 
-A pathless layout guards every route nested under it. See: [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
+Give the layout at least one child, and make `/login` validate a `redirect` string. See: [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes)
 
 ### Typed context
 
@@ -478,7 +495,7 @@ Devtools are dev-only; use `TanStackRouterDevtoolsInProd` to show them in produc
 | `useLoaderData()`        | `Route.useLoaderData()`          |
 | `useSearchParams()`      | `Route.useSearch()`              |
 | `<NavLink>`              | `<Link activeProps={…}>`         |
-| `redirect()` in a loader | `throw redirect()` in `beforeLoad` |
+| `redirect()` in a loader | `throw redirect()` in `loader` or `beforeLoad` |
 <!-- {: .-headers} -->
 
 The route tree replaces the JSX `Route` tree. See: [Migrate from React Router](https://tanstack.com/router/latest/docs/framework/react/how-to/migrate-from-react-router)
@@ -503,5 +520,13 @@ Forms and mutations stay outside the router. See: [Comparison](https://tanstack.
 
 ### Related pages
 
+- [File routes](./tanstack-router-file-based-routing)
+- [Links](./tanstack-router-link)
+- [Loaders](./tanstack-router-loader)
+- [Search params](./tanstack-router-search-params)
+- [Redirects](./tanstack-router-redirect)
+- [Nested layouts](./tanstack-router-nested-layouts)
+- [Devtools](./tanstack-router-devtools)
+- [vs React Router](./tanstack-router-vs-react-router)
 - [React cheatsheet](./react)
 - [TanStack Query documentation](https://tanstack.com/query/latest)

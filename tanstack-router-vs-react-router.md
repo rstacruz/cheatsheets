@@ -66,6 +66,7 @@ loader: async ({ params }) => (
   fetchPost(params.postId)
 )
 ```
+<!-- {: data-highlight="loader:"} -->
 
 #### React Router
 
@@ -74,7 +75,6 @@ loader: ({ params }) => (
   fetchPost(params.postId)
 )
 ```
-<!-- {: data-highlight="loader:"} -->
 
 **Both load before render.** TanStack Router adds stale-time caching and preloading. See [Data loading](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading).
 

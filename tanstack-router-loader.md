@@ -89,6 +89,6 @@ const post = route.useLoaderData()
   Post
 </Link>
 ```
-<!-- {: data-highlight="preload="} -->
+<!-- {: data-highlight="preload"} -->
 
 **Fetches on hover or focus.** Preloaded data is reused when the link is clicked. See [Preloading](https://tanstack.com/router/latest/docs/framework/react/guide/preloading).

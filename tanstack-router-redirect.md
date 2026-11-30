@@ -17,7 +17,6 @@ links:
 
 ## Redirect from routes
 <!-- {: .-snippets} -->
-
 ### Guard a layout
 <!-- {: .-snippet} -->
 
@@ -35,9 +34,9 @@ export const Route = createFileRoute(
   },
 })
 ```
-<!-- {: data-highlight="throw redirect"} -->
+<!-- {: data-highlight="beforeLoad"} -->
 
-**Blocks child routes.** `beforeLoad` on a pathless layout runs before its children. See [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes).
+**Blocks child routes.** The guard needs a child route and a `/login` route that validates `redirect`. See [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes).
 
 ### Redirect from a loader
 <!-- {: .-snippet} -->
@@ -49,21 +48,25 @@ loader: async ({ params }) => {
   return post
 }
 ```
-<!-- {: data-highlight="to: '/posts'"} -->
+<!-- {: data-highlight="throw redirect"} -->
 
-**Sends users elsewhere.** The redirect must be thrown, not returned. See [redirect](https://tanstack.com/router/latest/docs/framework/react/api/router/redirectFunction).
+**Sends users elsewhere.** Return or throw `redirect()` from a loader. See [redirect](https://tanstack.com/router/latest/docs/framework/react/api/router/redirectFunction).
 
 ### Return after login
 <!-- {: .-snippet} -->
 
 ```tsx
+import { useRouter }
+  from '@tanstack/react-router'
+
+const router = useRouter()
 const { redirect } = Route.useSearch()
 
-navigate({ to: redirect, replace: true })
+router.history.push(redirect)
 ```
-<!-- {: data-highlight="navigate("} -->
+<!-- {: data-highlight="router.history.push("} -->
 
-**Resumes the original trip.** Read the saved path from the login route's search params. See [Navigation](https://tanstack.com/router/latest/docs/framework/react/guide/navigation).
+**Resumes the original trip.** Push the saved `location.href` into history. See [Authenticated routes](https://tanstack.com/router/latest/docs/framework/react/guide/authenticated-routes).
 
 ### Redirect off-site
 <!-- {: .-snippet} -->

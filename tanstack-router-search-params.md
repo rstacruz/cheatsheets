@@ -5,7 +5,7 @@ subtitle: Typed URL state
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
-description: "Pass a Zod schema to `validateSearch`, read typed values with `Route.useSearch()`, and update them with `Link search`."
+description: "Use `validateSearch: Search` to parse URL state, read it with `Route.useSearch()`, and write it with `search={{ q: 'router' }}`."
 created_at: 2026-12-01
 updated: 2026-12-01
 links:
@@ -66,16 +66,20 @@ function Results() {
 <!-- {: .-snippet} -->
 
 ```tsx
-<Link to="/search" search={(prev) => ({
-  ...prev,
-  page: prev.page + 1,
-})}>
+<Link
+  to="/search"
+  search={(prev) => ({
+    ...prev,
+    page: (prev.page ?? 1) + 1,
+    q: prev.q ?? '',
+  })}
+>
   Next
 </Link>
 ```
 <!-- {: data-highlight="search={("} -->
 
-**Updates one field.** Spreading `prev` preserves unrelated query values. See [Search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params).
+**Updates one field.** Spread `prev`, but default optional values before doing arithmetic. See [Search params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params).
 
 ### Read outside the route
 <!-- {: .-snippet} -->

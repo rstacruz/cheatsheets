@@ -54,7 +54,7 @@ export const Route = createFileRoute(
 ```
 <!-- {: data-highlight="$postId"} -->
 
-**Renders inside the layout.** The nested file's URL becomes `/posts/$postId`. See [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing).
+**Renders inside the layout.** The route path is `/posts/$postId`, so URLs use a real post id. See [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing).
 
 ### Add a pathless layout
 <!-- {: .-snippet} -->
@@ -70,4 +70,4 @@ export const Route = createFileRoute(
 ```
 <!-- {: data-highlight="_authenticated"} -->
 
-**Keeps the URL unchanged.** Pathless layouts group routes without adding a path segment. See [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing).
+**Keeps the URL unchanged.** Pathless layouts group routes; add at least one child so the plugin generates a tree. See [File-based routing](https://tanstack.com/router/latest/docs/framework/react/routing/file-based-routing).

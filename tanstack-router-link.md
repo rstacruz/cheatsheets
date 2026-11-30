@@ -1,6 +1,6 @@
 ---
-title: How to use TanStack Router Link
-link_title: TanStack Router Link
+title: How to create a link in TanStack Router
+link_title: TanStack Router links
 subtitle: Typed navigation
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
@@ -24,7 +24,7 @@ links:
 ```tsx
 <Link to="/posts">Posts</Link>
 ```
-<!-- {: data-highlight="<Link to"} -->
+<!-- {: data-highlight="<Link"} -->
 
 **Builds an internal URL.** `to` is checked against the registered route tree. See [Navigation](https://tanstack.com/router/latest/docs/framework/react/guide/navigation).
 

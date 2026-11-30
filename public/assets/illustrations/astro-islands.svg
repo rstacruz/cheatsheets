@@ -1,0 +1,61 @@
+<svg class="ill-astro-islands" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-astro-islands .ill-page { fill: var(--card); stroke: var(--border); }
+    .ill-astro-islands .ill-click { fill: var(--muted-foreground); }
+    .ill-astro-islands .ill-rule { stroke: var(--border); }
+    .ill-astro-islands .ill-static { fill: var(--card); stroke: var(--border); }
+    .ill-astro-islands .ill-ink { fill: var(--foreground); }
+    .ill-astro-islands .ill-mute { fill: var(--muted-foreground); }
+    .ill-astro-islands .ill-line { fill: var(--muted-foreground); opacity: .45; }
+    .ill-astro-islands .ill-tint { fill: var(--primary); fill-opacity: .09; }
+    .ill-astro-islands .ill-accent { fill: var(--primary); }
+    .ill-astro-islands .ill-accent-stroke { stroke: var(--primary); fill: none; }
+    .ill-astro-islands text {
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .ill-astro-islands .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Browser page surface -->
+  <rect class="ill-page" x="8" y="16" width="404" height="168" rx="8" stroke-width="1.5" />
+  <path class="ill-page" d="M8 24a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v18H8z" />
+  <line class="ill-rule" x1="8" y1="42" x2="412" y2="42" stroke-width="1.5" />
+  <circle class="ill-click" cx="21" cy="29" r="2.5" />
+  <circle class="ill-click" cx="31" cy="29" r="2.5" />
+  <circle class="ill-click" cx="41" cy="29" r="2.5" />
+
+  <!-- Static header -->
+  <rect class="ill-ink" x="20" y="52" width="154" height="8" rx="2" />
+  <rect class="ill-line" x="20" y="65" width="104" height="4" rx="2" />
+  <line class="ill-rule" x1="20" y1="74" x2="400" y2="74" stroke-width="1" />
+
+  <!-- Static article -->
+  <rect class="ill-static" x="20" y="82" width="246" height="94" rx="6" stroke-width="1.5" />
+  <text class="ill-mute mono" x="30" y="97" font-size="9">.astro</text>
+  <rect class="ill-line" x="30" y="105" width="216" height="4" rx="2" />
+  <rect class="ill-line" x="30" y="116" width="184" height="4" rx="2" />
+
+  <!-- The one hydrated island inside the static page -->
+  <rect class="ill-tint" x="30" y="130" width="226" height="40" rx="5" />
+  <rect class="ill-accent-stroke" x="30" y="130" width="226" height="40" rx="5" stroke-width="1.5" />
+  <text class="ill-accent mono" x="40" y="144" font-size="9">Counter.jsx</text>
+  <rect class="ill-tint" x="168" y="135" width="76" height="14" rx="7" />
+  <rect class="ill-accent-stroke" x="168" y="135" width="76" height="14" rx="7" stroke-width="1" />
+  <text class="ill-accent mono" x="206" y="145" font-size="8" text-anchor="middle">client:load</text>
+  <rect class="ill-accent-stroke" x="40" y="150" width="18" height="14" rx="3" stroke-width="1" />
+  <text class="ill-accent mono" x="49" y="161" font-size="10" text-anchor="middle">&#8722;</text>
+  <text class="ill-accent mono" x="75" y="161" font-size="9" text-anchor="middle">0</text>
+  <rect class="ill-accent-stroke" x="92" y="150" width="18" height="14" rx="3" stroke-width="1" />
+  <text class="ill-accent mono" x="101" y="161" font-size="10" text-anchor="middle">+</text>
+
+  <!-- Static sidebar -->
+  <rect class="ill-static" x="276" y="82" width="128" height="94" rx="6" stroke-width="1.5" />
+  <text class="ill-mute mono" x="286" y="97" font-size="9">.astro</text>
+  <rect class="ill-line" x="286" y="105" width="108" height="4" rx="2" />
+  <rect class="ill-line" x="286" y="116" width="92" height="4" rx="2" />
+  <rect class="ill-line" x="286" y="127" width="104" height="4" rx="2" />
+  <rect class="ill-line" x="286" y="138" width="78" height="4" rx="2" />
+  <rect class="ill-line" x="286" y="149" width="98" height="4" rx="2" />
+  <rect class="ill-line" x="286" y="160" width="64" height="4" rx="2" />
+</svg>

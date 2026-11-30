@@ -44,9 +44,7 @@ const analyticsEnabled = googleAnalytics.enabled
     <slot name="head" />
   </head>
   <body class={props.bodyClass ?? ''}>
-    {fullres.enabled && fullres.siteKey ? (
-      <Fullres siteKey={fullres.siteKey} />
-    ) : null}
+    <Fullres siteKey={fullres.siteKey} enabled={fullres.enabled} />
     <slot />
   </body>
 </html>

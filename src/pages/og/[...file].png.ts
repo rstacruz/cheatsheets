@@ -24,8 +24,9 @@ export const getStaticPaths = (() =>
     props: { slug: page.slug }
   }))) satisfies GetStaticPaths
 
-export const GET: APIRoute<{ slug: string }> = async ({ props }) => {
-  const page = pages[props.slug]
+export const GET: APIRoute<{ slug: string }> = async ({ params, props }) => {
+  const slug = props?.slug ?? (params.file ?? '').replace(/\.[0-9a-f]{16}$/, '')
+  const page = pages[slug]
 
   if (!page) {
     return new Response('Not found', { status: 404 })

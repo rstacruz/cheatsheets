@@ -22,8 +22,7 @@
     "sheets:due": "tsx scripts/list-due-sheets.ts",
     "start": "astro dev",
     "test": "vitest",
-    "test:playwright": "playwright test",
-    "og:preview": "tsx scripts/og-preview.ts"
+    "test:playwright": "playwright test"
   },
   "dependencies": {
     "@astrojs/partytown": "^2.1.9",

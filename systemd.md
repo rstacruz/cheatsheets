@@ -1,5 +1,9 @@
 ---
 title: systemd
+seo_title: systemd cheatsheet — services, units, journalctl
+description: >-
+  systemd service management: checking status, starting and stopping units, enabling at
+  boot, reloading configuration, and filtering journalctl logs.
 subtitle: Service and system manager
 logo: { set: icon-park-outline, name: control }
 category: Linux

@@ -1,5 +1,9 @@
 ---
 title: Shell.js
+seo_title: Shell.js cheatsheet — commands, paths, files
+description: >-
+  ShellJS brings Unix shell commands to Node.js: require setup, file manipulation, path
+  helpers, cat and output, tests, and utility functions.
 subtitle: Unix commands for Node
 logo: { set: icon-park-outline, name: keyboard }
 category: Node.js

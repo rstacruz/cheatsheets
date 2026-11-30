@@ -1,5 +1,9 @@
 ---
 title: Rsync
+seo_title: Rsync cheatsheet — transfer, include, backups
+description: >-
+  Rsync commands for syncing directories with archive, transfer, display, skipping,
+  include, and backup options.
 subtitle: File sync utility
 logo: { set: icon-park-outline, name: sync }
 intro: |

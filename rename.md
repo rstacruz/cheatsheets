@@ -1,5 +1,9 @@
 ---
 title: rename
+seo_title: rename cheatsheet — regex, extensions, options
+description: >-
+  rename batch-renames files with Perl-style regex substitutions, extension changes,
+  simulation mode, and interactive prompts.
 subtitle: Batch file renamer
 logo: { set: icon-park-outline, name: edit-name }
 category: CLI

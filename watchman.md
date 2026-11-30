@@ -1,5 +1,9 @@
 ---
 title: Watchman
+seo_title: Watchman cheatsheet — watches, triggers, commands
+description: >-
+  Watchman file watching service: adding and listing directory watches, stopping
+  watches, and creating, listing, and removing triggers.
 category: Build tools
 subtitle: File watching service
 logo: { src: /assets/logos/watchman.svg }

@@ -1,5 +1,9 @@
 ---
 title: rack-test
+seo_title: rack-test cheatsheet — requests, sessions, headers
+description: >-
+  Rack::Test request helpers: send requests, inspect responses, manage sessions, set
+  headers and cookies, and follow redirects.
 subtitle: Rack testing helpers
 logo: { set: icon-park-outline, name: test-tube }
 category: Ruby libraries

@@ -1,5 +1,9 @@
 ---
 title: Screen
+seo_title: Screen cheatsheet — screens, sessions, shortcuts
+description: >-
+  GNU Screen terminal multiplexer: starting sessions, creating screens, switching
+  shells, display tweaks, and accessibility settings.
 subtitle: GNU terminal multiplexer
 logo: { set: icon-park-outline, name: split }
 category: Terminal

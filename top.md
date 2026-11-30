@@ -1,5 +1,9 @@
 ---
 title: top
+seo_title: top cheatsheet — processes, sorting, shortcuts
+description: >-
+  Unix top process monitor: interactive commands, help and display options, process
+  sorting, searching, and filtering the process list.
 subtitle: Process monitor
 logo: { set: icon-park-outline, name: dashboard }
 category: CLI

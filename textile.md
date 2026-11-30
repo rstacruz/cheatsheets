@@ -1,5 +1,9 @@
 ---
 title: Textile
+seo_title: Textile cheatsheet — inline markup, lists, links
+description: >-
+  Textile markup for web text: inline and block formatting, lists, links, images,
+  escaped HTML, line breaks, entities, and footnotes.
 subtitle: Lightweight markup language
 logo: { set: icon-park-outline, name: format }
 category: Markup

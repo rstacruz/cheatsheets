@@ -1,5 +1,9 @@
 ---
 title: Rspec-rails
+seo_title: Rspec-rails cheatsheet — models, controllers, matchers
+description: >-
+  rspec-rails specs for models, controllers, requests, routes, helpers, and features,
+  with matchers and time helpers.
 subtitle: Rails testing integration
 logo: { set: icon-park-outline, name: experiment }
 category: Ruby

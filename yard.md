@@ -1,5 +1,9 @@
 ---
 title: YARD
+seo_title: YARD cheatsheet — tags, parameters, return values
+description: >-
+  YARD Ruby documentation tags for methods, parameters, return values, exceptions,
+  option hashes, types, references, examples, and links.
 subtitle: Ruby documentation generator
 logo: { src: /assets/logos/yard.svg }
 category: Markup

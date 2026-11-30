@@ -1,5 +1,9 @@
 ---
 title: Yaml
+seo_title: YAML cheatsheet — syntax, lists, multiline strings
+description: >-
+  YAML data format: basics, dictionaries and lists, multiline strings, inheritance and
+  merged reference content.
 subtitle: Human-readable data format
 logo: { src: /assets/logos/yaml.svg }
 category: Markup

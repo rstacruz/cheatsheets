@@ -1,5 +1,9 @@
 ---
 title: Vim helpfiles
+seo_title: Vim helpfiles cheatsheet — syntax, tags, headings
+description: >-
+  Writing Vim help files: document structure, file headers, headings, tags, code blocks,
+  modelines, conventions, tables of contents, and author lines.
 subtitle: Help file authoring reference
 logo: { set: icon-park-outline, name: help }
 category: Vim

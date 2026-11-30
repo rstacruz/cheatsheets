@@ -1,5 +1,9 @@
 ---
 title: Tabular
+seo_title: Tabular cheatsheet — alignment, tables, regex
+description: >-
+  Tabular Vim plugin aligns text by delimiters and regular expressions: tab command,
+  specifiers, right alignment, variables, and colon separators.
 subtitle: Vim text alignment plugin
 logo: { set: icon-park-outline, name: table }
 category: Vim

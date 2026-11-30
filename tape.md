@@ -1,5 +1,9 @@
 ---
 title: Tape
+seo_title: Tape cheatsheet — assertions, async tests, timeouts
+description: >-
+  Tape TAP test harness for Node.js and browsers: basic and async tests, skip and only,
+  value and deep comparisons, throws, messages, and timeouts.
 subtitle: TAP test harness
 logo: { set: icon-park-outline, name: test-tube }
 category: JavaScript testing

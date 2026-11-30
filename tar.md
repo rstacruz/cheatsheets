@@ -1,5 +1,9 @@
 ---
 title: tar
+seo_title: tar cheatsheet — archives, compression, extract
+description: >-
+  tar archive commands for concatenating, deflating and inflating files, with common
+  options for creating archives and extracting a single file.
 subtitle: Archive utility
 logo: { set: icon-park-outline, name: file-zip }
 category: CLI

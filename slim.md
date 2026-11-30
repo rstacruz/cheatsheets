@@ -1,5 +1,9 @@
 ---
 title: Slim
+seo_title: Slim cheatsheet — markup, attributes, inline Ruby
+description: >-
+  Slim template syntax with indentation-based markup, attributes, inline Ruby, Markdown
+  and JavaScript embedding, comments, and whitespace control.
 subtitle: Ruby template engine
 logo: { src: /assets/logos/slim.svg }
 category: Ruby libraries

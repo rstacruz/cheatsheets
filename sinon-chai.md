@@ -1,5 +1,9 @@
 ---
 title: Sinon-chai
+seo_title: Sinon-chai cheatsheet — assertions, spies, stubs
+description: >-
+  Sinon-chai Chai assertions for Sinon spies, stubs, and mocks: initialization with
+  assert or should, call counts, and arguments.
 subtitle: Sinon assertions for Chai
 logo: { src: /assets/logos/sinon.svg }
 category: JavaScript testing

@@ -1,5 +1,9 @@
 ---
 title: Vimdiff
+seo_title: Vimdiff cheatsheet — navigation, editing, folds
+description: >-
+  Vimdiff compares files side by side: navigating between differences, obtaining or
+  putting changes, updating diffs, and working with folds in Vim 9.2.
 subtitle: Vim diff comparison mode
 logo: { set: icon-park-outline, name: difference-set }
 category: Vim

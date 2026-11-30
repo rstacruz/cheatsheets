@@ -1,5 +1,9 @@
 ---
 title: Weechat
+seo_title: Weechat cheatsheet — keys, buffers, commands
+description: >-
+  WeeChat IRC client keyboard shortcuts, buffer navigation, window commands, and
+  searching within buffers.
 subtitle: Terminal IRC client
 logo: { src: /assets/logos/weechat.svg, mono: true }
 category: Apps

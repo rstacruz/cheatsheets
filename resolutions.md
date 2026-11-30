@@ -1,5 +1,9 @@
 ---
 title: Screen resolutions
+seo_title: Screen resolutions cheatsheet — iPhone, iPad, Android
+description: >-
+  Screen resolution table for iPhone, iPad, Android phones and tablets: pixel
+  dimensions, densities, device pixel ratios, and display sizes.
 category: Others
 subtitle: Screen resolution and density table
 logo: { set: icon-park-outline, name: monitor }

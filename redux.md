@@ -1,5 +1,9 @@
 ---
 title: Redux
+seo_title: Redux cheatsheet — slices, thunks, selectors
+description: >-
+  Redux Toolkit reference for stores, slices, reducers, async thunks, selectors, RTK
+  Query API slices, query hooks, and React bindings.
 subtitle: Predictable state container
 logo: { src: /assets/logos/redux.svg }
 category: JavaScript libraries

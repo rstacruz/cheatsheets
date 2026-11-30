@@ -1,5 +1,9 @@
 ---
 title: ReStructuredText
+seo_title: ReStructuredText cheatsheet — headings, links, tables
+description: >-
+  reStructuredText markup for comments, section headings, link targets, tables, and PDF
+  page breaks in documents.
 subtitle: ReStructuredText markup language
 logo: { set: icon-park-outline, name: book }
 category: Markup

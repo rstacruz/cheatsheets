@@ -1,5 +1,9 @@
 ---
 title: Unicode symbols
+seo_title: Unicode symbols cheatsheet — arrows, shapes, keys
+description: >-
+  Unicode codepoints for bullets, checks, quotes, spinners, shapes, triangles, arrows,
+  circles, suits, and keyboard modifier and editing keys.
 category: Others
 subtitle: Reference for symbol codepoints
 logo: { src: /assets/logos/unicode.svg }

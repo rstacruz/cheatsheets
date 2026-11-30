@@ -1,5 +1,9 @@
 ---
 title: Sass
+seo_title: Sass cheatsheet — variables, mixins, color functions
+description: >-
+  Sass stylesheet syntax: variables, nesting, mixins, extend, composition, and color
+  functions for adjusting and extracting values.
 subtitle: Mature CSS preprocessor
 logo: { src: /assets/logos/sass.svg }
 category: CSS

@@ -1,5 +1,9 @@
 ---
 title: Rails helpers
+seo_title: Rails helpers cheatsheet — dates, numbers, markup
+description: >-
+  Rails view helpers for formatting dates and numbers, translation, markup tags,
+  caching, and date and time select fields.
 subtitle: View helper reference
 logo: { set: icon-park-outline, name: tool }
 category: Rails

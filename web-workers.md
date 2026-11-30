@@ -1,5 +1,9 @@
 ---
 title: Web workers
+seo_title: Web workers cheatsheet — messaging, transfers, modules
+description: >-
+  Web Workers run scripts on background threads: creating classic and module workers,
+  messaging, message event fields, transferables, and loading code.
 subtitle: Browser background threads
 logo: { set: icon-park-outline, name: cpu }
 category: Browser APIs

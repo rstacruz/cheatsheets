@@ -1,5 +1,9 @@
 ---
 title: Sketch
+seo_title: Sketch cheatsheet — shortcuts, canvas, navigation
+description: >-
+  Sketch Mac keyboard shortcuts for documents and the interface, canvas zoom and
+  navigation, showing and hiding panels, inserting objects, and selection.
 subtitle: Mac vector design app
 logo: { src: /assets/logos/sketch.svg }
 category: Apps

@@ -1,5 +1,9 @@
 ---
 title: Sinon
+seo_title: Sinon cheatsheet — spies, stubs, fake timers
+description: >-
+  Sinon test doubles for JavaScript: spying on calls, stubbing return values, mocks,
+  fakes, async doubles, callbacks, and call inspection.
 subtitle: Test double library for JavaScript
 logo: { src: /assets/logos/sinon.svg }
 category: JavaScript testing

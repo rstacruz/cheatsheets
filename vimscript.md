@@ -1,5 +1,9 @@
 ---
 title: Vim scripting
+seo_title: Vim scripting cheatsheet — variables, functions, strings
+description: >-
+  Vimscript language reference: variables and prefixes, Vim options, operators, strings
+  and string functions, and defining custom functions.
 subtitle: Scripting language for Vim
 logo: { set: icon-park-outline, name: source-code }
 category: Vim

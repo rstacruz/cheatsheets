@@ -5,6 +5,7 @@ subtitle: Save and restore a snapshot
 logo: { src: /assets/logos/snapcraft.svg }
 category: Package managers
 layout: snippet
+parent: /snap
 description: "Run `sudo snap save` to back up data for every installed snap; stop their services first for a consistent copy."
 last_verified_with: "snapd 2.78 (Ubuntu 24.04)."
 created_at: 2026-11-29

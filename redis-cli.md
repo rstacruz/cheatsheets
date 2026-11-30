@@ -5,6 +5,7 @@ subtitle: Hosts, passwords, and databases
 logo: { src: /assets/logos/redis.svg }
 category: Databases
 layout: snippet
+parent: /redis
 description: "Run `redis-cli` to open an interactive prompt, then send commands like `PING`; it stays open until Ctrl-D or `exit`."
 last_verified_with: "redis-cli 8.10.3."
 created_at: 2026-11-27

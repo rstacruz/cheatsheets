@@ -5,6 +5,7 @@ subtitle: Split and measure date ranges
 logo: { src: /assets/logos/luxon.svg }
 category: Date libraries
 layout: snippet
+parent: /luxon
 description: "Use `Interval.fromDateTimes` with two DateTimes to build a range; reversed endpoints produce an invalid interval."
 last_verified_with: "Luxon 3.7.2, Node 26.13.1."
 created_at: 2026-11-26

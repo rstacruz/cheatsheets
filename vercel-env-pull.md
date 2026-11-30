@@ -4,6 +4,7 @@ link_title: Pull Vercel env vars
 subtitle: Variables on disk
 category: Devops
 layout: snippet
+parent: /vercel
 description: "Run `vercel env pull .env.local` to write development values into a file that merges with local keys."
 last_verified_with: "Vercel CLI 68.0.0."
 created_at: 2026-11-30

@@ -5,6 +5,7 @@ subtitle: API and plugin differences
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+parent: /dayjs
 description: "Use `.add(1, 'day')` in Day.js to get a new date; Moment's same call mutates the original value."
 last_verified_with: "Day.js 1.11.23, Moment 2.30.1."
 created_at: 2026-11-26

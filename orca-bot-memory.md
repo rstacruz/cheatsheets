@@ -6,6 +6,7 @@ description: Read or edit `~/.orca/bots/scout/MEMORY.md` to fix a bot's memory, 
 logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs
 layout: snippet
+parent: /orca
 created_at: 2026-11-29
 updated: 2026-11-30
 last_verified_at: 2026-11-30

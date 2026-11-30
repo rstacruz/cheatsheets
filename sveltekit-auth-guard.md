@@ -5,6 +5,7 @@ subtitle: Guard pages with hooks
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /sveltekit
 description: "Add `interface Locals` to `src/app.d.ts` so `event.locals` is typed across the app and server loads and actions can read `locals.user`."
 last_verified_with: "SvelteKit 3.4.1."
 created_at: 2026-11-26

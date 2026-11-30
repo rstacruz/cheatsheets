@@ -5,6 +5,7 @@ subtitle: Loop through a text file
 logo: { src: /assets/logos/bash.svg }
 category: Shell
 layout: snippet
+parent: /bash
 description: "Use `while IFS= read -r line` with `< file.txt` to read one line per iteration, preserving leading spaces and backslashes."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-27

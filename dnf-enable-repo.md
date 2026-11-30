@@ -4,6 +4,7 @@ link_title: DNF enable repo
 subtitle: Switch repository state
 category: Package managers
 layout: snippet
+parent: /dnf
 description: "Run `dnf config-manager --set-enabled crb` in DNF 4 to persist an enabled repository."
 created_at: 2026-11-29
 updated: 2026-11-29

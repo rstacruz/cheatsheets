@@ -5,6 +5,7 @@ subtitle: Compare résumé with resume
 logo: { set: icon-park-outline, name: sort }
 category: Internationalization
 layout: snippet
+parent: /intl-collator
 description: "Set `sensitivity: 'base'` in `Intl.Collator` to compare `résumé` and `resume` as equal, ignoring accents and case."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26

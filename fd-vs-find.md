@@ -5,6 +5,7 @@ subtitle: Find files from the CLI
 logo: { set: icon-park-outline, name: file-search }
 category: CLI
 layout: snippet
+parent: /find
 description: "Run `fd` with a regex to find matching files fast, respecting gitignore and skipping hidden files; use `find` where portability matters."
 last_verified_with: "fd 10.5.1."
 created_at: 2026-11-23

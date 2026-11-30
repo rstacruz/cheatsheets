@@ -5,6 +5,7 @@ subtitle: Dedupe primitives and objects
 logo: { src: /assets/logos/javascript.svg }
 category: JavaScript
 layout: snippet
+parent: /js-array
 description: "Pass an array to `new Set(list)` and spread the result to remove duplicate primitives, keeping the first occurrence of each value."
 tier: t3
 last_verified_with: "Node.js 26.13.1."

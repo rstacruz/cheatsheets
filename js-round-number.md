@@ -5,6 +5,7 @@ subtitle: Nearest and decimal places
 logo: { src: /assets/logos/javascript.svg }
 category: JavaScript
 layout: snippet
+parent: /js-number
 description: "Call `Math.round(4.6)` to round to the nearest integer; use `Math.ceil`, `Math.floor`, or `Math.trunc` to pick a direction."
 tier: t3
 last_verified_with: "Node.js 26.13.1."

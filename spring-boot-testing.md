@@ -5,6 +5,7 @@ subtitle: Slices, mocks, containers
 logo: { src: /assets/logos/spring-boot.svg }
 category: Others
 layout: snippet
+parent: /spring-boot
 description: "Add `@SpringBootTest` to load the full application context in a test; set `properties` to override config."
 created_at: 2026-11-29
 updated: 2026-11-29

@@ -5,6 +5,7 @@ subtitle: Cross-origin requests with cors
 logo: { src: /assets/logos/express.svg, mono: true }
 category: Node.js libraries
 layout: snippet
+parent: /express
 description: "Run `app.use(cors())` to add `Access-Control-Allow-Origin: *` and allow cross-origin requests from every origin."
 created_at: 2026-11-26
 updated: 2026-11-26

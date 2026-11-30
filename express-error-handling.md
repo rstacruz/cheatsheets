@@ -5,6 +5,7 @@ subtitle: Error handlers and 404s
 logo: { src: /assets/logos/express.svg, mono: true }
 category: Node.js libraries
 layout: snippet
+parent: /express
 description: "Add an error handler after your routes to catch `next(err)` errors and send a JSON response with `err.status`."
 created_at: 2026-11-26
 updated: 2026-11-28

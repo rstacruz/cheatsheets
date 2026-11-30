@@ -4,6 +4,7 @@ link_title: Stream HTML with SSE
 category: JavaScript libraries
 subtitle: Server-sent events
 layout: snippet
+parent: /htmx
 description: "Load `<script src=\"/js/ext/hx-sse.js\">` after htmx to register the SSE extension."
 last_verified_with: "htmx 4.0.2."
 created_at: 2026-11-30

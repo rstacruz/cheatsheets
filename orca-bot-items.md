@@ -6,6 +6,7 @@ description: List work waiting on you with `orca bot item list --status needs-yo
 logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs
 layout: snippet
+parent: /orca
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29

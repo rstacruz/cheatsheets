@@ -4,6 +4,7 @@ link_title: Infer a Zod type
 category: JavaScript libraries
 subtitle: Type inference from schemas
 layout: snippet
+parent: /zod
 description: "Use `type UserType = z.infer<typeof User>` to derive the parsed TypeScript type from a Zod schema after transforms and defaults."
 created_at: 2026-11-30
 updated: 2026-11-30

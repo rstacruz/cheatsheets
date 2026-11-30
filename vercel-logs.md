@@ -4,6 +4,7 @@ link_title: Filter Vercel logs
 subtitle: Runtime and request records
 category: Devops
 layout: snippet
+parent: /vercel
 description: "Run `vercel logs --since 1h` to query the last hour of runtime logs from the linked project."
 last_verified_with: "Vercel CLI 68.0.0."
 created_at: 2026-11-30

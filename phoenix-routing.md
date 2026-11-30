@@ -3,6 +3,7 @@ title: "Phoenix: Routing"
 subtitle: URL routing DSL
 logo: { set: icon-park-outline, name: router }
 category: Elixir
+parent: /phoenix
 weight: -1
 tier: t3
 last_verified_with: "Phoenix 1.8.17."

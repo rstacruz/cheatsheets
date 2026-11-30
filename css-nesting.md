@@ -5,6 +5,7 @@ subtitle: Nest selectors without Sass
 logo: { src: /assets/logos/css.svg, mono: true }
 category: CSS
 layout: snippet
+parent: /css
 description: "Use a nested `.title` rule inside `.card` to style descendants as `.card .title` without a preprocessor."
 last_verified_with: "CSS Nesting Module Level 1."
 created_at: 2026-11-24

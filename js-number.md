@@ -3,6 +3,7 @@ title: JavaScript Numbers
 subtitle: Floating-point number reference
 logo: { set: icon-park-outline, name: calculator }
 category: JavaScript
+parent: /javascript
 weight: -3
 created_at: 2026-10-04
 updated: 2026-11-25

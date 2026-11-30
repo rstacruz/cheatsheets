@@ -5,6 +5,7 @@ subtitle: Read req.body with express.json
 logo: { src: /assets/logos/express.svg, mono: true }
 category: Node.js libraries
 layout: snippet
+parent: /express
 description: "Add `app.use(express.json())` before routes to parse `application/json` into `req.body`; without it `req.body` stays `undefined`."
 created_at: 2026-11-26
 updated: 2026-11-26

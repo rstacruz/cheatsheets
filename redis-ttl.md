@@ -5,6 +5,7 @@ subtitle: Expire keys after a delay
 logo: { src: /assets/logos/redis.svg }
 category: Databases
 layout: snippet
+parent: /redis
 description: "Run `SET session:1 token EX 60` to expire a key after 60 seconds; use `PX 5000` for milliseconds."
 last_verified_with: "Redis 8.10.3."
 created_at: 2026-11-27

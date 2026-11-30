@@ -5,6 +5,7 @@ subtitle: Decimal marks and grouping
 logo: { set: icon-park-outline, name: list-numbers }
 category: Internationalization
 layout: snippet
+parent: /intl-numberformat
 description: "Pass `'de-DE'` to `Intl.NumberFormat` to swap separators, so 1234567.891 prints as `1.234.567,891`."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26

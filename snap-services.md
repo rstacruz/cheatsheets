@@ -5,6 +5,7 @@ subtitle: Inspect and control daemons
 logo: { src: /assets/logos/snapcraft.svg }
 category: Package managers
 layout: snippet
+parent: /snap
 description: "Run `snap services` to list the current user's snap services; since snapd 2.66 they need no `sudo`."
 last_verified_with: "snapd 2.78 (Ubuntu 24.04)."
 created_at: 2026-11-29

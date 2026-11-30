@@ -6,6 +6,7 @@ description: Schedule a bot with `orca automations create --bot scout --trigger 
 logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs
 layout: snippet
+parent: /orca
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29

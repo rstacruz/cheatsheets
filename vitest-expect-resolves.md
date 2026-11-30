@@ -5,6 +5,7 @@ subtitle: Unwrap resolved and rejected values
 logo: { src: /assets/logos/vitest.svg }
 category: JavaScript testing
 layout: snippet
+parent: /vitest-expect
 description: "`await expect(load(1)).resolves.toEqual({ id: 1 })` checks a fulfilled promise's resolved value in Vitest."
 last_verified_with: "Vitest 5.1.2."
 created_at: 2026-11-29

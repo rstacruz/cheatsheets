@@ -3,6 +3,7 @@ title: Vitest expect
 subtitle: Assertions and matchers
 logo: { src: /assets/logos/vitest.svg }
 category: JavaScript testing
+parent: /vitest
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29

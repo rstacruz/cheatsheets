@@ -5,6 +5,7 @@ subtitle: Pick fields from text
 logo: { set: icon-park-outline, name: terminal }
 category: CLI
 layout: snippet
+parent: /awk
 description: "Use `cut -d: -f1` to extract fields by delimiter and field number with the smallest tool for the job."
 last_verified_with: "GNU coreutils 9.12, GNU Awk 5.4."
 created_at: 2026-11-23

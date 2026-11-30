@@ -5,6 +5,7 @@ subtitle: Type-safe server calls
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /sveltekit
 description: "Set `remoteFunctions: true` under experimental in the SvelteKit config to enable type-safe remote function calls in SvelteKit 3."
 last_verified_with: "SvelteKit 3.4.1, Svelte 5.59.2."
 created_at: 2026-11-26

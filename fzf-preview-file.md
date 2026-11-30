@@ -5,6 +5,7 @@ subtitle: Show file contents while selecting
 logo: { set: icon-park-outline, name: search }
 category: Terminal
 layout: snippet
+parent: /fzf
 description: "Run `fzf --preview 'cat {}'` to show the highlighted file's contents beside the selection list."
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28

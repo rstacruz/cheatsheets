@@ -5,6 +5,7 @@ subtitle: Read text, JSON, and streams
 logo: { src: /assets/logos/nodejs.svg }
 category: Node.js
 layout: snippet
+parent: /nodejs
 description: "Use `readFile` from `node:fs/promises` with `await` to read a UTF-8 text file without blocking the Node.js event loop."
 last_verified_with: "Node.js 26.13.1."
 created_at: 2026-11-23

@@ -5,6 +5,7 @@ subtitle: Install from Flathub by ID
 logo: { set: icon-park-outline, name: app-store }
 category: Package managers
 layout: snippet
+parent: /flatpak
 description: "Run `flatpak install flathub org.gimp.GIMP` to install an app by ID from Flathub; `flatpak search` prints the available IDs."
 created_at: 2026-11-29
 updated: 2026-11-29

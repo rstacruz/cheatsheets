@@ -5,6 +5,7 @@ subtitle: Remove local model weights
 logo: { set: icon-park-outline, name: delete }
 category: Agents
 layout: snippet
+parent: /ollama
 description: "Run `ollama rm gemma4:e2b` to delete local weights; the tag disappears from `ollama list` and frees disk space."
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30

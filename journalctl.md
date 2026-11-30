@@ -5,6 +5,7 @@ subtitle: Query the systemd journal
 logo: { set: icon-park-outline, name: book-open }
 category: Linux
 layout: snippet
+parent: /systemd
 description: "Run `journalctl -u ssh.service -f` to stream new log lines for one service until `Ctrl+C`."
 tier: t3
 last_verified_with: "systemd 262."

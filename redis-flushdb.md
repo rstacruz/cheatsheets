@@ -5,6 +5,7 @@ subtitle: Delete all database keys
 logo: { src: /assets/logos/redis.svg }
 category: Databases
 layout: snippet
+parent: /redis
 description: "Run `redis-cli FLUSHDB` to delete every key in the selected database; add `-n <db>` to target another index."
 last_verified_with: "Redis 8.10.3."
 created_at: 2026-11-27

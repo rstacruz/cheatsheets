@@ -5,6 +5,7 @@ subtitle: Schedule jobs with a timer
 logo: { set: icon-park-outline, name: calendar }
 category: Linux
 layout: snippet
+parent: /systemd
 description: "Write a oneshot `backup.service` and a `backup.timer` with `OnCalendar=*-*-* 02:00:00` to schedule a daily job."
 tier: t3
 last_verified_with: "systemd 262."

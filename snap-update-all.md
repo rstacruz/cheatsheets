@@ -5,6 +5,7 @@ subtitle: Refresh with a preview
 logo: { src: /assets/logos/snapcraft.svg }
 category: Package managers
 layout: snippet
+parent: /snap
 description: "Run `sudo snap refresh` to update every installed snap to the newest revision in its tracked channel."
 last_verified_with: "snapd 2.78 (Ubuntu 24.04)."
 created_at: 2026-11-29

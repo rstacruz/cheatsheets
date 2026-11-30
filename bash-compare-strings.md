@@ -5,6 +5,7 @@ subtitle: Test strings in shell scripts
 logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
+parent: /bash
 description: "Check two strings for equality with `[[ \"$a\" == \"$b\" ]] && echo \"match\"`; quote both sides so the right one is not a glob."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24

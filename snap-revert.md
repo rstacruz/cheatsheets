@@ -5,6 +5,7 @@ subtitle: Roll back a revision
 logo: { src: /assets/logos/snapcraft.svg }
 category: Package managers
 layout: snippet
+parent: /snap
 description: "Run `sudo snap revert vlc` to restore the previous revision and its config; user data in `common` is left untouched."
 last_verified_with: "snapd 2.78 (Ubuntu 24.04)."
 created_at: 2026-11-29

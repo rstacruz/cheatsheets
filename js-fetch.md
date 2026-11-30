@@ -3,6 +3,7 @@ title: fetch()
 subtitle: Browser HTTP request function
 logo: { set: icon-park-outline, name: transfer-data }
 category: JavaScript
+parent: /javascript
 weight: -3
 created_at: 2016-06-03
 updated: 2026-11-25

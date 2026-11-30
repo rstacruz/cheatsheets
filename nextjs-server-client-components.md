@@ -5,6 +5,7 @@ subtitle: Interactive components with state
 logo: { src: /assets/logos/nextjs.svg, mono: true }
 category: JavaScript libraries
 layout: snippet
+parent: /nextjs
 description: "Add `'use client'` above the imports to make a component interactive with state, events, and browser APIs."
 last_verified_with: "Next.js 16.4.6, React 19.3.1."
 created_at: 2026-11-27

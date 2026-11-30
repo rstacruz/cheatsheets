@@ -3,6 +3,7 @@ title: Git bisect
 subtitle: Find the first bad commit
 logo: { set: icon-park-outline, name: bug }
 category: Git
+parent: /git
 tier: t2
 created_at: 2026-11-21
 updated: 2026-11-30

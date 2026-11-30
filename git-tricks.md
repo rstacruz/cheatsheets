@@ -3,6 +3,7 @@ title: Git tricks
 subtitle: Assorted Git recipes
 # Catch-all of niche Git recipes that go stale between releases.
 category: Hidden
+parent: /git
 tags: [Archived]
 archived: |
   This catch-all of niche Git recipes duplicates the maintained Git cheatsheet and ages poorly between releases; verified against Git 2.56.0 on 2026-11-23. Use the [Git cheatsheet](./git) and [Git's documentation](https://git-scm.com/docs) instead.

@@ -5,6 +5,7 @@ subtitle: Publish docs from Actions
 logo: { src: /assets/logos/vue.svg }
 category: Devops
 layout: snippet
+parent: /vuepress
 description: "Set `base: '/my-docs/'` so the site is served under the repository path on GitHub Pages; a user site uses `/`."
 last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.142."
 created_at: 2026-11-27

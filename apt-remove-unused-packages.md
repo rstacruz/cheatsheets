@@ -4,6 +4,7 @@ link_title: APT remove unused
 subtitle: Clean up dependencies
 category: Package managers
 layout: snippet
+parent: /apt
 description: "Run `apt autoremove` to drop orphaned dependencies; preview with `apt-get -s autoremove` and keep a dependency with `apt-mark manual htop`."
 created_at: 2026-11-30
 updated: 2026-11-30

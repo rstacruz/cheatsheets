@@ -1,5 +1,7 @@
 ---
 title: nginx
+seo_title: nginx cheatsheet — server blocks, proxy, TLS
+description: "nginx configuration for server blocks, location matching and reverse proxying, with TLS, redirects, gzip caching and rate limits."
 subtitle: Web server and reverse proxy
 logo: { src: /assets/logos/nginx.svg }
 category: Devops

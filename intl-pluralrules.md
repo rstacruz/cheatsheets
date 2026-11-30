@@ -1,5 +1,7 @@
 ---
 title: Intl.PluralRules
+seo_title: Intl.PluralRules cheatsheet — CLDR, ordinals, ranges
+description: "Intl.PluralRules selects CLDR plural categories for counts and ordinals, with locale differences, compact numbers and range fallbacks."
 subtitle: Locale-aware plural rules
 logo: { set: icon-park-outline, name: translate }
 category: Internationalization

@@ -1,5 +1,7 @@
 ---
 title: Matt Pocock skills
+seo_title: Matt Pocock skills cheatsheet — spec, tickets, PR
+description: "Matt Pocock skills drive a spec-to-PR agent workflow: grill the plan, write a spec, slice tickets, implement with TDD and review."
 subtitle: Spec-to-PR agent workflow
 logo: { set: icon-park-outline, name: toolkit }
 category: Agents

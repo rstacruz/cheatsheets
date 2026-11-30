@@ -1,5 +1,7 @@
 ---
 title: Grill me
+seo_title: Grill me cheatsheet — rounds, design tree, decisions
+description: "Grill me interviews you about a loose idea in rounds, walking the design tree until facts, decisions and dependencies are settled."
 subtitle: Relentless design interview
 logo: { set: icon-park-outline, name: people-speak }
 category: Agents

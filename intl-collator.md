@@ -1,5 +1,7 @@
 ---
 title: Intl.Collator
+seo_title: Intl.Collator cheatsheet — sort, sensitivity, numeric
+description: "Intl.Collator compares and sorts strings by locale rules, with case and accent sensitivity, natural numeric order and collation variants."
 subtitle: Locale-aware string comparison
 logo: { set: icon-park-outline, name: sort }
 category: Internationalization

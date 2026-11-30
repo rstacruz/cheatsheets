@@ -8,7 +8,7 @@ updated: 2026-11-25
 tier: t3
 last_verified_with: "Heroku CLI 11.14.0."
 description: |
-  A one-page reference to common Heroku CLI commands.
+  Heroku CLI commands manage apps, deployments, releases, processes, logs, Postgres backups, config vars and custom domains.
 intro: |
   [Heroku](https://heroku.com/) is a web hosting platform supporting many languages. This guide is a reference to the [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli-commands).
 links:

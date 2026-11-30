@@ -1,5 +1,7 @@
 ---
 title: Newman
+seo_title: Newman cheatsheet — collection runs, reporters, CI
+description: "Newman runs Postman collections from the CLI with environments, data files, iterations and reporters for JSON, JUnit and CI."
 subtitle: Postman collection runner
 logo: { src: /assets/logos/postman.svg }
 category: API

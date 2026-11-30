@@ -1,5 +1,7 @@
 ---
 title: Nix
+seo_title: Nix cheatsheet — flakes, dev shells, nixos-rebuild
+description: "Nix commands for running programs, building packages and managing profiles, with flakes, development shells and NixOS rebuild examples."
 subtitle: Declarative package manager
 logo: { src: /assets/logos/nixos.svg }
 category: Package managers

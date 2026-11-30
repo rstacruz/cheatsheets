@@ -1,5 +1,7 @@
 ---
 title: Intl.NumberFormat
+seo_title: Intl.NumberFormat cheatsheet — currency, units, rounding
+description: "Intl.NumberFormat formats currency, percentages and units for a locale, with compact notation, rounding, sign display and formatToParts."
 subtitle: Locale-aware number formatter
 logo: { set: icon-park-outline, name: list-numbers }
 category: Internationalization

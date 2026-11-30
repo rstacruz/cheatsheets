@@ -12,7 +12,7 @@ tier: t3
 authors:
   - github: benolot
 description: |
-  Basic guide on how to use Bulma, the lightweight css flexbox framework.
+  Bulma CSS classes cover responsive breakpoints, columns, modifiers, typography helpers and WYSIWYG content.
 intro: |
   Bulma reference for responsive breakpoints, columns, modifiers, typography helpers, and WYSIWYG content.
 links:

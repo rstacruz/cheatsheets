@@ -1,5 +1,7 @@
 ---
 title: Beancount
+seo_title: Beancount cheatsheet — directives, balances, queries
+description: "Beancount tracks double-entry accounts in plain text with transactions, balance assertions, prices, cost basis and bean-query reports."
 subtitle: Plain-text double-entry accounting
 logo: { set: icon-park-outline, name: book-open }
 category: Plain-text accounting

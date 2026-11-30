@@ -1,5 +1,7 @@
 ---
 title: awk
+seo_title: awk cheatsheet — fields, patterns, one-liners
+description: "awk processes text line by line with patterns and actions: fields, built-in variables, string functions, arrays, printf and one-liners."
 subtitle: Text processing language
 logo: { set: icon-park-outline, name: data-file }
 category: Shell

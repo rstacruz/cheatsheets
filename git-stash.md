@@ -1,5 +1,7 @@
 ---
 title: Git stash
+seo_title: Git stash cheatsheet — save, pop, recover
+description: "Git stash shelves uncommitted changes so you can switch tasks, then list, inspect, pop or apply them, including lost stash recovery."
 subtitle: Shelve work in progress
 logo: { set: icon-park-outline, name: inbox }
 category: Git

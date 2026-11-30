@@ -11,7 +11,7 @@ updated: 2020-02-23
 tier: t3
 last_verified_with: "Composer 2.11.2."
 description: |
-  Basic guide on how to use Composer, the PHP Package manager.
+  Composer commands install, update, require and remove PHP dependencies, refresh the autoloader and verify the install.
 intro: |
   Composer reference for installing, updating, requiring, removing, and verifying PHP package dependencies.
 links:

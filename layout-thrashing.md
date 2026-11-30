@@ -6,7 +6,7 @@ category: Hidden
 tags: [Archived]
 archived: |
   This reproduces the browser-specific property lists from a 2015 layout audit rather than current browser APIs. Use the [web.dev guide](https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing) instead.
-description: ""
+description: "Layout thrashing happens when DOM reads force synchronous reflow after writes; batch reads before writes to keep UI updates fast."
 created_at: 2014-07-14
 updated: 2026-11-23
 weight: -1

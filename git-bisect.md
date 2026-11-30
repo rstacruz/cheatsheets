@@ -1,5 +1,7 @@
 ---
 title: Git bisect
+seo_title: Git bisect cheatsheet — good, bad, run
+description: "Git bisect binary-searches history to find the first bad commit by marking good and bad endpoints, skipping untestable commits and automating tests."
 subtitle: Find the first bad commit
 logo: { set: icon-park-outline, name: bug }
 category: Git

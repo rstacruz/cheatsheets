@@ -1,5 +1,7 @@
 ---
 title: fzf
+seo_title: fzf cheatsheet — search syntax, preview, completion
+description: "fzf filters files, history and piped lists interactively, with search syntax, multi-select, previews, key bindings and shell completion."
 subtitle: Interactive fuzzy finder for terminals
 logo: { set: icon-park-outline, name: search }
 category: Terminal

@@ -1,5 +1,7 @@
 ---
 title: kubectl
+seo_title: kubectl cheatsheet — get pods, logs, apply
+description: "kubectl commands for inspecting pods, reading logs and applying manifests, plus rollouts, contexts, port forwarding and debugging."
 subtitle: Kubernetes cluster CLI
 logo: { src: /assets/logos/kubernetes.svg }
 category: Containers

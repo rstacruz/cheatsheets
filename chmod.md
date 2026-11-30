@@ -1,5 +1,7 @@
 ---
 title: chmod
+seo_title: chmod cheatsheet — symbolic, octal, setuid
+description: "chmod sets file and directory permissions with symbolic or octal modes, including recursive changes, reference files, setuid, setgid and sticky bits."
 subtitle: Change file permissions
 logo: { set: icon-park-outline, name: lock }
 category: Linux

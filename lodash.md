@@ -5,7 +5,7 @@ logo: { src: /assets/logos/lodash.svg }
 category: JavaScript libraries
 weight: -3
 description: |
-  This is not a complete list.
+  Lodash utilities cover arrays, collections, objects, strings and functions, with chaining, throttling, currying and partial application.
 last_verified_with: "Lodash 4.18.1."
 created_at: 2015-10-15
 updated: 2026-11-25

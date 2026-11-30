@@ -1,5 +1,7 @@
 ---
 title: Flatpak
+seo_title: Flatpak cheatsheet — install, remotes, permissions
+description: "Flatpak installs and runs sandboxed desktop apps from remotes such as Flathub, with commands for updates, runtimes and permissions."
 subtitle: Sandboxed desktop apps for Linux
 logo: { set: icon-park-outline, name: app-store }
 category: Package managers

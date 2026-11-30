@@ -1,5 +1,7 @@
 ---
 title: LaTeX
+seo_title: LaTeX cheatsheet — math, tables, bibliographies
+description: "LaTeX document syntax for sections, lists, math, tables and figures, with biblatex citations, custom commands and Beamer slides."
 subtitle: Typesetting system for documents
 category: Markup
 created_at: 2026-11-29

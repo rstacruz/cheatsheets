@@ -1,5 +1,7 @@
 ---
 title: Bolt
+seo_title: Bolt cheatsheet — tasks, plans, targets
+description: "Bolt runs commands, tasks, plans, and Puppet code on remote targets without a Puppet server, using inventory and URI-based selection."
 subtitle: Puppet task and plan runner
 logo: { src: /assets/logos/puppet.svg }
 category: Devops

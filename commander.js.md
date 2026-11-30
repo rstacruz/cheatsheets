@@ -1,5 +1,7 @@
 ---
 title: Commander.js
+seo_title: Commander.js cheatsheet — options, commands, help
+description: "Commander.js defines Node.js CLI options, commands, help output, and process exit handling."
 subtitle: Node.js CLI framework
 logo: { set: icon-park-outline, name: keyboard }
 category: Node.js libraries

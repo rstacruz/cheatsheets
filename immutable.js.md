@@ -1,5 +1,7 @@
 ---
 title: Immutable.js
+seo_title: Immutable.js cheatsheet — maps, lists, updates
+description: "Immutable.js provides persistent maps, lists, and nested collections with comparisons, conversions, and deep updates."
 subtitle: Persistent data structure library
 logo: { set: icon-park-outline, name: layers }
 category: JavaScript libraries

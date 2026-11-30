@@ -1,5 +1,7 @@
 ---
 title: GnuPG
+seo_title: GnuPG cheatsheet — keys, encryption, signing
+description: "GnuPG manages OpenPGP keys, imports and exports keyrings, encrypts and decrypts files, and signs and verifies messages."
 subtitle: OpenPGP encryption suite
 logo: { set: icon-park-outline, name: key }
 category: CLI

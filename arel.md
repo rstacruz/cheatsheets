@@ -1,5 +1,7 @@
 ---
 title: Arel
+seo_title: Arel cheatsheet — tables, where, joins
+description: "Arel builds SQL queries in Ruby on Rails with tables, fields, where clauses, selects, joins, limits, and aggregates."
 subtitle: SQL abstraction library for Rails
 logo: { set: icon-park-outline, name: database-code }
 category: Rails

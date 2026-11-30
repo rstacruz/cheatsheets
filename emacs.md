@@ -1,5 +1,7 @@
 ---
 title: Emacs
+seo_title: Emacs cheatsheet — shortcuts, movement, packages
+description: "Emacs keyboard shortcuts move the cursor, run commands, edit text, and install packages from the built-in package manager."
 subtitle: Extensible text editor
 logo: { src: /assets/logos/emacs.svg, mono: true }
 category: Apps

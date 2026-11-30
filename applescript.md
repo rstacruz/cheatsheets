@@ -1,5 +1,7 @@
 ---
 title: AppleScript
+seo_title: AppleScript cheatsheet — commands, handlers, delay
+description: "AppleScript automates macOS tasks with scripts that speak, beep, delay, call handlers, and show notifications."
 subtitle: Mac automation language
 logo: { set: icon-park-outline, name: code }
 last_verified_with: "AppleScript 2.8."

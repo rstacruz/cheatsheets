@@ -1,5 +1,7 @@
 ---
 title: CSS flexbox
+seo_title: CSS flexbox cheatsheet — container, items, alignment
+description: "CSS flexbox lays out items in one dimension with container properties, flex shorthand, alignment, reordering, and vertical centering."
 subtitle: One-dimensional layout system
 logo: { set: icon-park-outline, name: layout-one }
 category: CSS

@@ -1,5 +1,7 @@
 ---
 title: Share links
+seo_title: Share links cheatsheet — social, URLs, encoding
+description: "Share links send pages to X, Facebook, LinkedIn, Reddit, WhatsApp, Telegram, and email with correctly encoded URLs."
 subtitle: Social share link markup
 logo: { set: icon-park-outline, name: share }
 category: HTML

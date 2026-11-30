@@ -51,7 +51,9 @@ test('search', async ({ page }) => {
   await page.getByRole('option', { name: 'ES2015+' }).click()
 
   // Navigate to next page
-  await expect(page).toHaveTitle('ES2015+ cheatsheet')
+  await expect(page).toHaveTitle(
+    'ES2015+ cheatsheet — classes, promises, destructuring'
+  )
   await expect(
     page.getByRole('heading', { name: 'ES2015+ cheatsheet' })
   ).toBeVisible()

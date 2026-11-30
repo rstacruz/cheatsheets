@@ -1,5 +1,7 @@
 ---
 title: CSS tricks
+seo_title: CSS tricks cheatsheet — text, gradients, scrolling
+description: "CSS tricks cover gradient text, text stroke, kerning pairs, ligatures, iOS scrolling behavior, and WebKit-specific declarations."
 subtitle: Assorted CSS snippets
 logo: { set: icon-park-outline, name: magic-wand }
 category: CSS

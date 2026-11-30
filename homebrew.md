@@ -1,5 +1,7 @@
 ---
 title: Homebrew
+seo_title: Homebrew cheatsheet — commands, casks, upgrades
+description: "Homebrew installs software on macOS and Linux with formula and cask commands, upgrades, searches, and maintenance tasks."
 subtitle: Package manager for macOS
 logo: { src: /assets/logos/homebrew.svg }
 weight: -3

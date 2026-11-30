@@ -1,5 +1,7 @@
 ---
 title: CSS Grid
+seo_title: CSS Grid cheatsheet — tracks, areas, alignment
+description: "CSS Grid creates two-dimensional layouts with container tracks, named areas, item alignment, shorthand properties, and responsive sizing."
 subtitle: Two-dimensional layout system
 logo: { set: icon-park-outline, name: grid-two }
 category: CSS

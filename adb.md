@@ -1,5 +1,7 @@
 ---
 title: adb (Android Debug Bridge)
+seo_title: adb cheatsheet — commands, devices, logcat
+description: "adb connects to Android devices over USB or Wi-Fi for installs, file transfer, shell commands, port forwarding, logcat, and screenshots."
 subtitle: Android device debugging bridge
 logo: { set: icon-park-outline, name: android }
 category: CLI

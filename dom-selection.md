@@ -1,5 +1,7 @@
 ---
 title: DOM Selection
+seo_title: DOM Selection cheatsheet — ranges, methods, events
+description: "DOM Selection reads and changes the user's selected text through ranges, collapse and delete methods, events, and selection properties."
 subtitle: Text selection API
 logo: { set: icon-park-outline, name: browser }
 category: Browser APIs

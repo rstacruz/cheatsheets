@@ -1,5 +1,7 @@
 ---
 title: Bundler
+seo_title: Bundler cheatsheet — commands, gems, Gemfile
+description: "Bundler manages Ruby gems with commands for installs, updates, Gemfile groups, Git sources, deployment, and local development."
 subtitle: Ruby dependency manager
 logo: { set: icon-park-outline, name: box }
 category: Ruby

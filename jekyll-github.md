@@ -1,5 +1,7 @@
 ---
 title: Jekyll for GitHub Pages
+seo_title: Jekyll for GitHub Pages cheatsheet — setup, plugins
+description: "Jekyll for GitHub Pages covers local setup, version matching, extra plugins, publishing, repository metadata, and redirects."
 subtitle: GitHub Pages build settings
 logo: { src: /assets/logos/jekyll.svg }
 category: Markup

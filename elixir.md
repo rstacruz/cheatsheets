@@ -1,5 +1,7 @@
 ---
 title: Elixir
+seo_title: Elixir cheatsheet — syntax, pattern matching, maps
+description: "Elixir syntax covers variables, maps, lists, piping, pattern matching, conditionals, types, and errors on the BEAM."
 subtitle: Functional language on BEAM
 logo: { src: /assets/logos/elixir.svg, mono: true }
 category: Elixir

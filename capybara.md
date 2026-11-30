@@ -1,5 +1,7 @@
 ---
 title: Capybara
+seo_title: Capybara cheatsheet — selectors, matchers, queries
+description: "Capybara drives browser tests in Ruby with navigation, form interaction, selectors, queries, predicates, matchers, and RSpec assertions."
 subtitle: Browser test automation for Ruby
 logo: { set: icon-park-outline, name: bug }
 category: Ruby libraries

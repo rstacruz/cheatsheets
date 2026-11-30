@@ -1,5 +1,7 @@
 ---
 title: Gremlins.js
+seo_title: Gremlins.js cheatsheet — monkey testing, hooks
+description: "Gremlins.js monkey-tests web apps with random clicks and scrolls, custom gremlins, hooks, and asynchronous test flows."
 subtitle: JavaScript monkey-testing library
 logo: { set: icon-park-outline, name: monkey }
 category: JavaScript testing

@@ -1,5 +1,7 @@
 ---
 title: FFaker
+seo_title: FFaker cheatsheet — generators, data, examples
+description: "FFaker generates fake addresses, companies, education, internet, job, and lorem data for Ruby tests and sample records."
 subtitle: Fake data generator
 logo: { set: icon-park-outline, name: magic }
 category: Ruby libraries

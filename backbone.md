@@ -1,5 +1,7 @@
 ---
 title: Backbone.js
+seo_title: Backbone.js cheatsheet — events, models, views
+description: "Backbone.js organizes frontend code with events, models, views, collections, validation, and custom URLs for REST resources."
 subtitle: Frontend MVC library
 logo: { src: /assets/logos/backbone.svg, mono: true }
 last_verified_with: "Backbone.js 1.6."

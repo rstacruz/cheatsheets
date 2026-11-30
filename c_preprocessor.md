@@ -1,5 +1,7 @@
 ---
 title: C Preprocessor
+seo_title: C Preprocessor cheatsheet — macros, includes, defines
+description: "C Preprocessor directives cover includes, defines, conditionals, errors, macro tokens, stringification, and file and line markers."
 subtitle: C macro preprocessor reference
 logo: { set: icon-park-outline, name: code }
 category: C-like

@@ -1,5 +1,7 @@
 ---
 title: AWS CLI
+seo_title: AWS CLI cheatsheet — commands, profiles, S3
+description: "AWS CLI commands manage EC2, S3, and ECS resources, with named configuration profiles, deployments, and settings."
 subtitle: Command-line interface for AWS
 logo: { set: icon-park-outline, name: terminal }
 category: Devops

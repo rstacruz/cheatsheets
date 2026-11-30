@@ -1,5 +1,7 @@
 ---
 title: ES2015+
+seo_title: ES2015+ cheatsheet — classes, promises, destructuring
+description: "ES2015+ features include block scoping, template strings, classes, promises, async and await, destructuring, and default arguments."
 subtitle: Modern JavaScript features
 logo: { set: icon-park-outline, name: lightning }
 category: JavaScript

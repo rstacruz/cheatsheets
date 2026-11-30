@@ -1,5 +1,7 @@
 ---
 title: Figlet
+seo_title: Figlet cheatsheet — fonts, usage, examples
+description: "Figlet renders text as ASCII art with command-line usage and a catalog of fonts such as cybermedium, smbraille, and 3-d."
 category: Media tools
 subtitle: ASCII art text renderer
 logo: { set: icon-park-outline, name: text }

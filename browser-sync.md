@@ -1,5 +1,7 @@
 ---
 title: Browsersync
+seo_title: Browsersync cheatsheet — server, options, reload
+description: "Browsersync starts a local development server and injects changes into browsers, with options for serving, proxying, and reloading."
 subtitle: Live-reload dev server
 logo: { set: icon-park-outline, name: refresh }
 category: Build tools

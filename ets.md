@@ -1,5 +1,7 @@
 ---
 title: Erlang ETS
+seo_title: Erlang ETS cheatsheet — tables, lookup, patterns
+description: "Erlang ETS stores in-memory key-value tables with insert and lookup, match patterns, table types, deletes, and ordered traversal."
 subtitle: In-memory key-value store
 logo: { set: icon-park-outline, name: data }
 category: Elixir

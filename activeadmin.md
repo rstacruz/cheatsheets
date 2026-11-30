@@ -1,5 +1,7 @@
 ---
 title: ActiveAdmin
+seo_title: ActiveAdmin cheatsheet — scopes, filters, columns
+description: "ActiveAdmin resource pages support listing scopes, sidebar filters, custom actions, columns, and helper methods for Rails admin screens."
 subtitle: Rails admin interface framework
 logo: { set: icon-park-outline, name: dashboard }
 category: Ruby

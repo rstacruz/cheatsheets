@@ -5,6 +5,7 @@ subtitle: Parse numbers safely
 logo: { src: /assets/logos/csharp.svg }
 category: C-like
 layout: snippet
+description: "Call `int.TryParse` to convert a string without throwing; bad input leaves the out variable at zero and returns false."
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-26

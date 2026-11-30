@@ -5,6 +5,7 @@ subtitle: Gaps and repeated hours
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+description: "Use `moment.tz` to parse a nonexistent spring-forward time; missing wall times shift forward by the gap."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Moment Timezone 0.6.6, Node 26.13.1."

@@ -893,19 +893,6 @@ See: [Defer, panic and recover](https://go.dev/blog/defer-panic-and-recover)
 
 ### Deferring functions
 
-#### Simple defer
-
-```go
-func main() {
-  defer func() {
-    fmt.Println("Done")
-  }()
-  fmt.Println("Working...")
-}
-```
-
-<!-- {: data-highlight="func"} -->
-
 #### Passing arguments
 
 ```go

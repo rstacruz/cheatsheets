@@ -167,11 +167,11 @@ See: [DELETE statement](https://dev.mysql.com/doc/refman/9.7/en/delete.html)
 
 ```sql
 START TRANSACTION;
-UPDATE t SET col1 = 'a' WHERE id = 1;
+DELETE FROM t WHERE id = 2;
 COMMIT;
 
 START TRANSACTION;
-DELETE FROM t WHERE id = 2;
+DELETE FROM t WHERE id = 3;
 ROLLBACK;
 
 SET AUTOCOMMIT = 0;

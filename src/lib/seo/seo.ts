@@ -19,7 +19,11 @@ export function getSEOPropsForHome() {
     },
     meta: {
       description: t.description,
-      'app:pageurl': url
+      'app:pageurl': url,
+      'twitter:card': 'summary_large_image',
+      'twitter:title': t.title,
+      'twitter:image': image,
+      'twitter:description': t.description
     },
     metaProperties: denull({
       'og:description': t.description,
@@ -29,11 +33,7 @@ export function getSEOPropsForHome() {
       'og:site_name': site.title,
       'og:title': t.title,
       'og:type': 'website',
-      'og:url': url,
-      // BUG: twitter card props should be metaNames
-      'twitter:title': image,
-      'twitter:image': image,
-      'twitter:description': t.description
+      'og:url': url
     })
   }
 }
@@ -53,7 +53,11 @@ export function getSEOPropsForSearch() {
     },
     meta: {
       description: t.description,
-      'app:pageurl': url
+      'app:pageurl': url,
+      'twitter:card': 'summary_large_image',
+      'twitter:title': t.title,
+      'twitter:image': image,
+      'twitter:description': t.description
     },
     metaProperties: denull({
       'og:description': t.description,
@@ -63,10 +67,7 @@ export function getSEOPropsForSearch() {
       'og:site_name': site.title,
       'og:title': t.title,
       'og:type': 'website',
-      'og:url': url,
-      'twitter:title': t.title,
-      'twitter:image': image,
-      'twitter:description': t.description
+      'og:url': url
     })
   }
 }
@@ -117,7 +118,11 @@ export function getSEOPropsForPage(
     meta: {
       description,
       'app:pageurl': url,
-      ...(robots !== undefined && { robots })
+      ...(robots !== undefined && { robots }),
+      'twitter:card': 'summary_large_image',
+      'twitter:title': title,
+      'twitter:image': image,
+      'twitter:description': description
     },
     metaProperties: denull({
       'og:description': description,
@@ -129,11 +134,7 @@ export function getSEOPropsForPage(
       'og:type': 'article',
       'og:url': url,
       'article:tag': page.frontmatter.tags ?? [],
-      'article:section': page.frontmatter.category,
-      // BUG: twitter card props should be metaNames
-      'twitter:title': title,
-      'twitter:image': image,
-      'twitter:description': description
+      'article:section': page.frontmatter.category
     })
   }
 }
@@ -219,6 +220,13 @@ export function getPageURL({ slug }: { slug: string }) {
 
 export function toPlainText(input: string) {
   const html = snarkdown(input)
-  const plainText = html.replace(/<[^>]*>/g, '').replace(/\n/g, ' ')
+  const plainText = html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;|&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/\n/g, ' ')
   return plainText
 }

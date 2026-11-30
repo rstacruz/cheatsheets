@@ -2,7 +2,7 @@
 title: Herdr agents
 subtitle: Coding agent state detection
 logo: { src: /assets/logos/herdr.svg, mono: true }
-category: Agents
+category: Agent IDEs
 created_at: 2026-10-31
 updated: 2026-11-28
 last_verified_at: 2026-11-28
@@ -41,8 +41,8 @@ links:
     url: https://herdr.dev/tui/docs/agent-automation/
   - title: Integrations
     url: https://herdr.dev/tui/docs/integrations/
-  - title: Herdr cheatsheet
-    url: "./herdr"
+  - title: Herdr TUI cheatsheet
+    url: "./herdr-tui"
 ---
 
 ## Agents
@@ -183,22 +183,6 @@ PANE=$(herdr pane split --current --direction right --cwd "$PWD" \
   --no-focus | jq -r '.result.pane.pane_id') \
   && herdr agent start reviewer --kind claude --pane "$PANE" \
   -- --model sonnet
-```
-
-#### Prompt, then read
-
-```bash
-herdr agent prompt reviewer "Summarize the failing tests." --wait \
-  --timeout 120000
-herdr agent read reviewer --source recent-unwrapped --lines 120
-```
-
-#### Wait until blocked
-
-```bash
-herdr agent wait reviewer --until blocked --timeout 120000
-herdr agent get reviewer
-herdr agent read reviewer --source detection --lines 40
 ```
 
 Herdr returns JSON; extract IDs with `jq`, and target a live agent name or explicit pane ID rather than the UI-focused pane.

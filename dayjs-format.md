@@ -5,6 +5,7 @@ subtitle: Format dates as strings
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+description: "Call `dayjs('2014-06-09').format('YYYY-MM-DD')` to render a token-based date string."
 last_verified_with: "Day.js 1.11.23, Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

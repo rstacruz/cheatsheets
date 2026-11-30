@@ -5,6 +5,7 @@ subtitle: Font smoothing on macOS
 logo: { src: /assets/logos/css.svg, mono: true }
 category: CSS
 layout: snippet
+description: "Set `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale` to smooth macOS text."
 last_verified_with: "WebKit CSS extensions (non-standard), MDN font-smooth."
 created_at: 2014-06-04
 updated: 2026-11-28

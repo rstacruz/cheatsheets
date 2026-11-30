@@ -5,6 +5,7 @@ subtitle: Include new files
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+description: "Run `git stash push -u` to stash tracked and untracked files, or `git stash push -a` to include ignored paths too."
 last_verified_with: "git 2.56.0."
 tier: t3
 created_at: 2026-11-27

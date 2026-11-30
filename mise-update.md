@@ -15,7 +15,7 @@ fragments:
   - "mise self-update"
   - "mise upgrade"
   - "--bump"
-  - "node@20"
+  - "upgrade node"
   - "mise.toml"
   - "-y"
   - "settings set"
@@ -23,7 +23,7 @@ fragments:
   - "mise settings"
   - "brew upgrade"
   - "apt upgrade"
-  - "mise ls"
+  - "upgrade --bump"
   - "--dry-run"
 links:
   - title: mise cheatsheet

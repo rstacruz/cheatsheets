@@ -15,7 +15,7 @@ fragments:
   - "mise trust"
   - "--all"
   - "--show"
-  - "--untrust"
+  - "whole tree"
   - "--ignore"
   - "mise untrust"
   - "trusted_config"

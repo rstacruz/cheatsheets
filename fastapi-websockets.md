@@ -45,7 +45,7 @@ await websocket.send_text(text.upper())
 
 **Reads and writes text.** Binary messages use `receive_bytes` and `send_bytes`. See [WebSockets](https://fastapi.tiangolo.com/advanced/websockets/).
 
-### Close a connection
+### Handle disconnects
 <!-- {: .-snippet} -->
 
 ```python
@@ -54,8 +54,8 @@ from fastapi import WebSocketDisconnect
 try:
     await websocket.receive_text()
 except WebSocketDisconnect:
-    await websocket.close()
+    return
 ```
-<!-- {: data-highlight="websocket.close("} -->
+<!-- {: data-highlight="except WebSocketDisconnect"} -->
 
-**Handles client disconnects.** The exception fires when the peer leaves. See [WebSockets](https://fastapi.tiangolo.com/advanced/websockets/).
+**Handles client disconnects.** The exception fires when the peer leaves; stop the handler without closing the socket. See [WebSockets](https://fastapi.tiangolo.com/advanced/websockets/).

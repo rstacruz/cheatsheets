@@ -53,7 +53,7 @@ app = FastAPI()
 def hello():
     return {"message": "Hello FastAPI"}
 ```
-<!-- {: data-highlight="@app.get"} -->
+<!-- {: data-highlight="FastAPI()"} -->
 
 Returned objects are serialized to JSON.
 

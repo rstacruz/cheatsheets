@@ -398,7 +398,6 @@ bind -s                      # macros
 
 ```bash
 bind -x '"\C-x\C-w": git status'
-bind -m vi-insert '"\C-l": clear-screen'
 ```
 <!-- {: data-highlight="bind -x"} -->
 

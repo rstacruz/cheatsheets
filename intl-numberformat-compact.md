@@ -5,6 +5,7 @@ subtitle: Short notation such as 1.2K
 logo: { set: icon-park-outline, name: list-numbers }
 category: Internationalization
 layout: snippet
+description: "Set `notation: 'compact'` to print 1000 as `1K`; the formatter adds `K`, `M`, `B`, or `T` suffixes in `en-US`."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

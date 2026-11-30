@@ -5,6 +5,7 @@ subtitle: Month names by locale
 logo: { set: icon-park-outline, name: globe }
 category: Browser APIs
 layout: snippet
+description: "Print the month name with `month: 'long'`; leaving out `day` and `year` keeps them out of the string."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26
 updated: 2026-11-28

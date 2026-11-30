@@ -4,6 +4,7 @@ link_title: DNF install version
 subtitle: Pin an exact build
 category: Package managers
 layout: snippet
+description: "Run `dnf install vim-enhanced-2:8.2.2637-44.el9_9` to pin one exact package build."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "DNF 4.14.0, DNF5 5.2.17.0."

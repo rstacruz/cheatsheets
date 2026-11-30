@@ -5,6 +5,7 @@ subtitle: Configure the main app source
 logo: { set: icon-park-outline, name: app-store }
 category: Package managers
 layout: snippet
+description: "Run `flatpak remote-add --if-not-exists flathub` with the repo URL to add Flathub once, leaving an existing remote untouched."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Flatpak 1.18.4."

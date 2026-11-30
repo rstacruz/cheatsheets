@@ -4,6 +4,7 @@ link_title: LaTeX table
 subtitle: Captions, rules, and widths
 category: Markup
 layout: snippet
+description: "Use `tabular` inside a `table` float and add a caption to get a numbered table you can reference."
 created_at: 2026-11-29
 updated: 2026-11-29
 links:

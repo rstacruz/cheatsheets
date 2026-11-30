@@ -5,6 +5,7 @@ subtitle: Two-way form bindings
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+description: "Use `bind:value={name}` with a `$state` variable to keep an input and the variable in sync without a change handler."
 last_verified_with: "Svelte 5.59.2."
 created_at: 2026-11-26
 updated: 2026-11-28

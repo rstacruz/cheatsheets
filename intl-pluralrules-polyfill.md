@@ -5,6 +5,7 @@ subtitle: For Hermes and old engines
 logo: { set: icon-park-outline, name: translate }
 category: Internationalization
 layout: snippet
+description: "Run `npm install intl-pluralrules` and import it before translation code to add `Intl.PluralRules` to Hermes and old engines."
 last_verified_with: "intl-pluralrules 2.0.1, Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

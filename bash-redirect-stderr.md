@@ -5,6 +5,7 @@ subtitle: Send errors to files
 logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
+description: "Run `ls /missing > all.log 2>&1` to send stdout and stderr to one file; redirect stdout before `2>&1`."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24
 updated: 2026-11-28

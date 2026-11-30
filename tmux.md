@@ -6,8 +6,8 @@ subtitle: Terminal multiplexer
 logo: { src: /assets/logos/tmux.svg }
 category: Terminal
 created_at: 2012-03-16
-updated: 2026-11-18
-last_verified_at: 2026-11-18
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 last_verified_with: "tmux 3.8."
 tier: t2
 fragments:
@@ -156,6 +156,9 @@ See: [kill-window](https://man.openbsd.org/tmux#kill-window)
 
 ### Split
 
+![A tmux window with three panes, split vertically and horizontally](/assets/illustrations/tmux-split-panes.svg "Prefix chords split the window; each pane runs its own shell.")
+<!-- {: .-figure } -->
+
 ```
 C-b %               # Split left and right
 C-b "               # Split top and bottom
@@ -214,7 +217,7 @@ See: [copy-mode](https://man.openbsd.org/tmux#copy-mode)
 ### Search and scroll
 
 ```
-C-b [               # Enter copy mode
+C-b [
 C-s                 # Search forward
 C-r                 # Search backward
 n  N                # Next / previous match

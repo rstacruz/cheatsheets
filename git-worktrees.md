@@ -69,11 +69,10 @@ See: [git worktree options](https://git-scm.com/docs/git-worktree#_options)
 
 ```bash
 git worktree add --detach ../review origin/main
-git worktree add --no-checkout -b sparse ../sparse main
 ```
-<!-- {: data-highlight="--detach; --no-checkout"} -->
+<!-- {: data-highlight="--detach"} -->
 
-`--detach` leaves HEAD off any branch, so a review worktree cannot claim a branch. `--no-checkout` skips the initial checkout for sparse or custom setups.
+`--detach` leaves HEAD off any branch, so a review worktree cannot claim a branch. `--no-checkout` skips the initial checkout for sparse or custom setups; see Sparse checkout.
 
 See: [git worktree options](https://git-scm.com/docs/git-worktree#_options)
 
@@ -232,17 +231,6 @@ Git still calls multiple checkouts experimental and warns that submodule support
 See: [git worktree bugs](https://git-scm.com/docs/git-worktree#_bugs)
 
 ## Workflows
-
-### Parallel branches
-
-```bash
-git worktree add ../feat -b feat main
-git worktree add ../fix -b fix main
-```
-
-Each checkout has its own index, working files, and build directory, so a dirty feature tree never blocks a fix. Switch context by changing directory, not by stashing.
-
-See: [git worktree examples](https://git-scm.com/docs/git-worktree#_examples)
 
 ### Review a pull request
 

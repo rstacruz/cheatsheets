@@ -5,6 +5,7 @@ subtitle: Immutable data types
 logo: { src: /assets/logos/csharp.svg }
 category: C-like
 layout: snippet
+description: "Create `public record Person(string Name, int Age);` to define a type in one line with positional properties."
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28

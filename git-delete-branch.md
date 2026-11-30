@@ -5,6 +5,7 @@ subtitle: Delete local and remote branches
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+description: "Run `git branch -d old-name` to delete a merged local branch; Git refuses if it has unmerged commits."
 last_verified_with: "git 2.56.0."
 created_at: 2026-11-23
 updated: 2026-11-28

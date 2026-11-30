@@ -5,6 +5,7 @@ subtitle: Display dates in another zone
 logo: { set: icon-park-outline, name: globe }
 category: Browser APIs
 layout: snippet
+description: "Set `timeZone: 'Asia/Tokyo'` to print the same instant as Tokyo wall time; the underlying `Date` stays unchanged."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26
 updated: 2026-11-28

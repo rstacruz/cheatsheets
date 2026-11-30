@@ -1,0 +1,39 @@
+<svg class="ill-bisect" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-bisect .ill-line { stroke: var(--border-strong); fill: none; }
+    .ill-bisect .ill-good { fill: var(--primary); }
+    .ill-bisect .ill-bad { fill: var(--destructive); }
+    .ill-bisect .ill-mid { fill: var(--primary-surface); stroke: var(--primary); }
+    .ill-bisect .ill-ink { fill: var(--foreground); }
+    .ill-bisect .ill-mute { fill: var(--muted-foreground); }
+    .ill-bisect .ill-primary { fill: var(--primary); }
+    .ill-bisect .ill-bracket { stroke: var(--primary); fill: none; }
+    .ill-bisect text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-bisect .mono { font-family: var(--font-mono); }
+  </style>
+
+  <path class="ill-line" d="M20 100h380" stroke-width="2" />
+
+  <circle class="ill-good" cx="30" cy="100" r="4" />
+  <circle class="ill-good" cx="70" cy="100" r="4" />
+  <circle class="ill-good" cx="110" cy="100" r="4" />
+  <circle class="ill-good" cx="150" cy="100" r="4" />
+  <circle class="ill-good" cx="190" cy="100" r="4" />
+  <circle class="ill-bad" cx="230" cy="100" r="4" />
+  <circle class="ill-bad" cx="270" cy="100" r="4" />
+  <circle class="ill-bad" cx="310" cy="100" r="4" />
+  <circle class="ill-bad" cx="350" cy="100" r="4" />
+  <circle class="ill-bad" cx="390" cy="100" r="4" />
+
+  <circle class="ill-mid" cx="210" cy="100" r="7" />
+
+  <text class="ill-primary" x="70" y="80" text-anchor="middle" font-size="9">good</text>
+  <text class="ill-bad" x="350" y="80" text-anchor="middle" font-size="9">bad</text>
+  <text class="ill-primary" x="210" y="76" text-anchor="middle" font-size="9">midpoint</text>
+
+  <path class="ill-bracket" d="M150 140v-12M150 140h120M270 140v-12" stroke-width="1.5" />
+  <text class="ill-mute" x="210" y="158" text-anchor="middle" font-size="8">remaining range</text>
+</svg>

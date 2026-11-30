@@ -5,6 +5,7 @@ subtitle: Match partial values
 logo: { src: /assets/logos/vitest.svg }
 category: JavaScript testing
 layout: snippet
+description: "Use `expect.any(Number)` inside `toEqual` to match values by constructor, ideal for generated IDs and timestamps."
 last_verified_with: "Vitest 5.1.2."
 created_at: 2026-11-29
 updated: 2026-11-29

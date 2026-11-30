@@ -5,6 +5,7 @@ subtitle: Devices and simulators
 logo: { set: icon-park-outline, name: connection }
 category: JavaScript frameworks
 layout: snippet
+description: "Run `npx expo run:android` to build and install the app on a connected Android device or emulator."
 tier: t3
 last_verified_with: "React Native 0.88.1, Expo SDK 58.1.0."
 last_verified_at: 2026-11-28

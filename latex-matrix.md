@@ -4,6 +4,7 @@ link_title: LaTeX matrix
 subtitle: Brackets, bars, and inline math
 category: Markup
 layout: snippet
+description: "Use `amsmath` to set a matrix in parentheses; swap in `bmatrix` or `Bmatrix` for square or double brackets."
 created_at: 2026-11-29
 updated: 2026-11-29
 links:

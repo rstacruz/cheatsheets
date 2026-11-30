@@ -2,6 +2,7 @@ import rehypePrism from '@mapbox/rehype-prism'
 import rehypeParse from 'rehype-parse'
 import rehypeStringify from 'rehype-stringify'
 import { unified } from 'unified'
+import { rehypeFigures } from './figures'
 import { rehypeInlineHighlight } from './inlineHighlight'
 import { renderMarkdown } from './index'
 import { insertIntroCard, type IntroOptions } from './intro'
@@ -118,6 +119,7 @@ async function processRehype(inputHtml: string): Promise<string> {
     .use(rehypeStringify)
     // @ts-expect-error dunno how to fix this
     .use(rehypeSectionize, REHYPE_SECTIONIZE_CONFIG)
+    .use(rehypeFigures)
     .process(inputHtml)
 
   let html = String(processResult)

@@ -5,6 +5,7 @@ subtitle: Modules, context, and stores
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+description: "Use `export const counter = $state({ count: 0 })` in a module so every importer shares one reactive object; SSR shares it across requests."
 last_verified_with: "Svelte 5.59.2."
 created_at: 2026-11-26
 updated: 2026-11-28

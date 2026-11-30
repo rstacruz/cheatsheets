@@ -5,6 +5,7 @@ subtitle: Run a Node server
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+description: "Run `npm i -D @sveltejs/adapter-node` to add the Node adapter for a standalone server; other adapters target serverless and static hosts."
 last_verified_with: "SvelteKit 3.4.1, Node 22.23.5, 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

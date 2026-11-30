@@ -1,0 +1,38 @@
+<svg class="ill-ssh" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-ssh .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-ssh .ill-chip { fill: var(--muted); stroke: var(--border); }
+    .ill-ssh .ill-ink { fill: var(--foreground); }
+    .ill-ssh .ill-mute { fill: var(--muted-foreground); }
+    .ill-ssh .ill-primary { fill: var(--primary); }
+    .ill-ssh .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-ssh .ill-accent-fill { fill: var(--primary); }
+    .ill-ssh text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-ssh .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-frame" x="8" y="40" width="132" height="120" rx="8" />
+  <text class="ill-mute" x="20" y="60">laptop</text>
+  <rect class="ill-chip" x="88" y="72" width="40" height="18" rx="4" />
+  <text class="ill-ink mono" x="108" y="84" text-anchor="middle" font-size="8">8080</text>
+  <rect class="ill-chip" x="88" y="126" width="40" height="18" rx="4" />
+  <text class="ill-ink mono" x="108" y="138" text-anchor="middle" font-size="8">5432</text>
+
+  <rect class="ill-frame" x="280" y="40" width="132" height="120" rx="8" />
+  <text class="ill-mute" x="292" y="60">host</text>
+  <rect class="ill-chip" x="292" y="72" width="40" height="18" rx="4" />
+  <text class="ill-ink mono" x="312" y="84" text-anchor="middle" font-size="8">80</text>
+  <rect class="ill-chip" x="292" y="126" width="40" height="18" rx="4" />
+  <text class="ill-ink mono" x="312" y="138" text-anchor="middle" font-size="8">9000</text>
+
+  <path class="ill-accent" d="M140 81h134" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m274 76 6 5-6 5z" />
+  <text class="ill-primary mono" x="210" y="72" text-anchor="middle" font-size="8">-L 8080 → 80</text>
+
+  <path class="ill-accent" d="M280 135H146" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m146 130-6 5 6 5z" />
+  <text class="ill-primary mono" x="210" y="152" text-anchor="middle" font-size="8">-R 9000 → 5432</text>
+</svg>

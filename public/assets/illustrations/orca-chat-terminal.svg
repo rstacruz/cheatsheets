@@ -1,0 +1,52 @@
+<svg class="ill-chat" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-chat .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-chat .ill-bubble { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-chat .ill-chip { fill: var(--muted); stroke: var(--border); }
+    .ill-chat .ill-ink { fill: var(--foreground); }
+    .ill-chat .ill-mute { fill: var(--muted-foreground); }
+    .ill-chat .ill-strong { fill: var(--heading); }
+    .ill-chat .ill-line { fill: var(--border-strong); }
+    .ill-chat .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-chat .ill-accent-fill { fill: var(--primary); }
+    .ill-chat text {
+      font-family: var(--font-body);
+      font-size: 12px;
+    }
+    .ill-chat .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Chat view -->
+  <rect class="ill-frame" x="8" y="24" width="180" height="152" rx="8" />
+  <rect class="ill-chip" x="18" y="34" width="44" height="18" rx="4" />
+  <text class="ill-mute" x="40" y="47" text-anchor="middle" font-size="10">chat</text>
+
+  <rect class="ill-bubble" x="18" y="64" width="112" height="30" rx="8" />
+  <text class="ill-ink" x="30" y="83" font-size="10">fix the login</text>
+
+  <rect class="ill-chip" x="58" y="104" width="118" height="42" rx="8" />
+  <text class="ill-ink" x="70" y="122" font-size="10">auth.ts updated</text>
+  <text class="ill-mute" x="70" y="136" font-size="10">tests passing</text>
+
+  <text class="ill-mute" x="18" y="166" font-size="8">model · effort · permissions</text>
+
+  <!-- Switch -->
+  <path class="ill-accent" d="M192 100h36" stroke-width="2" />
+  <path class="ill-accent-fill" d="m194 94-6 6 6 6zM226 94l6 6-6 6z" />
+  <text class="ill-mute" x="210" y="88" text-anchor="middle" font-size="9">tab menu</text>
+
+  <!-- Terminal view -->
+  <rect class="ill-frame" x="232" y="24" width="180" height="152" rx="8" />
+  <rect class="ill-chip" x="242" y="34" width="62" height="18" rx="4" />
+  <text class="ill-mute" x="273" y="47" text-anchor="middle" font-size="10">terminal</text>
+
+  <text class="ill-mute mono" x="242" y="76" font-size="11">$</text>
+  <text class="ill-ink mono" x="254" y="76">claude</text>
+  <text class="ill-mute mono" x="242" y="96" font-size="11">&gt;</text>
+  <text class="ill-ink mono" x="254" y="96">fix the login</text>
+
+  <rect class="ill-line" x="242" y="110" width="120" height="5" rx="2.5" />
+  <rect class="ill-line" x="242" y="122" width="92" height="5" rx="2.5" />
+  <rect class="ill-line" x="242" y="134" width="108" height="5" rx="2.5" />
+  <rect class="ill-line" x="242" y="146" width="68" height="5" rx="2.5" />
+</svg>

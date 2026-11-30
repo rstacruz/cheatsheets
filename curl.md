@@ -85,7 +85,6 @@ See: [curl man page](https://curl.se/docs/manpage.html)
 -F file=@path     # upload a file
 -f                # --fail: exit 22 on HTTP 4xx/5xx
 --fail-with-body  # --fail, but keep the response body
---retry 3         # retry transient errors
 ```
 
 See: [-X, --request](https://curl.se/docs/manpage.html#-X)

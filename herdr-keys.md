@@ -2,7 +2,7 @@
 title: Herdr keys
 subtitle: Terminal keyboard shortcuts
 logo: { src: /assets/logos/herdr.svg, mono: true }
-category: Agents
+category: Agent IDEs
 created_at: 2026-10-31
 updated: 2026-11-28
 last_verified_at: 2026-11-28
@@ -54,7 +54,7 @@ prefix = "ctrl+a"   # or "f12"
 
 Herdr reserves one key instead of dozens. Press it (default `ctrl+b`), release, then press an action key: `prefix+c` is `ctrl+b`, then `c`. `prefix+?` lists every active binding; `/` filters that list and `ctrl+u` clears it.
 
-[Herdr cheatsheet](./herdr)
+[Herdr TUI cheatsheet](./herdr-tui)
 <!-- {: .-crosslink} -->
 
 ### Learn these first

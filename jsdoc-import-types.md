@@ -5,6 +5,7 @@ subtitle: Type-only imports for JSDoc
 logo: { set: icon-park-outline, name: file-code }
 category: JavaScript
 layout: snippet
+description: "Add `@typedef {import('./Foo').default} Bar` to alias a default export type in JSDoc without a runtime import."
 last_verified_with: "TypeScript 7.0.2."
 created_at: 2026-11-23
 updated: 2026-11-28

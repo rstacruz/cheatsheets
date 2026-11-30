@@ -346,26 +346,6 @@ With `--chooser-file`, `Enter` or `o` writes the selected paths and exits, so sh
 
 See: [Helix picker example](https://yazi-rs.github.io/docs/tips#helix)
 
-### Editor
-
-#### ~/.config/yazi/yazi.toml
-
-```toml
-[[opener.edit]]
-run   = "$EDITOR %s"
-block = true
-for   = "unix"
-
-[[open.prepend_rules]]
-mime = "text/*"
-use  = "edit"
-```
-<!-- {: data-highlight="block = true"} -->
-
-`block = true` hands the terminal to the editor and waits. `%s` expands to the selected paths; `for` limits the opener to an OS.
-
-See: [opener](https://yazi-rs.github.io/docs/configuration/yazi#opener)
-
 ## Configuration
 
 ### Config files

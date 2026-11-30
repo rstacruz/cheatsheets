@@ -5,6 +5,7 @@ subtitle: Forms each locale needs
 logo: { set: icon-park-outline, name: translate }
 category: Internationalization
 layout: snippet
+description: "Build `new Intl.PluralRules('ar')` then read `.resolvedOptions().pluralCategories` to list every plural form a locale needs."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26
 updated: 2026-11-28

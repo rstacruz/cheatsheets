@@ -733,7 +733,6 @@ See: [glab alias set](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/
 
 ```bash
 glab config set -g editor nvim
-glab config set -g host gitlab.example.com
 glab config get -g host
 glab config path
 ```

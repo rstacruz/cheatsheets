@@ -1,0 +1,53 @@
+<svg class="ill-diff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-diff .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-diff .ill-bar { fill: var(--muted); }
+    .ill-diff .ill-add { fill: var(--primary); }
+    .ill-diff .ill-del { fill: var(--destructive); }
+    .ill-diff .ill-ink { fill: var(--foreground); }
+    .ill-diff .ill-mute { fill: var(--muted-foreground); }
+    .ill-diff .ill-bubble { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-diff .ill-note { fill: var(--primary-surface); }
+    .ill-diff .ill-btn { fill: var(--primary-solid); }
+    .ill-diff .ill-btn-text { fill: var(--primary-foreground); }
+    .ill-diff .ill-rule { stroke: var(--border); }
+    .ill-diff text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-diff .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-frame" x="8" y="16" width="404" height="168" rx="8" />
+  <path class="ill-bar" d="M8 24a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v18H8z" />
+  <text class="ill-ink mono" x="20" y="36" font-size="10">src/auth.ts</text>
+  <text class="ill-mute" x="400" y="36" text-anchor="end" font-size="10">diff</text>
+
+  <text class="ill-mute mono" x="20" y="58">41</text>
+  <text class="ill-add mono" x="36" y="58">+</text>
+  <text class="ill-ink mono" x="50" y="58">return user.session</text>
+
+  <text class="ill-mute mono" x="20" y="76">42</text>
+  <text class="ill-add mono" x="36" y="76">+</text>
+  <text class="ill-ink mono" x="50" y="76">// retry once</text>
+
+  <text class="ill-mute mono" x="20" y="94">43</text>
+  <text class="ill-del mono" x="36" y="94">-</text>
+  <text class="ill-del mono" x="50" y="94">return user.token</text>
+
+  <text class="ill-mute mono" x="20" y="112">44</text>
+  <text class="ill-mute mono" x="36" y="112"> </text>
+  <text class="ill-ink mono" x="50" y="112">await save(user)</text>
+
+  <text class="ill-mute mono" x="20" y="130">45</text>
+  <text class="ill-mute mono" x="36" y="130"> </text>
+  <text class="ill-mute mono" x="50" y="130">...</text>
+
+  <path class="ill-note" d="M222 72l-6 4 6 4z" />
+  <rect class="ill-bubble" x="222" y="62" width="176" height="44" rx="6" />
+  <text class="ill-ink" x="234" y="79">Should this retry?</text>
+  <text class="ill-mute" x="234" y="93" font-size="8">2 replies · line 42</text>
+
+  <rect class="ill-btn" x="290" y="146" width="110" height="24" rx="6" />
+  <text class="ill-btn-text" x="345" y="162" text-anchor="middle" font-size="9">Send 2 to agent</text>
+</svg>

@@ -5,6 +5,7 @@ subtitle: Days, hours and months
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+description: "Call `end.diff(start, 'days')` to count whole days between two dates; pass `true` for a fractional result."
 last_verified_with: "Day.js 1.11.23, Node 26.13.1."
 created_at: 2026-11-26
 updated: 2026-11-28

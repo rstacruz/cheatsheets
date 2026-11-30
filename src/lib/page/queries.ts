@@ -225,6 +225,67 @@ export function getArchivedPages(
 }
 
 /**
+ * Returns the index sheet a page points to via `parent`, or null when the
+ * target is missing, unlisted, a snippet, a test fixture, or the page itself.
+ */
+
+export function getParentPage(
+  pages: Record<string, SheetPage>,
+  page: SheetPage
+): SheetPage | null {
+  const slug = page.frontmatter.parent?.replace(/^\//, '')
+  if (!slug || slug === page.slug) return null
+  const target = pages[slug]
+  if (
+    !target ||
+    !isListed(target) ||
+    isSnippet(target) ||
+    isTestFixture(target)
+  ) {
+    return null
+  }
+  return target
+}
+
+/**
+ * Returns the listed, non-snippet, non-fixture members of an index sheet,
+ * sorted by weight then slug. The index sheet itself is excluded.
+ */
+
+export function getFamilyMembers(
+  pages: Record<string, SheetPage>,
+  parentPage: SheetPage
+): SheetPage[] {
+  return Object.values(pages)
+    .filter(isListed)
+    .filter((page) => !isTestFixture(page))
+    .filter((page) => page.slug !== parentPage.slug)
+    .filter((page) => page.frontmatter.parent === `/${parentPage.slug}`)
+    .sort(compare('asc', (page: SheetPage) => page.slug))
+    .sort(compare('asc', (page: SheetPage) => page.frontmatter.weight ?? 0))
+}
+
+/**
+ * Returns the family around a page: its parent first, then other members, or
+ * the members when the page is itself an index sheet.
+ */
+
+export function getFamilyPages(
+  pages: Record<string, SheetPage>,
+  page: SheetPage,
+  options: { maxCount?: number } = {}
+): SheetPage[] {
+  const parentPage = getParentPage(pages, page)
+  if (parentPage) {
+    const otherMembers = getFamilyMembers(pages, parentPage).filter(
+      (member) => member.slug !== page.slug
+    )
+    return [parentPage, ...otherMembers].slice(0, options.maxCount ?? 6)
+  }
+  return getFamilyMembers(pages, page).slice(0, options.maxCount ?? 24)
+}
+
+/**
  * Helper: Create a comparator function
  */
 

@@ -31,6 +31,7 @@ links:
 - **Last verified at:** `YYYY-MM-DD` date of the last upstream check. Required for `t1` and `t2`, optional elsewhere, and never before `updated`. Record a stamp-only edit when a clean check finds nothing new; see [review tiers](tiers.md).
 - **Tier:** `t1` for sheets that move often, `t2` for slower ones, `t3` for best-effort sheets that still get the tiered checks; see [review tiers](tiers.md). Omit it for sheets that need no checks.
 - **Layout:** `snippet` uses the two-column snippet cards and drops "cheatsheet" from the H1. See [snippet layout](#snippet-layout).
+- **Parent:** names the member's index sheet, eg `parent: /javascript`. The index page's member list is generated from these pointers, so declare it on the member, not the index. Every published snippet declares one; see [Cross-linking sheets](#cross-linking-sheets).
 - **Logo:** optional square mark for homepage cards. Use `{ src }` for an image under `assets/logos/`, `{ set, name }` for a glyph, and see [Icons](icons.md) for sourcing and validation. See also [Logos](#logos).
 
 ```yaml
@@ -206,6 +207,19 @@ A sheet can also act as an **index** for a family of sheets: [javascript.md](/ja
 links to every core JavaScript sheet, and [phoenix.md](/phoenix) links to the
 `phoenix-*` sheets. Name the index after the subject (eg `javascript.md` for the
 JavaScript category) so the family has a canonical landing page.
+
+Each member points at the index in frontmatter; the index page derives its
+member list from those pointers, so the index does not store a list that can go
+stale.
+
+```yaml
+title: JavaScript Strings
+category: JavaScript
+parent: /javascript
+```
+
+Every published snippet declares a `parent`. A page with no sensible parent
+needs a new or existing index sheet; `pnpm test` fails on an orphaned snippet.
 
 Index sheets should stand on their own as quick references: give each section a
 substantial example (at least five use cases per code block) rather than a

@@ -1,11 +1,14 @@
 import { mapGlobToPages } from '../page'
 import {
   getArchivedPages,
+  getFamilyMembers,
+  getFamilyPages,
   getFeaturedPages,
   getListedSheetCount,
   getNewRecipes,
   getNewPages,
   getPagesByCategory,
+  getParentPage,
   getRecentPages,
   getRelatedPages,
   getSnippetPages,
@@ -431,4 +434,201 @@ test('new recipes are collected separately', () => {
   expect(getNewRecipes(latestPages).map((page) => page.slug)).toEqual([
     'snippet-x'
   ])
+})
+
+const familyPages = mapGlobToPages({
+  javascript: [
+    '---',
+    'title: JavaScript',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    '---',
+    'j'
+  ].join('\n'),
+  'js-array': [
+    '---',
+    'title: JavaScript Arrays',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    'parent: /javascript',
+    'weight: 2',
+    '---',
+    'a'
+  ].join('\n'),
+  'js-string': [
+    '---',
+    'title: JavaScript Strings',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    'parent: /javascript',
+    'weight: 1',
+    '---',
+    's'
+  ].join('\n'),
+  'js-array-unique': [
+    '---',
+    'title: Array.unique',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...LINKS,
+    'layout: snippet',
+    'parent: /js-array',
+    '---',
+    'u'
+  ].join('\n'),
+  'hidden-member': [
+    '---',
+    'title: Hidden member',
+    'category: Hidden',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    'parent: /javascript',
+    '---',
+    'h'
+  ].join('\n'),
+  'tests/member': [
+    '---',
+    'title: Test member',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    'parent: /javascript',
+    '---',
+    't'
+  ].join('\n'),
+  other: [
+    '---',
+    'title: Other',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    '---',
+    'o'
+  ].join('\n'),
+  orphan: [
+    '---',
+    'title: Orphan',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    'parent: /missing',
+    '---',
+    'o'
+  ].join('\n'),
+  self: [
+    '---',
+    'title: Self',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    'parent: /self',
+    '---',
+    's'
+  ].join('\n'),
+  'hidden-parent': [
+    '---',
+    'title: Hidden parent',
+    'category: Hidden',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    '---',
+    'h'
+  ].join('\n'),
+  'hidden-child': [
+    '---',
+    'title: Hidden child',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    'parent: /hidden-parent',
+    '---',
+    'h'
+  ].join('\n'),
+  'snippet-parent': [
+    '---',
+    'title: Snippet parent',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...LINKS,
+    'layout: snippet',
+    '---',
+    's'
+  ].join('\n'),
+  'snippet-child': [
+    '---',
+    'title: Snippet child',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    'parent: /snippet-parent',
+    '---',
+    's'
+  ].join('\n')
+})
+
+test('parent resolution finds the index sheet', () => {
+  expect(getParentPage(familyPages, familyPages['js-array'])?.slug).toBe(
+    'javascript'
+  )
+  expect(getParentPage(familyPages, familyPages['js-array-unique'])?.slug).toBe(
+    'js-array'
+  )
+})
+
+test('parent resolution returns null for missing, self, hidden, snippet, and fixture targets', () => {
+  expect(getParentPage(familyPages, familyPages.orphan)).toBeNull()
+  expect(getParentPage(familyPages, familyPages.self)).toBeNull()
+  expect(getParentPage(familyPages, familyPages['hidden-child'])).toBeNull()
+  expect(getParentPage(familyPages, familyPages['snippet-child'])).toBeNull()
+  expect(getParentPage(familyPages, familyPages.other)).toBeNull()
+})
+
+test('family members sort by weight then slug and skip hidden, fixture, and self', () => {
+  expect(
+    getFamilyMembers(familyPages, familyPages.javascript).map(
+      (page) => page.slug
+    )
+  ).toEqual(['js-string', 'js-array'])
+})
+
+test('family pages put the parent first and skip the page itself', () => {
+  expect(
+    getFamilyPages(familyPages, familyPages['js-array']).map(
+      (page) => page.slug
+    )
+  ).toEqual(['javascript', 'js-string'])
+})
+
+test('family pages on an index sheet list its members', () => {
+  expect(
+    getFamilyPages(familyPages, familyPages.javascript).map(
+      (page) => page.slug
+    )
+  ).toEqual(['js-string', 'js-array'])
+  expect(
+    getFamilyPages(familyPages, familyPages.javascript).map(
+      (page) => page.slug
+    )
+  ).not.toContain('hidden-member')
+  expect(
+    getFamilyPages(familyPages, familyPages.javascript).map(
+      (page) => page.slug
+    )
+  ).not.toContain('tests/member')
+})
+
+test('family pages cap the member list', () => {
+  expect(
+    getFamilyPages(familyPages, familyPages['js-string'], {
+      maxCount: 1
+    }).map((page) => page.slug)
+  ).toEqual(['javascript'])
+  expect(
+    getFamilyPages(familyPages, familyPages.javascript, { maxCount: 1 }).map(
+      (page) => page.slug
+    )
+  ).toEqual(['js-string'])
 })

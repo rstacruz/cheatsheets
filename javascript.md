@@ -277,12 +277,10 @@ const { default: Chart } = await import('./chart.js')
 
 ```js
 const [first, ...rest] = list
-const { title, ...others } = book
 const fn = (x = 1) => x * 2
-const message = `Hello ${name}`
 for (const item of list) console.log(item)
 ```
-<!-- {: data-highlight="[first, ...rest]; { title, ...others }; for (const item of list)"} -->
+<!-- {: data-highlight="[first, ...rest]; for (const item of list)"} -->
 
 [ES2015+ cheatsheet](./es6)
 

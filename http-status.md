@@ -26,7 +26,7 @@ last_verified_with: "RFC 9110, RFC 4918, IANA HTTP Status Code Registry."
 description: |
   List of HTTP Status codes and links to description.
 intro: |
-  Three-digit responses listed in the [IANA registry](https://www.iana.org/assignments/http-status-codes); [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes) defines most of them. Links go to MDN, except 305 and 306.
+  Three-digit responses listed in the [IANA registry](https://www.iana.org/assignments/http-status-codes); [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes) defines most of them.
 links:
   - title: RFC 9110
     url: https://www.rfc-editor.org/rfc/rfc9110.html

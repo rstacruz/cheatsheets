@@ -31,7 +31,7 @@ links:
 - **Last verified at:** `YYYY-MM-DD` date of the last upstream check. Required for `t1` and `t2`, optional elsewhere, and never before `updated`. Record a stamp-only edit when a clean check finds nothing new; see [review tiers](tiers.md).
 - **Tier:** `t1` for sheets that move often, `t2` for slower ones, `t3` for best-effort sheets that still get the tiered checks; see [review tiers](tiers.md). Omit it for sheets that need no checks.
 - **Layout:** `snippet` uses the two-column snippet cards and drops "cheatsheet" from the H1. See [snippet layout](#snippet-layout).
-- **Parent:** names the member's index sheet, eg `parent: /javascript`. The index page's member list is generated from these pointers, so declare it on the member, not the index. Every published snippet declares one; see [Cross-linking sheets](#cross-linking-sheets).
+- **Parent:** names the member's index sheet, eg `parent: /javascript`. See [Cross-linking sheets](#cross-linking-sheets).
 - **Logo:** optional square mark for homepage cards. Use `{ src }` for an image under `assets/logos/`, `{ set, name }` for a glyph, and see [Icons](icons.md) for sourcing and validation. See also [Logos](#logos).
 
 ```yaml

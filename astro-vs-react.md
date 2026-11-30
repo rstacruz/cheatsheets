@@ -5,6 +5,7 @@ subtitle: Static pages, interactive islands
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /astro
 description: 'Astro ships no JavaScript by default; add React only for interactive islands with `client:load`, and keep content pages static.'
 tier: t3
 last_verified_with: "Astro 7.4.13, @astrojs/react 7.1.9."

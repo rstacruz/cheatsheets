@@ -5,6 +5,7 @@ subtitle: Restore cached data on failure
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-query
 description: 'Use `onMutate` to snapshot the cache and `onError` to restore it when a mutation fails.'
 last_verified_with: "TanStack Query 5.108.4."
 tier: t3

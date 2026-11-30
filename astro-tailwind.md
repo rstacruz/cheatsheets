@@ -5,6 +5,7 @@ subtitle: Utilities with the Vite plugin
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /astro
 description: 'Put `@import "tailwindcss";` in `src/styles/global.css`, import it from a layout, and use utility classes; `astro add tailwind` installs the plugin.'
 tier: t3
 last_verified_with: "Astro 7.4.13, Tailwind CSS 4.3.5."

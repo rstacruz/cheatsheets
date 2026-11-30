@@ -5,6 +5,7 @@ subtitle: JSX control flow
 logo: { src: /assets/logos/solid.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /solid
 description: "Use `<Show when={user()}>` for a condition and `<For each={items()}>` for a list; read narrowed values inside JSX."
 last_verified_with: "Solid 2.0.4."
 created_at: 2026-12-01

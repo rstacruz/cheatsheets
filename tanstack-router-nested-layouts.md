@@ -5,6 +5,7 @@ subtitle: Shared layouts
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-router
 description: "Wrap child routes in a `route.tsx` file and render `<Outlet />`; pathless layouts use an underscore prefix, like `_authenticated.tsx`."
 created_at: 2026-12-01
 updated: 2026-12-01

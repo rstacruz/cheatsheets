@@ -5,6 +5,7 @@ subtitle: Route data loading
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-router
 description: "Set `loader: async ({ params }) => fetchPost(params.postId)` on a file route, then read it with `Route.useLoaderData()`."
 created_at: 2026-12-01
 updated: 2026-12-01

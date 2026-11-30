@@ -5,6 +5,7 @@ subtitle: Functions that run before routes
 logo: { src: /assets/logos/express.svg, mono: true }
 category: Node.js libraries
 layout: snippet
+parent: /express
 description: "Call `next()` in `app.use(logger)` to pass each request to the next middleware or route; otherwise the request hangs."
 created_at: 2026-11-26
 updated: 2026-11-28

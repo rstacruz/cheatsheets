@@ -5,6 +5,7 @@ subtitle: Reusable shell commands
 logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
+parent: /bash
 description: 'Define `greet() { echo "Hello, $1"; }` to create a function; its body runs in the current shell and can change variables.'
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24

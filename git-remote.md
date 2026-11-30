@@ -5,6 +5,7 @@ subtitle: Track a fork's original
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+parent: /git
 description: "Run `git remote add upstream <url>` to register a fork's original repository, then fetch with `git fetch upstream`."
 last_verified_with: "git 2.56.0."
 created_at: 2026-11-29

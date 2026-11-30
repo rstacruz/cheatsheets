@@ -5,6 +5,7 @@ subtitle: Run OpenCode from scripts
 logo: { src: /assets/logos/opencode.svg, mono: true }
 category: Agents
 layout: snippet
+parent: /opencode
 description: "Run `opencode run` with a prompt to execute it non-interactively, print the reply, and exit without opening the TUI."
 last_verified_with: "opencode 2.4.1."
 created_at: 2026-11-23

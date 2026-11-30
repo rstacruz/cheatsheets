@@ -5,6 +5,7 @@ subtitle: Send messages to live channels
 logo: { src: /assets/logos/redis.svg }
 category: Databases
 layout: snippet
+parent: /redis
 description: "Run `redis-cli SUBSCRIBE news` to listen for messages on a channel until Ctrl-C; missed messages are lost."
 last_verified_with: "Redis 8.10.3."
 created_at: 2026-11-27

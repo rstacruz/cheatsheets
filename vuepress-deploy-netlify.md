@@ -5,6 +5,7 @@ subtitle: Build command and output
 logo: { src: /assets/logos/vue.svg }
 category: Devops
 layout: snippet
+parent: /vuepress
 description: "Set `command` to `pnpm docs:build` and `publish` to `docs/.vuepress/dist` in `netlify.toml` to build and deploy the site."
 last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.142."
 created_at: 2026-11-27

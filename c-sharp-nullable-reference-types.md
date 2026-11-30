@@ -5,6 +5,7 @@ subtitle: Annotate nullable values
 logo: { src: /assets/logos/csharp.svg }
 category: C-like
 layout: snippet
+parent: /c-sharp
 description: "Set `<Nullable>enable</Nullable>` in the project file to check nulls project-wide; new templates enable it by default."
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26

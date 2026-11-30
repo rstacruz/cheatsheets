@@ -5,6 +5,7 @@ subtitle: Clone nested values safely
 logo: { src: /assets/logos/javascript.svg }
 category: JavaScript
 layout: snippet
+parent: /js-object
 description: "Call `structuredClone(original)` to copy nested objects and arrays without sharing them with the source; spread copies only the top level."
 tier: t3
 last_verified_with: "Node.js 26.13.1."

@@ -5,6 +5,7 @@ subtitle: Routes from filenames
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-router
 description: "Call `tanstackRouter()` before `react()` in Vite, then export `Route` from files under `src/routes/`."
 created_at: 2026-12-01
 updated: 2026-12-01

@@ -5,6 +5,7 @@ subtitle: Tips, warnings, and details
 logo: { src: /assets/logos/vue.svg }
 category: JavaScript libraries
 layout: snippet
+parent: /vuepress
 description: "Wrap text in `::: tip` and `:::` to render a green tip box in VuePress; add a title after `tip` to override it."
 last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.142."
 created_at: 2026-11-27

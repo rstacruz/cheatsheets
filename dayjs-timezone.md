@@ -5,6 +5,7 @@ subtitle: utc and timezone plugins
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+parent: /dayjs
 description: "Run `dayjs.extend(utc)` then `dayjs.extend(tz)` to enable UTC and IANA time zone support."
 last_verified_with: "Day.js 1.11.23, Node 26.13.1."
 created_at: 2026-11-26

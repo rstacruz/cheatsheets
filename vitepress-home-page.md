@@ -5,6 +5,7 @@ subtitle: Hero, actions and feature cards
 logo: { src: /assets/logos/vitepress.svg }
 category: JavaScript libraries
 layout: snippet
+parent: /vitepress
 description: "Set `layout: home` in `index.md` to build a landing page; `name` and `text` form the headline and each action becomes a button."
 tier: t3
 last_verified_with: "VitePress 1.6.4, Node 26.13.1."

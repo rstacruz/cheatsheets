@@ -5,6 +5,7 @@ link_title: Search syntax in fzf
 logo: { set: icon-park-outline, name: search }
 category: Terminal
 layout: snippet
+parent: /fzf
 description: "Run `fzf -f` with a leading single quote to match the term literally instead of fuzzily."
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28

@@ -5,6 +5,7 @@ subtitle: Group routes with Router
 logo: { src: /assets/logos/express.svg, mono: true }
 category: Node.js libraries
 layout: snippet
+parent: /express
 description: "Create `Router()` in a separate file to group related routes, then mount it with `app.use('/users', users)`."
 created_at: 2026-11-26
 updated: 2026-11-28

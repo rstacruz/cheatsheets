@@ -5,6 +5,7 @@ subtitle: Compose templates and macros
 logo: { set: icon-park-outline, name: connection }
 category: Python
 layout: snippet
+parent: /jinja
 description: "Use `include` to render a template in place with the caller's context; use `import` to load macros under a namespace for later calls."
 last_verified_with: "Jinja 3.1.6."
 created_at: 2026-11-28

@@ -5,6 +5,7 @@ subtitle: Images, Dockerfiles, and Compose
 logo: { src: /assets/logos/spring-boot.svg }
 category: Others
 layout: snippet
+parent: /spring-boot
 description: "Run `mvn spring-boot:build-image` to build a container image with Buildpacks and no Dockerfile; Docker must be running."
 created_at: 2026-11-29
 updated: 2026-11-29

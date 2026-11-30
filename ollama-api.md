@@ -5,6 +5,7 @@ subtitle: Chat, generate, and list models
 logo: { set: icon-park-outline, name: api }
 category: Agents
 layout: snippet
+parent: /ollama
 description: "Run `curl http://localhost:11434/api/chat` with a messages list to chat locally; the reply is in `message.content`."
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30

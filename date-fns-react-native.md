@@ -5,6 +5,7 @@ subtitle: Format dates on mobile
 logo: { set: icon-park-outline, name: calendar-three }
 category: Date libraries
 layout: snippet
+parent: /date-fns
 description: "Call `format(new Date(value), 'MMM d, yyyy')` to render a date label inside a React Native `Text`."
 created_at: 2026-11-29
 updated: 2026-11-29

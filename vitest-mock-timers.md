@@ -5,6 +5,7 @@ subtitle: Control time in tests
 logo: { src: /assets/logos/vitest.svg }
 category: JavaScript testing
 layout: snippet
+parent: /vitest
 description: "Call `vi.useFakeTimers()` then `vi.advanceTimersByTime(1000)` to run timers due in the next second."
 last_verified_with: "Vitest 5.1.2."
 created_at: 2026-11-26

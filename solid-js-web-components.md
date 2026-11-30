@@ -5,6 +5,7 @@ subtitle: Custom elements in JSX
 logo: { src: /assets/logos/solid.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /solid
 description: "Write `<x-foo attr={value()} prop:obj={obj()}>` in Solid: plain attributes are strings and `prop:` assigns a property."
 last_verified_with: "Solid 2.0.4, @solidjs/web 2.0.1."
 created_at: 2026-12-01

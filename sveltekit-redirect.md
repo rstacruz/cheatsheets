@@ -5,6 +5,7 @@ subtitle: Load, actions, and hooks
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /sveltekit
 description: "Call `redirect(308, '/new-page')` in a load to send visitors to a new URL before the page renders."
 last_verified_with: "SvelteKit 3.4.1."
 created_at: 2026-11-26

@@ -5,6 +5,7 @@ subtitle: Tunnel pod ports to localhost
 logo: { src: /assets/logos/kubernetes.svg }
 category: Containers
 layout: snippet
+parent: /kubectl
 description: "Run `kubectl port-forward svc/web 8080:80` to map a service port to localhost until you press Ctrl+C."
 last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
 created_at: 2026-11-27

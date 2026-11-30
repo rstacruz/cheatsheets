@@ -5,6 +5,7 @@ subtitle: Multilingual docs
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript libraries
 layout: snippet
+parent: /starlight
 description: "Set `defaultLocale: 'root'` and add `fr: { label: 'Français' }` to the Starlight config for a language picker on translated pages."
 created_at: 2026-11-27
 updated: 2026-11-27

@@ -5,6 +5,7 @@ subtitle: Async reads
 logo: { src: /assets/logos/solid.svg }
 category: JavaScript frameworks
 layout: snippet
+parent: /solid
 description: "Fetch in `createMemo(() => fetchUser(id()))`, read under `<Loading>`, and use `isPending` for held updates in Solid 2."
 last_verified_with: "Solid 2.0.4."
 created_at: 2026-12-01

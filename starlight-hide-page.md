@@ -5,6 +5,7 @@ subtitle: Unlist docs pages
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript libraries
 layout: snippet
+parent: /starlight
 description: "Set `hidden: true` under `sidebar` in frontmatter to drop a page's sidebar link while still building its URL."
 created_at: 2026-11-27
 updated: 2026-11-28

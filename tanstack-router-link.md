@@ -5,6 +5,7 @@ subtitle: Type-safe navigation
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-router
 description: "Use `<Link to=\"/posts/$postId\" params={{ postId: '42' }}>` to build a typed URL, and `activeProps` to style the active link."
 created_at: 2026-12-01
 updated: 2026-12-01

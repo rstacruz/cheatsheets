@@ -5,6 +5,7 @@ subtitle: Includes and code imports
 logo: { src: /assets/logos/vitepress.svg }
 category: JavaScript libraries
 layout: snippet
+parent: /vitepress
 description: "Add `<!--@include: ./parts/basics.md-->` to inline a Markdown file; paths are relative to the page and `@` starts at the source root."
 tier: t3
 last_verified_with: "VitePress 1.6.4, Node 26.13.1."

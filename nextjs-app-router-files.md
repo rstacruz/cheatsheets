@@ -5,6 +5,7 @@ subtitle: Route and layout files
 logo: { src: /assets/logos/nextjs.svg, mono: true }
 category: JavaScript libraries
 layout: snippet
+parent: /nextjs
 description: "Place `page.tsx` or `route.ts` in a folder to make it routable; `layout.tsx` wraps every child segment."
 last_verified_with: "Next.js 16.4.6."
 created_at: 2026-11-27

@@ -5,6 +5,7 @@ subtitle: Read base64 secret values
 logo: { src: /assets/logos/kubernetes.svg }
 category: Containers
 layout: snippet
+parent: /kubectl
 description: "Run `kubectl get secret db -o jsonpath='{.data.password}' | base64 -d` to print one decoded secret value."
 last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
 created_at: 2026-11-27

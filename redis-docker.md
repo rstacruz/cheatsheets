@@ -5,6 +5,7 @@ subtitle: Containers, volumes, and Compose
 logo: { src: /assets/logos/redis.svg }
 category: Databases
 layout: snippet
+parent: /redis
 description: "Run `docker run -d --name redis -p 6379:6379 redis:8.10.3` to start Redis in the background on the default port."
 last_verified_with: "Redis 8.10.3, Docker 29.9.3."
 created_at: 2026-11-27

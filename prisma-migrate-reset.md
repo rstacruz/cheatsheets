@@ -4,6 +4,7 @@ subtitle: Replay migrations from scratch
 link_title: Prisma reset database
 category: Databases
 layout: snippet
+parent: /prisma
 description: "Run `npx prisma@prev migrate reset` to drop the database and replay every migration, or `prisma db push --force-reset` to rebuild it from the schema."
 created_at: 2026-11-30
 updated: 2026-11-30

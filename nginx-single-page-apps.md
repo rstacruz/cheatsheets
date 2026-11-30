@@ -5,6 +5,7 @@ subtitle: Route client-side paths to index.html
 logo: { src: /assets/logos/nginx.svg }
 category: Devops
 layout: snippet
+parent: /nginx
 description: "Use `try_files $uri $uri/ /index.html` to serve the SPA fallback while still serving existing files directly."
 last_verified_with: "nginx 1.30.8."
 created_at: 2026-11-25

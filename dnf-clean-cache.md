@@ -4,6 +4,7 @@ link_title: DNF clean cache
 subtitle: Reset cached metadata
 category: Package managers
 layout: snippet
+parent: /dnf
 description: "Run `dnf clean all` to remove cached packages and metadata so the next command downloads fresh data."
 created_at: 2026-11-29
 updated: 2026-11-29

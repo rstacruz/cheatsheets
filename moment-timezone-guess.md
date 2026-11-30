@@ -5,6 +5,7 @@ subtitle: Detect and set the zone
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+parent: /moment-timezone
 description: "Use `moment.tz.guess` to detect the user's zone from the environment; the first answer is cached."
 created_at: 2026-11-29
 updated: 2026-11-29

@@ -5,6 +5,7 @@ subtitle: Route inspection in dev
 logo: { set: simple-icons, name: tanstack }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-router
 description: "Mount `<TanStackRouterDevtools />` in the root route to inspect matches, params, search and loaders during development."
 created_at: 2026-12-01
 updated: 2026-12-01

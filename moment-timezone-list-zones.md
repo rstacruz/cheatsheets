@@ -5,6 +5,7 @@ subtitle: List and inspect zones
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+parent: /moment-timezone
 description: "Use `moment.tz.names()` to list every loaded IANA zone identifier; `zonesForCountry` filters by ISO code."
 created_at: 2026-11-29
 updated: 2026-11-29

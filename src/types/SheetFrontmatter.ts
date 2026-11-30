@@ -4,6 +4,9 @@ const NOTE_DATE =
   /\b(?:19|20)\d{2}-\d{1,2}(?:-\d{1,2})?\b|\b\d{1,2}[/-]\d{1,2}[/-](?:19|20)\d{2}\b|\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+(?:19|20)\d{2}\b|\b\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(?:19|20)\d{2}\b/i
 const NOTE_PR = /#\d+\b/
 
+const PARENT_SLUG =
+  /^\/(?:[a-z0-9@_-]+(?:\.[a-z0-9@_-]+)*)(?:\/(?:[a-z0-9@_-]+(?:\.[a-z0-9@_-]+)*))?$/
+
 export const SheetLinkSchema = z.object({
   title: z.string().min(1).describe('Link text.'),
   url: z.string().min(1).describe('Absolute URL or page-relative path.')
@@ -72,6 +75,20 @@ export const SheetFrontmatterSchema = z
       .optional()
       .describe(
         'Nav group. `Hidden` unlists the sheet. Every group except `Others` holds 3-16 non-snippet sheets; `Others` holds at most 12.'
+      ),
+    parent: z
+      .string()
+      .trim()
+      .regex(PARENT_SLUG, {
+        message: 'parent must be a page slug like `/javascript`'
+      })
+      .refine(
+        (value) => !value.split('/').some((segment) => segment.endsWith('.md')),
+        { message: 'parent must omit the .md extension' }
+      )
+      .optional()
+      .describe(
+        'Parent index sheet this page belongs to (eg `/javascript`). Must resolve to a listed, non-snippet sheet.'
       ),
     weight: z.number().optional().describe('Sorts higher in the "top" lists.'),
     tags: z

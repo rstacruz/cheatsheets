@@ -5,6 +5,7 @@ subtitle: Values with measurement units
 logo: { set: icon-park-outline, name: list-numbers }
 category: Internationalization
 layout: snippet
+parent: /intl-numberformat
 description: "Set `style: 'unit'` with `unit: 'kilometer-per-hour'` to print 50 as `50 km/h`; units are fixed identifiers."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26

@@ -5,6 +5,7 @@ subtitle: Inspect a commit and diff
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+parent: /git
 description: "Run `git show HEAD` to print the latest commit and its patch; with no argument, `show` reads `HEAD`."
 last_verified_with: "git 2.56.0."
 created_at: 2026-11-29

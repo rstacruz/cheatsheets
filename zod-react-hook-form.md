@@ -4,6 +4,7 @@ link_title: Validate a React form
 category: JavaScript libraries
 subtitle: Form validation integration
 layout: snippet
+parent: /zod
 description: "Use `resolver: zodResolver(Profile)` to wire a Zod schema into React Hook Form and map issues to field errors."
 created_at: 2026-11-30
 updated: 2026-11-30

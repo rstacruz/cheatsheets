@@ -5,6 +5,7 @@ subtitle: Branch inside templates
 logo: { set: icon-park-outline, name: branch }
 category: Python
 layout: snippet
+parent: /jinja
 description: "Wrap a condition in `{% if score >= 90 %}A{% else %}B{% endif %}` to render one of two values based on a test."
 last_verified_with: "Jinja 3.1.6."
 created_at: 2026-11-28

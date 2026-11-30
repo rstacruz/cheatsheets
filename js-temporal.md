@@ -3,6 +3,7 @@ title: JavaScript Temporal
 subtitle: Modern date and time API
 logo: { set: icon-park-outline, name: calendar }
 category: JavaScript
+parent: /javascript
 weight: -2
 created_at: 2026-11-24
 updated: 2026-11-24

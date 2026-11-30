@@ -5,6 +5,7 @@ subtitle: Grant and revoke sandbox access
 logo: { set: icon-park-outline, name: app-store }
 category: Package managers
 layout: snippet
+parent: /flatpak
 description: "Use `flatpak override --user --filesystem=xdg-documents` to grant folder access; append `:ro` for read-only."
 created_at: 2026-11-29
 updated: 2026-11-29

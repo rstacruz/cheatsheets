@@ -5,6 +5,7 @@ subtitle: Walk paths that contain spaces
 logo: { src: /assets/logos/bash.svg }
 category: Shell
 layout: snippet
+parent: /bash
 description: "Run `for f in *.txt` to loop over matching paths; quote the variable in the body so names with spaces survive."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-27

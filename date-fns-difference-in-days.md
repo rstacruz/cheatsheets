@@ -4,6 +4,7 @@ link_title: Days between dates
 subtitle: Count days between dates
 category: Date libraries
 layout: snippet
+parent: /date-fns
 description: "Call `differenceInDays(end, start)` to count full 24-hour spans; swapping the arguments flips the sign."
 created_at: 2026-11-29
 updated: 2026-11-29

@@ -4,6 +4,7 @@ link_title: APT list installed
 subtitle: Query installed packages
 category: Package managers
 layout: snippet
+parent: /apt
 description: "Run `apt list --installed` to list installed packages; filter by name with `apt list --installed 'htop*'` or use `dpkg-query -W` for stable script output."
 created_at: 2026-11-30
 updated: 2026-11-30

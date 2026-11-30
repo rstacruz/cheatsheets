@@ -5,6 +5,7 @@ subtitle: Hold and unhold refreshes
 logo: { src: /assets/logos/snapcraft.svg }
 category: Package managers
 layout: snippet
+parent: /snap
 description: "Run `snap refresh --hold firefox` to pause a snap's updates indefinitely, or `snap refresh --hold=24h firefox` for a day."
 last_verified_with: "snapd 2.78 (Ubuntu 24.04)."
 created_at: 2026-11-29

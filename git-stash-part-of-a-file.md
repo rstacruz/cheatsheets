@@ -5,6 +5,7 @@ subtitle: Shelve selected hunks
 logo: { src: /assets/logos/git.svg }
 category: Git
 layout: snippet
+parent: /git-stash
 description: "Run `git stash push -p` to pick hunks interactively, stashing the ones you answer `y` for."
 last_verified_with: "git 2.56.0."
 tier: t3

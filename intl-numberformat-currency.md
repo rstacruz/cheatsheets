@@ -5,6 +5,7 @@ subtitle: Dollar amounts per locale
 logo: { set: icon-park-outline, name: list-numbers }
 category: Internationalization
 layout: snippet
+parent: /intl-numberformat
 description: "Set `style: 'currency'` with `currency: 'USD'` to print `$1,234.50`; locale decides symbol placement and grouping."
 last_verified_with: "Node 26.13.1."
 created_at: 2026-11-26

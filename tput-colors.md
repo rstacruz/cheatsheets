@@ -5,6 +5,7 @@ subtitle: Use terminfo colors in scripts
 logo: { set: icon-park-outline, name: color-card }
 category: Shell
 layout: snippet
+parent: /ansi
 description: "Run `tput colors` with `TERM=xterm-256color` to check the palette, then use `tput setaf 1` for colored output."
 last_verified_with: "ncurses 6.6."
 created_at: 2026-11-28

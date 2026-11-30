@@ -4,6 +4,7 @@ link_title: APT install version
 subtitle: Choose a package version
 category: Package managers
 layout: snippet
+parent: /apt
 description: "Run `apt install htop=3.3.0-4build1` to select an exact version; find candidates with `apt-cache policy htop`."
 created_at: 2026-11-30
 updated: 2026-11-30

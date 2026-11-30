@@ -5,6 +5,7 @@ subtitle: Improve read and write concurrency
 logo: { src: /assets/logos/sqlite.svg, mono: true }
 category: Databases
 layout: snippet
+parent: /sqlite
 description: "Run `PRAGMA journal_mode=WAL;` to switch a database to WAL mode for better read and write concurrency."
 tier: t3
 last_verified_with: "SQLite 3.54.0."

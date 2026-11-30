@@ -4,6 +4,7 @@ link_title: Transform with Zod
 category: JavaScript libraries
 subtitle: Parse-time value mapping
 layout: snippet
+parent: /zod
 description: "Use `z.string().transform((v) => Number(v))` to map validated input to a new output value after checks run."
 created_at: 2026-11-30
 updated: 2026-11-30

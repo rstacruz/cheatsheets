@@ -3,6 +3,7 @@ title: SQL joins
 subtitle: Combine rows across tables
 logo: { set: icon-park-outline, name: database-network }
 category: Databases
+parent: /sql
 weight: -1
 created_at: 2015-11-27
 updated: 2026-11-23

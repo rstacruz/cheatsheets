@@ -5,6 +5,7 @@ subtitle: moment.tz wall-clock parsing
 logo: { set: icon-park-outline, name: time }
 category: Date libraries
 layout: snippet
+parent: /moment-timezone
 description: "Call `moment.tz('2014-06-09 09:32', 'America/New_York')` to parse wall time in that zone with its DST rules."
 created_at: 2026-11-29
 updated: 2026-11-29

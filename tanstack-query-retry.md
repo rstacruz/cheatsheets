@@ -5,6 +5,7 @@ subtitle: Control failed query retries
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
 layout: snippet
+parent: /tanstack-query
 description: 'Set `retry: false` on `useQuery` to stop automatic retries; queries retry three times by default.'
 last_verified_with: "TanStack Query 5.108.4."
 tier: t3

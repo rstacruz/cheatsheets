@@ -1,7 +1,7 @@
 ---
 title: SQLite
 seo_title: SQLite cheatsheet — commands, pragmas, backup
-description: "SQLite CLI dot-commands inspect schemas and format output; pragmas cover WAL and foreign keys, with backup, restore, and Python queries."
+description: "SQLite CLI dot-commands inspect schemas and format output; pragmas set WAL and foreign keys. Backup, restore, and Python queries round out the sheet."
 subtitle: Embedded SQL database
 logo: { src: /assets/logos/sqlite.svg, mono: true }
 category: Databases

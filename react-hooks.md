@@ -1,7 +1,7 @@
 ---
 title: React hooks
 seo_title: React hooks cheatsheet — state, effects, refs
-description: "React hooks manage state with useState and useReducer, effects and cleanup, context, refs, memoization, transitions, and custom hooks."
+description: "React hooks: state and reducers, effects and cleanup, context, refs, memoization, transitions, and custom hooks."
 subtitle: State and effects in components
 logo: { src: /assets/logos/react.svg }
 category: JavaScript frameworks

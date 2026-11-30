@@ -42,7 +42,7 @@ links:
 ```
 <!-- {: data-highlight="onDatechange"} -->
 
-**Matches lowercase event names.** `onDatechange` listens for `datechange`; mixed-case or hyphenated names need `addEventListener`. See [Web components](https://docs.solidjs.com/guides/integrate-non-solid-code/#web-components).
+**Lowercases the event name.** `onDatechange` listens for `datechange`; for an event dispatched as `dateChange` or with a hyphen, use the ref form below. See [Web components](https://docs.solidjs.com/guides/integrate-non-solid-code/#web-components).
 
 ### Declare the element
 <!-- {: .-snippet} -->

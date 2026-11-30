@@ -76,5 +76,5 @@ createEffect(
 ```
 <!-- {: data-highlight="error: err"} -->
 
-**Catches compute errors.** The `error` arm handles failures from tracked reads, not throws from imperative apply code. See [EffectBundle](https://docs.solidjs.com/reference/solid-js/reactivity/create-effect).
+**Catches compute errors.** Pass `{ effect, error }` in place of the apply function; `error` handles failures from tracked reads, not throws from `effect`. See [EffectBundle](https://docs.solidjs.com/reference/solid-js/reactivity/create-effect).
 

@@ -47,6 +47,16 @@ export const { paths } = Router
 
 **Keeps the shell mounted.** The function child is the layout; pages change inside `props.children`. See [Solid Router](https://docs.solidjs.com/routing/solid-router/#mount-it-and-add-a-layout).
 
+### Link between pages
+<!-- {: .-snippet} -->
+
+```jsx
+<a href={paths.users(1)}>User</a>
+```
+<!-- {: data-highlight="paths.users(1)"} -->
+
+**Navigates without a reload.** Same-origin anchors inside the router switch pages client-side; `paths` types the URL. See [Navigation](https://docs.solidjs.com/routing/solid-router/navigation).
+
 ### Read a param
 <!-- {: .-snippet} -->
 

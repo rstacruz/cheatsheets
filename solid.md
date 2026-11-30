@@ -69,7 +69,10 @@ See: [Quick start](https://docs.solidjs.com/getting-started/quick-start/)
 ```jsx
 import { render } from '@solidjs/web'
 
-render(() => <App />, document.getElementById('root'))
+const dispose = render(
+  () => <App />,
+  document.getElementById('root')
+)
 ```
 <!-- {: data-highlight="render("} -->
 
@@ -388,7 +391,7 @@ const getUser = query(
 ```
 <!-- {: data-highlight="preload:"} -->
 
-`preload` runs when the route matches; `preloadLinks: intentPreload()` also starts it on hover. The memo reads one cached result.
+`preload` runs when the route matches; `preloadLinks: intentPreload()` also starts it on hover. A page memo calling `getUser(params.id)` shares that cached entry.
 
 See: [Data loading](https://docs.solidjs.com/routing/solid-router/data)
 

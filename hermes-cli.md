@@ -1,5 +1,7 @@
 ---
 title: Hermes CLI
+seo_title: "Hermes CLI cheatsheet — commands, flags, config"
+description: "Hermes CLI commands: chat, one-shot runs, models, credentials, gateway, sessions, slash commands, config, and profiles."
 subtitle: Terminal AI agent CLI
 logo: { src: /assets/logos/hermes.svg }
 category: Agents

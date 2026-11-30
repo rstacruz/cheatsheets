@@ -1,5 +1,7 @@
 ---
 title: Cursor CLI
+seo_title: "Cursor CLI cheatsheet — commands, flags, config"
+description: "Cursor CLI agent commands, print mode flags, output formats, configuration files, approvals, sandbox, and shortcuts."
 subtitle: Cursor terminal agent
 logo: { src: /assets/logos/cursor.svg, mono: true }
 category: Agents

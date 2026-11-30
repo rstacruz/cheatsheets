@@ -1,5 +1,7 @@
 ---
 title: Paseo Hub
+seo_title: "Paseo Hub cheatsheet — triggers, events, CLI"
+description: "Paseo Hub triggers: connect daemons, author event filters, handle Slack mentions, schedule runs, receive webhooks, and inspect activity."
 subtitle: Event-driven agent automation
 logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents

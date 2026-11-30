@@ -1,5 +1,7 @@
 ---
 title: Ollama
+seo_title: "Ollama cheatsheet — commands, models, API"
+description: "Ollama commands: pull and run local models, manage loaded models, serve with GPU options, customize Modelfiles, and call the API."
 subtitle: Local LLM runner
 logo: { set: icon-park-outline, name: robot }
 category: Agents

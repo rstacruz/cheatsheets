@@ -1,5 +1,7 @@
 ---
 title: yt-dlp
+seo_title: "yt-dlp cheatsheet — formats, audio, subtitles"
+description: "yt-dlp commands: list and select formats, set output templates, extract audio, download subtitles, and use cookies."
 subtitle: Command-line video downloader
 logo: { set: icon-park-outline, name: video }
 category: Media tools

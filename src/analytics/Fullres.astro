@@ -1,0 +1,30 @@
+---
+type Props = { siteKey: string; enabled: boolean }
+const props = Astro.props as Props
+const siteKey = props.siteKey
+const enabled = props.enabled
+---
+
+<script
+  is:inline
+  data-fullres-site-key={siteKey}
+  data-fullres-enabled={String(enabled)}
+  id="fullres-init"
+>
+  ;(function () {
+    var init = document.getElementById('fullres-init')
+    if (
+      init.getAttribute('data-fullres-enabled') !== 'true' &&
+      !new URLSearchParams(location.search).has('fullres')
+    )
+      return
+    var fullres = document.createElement('script')
+    fullres.async = true
+    fullres.src =
+      'https://t.fullres.net/' +
+      init.getAttribute('data-fullres-site-key') +
+      '.js?' +
+      (new Date() - (new Date() % 43200000))
+    document.head.appendChild(fullres)
+  })()
+</script>

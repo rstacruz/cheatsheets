@@ -20,6 +20,11 @@ export const googleAnalytics = {
   measurementId: 'G-N7TC6B227L'
 } as const
 
+export const fullres = {
+  enabled: isProd,
+  siteKey: 'devhints'
+} as const
+
 export const github = {
   repositoryUrl: 'https://github.com/rstacruz/cheatsheets',
   branch: 'master'

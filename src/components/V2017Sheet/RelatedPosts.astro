@@ -2,6 +2,7 @@
 import cx from 'clsx'
 import type { SheetPage } from '~/lib/page'
 import {
+  getFamilyPages,
   getListedSheetCount,
   getRelatedPages,
   getTopPages
@@ -30,6 +31,7 @@ const t = {
   group: {
     top: 'Top cheatsheets',
     other: 'Other cheatsheets',
+    family: 'In this family',
     category: 'Other {category} cheatsheets'
   }
 }
@@ -46,6 +48,10 @@ const categoryHeading = category
   : t.group.other
 
 const relatedPages = getRelatedPages(pages, page, { maxCount: 6 })
+const familyPages = getFamilyPages(pages, page)
+const showFamily = familyPages.length > 0
+const relatedHeading = showFamily ? t.group.family : categoryHeading
+const relatedList = showFamily ? familyPages : relatedPages
 const topPages = getTopPages(pages, page, { maxCount: 6 })
 
 const column = cx(
@@ -122,13 +128,13 @@ const styles = {
         </a>
       </div>
 
-      {/* Posts in the same category */}
+      {/* Family or same-category posts */}
       <div class={styles.group}>
         <div>
-          <h3 class={styles.heading}>{categoryHeading}</h3>
+          <h3 class={styles.heading}>{relatedHeading}</h3>
         </div>
         <ul class={styles.list}>
-          {relatedPages.map((page) => (
+          {relatedList.map((page) => (
             <li class={styles.item}>
               <PageListItem page={page} />
             </li>

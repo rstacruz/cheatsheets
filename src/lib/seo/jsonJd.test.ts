@@ -18,6 +18,15 @@ const HOME_CRUMB = {
   item: { '@id': 'https://devhints.io', name: 'Home' }
 }
 
+const PARENT_PAGE = {
+  slug: 'javascript',
+  frontmatter: {
+    title: 'JavaScript',
+    seo_title: 'JavaScript cheatsheet — core language',
+    created_at: new Date('2012-10-11T00:00:00.000Z')
+  }
+} satisfies Pick<SheetPage, 'slug' | 'frontmatter'>
+
 it('emits a complete TechArticle', () => {
   const [article] = getJSONLDsForPage(BASE_PAGE)
 
@@ -80,6 +89,45 @@ it('breadcrumbs go from Home to the sheet', () => {
         item: { '@id': 'https://devhints.io/react', name: 'React cheatsheet' }
       }
     ]
+  })
+})
+
+it('breadcrumbs go from Home to the parent to the sheet', () => {
+  const [, breadcrumb] = getJSONLDsForPage(
+    { ...BASE_PAGE, frontmatter: { ...BASE_PAGE.frontmatter, parent: '/javascript' } },
+    { parentPage: PARENT_PAGE }
+  )
+
+  expect(breadcrumb.itemListElement).toEqual([
+    HOME_CRUMB,
+    {
+      '@type': 'ListItem',
+      position: 2,
+      item: { '@id': 'https://devhints.io/javascript', name: 'JavaScript' }
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      item: { '@id': 'https://devhints.io/react', name: 'React cheatsheet' }
+    }
+  ])
+})
+
+it('falls back to the parent slug when it has no title', () => {
+  const [, breadcrumb] = getJSONLDsForPage(BASE_PAGE, {
+    parentPage: {
+      ...PARENT_PAGE,
+      frontmatter: {
+        ...PARENT_PAGE.frontmatter,
+        title: undefined,
+        seo_title: undefined
+      }
+    }
+  })
+
+  expect(breadcrumb.itemListElement[1].item).toEqual({
+    '@id': 'https://devhints.io/javascript',
+    name: 'javascript'
   })
 })
 

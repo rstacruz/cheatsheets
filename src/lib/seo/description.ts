@@ -7,11 +7,7 @@ const CLOSES_SCRIPT = /<\/script/i
 const GENERIC_OPENER =
   /^(?:how\s+to\b|learn\b|this\b|a\s+guide\b|find\s+out\b|discover\b|everything\b|all\s+about\b|the\b|an?\b)/i
 
-/**
- * Checks a meta description. The description should answer the title's
- * question immediately, not restate it or promise a guide.
- */
-
+/** Checks a meta description for answer-first issues */
 export function findDescriptionIssues(description?: string) {
   if (!description) return ['missing description']
 

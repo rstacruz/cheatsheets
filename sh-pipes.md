@@ -3,7 +3,7 @@ title: "Shell: named pipes"
 seo_title: Named pipes cheatsheet — process substitution, FIFOs
 description: >-
   Bash process substitution and named pipes pass command output as file paths without
-  temporary files, with FIFO creation and cleanup patterns.
+  temporary files, including a diff example and a POSIX mkfifo reference.
 subtitle: Process substitution and named pipes
 logo: { set: icon-park-outline, name: transfer }
 category: Shell

@@ -5,6 +5,7 @@ subtitle: Manage solution files
 logo: { src: /assets/logos/csharp.svg }
 category: C-like
 layout: snippet
+description: "Run `dotnet new sln -n shop` to create a solution file, then `dotnet new console -o api` to add a project beside it."
 last_verified_with: ".NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28

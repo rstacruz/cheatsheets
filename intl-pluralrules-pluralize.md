@@ -5,6 +5,7 @@ subtitle: Count-aware word forms
 logo: { set: icon-park-outline, name: translate }
 category: Internationalization
 layout: snippet
+description: "Call `forms[pr.select(1)]` to pick a word from a map keyed by plural category; `select()` returns `one` or `other` for English counts."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26
 updated: 2026-11-28

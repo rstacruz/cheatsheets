@@ -242,11 +242,8 @@ See: [Locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/#loc
 ```bash
 uv export --format requirements.txt -o requirements.txt
 uv export --format pylock.toml -o pylock.toml
-uv export --format cyclonedx1.5 -o sbom.json
 ```
 <!-- {: data-highlight="--format requirements.txt"} -->
-
-CycloneDX export is in preview.
 
 See: [Exporting](https://docs.astral.sh/uv/concepts/projects/export/)
 
@@ -257,7 +254,6 @@ See: [Exporting](https://docs.astral.sh/uv/concepts/projects/export/)
 ```bash
 uv sync
 uv sync --all-groups
-uv sync --python 3.12
 ```
 
 Creates `.venv`, installs the project, and applies `uv.lock`.
@@ -272,9 +268,6 @@ See: [Syncing](https://docs.astral.sh/uv/concepts/projects/sync/)
 | `--frozen` | Use the lockfile without checking it |
 | `--dry-run` | Report changes without applying |
 | `--check` | Report whether environment matches project |
-| `--no-dev` | Skip the dev group |
-| `--group docs` | Include one group |
-| `-U` | Upgrade locked packages |
 
 See: [uv sync](https://docs.astral.sh/uv/reference/cli/#uv-sync)
 

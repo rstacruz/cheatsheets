@@ -5,6 +5,7 @@ subtitle: Preview replacements safely
 logo: { set: icon-park-outline, name: search }
 category: CLI
 layout: snippet
+description: "Run `rg 'foo' -r 'bar'` to preview replacements in matching lines without editing any files."
 last_verified_with: "ripgrep 15.1.0."
 created_at: 2026-11-23
 updated: 2026-11-23

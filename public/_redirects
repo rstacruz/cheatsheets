@@ -24,6 +24,8 @@
 /gutom /ph-food-delivery 301
 /handlebars-js /handlebars.js 301
 /harvey-js /harvey.js 301
+# Temporary: /herdr is reserved for the future desktop app sheet.
+/herdr /herdr-tui 302
 /immutable-js /immutable.js 301
 /intl-number /intl-numberformat 301
 /jade /pug 301

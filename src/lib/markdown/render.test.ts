@@ -367,3 +367,45 @@ describe('inline highlights', () => {
     ])
   })
 })
+
+describe('figures', () => {
+  const image = (src: string, title?: string) =>
+    [
+      '### Split the view',
+      '',
+      `![Two panes](${src}${title ? ` "${title}"` : ''})`,
+      '<!-- {: .-figure } -->'
+    ].join('\n')
+
+  it('inlines a local SVG and uses the title as its caption', async () => {
+    const { html } = await render(
+      image('/assets/illustrations/orca-tabs-panes.svg', 'Drag a tab')
+    )
+    expect(html).toContain('<figure class="-figure">')
+    expect(html).toContain('<svg')
+    expect(html).toContain('role="img"')
+    expect(html).toContain('aria-label="Two panes"')
+    expect(html).toContain('<figcaption>Drag a tab</figcaption>')
+    expect(html).not.toContain('<img')
+  })
+
+  it('keeps a raster image inside the figure', async () => {
+    const { html } = await render(image('/assets/logo.png', 'Logo'))
+    expect(html).toContain(
+      '<figure class="-figure"><img src="/assets/logo.png" alt="Two panes"><figcaption>Logo</figcaption></figure>'
+    )
+    expect(html).not.toContain('title=')
+  })
+
+  it('leaves an image without the class alone', async () => {
+    const { html } = await render('![Logo](/assets/logo.png)')
+    expect(html).toContain('<img src="/assets/logo.png" alt="Logo">')
+    expect(html).not.toContain('<figure')
+  })
+
+  it('fails when a referenced illustration is missing', async () => {
+    await expect(
+      render(image('/assets/illustrations/missing.svg'))
+    ).rejects.toThrow('Figure not found: /assets/illustrations/missing.svg')
+  })
+})

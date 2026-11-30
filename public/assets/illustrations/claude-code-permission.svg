@@ -1,0 +1,42 @@
+<svg class="ill-perm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-perm .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-perm .ill-bar { fill: var(--muted); }
+    .ill-perm .ill-chip { fill: var(--muted); stroke: var(--border); }
+    .ill-perm .ill-key { fill: var(--muted); stroke: var(--border); }
+    .ill-perm .ill-ink { fill: var(--foreground); }
+    .ill-perm .ill-mute { fill: var(--muted-foreground); }
+    .ill-perm .ill-primary { fill: var(--primary); }
+    .ill-perm text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-perm .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-frame" x="8" y="20" width="404" height="168" rx="8" />
+  <path class="ill-bar" d="M8 28a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v16H8z" />
+  <text class="ill-ink mono" x="20" y="40">claude</text>
+  <rect class="ill-chip" x="352" y="28" width="48" height="16" rx="3" />
+  <text class="ill-mute" x="376" y="40" text-anchor="middle" font-size="8">auto</text>
+
+  <text class="ill-mute" x="20" y="70">Claude wants to run</text>
+  <rect class="ill-chip" x="20" y="80" width="96" height="24" rx="4" />
+  <text class="ill-ink mono" x="30" y="96">npm test</text>
+
+  <rect class="ill-key" x="20" y="120" width="18" height="18" rx="3" />
+  <text class="ill-ink mono" x="29" y="133" text-anchor="middle" font-size="8">1</text>
+  <text class="ill-ink" x="48" y="133">Yes</text>
+
+  <rect class="ill-key" x="20" y="144" width="18" height="18" rx="3" />
+  <text class="ill-ink mono" x="29" y="157" text-anchor="middle" font-size="8">2</text>
+  <text class="ill-ink" x="48" y="157">Yes, don't ask again</text>
+
+  <rect class="ill-key" x="20" y="168" width="18" height="18" rx="3" />
+  <text class="ill-ink mono" x="29" y="181" text-anchor="middle" font-size="8">3</text>
+  <text class="ill-ink" x="48" y="181">No</text>
+
+  <text class="ill-mute" x="344" y="148" text-anchor="middle" font-size="8">cycle modes</text>
+  <rect class="ill-chip" x="300" y="156" width="88" height="20" rx="3" />
+  <text class="ill-ink mono" x="344" y="170" text-anchor="middle" font-size="8">Shift+Tab</text>
+</svg>

@@ -5,6 +5,7 @@ subtitle: Restyle the accent
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript libraries
 layout: snippet
+description: "Add `customCss: ['./src/styles/custom.css']` to the Starlight config to load CSS on every page; unlayered rules win without `!important`."
 created_at: 2026-11-27
 updated: 2026-11-28
 last_verified_with: "Starlight 0.43.2, Astro 7.4.13."

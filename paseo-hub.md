@@ -77,7 +77,6 @@ See: [Connect a daemon](https://paseo.sh/docs/hub/daemons)
 
 ```sh
 paseo hub connect
-paseo hub status
 ```
 <!-- {: data-highlight="paseo hub connect"} -->
 

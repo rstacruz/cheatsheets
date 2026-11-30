@@ -1,0 +1,52 @@
+<svg class="ill-modes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-modes .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-modes .ill-box { fill: var(--muted); stroke: var(--border); }
+    .ill-modes .ill-ink { fill: var(--foreground); }
+    .ill-modes .ill-mute { fill: var(--muted-foreground); }
+    .ill-modes .ill-primary { fill: var(--primary); }
+    .ill-modes .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-modes .ill-accent-fill { fill: var(--primary); }
+    .ill-modes text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-modes .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-frame" x="8" y="16" width="196" height="82" rx="8" />
+  <text class="ill-mute" x="20" y="34">local</text>
+  <rect class="ill-box" x="24" y="46" width="64" height="40" rx="4" />
+  <text class="ill-ink" x="56" y="70" text-anchor="middle">desktop</text>
+  <text class="ill-ink" x="100" y="64">this computer</text>
+  <text class="ill-mute" x="100" y="78" font-size="8">fast iteration</text>
+
+  <rect class="ill-frame" x="216" y="16" width="196" height="82" rx="8" />
+  <text class="ill-mute" x="228" y="34">ssh</text>
+  <rect class="ill-box" x="228" y="46" width="50" height="40" rx="4" />
+  <text class="ill-ink" x="253" y="70" text-anchor="middle" font-size="8">laptop</text>
+  <path class="ill-accent" d="M278 66h22" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m294 61 6 5-6 5z" />
+  <text class="ill-primary mono" x="289" y="58" text-anchor="middle" font-size="7">ssh</text>
+  <rect class="ill-box" x="336" y="46" width="64" height="40" rx="4" />
+  <text class="ill-ink" x="368" y="70" text-anchor="middle">host</text>
+
+  <rect class="ill-frame" x="8" y="106" width="196" height="82" rx="8" />
+  <text class="ill-mute" x="20" y="124">remote</text>
+  <rect class="ill-box" x="24" y="126" width="76" height="44" rx="4" />
+  <text class="ill-ink mono" x="62" y="152" text-anchor="middle" font-size="8">orca serve</text>
+  <rect class="ill-box" x="116" y="136" width="34" height="24" rx="3" />
+  <text class="ill-ink" x="133" y="151" text-anchor="middle" font-size="7">phone</text>
+  <path class="ill-accent" d="M116 148h-8" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m108 143-6 5 6 5z" />
+  <text class="ill-mute" x="160" y="152" font-size="8">always on</text>
+
+  <rect class="ill-frame" x="216" y="106" width="196" height="82" rx="8" />
+  <text class="ill-mute" x="228" y="124">cloud</text>
+  <path class="ill-box" d="M238 150a10 10 0 0 1 4-19 13 13 0 0 1 25-2 9 9 0 0 1 3 18z" />
+  <text class="ill-ink" x="258" y="158" text-anchor="middle" font-size="8">cloud</text>
+  <path class="ill-accent" d="M292 148h22" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m308 143 6 5-6 5z" />
+  <rect class="ill-box" x="320" y="126" width="78" height="44" rx="4" />
+  <text class="ill-ink" x="359" y="152" text-anchor="middle" font-size="8">recipe VM</text>
+</svg>

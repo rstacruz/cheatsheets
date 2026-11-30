@@ -1,0 +1,67 @@
+<svg class="ill-mise-tree" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210">
+  <style>
+    .ill-mise-tree .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-mise-tree .ill-local { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-mise-tree .ill-chip { fill: var(--muted); stroke: var(--border); }
+    .ill-mise-tree .ill-ink { fill: var(--foreground); }
+    .ill-mise-tree .ill-mute { fill: var(--muted-foreground); }
+    .ill-mise-tree .ill-strong { fill: var(--heading); }
+    .ill-mise-tree .ill-rule { stroke: var(--border); }
+    .ill-mise-tree .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-mise-tree .ill-accent-fill { fill: var(--primary); }
+    .ill-mise-tree text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-mise-tree .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- File tree -->
+  <rect class="ill-frame" x="8" y="16" width="176" height="178" rx="8" />
+  <text class="ill-mute" x="20" y="36" font-size="9">files</text>
+  <path class="ill-rule" d="M26 48v134" stroke-width="1" fill="none" />
+
+  <text class="ill-mute mono" x="32" y="58">~/.config/mise/</text>
+  <text class="ill-ink mono" x="42" y="78">config.toml</text>
+  <text class="ill-mute" x="172" y="78" text-anchor="end" font-size="8">global</text>
+
+  <text class="ill-mute mono" x="32" y="104">~/code/app/</text>
+  <text class="ill-ink mono" x="42" y="124">mise.toml</text>
+  <text class="ill-mute" x="172" y="124" text-anchor="end" font-size="8">project</text>
+
+  <rect class="ill-local" x="34" y="130" width="144" height="20" rx="4" />
+  <text class="ill-ink mono" x="42" y="144">mise.local.toml</text>
+  <text class="ill-mute" x="172" y="144" text-anchor="end" font-size="8">local</text>
+
+  <text class="ill-mute mono" x="32" y="168">/etc/mise/</text>
+  <text class="ill-ink mono" x="42" y="188">config.toml</text>
+  <text class="ill-mute" x="172" y="188" text-anchor="end" font-size="8">system</text>
+
+  <!-- Effective config -->
+  <rect class="ill-frame" x="212" y="16" width="200" height="178" rx="8" />
+  <text class="ill-mute" x="224" y="36" font-size="9">effective config</text>
+  <text class="ill-mute" x="400" y="36" text-anchor="end" font-size="8">merged</text>
+
+  <text class="ill-ink mono" x="224" y="68" font-size="10">node</text>
+  <text class="ill-strong mono" x="290" y="68" font-size="10">24</text>
+  <rect class="ill-chip" x="360" y="58" width="40" height="14" rx="3" />
+  <text class="ill-mute" x="380" y="68" text-anchor="middle" font-size="7">project</text>
+  <path class="ill-rule" d="M224 82h176" stroke-width="1" fill="none" />
+
+  <text class="ill-ink mono" x="224" y="104" font-size="10">python</text>
+  <text class="ill-strong mono" x="290" y="104" font-size="10">3.13.1</text>
+  <rect class="ill-chip" x="368" y="94" width="32" height="14" rx="3" />
+  <text class="ill-mute" x="384" y="104" text-anchor="middle" font-size="7">local</text>
+  <path class="ill-rule" d="M224 118h176" stroke-width="1" fill="none" />
+
+  <text class="ill-ink mono" x="224" y="140" font-size="10">NODE_ENV</text>
+  <text class="ill-strong mono" x="290" y="140" font-size="10">development</text>
+  <rect class="ill-chip" x="360" y="130" width="40" height="14" rx="3" />
+  <text class="ill-mute" x="380" y="140" text-anchor="middle" font-size="7">project</text>
+  <path class="ill-rule" d="M224 154h176" stroke-width="1" fill="none" />
+
+  <!-- Merge arrow -->
+  <path class="ill-accent" d="M188 105h14" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m202 100 6 5-6 5z" />
+  <text class="ill-mute" x="198" y="97" text-anchor="middle" font-size="8">merge</text>
+</svg>

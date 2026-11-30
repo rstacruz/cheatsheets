@@ -7,8 +7,8 @@ tier: t1
 prism_languages: [yaml]
 last_verified_with: "GitHub Actions workflow schema, actions/checkout 7.0.1, actions/cache 6.1.0, actions/upload-artifact 7.0.2."
 created_at: 2026-11-27
-updated: 2026-11-27
-last_verified_at: 2026-11-27
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 fragments:
   - "on: [push]"
   - "dispatch:"
@@ -170,6 +170,9 @@ See: [Skipping workflow runs](https://docs.github.com/en/actions/how-tos/manage-
 
 ### Job dependencies
 
+![build and lint start in parallel; deploy waits for build to succeed](/assets/illustrations/github-actions-job-dag.svg "Jobs without needs start together; a dependent job waits for success.")
+<!-- {: .-figure } -->
+
 ```yaml
 jobs:
   build:
@@ -189,6 +192,9 @@ Jobs run in parallel unless `needs` lists an earlier job. The dependent job star
 See: [needs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds)
 
 ### Matrix builds
+
+![A 3 by 2 matrix of test jobs, with one failure not stopping the rest](/assets/illustrations/github-actions-matrix.svg "One job per combination; fail-fast: false keeps the rest running.")
+<!-- {: .-figure } -->
 
 ```yaml
 jobs:
@@ -437,7 +443,7 @@ permissions:
 ```
 <!-- {: data-highlight="permissions:"} -->
 
-Setting any permission turns all the others off, so `secrets.GITHUB_TOKEN` gets exactly this access.
+Setting any permission turns all the others off, so `secrets.GITHUB_TOKEN` gets exactly this access. Start from `permissions: {}` and grant them per job, so a compromised action cannot push.
 
 See: [permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions)
 
@@ -694,21 +700,6 @@ See: [Create a composite action](https://docs.github.com/en/actions/tutorials/cr
 A tag can move; a full SHA cannot. Read the SHA from the action's release page.
 
 See: [Using third-party actions](https://docs.github.com/en/actions/reference/security/secure-use#using-third-party-actions)
-
-### Least-privilege token
-
-```yaml
-permissions: {}
-jobs:
-  release:
-    permissions:
-      contents: write
-```
-<!-- {: data-highlight="permissions: {}"} -->
-
-Start with no permissions and grant them per job, so a compromised action cannot push.
-
-See: [Secure use](https://docs.github.com/en/actions/reference/security/secure-use)
 
 ### Avoid pull_request_target with forks
 

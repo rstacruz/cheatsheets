@@ -5,6 +5,7 @@ subtitle: Controllers, bodies, and errors
 logo: { src: /assets/logos/spring-boot.svg }
 category: Others
 layout: snippet
+description: "Add `@RestController` to a controller class so Spring serializes return values to JSON with Jackson."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Spring Boot 4.2.0."

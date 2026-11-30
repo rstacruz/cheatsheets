@@ -1,0 +1,69 @@
+<svg class="ill-panes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-panes .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-panes .ill-bar { fill: var(--muted); }
+    .ill-panes .ill-tab { fill: var(--card); stroke: var(--border); }
+    .ill-panes .ill-tab-on { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-panes .ill-ink { fill: var(--foreground); }
+    .ill-panes .ill-mute { fill: var(--muted-foreground); }
+    .ill-panes .ill-line { fill: var(--border-strong); }
+    .ill-panes .ill-drop { stroke: var(--primary); fill: none; }
+    .ill-panes .ill-accent { fill: var(--primary); }
+    .ill-panes text {
+      font-family: var(--font-body);
+      font-size: 12px;
+    }
+    .ill-panes .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- A window with tabs -->
+  <rect class="ill-frame" x="8" y="34" width="168" height="136" rx="8" />
+  <path class="ill-bar" d="M8 42a8 8 0 0 1 8-8h152a8 8 0 0 1 8 8v24H8z" />
+  <rect class="ill-tab-on" x="14" y="38" width="46" height="20" rx="4" />
+  <text class="ill-ink" x="37" y="52" text-anchor="middle">agent</text>
+  <rect class="ill-tab" x="64" y="38" width="38" height="20" rx="4" />
+  <text class="ill-ink" x="83" y="52" text-anchor="middle">diff</text>
+  <rect class="ill-tab" x="106" y="38" width="46" height="20" rx="4" />
+  <text class="ill-ink" x="129" y="52" text-anchor="middle">browse</text>
+
+  <!-- Terminal lines -->
+  <text class="ill-mute mono" x="20" y="86">$</text>
+  <text class="ill-ink mono" x="32" y="86">claude</text>
+  <rect class="ill-line" x="20" y="98" width="108" height="6" rx="3" />
+  <rect class="ill-line" x="20" y="112" width="78" height="6" rx="3" />
+  <rect class="ill-line" x="20" y="126" width="96" height="6" rx="3" />
+  <rect class="ill-line" x="20" y="140" width="52" height="6" rx="3" />
+
+  <!-- Drop edge -->
+  <line class="ill-drop" x1="172" y1="66" x2="172" y2="164" stroke-dasharray="5 5" stroke-width="2" />
+  <text class="ill-accent" x="172" y="26" text-anchor="middle" font-size="10">drop</text>
+
+  <!-- Drag arrow -->
+  <path class="ill-drop" d="M186 102h38" stroke-width="2" />
+  <path class="ill-accent" d="m222 96 6 6-6 6z" />
+  <text class="ill-mute" x="203" y="92" text-anchor="middle" font-size="10">drag</text>
+
+  <!-- The same window, split into two panes -->
+  <rect class="ill-frame" x="244" y="34" width="168" height="136" rx="8" />
+  <path class="ill-bar" d="M244 42a8 8 0 0 1 8-8h152a8 8 0 0 1 8 8v24H244z" />
+  <rect class="ill-tab-on" x="250" y="38" width="46" height="20" rx="4" />
+  <text class="ill-ink" x="273" y="52" text-anchor="middle">agent</text>
+  <rect class="ill-tab-on" x="330" y="38" width="38" height="20" rx="4" />
+  <text class="ill-ink" x="349" y="52" text-anchor="middle">diff</text>
+
+  <line class="ill-line" x1="325" y1="66" x2="325" y2="170" stroke-width="2" />
+
+  <!-- Left pane -->
+  <text class="ill-mute mono" x="256" y="86">$</text>
+  <text class="ill-ink mono" x="268" y="86">claude</text>
+  <rect class="ill-line" x="256" y="98" width="52" height="6" rx="3" />
+  <rect class="ill-line" x="256" y="112" width="40" height="6" rx="3" />
+  <rect class="ill-line" x="256" y="126" width="56" height="6" rx="3" />
+
+  <!-- Right pane -->
+  <text class="ill-ink mono" x="336" y="86">+12</text>
+  <text class="ill-mute mono" x="336" y="100" font-size="10">src/login</text>
+  <rect class="ill-line" x="336" y="112" width="62" height="6" rx="3" />
+  <rect class="ill-line" x="336" y="126" width="44" height="6" rx="3" />
+  <rect class="ill-line" x="336" y="140" width="56" height="6" rx="3" />
+</svg>

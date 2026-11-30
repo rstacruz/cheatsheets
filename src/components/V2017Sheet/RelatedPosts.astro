@@ -47,11 +47,12 @@ const categoryHeading = category
   ? t.group.category.replace('{category}', category)
   : t.group.other
 
-const relatedPages = getRelatedPages(pages, page, { maxCount: 6 })
 const familyPages = getFamilyPages(pages, page)
 const showFamily = familyPages.length > 0
 const relatedHeading = showFamily ? t.group.family : categoryHeading
-const relatedList = showFamily ? familyPages : relatedPages
+const relatedList = showFamily
+  ? familyPages
+  : getRelatedPages(pages, page, { maxCount: 6 })
 const topPages = getTopPages(pages, page, { maxCount: 6 })
 
 const column = cx(

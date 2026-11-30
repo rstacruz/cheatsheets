@@ -80,5 +80,9 @@ test('/ansi-256-colors points at its snippet parent', async ({ page }) => {
 
 async function getBreadcrumb(page: Page) {
   const payloads = await getLdJsonPayloads(page)
-  return payloads[1] as JsonLdBreadcrumbList
+  const breadcrumb = payloads.find(
+    (payload) => payload?.['@type'] === 'BreadcrumbList'
+  )
+  if (!breadcrumb) throw new Error('BreadcrumbList payload not found')
+  return breadcrumb as JsonLdBreadcrumbList
 }

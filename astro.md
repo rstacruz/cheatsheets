@@ -63,15 +63,16 @@ See: [Install and setup](https://docs.astro.build/en/install-and-setup/)
 ### Project structure
 
 ```text
-src/
-├ pages/              # file-based routes
-├ components/
-├ layouts/
-├ styles/
-└ content.config.ts   # collection schemas
-public/               # copied as-is
-astro.config.mjs
-tsconfig.json
+.
+├ src/
+│ ├ pages/            # file-based routes
+│ ├ components/
+│ ├ layouts/
+│ ├ styles/
+│ └ content.config.ts # collection schemas
+├ public/             # copied as-is
+├ astro.config.mjs
+└ tsconfig.json
 ```
 <!-- {: data-highlight="pages/"} -->
 
@@ -233,6 +234,7 @@ const { title } = Astro.props
   <body><slot /></body>
 </html>
 ```
+<!-- {: data-highlight="<slot />"} -->
 
 A layout is a component whose `<slot />` receives the page body.
 
@@ -611,5 +613,5 @@ See: [Integrations](https://docs.astro.build/en/guides/integrations-guide/)
 - [Astro slots and children](./astro-slots)
 - [Components in Astro Markdown](./astro-mdx)
 - [Tailwind in Astro](./astro-tailwind)
-- [Astro vs React](./astro-vs-react)
+- [Astro vs React components](./astro-vs-react)
 <!-- {: .-also-see} -->

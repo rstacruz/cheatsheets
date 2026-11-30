@@ -1,6 +1,6 @@
 ---
-title: 'Astro vs React: which should you use?'
-link_title: Astro vs React
+title: Should I use Astro or React components?
+link_title: Astro vs React components
 subtitle: Static pages, interactive islands
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript frameworks

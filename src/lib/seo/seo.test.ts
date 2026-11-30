@@ -1,4 +1,10 @@
-import { getSEOPropsForPage, MAX_DESCRIPTION, toPlainText } from './seo'
+import {
+  getSEOPropsForHome,
+  getSEOPropsForPage,
+  getSEOPropsForSearch,
+  MAX_DESCRIPTION,
+  toPlainText
+} from './seo'
 
 const slug = 'react'
 const title = 'React'
@@ -163,5 +169,43 @@ describe('toPlainText()', () => {
     expect(toPlainText('Run `echo "hi" & exit`')).toEqual(
       'Run echo "hi" & exit'
     )
+  })
+})
+
+type TwitterProps = {
+  title: string
+  meta: Record<string, string | string[] | undefined>
+  metaProperties: Record<string, string | string[]>
+}
+
+const twitterOutputs: Array<[string, TwitterProps]> = [
+  ['home', getSEOPropsForHome()],
+  ['search', getSEOPropsForSearch()],
+  ['page', getSEOPropsForPage({ slug, frontmatter: { title } })]
+]
+
+describe('twitter card metadata', () => {
+  test.each(twitterOutputs)(
+    '%s puts twitter tags in meta with a summary_large_image card',
+    (_label, output) => {
+      expect(output.meta['twitter:card']).toBe('summary_large_image')
+      expect(output.meta['twitter:title']).toBe(output.title)
+      expect(output.meta['twitter:image']).toBe(
+        output.metaProperties['og:image']
+      )
+      expect(output.meta['twitter:description']).toBe(output.meta.description)
+      expect(output.metaProperties).not.toHaveProperty('twitter:card')
+      expect(output.metaProperties).not.toHaveProperty('twitter:title')
+      expect(output.metaProperties).not.toHaveProperty('twitter:image')
+      expect(output.metaProperties).not.toHaveProperty('twitter:description')
+    }
+  )
+
+  test('home twitter:title is the page title, not the preview image', () => {
+    const output = getSEOPropsForHome()
+    expect(output.meta['twitter:title']).toBe(
+      'Devhints — TL;DR for developer documentation'
+    )
+    expect(output.meta['twitter:title']).not.toContain('previews/index.jpg')
   })
 })

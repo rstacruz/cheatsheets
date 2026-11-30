@@ -1,39 +1,25 @@
 /**
- * Render sample share cards for design review.
+ * Render share card PNGs for local review.
  *
  *   pnpm og:preview
- *   pnpm og:preview --slugs bash,react --variants split
+ *   pnpm og:preview --slugs bash,css
  *
- * Writes PNGs to artefacts/og-spike/ (ephemeral, never committed).
+ * Writes to `artefacts/og/` (ephemeral, never committed). The site build
+ * generates the same images into `dist/client/og/`.
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import grayMatter from 'gray-matter'
 import { SheetFrontmatterSchema } from '~/types/SheetFrontmatter'
-import {
-  getShareCard,
-  getShareCardPath,
-  type ShareCard
-} from '~/lib/og/shareCard'
-import {
-  renderShareCardSvg,
-  type ShareCardAssets,
-  type ShareCardVariant
-} from '~/lib/og/renderShareCard'
+import { listSheetFiles } from '~/lib/sheetFiles'
+import { getShareCard, getShareCardPath } from '~/lib/og/shareCard'
+import { renderShareCardSvg } from '~/lib/og/renderShareCard'
 import { loadShareCardFonts } from '~/lib/og/fonts'
 import { getLogoDataUri, getWordmarkDataUri } from '~/lib/og/logoAsset'
 import { svgToPng } from '~/lib/og/png'
 
-const DEFAULT_SLUGS = [
-  'bash',
-  'react',
-  'codex-headless-tasks',
-  '101',
-  'moment-timezone-convert'
-]
-
-const OUTPUT_DIRECTORY = 'artefacts/og-spike'
+const OUTPUT_DIRECTORY = 'artefacts/og'
 
 const args = process.argv.slice(2)
 const flag = (name: string) =>
@@ -41,48 +27,39 @@ const flag = (name: string) =>
     .find((argument) => argument.startsWith(`--${name}=`))
     ?.slice(name.length + 3)
 
-const slugs = flag('slugs')?.split(',') ?? DEFAULT_SLUGS
-const variants = (flag('variants')?.split(',') ?? [
-  'split',
-  'full-bleed'
-]) as ShareCardVariant[]
+const slugs =
+  flag('slugs')?.split(',') ??
+  listSheetFiles().map((file) => file.replace(/\.md$/, ''))
 
-const assets: ShareCardAssets = {
+const assets = {
   logo: null,
   wordmark: getWordmarkDataUri(),
   fonts: loadShareCardFonts()
 }
 
-mkdirSync(OUTPUT_DIRECTORY, { recursive: true })
+let rendered = 0
 
 for (const slug of slugs) {
   const file = `${slug}.md`
-
-  if (!existsSync(file)) {
-    console.error(`No sheet named "${slug}"`)
-    process.exitCode = 1
-    continue
-  }
-
-  const card = readShareCard(file)
-
-  for (const variant of variants) {
-    const svg = await renderShareCardSvg(
-      card,
-      { ...assets, logo: getLogoDataUri(card.logo) },
-      variant
+  const card = getShareCard({
+    slug,
+    frontmatter: SheetFrontmatterSchema.parse(
+      grayMatter(readFileSync(file, 'utf8')).data
     )
-    const output = join(OUTPUT_DIRECTORY, `${slug}--${variant}.png`)
-    writeFileSync(output, svgToPng(svg))
+  })
+  const svg = await renderShareCardSvg(card, {
+    ...assets,
+    logo: getLogoDataUri(card.logo)
+  })
+  const output = join(OUTPUT_DIRECTORY, `${slug}.png`)
+
+  mkdirSync(dirname(output), { recursive: true })
+  writeFileSync(output, svgToPng(svg))
+  rendered++
+
+  if (slugs.length < 20) {
     console.log(`${output}  ${getShareCardPath(card)}`)
   }
 }
 
-function readShareCard(file: string): ShareCard {
-  const { data } = grayMatter(readFileSync(file, 'utf8'))
-
-  return getShareCard({
-    slug: file.replace(/\.md$/, ''),
-    frontmatter: SheetFrontmatterSchema.parse(data)
-  })
-}
+console.log(`Rendered ${rendered} card(s) to ${OUTPUT_DIRECTORY}`)

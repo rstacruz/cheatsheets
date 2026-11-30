@@ -19,7 +19,7 @@ it('works', () => {
         "description": "A React cheatsheet",
         "headline": "React cheatsheet",
         "image": [
-          "https://assets.devhints.io/previews/react.jpg",
+          "https://devhints.io/og/react.8b429832868f1b76.png",
         ],
         "mainEntityOfPage": {
           "@id": "https://google.com/article",

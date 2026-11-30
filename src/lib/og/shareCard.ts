@@ -1,4 +1,3 @@
-import type { SheetPage } from '~/lib/page'
 import type { SheetLogo } from '~/types/SheetFrontmatter'
 
 /** Output size, matching the Open Graph recommendation. */
@@ -10,6 +9,20 @@ export const SHARE_CARD_SIZE = { width: 1200, height: 630 } as const
  */
 export const SHARE_CARD_VERSION = '1'
 
+/** The frontmatter fields a card draws from; anything else is ignored. */
+
+export type ShareCardInput = {
+  slug: string
+  frontmatter: {
+    title?: string
+    link_title?: string
+    subtitle?: string
+    fragments?: string[]
+    keywords?: string[]
+    logo?: SheetLogo | null
+  }
+}
+
 export type ShareCard = {
   slug: string
   title: string
@@ -20,17 +33,21 @@ export type ShareCard = {
 
 /**
  * The text and marks a card shows. Title and subtitle match the homepage
- * card; `link_title` is the short label snippets use there.
+ * card; `link_title` is the short label snippets use there. Sheets without
+ * fragments fall back to keywords, which read as chips too.
  */
 
-export function getShareCard(page: Pick<SheetPage, 'slug' | 'frontmatter'>) {
+export function getShareCard(page: ShareCardInput) {
   const frontmatter = page.frontmatter
+  const chips = frontmatter.fragments ?? frontmatter.keywords ?? []
 
   return {
     slug: page.slug,
     title: frontmatter.link_title ?? frontmatter.title ?? page.slug,
     subtitle: frontmatter.subtitle ?? '',
-    fragments: frontmatter.fragments ?? [],
+    fragments: chips.map((chip) =>
+      chip.length > 30 ? `${chip.slice(0, 29)}…` : chip
+    ),
     logo: frontmatter.logo ?? null
   }
 }

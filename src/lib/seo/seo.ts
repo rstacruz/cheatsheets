@@ -2,6 +2,11 @@ import snarkdown from 'snarkdown'
 import { site } from '../../config'
 import type { SheetPage } from '../page'
 import { isListed } from '../page/accessors'
+import {
+  getShareCard,
+  getShareCardPath,
+  type ShareCardInput
+} from '../og/shareCard'
 import { formatMonthYear } from '../dates'
 
 export function getSEOPropsForHome() {
@@ -121,9 +126,9 @@ export function getSEOPropsForPage(
     },
     metaProperties: denull({
       'og:description': description,
-      'og:image:height': '471',
+      'og:image:height': '630',
       'og:image': image,
-      'og:image:width': '900',
+      'og:image:width': '1200',
       'og:site_name': site.title,
       'og:title': title,
       'og:type': 'article',
@@ -205,8 +210,8 @@ function denull(
   )
 }
 
-export function getPageImage({ slug }: { slug: string }) {
-  return `https://assets.devhints.io/previews/${slug}.jpg`
+export function getPageImage(page: ShareCardInput) {
+  return new URL(getShareCardPath(getShareCard(page)), site.url).toString()
 }
 
 export function getPageURL({ slug }: { slug: string }) {

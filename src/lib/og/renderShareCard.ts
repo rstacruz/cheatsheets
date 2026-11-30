@@ -2,8 +2,6 @@ import type { CSSProperties, ReactElement, ReactNode } from 'react'
 import satori from 'satori'
 import { SHARE_CARD_SIZE, type ShareCard } from './shareCard'
 
-export type ShareCardVariant = 'split' | 'full-bleed'
-
 export type ShareCardAssets = {
   /** Data URI for the sheet logo, already painted for a dark card. */
   logo: string | null
@@ -59,19 +57,13 @@ function h(
 
 export async function renderShareCardSvg(
   card: ShareCard,
-  assets: ShareCardAssets,
-  variant: ShareCardVariant = 'split'
+  assets: ShareCardAssets
 ) {
-  const svg = await satori(
-    variant === 'split'
-      ? splitLayout(card, assets)
-      : fullBleedLayout(card, assets),
-    {
-      ...SHARE_CARD_SIZE,
-      fonts: assets.fonts,
-      onStyleError: (error) => console.warn('[satori]', error.message)
-    }
-  )
+  const svg = await satori(splitLayout(card, assets), {
+    ...SHARE_CARD_SIZE,
+    fonts: assets.fonts,
+    onStyleError: (error) => console.warn('[satori]', error.message)
+  })
 
   return dropNoopClipping(svg)
 }
@@ -126,7 +118,7 @@ function splitLayout(card: ShareCard, assets: ShareCardAssets) {
       [0.16, 'rgba(23, 23, 42, 0.9)'],
       [0.5, 'rgba(23, 23, 42, 0)']
     ]),
-    header(assets, '88px'),
+    header(assets, '176px'),
     wordmark(assets),
     h(
       'div',
@@ -140,65 +132,7 @@ function splitLayout(card: ShareCard, assets: ShareCardAssets) {
         }
       },
       title(card, '62px'),
-      subtitle(card, '28px')
-    )
-  )
-}
-
-/**
- * The fragment field covers the whole card; a bottom scrim lifts the title off
- * the chips.
- */
-
-function fullBleedLayout(card: ShareCard, assets: ShareCardAssets) {
-  return h(
-    'div',
-    {
-      style: {
-        ...frame(),
-        padding: '48px 64px 64px'
-      }
-    },
-    fragments(card, {
-      count: 120,
-      fontSize: '50px',
-      opacity: 0.45,
-      style: {
-        top: '-160px',
-        left: '-510px',
-        width: '2240px',
-        height: '1060px'
-      }
-    }),
-    scrim('0deg', [
-      [0, colors.background],
-      [0.32, 'rgba(23, 23, 42, 0.96)'],
-      [0.66, 'rgba(23, 23, 42, 0.45)'],
-      [0.9, 'rgba(23, 23, 42, 0.12)']
-    ]),
-    scrim('180deg', [
-      [0, 'rgba(23, 23, 42, 0.85)'],
-      [0.25, 'rgba(23, 23, 42, 0)']
-    ]),
-    scrim('90deg', [
-      [0, 'rgba(23, 23, 42, 0.85)'],
-      [0.5, 'rgba(23, 23, 42, 0)']
-    ]),
-    header(assets, '76px'),
-    wordmark(assets),
-    h(
-      'div',
-      {
-        style: {
-          position: 'relative',
-          display: 'flex',
-          flexDirection: 'column',
-          marginTop: 'auto',
-          width: '920px'
-        }
-      },
-      title(card, '70px'),
-      subtitle(card, '30px')
+      subtitle(card, '34px')
     )
   )
 }
@@ -271,7 +205,7 @@ function subtitle(card: ShareCard, fontSize: string) {
   return h('div', {
     style: {
       display: 'flex',
-      marginTop: '20px',
+      marginTop: '18px',
       fontSize,
       fontWeight: 500,
       lineHeight: 1.3,
@@ -285,8 +219,8 @@ function subtitle(card: ShareCard, fontSize: string) {
 }
 
 /**
- * A rotated flex-wrap field of fragment pills. Sheets without fragments get a
- * plain background: the field is simply empty.
+ * A rotated flex-wrap field of fragment (or keyword) pills. A sheet with
+ * neither gets a plain background.
  */
 
 function fragments(

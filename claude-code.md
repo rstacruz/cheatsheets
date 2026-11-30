@@ -7,8 +7,8 @@ logo: { src: /assets/logos/claude.svg }
 category: Agents
 tags: [Featured]
 created_at: 2025-08-24
-updated: 2026-11-28
-last_verified_at: 2026-11-28
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 last_verified_with: "Claude Code 2.1.330."
 tier: t1
 fragments:
@@ -150,6 +150,9 @@ See: [CLI reference](https://code.claude.com/docs/en/cli-reference)
 See: [CLI reference](https://code.claude.com/docs/en/cli-reference)
 
 ### Headless mode
+
+![A terminal piping a prompt into claude -p and a CI job consuming the JSON stream](/assets/illustrations/claude-code-headless-terminal.svg "One-shot mode: the CLI writes the stream, the script reads it.")
+<!-- {: .-figure } -->
 
 | Flag                         | Description                      |
 | ---------------------------- | -------------------------------- |

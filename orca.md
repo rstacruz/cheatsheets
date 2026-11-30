@@ -143,7 +143,7 @@ See: [Worktrees](https://orca.dev/docs/model/worktrees)
 
 ### Base ref
 
-![A new worktree starting from the base ref or another branch or commit](/assets/illustrations/orca-base-ref.svg "The base ref is the default start-from; any branch or commit also works.")
+![A worktree branch forking from the highlighted base commit on origin/main](/assets/illustrations/orca-base-ref.svg "The base ref is the commit the worktree branches from; change it to start elsewhere.")
 <!-- {: .-figure } -->
 
 - The repo's base ref decides what new worktrees branch from, usually `origin/main`.

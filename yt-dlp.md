@@ -85,7 +85,7 @@ See: [Video format options](https://github.com/yt-dlp/yt-dlp#video-format-option
 
 ### Pick a format
 
-![Selector fallback chain, with video and audio merged when possible](/assets/illustrations/ytdlp-format-pipeline.svg "Slash picks the first available fallback; + merges a video and audio stream.")
+![The format table with the selected video and audio rows merged into one file](/assets/illustrations/ytdlp-format-table.svg "Select the video and audio rows; yt-dlp merges them into one file.")
 <!-- {: .-figure } -->
 
 ```bash

@@ -1,42 +1,44 @@
-<svg class="ill-ref" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+<svg class="ill-ref-graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
   <style>
-    .ill-ref .ill-frame { fill: var(--card); stroke: var(--border-strong); }
-    .ill-ref .ill-pill { fill: var(--muted); stroke: var(--border); }
-    .ill-ref .ill-base { fill: var(--primary-surface); stroke: var(--primary-muted); }
-    .ill-ref .ill-ink { fill: var(--foreground); }
-    .ill-ref .ill-mute { fill: var(--muted-foreground); }
-    .ill-ref .ill-strong { fill: var(--heading); }
-    .ill-ref .ill-line { stroke: var(--border-strong); fill: none; }
-    .ill-ref .ill-accent { stroke: var(--primary); fill: none; }
-    .ill-ref .ill-accent-fill { fill: var(--primary); }
-    .ill-ref text {
+    .ill-ref-graph .ill-main { stroke: var(--border-strong); fill: none; }
+    .ill-ref-graph .ill-branch { stroke: var(--primary); fill: none; }
+    .ill-ref-graph .ill-dot { fill: var(--card); stroke: var(--border-strong); }
+    .ill-ref-graph .ill-dot-base { fill: var(--primary-surface); stroke: var(--primary); }
+    .ill-ref-graph .ill-dot-branch { fill: var(--primary-surface); stroke: var(--primary); }
+    .ill-ref-graph .ill-chip { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-ref-graph .ill-ink { fill: var(--foreground); }
+    .ill-ref-graph .ill-mute { fill: var(--muted-foreground); }
+    .ill-ref-graph .ill-primary { fill: var(--primary); }
+    .ill-ref-graph text {
       font-family: var(--font-body);
-      font-size: 12px;
+      font-size: 9px;
     }
-    .ill-ref .mono { font-family: var(--font-mono); }
+    .ill-ref-graph .mono { font-family: var(--font-mono); }
   </style>
 
-  <!-- Start-from choices -->
-  <text class="ill-accent-fill" x="76" y="22" text-anchor="middle" font-size="10">base ref</text>
-  <rect class="ill-base" x="8" y="30" width="136" height="36" rx="6" />
-  <text class="ill-ink mono" x="76" y="53" text-anchor="middle">origin/main</text>
+  <!-- main -->
+  <path class="ill-main" d="M20 140h380" stroke-width="2" />
+  <circle class="ill-dot" cx="30" cy="140" r="3.5" />
+  <circle class="ill-dot" cx="80" cy="140" r="3.5" />
+  <circle class="ill-dot" cx="130" cy="140" r="3.5" />
+  <circle class="ill-dot-base" cx="180" cy="140" r="6" />
+  <circle class="ill-dot" cx="230" cy="140" r="3.5" />
+  <circle class="ill-dot" cx="280" cy="140" r="3.5" />
+  <circle class="ill-dot" cx="330" cy="140" r="3.5" />
+  <circle class="ill-dot" cx="380" cy="140" r="3.5" />
 
-  <rect class="ill-pill" x="8" y="82" width="136" height="36" rx="6" />
-  <text class="ill-ink mono" x="76" y="105" text-anchor="middle">v2.1</text>
+  <!-- branch -->
+  <path class="ill-branch" d="M180 140C180 100 200 60 240 60H400" stroke-width="2" />
+  <circle class="ill-dot-branch" cx="250" cy="60" r="3.5" />
+  <circle class="ill-dot-branch" cx="300" cy="60" r="3.5" />
+  <circle class="ill-dot-branch" cx="350" cy="60" r="3.5" />
+  <circle class="ill-dot-branch" cx="390" cy="60" r="3.5" />
 
-  <rect class="ill-pill" x="8" y="134" width="136" height="36" rx="6" />
-  <text class="ill-ink mono" x="76" y="157" text-anchor="middle">a1b2c3d</text>
+  <!-- labels -->
+  <text class="ill-mute mono" x="30" y="162">origin/main</text>
+  <text class="ill-primary" x="180" y="162" text-anchor="middle" font-size="9">base ref</text>
+  <text class="ill-ink mono" x="250" y="48">fix-login</text>
 
-  <!-- Merge into one start point -->
-  <path class="ill-accent" d="M144 48h36v52" stroke-width="2" />
-  <path class="ill-line" d="M144 100h36M144 152h36v-52" stroke-width="1.5" stroke-dasharray="4 4" />
-  <path class="ill-accent" d="M180 100h60" stroke-width="2" />
-  <path class="ill-accent-fill" d="m240 94 6 6-6 6z" />
-  <text class="ill-mute" x="208" y="118" text-anchor="middle" font-size="9">start-from</text>
-
-  <!-- The worktree that is created -->
-  <rect class="ill-frame" x="246" y="55" width="166" height="90" rx="8" />
-  <text class="ill-mute" x="329" y="82" text-anchor="middle" font-size="10">new worktree</text>
-  <text class="ill-strong mono" x="329" y="106" text-anchor="middle" font-size="14">fix-login</text>
-  <text class="ill-mute" x="329" y="124" text-anchor="middle" font-size="10">agent + browser</text>
+  <rect class="ill-chip" x="320" y="30" width="64" height="18" rx="4" />
+  <text class="ill-primary" x="352" y="43" text-anchor="middle" font-size="8">worktree</text>
 </svg>

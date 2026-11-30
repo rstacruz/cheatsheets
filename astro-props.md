@@ -71,6 +71,6 @@ import Chart from '../components/Chart.jsx'
 ---
 <Chart client:load data={{ label: 'Views' }} />
 ```
-<!-- {: data-highlight="client:load"} -->
+<!-- {: data-highlight="data={{ label: 'Views' }}"} -->
 
 **Plain values cross the boundary.** Functions cannot be passed to hydrated components. See [Framework components](https://docs.astro.build/en/guides/framework-components/).

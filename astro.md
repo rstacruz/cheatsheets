@@ -75,7 +75,7 @@ tsconfig.json
 ```
 <!-- {: data-highlight="pages/"} -->
 
-Only `src/pages/` is reserved; the other folders are conventions. `public/` is copied to the build untouched.
+Only `src/pages/` is reserved; the other folders are conventions.
 
 See: [Project structure](https://docs.astro.build/en/basics/project-structure/)
 
@@ -97,6 +97,7 @@ See: [Project structure](https://docs.astro.build/en/basics/project-structure/)
 See: [CLI reference](https://docs.astro.build/en/reference/cli-reference/)
 
 ## Syntax
+<!-- {: .-three-column} -->
 
 ### Frontmatter
 
@@ -142,7 +143,8 @@ See: [Template expressions](https://docs.astro.build/en/reference/astro-syntax/#
 </style>
 
 <script>
-  document.querySelector('h1')?.addEventListener('click', () => {})
+  document.querySelector('h1')
+    ?.addEventListener('click', () => {})
 </script>
 ```
 <!-- {: data-highlight="<style>; <script>"} -->
@@ -169,7 +171,7 @@ const { name, greeting = 'Hello' } = Astro.props
 ```
 <!-- {: data-highlight="interface Props"} -->
 
-A local `Props` interface is picked up automatically. Nothing in the frontmatter ships to the browser.
+A local `Props` interface is picked up automatically.
 
 See: [Astro components](https://docs.astro.build/en/basics/astro-components/)
 
@@ -521,7 +523,6 @@ import Counter from '../components/Counter.jsx'
 <Counter client:load />
 <Counter client:visible />
 ```
-<!-- {: data-highlight="client:load"} -->
 
 Without `client:*`, a framework component renders to HTML with no JavaScript. Props for hydrated islands must be serializable.
 
@@ -550,7 +551,6 @@ See: [Islands](https://docs.astro.build/en/concepts/islands/)
 ```bash
 astro check
 ```
-<!-- {: data-highlight="astro check"} -->
 
 #### Common commands
 
@@ -573,7 +573,7 @@ See: [CLI reference](https://docs.astro.build/en/reference/cli-reference/)
 ```bash
 astro dev --port 4322 --host --open
 ```
-<!-- {: data-highlight="--port"} -->
+<!-- {: data-highlight="--port; --host; --open"} -->
 
 #### Flags
 

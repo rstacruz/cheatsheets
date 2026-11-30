@@ -38,10 +38,12 @@ astro dev
 astro build
 ```
 
+<!-- {: data-highlight="astro build"} -->
 ```bash
 # serve the build
 astro preview
 ```
+<!-- {: data-highlight="astro preview"} -->
 
 **Writes a static site.** `build` outputs `dist/`; `preview` serves that folder locally. See [astro build](https://docs.astro.build/en/reference/cli-reference/#astro-build).
 
@@ -52,11 +54,13 @@ astro preview
 # verify types
 npx astro check
 ```
+<!-- {: data-highlight="astro check"} -->
 
 ```bash
 # generate Astro types
 npx astro sync
 ```
+<!-- {: data-highlight="astro sync"} -->
 
 **Catches type errors.** `check` needs `@astrojs/check` and TypeScript 5 or 6; `sync` regenerates `.astro/types.d.ts`. See [astro check](https://docs.astro.build/en/reference/cli-reference/#astro-check).
 

@@ -12,6 +12,7 @@ import CarbonBox from './V2017/CarbonBox.astro'
 import { getSEOPropsForPage } from '~/lib/seo/seo'
 import { getJSONLDsForPage } from '~/lib/seo/jsonLd'
 import SEO from '~/components/SEO/SEO.astro'
+import JsonLd from './SEO/JsonLd.astro'
 import Logo from './Logo.astro'
 import NoticeBox from './V2017Sheet/NoticeBox.astro'
 import Icon from './Icon.astro'
@@ -99,9 +100,7 @@ const headingStyles = {
 <BaseLayout bodyClass="HighlightPubFirstLine">
   <Fragment slot="head">
     <SEO {...seoProps} />
-    {jsonLdSchemas.map((schema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    ))}
+    <JsonLd schemas={jsonLdSchemas} />
   </Fragment>
 
   <TopNav page={page} />

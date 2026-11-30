@@ -2,7 +2,12 @@ const isProd = Boolean(import.meta.env.PROD)
 
 export const site = {
   url: 'https://devhints.io',
-  title: 'Devhints.io cheatsheets'
+  title: 'Devhints.io cheatsheets',
+  name: 'Devhints',
+  author: {
+    name: 'Rico Sta. Cruz',
+    url: 'https://ricostacruz.com'
+  }
 } as const
 
 export const disqus = {

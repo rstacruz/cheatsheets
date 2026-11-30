@@ -1,5 +1,7 @@
 ---
 title: JavaScript Date
+seo_title: JavaScript Date cheatsheet — parsing, getters, setters
+description: JavaScript Date represents a moment in time. Constructors, conversions, getters, setters, and formatting methods are covered with examples.
 subtitle: Date and time API
 logo: { set: icon-park-outline, name: calendar-dot }
 category: JavaScript

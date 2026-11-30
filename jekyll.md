@@ -1,5 +1,7 @@
 ---
 title: Jekyll
+seo_title: Jekyll cheatsheet — config, templates, posts
+description: Jekyll builds static sites from Markdown and Liquid templates. CLI commands, configuration, front matter, templating, and blogging are covered.
 subtitle: Static site generator
 logo: { src: /assets/logos/jekyll.svg, mono: true }
 jekyll_escape: true

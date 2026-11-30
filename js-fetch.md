@@ -1,5 +1,7 @@
 ---
 title: fetch()
+seo_title: fetch() cheatsheet — requests, options, responses
+description: fetch() requests resources over HTTP and returns a promise for the response. Examples cover request options, headers, error handling, and Node.js.
 subtitle: Browser HTTP request function
 logo: { set: icon-park-outline, name: transfer-data }
 category: JavaScript

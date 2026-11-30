@@ -1,5 +1,7 @@
 ---
 title: Jest
+seo_title: Jest cheatsheet — matchers, mocks, snapshots
+description: Jest runs JavaScript tests with BDD syntax, matchers, and snapshots. Setup, async tests, timers, and mock functions are covered.
 subtitle: JavaScript test runner
 logo: { src: /assets/logos/jest.svg, mono: true }
 category: JavaScript testing

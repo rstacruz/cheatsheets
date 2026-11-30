@@ -1,11 +1,11 @@
 ---
 title: Lodash
+seo_title: Lodash cheatsheet — collections, arrays, functions
 subtitle: JavaScript utility library
 logo: { src: /assets/logos/lodash.svg }
 category: JavaScript libraries
 weight: -3
-description: |
-  This is not a complete list.
+description: Lodash provides utility methods for arrays, objects, strings, and functions. Filtering, chaining, currying, and throttling are covered with examples.
 last_verified_with: "Lodash 4.18.1."
 created_at: 2015-10-15
 updated: 2026-11-25

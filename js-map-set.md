@@ -1,5 +1,7 @@
 ---
 title: JavaScript Map and Set
+seo_title: JavaScript Map and Set cheatsheet — keys, values, conversion
+description: JavaScript Map and Set store keyed and unique values while keeping insertion order. Examples cover conversions, WeakMap, and WeakSet.
 subtitle: Keyed and unique-value collections
 logo: { set: icon-park-outline, name: map-two }
 category: JavaScript

@@ -1,5 +1,7 @@
 ---
 title: Mocha.js
+seo_title: Mocha.js cheatsheet — BDD, async, assertions
+description: Mocha.js runs JavaScript tests in BDD or TDD styles. Async tests, hooks, assertions, and browser setup are covered with examples.
 subtitle: BDD test runner
 logo: { src: /assets/logos/mocha.svg }
 category: JavaScript testing

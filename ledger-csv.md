@@ -1,5 +1,7 @@
 ---
 title: Ledger CSV format
+seo_title: Ledger CSV format cheatsheet — export, filters, columns
+description: Ledger csv exports postings with configurable columns and report query filters. Default columns, sample rows, and custom format strings are covered.
 subtitle: Ledger CSV export format
 logo: { set: icon-park-outline, name: file-excel }
 category: Plain-text accounting

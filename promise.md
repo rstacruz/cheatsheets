@@ -1,5 +1,7 @@
 ---
 title: Promises
+seo_title: Promises cheatsheet — create, consume, chain
+description: JavaScript promises represent asynchronous results and their eventual values. Creating, consuming, chaining, and converting promises are covered.
 subtitle: Asynchronous JavaScript API
 logo: { set: icon-park-outline, name: cooperative-handshake }
 category: JavaScript

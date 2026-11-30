@@ -1,5 +1,7 @@
 ---
 title: assert
+seo_title: assert cheatsheet — equality, throws, strict mode
+description: Node.js assert provides methods for equality, matching, throwing, and rejecting errors. Strict mode and legacy comparisons are covered.
 subtitle: Assertion testing module
 logo: { set: icon-park-outline, name: check-correct }
 category: Node.js

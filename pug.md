@@ -1,5 +1,7 @@
 ---
 title: Pug
+seo_title: Pug cheatsheet — syntax, mixins, inheritance
+description: Pug is an HTML template engine with indentation-based syntax. Elements, attributes, iteration, layouts, includes, and mixins are covered.
 subtitle: HTML template engine
 logo: { src: /assets/logos/pug.svg }
 category: JavaScript libraries

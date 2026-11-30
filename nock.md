@@ -1,5 +1,7 @@
 ---
 title: Nock
+seo_title: Nock cheatsheet — intercept, replies, mocks
+description: Nock mocks HTTP requests in Node.js tests. Interceptors, replies, query and header matching, path filters, and network blocking are covered.
 subtitle: HTTP mocking library
 logo: { set: icon-park-outline, name: api }
 category: JavaScript testing

@@ -1,5 +1,7 @@
 ---
 title: Mocha.js TDD interface
+seo_title: Mocha.js TDD interface cheatsheet — suites, async, Chai
+description: Mocha.js TDD interface defines suite, test, setup, and teardown for JavaScript tests. Async tests and Chai assertions are covered.
 subtitle: Suite and test API
 logo: { src: /assets/logos/mocha.svg }
 category: JavaScript testing

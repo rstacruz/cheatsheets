@@ -1,5 +1,7 @@
 ---
 title: JavaScript Strings
+seo_title: JavaScript Strings cheatsheet — search, replace, split
+description: JavaScript strings are immutable sequences of UTF-16 code units. Creating, searching, extracting, replacing, and joining strings are covered with examples.
 subtitle: String manipulation reference
 logo: { set: icon-park-outline, name: quote }
 category: JavaScript

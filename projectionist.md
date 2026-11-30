@@ -1,5 +1,7 @@
 ---
 title: Projectionist
+seo_title: Projectionist cheatsheet — alternates, templates, commands
+description: Vim-projectionist maps file paths to alternate files, templates, and commands. Configuration, available options, and added commands are covered.
 subtitle: Vim file projection plugin
 logo: { set: icon-park-outline, name: target }
 category: Vim

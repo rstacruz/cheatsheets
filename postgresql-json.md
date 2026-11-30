@@ -1,5 +1,7 @@
 ---
 title: PostgreSQL JSON
+seo_title: PostgreSQL JSON cheatsheet — jsonb, paths, queries
+description: PostgreSQL stores JSON as exact text or indexable jsonb. Extraction, containment, modifications, SQL/JSON paths, and GIN indexes are covered.
 subtitle: Types, operators and functions
 logo: { src: /assets/logos/postgresql.svg }
 category: Databases

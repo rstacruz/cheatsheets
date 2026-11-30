@@ -1,5 +1,7 @@
 ---
 title: Ledger CLI
+seo_title: Ledger CLI cheatsheet — reports, format, queries
+description: Ledger CLI tracks accounts in plain text and generates reports from journals. Format syntax, queries, periods, commodities, and budgets are covered.
 subtitle: Plain-text accounting tool
 logo: { set: icon-park-outline, name: book-open }
 category: Plain-text accounting

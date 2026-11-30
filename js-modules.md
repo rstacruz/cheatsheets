@@ -1,5 +1,7 @@
 ---
 title: JavaScript Modules
+seo_title: JavaScript Modules cheatsheet — import, export, import maps
+description: JavaScript ES modules use import and export across separate files. Dynamic imports, import maps, browser loading, and Node.js formats are covered.
 subtitle: Syntax for ES modules
 logo: { set: icon-park-outline, name: cube }
 category: JavaScript

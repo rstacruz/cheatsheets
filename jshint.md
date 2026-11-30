@@ -1,5 +1,7 @@
 ---
 title: JSHint
+seo_title: JSHint cheatsheet — options, globals, directives
+description: JSHint lints JavaScript according to inline directives and project options. Relaxing rules, enforcing checks, ignores, and globals are covered.
 subtitle: JavaScript linter
 logo: { set: icon-park-outline, name: audit }
 category: Build tools

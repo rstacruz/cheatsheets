@@ -1,5 +1,7 @@
 ---
 title: JavaScript Numbers
+seo_title: JavaScript Numbers cheatsheet — literals, parsing, BigInt
+description: JavaScript numbers are 64-bit floats with limits on precision. Literals, parsing, rounding, Math methods, formatting, and BigInt are covered.
 subtitle: Floating-point number reference
 logo: { set: icon-park-outline, name: calculator }
 category: JavaScript

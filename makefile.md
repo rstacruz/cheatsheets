@@ -1,5 +1,7 @@
 ---
 title: Makefile
+seo_title: Makefile cheatsheet — rules, variables, targets
+description: GNU make builds targets from dependency rules. Variables, pattern rules, phony targets, built-in functions, and command-line options are covered.
 subtitle: Build automation file
 logo: { set: icon-park-outline, name: tool }
 prism_languages: [makefile]

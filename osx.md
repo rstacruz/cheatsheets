@@ -1,5 +1,7 @@
 ---
 title: OS X
+seo_title: OS X cheatsheet — services, DNS, Finder
+description: OS X shell commands manage launchd services, DNS, Spotlight, and Finder defaults. Maintenance tasks and bundled utilities are covered.
 subtitle: Mac administration commands
 logo: { src: /assets/logos/apple.svg, mono: true }
 category: Apps

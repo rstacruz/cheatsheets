@@ -1,5 +1,7 @@
 ---
 title: Node.js streams
+seo_title: Node.js streams cheatsheet — pipelines, backpressure, events
+description: Node.js streams handle data incrementally through readable and writable APIs. Async iteration, pipelines, backpressure, and web streams are covered.
 subtitle: Streaming data API
 logo: { set: icon-park-outline, name: transfer-data }
 category: Node.js

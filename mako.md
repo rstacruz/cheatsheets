@@ -1,5 +1,7 @@
 ---
 title: Mako
+seo_title: Mako cheatsheet — syntax, inheritance, rendering
+description: Mako compiles Python templates with expressions and control structures. Inheritance, embedded Python, and rendering strings or files are covered.
 subtitle: Python template compiler
 logo: { set: icon-park-outline, name: code }
 category: Python

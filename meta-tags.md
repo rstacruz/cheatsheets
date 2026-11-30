@@ -1,5 +1,7 @@
 ---
 title: Meta-tags gem
+seo_title: Meta-tags gem cheatsheet — titles, metadata, Open Graph
+description: Meta-tags gem sets Rails head metadata with titles, descriptions, robots directives, canonical URLs, Open Graph tags, and Twitter cards.
 subtitle: Rails meta tag helper
 logo: { set: icon-park-outline, name: tag }
 category: Ruby libraries

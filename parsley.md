@@ -1,5 +1,7 @@
 ---
 title: Parsley.js
+seo_title: Parsley.js cheatsheet — validators, options, fields
+description: Parsley.js validates frontend forms with declarative attributes and JavaScript options. Installation, validators, and custom fields are covered.
 subtitle: Frontend form validation
 logo: { set: icon-park-outline, name: form }
 created_at: 2015-11-06

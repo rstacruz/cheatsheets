@@ -1,5 +1,7 @@
 ---
 title: Lua
+seo_title: Lua cheatsheet — tables, loops, metatables
+description: Lua is a lightweight scripting language with tables, metatables, and a compact standard library. Syntax, operators, and API functions are covered.
 category: Others
 subtitle: Lightweight scripting language
 logo: { src: /assets/logos/lua.svg, mono: true }

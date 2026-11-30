@@ -1,5 +1,7 @@
 ---
 title: "Phoenix: Ecto"
+seo_title: "Phoenix: Ecto cheatsheet — schemas, changesets, queries"
+description: Phoenix Ecto maps Elixir structs to database tables and validates changes. Schemas, associations, changesets, Repo calls, and queries are covered.
 subtitle: Database wrapper for Elixir
 logo: { set: icon-park-outline, name: data-sheet }
 category: Elixir

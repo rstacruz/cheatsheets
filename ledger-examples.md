@@ -1,5 +1,7 @@
 ---
 title: Ledger examples
+seo_title: Ledger examples cheatsheet — reports, graphs, registers
+description: Ledger examples show plain-text accounting reports from balances to graphs. Simple queries, switches, and currency conversions are covered.
 subtitle: Double-entry accounting example set
 logo: { set: icon-park-outline, name: experiment }
 category: Plain-text accounting

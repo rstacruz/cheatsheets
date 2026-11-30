@@ -1,5 +1,7 @@
 ---
 title: PostgreSQL
+seo_title: PostgreSQL cheatsheet — psql, queries, databases
+description: PostgreSQL is an open source object-relational database. Its psql client creates and drops databases, runs queries, and executes meta-commands.
 subtitle: Object-relational database system
 logo: { src: /assets/logos/postgresql.svg }
 category: Databases

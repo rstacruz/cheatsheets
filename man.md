@@ -1,5 +1,7 @@
 ---
 title: Man
+seo_title: Man cheatsheet — sections, paths, lookup
+description: man displays system manual pages on Unix. Standard section numbers, man paths, and lookup conventions are covered in a compact reference.
 subtitle: Manual page viewer
 logo: { set: icon-park-outline, name: help }
 category: CLI

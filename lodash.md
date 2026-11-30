@@ -1,5 +1,6 @@
 ---
 title: Lodash
+seo_title: Lodash cheatsheet — collections, arrays, functions
 subtitle: JavaScript utility library
 logo: { src: /assets/logos/lodash.svg }
 category: JavaScript libraries

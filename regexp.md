@@ -1,5 +1,6 @@
 ---
 title: regexp
+seo_title: regexp cheatsheet — character classes, groups, quantifiers
 subtitle: Regular expression syntax
 logo: { set: icon-park-outline, name: find }
 category: Others

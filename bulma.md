@@ -1,5 +1,6 @@
 ---
 title: Bulma
+seo_title: Bulma cheatsheet — columns, modifiers, breakpoints
 subtitle: Flexbox-based CSS framework
 logo: { src: /assets/logos/bulma.svg }
 category: CSS

@@ -1,5 +1,6 @@
 ---
 title: Git revisions
+seo_title: Git revisions cheatsheet — refs, ranges, commits
 subtitle: Revision syntax reference
 logo: { set: icon-park-outline, name: list }
 category: Git

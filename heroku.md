@@ -1,5 +1,6 @@
 ---
 title: Heroku
+seo_title: Heroku cheatsheet — commands, apps, deployments
 subtitle: Cloud application hosting platform
 logo: { src: /assets/logos/heroku.svg, mono: true }
 category: Devops

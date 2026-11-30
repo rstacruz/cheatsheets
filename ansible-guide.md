@@ -1,5 +1,6 @@
 ---
 title: "Ansible quickstart"
+seo_title: Ansible quickstart cheatsheet — inventory, playbooks
 subtitle: First-playbook walkthrough
 logo: { src: /assets/logos/ansible.svg }
 category: Ansible

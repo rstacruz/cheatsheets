@@ -1,5 +1,6 @@
 ---
 title: composer
+seo_title: Composer cheatsheet — commands, require, update
 subtitle: PHP package manager
 logo: { src: /assets/logos/composer.svg, mono: true }
 category: Package managers

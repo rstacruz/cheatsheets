@@ -39,7 +39,8 @@ export type ShareCard = {
 
 export function getShareCard(page: ShareCardInput) {
   const frontmatter = page.frontmatter
-  const chips = frontmatter.fragments ?? frontmatter.keywords ?? []
+  const fragments = frontmatter.fragments ?? []
+  const chips = fragments.length > 0 ? fragments : (frontmatter.keywords ?? [])
 
   return {
     slug: page.slug,

@@ -134,6 +134,8 @@ See: [First steps](https://fastapi.tiangolo.com/tutorial/first-steps/)
 
 ### Routers
 ```python
+from fastapi import APIRouter
+
 router = APIRouter(prefix="/items")
 
 @router.get("/")
@@ -143,7 +145,7 @@ app.include_router(router)
 ```
 <!-- {: data-highlight="include_router"} -->
 
-Group routes in modules, then mount them on the app.
+Group routes in modules, then include the router in the app.
 
 See: [Bigger applications](https://fastapi.tiangolo.com/tutorial/bigger-applications/)
 
@@ -197,12 +199,14 @@ See: [Form data](https://fastapi.tiangolo.com/tutorial/request-forms/)
 
 ### File uploads
 ```python
+from fastapi import UploadFile
+
 @app.post("/upload")
 async def upload(file: UploadFile):
     data = await file.read()
     return {"name": file.filename, "size": len(data)}
 ```
-<!-- {: data-highlight="UploadFile"} -->
+<!-- {: data-highlight="file: UploadFile"} -->
 
 Use `File()` when mixing uploads with other form fields.
 
@@ -356,7 +360,7 @@ The response is sent before the task finishes.
 
 See: [Background tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/)
 
-## Middleware
+## Middleware and static files
 <!-- {: .-three-column} -->
 
 ### CORS

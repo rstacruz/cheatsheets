@@ -24,6 +24,8 @@ links:
 <!-- {: .-snippet} -->
 
 ```python
+from pydantic import BaseModel
+
 class ItemOut(BaseModel):
     name: str
     note: str | None = None

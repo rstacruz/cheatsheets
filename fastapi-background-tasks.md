@@ -50,8 +50,11 @@ tasks.add_task(send_email, "a@b.co",
 <!-- {: .-snippet} -->
 
 ```python
-async def send_email(address: str):
-    await mailer.send(address)
+async def send_email(
+    address: str,
+    subject: str = "Welcome",
+):
+    await mailer.send(address, subject)
 ```
 <!-- {: data-highlight="async def send_email"} -->
 

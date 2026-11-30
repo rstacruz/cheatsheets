@@ -24,6 +24,8 @@ links:
 <!-- {: .-snippet} -->
 
 ```python
+from fastapi import FastAPI
+
 from contextlib import asynccontextmanager
 
 @asynccontextmanager
@@ -34,7 +36,7 @@ async def lifespan(app: FastAPI):
 ```
 <!-- {: data-highlight="lifespan(app: FastAPI)"} -->
 
-**Wraps the app's lifetime.** Code before `yield` runs at startup. See [Lifespan events](https://fastapi.tiangolo.com/advanced/events/).
+**Wraps the app's lifetime.** Code before `yield` runs at startup; code after it runs at shutdown. See [Lifespan events](https://fastapi.tiangolo.com/advanced/events/).
 
 ### Attach it to the app
 <!-- {: .-snippet} -->
@@ -50,6 +52,8 @@ app = FastAPI(lifespan=lifespan)
 <!-- {: .-snippet} -->
 
 ```python
+from fastapi import Request
+
 @app.get("/health")
 def health(request: Request):
     db = request.app.state.db

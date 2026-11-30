@@ -6,7 +6,7 @@ logo: { set: simple-icons, name: fastapi }
 category: Python
 layout: snippet
 parent: /fastapi
-description: 'Declare a route with `@app.websocket()` then call `await websocket.accept()` to exchange messages with a client.'
+description: 'Declare a route with `@app.websocket("/ws")`, then call `await websocket.accept()`; `receive_text()` and `send_text()` exchange messages.'
 created_at: 2026-12-01
 updated: 2026-12-01
 last_verified_with: "FastAPI 0.165.0."

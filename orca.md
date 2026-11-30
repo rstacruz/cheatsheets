@@ -214,6 +214,9 @@ See: [Diff viewer](https://orca.dev/docs/review/diff-viewer)
 
 ### Annotate the diff
 
+![A diff with a line comment pinned to a changed line and a batch send button](/assets/illustrations/orca-annotate-diff.svg "Comment on lines, then send the batch to the agent.")
+<!-- {: .-figure } -->
+
 | Key | Action               |
 | --- | -------------------- |
 | `c` | Comment on the line  |
@@ -269,6 +272,9 @@ See: [Commit failures](https://orca.dev/docs/review/commit-push#commit)
 ## Run remotely
 
 ### Choose a mode
+
+![Four ways to run Orca: local, SSH, remote server, and cloud VM](/assets/illustrations/orca-modes.svg "Pick where the agents run; the worktree model stays the same.")
+<!-- {: .-figure } -->
 
 | Mode              | Where agents run                   | Best for                  |
 | ----------------- | ---------------------------------- | ------------------------- |

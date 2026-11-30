@@ -5,8 +5,8 @@ logo: { set: icon-park-outline, name: bug }
 category: Git
 tier: t2
 created_at: 2026-11-21
-updated: 2026-11-21
-last_verified_at: 2026-11-22
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 last_verified_with: "Git."
 fragments:
   - "bisect start"
@@ -121,6 +121,9 @@ git bisect skip HEAD~2..HEAD~1  # range of commits
 See: [Bisect skip](https://git-scm.com/docs/git-bisect#_bisect_skip)
 
 ### Visualize remaining commits
+
+![A commit range with good and bad commits marked and a bisect midpoint](/assets/illustrations/git-bisect-range.svg "Mark the endpoints; each test narrows the range.")
+<!-- {: .-figure } -->
 
 #### Terminal
 

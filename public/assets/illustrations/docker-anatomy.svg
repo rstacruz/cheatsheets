@@ -1,0 +1,51 @@
+<svg class="ill-docker" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-docker .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-docker .ill-layer { fill: var(--muted); stroke: var(--border); }
+    .ill-docker .ill-ink { fill: var(--foreground); }
+    .ill-docker .ill-mute { fill: var(--muted-foreground); }
+    .ill-docker .ill-primary { fill: var(--primary); }
+    .ill-docker .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-docker .ill-accent-fill { fill: var(--primary); }
+    .ill-docker text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-docker .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-frame" x="8" y="50" width="100" height="100" rx="8" />
+  <text class="ill-mute" x="20" y="68">image</text>
+  <rect class="ill-layer" x="20" y="78" width="76" height="16" rx="3" />
+  <text class="ill-ink mono" x="28" y="89" font-size="8">node:24</text>
+  <rect class="ill-layer" x="20" y="98" width="76" height="16" rx="3" />
+  <text class="ill-ink mono" x="28" y="109" font-size="8">app</text>
+  <rect class="ill-layer" x="20" y="118" width="76" height="16" rx="3" />
+  <text class="ill-ink mono" x="28" y="129" font-size="8">deps</text>
+
+  <rect class="ill-frame" x="160" y="40" width="120" height="120" rx="8" />
+  <text class="ill-mute" x="172" y="58">container</text>
+  <text class="ill-ink mono" x="172" y="80" font-size="8">npm test</text>
+  <circle class="ill-primary" cx="172" cy="96" r="3" />
+  <text class="ill-mute" x="182" y="99" font-size="8">PID 1</text>
+
+  <rect class="ill-frame" x="320" y="40" width="92" height="50" rx="8" />
+  <text class="ill-mute" x="332" y="58">volume</text>
+  <text class="ill-ink mono" x="332" y="74" font-size="8">/app</text>
+
+  <rect class="ill-frame" x="320" y="110" width="92" height="50" rx="8" />
+  <text class="ill-mute" x="332" y="128">network</text>
+  <text class="ill-ink mono" x="332" y="144" font-size="8">:5000</text>
+
+  <path class="ill-accent" d="M108 100h46" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m154 95 6 5-6 5z" />
+  <text class="ill-primary mono" x="134" y="92" text-anchor="middle" font-size="8">run</text>
+
+  <path class="ill-accent" d="M280 65h32" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m312 60 6 5-6 5z" />
+  <text class="ill-primary mono" x="300" y="57" text-anchor="middle" font-size="8">-v</text>
+
+  <path class="ill-accent" d="M280 135h32" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m312 130 6 5-6 5z" />
+  <text class="ill-primary mono" x="300" y="127" text-anchor="middle" font-size="8">-p</text>
+</svg>

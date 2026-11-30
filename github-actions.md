@@ -193,6 +193,9 @@ See: [needs](https://docs.github.com/en/actions/reference/workflows-and-actions/
 
 ### Matrix builds
 
+![A 3 by 2 matrix of test jobs, with one failure not stopping the rest](/assets/illustrations/github-actions-matrix.svg "One job per combination; fail-fast: false keeps the rest running.")
+<!-- {: .-figure } -->
+
 ```yaml
 jobs:
   test:

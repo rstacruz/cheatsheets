@@ -350,6 +350,9 @@ CLAUDE.local.md       # personal notes, not committed
 
 ### Permission modes
 
+![A Claude Code permission prompt asking to run npm test, with yes, always, and no choices](/assets/illustrations/claude-code-permission.svg "The mode decides which tool calls prompt; Shift+Tab cycles modes.")
+<!-- {: .-figure } -->
+
 | Mode                | What runs without asking                |
 | ------------------- | --------------------------------------- |
 | `default`           | Reads only (labeled Manual)             |

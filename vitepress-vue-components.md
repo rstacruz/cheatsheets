@@ -5,6 +5,7 @@ subtitle: Interactive widgets inside pages
 logo: { src: /assets/logos/vitepress.svg }
 category: JavaScript libraries
 layout: snippet
+description: "Add `<Counter />` to a Markdown page and import it in `script setup` to render an interactive component above the prose."
 tier: t3
 last_verified_with: "VitePress 1.6.4, Vue 3.5.13, Node 26.13.1."
 created_at: 2026-11-27

@@ -241,10 +241,9 @@ Both load flavours receive `url` and `params`. See: [Using URL data](https://sve
 ```ts
 import { error } from '@sveltejs/kit'
 
-if (!post) error(404, 'Not found')
 if (!user) error(403, 'Forbidden')
 ```
-<!-- {: data-highlight="error(404"} -->
+<!-- {: data-highlight="error(403"} -->
 
 `error()` throws an `HttpError`; catching it stops SvelteKit from rendering the error page. See: [Errors](https://svelte.dev/docs/kit/errors)
 

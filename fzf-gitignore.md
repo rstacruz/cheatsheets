@@ -5,6 +5,7 @@ subtitle: Search only non-ignored files
 logo: { set: icon-park-outline, name: search }
 category: Terminal
 layout: snippet
+description: "Run `fd --type f --strip-cwd-prefix | fzf` to search only files that are not ignored by Git."
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28
 updated: 2026-11-28

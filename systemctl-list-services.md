@@ -5,6 +5,7 @@ subtitle: Inspect service states
 logo: { set: icon-park-outline, name: list }
 category: Linux
 layout: snippet
+description: "Run `systemctl list-units --type=service` with `--state=running` to show only services that are active now."
 tier: t3
 last_verified_with: "systemd 262."
 created_at: 2026-11-28

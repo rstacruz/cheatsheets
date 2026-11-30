@@ -5,6 +5,7 @@ subtitle: Per-page navigation menus
 logo: { src: /assets/logos/vue.svg }
 category: JavaScript libraries
 layout: snippet
+description: "Set `sidebar` in `defaultTheme` with path-prefix keys like `'/guide/'` to show one menu across a folder."
 last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.142."
 created_at: 2026-11-27
 updated: 2026-11-28

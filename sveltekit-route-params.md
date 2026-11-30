@@ -5,6 +5,7 @@ subtitle: Dynamic segments and matchers
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 layout: snippet
+description: "Read `params.slug` in a load to get the value of a `[slug]` route segment from the URL."
 last_verified_with: "SvelteKit 3.4.1."
 created_at: 2026-11-26
 updated: 2026-11-28

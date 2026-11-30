@@ -383,9 +383,6 @@ See: [Changing zones](https://moment.github.io/luxon/#/zones?id=changing-zones)
 ```js
 const d = DateTime.fromISO('2014-06-09T09:32:00Z')
 
-d.setZone('America/New_York').toISO()
-// "2014-06-09T05:32:00.000-04:00"
-
 d.setZone('America/New_York', { keepLocalTime: true }).toISO()
 // "2014-06-09T09:32:00.000-04:00"
 ```

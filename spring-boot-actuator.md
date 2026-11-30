@@ -5,6 +5,7 @@ subtitle: Health, metrics, and config
 logo: { src: /assets/logos/spring-boot.svg }
 category: Others
 layout: snippet
+description: "Run `curl -s localhost:8080/actuator/health` to read the app's status; health is the only endpoint exposed by default."
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Spring Boot 4.2.0."

@@ -5,6 +5,7 @@ subtitle: ISO strings without surprises
 logo: { set: icon-park-outline, name: globe }
 category: Browser APIs
 layout: snippet
+description: "Pass `new Date('2026-11-26')` to parse a bare date as midnight UTC; west of Greenwich it may show the prior day."
 last_verified_with: "Node 26.13.1 (full ICU)."
 created_at: 2026-11-26
 updated: 2026-11-28

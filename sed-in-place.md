@@ -5,6 +5,7 @@ subtitle: Replace text in files
 logo: { set: icon-park-outline, name: edit }
 category: CLI
 layout: snippet
+description: "Run `sed -i 's/foo/bar/g' file.txt` to replace every match in place without keeping a backup."
 last_verified_with: "GNU sed 4.10."
 created_at: 2026-11-23
 updated: 2026-11-28

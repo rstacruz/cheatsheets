@@ -33,6 +33,8 @@ function findProseBeforeBlocks(source: string): Finding[] {
     let prose: number | undefined
     for (const node of section.nodes) {
       if (node.type === 'paragraph' && node.position) {
+        if (node.children.length === 1 && node.children[0].type === 'image')
+          continue
         const raw = lines
           .slice(node.position.start.line - 1, node.position.end.line)
           .join('\n')
@@ -76,6 +78,18 @@ describe('findProseBeforeBlocks()', () => {
 
   test('allows a prose-only card', () => {
     expect(findProseBeforeBlocks(body(['Text']))).toEqual([])
+  })
+
+  test('allows a figure before a block', () => {
+    const input = body([
+      '![Alt](/assets/illustrations/example.svg "Caption")',
+      '<!-- {: .-figure } -->',
+      '',
+      '```bash',
+      'ls',
+      '```'
+    ])
+    expect(findProseBeforeBlocks(input)).toEqual([])
   })
 
   test('flags prose between two blocks', () => {

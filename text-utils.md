@@ -336,34 +336,6 @@ Several paths write the same stream to each file.
 
 See: [tee invocation](https://www.gnu.org/software/coreutils/manual/html_node/tee-invocation.html)
 
-## Combine tools
-
-### Column frequencies
-
-```bash
-$ cut -d, -f3 people.csv \
-    | sort | uniq -c | sort -rn
-      2 dev
-      1 ops
-```
-
-`cut` picks the column, then `sort | uniq -c` counts its values.
-
-See: [cut invocation](https://www.gnu.org/software/coreutils/manual/html_node/cut-invocation.html)
-
-### Most frequent lines
-
-```bash
-$ sort colors.txt | uniq -c \
-    | sort -rn | head -n 2
-      3 red
-      2 blue
-```
-
-`head` stops the pipeline after the ranked results you need.
-
-See: [sort invocation](https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html)
-
 ## Also see
 
 ### cut vs awk

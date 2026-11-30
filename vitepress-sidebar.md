@@ -5,6 +5,7 @@ subtitle: Sections, groups and per-page rules
 logo: { src: /assets/logos/vitepress.svg }
 category: JavaScript libraries
 layout: snippet
+description: "Add sidebar entries such as `{ text: 'Install', link: '/install' }` to list links under a heading; paths start with `/` and map to a page."
 tier: t3
 last_verified_with: "VitePress 1.6.4, Node 26.13.1."
 created_at: 2026-11-27

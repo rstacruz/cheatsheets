@@ -4,6 +4,7 @@ link_title: LaTeX code block
 subtitle: Verbatim and listings
 category: Markup
 layout: snippet
+description: "Use `verbatim` to keep spacing and line breaks in code blocks; for inline code, pick a delimiter absent from the text."
 created_at: 2026-11-29
 updated: 2026-11-29
 links:

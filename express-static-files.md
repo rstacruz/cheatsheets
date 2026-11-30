@@ -5,6 +5,7 @@ subtitle: Serve a folder with express.static
 logo: { src: /assets/logos/express.svg, mono: true }
 category: Node.js libraries
 layout: snippet
+description: "Serve `public` at the root with `app.use(express.static('public'))`; an `index.html` in that folder answers `/`."
 created_at: 2026-11-26
 updated: 2026-11-28
 last_verified_with: "Express 5.3.0, Node 26.13.1."

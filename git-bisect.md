@@ -5,8 +5,8 @@ logo: { set: icon-park-outline, name: bug }
 category: Git
 tier: t2
 created_at: 2026-11-21
-updated: 2026-11-21
-last_verified_at: 2026-11-22
+updated: 2026-11-30
+last_verified_at: 2026-11-30
 last_verified_with: "Git."
 fragments:
   - "bisect start"
@@ -83,13 +83,7 @@ git bisect bad     # current commit fails
 ```
 <!-- {: data-highlight="bisect good; bisect bad"} -->
 
-#### Result
-
-```
-d093306e4c74e27178f4332bc119b125a541d286 is the first 'bad' commit
-```
-
-`refs/bisect/bad` points at that commit until the session is reset.
+The first bad commit is reported when a mark leaves zero candidates; `refs/bisect/bad` points at it until the session is reset.
 
 See: [Basic bisect commands](https://git-scm.com/docs/git-bisect#_basic_bisect_commands_start_bad_good)
 
@@ -127,6 +121,9 @@ git bisect skip HEAD~2..HEAD~1  # range of commits
 See: [Bisect skip](https://git-scm.com/docs/git-bisect#_bisect_skip)
 
 ### Visualize remaining commits
+
+![A commit range with good and bad commits marked and a bisect midpoint](/assets/illustrations/git-bisect-range.svg "Mark the endpoints; each test narrows the range.")
+<!-- {: .-figure } -->
 
 #### Terminal
 

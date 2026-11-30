@@ -5,6 +5,7 @@ subtitle: Mark several results at once
 logo: { set: icon-park-outline, name: search }
 category: Terminal
 layout: snippet
+description: "Run `fzf -m` to mark several results with `Tab` and print every marked line on Enter."
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28
 updated: 2026-11-28

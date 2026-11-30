@@ -1,0 +1,45 @@
+@layer components {
+  /*
+   * Figures
+   *
+   * An image followed by `.-figure` becomes a card-width illustration.
+   * Local SVGs are inlined at build time so they can read the theme tokens.
+   */
+
+  .MarkdownBody figure.-figure {
+    margin: 0;
+    background: var(--muted);
+    padding: 12px;
+
+    & > svg,
+    & > img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    & > figcaption {
+      margin-top: 8px;
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      text-align: center;
+    }
+  }
+
+  /* Fixed-dark artwork, such as a design-tool export, inverts in dark mode */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .MarkdownBody figure.-figure.-mono > svg {
+      filter: invert(1);
+    }
+  }
+
+  :root[data-theme='dark'] .MarkdownBody figure.-figure.-mono > svg {
+    filter: invert(1);
+  }
+
+  .h3-section > .body > figure.-figure {
+    margin: 0;
+    border: 0;
+  }
+}

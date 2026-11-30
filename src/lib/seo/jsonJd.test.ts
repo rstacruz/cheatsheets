@@ -94,7 +94,10 @@ it('breadcrumbs go from Home to the sheet', () => {
 
 it('breadcrumbs go from Home to the parent to the sheet', () => {
   const [, breadcrumb] = getJSONLDsForPage(
-    { ...BASE_PAGE, frontmatter: { ...BASE_PAGE.frontmatter, parent: '/javascript' } },
+    {
+      ...BASE_PAGE,
+      frontmatter: { ...BASE_PAGE.frontmatter, parent: '/javascript' }
+    },
     { parentPage: PARENT_PAGE }
   )
 

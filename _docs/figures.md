@@ -39,8 +39,18 @@ A figure earns its place when the relationship is the lesson. If the prose needs
 - Write `alt` as the takeaway and `title` as the caption; don't repeat the H3.
 - Test both themes. Fixed-dark artwork gets `.-mono`.
 
+## Arrows and alignment
+
+- Start an arrow at its source's centreline and stop its head on the target's border. A gap or an overlapping head reads as a mistake.
+- Connect boxes that share a centreline; if they do not, move the box rather than bending the arrow.
+- Leave at least 16px between boxes so the shaft is visible. Eight pixels renders as a chevron.
+- Route a fallback with one 90° elbow, then land on the target's centreline.
+- Centre a label over the segment it names, not over the whole canvas.
+- Check at card width: 420 units is roughly 320px in a three-column card.
+
 ## Checklist
 
 - Can the card lose its first paragraph and still make sense with the figure?
 - Would a table be shorter?
 - Does it survive dark mode and a 320px card?
+- Does every arrow touch its target, and do connected boxes share a centreline?

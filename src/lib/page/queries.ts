@@ -248,8 +248,8 @@ export function getParentPage(
 }
 
 /**
- * Returns the listed, non-snippet, non-fixture members of an index sheet,
- * sorted by weight then slug. The index sheet itself is excluded.
+ * Returns the listed, non-fixture members of an index sheet, sorted by weight
+ * then slug. The index sheet itself is excluded.
  */
 
 export function getFamilyMembers(

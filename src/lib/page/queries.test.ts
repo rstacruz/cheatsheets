@@ -566,6 +566,25 @@ const familyPages = mapGlobToPages({
     'parent: /snippet-parent',
     '---',
     's'
+  ].join('\n'),
+  'tests/parent': [
+    '---',
+    'title: Fixture parent',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    '---',
+    'f'
+  ].join('\n'),
+  'fixture-child': [
+    '---',
+    'title: Fixture child',
+    'category: JavaScript',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    'parent: /tests/parent',
+    '---',
+    'f'
   ].join('\n')
 })
 
@@ -583,6 +602,7 @@ test('parent resolution returns null for missing, self, hidden, snippet, and fix
   expect(getParentPage(familyPages, familyPages.self)).toBeNull()
   expect(getParentPage(familyPages, familyPages['hidden-child'])).toBeNull()
   expect(getParentPage(familyPages, familyPages['snippet-child'])).toBeNull()
+  expect(getParentPage(familyPages, familyPages['fixture-child'])).toBeNull()
   expect(getParentPage(familyPages, familyPages.other)).toBeNull()
 })
 
@@ -592,6 +612,11 @@ test('family members sort by weight then slug and skip hidden, fixture, and self
       (page) => page.slug
     )
   ).toEqual(['js-string', 'js-array'])
+  expect(
+    getFamilyMembers(familyPages, familyPages['js-array']).map(
+      (page) => page.slug
+    )
+  ).toEqual(['js-array-unique'])
 })
 
 test('family pages put the parent first and skip the page itself', () => {

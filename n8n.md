@@ -141,6 +141,9 @@ See: [Use the command line](https://docs.n8n.io/deploy/host-n8n/configure-n8n/us
 
 ### Publish a workflow
 
+![A draft workflow moves to the published version, which webhooks and cron triggers run](/assets/illustrations/n8n-publish-model.svg "Triggers run the published version; draft edits wait in the editor.")
+<!-- {: .-figure } -->
+
 ```bash
 n8n publish:workflow --id=5
 ```

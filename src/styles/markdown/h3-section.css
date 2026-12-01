@@ -16,6 +16,15 @@
     @apply pt-4;
     @apply font-manrope font-extrabold tracking-manrope;
     @apply mt-0 mb-4 whitespace-nowrap overflow-hidden;
+    @apply scroll-mt-6;
+  }
+
+  .h3-section > h3 a.local-anchor {
+    @apply text-xl;
+  }
+
+  .h3-section > h3:hover a.local-anchor {
+    @apply opacity-100;
   }
 
   /*

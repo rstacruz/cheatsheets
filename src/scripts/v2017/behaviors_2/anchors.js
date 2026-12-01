@@ -1,6 +1,6 @@
 const DEFAULTS = {
   // select elements to put anchor on
-  rule: 'h2[id]',
+  rule: 'h2[id], h3[id]',
   // class name for anchor
   className: 'local-anchor anchor',
   // text of anchor

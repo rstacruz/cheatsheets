@@ -62,7 +62,7 @@ try {
 BAD VALUE
 ```
 
-**Uses a typeof guard.** Thrown strings narrow with `typeof` before calling string methods. See [typeof narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#typeof-operators-narrowing).
+**Uses a typeof guard.** Thrown strings narrow with `typeof` before calling string methods. See [typeof narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#typeof-type-guards).
 
 ### Describe any value
 <!-- {: .-snippet} -->
@@ -84,7 +84,7 @@ console.log(message(42))
 42
 ```
 
-**Falls back safely.** `String` handles numbers and objects without a cast; `unknown` forbids direct property access. See [Unknown](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#unknown).
+**Falls back safely.** `String` handles numbers and objects without a cast; `unknown` forbids direct property access. See [Unknown](https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown).
 
 ### Log without narrowing
 <!-- {: .-snippet} -->

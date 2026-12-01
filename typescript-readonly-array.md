@@ -36,7 +36,7 @@ console.log(ids.includes(2))
 true
 ```
 
-**Blocks writes.** `push` is a type error (TS2339), while `includes` still works. See [ReadonlyArray](https://www.typescriptlang.org/docs/handbook/utility-types.html#readonlyt).
+**Blocks writes.** `push` is a type error (TS2339), while `includes` still works. See [The ReadonlyArray type](https://www.typescriptlang.org/docs/handbook/2/objects.html#the-readonlyarray-type).
 
 ### Accept both array kinds
 <!-- {: .-snippet} -->
@@ -56,7 +56,7 @@ console.log(sum([1, 2]))
 3
 ```
 
-**Accepts mutable callers.** `number[]` is assignable to `readonly number[]`, but not the reverse (TS4104). See [Readonly properties](https://www.typescriptlang.org/docs/handbook/2/objects.html#readonly-properties).
+**Accepts mutable callers.** `number[]` is assignable to `readonly number[]`, but not the reverse (TS4104). See [The ReadonlyArray type](https://www.typescriptlang.org/docs/handbook/2/objects.html#the-readonlyarray-type).
 
 ### Copy before mutating
 <!-- {: .-snippet} -->
@@ -93,4 +93,4 @@ console.log(pair)
 [ 1, 'x' ]
 ```
 
-**Freezes positions too.** The result is `readonly [1, 'x']`, not `readonly (string | number)[]`. See [Const assertions](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#const-assertions).
+**Freezes positions too.** The result is `readonly [1, 'x']`, not `readonly (string | number)[]`. See [Const assertions](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions).

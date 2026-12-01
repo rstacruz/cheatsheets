@@ -62,10 +62,12 @@ Paused
 
 **Reads the reverse mapping.** Numeric enums store a value-to-name mapping, so `Status[1]` is `'Paused'`. See [Reverse mappings](https://www.typescriptlang.org/docs/handbook/enums.html#reverse-mappings).
 
-### List the names
+### Type the names
 <!-- {: .-snippet} -->
 
 ```ts
+enum Status { Active, Paused }
+
 type StatusName = keyof typeof Status
 
 const statusName: StatusName = 'Paused'
@@ -102,4 +104,4 @@ console.log(flag)
 on
 ```
 
-**Keeps literal values.** `as const` gives the same string union without emitting an enum object. See [Const assertions](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#const-assertions).
+**Keeps literal values.** `as const` gives the same string union without emitting an enum object. See [Const assertions](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-4.html#const-assertions).

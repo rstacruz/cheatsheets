@@ -36,7 +36,7 @@ console.log(identity(7))
 7
 ```
 
-**Infers the argument type.** The type parameter goes before the arrow's parameter list. See [Generic functions](https://www.typescriptlang.org/docs/handbook/2/generics.html#generic-functions).
+**Infers the argument type.** The type parameter goes before the arrow's parameter list. See [Generic functions](https://www.typescriptlang.org/docs/handbook/2/generics.html#hello-world-of-generics).
 
 ### Constrain the type
 <!-- {: .-snippet} -->
@@ -68,7 +68,7 @@ const fetchJson = async <T>(
 ```
 <!-- {: data-highlight="async <T>("} -->
 
-**Types the resolved value.** Put `<T>` after `async`; the promise resolves to `T`. See [Generic functions](https://www.typescriptlang.org/docs/handbook/2/generics.html#generic-functions).
+**Types the resolved value.** Put `<T>` after `async`; the promise resolves to `T`. See [Generic functions](https://www.typescriptlang.org/docs/handbook/2/generics.html#hello-world-of-generics).
 
 ### Use it in .tsx
 <!-- {: .-snippet} -->

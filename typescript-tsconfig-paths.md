@@ -50,13 +50,13 @@ console.log(db)
 
 ```bash
 tsc -p . --listFiles \
-  | grep 'src/db.ts'
+  | grep -o 'src/db.ts'
 ```
 
 #### Output
 
 ```text
-/tmp/p/src/db.ts
+src/db.ts
 ```
 
 **Resolves at type check time.** `paths` changes module lookup but leaves the emitted specifier untouched. See [Modules](https://www.typescriptlang.org/docs/handbook/2/modules.html).
@@ -68,10 +68,17 @@ tsc -p . --listFiles \
 
 ```json
 {
+  "type": "module",
   "imports": {
     "#db": "./src/db.ts"
   }
 }
+```
+
+#### src/db.ts
+
+```ts
+export const db = 'ready'
 ```
 
 #### main.ts

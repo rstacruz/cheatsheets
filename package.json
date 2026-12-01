@@ -20,6 +20,7 @@
     "lint:format": "oxlint --fix .",
     "preview": "astro preview",
     "sheets:due": "tsx scripts/list-due-sheets.ts",
+    "sheets:growth": "tsx scripts/list-sheet-growth.ts",
     "start": "astro dev",
     "test": "vitest",
     "test:playwright": "playwright test"

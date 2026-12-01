@@ -33,6 +33,7 @@ The dev server runs at <http://localhost:4321>.
 | `pnpm ci`              | Run all linters, tests, and build |
 | `pnpm format`          | Fix lint and formatting           |
 | `pnpm sheets:due`     | List due T1/T2 sheets             |
+| `pnpm sheets:growth`  | Report daily markdown growth      |
 
 Run a single unit test with `pnpm vitest run <path>`.
 

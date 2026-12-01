@@ -24,7 +24,13 @@ links:
 <!-- {: .-snippet} -->
 
 ```css
-animation: slide 1s ease 500ms both;
+@keyframes slide {
+  to { transform: translateX(100px); }
+}
+
+.card {
+  animation: 1s ease 500ms both slide;
+}
 ```
 <!-- {: data-highlight="500ms"} -->
 
@@ -34,7 +40,12 @@ animation: slide 1s ease 500ms both;
 <!-- {: .-snippet} -->
 
 ```css
-.item { animation: fade-in 300ms ease; }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.item { animation: 300ms ease fade-in; }
 .item:nth-child(2) { animation-delay: 100ms; }
 .item:nth-child(3) { animation-delay: 200ms; }
 ```
@@ -49,6 +60,10 @@ animation: slide 1s ease 500ms both;
 @keyframes blink {
   0%, 80% { opacity: 1; }
   90%, 100% { opacity: 0; }
+}
+
+.badge {
+  animation: 2s linear blink infinite;
 }
 ```
 <!-- {: data-highlight="90%, 100%"} -->

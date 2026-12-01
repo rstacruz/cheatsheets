@@ -48,18 +48,11 @@ Route::get('/posts/{id}', fn (string $id) => $id)
 
 ```php
 public function show(Post $post)
+{
+    return $post;
+}
 ```
 <!-- {: data-highlight="Post $post"} -->
 
 **Loads the model.** A missing row returns 404 automatically. See [Implicit binding](https://laravel.com/docs/12.x/routing#implicit-binding).
 
-### Name a route
-<!-- {: .-snippet} -->
-
-```php
-Route::get('/posts/{post}', fn () => 'post')
-    ->name('posts.show');
-```
-<!-- {: data-highlight="->name("} -->
-
-**Adds a URL alias.** Generate it with `route('posts.show', $post)`. See [Named routes](https://laravel.com/docs/12.x/routing#named-routes).

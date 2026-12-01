@@ -30,7 +30,7 @@ php artisan make:job SendEmail
 
 **Writes a job stub.** The generated class implements `ShouldQueue`. See [Creating jobs](https://laravel.com/docs/12.x/queues#creating-jobs).
 
-### Dispatch it
+### Dispatch the job
 <!-- {: .-snippet} -->
 
 ```php

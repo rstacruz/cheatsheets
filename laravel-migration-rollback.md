@@ -28,7 +28,7 @@ php artisan migrate:rollback --step=1
 ```
 <!-- {: data-highlight="migrate:rollback"} -->
 
-**Rolls back one step.** Migrate with `--step` to give each file its own batch. See [Rolling back](https://laravel.com/docs/12.x/migrations#rolling-back-migrations).
+**Rolls back one migration.** `--step` takes a migration count, not a batch. See [Rolling back](https://laravel.com/docs/12.x/migrations#rolling-back-migrations).
 
 ### Undo a whole batch
 <!-- {: .-snippet} -->
@@ -48,7 +48,7 @@ php artisan migrate:fresh --seed
 ```
 <!-- {: data-highlight="migrate:fresh"} -->
 
-**Drops every table.** `--seed` repopulates them after migrating. See [Drop all tables](https://laravel.com/docs/12.x/migrations#drop-all-tables-and-migrate).
+**Drops every table.** `--seed` repopulates them after migrating. See [Drop all tables](https://laravel.com/docs/12.x/migrations#drop-all-tables-migrate).
 
 ### Check migration status
 <!-- {: .-snippet} -->

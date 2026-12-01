@@ -20,7 +20,7 @@ links:
 ## Eloquent queries
 <!-- {: .-snippets} -->
 
-### Filter rows
+### Filter and sort rows
 <!-- {: .-snippet} -->
 
 ```php
@@ -28,7 +28,7 @@ Post::where('published', true)
     ->orderByDesc('created_at')
     ->get();
 ```
-<!-- {: data-highlight="where("} -->
+<!-- {: data-highlight="where(; orderByDesc("} -->
 
 **Filters and sorts rows.** `get()` returns a Collection of models. See [Retrieving models](https://laravel.com/docs/12.x/eloquent#retrieving-models).
 

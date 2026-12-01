@@ -343,39 +343,11 @@ Schema::table('posts', function (Blueprint $table) {
 ```
 <!-- {: data-highlight="Schema::table("} -->
 
-Use `up()` for changes and `down()` to reverse them.
-
 See: [Updating tables](https://laravel.com/docs/12.x/migrations#updating-tables)
-
-### Column types
-
-#### Keys and text
-
-| Method                    | Column                |
-| ------------------------- | --------------------- |
-| `$table->id()`            | BIGINT primary key    |
-| `$table->string('title')` | VARCHAR               |
-| `$table->text('body')`    | TEXT                  |
-| `$table->softDeletes()`   | nullable `deleted_at` |
-<!-- {: .-headers} -->
-
-#### Numbers and extras
-
-| Method                     | Column    |
-| -------------------------- | --------- |
-| `$table->integer('votes')` | INT       |
-| `$table->boolean('flag')`  | BOOLEAN   |
-| `$table->timestamp('at')`  | TIMESTAMP |
-| `$table->json('data')`     | JSON      |
-<!-- {: .-headers} -->
-
-Column methods map to portable SQL types.
-
-See: [Available column types](https://laravel.com/docs/12.x/migrations#available-column-types)
 
 ### Roll back
 
-#### Undo a batch
+#### Undo one migration
 
 ```sh
 php artisan migrate:rollback --step=1
@@ -392,6 +364,36 @@ php artisan migrate:fresh --seed
 `--seed` repopulates the tables after dropping them.
 
 See: [Rolling back migrations](https://laravel.com/docs/12.x/migrations#rolling-back-migrations)
+
+### Column types
+
+#### Keys and strings
+
+| Method                    | Column             |
+| ------------------------- | ------------------ |
+| `$table->id()`            | BIGINT primary key |
+| `$table->string('title')` | VARCHAR            |
+| `$table->text('body')`    | TEXT               |
+<!-- {: .-headers} -->
+
+#### Numbers and JSON
+
+| Method                     | Column  |
+| -------------------------- | ------- |
+| `$table->integer('votes')` | INT     |
+| `$table->boolean('flag')`  | BOOLEAN |
+| `$table->json('data')`     | JSON    |
+<!-- {: .-headers} -->
+
+#### Dates
+
+| Method                   | Column                |
+| ------------------------ | --------------------- |
+| `$table->timestamp('at')` | TIMESTAMP             |
+| `$table->softDeletes()`   | nullable `deleted_at` |
+<!-- {: .-headers} -->
+
+See: [Available column types](https://laravel.com/docs/12.x/migrations#available-column-types)
 
 ## Blade
 <!-- {: .-three-column} -->
@@ -573,7 +575,7 @@ public function rules(): array
 ```
 <!-- {: data-highlight="rules(): array"} -->
 
-Type-hint the request in a controller to validate before it runs.
+Type-hint the request in a controller to validate input automatically.
 
 See: [Form request validation](https://laravel.com/docs/12.x/validation#form-request-validation)
 

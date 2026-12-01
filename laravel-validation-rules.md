@@ -55,6 +55,16 @@ public function rules(): array
 
 **Moves rules into a class.** Type-hint it in a controller to validate first. See [Form requests](https://laravel.com/docs/12.x/validation#form-request-validation).
 
+### Read validated data
+<!-- {: .-snippet} -->
+
+```php
+$request->validated();
+```
+<!-- {: data-highlight="validated()"} -->
+
+**Returns only validated fields.** Use `safe()->only([...])` for a subset. See [Form requests](https://laravel.com/docs/12.x/validation#form-request-validation).
+
 ### Skip absent fields
 <!-- {: .-snippet} -->
 
@@ -67,12 +77,3 @@ $request->validate([
 
 **Validates only when present.** Add `bail` to stop on the first failure. See [Available rules](https://laravel.com/docs/12.x/validation#available-validation-rules).
 
-### Read validated data
-<!-- {: .-snippet} -->
-
-```php
-$request->validated();
-```
-<!-- {: data-highlight="validated()"} -->
-
-**Returns only validated fields.** Use `safe()->only([...])` for a subset. See [Form requests](https://laravel.com/docs/12.x/validation#form-request-validation).

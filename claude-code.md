@@ -7,8 +7,8 @@ logo: { src: /assets/logos/claude.svg }
 category: Agents
 tags: [Featured]
 created_at: 2025-08-24
-updated: 2026-11-30
-last_verified_at: 2026-11-30
+updated: 2026-12-01
+last_verified_at: 2026-12-01
 last_verified_with: "Claude Code 2.1.330."
 tier: t1
 fragments:
@@ -26,6 +26,7 @@ fragments:
   - "claude update"
   - "/permissions"
   - "--max-turns"
+  - "auth logout"
 keywords:
   - AI assistant
   - CLI
@@ -65,6 +66,7 @@ claude                       # first run opens a browser
 claude auth login            # sign in again
 claude auth login --console  # bill to a Console account
 claude auth status           # JSON status; --text for plain
+claude auth logout           # clear the saved login
 ```
 <!-- {: data-highlight="claude auth login"} -->
 
@@ -417,6 +419,9 @@ See: [Agent view](https://code.claude.com/docs/en/agent-view)
 - [Claude Code commands cheatsheet](./claude-code-commands)
 - [Claude Code hooks cheatsheet](./claude-code-hooks)
 - [Claude Code headless tasks cheatsheet](./claude-code-headless-tasks)
+- [Claude Code code review cheatsheet](./claude-code-code-review)
+- [Claude Code login cheatsheet](./claude-code-login)
+- [Claude Code MCP servers cheatsheet](./claude-code-mcp)
 - [CLI reference](https://code.claude.com/docs/en/cli-reference) _(code.claude.com)_
 - [Commands](https://code.claude.com/docs/en/commands) _(code.claude.com)_
 - [Interactive mode](https://code.claude.com/docs/en/interactive-mode) _(code.claude.com)_

@@ -10,7 +10,6 @@ description: "Run `fzf -f` with a leading single quote to match the term literal
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: Search syntax
     url: https://github.com/junegunn/fzf#search-syntax

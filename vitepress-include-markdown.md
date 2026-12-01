@@ -7,7 +7,6 @@ category: JavaScript libraries
 layout: snippet
 parent: /vitepress
 description: "Add `<!--@include: ./parts/basics.md-->` to inline a Markdown file; paths are relative to the page and `@` starts at the source root."
-tier: t3
 last_verified_with: "VitePress 1.6.4, Node 26.13.1."
 created_at: 2026-11-27
 updated: 2026-11-28

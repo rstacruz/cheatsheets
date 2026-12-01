@@ -8,7 +8,6 @@ layout: snippet
 parent: /git-stash
 description: "Run `git stash show` to print a diffstat of the newest stash without the patch itself."
 last_verified_with: "git 2.56.0."
-tier: t3
 created_at: 2026-11-27
 updated: 2026-11-28
 links:

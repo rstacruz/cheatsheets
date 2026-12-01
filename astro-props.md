@@ -7,7 +7,6 @@ category: JavaScript frameworks
 layout: snippet
 parent: /astro
 description: 'Pass values as attributes, read them with `Astro.props`, type them with `interface Props`, and spread objects with `<Card {...data} />`.'
-tier: t3
 last_verified_with: "Astro 7.4.13."
 created_at: 2026-12-01
 updated: 2026-12-01

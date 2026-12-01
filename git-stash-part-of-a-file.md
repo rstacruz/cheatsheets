@@ -8,7 +8,6 @@ layout: snippet
 parent: /git-stash
 description: "Run `git stash push -p` to pick hunks interactively, stashing the ones you answer `y` for."
 last_verified_with: "git 2.56.0."
-tier: t3
 created_at: 2026-11-27
 updated: 2026-11-28
 links:

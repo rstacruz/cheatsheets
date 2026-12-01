@@ -10,7 +10,6 @@ description: "Start each async task, then `await Task.WhenAll(a, b)` to run them
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28
-tier: t3
 links:
   - title: Task.WhenAll
     url: https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.whenall

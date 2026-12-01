@@ -10,7 +10,6 @@ description: "Run `app.use(cors())` to add `Access-Control-Allow-Origin: *` and 
 created_at: 2026-11-26
 updated: 2026-11-26
 last_verified_with: "Express 5.3.0, cors 2.8.6, Node 26.13.1."
-tier: t3
 keywords: [express cors, express cors middleware, express access-control]
 links:
   - title: cors package

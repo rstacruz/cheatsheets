@@ -10,7 +10,6 @@ description: "Run `curl http://localhost:11434/api/chat` with a messages list to
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30
 updated: 2026-11-30
-tier: t3
 links:
   - title: API introduction
     url: https://docs.ollama.com/api/introduction.md

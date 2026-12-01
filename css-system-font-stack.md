@@ -10,7 +10,6 @@ description: "Set `font-family: system-ui, sans-serif` to use the operating syst
 last_verified_with: "CSS Fonts Module Level 4."
 created_at: 2016-06-19
 updated: 2026-11-28
-tier: t3
 links:
   - title: MDN font-family
     url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-family

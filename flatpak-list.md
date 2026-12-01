@@ -10,7 +10,6 @@ description: "Run `flatpak list --app` to print installed apps with IDs, version
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Flatpak 1.18.4."
-tier: t3
 links:
   - title: flatpak list
     url: https://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-list

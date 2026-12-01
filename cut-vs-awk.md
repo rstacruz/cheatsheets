@@ -10,7 +10,6 @@ description: "Use `cut -d: -f1` to extract fields by delimiter and field number 
 last_verified_with: "GNU coreutils 9.12, GNU Awk 5.4."
 created_at: 2026-11-23
 updated: 2026-11-28
-tier: t3
 links:
   - title: GNU cut manual
     url: https://www.gnu.org/software/coreutils/manual/html_node/cut-invocation.html

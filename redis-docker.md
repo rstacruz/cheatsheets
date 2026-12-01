@@ -10,7 +10,6 @@ description: "Run `docker run -d --name redis -p 6379:6379 redis:8.10.3` to star
 last_verified_with: "Redis 8.10.3, Docker 29.9.3."
 created_at: 2026-11-27
 updated: 2026-11-28
-tier: t3
 links:
   - title: Redis cheatsheet
     url: /redis

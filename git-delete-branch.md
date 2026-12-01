@@ -10,7 +10,6 @@ description: "Run `git branch -d old-name` to delete a merged local branch; Git 
 last_verified_with: "git 2.56.0."
 created_at: 2026-11-23
 updated: 2026-11-28
-tier: t3
 links:
   - title: git-branch manual
     url: https://git-scm.com/docs/git-branch

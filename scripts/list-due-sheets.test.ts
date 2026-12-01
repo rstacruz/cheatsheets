@@ -115,10 +115,55 @@ test('prints a TSV table with dated rows', () => {
 
 test('prints dashes when a stamp is missing', () => {
   const rows = findDueSheets(
-    [{ slug: 'undated', frontmatter: { tier: 't1' } }],
+    [
+      {
+        slug: 'undated',
+        frontmatter: { created_at: new Date(DATE), tier: 't1' },
+        tier: 't1'
+      }
+    ],
     { tier: 't1', date: DATE }
   )
   expect(formatReport(rows, 't1', DEFAULT_LABEL)).toContain('undated\t-\t-')
+})
+
+describe('snippet tiers', () => {
+  let snippetRoot: string
+
+  beforeAll(() => {
+    snippetRoot = mkdtempSync(join(tmpdir(), 'due-snippets-'))
+    writeFileSync(join(snippetRoot, 'parent.md'), fixture('t2', '2026-10-31'))
+    writeFileSync(
+      join(snippetRoot, 'child.md'),
+      snippetFixture('parent', '2026-10-31')
+    )
+    writeFileSync(
+      join(snippetRoot, 'orphan.md'),
+      snippetFixture('missing', '2026-10-31')
+    )
+  })
+
+  afterAll(() => rmSync(snippetRoot, { recursive: true, force: true }))
+
+  test('lists snippets at their parent tier', () => {
+    const output = run(['--tier', 't2', '--date', DATE, '--json'], {
+      root: snippetRoot,
+      excludedPaths: new Set(),
+      print: vi.fn()
+    })
+    expect((JSON.parse(output) as DueSheet[]).map((row) => row.slug)).toEqual([
+      'child',
+      'parent'
+    ])
+  })
+
+  test('skips snippets with no tiered parent', () => {
+    const rows = findDueSheets(loadSheets(snippetRoot), {
+      tier: 't1',
+      date: DATE
+    })
+    expect(rows).toEqual([])
+  })
 })
 
 test('excludes sheets in open PRs', () => {
@@ -185,6 +230,23 @@ function dueRows(args: string[], excluded = new Set<string>()): DueSheet[] {
   return JSON.parse(output) as DueSheet[]
 }
 
+function snippetFixture(parent: string, stamp: string) {
+  return [
+    '---',
+    'category: Test',
+    'created_at: 2010-01-01',
+    'links:',
+    '  - title: Docs',
+    '    url: https://example.com/docs',
+    'layout: snippet',
+    `parent: /${parent}`,
+    `updated: ${stamp}`,
+    `last_verified_at: ${stamp}`,
+    '---',
+    '',
+    '# Body'
+  ].join('\n')
+}
 function fixture(tier: string, stamp: string, category = 'Test') {
   return [
     '---',

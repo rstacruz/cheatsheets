@@ -10,7 +10,6 @@ description: "Run `fd` with a regex to find matching files fast, respecting giti
 last_verified_with: "fd 10.5.1."
 created_at: 2026-11-23
 updated: 2026-11-28
-tier: t3
 links:
   - title: fd repository
     url: https://github.com/sharkdp/fd

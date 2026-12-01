@@ -10,7 +10,6 @@ description: "Run `tput colors` with `TERM=xterm-256color` to check the palette,
 last_verified_with: "ncurses 6.6."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: tput(1)
     url: https://man7.org/linux/man-pages/man1/tput.1.html

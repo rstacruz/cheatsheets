@@ -10,7 +10,6 @@ description: "Use `join c in cities on p.Item2 equals c.Item1` to match rows by 
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-26
-tier: t3
 links:
   - title: Join operations
     url: https://learn.microsoft.com/en-us/dotnet/csharp/linq/standard-query-operators/join-operations

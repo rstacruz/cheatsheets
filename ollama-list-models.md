@@ -10,7 +10,6 @@ description: "Run `ollama list` to show downloaded models, `ollama ps` for loade
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30
 updated: 2026-11-30
-tier: t3
 links:
   - title: CLI reference
     url: https://docs.ollama.com/cli.md

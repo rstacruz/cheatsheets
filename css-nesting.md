@@ -10,7 +10,6 @@ description: "Use a nested `.title` rule inside `.card` to style descendants as 
 last_verified_with: "CSS Nesting Module Level 1."
 created_at: 2026-11-24
 updated: 2026-11-28
-tier: t3
 links:
   - title: MDN CSS nesting
     url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Nesting/Using

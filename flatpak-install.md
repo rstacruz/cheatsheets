@@ -10,7 +10,6 @@ description: "Run `flatpak install flathub org.gimp.GIMP` to install an app by I
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Flatpak 1.18.4."
-tier: t3
 links:
   - title: flatpak install
     url: https://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-install

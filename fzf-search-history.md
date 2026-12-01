@@ -10,7 +10,6 @@ description: "Run `history | fzf` to filter past commands as you type and print 
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: Key bindings for command line
     url: https://github.com/junegunn/fzf#key-bindings-for-command-line

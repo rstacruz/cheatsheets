@@ -7,7 +7,6 @@ category: JavaScript
 layout: snippet
 parent: /js-array
 description: "Run `nested.flat()` to flatten one nesting level into a new array; pass `Infinity` to flatten every level."
-tier: t3
 last_verified_with: "Node.js 26.13.1."
 created_at: 2026-11-28
 updated: 2026-11-28

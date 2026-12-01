@@ -10,7 +10,6 @@ description: "Add `FROM qwen3.5:0.8b` to a Modelfile, set `PARAMETER temperature
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30
 updated: 2026-11-30
-tier: t3
 links:
   - title: Modelfile reference
     url: https://docs.ollama.com/modelfile.md

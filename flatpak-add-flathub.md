@@ -10,7 +10,6 @@ description: "Run `flatpak remote-add --if-not-exists flathub` with the repo URL
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Flatpak 1.18.4."
-tier: t3
 links:
   - title: Flathub setup
     url: https://flathub.org/setup

@@ -10,7 +10,6 @@ description: "Create `public record Person(string Name, int Age);` to define a t
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28
-tier: t3
 links:
   - title: Records
     url: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record

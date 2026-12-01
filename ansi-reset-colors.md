@@ -10,7 +10,6 @@ description: "Use `printf 'colored\\033[0m plain\\n'` to clear every style and r
 last_verified_with: "ECMA-48 5th edition, Bash 5.3.0."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: ANSI escape code
     url: https://en.wikipedia.org/wiki/ANSI_escape_code

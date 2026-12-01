@@ -7,7 +7,6 @@ category: Databases
 layout: snippet
 parent: /sqlite
 description: "Use `ON CONFLICT(id) DO UPDATE` with `excluded.name` to insert a row or update it when the key exists."
-tier: t3
 last_verified_with: "SQLite 3.54.0."
 created_at: 2026-11-27
 updated: 2026-11-28

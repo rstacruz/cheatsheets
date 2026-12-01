@@ -10,7 +10,6 @@ description: "Run `CUDA_VISIBLE_DEVICES=0 ollama serve` to limit Ollama to one N
 last_verified_with: "Ollama 0.40.16."
 created_at: 2026-11-30
 updated: 2026-11-30
-tier: t3
 links:
   - title: Hardware support
     url: https://docs.ollama.com/gpu.md

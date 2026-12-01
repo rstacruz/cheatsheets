@@ -7,7 +7,6 @@ category: Package managers
 layout: snippet
 parent: /nix
 description: "Run `nix flake update` to move every flake input pin to a newer revision in `flake.lock`."
-tier: t3
 last_verified_with: "Nix 2.35.6."
 created_at: 2026-11-28
 updated: 2026-11-28

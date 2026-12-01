@@ -10,7 +10,6 @@ description: "Run `redis-cli SUBSCRIBE news` to listen for messages on a channel
 last_verified_with: "Redis 8.10.3."
 created_at: 2026-11-27
 updated: 2026-11-28
-tier: t3
 links:
   - title: Redis cheatsheet
     url: /redis

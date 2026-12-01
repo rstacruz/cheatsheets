@@ -20,10 +20,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for developer notes.
 
 ## Feeds
 
-- [`/rss.xml`](https://devhints.io/rss.xml) — new cheatsheets (primary)
-- [`/rss/new-sheets.xml`](https://devhints.io/rss/new-sheets.xml) — alias of `/rss.xml`
-- [`/rss/updated-sheets.xml`](https://devhints.io/rss/updated-sheets.xml) — updated cheatsheets
-- [`/rss/new-recipes.xml`](https://devhints.io/rss/new-recipes.xml) — new recipes
+- [`/rss.xml`](https://devhints.io/rss.xml): new cheatsheets (primary)
+- [`/rss/new-sheets.xml`](https://devhints.io/rss/new-sheets.xml): alias of `/rss.xml`
+- [`/rss/updated-sheets.xml`](https://devhints.io/rss/updated-sheets.xml): updated cheatsheets
+- [`/rss/new-recipes.xml`](https://devhints.io/rss/new-recipes.xml): new recipes
 
 <h2 align='center'>Similar projects</h1>
 

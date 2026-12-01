@@ -51,6 +51,19 @@ test('every logo resolves at build time', async () => {
   }
 })
 
+// A fixed px width/height leaves an inline mark short of its card slot
+it.each([
+  { set: 'icon-park-outline', name: 'layers' },
+  { set: 'simple-icons', name: 'zod' }
+] as const)('scales the %j mark to fill its slot', (logo) => {
+  const resolved = resolveLogo(logo)
+  expect(resolved?.kind).toBe('svg')
+  if (resolved?.kind !== 'svg') return
+
+  expect(resolved.attributes.width).toBe('100%')
+  expect(resolved.attributes.height).toBe('100%')
+})
+
 test('every file logo exists under public/', async () => {
   for (const page of await pagesWithLogos()) {
     const logo = page.frontmatter.logo!

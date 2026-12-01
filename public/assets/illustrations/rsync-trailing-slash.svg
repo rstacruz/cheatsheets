@@ -1,0 +1,45 @@
+<svg class="ill-rsync-slash" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-rsync-slash .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-rsync-slash .ill-folder { fill: var(--muted); stroke: var(--primary); }
+    .ill-rsync-slash .ill-ink { fill: var(--foreground); }
+    .ill-rsync-slash .ill-mute { fill: var(--muted-foreground); }
+    .ill-rsync-slash .ill-primary { fill: var(--primary); }
+    .ill-rsync-slash .ill-rule { stroke: var(--border); fill: none; }
+    .ill-rsync-slash .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-rsync-slash text { font-family: var(--font-body); font-size: 9px; }
+    .ill-rsync-slash .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- One source tree -->
+  <rect class="ill-frame" x="8" y="36" width="126" height="144" rx="8" />
+  <text class="ill-mute" x="20" y="56">source</text>
+  <text class="ill-ink mono" x="20" y="86" font-size="11">src/</text>
+  <path class="ill-rule" d="M26 94v36M26 104h8M26 126h8" stroke-width="1" />
+  <text class="ill-ink mono" x="38" y="108" font-size="10">a.txt</text>
+  <text class="ill-ink mono" x="38" y="130" font-size="10">nested/b.txt</text>
+
+  <!-- With the slash: contents land in dest -->
+  <path class="ill-accent" d="M134 56H220" stroke-width="1.5" />
+  <path class="ill-primary" d="m220 51 6 5-6 5z" />
+  <text class="ill-primary mono" x="180" y="48" text-anchor="middle" font-size="10">src/</text>
+
+  <rect class="ill-frame" x="226" y="24" width="186" height="64" rx="8" />
+  <text class="ill-mute mono" x="238" y="44" font-size="10">dest/</text>
+  <path class="ill-rule" d="M242 50v32M242 58h8M242 76h8" stroke-width="1" />
+  <text class="ill-ink mono" x="254" y="62" font-size="10">a.txt</text>
+  <text class="ill-ink mono" x="254" y="80" font-size="10">nested/b.txt</text>
+
+  <!-- Without the slash: src becomes a child of dest -->
+  <path class="ill-accent" d="M134 148H220" stroke-width="1.5" />
+  <path class="ill-primary" d="m220 143 6 5-6 5z" />
+  <text class="ill-primary mono" x="180" y="140" text-anchor="middle" font-size="10">src</text>
+
+  <rect class="ill-frame" x="226" y="104" width="186" height="88" rx="8" />
+  <text class="ill-mute mono" x="238" y="124" font-size="10">dest/</text>
+  <rect class="ill-folder" x="236" y="132" width="166" height="52" rx="6" />
+  <text class="ill-primary mono" x="246" y="146" font-size="10">src</text>
+  <path class="ill-rule" d="M250 150v28M250 158h8M250 174h8" stroke-width="1" />
+  <text class="ill-ink mono" x="262" y="160" font-size="10">a.txt</text>
+  <text class="ill-ink mono" x="262" y="178" font-size="10">nested/b.txt</text>
+</svg>

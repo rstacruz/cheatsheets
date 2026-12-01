@@ -7,7 +7,6 @@ category: Package managers
 layout: snippet
 parent: /mise
 description: 'Run `mise exec -- node -v` for one command with project tools; `mise x` is its alias, `mise run` runs tasks, and `mise shell node@20` needs activation.'
-tier: t1
 last_verified_with: 'mise 2026.10.17 APIs.'
 created_at: 2026-12-01
 updated: 2026-12-01

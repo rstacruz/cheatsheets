@@ -7,7 +7,6 @@ category: Package managers
 layout: snippet
 parent: /mise
 description: 'Use `eval "$(mise activate zsh --shims)"` for editors; `PATH="$HOME/.local/share/mise/shims:$PATH"` is the fallback; `mise reshim` rebuilds shims.'
-tier: t1
 last_verified_with: 'mise 2026.10.17 APIs.'
 created_at: 2026-12-01
 updated: 2026-12-01

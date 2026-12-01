@@ -24,7 +24,7 @@ links:
 <!-- {: .-snippet} -->
 
 ```python
-from flask import Blueprint
+from flask import abort, Blueprint
 
 api = Blueprint("api", __name__)
 
@@ -34,7 +34,7 @@ def users():
 
 app.register_blueprint(api, url_prefix="/api")
 ```
-<!-- {: data-highlight="url_prefix="} -->
+<!-- {: data-highlight="app.register_blueprint("} -->
 
 #### Output
 
@@ -69,6 +69,10 @@ def api_404(error):
     return jsonify(
         error="No such API route"
     ), 404
+
+@api.get("/users/<int:user_id>")
+def user(user_id):
+    abort(404)
 ```
 <!-- {: data-highlight="@api.errorhandler("} -->
 
@@ -78,4 +82,4 @@ def api_404(error):
 {"error":"No such API route"}
 ```
 
-**Scopes the handler.** It catches 404s raised inside this blueprint's views. See [Error handling](https://flask.palletsprojects.com/en/stable/errorhandling/).
+**Scopes the handler.** A 404 raised in a blueprint view produces this body. See [Error handling](https://flask.palletsprojects.com/en/stable/errorhandling/).

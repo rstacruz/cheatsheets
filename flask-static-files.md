@@ -60,7 +60,7 @@ static body
 <!-- {: .-snippet} -->
 
 ```python
-send_from_directory(
+return send_from_directory(
     "reports", "report.txt", as_attachment=True
 )
 ```

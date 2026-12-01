@@ -12,7 +12,7 @@ created_at: 2026-12-02
 updated: 2026-12-02
 links:
   - title: Request data
-    url: https://flask.palletsprojects.com/en/stable/request/
+    url: https://flask.palletsprojects.com/en/stable/quickstart/#accessing-request-data
   - title: Flask cheatsheet
     url: /flask
 ---
@@ -41,7 +41,7 @@ def hello():
 {"hello":"Ada"}
 ```
 
-**Parses quietly.** `silent=True` returns `None` for bad JSON, so `or {}` keeps `.get()` safe. See [Request data](https://flask.palletsprojects.com/en/stable/request/).
+**Parses quietly.** `silent=True` returns `None` for bad JSON, so `or {}` keeps `.get()` safe. See [Request data](https://flask.palletsprojects.com/en/stable/quickstart/#accessing-request-data).
 
 ### Reject a wrong type
 <!-- {: .-snippet} -->
@@ -54,7 +54,7 @@ if not request.is_json:
 ```
 <!-- {: data-highlight="abort(415)"} -->
 
-**Checks the media type.** Strict `get_json()` raises 400 for invalid JSON; check `is_json` first. See [Request data](https://flask.palletsprojects.com/en/stable/request/).
+**Checks the media type.** Strict `get_json()` raises 400 for invalid JSON; check `is_json` first. See [Request data](https://flask.palletsprojects.com/en/stable/quickstart/#accessing-request-data).
 
 ### Return JSON
 <!-- {: .-snippet} -->
@@ -66,4 +66,4 @@ return jsonify(data), 201
 ```
 <!-- {: data-highlight="jsonify("} -->
 
-**Sets JSON headers.** `jsonify()` serializes the value and marks the response as JSON. See [Making responses](https://flask.palletsprojects.com/en/stable/response/).
+**Sets JSON headers.** `jsonify()` serializes the value and marks the response as JSON. See [Making responses](https://flask.palletsprojects.com/en/stable/quickstart/#about-responses).

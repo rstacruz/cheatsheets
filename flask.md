@@ -12,7 +12,7 @@ fragments:
   - "Flask(__name__)"
   - "flask --app app"
   - "@app.get("
-  - "@app.post("
+  - "@app.route("
   - "<int:user_id>"
   - "url_for("
   - "request.args"
@@ -23,11 +23,11 @@ fragments:
   - "Blueprint("
   - "url_prefix="
   - "render_template("
-  - "abort(404)"
+  - "abort(403)"
   - "@app.errorhand"
   - "test_client("
   - "db.session.add"
-  - "gunicorn app:app"
+  - "--workers 4"
 keywords: [Flask, Python, WSGI, Jinja, Blueprint, jsonify, Flask-SQLAlchemy, REST API]
 intro: |
   Flask is a lightweight Python web framework for building routes, templates, and JSON APIs.
@@ -79,6 +79,8 @@ See: [Command line interface](https://flask.palletsprojects.com/en/stable/cli/)
 ### App factory
 
 ```python
+import os
+
 def create_app():
     app = Flask(__name__)
     app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
@@ -117,7 +119,7 @@ def health(): ...
 
 `route()` accepts a methods list; `get()` and `post()` are shortcuts for common verbs.
 
-See: [Routing](https://flask.palletsprojects.com/en/stable/routing/)
+See: [Routing](https://flask.palletsprojects.com/en/stable/quickstart/#routing)
 
 ### Variable rules
 
@@ -130,7 +132,7 @@ def get_user(user_id):
 
 Converters include `string`, `int`, `float`, `uuid`, and `path`; a failed match returns 404.
 
-See: [Variable rules](https://flask.palletsprojects.com/en/stable/routing/#variable-rules)
+See: [Variable rules](https://flask.palletsprojects.com/en/stable/quickstart/#variable-rules)
 
 ### HTTP methods
 
@@ -144,7 +146,7 @@ def posts(): ...
 
 One view can handle several verbs; branch on `request.method` to tell them apart.
 
-See: [HTTP methods](https://flask.palletsprojects.com/en/stable/routing/#http-methods)
+See: [HTTP methods](https://flask.palletsprojects.com/en/stable/quickstart/#http-methods)
 
 ### URL building
 
@@ -161,7 +163,7 @@ url_for("search", q="flask", page=2)
 
 Unmatched variables become query parameters; `_external=True` builds absolute URLs.
 
-See: [URL building](https://flask.palletsprojects.com/en/stable/routing/#url-building)
+See: [URL building](https://flask.palletsprojects.com/en/stable/quickstart/#url-building)
 
 ### Static files
 
@@ -195,7 +197,7 @@ name = data.get("name", "guest")
 
 `silent=True` returns `None` for invalid JSON or the wrong content type.
 
-See: [Request data](https://flask.palletsprojects.com/en/stable/request/)
+See: [Request data](https://flask.palletsprojects.com/en/stable/quickstart/#accessing-request-data)
 
 ### Query string
 
@@ -263,7 +265,7 @@ return jsonify({"id": 7}), 201
 
 `jsonify()` sets the JSON content type; a tuple supplies the status code.
 
-See: [Response](https://flask.palletsprojects.com/en/stable/response/)
+See: [Response](https://flask.palletsprojects.com/en/stable/quickstart/#about-responses)
 
 ### Status codes
 
@@ -273,7 +275,7 @@ from flask import make_response
 response = make_response("created", 201)
 response.status_code = 202
 ```
-<!-- {: data-highlight="make_response("} -->
+<!-- {: data-highlight="status_code"} -->
 
 Set codes in the return tuple or change them on a `Response` object.
 
@@ -310,7 +312,9 @@ See: [Response.set_cookie](https://flask.palletsprojects.com/en/stable/api/#flas
 ```python
 from flask import render_template
 
-return render_template("hello.html", name)
+return render_template(
+    "hello.html", name=name
+)
 ```
 <!-- {: data-highlight="render_template("} -->
 
@@ -348,7 +352,7 @@ url_for("api.users")
 
 Prefix endpoint names with the blueprint name when building URLs.
 
-See: [Blueprints](https://flask.palletsprojects.com/en/stable/blueprints/#nesting-blueprints)
+See: [Blueprints](https://flask.palletsprojects.com/en/stable/blueprints/#building-urls)
 
 ### Blueprint errors
 
@@ -486,11 +490,11 @@ db.session.commit()
 user = db.session.get(User, 1)
 users = db.session.query(User).all()
 ```
-<!-- {: data-highlight="db.session.get("} -->
+<!-- {: data-highlight="db.session.add; db.session.commit; db.session.get; db.session.query"} -->
 
 Prefer `db.session.get()` for primary keys and `db.get_or_404()` in views.
 
-See: [Querying records](https://flask-sqlalchemy.palletsprojects.com/en/stable/quickstart/#querying-records)
+See: [Querying records](https://flask-sqlalchemy.palletsprojects.com/en/stable/quickstart/#query-the-data)
 
 ### App context
 
@@ -535,7 +539,7 @@ def client():
 
 Set `TESTING` before creating the client so errors are propagated.
 
-See: [Keeping the request context](https://flask.palletsprojects.com/en/stable/testing/#keeping-the-request-context)
+See: [Testing](https://flask.palletsprojects.com/en/stable/testing/#tests-that-depend-on-an-active-context)
 
 ### Post JSON
 
@@ -568,7 +572,7 @@ See: [Deploying to production](https://flask.palletsprojects.com/en/stable/deplo
 app.config["SESSION_COOKIE_SECURE"] = True
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 ```
-<!-- {: data-highlight="SESSION_COOKIE_SECURE"} -->
+<!-- {: data-highlight="SESSION_COOKIE_SECURE; SESSION_COOKIE_HTTPONLY"} -->
 
 Serve over HTTPS and keep debug mode off in production.
 

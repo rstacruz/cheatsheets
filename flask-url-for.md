@@ -12,7 +12,7 @@ created_at: 2026-12-02
 updated: 2026-12-02
 links:
   - title: URL building
-    url: https://flask.palletsprojects.com/en/stable/routing/#url-building
+    url: https://flask.palletsprojects.com/en/stable/quickstart/#url-building
   - title: Flask cheatsheet
     url: /flask
 ---
@@ -36,7 +36,7 @@ url_for("profile", username="Ada")
 /profile/Ada
 ```
 
-**Reverses a route.** Pass the view's name and a value for each variable rule. See [URL building](https://flask.palletsprojects.com/en/stable/routing/#url-building).
+**Reverses a route.** Pass the view's name and a value for each variable rule. See [URL building](https://flask.palletsprojects.com/en/stable/quickstart/#url-building).
 
 ### Add query parameters
 <!-- {: .-snippet} -->
@@ -44,7 +44,7 @@ url_for("profile", username="Ada")
 ```python
 url_for("search", q="flask", page=2)
 ```
-<!-- {: data-highlight='q="flask"'} -->
+<!-- {: data-highlight='q="flask"; page=2'} -->
 
 #### Output
 
@@ -52,7 +52,7 @@ url_for("search", q="flask", page=2)
 /search?q=flask&page=2
 ```
 
-**Appends unknown keys.** Keywords not in the route become query parameters. See [URL building](https://flask.palletsprojects.com/en/stable/routing/#url-building).
+**Appends unknown keys.** Keywords not in the route become query parameters. See [URL building](https://flask.palletsprojects.com/en/stable/quickstart/#url-building).
 
 ### Build an absolute URL
 <!-- {: .-snippet} -->

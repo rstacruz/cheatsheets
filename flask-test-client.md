@@ -86,4 +86,4 @@ def client():
 ```
 <!-- {: data-highlight="@pytest.fixture"} -->
 
-**Keeps tests isolated.** Set `TESTING` before creating the client. See [Keeping the request context](https://flask.palletsprojects.com/en/stable/testing/#keeping-the-request-context).
+**Keeps context active.** `TESTING` propagates errors; the `with` block preserves the request context for assertions. See [Keeping the request context](https://flask.palletsprojects.com/en/stable/testing/#tests-that-depend-on-an-active-context).

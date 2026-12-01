@@ -94,11 +94,11 @@ See: [Package sources](https://pnpm.io/cli/add#supported-package-sources)
 pnpm run build
 pnpm build
 pnpm test
-pnpm run build -- --watch
+pnpm run build --watch
 ```
 <!-- {: data-highlight="pnpm run"} -->
 
-`pnpm build` is shorthand; arguments after `--` reach the script.
+`pnpm build` is shorthand; arguments after the script name reach the script.
 
 See: [pnpm run](https://pnpm.io/cli/run)
 

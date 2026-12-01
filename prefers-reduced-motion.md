@@ -43,7 +43,7 @@ links:
   }
 }
 ```
-<!-- {: data-highlight="animation-duration"} -->
+<!-- {: data-highlight="animation-duration; transition-duration"} -->
 
 **Skips most of the movement.** A near-zero duration reaches the final frame quickly. See [animation-duration](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-duration).
 

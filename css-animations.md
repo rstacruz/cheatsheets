@@ -122,8 +122,8 @@ See: [@keyframes](https://developer.mozilla.org/en-US/docs/Web/CSS/@keyframes)
 ### Percentage stops
 
 ```css
-@keyframes pulse {
-  50% { transform: scale(1.1); }
+@keyframes bounce {
+  50% { transform: translateY(-10px); }
 }
 ```
 <!-- {: data-highlight="50%"} -->
@@ -135,12 +135,12 @@ See: [@keyframes](https://developer.mozilla.org/en-US/docs/Web/CSS/@keyframes)
 ### Animation shorthand
 
 ```css
-animation: pulse 2s ease-in-out 100ms
-  infinite alternate both;
+animation: 2s ease-in-out 100ms
+  infinite alternate both pulse;
 ```
 <!-- {: data-highlight="animation:"} -->
 
-Order is name, duration, easing, delay, count, direction, fill mode.
+Values can appear in any order; the first time is the duration and the second is the delay. Put the keyframe name last so it cannot be read as another keyword.
 
 See: [animation](https://developer.mozilla.org/en-US/docs/Web/CSS/animation)
 
@@ -279,7 +279,7 @@ See: [transform](https://developer.mozilla.org/en-US/docs/Web/CSS/transform)
 
 ### Combine
 
-![Two rows of squares show that CSS transform functions apply right to left: rotate then translate lands right, while translate then rotate lands diagonally](/assets/illustrations/css-transform-order.svg "The rightmost function runs first, so order changes where the square lands.")
+![Two rows of squares show that translateX() rotate() lands right while rotate() translateX() lands diagonally](/assets/illustrations/css-transform-order.svg "The rightmost function runs first, so order changes where the square lands.")
 <!-- {: .-figure } -->
 
 ```css
@@ -288,7 +288,7 @@ transform: translateX(50px) rotate(45deg)
 ```
 <!-- {: data-highlight="transform:"} -->
 
-Order changes the result: rotating before translating moves on a different axis.
+Order changes the result: `translateX() rotate()` lands right, while `rotate() translateX()` lands diagonally.
 
 See: [transform](https://developer.mozilla.org/en-US/docs/Web/CSS/transform)
 
@@ -379,6 +379,6 @@ See: [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@
 ## Also see
 
 - [CSS cheatsheet](./css)
-- [CSS variables cheatsheet](./css-variables)
-- [CSS nesting cheatsheet](./css-nesting)
+- [CSS variables](./css-variables)
+- [CSS nesting](./css-nesting)
 <!-- {: .-also-see} -->

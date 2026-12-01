@@ -26,7 +26,7 @@ links:
 ```css
 animation: slide 1s ease 500ms both;
 ```
-<!-- {: data-highlight="animation:"} -->
+<!-- {: data-highlight="500ms"} -->
 
 **Waits before starting.** `both` holds the first frame during the delay. See [animation-delay](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-delay).
 
@@ -48,9 +48,9 @@ animation: slide 1s ease 500ms both;
 ```css
 @keyframes blink {
   0%, 80% { opacity: 1; }
-  90% { opacity: 0; }
+  90%, 100% { opacity: 0; }
 }
 ```
-<!-- {: data-highlight="90%"} -->
+<!-- {: data-highlight="90%, 100%"} -->
 
 **Holds inside each loop.** A delay waits once; build the pause into the keyframes to repeat it. See [@keyframes](https://developer.mozilla.org/en-US/docs/Web/CSS/@keyframes).

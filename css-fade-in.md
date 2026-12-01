@@ -20,7 +20,7 @@ links:
 ## Fade in
 <!-- {: .-snippets} -->
 
-### Opacity only
+### Simple fade
 <!-- {: .-snippet} -->
 
 ```css
@@ -48,8 +48,10 @@ links:
   }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.card { animation: rise 300ms ease-out; }
 ```
-<!-- {: data-highlight="translateY("} -->
+<!-- {: data-highlight="opacity; translateY("} -->
 
 **Combines motion with opacity.** Transform runs on the compositor, so the reveal stays smooth. See [translate()](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-function/translate).
 

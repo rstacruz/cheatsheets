@@ -37,6 +37,11 @@ links:
 <!-- {: .-snippet} -->
 
 ```css
+@keyframes reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .stepper {
   animation: reveal 1s steps(4, end);
 }
@@ -51,6 +56,6 @@ links:
 ```css
 transition-timing-function: ease-in-out;
 ```
-<!-- {: data-highlight="transition-timing-function"} -->
+<!-- {: data-highlight="ease-in-out"} -->
 
 **Names built-in curves.** `ease` is the default when no timing function is set. See [easing functions](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function).

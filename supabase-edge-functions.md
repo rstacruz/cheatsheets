@@ -29,6 +29,16 @@ supabase functions deploy hello-world
 
 **Publishes to the linked project.** The name matches a directory under `supabase/functions/`. See [functions deploy](https://supabase.com/docs/reference/cli/supabase-functions-deploy).
 
+### Test before deploying
+<!-- {: .-snippet} -->
+
+```sh
+supabase functions serve hello-world
+```
+<!-- {: data-highlight="functions serve"} -->
+
+**Runs the function locally.** The local stack supplies Supabase URLs and keys as environment variables. See [Edge Functions quickstart](https://supabase.com/docs/guides/functions/quickstart).
+
 ### Deploy without a prompt
 <!-- {: .-snippet} -->
 
@@ -59,12 +69,3 @@ supabase functions deploy --prune --yes
 
 **Deletes unmatched functions.** `--prune` removes remote functions that have no local source. See [functions deploy](https://supabase.com/docs/reference/cli/supabase-functions-deploy).
 
-### Test before deploying
-<!-- {: .-snippet} -->
-
-```sh
-supabase functions serve hello-world
-```
-<!-- {: data-highlight="functions serve"} -->
-
-**Runs the function locally.** The local stack supplies Supabase URLs and keys as environment variables. See [Edge Functions quickstart](https://supabase.com/docs/guides/functions/quickstart).

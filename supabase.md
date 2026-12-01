@@ -24,9 +24,9 @@ npm install supabase --save-dev
 ```
 <!-- {: data-highlight="npm install supabase"} -->
 
-Pin the version in `package.json` so the team shares one CLI. Update with `npm update supabase --save-dev`, or use the same package manager's upgrade command for Homebrew, Scoop, or Linux packages.
+Pin an exact CLI version in `package.json` so the team shares one CLI. Update with `npm update supabase --save-dev`, `brew upgrade supabase`, or `scoop update supabase`.
 
-See: [Install the CLI](https://supabase.com/docs/guides/local-development/cli/getting-started#install-the-supabase-cli)
+See: [Install the CLI](https://supabase.com/docs/guides/local-development/cli/getting-started#installing-the-supabase-cli)
 
 ### Initialize a project
 
@@ -48,7 +48,7 @@ supabase start
 
 Runs Postgres, Auth, Storage, Studio, and the API gateway in Docker. The first run pulls images; later runs reuse them.
 
-See: [Run a local Supabase project](https://supabase.com/docs/guides/local-development/cli/getting-started#run-a-local-supabase-project)
+See: [Run a local Supabase project](https://supabase.com/docs/guides/local-development/cli/getting-started#running-a-local-supabase-project)
 
 ### Show local credentials
 
@@ -70,9 +70,9 @@ supabase stop
 
 Stops the containers but keeps local data. Add `--no-backup` to delete the volumes and start from a clean database.
 
-See: [Stop local services](https://supabase.com/docs/guides/local-development/cli/getting-started#stop-local-services)
+See: [Stop local services](https://supabase.com/docs/guides/local-development/cli/getting-started#stopping-local-services)
 
-## Authentication
+## CLI access
 
 ### Sign in to the CLI
 
@@ -129,7 +129,7 @@ supabase db reset
 
 Rebuilds the local database from every migration, then runs the seed file. Use `supabase migration up` to apply only pending migrations.
 
-See: [Apply your migration](https://supabase.com/docs/guides/local-development/database-migrations#apply-your-migration)
+See: [Local database migrations](https://supabase.com/docs/guides/local-development/database-migrations)
 
 ### Preview a push
 
@@ -145,11 +145,11 @@ See: [Deploy database changes](https://supabase.com/docs/guides/local-developmen
 ### Push to a hosted project
 
 ```sh
-supabase db push --remote --yes
+supabase db push --remote
 ```
 <!-- {: data-highlight="--remote"} -->
 
-Migrations target the local stack by default in CLI v3. `--remote` chooses the linked project; `--yes` replaces the prompt in CI.
+Migrations target the local stack by default in CLI v3. `--remote` chooses the linked project; add `--yes` in CI, where the prompt is unavailable.
 
 See: [Migrating to CLI v3](https://supabase.com/docs/guides/local-development/cli/migrating-to-v3#database-commands-target-the-local-stack-by-default)
 
@@ -198,7 +198,7 @@ supabase functions new hello-world
 ```
 <!-- {: data-highlight="functions new"} -->
 
-Creates `supabase/functions/hello-world/index.ts`. Write a `Deno.serve` handler in that file before serving or deploying it.
+Creates `supabase/functions/hello-world/index.ts`. Edit the generated `withSupabase` handler there before serving or deploying it.
 
 See: [Edge Functions quickstart](https://supabase.com/docs/guides/functions/quickstart)
 
@@ -358,12 +358,9 @@ See: [Declare Supabase environment variables](https://supabase.com/docs/guides/g
 
 Supabase uses Postgres for its database; the SQL and `psql` reference covers queries directly against it.
 
-See: [PostgreSQL cheatsheet](./postgresql)
-
 ### Next.js
 
 - [Next.js cheatsheet](./nextjs)
 
 The Next.js quickstart uses cookie-based auth and a generated client; the framework sheet covers routing, caching, and server components.
 
-See: [Next.js cheatsheet](./nextjs)

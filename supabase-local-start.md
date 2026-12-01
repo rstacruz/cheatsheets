@@ -37,7 +37,7 @@ supabase start
 ```
 <!-- {: data-highlight="supabase start"} -->
 
-**Starts the full stack.** Docker runs Postgres, Auth, Storage, Studio, and the API gateway; the first start pulls images. See [run a local project](https://supabase.com/docs/guides/local-development/cli/getting-started#run-a-local-supabase-project).
+**Starts the full stack.** Docker runs Postgres, Auth, Storage, Studio, and the API gateway; the first start pulls images. See [run a local project](https://supabase.com/docs/guides/local-development/cli/getting-started#running-a-local-supabase-project).
 
 ### Show service URLs
 <!-- {: .-snippet} -->
@@ -57,4 +57,4 @@ supabase stop
 ```
 <!-- {: data-highlight="supabase stop"} -->
 
-**Keeps local data.** Add `--no-backup` to delete the volumes and start with an empty database. See [stop local services](https://supabase.com/docs/guides/local-development/cli/getting-started#stop-local-services).
+**Keeps local data.** Add `--no-backup` to delete the volumes and start with an empty database. See [stop local services](https://supabase.com/docs/guides/local-development/cli/getting-started#stopping-local-services).

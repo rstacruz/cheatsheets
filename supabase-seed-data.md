@@ -30,7 +30,7 @@ values ('Erlich Bachman');
 ```
 <!-- {: data-highlight="insert into"} -->
 
-**Runs after migrations.** Put repeatable fixture rows in this file so every reset restores the same data. See [add sample data](https://supabase.com/docs/guides/local-development/database-migrations#add-sample-data)
+**Runs after migrations.** Put repeatable fixture rows in this file so every reset restores the same data. See [add sample data](https://supabase.com/docs/guides/local-development/database-migrations#add-sample-data).
 
 ### Apply the seed
 <!-- {: .-snippet} -->

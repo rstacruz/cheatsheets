@@ -2,7 +2,7 @@
 title: How to push migrations to a hosted Supabase project
 link_title: Push Supabase migrations
 subtitle: Deploy migrations to a project
-description: "Run `supabase db push --remote --yes` to apply local migrations to a hosted project; preview first with a dry run."
+description: "Run `supabase db push --remote --yes` to apply local migrations to a hosted project; preview with `supabase db push --remote --dry-run`."
 layout: snippet
 parent: /supabase
 category: Databases
@@ -19,16 +19,6 @@ links:
 ## Pushing migrations
 <!-- {: .-snippets} -->
 
-### Preview the changes
-<!-- {: .-snippet} -->
-
-```sh
-supabase db push --dry-run
-```
-<!-- {: data-highlight="--dry-run"} -->
-
-**Lists pending migrations.** Nothing is applied, so this is safe before a hosted push. See [db push](https://supabase.com/docs/reference/cli/supabase-db-push).
-
 ### Push to the linked project
 <!-- {: .-snippet} -->
 
@@ -38,6 +28,16 @@ supabase db push --remote
 <!-- {: data-highlight="--remote"} -->
 
 **Targets the hosted database.** A bare push targets the local stack in CLI v3; `--remote` changes the target. See [migrating to v3](https://supabase.com/docs/guides/local-development/cli/migrating-to-v3#database-commands-target-the-local-stack-by-default).
+
+### Preview the changes
+<!-- {: .-snippet} -->
+
+```sh
+supabase db push --remote --dry-run
+```
+<!-- {: data-highlight="--dry-run"} -->
+
+**Lists pending migrations.** Nothing is applied, so this is safe before a hosted push. See [db push](https://supabase.com/docs/reference/cli/supabase-db-push).
 
 ### Push without a prompt
 <!-- {: .-snippet} -->

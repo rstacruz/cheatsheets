@@ -18,6 +18,19 @@ CLI flags and slash commands get a plain table. `.-shortcuts` is for keypress co
 | `--bare`               | Skip hooks, plugins, and memory  |
 ````
 
+### tables/flag-reference
+
+🤖 Check: `tables/flag-reference`.
+
+A fenced block that lists flags one per line, usually with `#` comments, is reference material. Put each flag in the first column of a table and its description beside it.
+
+````md
+| Flag | Description |
+| --- | --- |
+| `-z, --compress` | Compress file data |
+| `-n, --dry-run` | Show what would transfer |
+````
+
 ### tables/command-first
 
 🤖 Check: `tables/command-first`.

@@ -23,7 +23,7 @@ links:
 ### Loop over records
 <!-- {: .-snippet} -->
 
-```blade
+```html
 @foreach ($posts as $post)
     <li>{{ $post->title }}</li>
 @endforeach
@@ -35,7 +35,7 @@ links:
 ### Check a condition
 <!-- {: .-snippet} -->
 
-```blade
+```html
 @if ($posts->isNotEmpty())
     <p>Posts found</p>
 @else
@@ -49,7 +49,7 @@ links:
 ### Check authentication
 <!-- {: .-snippet} -->
 
-```blade
+```html
 @auth
     <a href="/dashboard">Dashboard</a>
 @endauth
@@ -61,7 +61,7 @@ links:
 ### Show validation errors
 <!-- {: .-snippet} -->
 
-```blade
+```html
 @error('title')
     <p>{{ $message }}</p>
 @enderror

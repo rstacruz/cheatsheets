@@ -398,7 +398,7 @@ See: [Rolling back migrations](https://laravel.com/docs/12.x/migrations#rolling-
 
 ### Echo data
 
-```blade
+```html
 <h1>{{ $name }}</h1>
 <div>{!! $body !!}</div>
 ```
@@ -410,7 +410,7 @@ See: [Displaying data](https://laravel.com/docs/12.x/blade#displaying-data)
 
 ### Conditions and loops
 
-```blade
+```html
 @if ($posts->isNotEmpty())
     @foreach ($posts as $post)
         <li>{{ $post->title }}</li>
@@ -427,7 +427,7 @@ See: [If statements](https://laravel.com/docs/12.x/blade#if-statements)
 
 #### resources/views/layouts/app.blade.php
 
-```blade
+```html
 <body>
     @yield('content')
 </body>
@@ -436,7 +436,7 @@ See: [If statements](https://laravel.com/docs/12.x/blade#if-statements)
 
 #### resources/views/posts/index.blade.php
 
-```blade
+```html
 @extends('layouts.app')
 
 @section('content')
@@ -453,14 +453,14 @@ See: [Template inheritance](https://laravel.com/docs/12.x/blade#layouts-using-te
 
 #### resources/views/components/alert.blade.php
 
-```blade
+```html
 <div {{ $attributes }}>{{ $slot }}</div>
 ```
 <!-- {: data-highlight="{{ $attributes }}"} -->
 
 #### Usage
 
-```blade
+```html
 <x-alert class="p-4">Saved!</x-alert>
 ```
 <!-- {: data-highlight="<x-alert"} -->
@@ -471,7 +471,7 @@ See: [Components](https://laravel.com/docs/12.x/blade#components)
 
 ### Forms
 
-```blade
+```html
 <form method="POST" action="/posts">
     @csrf
     @method('PUT')

@@ -29,7 +29,7 @@ n8n import:workflow \
 ```
 <!-- {: data-highlight="--input=workflow.json"} -->
 
-**Loads one workflow.** The JSON must come from `export:workflow`; matching IDs overwrite existing workflows. See [CLI commands](https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line).
+**Loads one workflow.** Use an n8n workflow JSON export; matching IDs overwrite existing workflows. See [CLI commands](https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line).
 
 ### Import a backup directory
 <!-- {: .-snippet} -->

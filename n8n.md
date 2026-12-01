@@ -83,7 +83,7 @@ See: [Use the command line](https://docs.n8n.io/deploy/host-n8n/configure-n8n/us
 ```bash
 n8n list:workflow --active=true --onlyId
 ```
-<!-- {: data-highlight="--onlyId"} -->
+<!-- {: data-highlight="n8n list:workflow"} -->
 
 Prints IDs only; `--active=false` filters unpublished workflows. Default output is `id|name`. There is no `list:credential` command.
 
@@ -109,7 +109,7 @@ See: [Use the command line](https://docs.n8n.io/deploy/host-n8n/configure-n8n/us
 n8n export:workflow --id=5 \
   --output=file.json
 ```
-<!-- {: data-highlight="--output=file.json"} -->
+<!-- {: data-highlight="n8n export:workflow"} -->
 
 Writes one workflow as JSON. Use `--published` for the live version or `--version=<ID>` for a historical version.
 
@@ -133,7 +133,7 @@ See: [Back up and restore](https://docs.n8n.io/deploy/host-n8n/keep-n8n-running/
 n8n import:workflow --separate \
   --input=backups/latest/
 ```
-<!-- {: data-highlight="--separate"} -->
+<!-- {: data-highlight="n8n import:workflow"} -->
 
 `--separate` reads every `*.json` in the directory. Imports are unpublished by default; matching IDs overwrite existing workflows.
 
@@ -241,7 +241,7 @@ See: [Install with Docker](https://docs.n8n.io/deploy/host-n8n/install-options/i
 ```bash
 docker compose -f ./n8n/compose.yml up -d
 ```
-<!-- {: data-highlight="compose.yml"} -->
+<!-- {: data-highlight="docker compose"} -->
 
 `docker compose ps` shows service health and `curl -sf http://localhost:5678/healthz` checks readiness.
 
@@ -294,12 +294,12 @@ See: [Deployment variables](https://docs.n8n.io/deploy/host-n8n/configure-n8n/ba
 ### Set an encryption key
 
 ```bash
-N8N_ENCRYPTION_KEY=\
+export N8N_ENCRYPTION_KEY=\
   $(openssl rand -hex 32)
 ```
 <!-- {: data-highlight="N8N_ENCRYPTION_KEY"} -->
 
-n8n generates a random key on first launch. Set the same key on every instance and keep it across restores.
+n8n generates a random key on first launch. Export it for this shell, or paste the hex into `.env` as `N8N_ENCRYPTION_KEY=<hex>`; keep the key across restores.
 
 See: [Deployment variables](https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment)
 

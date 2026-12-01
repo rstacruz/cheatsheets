@@ -30,7 +30,7 @@ curl -fsSL https://get.n8n.io | sh
 ```
 <!-- {: data-highlight="get.n8n.io"} -->
 
-**Creates the project.** It writes `./n8n/compose.yml` and `.env` with generated secrets, then starts the services. See [one-line setup](https://docs.n8n.io/deploy/host-n8n/install-options/one-line-setup).
+**Creates the project.** It writes `./n8n/compose.yml` and `./n8n/.env` with generated secrets, then starts the services. See [one-line setup](https://docs.n8n.io/deploy/host-n8n/install-options/one-line-setup).
 
 ### Start and stop
 <!-- {: .-snippet} -->
@@ -39,12 +39,13 @@ curl -fsSL https://get.n8n.io | sh
 # start in the background
 docker compose -f ./n8n/compose.yml up -d
 ```
+<!-- {: data-highlight="up -d"} -->
 
 ```bash
 # stop the stack
 docker compose -f ./n8n/compose.yml down
 ```
-<!-- {: data-highlight="compose.yml"} -->
+<!-- {: data-highlight="down"} -->
 
 **Controls the stack.** `docker compose ps` shows service health. See [Docker Compose install](https://docs.n8n.io/deploy/host-n8n/install-options/install-using-docker-compose).
 

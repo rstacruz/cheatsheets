@@ -40,7 +40,7 @@ n8n unpublish:workflow --id=5
 ```
 <!-- {: data-highlight="unpublish:workflow"} -->
 
-**Takes one offline.** Use `--all` to unpublish every workflow. See [CLI commands](https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line).
+**Takes one offline.** Use `--all` to unpublish every workflow; `update:workflow` is deprecated since n8n 2.0. See [CLI commands](https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line).
 
 ### Find workflow IDs
 <!-- {: .-snippet} -->
@@ -50,4 +50,4 @@ n8n list:workflow --active=true --onlyId
 ```
 <!-- {: data-highlight="--onlyId"} -->
 
-**Prints IDs only.** `update:workflow` is deprecated since n8n 2.0. See [breaking changes](https://docs.n8n.io/changelog/v20-breaking-changes).
+**Prints IDs only.** Pair them with `publish:workflow` or `unpublish:workflow`. See [CLI commands](https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line).

@@ -1,9 +1,27 @@
 import { createHash } from 'node:crypto'
+import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from '@playwright/test'
 
 const PORT_BASE = 10000
 const PORT_RANGE = 10000
+
+// NixOS can't run Playwright's bundled Chromium: it expects FHS library paths
+// the Nix store doesn't expose. Use the system Chromium there, unless the
+// caller points at another build explicitly.
+const NIXOS_CHROMIUM_PATHS = [
+  '/run/current-system/sw/bin/chromium',
+  '/run/current-system/sw/bin/chromium-browser'
+]
+
+function chromiumExecutable() {
+  if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH) {
+    return process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+  }
+  if (existsSync('/run/current-system')) {
+    return NIXOS_CHROMIUM_PATHS.find((path) => existsSync(path))
+  }
+}
 
 function worktreePort(projectDir: string): number {
   const digest = createHash('sha256').update(projectDir).digest('hex')
@@ -15,6 +33,7 @@ const projectDir = fileURLToPath(new URL('.', import.meta.url))
 const port = process.env.PORT ?? worktreePort(projectDir)
 
 const isCI = Boolean(process.env.CI)
+const chromiumPath = chromiumExecutable()
 
 export default defineConfig({
   testMatch: /.*\.e2e\.[^.]*/,
@@ -33,14 +52,6 @@ export default defineConfig({
   },
   use: {
     baseURL: `http://localhost:${port}/`,
-    // NixOS: point at the system Chromium, since Playwright's build needs
-    // libraries the Nix store doesn't expose.
-    ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
-      ? {
-          launchOptions: {
-            executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
-          }
-        }
-      : {})
+    ...(chromiumPath ? { launchOptions: { executablePath: chromiumPath } } : {})
   }
 })

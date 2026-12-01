@@ -58,4 +58,4 @@ php artisan migrate:status
 ```
 <!-- {: data-highlight="migrate:status"} -->
 
-**Lists pending migrations.** Use it before a deploy to see what will run. See [Running migrations](https://laravel.com/docs/12.x/migrations#running-migrations).
+**Lists all migrations.** Shows applied and pending status; check before a deploy. See [Running migrations](https://laravel.com/docs/12.x/migrations#running-migrations).

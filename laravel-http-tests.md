@@ -60,4 +60,4 @@ $this->actingAs($user)
 ```
 <!-- {: data-highlight="actingAs("} -->
 
-**Signs in a user.** `actingAs()` sets the guard for the request. See [Authenticating](https://laravel.com/docs/12.x/http-tests#session-authentication).
+**Signs in a user.** `actingAs()` sets the guard for the request. See [Authenticating](https://laravel.com/docs/12.x/http-tests#session-and-authentication).

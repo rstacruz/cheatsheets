@@ -50,7 +50,7 @@ Post::with('comments')->get();
 ```
 <!-- {: data-highlight="with("} -->
 
-**Prevents N+1 queries.** Related rows are loaded in the first query. See [Eager loading](https://laravel.com/docs/12.x/eloquent-relationships#eager-loading).
+**Prevents N+1 queries.** Related rows are loaded up front. See [Eager loading](https://laravel.com/docs/12.x/eloquent-relationships#eager-loading).
 
 ### Count matching rows
 <!-- {: .-snippet} -->

@@ -1,7 +1,7 @@
 ---
 title: Laravel
 subtitle: PHP web application framework
-logo: { src: /assets/logos/laravel.svg }
+logo: { src: /assets/logos/laravel.svg, mono: true }
 category: C-like
 created_at: 2026-12-01
 updated: 2026-12-01
@@ -17,8 +17,8 @@ fragments:
   - "@foreach"
   - "@csrf"
   - "findOrFail("
-  - "->where("
-  - "->with("
+  - "where("
+  - "with("
   - "Schema::create("
   - "$table->id()"
   - "make:migration"
@@ -137,7 +137,7 @@ Route::get('/posts', fn () => 'list')
 #### Generate
 
 ```php
-route('posts.index') // "/posts"
+route('posts.index')
 ```
 <!-- {: data-highlight="route("} -->
 
@@ -677,7 +677,6 @@ Exhausted jobs land in `failed_jobs` until retried.
 See: [Dealing with failed jobs](https://laravel.com/docs/12.x/queues#dealing-with-failed-jobs)
 
 ## Testing
-<!-- {: .-three-column} -->
 
 ### Run tests
 
@@ -706,7 +705,9 @@ See: [HTTP tests](https://laravel.com/docs/12.x/http-tests#available-assertions)
 ### Database state
 
 ```php
-use RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+pest()->use(RefreshDatabase::class);
 
 test('a post is stored', function () {
     Post::create(['title' => 'Hello']);
@@ -733,12 +734,12 @@ $this->actingAs($user)
 
 `actingAs()` authenticates a user for the request.
 
-See: [Authenticating](https://laravel.com/docs/12.x/http-tests#session-authentication)
+See: [Authenticating](https://laravel.com/docs/12.x/http-tests#session-and-authentication)
 
 ## Also see
 
-- [PHP cheatsheet](./php)
+[PHP cheatsheet](./php)
 <!-- {: .-crosslink} -->
 
-- [SQL cheatsheet](./sql)
+[SQL cheatsheet](./sql)
 <!-- {: .-crosslink} -->

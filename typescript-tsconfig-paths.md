@@ -1,0 +1,92 @@
+---
+title: How to set path aliases in tsconfig
+link_title: TypeScript path aliases
+subtitle: Shorter import specifiers
+logo: { set: icon-park-outline, name: tree }
+category: Build tools
+layout: snippet
+parent: /typescript
+description: 'Set `"paths": { "@/*": ["./src/*"] }` in tsconfig; TypeScript 7 removed `baseUrl` and requires targets to start with `./`.'
+last_verified_with: "TypeScript 7.0.2."
+created_at: 2026-12-01
+updated: 2026-12-01
+links:
+  - title: tsconfig paths
+    url: https://www.typescriptlang.org/tsconfig#paths
+  - title: TypeScript cheatsheet
+    url: /typescript
+---
+
+## Path aliases
+<!-- {: .-snippets} -->
+
+### Set the alias
+<!-- {: .-snippet} -->
+
+```json
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+```
+<!-- {: data-highlight='"@/*": ["./src/*"]'} -->
+
+**Maps the alias.** TypeScript 7 removed `baseUrl`; each target path now starts with `./`. See [paths](https://www.typescriptlang.org/tsconfig#paths).
+
+### Import through the alias
+<!-- {: .-snippet} -->
+
+```ts
+import { db } from '@/db'
+
+console.log(db)
+```
+<!-- {: data-highlight="@/db"} -->
+
+#### Resolution trace
+
+```bash
+tsc -p . --listFiles \
+  | grep 'src/db.ts'
+```
+
+#### Output
+
+```text
+/tmp/p/src/db.ts
+```
+
+**Resolves at type check time.** `paths` changes module lookup but leaves the emitted specifier untouched. See [Modules](https://www.typescriptlang.org/docs/handbook/2/modules.html).
+
+### Mirror the alias for Node
+<!-- {: .-snippet} -->
+
+#### package.json
+
+```json
+{
+  "imports": {
+    "#db": "./src/db.ts"
+  }
+}
+```
+
+#### main.ts
+
+```ts
+import { db } from '#db'
+
+console.log(db)
+```
+<!-- {: data-highlight="#db"} -->
+
+#### Output
+
+```text
+ready
+```
+
+**Fixes runtime resolution.** `paths` never rewrites imports; Node uses the `imports` map with a `#` name. See [Node imports](https://nodejs.org/api/packages.html#imports).

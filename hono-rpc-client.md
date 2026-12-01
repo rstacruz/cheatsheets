@@ -24,13 +24,22 @@ links:
 <!-- {: .-snippet} -->
 
 ```ts
-const route = app.post('/posts',
-  zValidator('json',
-    z.object({ body: z.string() })),
-  (c) => c.json({ ok: true }, 201)
-)
+const routes = app
+  .post('/posts',
+    zValidator('json',
+      z.object({ body: z.string() })),
+    (c) => c.json({ ok: true }, 201)
+  )
+  .get('/posts/:id',
+    zValidator('query',
+      z.object({ full: z.string() })),
+    (c) => c.json({
+      id: c.req.param('id'),
+      full: c.req.valid('query').full,
+    })
+  )
 
-export type AppType = typeof route
+export type AppType = typeof routes
 ```
 <!-- {: data-highlight="export type AppType"} -->
 

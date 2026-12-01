@@ -45,7 +45,7 @@ const res = await app.request('/posts', {
   },
 })
 ```
-<!-- {: data-highlight="app.request('/posts', {"} -->
+<!-- {: data-highlight="'Content-Type': 'application/json'"} -->
 
 **Sets the content type.** A `json` validator sees `{}` without this header. See [Testing](https://hono.dev/docs/guides/testing#request-and-response).
 

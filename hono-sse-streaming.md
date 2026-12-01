@@ -52,15 +52,17 @@ id: 1
 <!-- {: .-snippet} -->
 
 ```ts
-streamSSE(c, async (stream) => {
-  let id = 0
-  while (!stream.aborted) {
-    await stream.writeSSE({
-      data: `Tick ${id++}`,
-    })
-    await stream.sleep(1000)
-  }
-})
+app.get('/events', (c) =>
+  streamSSE(c, async (stream) => {
+    let id = 0
+    while (!stream.aborted) {
+      await stream.writeSSE({
+        data: `Tick ${id++}`,
+      })
+      await stream.sleep(1000)
+    }
+  })
+)
 ```
 <!-- {: data-highlight="stream.sleep(1000)"} -->
 
@@ -70,12 +72,14 @@ streamSSE(c, async (stream) => {
 <!-- {: .-snippet} -->
 
 ```ts
-streamSSE(c, async (stream) => {
-  stream.onAbort(() => {
-    console.log('client left')
+app.get('/events', (c) =>
+  streamSSE(c, async (stream) => {
+    stream.onAbort(() => {
+      console.log('client left')
+    })
+    await stream.writeSSE({ data: 'hello' })
   })
-  await stream.writeSSE({ data: 'hello' })
-})
+)
 ```
 <!-- {: data-highlight="onAbort("} -->
 

@@ -65,11 +65,25 @@ app.use('/api/*', cors({
 ### Check a preflight
 <!-- {: .-snippet} -->
 
+#### Configuration
+
+```ts
+app.use('/api/*', cors({
+  origin: 'https://example.com',
+  allowMethods: ['GET', 'POST'],
+  credentials: true,
+}))
+```
+<!-- {: data-highlight="allowMethods: ['GET', 'POST']"} -->
+
+#### Output
+
 ```text
 204
-access-control-allow-origin: https://example.com
-access-control-allow-methods: GET,POST
 access-control-allow-credentials: true
+access-control-allow-methods: GET,POST
+access-control-allow-origin: https://example.com
+vary: Origin
 ```
 <!-- {: data-highlight="204"} -->
 

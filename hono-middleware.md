@@ -55,22 +55,47 @@ app.use('/admin/*', async (c, next) => {
 ```ts
 import { createMiddleware } from 'hono/factory'
 
-const auth = createMiddleware<{
-  Variables: { user: string }
-}>(async (c, next) => {
-  c.set('user', c.req.header('x-user') ?? 'anon')
-  await next()
-})
+type Env = { Variables: { user: string } }
+
+const auth = createMiddleware<Env>(
+  async (c, next) => {
+    c.set(
+      'user',
+      c.req.header('x-user') ?? 'anon'
+    )
+    await next()
+  }
+)
+
+const app = new Hono<Env>()
 
 app.use(auth)
 app.get('/me', (c) => c.text(c.var.user))
 ```
-<!-- {: data-highlight="createMiddleware<{"} -->
+<!-- {: data-highlight="createMiddleware<Env>"} -->
 
 **Types `c.var`.** Downstream handlers read the values set by the middleware. See [Factory](https://hono.dev/docs/helpers/factory#createmiddleware).
 
 ### Check the order
 <!-- {: .-snippet} -->
+
+#### Trace
+
+```ts
+app.use(async (c, next) => {
+  console.log('one>')
+  await next()
+  console.log('<one')
+})
+
+app.get('/', (c) => {
+  console.log('handler')
+  return c.text('ok')
+})
+```
+<!-- {: data-highlight="console.log('handler')"} -->
+
+#### Output
 
 ```text
 one> two> handler <two <one

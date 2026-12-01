@@ -72,7 +72,7 @@ npm run dev
 
 The starter asks which runtime to target.
 
-See: [Getting started](https://hono.dev/docs/getting-started)
+See: [Getting started](https://hono.dev/docs/getting-started/nodejs)
 
 ### Runtime entry points
 
@@ -123,7 +123,6 @@ app.delete('/users/:id', (c) =>
 
 app.all('/ping', (c) => c.text('pong'))
 ```
-<!-- {: data-highlight="app.get("} -->
 
 `all()` handles every method; `on()` takes a method list.
 
@@ -167,7 +166,7 @@ app.get('/api/animal/:type?', (c) =>
 app.get('/static/*', (c) =>
   c.text(c.req.path))
 ```
-<!-- {: data-highlight=":type?"} -->
+<!-- {: data-highlight=":type?; '/static/*'"} -->
 
 The optional parameter matches with or without a segment.
 
@@ -217,7 +216,7 @@ app.get('/hi', (c) => c.text('Hello'))
 app.get('/page', (c) =>
   c.html('<h1>Hi</h1>'))
 ```
-<!-- {: data-highlight="c.json("} -->
+<!-- {: data-highlight="c.json(; c.text(; c.html("} -->
 
 Each helper sets the matching `Content-Type`.
 
@@ -231,7 +230,7 @@ app.post('/posts', (c) => {
   return c.json({ created: true }, 201)
 })
 ```
-<!-- {: data-highlight="c.header("} -->
+<!-- {: data-highlight="c.header(; 201"} -->
 
 The default status is `200`; `c.body()` returns a raw response body.
 
@@ -336,6 +335,10 @@ const auth = createMiddleware<{
   c.set('user', c.req.header('x-user') ?? 'anon')
   await next()
 })
+
+const app = new Hono<{
+  Variables: { user: string }
+}>()
 
 app.use(auth)
 app.get('/me', (c) => c.text(c.var.user))
@@ -452,6 +455,7 @@ throw new HTTPException(401, {
   }),
 })
 ```
+<!-- {: data-highlight="res: new Response("} -->
 
 Use `res` when the error needs headers or a non-text body.
 
@@ -503,6 +507,7 @@ if (res.status === 201) {
   const data = await res.json() // { ok: true }
 }
 ```
+<!-- {: data-highlight="res.status === 201"} -->
 
 Literal status codes in `c.json()` become response variants on the client. `c.notFound()` does not.
 
@@ -606,8 +611,9 @@ See: [Cookie helper](https://hono.dev/docs/helpers/cookie)
 ### Static files
 
 ```ts
-import { serveStatic } from \
-  '@hono/node-server/serve-static'
+import {
+  serveStatic,
+} from '@hono/node-server/serve-static'
 
 app.use('/static/*',
   serveStatic({ root: './' }))

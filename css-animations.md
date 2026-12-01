@@ -140,7 +140,7 @@ animation: 2s ease-in-out 100ms
 ```
 <!-- {: data-highlight="animation:"} -->
 
-Values can appear in any order; the first time is the duration and the second is the delay. Put the keyframe name last so it cannot be read as another keyword.
+Values can appear in any order; the first `<time>` value is the duration and the second is the delay. Put the keyframe name last so it cannot be read as another keyword.
 
 See: [animation](https://developer.mozilla.org/en-US/docs/Web/CSS/animation)
 
@@ -149,9 +149,9 @@ See: [animation](https://developer.mozilla.org/en-US/docs/Web/CSS/animation)
 | Property                     | Value                         |
 | ---------------------------- | ----------------------------- |
 | `animation-name`             | Keyframe name                 |
-| `animation-duration`         | Time                          |
+| `animation-duration`          | Time to run                   |
 | `animation-timing-function`  | Easing                        |
-| `animation-delay`            | Time                          |
+| `animation-delay`             | Time to wait                  |
 | ---                          | ---                           |
 | `animation-iteration-count`  | Number or `infinite`          |
 | `animation-direction`        | `normal`, `alternate`         |
@@ -231,6 +231,10 @@ See: [scale()](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-functi
   25% { transform: translateX(-4px); }
   75% { transform: translateX(4px); }
 }
+
+.error {
+  animation: shake 300ms ease;
+}
 ```
 <!-- {: data-highlight="shake"} -->
 
@@ -244,6 +248,10 @@ See: [translate()](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-fu
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+.card {
+  animation: fade-in 300ms ease;
 }
 ```
 <!-- {: data-highlight="fade-in"} -->
@@ -277,7 +285,7 @@ Functions apply from right to left.
 
 See: [transform](https://developer.mozilla.org/en-US/docs/Web/CSS/transform)
 
-### Combine
+### Transform order
 
 ![Two rows of squares show that translateX() rotate() lands right while rotate() translateX() lands diagonally](/assets/illustrations/css-transform-order.svg "The rightmost function runs first, so order changes where the square lands.")
 <!-- {: .-figure } -->
@@ -303,7 +311,7 @@ Set the anchor point for rotations and scaling.
 
 See: [transform-origin](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin)
 
-### Depth
+### Perspective
 
 ```css
 .parent {

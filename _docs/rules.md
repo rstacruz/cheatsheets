@@ -18,6 +18,19 @@ CLI flags and slash commands get a plain table. `.-shortcuts` is for keypress co
 | `--bare`               | Skip hooks, plugins, and memory  |
 ````
 
+### tables/flag-reference
+
+🤖 Check: `tables/flag-reference`.
+
+A fenced block that lists flags one per line, usually with `#` comments, is reference material. Put each flag in the first column of a table and its description beside it.
+
+````md
+| Flag | Description |
+| --- | --- |
+| `-z, --compress` | Compress file data |
+| `-n, --dry-run` | Show what would transfer |
+````
+
 ### tables/command-first
 
 🤖 Check: `tables/command-first`.
@@ -975,6 +988,8 @@ title: How to undo a Git commit
 link_title: Undo a Git commit
 layout: snippet
 ```
+
+Name the outcome the reader wants, not the flag or command that achieves it. A reader looking to run a script in one package won't search for "filter": prefer `How to run a script in selected pnpm workspace packages` over `How to filter pnpm workspace packages`. Keep the mechanism in the first card and the `See:` links; make `link_title` outcome-led too.
 
 ### snippet/description-answer-first
 

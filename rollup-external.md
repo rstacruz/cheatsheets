@@ -64,6 +64,8 @@ console.log(React.version, isEqual(1, 1));
 ### Exclude every bare import
 <!-- {: .-snippet} -->
 
+#### rollup.config.mjs
+
 ```js
 import path from 'node:path'
 
@@ -91,7 +93,6 @@ rollup src/main.js -o dist/cli.js \
 
 ```text
 src/main.js → dist/cli.js...
-created dist/cli.js in 231ms
 ```
 
 **Skips the config file.** `-e` takes a comma-separated list of module IDs. See [CLI flags](https://rollupjs.org/command-line-interface/#command-line-flags).
@@ -106,7 +107,7 @@ import missing from 'not-installed-pkg'
 console.log(missing)
 ```
 
-#### Warning
+#### Warning excerpt
 
 ```text
 not-installed-pkg (imported by "src/missing.js")

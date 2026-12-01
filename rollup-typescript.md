@@ -1,7 +1,7 @@
 ---
 title: How to build TypeScript with Rollup
 link_title: Rollup with TypeScript
-subtitle: Bundles TypeScript with declarations
+subtitle: Compile TypeScript with declarations
 logo: { src: /assets/logos/rollup.svg }
 category: Build tools
 layout: snippet
@@ -12,7 +12,7 @@ created_at: 2026-12-01
 updated: 2026-12-01
 last_verified_at: 2026-12-01
 fragments:
-  - "--save-dev"
+  - "rollup -c"
   - "tslib"
   - "typescript"
   - "plugins:"
@@ -23,7 +23,7 @@ fragments:
   - "ES2022"
   - "declaration"
   - "declarationDir"
-  - "rollup -c"
+  - "--save-dev"
 links:
   - title: Rollup cheatsheet
     url: ./rollup
@@ -104,4 +104,4 @@ dist/types/index.d.ts
 dist/types/main.d.ts
 ```
 
-**Produces JS and types.** Both the bundle and the declarations land in `dist/`. See [output.dir](https://rollupjs.org/configuration-options/#output-dir).
+**Produces JS and types.** Both the bundle and the declarations land in `dist/`; each source module gets a declaration. See [output.dir](https://rollupjs.org/configuration-options/#output-dir).

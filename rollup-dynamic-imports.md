@@ -12,12 +12,12 @@ created_at: 2026-12-01
 updated: 2026-12-01
 last_verified_at: 2026-12-01
 fragments:
-  - "feature.js"
+  - "chunkFileNames"
   - ".then("
   - "output.dir"
   - "output.file"
   - "dist/feature"
-  - "chunkFileNames"
+  - "feature.js"
   - "chunks/"
   - "[name]-[hash].js"
   - "format: 'es'"
@@ -89,10 +89,8 @@ dist/main.js
 
 **Groups generated chunks.** The hash changes when the imported module changes. See [output.chunkFileNames](https://rollupjs.org/configuration-options/#output-chunkfilenames).
 
-### Choose the output mode
+### Avoid output.file
 <!-- {: .-snippet} -->
-
-#### With dynamic imports
 
 ```js
 export default {
@@ -103,8 +101,12 @@ export default {
   }
 }
 ```
+<!-- {: data-highlight="file"} -->
 
-#### Force a single file
+**`output.file` forbids chunks.** Rollup requires `output.dir` when a build emits multiple chunks. See [output.dir](https://rollupjs.org/configuration-options/#output-dir).
+
+### Force a single file
+<!-- {: .-snippet} -->
 
 ```js
 export default {
@@ -118,4 +120,4 @@ export default {
 ```
 <!-- {: data-highlight="inlineDynamicImports"} -->
 
-**`output.file` forbids chunks.** Use `output.dir` for multiple chunks or `inlineDynamicImports` to keep one file. See [output.dir](https://rollupjs.org/configuration-options/#output-dir), [inlineDynamicImports](https://rollupjs.org/configuration-options/#output-inlinedynamicimports).
+**Inlines dynamic imports.** The imported module is merged into one bundle instead of a chunk. See [inlineDynamicImports](https://rollupjs.org/configuration-options/#output-inlinedynamicimports).

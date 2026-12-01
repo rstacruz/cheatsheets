@@ -59,7 +59,7 @@ dist/utils/format.js
 dist/utils/math.js
 ```
 
-**Mirrors the source tree.** Each module becomes its own file under `output.dir`. See [output.preserveModules](https://rollupjs.org/configuration-options/#output-preservemodules).
+**Mirrors the source tree.** Each module becomes its own file under `output.dir`, so `src/utils/` stays as `dist/utils/`. See [output.preserveModules](https://rollupjs.org/configuration-options/#output-preservemodules).
 
 ### Strip the source root
 <!-- {: .-snippet} -->

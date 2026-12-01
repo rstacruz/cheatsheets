@@ -12,7 +12,7 @@ created_at: 2026-12-01
 updated: 2026-12-01
 last_verified_at: 2026-12-01
 fragments:
-  - "input:"
+  - "entryFileNames"
   - "app:"
   - "admin:"
   - "src/main.js"
@@ -20,7 +20,7 @@ fragments:
   - "dist/app.js"
   - "dist/admin.js"
   - "shared-Cbc2j"
-  - "entryFileNames"
+  - "input:"
   - "[name].entry.js"
   - "format: 'es'"
   - "dist/"
@@ -55,7 +55,7 @@ dist/main.js
 dist/shared-Cbc2jDPb.js
 ```
 
-**Builds every listed file.** Chunk names come from each entry's path. See [input](https://rollupjs.org/configuration-options/#input).
+**Builds every listed file.** Chunk names come from each entry's path; shared imports become their own chunk. See [input](https://rollupjs.org/configuration-options/#input).
 
 ### Name the entries
 <!-- {: .-snippet} -->

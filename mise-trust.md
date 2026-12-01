@@ -7,7 +7,6 @@ category: Package managers
 layout: snippet
 parent: /mise
 description: 'Run `mise trust` for the nearest config, `mise trust --all` for a directory; `trusted_config_paths` and git worktrees decide what stays trusted.'
-tier: t1
 last_verified_with: 'mise 2026.10.17 APIs.'
 created_at: 2026-12-01
 updated: 2026-12-01

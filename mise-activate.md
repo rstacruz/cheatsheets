@@ -7,7 +7,6 @@ category: Package managers
 layout: snippet
 parent: /mise
 description: 'Add `eval "$(mise activate zsh)"` to your interactive startup file; use `mise activate --shims` or `mise doctor` when activation is not working.'
-tier: t1
 last_verified_with: 'mise 2026.10.17 APIs.'
 created_at: 2026-12-01
 updated: 2026-12-01

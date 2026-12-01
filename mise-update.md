@@ -7,7 +7,6 @@ category: Package managers
 layout: snippet
 parent: /mise
 description: 'Run `mise self-update` for the binary, `mise upgrade` for tools, and `mise upgrade --bump node` past a range; `self_update.auto` enables auto-updates.'
-tier: t1
 last_verified_with: 'mise 2026.10.17 APIs.'
 created_at: 2026-12-01
 updated: 2026-12-01

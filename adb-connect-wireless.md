@@ -48,9 +48,9 @@ adb mdns services
 ```
 <!-- {: data-highlight="mdns services"} -->
 
-**Finds paired devices.** mDNS discovery lists adb services on the local network. See [Resolve wireless issues](https://developer.android.com/tools/adb#wireless-android11-troubleshoot).
+**Lists adb services.** mDNS discovery lists adb services on the local network. See [Resolve wireless issues](https://developer.android.com/tools/adb#wireless-android11-troubleshoot).
 
-### Use USB first on Android 10
+### Use USB first on Android 10 or lower
 <!-- {: .-snippet} -->
 
 #### Switch the daemon
@@ -81,9 +81,9 @@ adb disconnect 192.168.1.20:37895
 <!-- {: .-snippet} -->
 
 ```sh
-ADB_MDNS=1 adb kill-server
-adb start-server
+adb kill-server
+ADB_MDNS=1 adb start-server
 ```
 <!-- {: data-highlight="ADB_MDNS=1"} -->
 
-**Enables discovery.** Setting `ADB_MDNS=1` keeps mDNS on when the server starts again. See [Resolve wireless issues](https://developer.android.com/tools/adb#wireless-android11-troubleshoot).
+**Enables discovery.** `ADB_MDNS=1` applies when the server starts again. See [Resolve wireless issues](https://developer.android.com/tools/adb#wireless-android11-troubleshoot).

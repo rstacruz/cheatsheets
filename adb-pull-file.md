@@ -56,7 +56,7 @@ adb pull -a /sdcard/DCIM ./photos
 ```sh
 pkg=com.example
 apk=$(adb shell pm path "$pkg" \
-  | head -1 | cut -d: -f2)
+  | head -n1 | cut -d: -f2)
 adb pull "$apk" app.apk
 ```
 <!-- {: data-highlight="pm path"} -->

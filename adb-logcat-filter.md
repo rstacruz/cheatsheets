@@ -60,7 +60,7 @@ adb logcat '*:E'
 ```
 <!-- {: data-highlight="*:E"} -->
 
-**Shows errors and fatal.** Priorities run `V D I W E F S`, and a filter keeps that level and above. See [Filter log output](https://developer.android.com/tools/logcat#filteringOutput).
+**Shows error and fatal logs.** Priorities run `V D I W E F S`, and a filter keeps that level and above. See [Filter log output](https://developer.android.com/tools/logcat#filteringOutput).
 
 ### Save and clear
 <!-- {: .-snippet} -->

@@ -22,17 +22,17 @@ links:
 
 ### Common commands
 
-| Command                  | Card                            |
-| ------------------------ | ------------------------------- |
-| `adb devices`            | [Device states](#devices)       |
-| `adb wait-for-device`    | [Device states](#devices)       |
-| `adb connect HOST:PORT`  | [Wi-Fi setup](#wireless-debugging) |
+| Command                 | Card                                      |
+| ----------------------- | ----------------------------------------- |
+| `adb devices`           | [Devices](#devices)                       |
+| `adb wait-for-device`   | [Devices](#devices)                       |
+| `adb connect HOST:PORT` | [Wireless debugging](#wireless-debugging) |
 | --- | --- |
-| `adb install app.apk`    | [Install apps](#installing-apps) |
-| `adb pull REMOTE LOCAL`  | [File transfer](#file-transfer) |
-| `adb shell COMMAND`      | [Remote shell](#remote-shell)   |
-| `adb logcat`             | [Logcat](#logcat)               |
-| `adb reboot`             | [Power](#power-and-system)      |
+| `adb install app.apk`   | [Installing apps](#installing-apps)       |
+| `adb pull REMOTE LOCAL` | [File transfer](#file-transfer)           |
+| `adb shell COMMAND`     | [Remote shell](#remote-shell)             |
+| `adb logcat`            | [Logcat](#logcat)                         |
+| `adb reboot`            | [Power and system](#power-and-system)     |
 <!-- {: .-headers} -->
 
 See: [adb documentation](https://developer.android.com/tools/adb)

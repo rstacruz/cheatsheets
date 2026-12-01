@@ -48,7 +48,7 @@ timeout 30 adb wait-for-device
 ```
 <!-- {: data-highlight="timeout 30"} -->
 
-**Caps the wait.** The command exits nonzero if no device appears in 30 seconds; on macOS, install `gtimeout` for the same flag. See [adb manual](https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md).
+**Caps the wait.** The command exits nonzero if no device appears in 30 seconds; on macOS, install coreutils and run `gtimeout 30 adb wait-for-device` instead. See [adb manual](https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/docs/user/adb.1.md).
 
 ### Wait for a serial
 <!-- {: .-snippet} -->

@@ -17,9 +17,9 @@ apply. Every tier (`t1`–`t3`) needs `last_verified_with`, plus the tiered-shee
 section rules (see [content organisation](writing-guidelines.md#content-organisation) and [frontmatter/h3-links](rules.md#frontmatterh3-links)).
 Only `t1` and `t2` need `fragments`; `t3` has no scheduled check, so it skips
 them.
-A `t1` sheet's `<title>` ends with the month and year of its `updated` date, eg
-`Bash scripting cheatsheet (Nov 2026)`; keep `updated` current so the stamp does
-not go stale.
+A `t1` cheatsheet's `<title>` ends with the month and year of its `updated`
+date, eg `Bash scripting cheatsheet (Nov 2026)`; snippet pages keep their plain
+title. Keep `updated` current so the stamp does not go stale.
 
 ## Verification stamps
 

@@ -99,17 +99,15 @@ export function getSEOTitle(page: {
     tier?: 't1' | 't2' | 't3'
     updated?: Date
   }
-  tier?: 't1' | 't2' | 't3'
 }) {
   const title = getPageTitle(page)
-  const { updated } = page.frontmatter
-  const tier = page.tier ?? page.frontmatter.tier
+  const { tier, updated } = page.frontmatter
   if (tier !== 't1' || !updated) return title
   return `${title} (${formatMonthYear(updated)})`
 }
 
 export function getSEOPropsForPage(
-  page: Pick<SheetPage, 'slug' | 'frontmatter' | 'tier'>
+  page: Pick<SheetPage, 'slug' | 'frontmatter'>
 ) {
   const title = getSEOTitle(page)
   const description = getDescription(page)

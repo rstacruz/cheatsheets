@@ -414,6 +414,29 @@ curl -fsSL https://example.com/config \
 ```
 ````
 
+### cards/full-width-first
+
+🤖 Check: `cards/full-width-first`.
+
+A `.-full-width` card spans every column, so it must open its H2. Put the wide table before the narrower cards instead of between them.
+
+````md
+## Reference
+
+### All flags
+<!-- {: .-full-width} -->
+
+| Flag | Meaning |
+| --- | --- |
+| `-a` | Append |
+
+### Details
+
+```sh
+command -a
+```
+````
+
 ### workflow/verify-output-against-runtime
 
 Run the example, capture its real output, and paste it verbatim. Watch for NBSP and other invisible characters.

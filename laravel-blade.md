@@ -165,6 +165,8 @@ See: [If statements](https://laravel.com/docs/12.x/blade#if-statements)
 
 ### Isset and empty
 
+#### Isset
+
 ```html
 @isset($posts)
     {{ count($posts) }}
@@ -172,7 +174,16 @@ See: [If statements](https://laravel.com/docs/12.x/blade#if-statements)
 ```
 <!-- {: data-highlight="@isset"} -->
 
-`@empty($posts)` checks the opposite case.
+#### Empty
+
+```html
+@empty($posts)
+    No posts
+@endempty
+```
+<!-- {: data-highlight="@empty"} -->
+
+Both directives compile to PHP `isset()` and `empty()` checks.
 
 See: [If statements](https://laravel.com/docs/12.x/blade#if-statements)
 
@@ -193,7 +204,7 @@ Without `@break`, later cases also render.
 
 See: [Switch statements](https://laravel.com/docs/12.x/blade#switch-statements)
 
-### Auth and environment
+### Auth checks
 
 ```html
 @auth
@@ -206,9 +217,33 @@ See: [Switch statements](https://laravel.com/docs/12.x/blade#switch-statements)
 ```
 <!-- {: data-highlight="@auth; @guest"} -->
 
-`@env('staging')` and `@production` gate environment-specific markup.
+Guards can be passed as arguments.
 
 See: [Authentication directives](https://laravel.com/docs/12.x/blade#authentication-directives)
+
+### Environment checks
+
+#### Named environment
+
+```html
+@env('staging')
+    Staging build
+@endenv
+```
+<!-- {: data-highlight="@env("} -->
+
+#### Production
+
+```html
+@production
+    Live build
+@endproduction
+```
+<!-- {: data-highlight="@production"} -->
+
+Both directives gate environment-specific markup.
+
+See: [Environment directives](https://laravel.com/docs/12.x/blade#environment-directives)
 
 ### Section presence
 

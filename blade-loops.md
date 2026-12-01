@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: refresh }
 category: C-like
 layout: snippet
 parent: /laravel-blade
-description: 'Use `@foreach` with `$loop->first` and `$loop->iteration` to render collections and read loop metadata in Blade.'
+description: 'Use `@foreach` with `$loop->iteration` to render collections and read loop metadata in Blade.'
 created_at: 2026-12-01
 updated: 2026-12-01
 last_verified_with: "Laravel 12.x."

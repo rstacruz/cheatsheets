@@ -1,6 +1,6 @@
 ---
-title: How to copy a directory itself with rsync
-link_title: rsync copy directory itself
+title: How to copy a directory into another with rsync
+link_title: rsync copy directory into another
 subtitle: Copy a folder into another
 logo: { set: icon-park-outline, name: folder }
 category: Networking

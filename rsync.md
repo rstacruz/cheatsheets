@@ -31,7 +31,7 @@ dest/nested/b.txt       dest/src/nested/b.txt
 ```
 <!-- {: data-highlight="src/; src dest/"} -->
 
-A trailing slash on `src` copies its contents; without it, `src` becomes a child of `dest`. A slash on `dest` changes nothing. With `--delete`, `src/` prunes `dest`, while `src` prunes `dest/src`.
+A trailing slash on `src` copies its contents; without it, `src` becomes a child of `dest`. For directory copies, a slash on `dest` changes nothing. With `--delete`, `src/` prunes `dest`; `src` prunes `dest/src`.
 
 See: [rsync(1) USAGE](https://download.samba.org/pub/rsync/rsync.1#USAGE) — a trailing slash on the source avoids creating an additional directory level at the destination.
 

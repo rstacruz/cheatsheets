@@ -27,6 +27,14 @@ rsync -avn src/ dest/
 ```
 <!-- {: data-highlight="-avn"} -->
 
+#### Input
+
+```text
+src/a.txt
+src/nested/b.txt
+dest/stale.txt
+```
+
 #### Output
 
 ```text
@@ -47,13 +55,21 @@ rsync -avn --delete src/ dest/
 ```
 <!-- {: data-highlight="-avn --delete"} -->
 
+#### Input
+
+```text
+src/a.txt
+src/nested/b.txt
+dest/stale.txt
+```
+
 #### Output
 
 ```text
 sending incremental file list
 deleting stale.txt
 a.txt
-deleting nested/old.txt
+nested/
 nested/b.txt
 ```
 

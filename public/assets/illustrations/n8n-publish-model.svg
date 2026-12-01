@@ -1,0 +1,54 @@
+<svg class="ill-n8n-publish" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-n8n-publish .ill-draft { fill: var(--card); stroke: var(--border-strong); stroke-dasharray: 4 3; }
+    .ill-n8n-publish .ill-published { fill: var(--card); stroke: var(--primary); }
+    .ill-n8n-publish .ill-triggers { fill: var(--card); stroke: var(--border-strong); }
+    .ill-n8n-publish .ill-chip { fill: var(--card); stroke: var(--border); }
+    .ill-n8n-publish .ill-ink { fill: var(--foreground); }
+    .ill-n8n-publish .ill-mute { fill: var(--muted-foreground); }
+    .ill-n8n-publish .ill-accent { fill: var(--primary); }
+    .ill-n8n-publish .ill-flow { stroke: var(--primary); fill: none; }
+    .ill-n8n-publish .ill-return { stroke: var(--muted-foreground); fill: none; }
+    .ill-n8n-publish text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-n8n-publish .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Draft: the editor's working copy, not running -->
+  <rect class="ill-draft" x="8" y="50" width="112" height="100" rx="6" stroke-width="1.5" />
+  <text class="ill-mute" x="20" y="74">Draft</text>
+  <text class="ill-ink mono" x="20" y="104" font-size="13">v4</text>
+  <text class="ill-mute" x="20" y="130" font-size="8">edits wait</text>
+
+  <!-- Published: the version triggers actually run -->
+  <rect class="ill-published" x="172" y="50" width="112" height="100" rx="6" stroke-width="1.5" />
+  <text class="ill-mute" x="184" y="74">Published</text>
+  <text class="ill-ink mono" x="184" y="104" font-size="13">v3</text>
+  <text class="ill-mute" x="184" y="130" font-size="8">what runs</text>
+
+  <!-- Triggers reach the published version only -->
+  <rect class="ill-triggers" x="320" y="50" width="92" height="100" rx="6" stroke-width="1.5" />
+  <text class="ill-mute" x="330" y="74">Triggers</text>
+  <rect class="ill-chip" x="330" y="80" width="72" height="16" rx="3" stroke-width="1" />
+  <text class="ill-ink mono" x="366" y="91" text-anchor="middle" font-size="8">webhook</text>
+  <rect class="ill-chip" x="330" y="104" width="72" height="16" rx="3" stroke-width="1" />
+  <text class="ill-ink mono" x="366" y="115" text-anchor="middle" font-size="8">cron</text>
+
+  <!-- Publish moves the draft into the published slot -->
+  <path class="ill-flow" d="M120 88h46" stroke-width="1.5" />
+  <path class="ill-accent" d="m166 83 6 5-6 5z" />
+  <text class="ill-mute mono" x="146" y="82" text-anchor="middle" font-size="8">publish</text>
+
+  <!-- Unpublish returns to a draft-only workflow -->
+  <path class="ill-return" d="M172 112h-46" stroke-width="1.5" />
+  <path class="ill-mute" d="m126 107-6 5 6 5z" />
+  <text class="ill-mute mono" x="146" y="124" text-anchor="middle" font-size="8">unpublish</text>
+
+  <!-- Both triggers invoke the published version -->
+  <path class="ill-flow" d="M320 88h-30" stroke-width="1.5" />
+  <path class="ill-accent" d="m290 83-6 5 6 5z" />
+  <path class="ill-flow" d="M320 112h-30" stroke-width="1.5" />
+  <path class="ill-accent" d="m290 107-6 5 6 5z" />
+</svg>

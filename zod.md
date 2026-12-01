@@ -3,7 +3,7 @@ title: Zod
 seo_title: Zod cheatsheet — schemas, parsing, refine, types
 description: "Zod reference: primitives, parse and safeParse, refine, transform, unions, TypeScript inference, JSON Schema and Zod 4 changes."
 subtitle: Schema validation for TypeScript
-logo: { set: simple-icons, name: zod }
+logo: { src: /assets/logos/zod.svg }
 category: JavaScript libraries
 tier: t2
 fragments:

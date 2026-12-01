@@ -966,6 +966,8 @@ link_title: Undo a Git commit
 layout: snippet
 ```
 
+Name the outcome the reader wants, not the flag or command that achieves it. A reader looking to run a script in one package won't search for "filter": prefer `How to run a script in selected pnpm workspace packages` over `How to filter pnpm workspace packages`. Keep the mechanism in the first card and the `See:` links; make `link_title` outcome-led too.
+
 ### snippet/description-answer-first
 
 🤖 Check: `snippet/description-answer-first`.

@@ -115,13 +115,17 @@ const EXCLUDED = ['hidden', 'deprecated', 'archived', 'tests/fixture']
 it.each(['new-sheets', 'updated-sheets'] as const)(
   '%s excludes snippets',
   (kind) => {
-    expect(links(kind)).toContain(link('alpha'))
     expect(links(kind)).not.toContain(link('snippet-x'))
   }
 )
 
-test('new-recipes excludes sheets', () => {
-  expect(links('new-recipes')).toEqual([link('snippet-x'), link('snippet-y')])
+test('new-recipes excludes sheets and uses created_at', () => {
+  const items = getFeedItems(pages, 'new-recipes')
+  expect(items.map((item) => item.link)).toEqual([
+    link('snippet-x'),
+    link('snippet-y')
+  ])
+  expect(items[0].pubDate).toEqual(new Date('2026-12-01'))
 })
 
 it.each(['new-sheets', 'updated-sheets', 'new-recipes'] as const)(
@@ -144,11 +148,6 @@ test('sorts new sheets by created_at descending', () => {
 test('sorts updated sheets by updated descending', () => {
   const items = getFeedItems(pages, 'updated-sheets')
   expect(items.map((item) => item.link)).toEqual([link('alpha'), link('beta')])
-  expect(items[0].pubDate).toEqual(new Date('2026-12-01'))
-})
-
-test('sorts new recipes by created_at descending', () => {
-  const items = getFeedItems(pages, 'new-recipes')
   expect(items[0].pubDate).toEqual(new Date('2026-12-01'))
 })
 

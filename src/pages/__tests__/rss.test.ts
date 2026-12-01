@@ -52,7 +52,7 @@ beforeAll(async () => {
       results.set(route.name, {
         status: response.status,
         contentType: response.headers.get('content-type'),
-        body: await response.clone().text()
+        body: await response.text()
       })
     })
   )

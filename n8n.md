@@ -63,7 +63,7 @@ n8n --help
 ```
 <!-- {: data-highlight="n8n --help"} -->
 
-Lists every Server CLI command; add `--help` to any command for its flags. `--version` prints the installed build.
+Lists every Server CLI command; add `--help` to any command for its flags. Run `n8n --version` to print the installed build.
 
 See: [Use the command line](https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line)
 
@@ -86,6 +86,17 @@ n8n list:workflow --active=true --onlyId
 <!-- {: data-highlight="--onlyId"} -->
 
 Prints IDs only; `--active=false` filters unpublished workflows. Default output is `id|name`. There is no `list:credential` command.
+
+See: [Use the command line](https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line)
+
+### Run a security audit
+
+```bash
+n8n audit
+```
+<!-- {: data-highlight="n8n audit"} -->
+
+Checks credentials, database, nodes, filesystem, and instance settings; narrow it with `--categories=database,credentials`.
 
 See: [Use the command line](https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line)
 
@@ -205,8 +216,12 @@ See: [One-line setup](https://docs.n8n.io/deploy/host-n8n/install-options/one-li
 ### Run a container
 
 ```bash
+# create the volume
 docker volume create n8n_data
+```
 
+```bash
+# start the container
 docker run -it --rm \
   --name n8n -p 5678:5678 \
   -e GENERIC_TIMEZONE=Europe/Paris \

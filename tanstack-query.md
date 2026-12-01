@@ -212,6 +212,9 @@ A predicate selects queries a key prefix cannot express. See [query invalidation
 
 ### staleTime
 
+![A stale query refetches on mount or focus, while inactive data is collected when gcTime expires](/assets/illustrations/tanstack-query-cache.svg "Freshness and cache lifetime run on separate clocks")
+<!-- {: .-figure } -->
+
 ```tsx
 useQuery({
   queryKey: ['todos'],

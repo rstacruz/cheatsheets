@@ -1,0 +1,52 @@
+<svg class="ill-rebase-todo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-rebase-todo .ill-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-rebase-todo .ill-bar { fill: var(--border); }
+    .ill-rebase-todo .ill-chain { stroke: var(--border); fill: none; stroke-width: 1.5; }
+    .ill-rebase-todo .ill-dot { fill: var(--primary); }
+    .ill-rebase-todo .ill-ghost { fill: var(--card); stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 3 2; }
+    .ill-rebase-todo .ill-arrow { stroke: var(--primary); fill: none; stroke-width: 1.5; }
+    .ill-rebase-todo .ill-head { fill: var(--primary); }
+    .ill-rebase-todo .ill-ink { fill: var(--foreground); }
+    .ill-rebase-todo .ill-mute { fill: var(--muted-foreground); }
+    .ill-rebase-todo .ill-accent { fill: var(--primary); }
+    .ill-rebase-todo text { font-family: var(--font-body); font-size: 13px; }
+    .ill-rebase-todo .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-frame" x="8" y="8" width="186" height="184" rx="8" />
+  <path class="ill-bar" d="M8 16a8 8 0 0 1 8-8h170a8 8 0 0 1 8 8v14H8z" />
+  <text class="ill-ink" x="20" y="24">before</text>
+
+  <path class="ill-chain" d="M20 42v104" />
+  <circle class="ill-dot" cx="20" cy="52" r="4" />
+  <text class="mono ill-ink" x="32" y="50"><tspan class="ill-accent">pick</tspan> 877bace</text>
+  <text class="ill-mute" x="32" y="66">add feature</text>
+
+  <circle class="ill-dot" cx="20" cy="94" r="4" />
+  <text class="mono ill-ink" x="32" y="92"><tspan class="ill-accent">squash</tspan> adc2cdb</text>
+  <text class="ill-mute" x="32" y="108">add docs</text>
+
+  <circle class="ill-ghost" cx="20" cy="136" r="4" />
+  <text class="mono ill-mute" x="32" y="134"><tspan class="ill-mute">drop</tspan> 61763ac</text>
+  <text class="ill-mute" x="32" y="150">fix typo</text>
+
+  <path class="ill-arrow" d="M194 100h26" />
+  <path class="ill-head" d="m220 94 6 6-6 6z" />
+
+  <rect class="ill-frame" x="226" y="8" width="186" height="184" rx="8" />
+  <path class="ill-bar" d="M226 16a8 8 0 0 1 8-8h170a8 8 0 0 1 8 8v14H226z" />
+  <text class="ill-ink" x="238" y="24">rewritten</text>
+
+  <path class="ill-chain" d="M238 54v76" />
+  <circle class="ill-dot" cx="238" cy="64" r="4" />
+  <text class="mono ill-ink" x="250" y="62">a0639e0</text>
+  <text class="ill-mute" x="250" y="78">add feature and docs</text>
+
+  <circle class="ill-dot" cx="238" cy="120" r="4" />
+  <text class="mono ill-ink" x="250" y="118">c6adc97</text>
+  <text class="ill-mute" x="250" y="134">add base</text>
+
+  <circle class="ill-ghost" cx="238" cy="166" r="4" />
+  <text class="mono ill-mute" x="250" y="166">61763ac dropped</text>
+</svg>

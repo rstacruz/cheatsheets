@@ -1,0 +1,72 @@
+<svg class="ill-laravel-queue" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-laravel-queue .ill-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-laravel-queue .ill-slot { fill: var(--card); stroke: var(--muted-foreground); stroke-opacity: .4; }
+    .ill-laravel-queue .ill-new { fill: var(--card); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-laravel-queue .ill-ink { fill: var(--foreground); }
+    .ill-laravel-queue .ill-primary { fill: var(--primary); }
+    .ill-laravel-queue .ill-mute { fill: var(--muted-foreground); }
+    .ill-laravel-queue .ill-live { fill: var(--primary); }
+    .ill-laravel-queue .ill-stroke { stroke: var(--muted-foreground); stroke-opacity: .5; fill: none; }
+    .ill-laravel-queue .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-laravel-queue .ill-head { fill: var(--primary); }
+    .ill-laravel-queue text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-laravel-queue .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- The caller drops a job into the line waiting in the store -->
+  <rect class="ill-frame" x="10" y="6" width="150" height="24" rx="6" />
+  <text class="ill-mute" x="20" y="22">app</text>
+  <text class="ill-ink mono" x="150" y="22" text-anchor="end" font-size="9">dispatch()</text>
+
+  <path class="ill-accent" d="M85 30v16" stroke-width="1.5" />
+  <path class="ill-head" d="m79 46 6 6 6-6z" />
+  <text class="ill-primary" x="95" y="45" font-size="8">enqueue</text>
+
+  <rect class="ill-frame" x="10" y="52" width="150" height="90" rx="8" />
+  <text class="ill-mute" x="22" y="68">queue store</text>
+
+  <rect class="ill-new" x="22" y="74" width="126" height="18" rx="4" />
+  <circle class="ill-live" cx="31" cy="83" r="3" />
+  <path class="ill-stroke" d="M40 83h80M40 88h46" stroke-width="1.5" />
+
+  <rect class="ill-slot" x="22" y="96" width="126" height="18" rx="4" />
+  <circle class="ill-mute" cx="31" cy="105" r="3" />
+  <path class="ill-stroke" d="M40 105h86M40 110h50" stroke-width="1.5" />
+
+  <rect class="ill-slot" x="22" y="118" width="126" height="18" rx="4" />
+  <circle class="ill-mute" cx="31" cy="127" r="3" />
+  <path class="ill-stroke" d="M40 127h72M40 132h42" stroke-width="1.5" />
+
+  <!-- The worker asks for work, then runs the handler on what it gets -->
+  <path class="ill-accent" d="M242 79H166" stroke-width="1.5" stroke-dasharray="4 3" />
+  <path class="ill-head" d="m166 74-6 5 6 5z" />
+  <text class="ill-primary" x="201" y="72" text-anchor="middle" font-size="8">poll</text>
+
+  <path class="ill-accent" d="M160 97h76" stroke-width="1.5" />
+  <path class="ill-head" d="m236 92 6 5-6 5z" />
+  <text class="ill-primary" x="201" y="90" text-anchor="middle" font-size="8">take job</text>
+
+  <rect class="ill-frame" x="242" y="52" width="168" height="90" rx="8" />
+  <text class="ill-mute" x="254" y="68">worker</text>
+  <text class="ill-ink mono" x="398" y="68" text-anchor="end" font-size="8">queue:work</text>
+
+  <rect class="ill-frame" x="262" y="84" width="128" height="36" rx="6" />
+  <circle class="ill-accent" cx="275" cy="102" r="7" stroke-opacity=".45" stroke-width="1.5" />
+  <circle class="ill-live" cx="275" cy="102" r="3" />
+  <text class="ill-ink mono" x="333" y="107" text-anchor="middle" font-size="12">handle()</text>
+
+  <!-- Exhausted jobs drop out of the worker into the failed store -->
+  <path class="ill-accent" d="M326 142v18" stroke-width="1.5" />
+  <path class="ill-head" d="m320 160 6 6 6-6z" />
+  <text class="ill-primary" x="338" y="158" font-size="8">after 3 tries</text>
+
+  <rect class="ill-frame" x="242" y="166" width="168" height="26" rx="6" />
+  <rect class="ill-slot" x="252" y="171" width="14" height="16" rx="3" />
+  <path class="ill-stroke" d="m256 175 6 8m0-8-6 8" stroke-width="1.2" />
+  <text class="ill-mute" x="274" y="184">failed jobs</text>
+  <text class="ill-mute mono" x="398" y="184" text-anchor="end" font-size="8">failed_jobs</text>
+</svg>

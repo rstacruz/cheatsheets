@@ -28,7 +28,7 @@ links:
 ```
 <!-- {: data-highlight="{{ $name }}"} -->
 
-**Encodes HTML entities.** Blade double-encodes by default. See [Displaying data](https://laravel.com/docs/12.x/blade#displaying-data).
+**Encodes HTML entities.** Use `{{ }}` for user-supplied values. See [Displaying data](https://laravel.com/docs/12.x/blade#displaying-data).
 
 ### Render trusted HTML
 <!-- {: .-snippet} -->
@@ -50,7 +50,7 @@ links:
 ```
 <!-- {: data-highlight="Js::from("} -->
 
-**Emits safe JSON.** `Js::from()` escapes the value for HTML quotes. See [Rendering JSON](https://laravel.com/docs/12.x/blade#rendering-json).
+**Emits safe JSON.** `Js::from()` emits JSON safe to embed in a script tag. See [Rendering JSON](https://laravel.com/docs/12.x/blade#rendering-json).
 
 ### Leave braces alone
 <!-- {: .-snippet} -->

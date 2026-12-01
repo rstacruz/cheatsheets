@@ -32,7 +32,7 @@ links:
 
 **Emits a hidden token.** Web routes reject POST requests without it. See [CSRF field](https://laravel.com/docs/12.x/blade#csrf-field).
 
-### Spoof a verb
+### Spoof a method
 <!-- {: .-snippet} -->
 
 ```html

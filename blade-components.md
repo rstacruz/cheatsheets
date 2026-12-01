@@ -20,7 +20,7 @@ links:
 ## Blade components
 <!-- {: .-snippets} -->
 
-### Generate one
+### Generate a component
 <!-- {: .-snippet} -->
 
 ```sh

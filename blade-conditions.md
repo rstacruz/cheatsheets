@@ -44,7 +44,7 @@ links:
 ```
 <!-- {: data-highlight="@unless"} -->
 
-**Reverses the check.** It is equivalent to `@if (! ...)`. See [If statements](https://laravel.com/docs/12.x/blade#if-statements).
+**Reverses the check.** It is the inverse of `@if`. See [If statements](https://laravel.com/docs/12.x/blade#if-statements).
 
 ### Match one value
 <!-- {: .-snippet} -->
@@ -74,4 +74,4 @@ links:
 ```
 <!-- {: data-highlight="@auth; @guest"} -->
 
-**Shows the right block.** Pass a guard name to target a specific guard. See [Authentication directives](https://laravel.com/docs/12.x/blade#authentication-directives).
+**Shows the right block.** `@auth` and `@guest` accept a guard name. See [Authentication directives](https://laravel.com/docs/12.x/blade#authentication-directives).

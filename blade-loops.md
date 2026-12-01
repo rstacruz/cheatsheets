@@ -44,7 +44,7 @@ links:
 ```
 <!-- {: data-highlight="@forelse"} -->
 
-**Renders a fallback.** `@empty` ends the loop body when there are no rows. See [Loops](https://laravel.com/docs/12.x/blade#loops).
+**Renders a fallback.** `@empty` introduces the fallback body when there are no rows. See [Loops](https://laravel.com/docs/12.x/blade#loops).
 
 ### Skip and stop
 <!-- {: .-snippet} -->
@@ -57,7 +57,7 @@ links:
 ```
 <!-- {: data-highlight="@continue; @break"} -->
 
-**Changes the current pass.** Both directives take an optional condition. See [Loops](https://laravel.com/docs/12.x/blade#loops).
+**Skips or stops.** `@continue` skips one iteration; `@break` exits the loop. Both accept a condition. See [Loops](https://laravel.com/docs/12.x/blade#loops).
 
 ### Reach the parent loop
 <!-- {: .-snippet} -->

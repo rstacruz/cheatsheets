@@ -76,8 +76,6 @@ See: [Displaying data](https://laravel.com/docs/12.x/blade#displaying-data)
 ```
 <!-- {: data-highlight="@foreach"} -->
 
-Directives compile to plain PHP, so there is no runtime parsing cost.
-
 See: [Loops](https://laravel.com/docs/12.x/blade#loops)
 
 ## Output
@@ -89,7 +87,7 @@ See: [Loops](https://laravel.com/docs/12.x/blade#loops)
 ```
 <!-- {: data-highlight="{{ $name }}"} -->
 
-Double encoding is the default; `{{ }}` is safe for user input.
+`{{ }}` is the safe default for user-supplied values.
 
 See: [HTML entity encoding](https://laravel.com/docs/12.x/blade#html-entity-encoding)
 
@@ -217,7 +215,7 @@ See: [Switch statements](https://laravel.com/docs/12.x/blade#switch-statements)
 ```
 <!-- {: data-highlight="@auth; @guest"} -->
 
-Guards can be passed as arguments.
+`@auth` and `@guest` accept a guard name.
 
 See: [Authentication directives](https://laravel.com/docs/12.x/blade#authentication-directives)
 
@@ -387,7 +385,7 @@ See: [Section directives](https://laravel.com/docs/12.x/blade#section-directives
 ```
 <!-- {: data-highlight="@include("} -->
 
-`@includeWhen($cond, 'view')` and `@includeFirst([...])` cover conditionals.
+`@includeWhen()` and `@includeFirst()` handle conditional and fallback views.
 
 See: [Including subviews](https://laravel.com/docs/12.x/blade#including-subviews)
 
@@ -587,7 +585,7 @@ See: [Blade directives](https://laravel.com/docs/12.x/blade#blade-directives)
 | `@each`         | Render a collection  |
 <!-- {: .-headers} -->
 
-`includeIsolated` is new in Laravel 12.
+`@includeIsolated` is new in Laravel 12.
 
 See: [Including subviews](https://laravel.com/docs/12.x/blade#including-subviews)
 

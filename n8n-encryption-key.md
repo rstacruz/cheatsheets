@@ -6,7 +6,7 @@ logo: { src: /assets/logos/n8n.svg }
 category: Devops
 layout: snippet
 parent: /n8n
-description: 'Set `export N8N_ENCRYPTION_KEY=$(openssl rand -hex 32)` before first start so n8n credentials survive a container replacement.'
+description: 'Run `export N8N_ENCRYPTION_KEY=$(openssl rand -hex 32)` before first start so n8n credentials survive a container replacement.'
 last_verified_with: "n8n 3.4.1."
 created_at: 2026-12-02
 updated: 2026-12-02

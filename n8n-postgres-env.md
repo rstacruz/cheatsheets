@@ -53,4 +53,4 @@ DB_POSTGRESDB_PASSWORD=secret
 ```
 <!-- {: data-highlight="n8n_data"} -->
 
-**Preserves keys.** Even with Postgres, `.n8n` holds the encryption key and config. See [Install with Docker](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker).
+**Adds the volume flag** to `docker run`; even with Postgres, `.n8n` holds the encryption key and config. See [Install with Docker](https://docs.n8n.io/deploy/host-n8n/install-options/install-with-docker).

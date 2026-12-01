@@ -8,7 +8,7 @@ last_verified_with: "n8n 3.4.1 (Docker), Server CLI 2.49.9."
 last_verified_at: 2026-12-02
 fragments:
   - "n8n start"
-  - "n8n --help"
+  - "list:workflow"
   - "n8n --version"
   - "execute --id="
   - "n8n audit"
@@ -111,7 +111,7 @@ n8n export:workflow --id=5 \
 ```
 <!-- {: data-highlight="n8n export:workflow"} -->
 
-Writes one workflow as JSON. Use `--published` for the live version or `--version=<ID>` for a historical version.
+Writes one workflow as JSON. Find IDs with `n8n list:workflow --onlyId`. Use `--published` for the live version.
 
 See: [Use the command line](https://docs.n8n.io/deploy/host-n8n/configure-n8n/use-the-command-line)
 
@@ -287,7 +287,7 @@ N8N_HOST=n8n.example.com
 ```
 <!-- {: data-highlight="N8N_PORT; N8N_HOST"} -->
 
-Port defaults to 5678; `N8N_LISTEN_ADDRESS` sets the bind address. Webhooks behind a proxy use `N8N_WEBHOOK_URL`.
+Put these in `.env` or pass them with `-e`. Port defaults to 5678; `N8N_LISTEN_ADDRESS` sets the bind address.
 
 See: [Deployment variables](https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/deployment)
 

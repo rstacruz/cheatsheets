@@ -6,7 +6,7 @@ logo: { src: /assets/logos/n8n.svg }
 category: Devops
 layout: snippet
 parent: /n8n
-description: 'Run `n8n execute --id=5` to run a saved workflow once; `n8n execute --id=5 --rawOutput` prints only its JSON result.'
+description: 'Run `n8n execute --id=5` to execute a saved workflow once; `n8n execute --id=5 --rawOutput` prints only its JSON result.'
 last_verified_with: "n8n 3.4.1, Server CLI 2.49.9."
 created_at: 2026-12-02
 updated: 2026-12-02

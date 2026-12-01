@@ -59,7 +59,28 @@ Declare the transition on the base state so it reverses on hover out.
 
 See: [Using CSS transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions/Using_CSS_transitions)
 
-### Transition shorthand
+### Easing
+
+| Value                    | Curve                |
+| ------------------------ | -------------------- |
+| `ease`                   | Slow, fast, slow     |
+| `linear`                 | Constant speed       |
+| `ease-in`                | Slow start           |
+| `ease-out`               | Slow end             |
+| `ease-in-out`            | Slow start and end   |
+| ---                      | ---                  |
+| `steps(4)`               | Four discrete frames |
+| `cubic-bezier(.4,0,.2,1)` | Custom curve        |
+
+<!-- {: .-key-values} -->
+
+`ease` is the default; `linear` suits continuous rotation.
+
+See: [easing functions](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timing-function)
+
+## Transition syntax
+
+### Shorthand
 <!-- {: .-full-width} -->
 
 |               | property    | duration | easing | delay  |
@@ -82,25 +103,6 @@ transition-duration: 0.3s, 0.5s;
 Each duration pairs with the property at the same position.
 
 See: [transition-property](https://developer.mozilla.org/en-US/docs/Web/CSS/transition-property)
-
-### Easing
-
-| Value                    | Curve                |
-| ------------------------ | -------------------- |
-| `ease`                   | Slow, fast, slow     |
-| `linear`                 | Constant speed       |
-| `ease-in`                | Slow start           |
-| `ease-out`               | Slow end             |
-| `ease-in-out`            | Slow start and end   |
-| ---                      | ---                  |
-| `steps(4)`               | Four discrete frames |
-| `cubic-bezier(.4,0,.2,1)` | Custom curve        |
-
-<!-- {: .-key-values} -->
-
-`ease` is the default; `linear` suits continuous rotation.
-
-See: [easing functions](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timing-function)
 
 ## Keyframes
 <!-- {: .-three-column} -->

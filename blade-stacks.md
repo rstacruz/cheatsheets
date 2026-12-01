@@ -60,7 +60,7 @@ links:
 ```html
 @pushOnce('scripts', 'chart.js')
     <script src="/chart.js"></script>
-@endpushOnce
+@endPushOnce
 ```
 <!-- {: data-highlight="@pushOnce("} -->
 

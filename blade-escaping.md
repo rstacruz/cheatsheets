@@ -62,4 +62,4 @@ links:
 ```
 <!-- {: data-highlight="@verbatim"} -->
 
-**Preserves frontend syntax.** Useful for Vue or Alpine expressions. See [The verbatim directive](https://laravel.com/docs/12.x/blade#the-verbatim-directive).
+**Preserves frontend syntax.** Useful for Vue or Alpine expressions. See [The verbatim directive](https://laravel.com/docs/12.x/blade#the-at-verbatim-directive).

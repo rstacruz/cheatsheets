@@ -128,7 +128,7 @@ See: [Rendering JSON](https://laravel.com/docs/12.x/blade#rendering-json)
 
 `@verbatim` keeps frontend template braces from being compiled by Blade.
 
-See: [The verbatim directive](https://laravel.com/docs/12.x/blade#the-verbatim-directive)
+See: [The verbatim directive](https://laravel.com/docs/12.x/blade#the-at-verbatim-directive)
 
 ## Conditions
 <!-- {: .-three-column} -->
@@ -189,7 +189,7 @@ See: [If statements](https://laravel.com/docs/12.x/blade#if-statements)
 ```
 <!-- {: data-highlight="@switch; @case"} -->
 
-`@break` falls through to `@default` when omitted.
+Without `@break`, later cases also render.
 
 See: [Switch statements](https://laravel.com/docs/12.x/blade#switch-statements)
 
@@ -215,7 +215,7 @@ See: [Authentication directives](https://laravel.com/docs/12.x/blade#authenticat
 ```html
 @sectionMissing('sidebar')
     @include('partials.sidebar')
-@endsectionMissing
+@endif
 ```
 <!-- {: data-highlight="@sectionMissing"} -->
 
@@ -570,7 +570,7 @@ See: [Including subviews](https://laravel.com/docs/12.x/blade#including-subviews
 
 `@vite` needs a built manifest or a running dev server.
 
-See: [Stacks](https://laravel.com/docs/12.x/blade#stacks)
+See: [Stacks](https://laravel.com/docs/12.x/blade#stacks), [Vite](https://laravel.com/docs/12.x/vite#loading-your-scripts-and-styles)
 
 ## Also see
 

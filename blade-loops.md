@@ -50,8 +50,10 @@ links:
 <!-- {: .-snippet} -->
 
 ```html
-@continue($post->hidden)
-@break($post->pinned)
+@foreach ($posts as $post)
+    @continue($post->hidden)
+    @break($post->pinned)
+@endforeach
 ```
 <!-- {: data-highlight="@continue; @break"} -->
 

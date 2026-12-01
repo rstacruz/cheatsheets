@@ -48,7 +48,7 @@ adb mdns services
 ```
 <!-- {: data-highlight="mdns services"} -->
 
-**Lists adb services.** mDNS discovery lists adb services on the local network. See [Resolve wireless issues](https://developer.android.com/tools/adb#wireless-android11-troubleshoot).
+**Lists adb services.** mDNS discovery shows the services available on the local network. See [Resolve wireless issues](https://developer.android.com/tools/adb#wireless-android11-troubleshoot).
 
 ### Use USB first on Android 10 or lower
 <!-- {: .-snippet} -->

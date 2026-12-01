@@ -43,7 +43,7 @@ export type AppType = typeof routes
 ```
 <!-- {: data-highlight="export type AppType"} -->
 
-**Exports the chain.** Exporting a separate intermediate variable loses the input types. See [RPC server](https://hono.dev/docs/guides/rpc#server).
+**Exports the chain.** Assigning routes in separate statements loses the input types. See [RPC server](https://hono.dev/docs/guides/rpc#server).
 
 ### Call an endpoint
 <!-- {: .-snippet} -->

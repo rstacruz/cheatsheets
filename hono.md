@@ -151,7 +151,7 @@ app.get('/post/:date{[0-9]+}', (c) =>
 app.get('/files/:name{.+\\.png}', (c) =>
   c.text(c.req.param('name')))
 ```
-<!-- {: data-highlight=":date{[0-9]+}; {.+\\.png}"} -->
+<!-- {: data-highlight=":date{[0-9]+}; :name{.+\\.png}"} -->
 
 Patterns constrain a segment with a regular expression.
 
@@ -247,7 +247,7 @@ app.post('/echo', async (c) => {
 ```
 <!-- {: data-highlight="c.req.json("} -->
 
-Also available: `text()`, `formData()`, `header()`, and `cookie()`.
+Also available: `text()`, `formData()`, `header()`, and `parseBody()`.
 
 See: [HonoRequest](https://hono.dev/docs/api/request)
 
@@ -600,6 +600,8 @@ import {
 setCookie(c, 'theme', 'dark', {
   path: '/',
 })
+
+// On a later request with that cookie:
 getCookie(c, 'theme') // 'dark'
 ```
 <!-- {: data-highlight="setCookie("} -->

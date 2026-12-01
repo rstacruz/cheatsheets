@@ -88,6 +88,12 @@ app.use(async (c, next) => {
   console.log('<one')
 })
 
+app.use(async (c, next) => {
+  console.log('two>')
+  await next()
+  console.log('<two')
+})
+
 app.get('/', (c) => {
   console.log('handler')
   return c.text('ok')

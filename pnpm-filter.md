@@ -1,6 +1,6 @@
 ---
-title: How to filter pnpm workspace packages
-link_title: Filter pnpm workspace packages
+title: How to run a script in selected pnpm workspace packages
+link_title: Run pnpm in selected packages
 subtitle: Select by name or relation
 description: 'Use `pnpm --filter app run build` to target one package; `pnpm --filter "!app" run build` excludes it from a recursive run.'
 layout: snippet

@@ -1,0 +1,52 @@
+<svg class="ill-fastapi-middleware" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-fastapi-middleware .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-fastapi-middleware .ill-inner { fill: var(--card); stroke: var(--primary); }
+    .ill-fastapi-middleware .ill-handler { fill: var(--primary-surface); stroke: var(--primary); }
+    .ill-fastapi-middleware .ill-ink { fill: var(--foreground); }
+    .ill-fastapi-middleware .ill-mute { fill: var(--muted-foreground); }
+    .ill-fastapi-middleware .ill-primary { fill: var(--primary); }
+    .ill-fastapi-middleware .ill-on-primary { fill: var(--card); }
+    .ill-fastapi-middleware .ill-request { stroke: var(--primary); fill: none; }
+    .ill-fastapi-middleware .ill-request-head { fill: var(--primary); }
+    .ill-fastapi-middleware .ill-response { stroke: var(--muted-foreground); fill: none; }
+    .ill-fastapi-middleware .ill-response-head { fill: var(--muted-foreground); }
+    .ill-fastapi-middleware text {
+      font-family: var(--font-body);
+      font-size: 11px;
+      fill: var(--foreground);
+    }
+    .ill-fastapi-middleware .mono { font-family: var(--font-mono); }
+    .ill-fastapi-middleware .small { font-size: 10px; }
+  </style>
+
+  <!-- Client: request enters here, response returns here -->
+  <rect class="ill-frame" x="6" y="80" width="50" height="40" rx="4" stroke-width="1.5" />
+  <text x="31" y="104" text-anchor="middle">client</text>
+
+  <!-- User middleware: the last registered layer wraps the outside -->
+  <rect class="ill-frame" x="78" y="20" width="332" height="160" rx="12" stroke-width="1.5" />
+  <circle class="ill-primary" cx="92" cy="40" r="7" />
+  <text class="ill-on-primary" x="92" y="43" text-anchor="middle" font-size="9">2</text>
+  <text class="mono" x="104" y="44">add_header</text>
+
+  <!-- The first registered layer sits inside it -->
+  <rect class="ill-inner" x="144" y="52" width="200" height="96" rx="10" stroke-width="1.5" />
+  <circle class="ill-primary" cx="158" cy="67" r="7" />
+  <text class="ill-on-primary" x="158" y="70" text-anchor="middle" font-size="9">1</text>
+  <text class="mono" x="170" y="71">CORSMiddleware</text>
+
+  <!-- Innermost target -->
+  <rect class="ill-handler" x="196" y="80" width="96" height="40" rx="4" stroke-width="1.5" />
+  <text x="244" y="104" text-anchor="middle">route handler</text>
+
+  <!-- Request: outside in, through both registered layers -->
+  <path class="ill-request" d="M56 88h134" stroke-width="1.5" />
+  <path class="ill-request-head" d="M190 84l6 4-6 4z" />
+  <text class="ill-mute small" x="86" y="78">request</text>
+
+  <!-- Response: unwinds from the handler back out -->
+  <path class="ill-response" d="M196 112H62" stroke-width="1.5" />
+  <path class="ill-response-head" d="M62 108l-6 4 6 4z" />
+  <text class="ill-mute small" x="86" y="128">response</text>
+</svg>

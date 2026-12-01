@@ -382,6 +382,10 @@ Browsers preflight non-simple cross-origin requests before the real call.
 See: [CORS](https://fastapi.tiangolo.com/tutorial/cors/)
 
 ### Custom middleware
+
+![Middleware registered first sits innermost, so the request crosses add_header, then CORSMiddleware, before the route handler, and the response unwinds back out.](/assets/illustrations/fastapi-middleware.svg "Registered first sits innermost; the response unwinds outward.")
+<!-- {: .-figure } -->
+
 ```python
 @app.middleware("http")
 async def add_header(request, call_next):

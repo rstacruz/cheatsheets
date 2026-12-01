@@ -91,7 +91,7 @@ export default defineConfig({
 
 The config points the CLI at the schema, migrations folder, and database. See: [drizzle.config.ts](https://orm.drizzle.team/docs/drizzle-config-file)
 
-## Migrations and sync
+## drizzle-kit commands
 <!-- {: .-three-column} -->
 
 ### Generate a migration
@@ -142,11 +142,11 @@ Generates schema files from tables that already exist. See: [pull](https://orm.d
 ### Open Studio
 
 ```bash
-npx drizzle-kit studio --port 4983
+npx drizzle-kit studio
 ```
 <!-- {: data-highlight="studio"} -->
 
-Opens the table browser; the default port is 4983. See: [Studio](https://orm.drizzle.team/docs/drizzle-kit-studio)
+Opens Studio on the default port 4983. See: [Studio](https://orm.drizzle.team/docs/drizzle-kit-studio)
 
 ## Schema
 
@@ -247,7 +247,8 @@ import {
 } from 'drizzle-orm/pg-core'
 
 export const users = pgTable('users', {
-  id: serial('id').primaryKey()
+  id: serial('id').primaryKey(),
+  name: text('name').notNull()
 })
 export const posts = pgTable('posts', {
   id: serial('id').primaryKey(),
@@ -318,7 +319,7 @@ await db.insert(users).values({
   email: 'ada@example.com'
 }).onConflictDoUpdate({
   target: users.email,
-  set: { name: 'Ada' }
+  set: { name: 'Ada Lovelace' }
 })
 ```
 <!-- {: data-highlight="onConflictDoUpdate("} -->
@@ -414,7 +415,7 @@ await db.query.users.findFirst({
 ```
 <!-- {: data-highlight="with:; where:"} -->
 
-Each nested relation accepts its own `where()` and `columns()` options. See: [Relational queries](https://orm.drizzle.team/docs/rqb)
+Each nested relation accepts its own `where` and `columns` options. See: [Relational queries](https://orm.drizzle.team/docs/rqb)
 
 ## Transactions
 

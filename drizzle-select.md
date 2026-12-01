@@ -51,7 +51,7 @@ await db.select().from(users)
 ```
 <!-- {: data-highlight=".where(; .orderBy("} -->
 
-**Composes a query.** Chain filters before awaiting the promise. See [Operators](https://orm.drizzle.team/docs/operators).
+**Filters and sorts rows.** Chain options before awaiting the promise. See [Operators](https://orm.drizzle.team/docs/operators).
 
 ### Join tables
 <!-- {: .-snippet} -->
@@ -90,4 +90,4 @@ await db.select({
 [{"count":1}]
 ```
 
-**Returns one row.** The cast keeps the count as a number in node-postgres. See [Select](https://orm.drizzle.team/docs/select).
+**Counts rows as a number.** The cast keeps node-postgres from returning a string. See [Select](https://orm.drizzle.team/docs/select).

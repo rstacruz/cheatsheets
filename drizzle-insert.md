@@ -54,7 +54,7 @@ await db.insert(users).values([
 
 ```ts
 await db.insert(users).values({
-  name: 'Ada L.',
+  name: 'Ada',
   email: 'ada@example.com'
 }).onConflictDoUpdate({
   target: users.email,

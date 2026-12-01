@@ -24,6 +24,13 @@ links:
 
 ```ts
 import { relations } from 'drizzle-orm'
+import {
+  integer, pgTable, serial
+} from 'drizzle-orm/pg-core'
+
+export const users = pgTable('users', {
+  id: serial('id').primaryKey()
+})
 
 export const posts = pgTable('posts', {
   id: serial('id').primaryKey(),

@@ -17,7 +17,7 @@ links:
 ## Studio
 <!-- {: .-snippets} -->
 
-### Open the browser
+### Open Studio
 <!-- {: .-snippet} -->
 
 ```bash

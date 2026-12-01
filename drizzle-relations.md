@@ -5,7 +5,7 @@ link_title: Drizzle relations
 category: Databases
 layout: snippet
 parent: /drizzle
-description: "Define a foreign key with `integer().references()`, then add `relations()` helpers so `db.query` can load related rows."
+description: "Define a foreign key with `integer('author_id').references()`, then add `relations()` helpers so `db.query` can load related rows."
 created_at: 2026-12-02
 updated: 2026-12-02
 last_verified_with: "Drizzle ORM 0.45.4."
@@ -35,6 +35,16 @@ export const usersRelations = relations(
   users,
   ({ many }) => ({ posts: many(posts) })
 )
+
+export const postsRelations = relations(
+  posts,
+  ({ one }) => ({
+    author: one(users, {
+      fields: [posts.authorId],
+      references: [users.id]
+    })
+  })
+)
 ```
 <!-- {: data-highlight=".references("} -->
 
@@ -54,7 +64,12 @@ export const profiles = pgTable('profiles', {
 
 export const profilesRelations = relations(
   profiles,
-  ({ one }) => ({ user: one(users) })
+  ({ one }) => ({
+    user: one(users, {
+      fields: [profiles.userId],
+      references: [users.id]
+    })
+  })
 )
 ```
 <!-- {: data-highlight=".unique()"} -->

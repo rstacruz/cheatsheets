@@ -37,12 +37,12 @@ npx drizzle-kit studio --port 3000
 
 **Changes the port.** The CLI default is 4983. See [Studio](https://orm.drizzle.team/docs/drizzle-kit-studio).
 
-### Restrict the host
+### Expose all interfaces
 <!-- {: .-snippet} -->
 
 ```bash
-npx drizzle-kit studio --host 127.0.0.1
+npx drizzle-kit studio --host 0.0.0.0
 ```
 <!-- {: data-highlight="--host"} -->
 
-**Binds one interface.** Use this to avoid listening on all hosts. See [Studio](https://orm.drizzle.team/docs/drizzle-kit-studio).
+**Binds every interface.** Use this in a container; the default binds to localhost. See [Studio](https://orm.drizzle.team/docs/drizzle-kit-studio).

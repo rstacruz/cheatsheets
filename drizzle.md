@@ -1,7 +1,7 @@
 ---
 title: Drizzle
 subtitle: Type-safe SQL ORM
-description: "Drizzle: define `pgTable` schemas, run `drizzle-kit generate` and `migrate`, then query with `db.select()`, `db.query.users.findMany()`, and transactions."
+description: "Drizzle: define `pgTable` schemas, run `drizzle-kit generate` and `migrate`, query with `db.select()`, `db.query.users.findMany()`, and transactions."
 category: Databases
 logo: { set: icon-park-outline, name: data-server }
 created_at: 2026-12-02
@@ -91,10 +91,10 @@ export default defineConfig({
 
 The config points the CLI at the schema, migrations folder, and database. See: [drizzle.config.ts](https://orm.drizzle.team/docs/drizzle-config-file)
 
-## Migrations
+## Migrations and sync
 <!-- {: .-three-column} -->
 
-### Generate SQL
+### Generate a migration
 
 ```bash
 npx drizzle-kit generate --name add_posts
@@ -112,7 +112,7 @@ npx drizzle-kit migrate
 
 Applies pending migrations in order using the config's credentials. See: [migrate](https://orm.drizzle.team/docs/drizzle-kit-migrate)
 
-### Push the schema
+### Sync the schema
 
 ```bash
 npx drizzle-kit push
@@ -139,7 +139,7 @@ npx drizzle-kit pull
 
 Generates schema files from tables that already exist. See: [pull](https://orm.drizzle.team/docs/drizzle-kit-pull)
 
-### Browse tables
+### Open Studio
 
 ```bash
 npx drizzle-kit studio --port 4983
@@ -157,6 +157,7 @@ import { pgTable, serial, text } from 'drizzle-orm/pg-core'
 
 export const users = pgTable('users', {
   id: serial('id').primaryKey(),
+  name: text('name').notNull(),
   email: text('email').notNull().unique()
 })
 ```
@@ -190,6 +191,7 @@ import {
 
 export const users = pgTable('users', {
   id: serial('id').primaryKey(),
+  name: text('name').notNull(),
   email: text('email').notNull().unique(),
   createdAt: timestamp('created_at').defaultNow().notNull()
 })
@@ -202,12 +204,14 @@ Column builders chain constraints in any order before the table is defined. See:
 
 ```ts
 import {
-  index, integer, pgTable, serial, text, uniqueIndex
+  boolean, index, integer, pgTable, serial, text, uniqueIndex
 } from 'drizzle-orm/pg-core'
 
 export const posts = pgTable('posts', {
   id: serial('id').primaryKey(),
   slug: text('slug').notNull(),
+  title: text('title').notNull(),
+  published: boolean('published').default(false).notNull(),
   authorId: integer('author_id')
 }, (table) => [
   index('posts_author_idx').on(table.authorId),
@@ -238,13 +242,17 @@ export const users = pgTable('users', {
 
 ```ts
 import { relations } from 'drizzle-orm'
-import { integer, pgTable, serial } from 'drizzle-orm/pg-core'
+import {
+  boolean, integer, pgTable, serial, text
+} from 'drizzle-orm/pg-core'
 
 export const users = pgTable('users', {
   id: serial('id').primaryKey()
 })
 export const posts = pgTable('posts', {
   id: serial('id').primaryKey(),
+  title: text('title').notNull(),
+  published: boolean('published').default(false).notNull(),
   authorId: integer('author_id').references(() => users.id)
 })
 
@@ -264,7 +272,7 @@ The foreign key enforces the link; `relations()` names it for nested queries. Se
 
 ## Queries
 
-### Select
+### Select columns
 
 ```ts
 const rows = await db.select({
@@ -288,9 +296,9 @@ await db.select().from(posts)
 ```
 <!-- {: data-highlight=".where(; .orderBy("} -->
 
-Operators such as `eq`, `and`, and `desc` compose a `WHERE` clause. See: [Operators](https://orm.drizzle.team/docs/operators)
+Operators such as `eq` and `and` build the filter; `desc` sorts the result. See: [Operators](https://orm.drizzle.team/docs/operators)
 
-### Insert
+### Insert and return a row
 
 ```ts
 const [user] = await db.insert(users).values({
@@ -351,12 +359,14 @@ Add `returning()` when the deleted values are needed by the caller. See: [Delete
 ```ts
 import { sql } from 'drizzle-orm'
 
-await db.select({ count: sql`count(*)` }).from(posts)
+await db.select({
+  count: sql<number>`cast(count(*) as int)`
+}).from(posts)
 // [{ count: 2 }]
 ```
 <!-- {: data-highlight="count(*)"} -->
 
-Raw SQL expressions can be selected alongside typed columns. See: [Select](https://orm.drizzle.team/docs/select)
+The cast keeps `count(*)` an integer instead of a bigint string. See: [Select](https://orm.drizzle.team/docs/select)
 
 ## Joins and relations
 
@@ -366,7 +376,7 @@ Raw SQL expressions can be selected alongside typed columns. See: [Select](https
 import { eq } from 'drizzle-orm'
 
 await db.select({
-  post: posts.title,
+  title: posts.title,
   author: users.name
 }).from(posts)
   .innerJoin(users, eq(posts.authorId, users.id))
@@ -375,7 +385,7 @@ await db.select({
 
 The join condition uses the same operators as a `where()` clause. See: [Joins](https://orm.drizzle.team/docs/joins)
 
-### Nested reads
+### Load related rows
 
 ```ts
 await db.query.users.findMany({
@@ -402,13 +412,13 @@ await db.query.users.findFirst({
   }
 })
 ```
-<!-- {: data-highlight="findFirst(; columns:"} -->
+<!-- {: data-highlight="with:; where:"} -->
 
 Each nested relation accepts its own `where()` and `columns()` options. See: [Relational queries](https://orm.drizzle.team/docs/rqb)
 
 ## Transactions
 
-### Commit
+### Commit together
 
 ```ts
 await db.transaction(async (tx) => {
@@ -440,12 +450,12 @@ await db.transaction(async (tx) => {
 
 #### Companion recipes
 
-- [Generate and apply migrations](./drizzle-migrate)
-- [Push a Drizzle schema](./drizzle-push)
+- [Generate a Drizzle migration](./drizzle-migrate)
+- [Sync a Drizzle schema](./drizzle-push)
 - [Define Drizzle relations](./drizzle-relations)
-- [Select rows with Drizzle](./drizzle-select)
-- [Insert rows with Drizzle](./drizzle-insert)
-- [Use Drizzle transactions](./drizzle-transaction)
+- [Select columns with Drizzle](./drizzle-select)
+- [Insert and return a row with Drizzle](./drizzle-insert)
+- [Commit a Drizzle transaction](./drizzle-transaction)
 - [Open Drizzle Studio](./drizzle-studio)
 <!-- {: .-also-see} -->
 

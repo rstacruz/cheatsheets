@@ -5,7 +5,7 @@ link_title: Drizzle select rows
 category: Databases
 layout: snippet
 parent: /drizzle
-description: "Use `db.select().from(users).where(eq(users.id, 1))` to fetch rows, then add `orderBy()`, `limit()`, or joins."
+description: "Use `db.select().from(users)` to fetch rows, then add `where()`, `orderBy()`, or joins."
 created_at: 2026-12-02
 updated: 2026-12-02
 last_verified_with: "Drizzle ORM 0.45.4."
@@ -57,8 +57,10 @@ await db.select().from(users)
 <!-- {: .-snippet} -->
 
 ```ts
+import { eq } from 'drizzle-orm'
+
 await db.select({
-  post: posts.title,
+  title: posts.title,
   author: users.name
 }).from(posts)
   .innerJoin(
@@ -77,7 +79,7 @@ await db.select({
 import { sql } from 'drizzle-orm'
 
 await db.select({
-  count: sql`count(*)`
+  count: sql<number>`cast(count(*) as int)`
 }).from(posts)
 ```
 <!-- {: data-highlight="count(*)"} -->
@@ -88,4 +90,4 @@ await db.select({
 [{"count":1}]
 ```
 
-**Returns one row.** Drizzle parameterizes values in the `sql` template. See [Select](https://orm.drizzle.team/docs/select).
+**Returns one row.** The cast keeps the count as a number in node-postgres. See [Select](https://orm.drizzle.team/docs/select).

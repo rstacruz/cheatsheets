@@ -17,7 +17,7 @@ links:
 ## Insert
 <!-- {: .-snippets} -->
 
-### Insert one row
+### Insert and return a row
 <!-- {: .-snippet} -->
 
 ```ts

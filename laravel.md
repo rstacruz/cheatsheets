@@ -745,3 +745,6 @@ See: [Authenticating](https://laravel.com/docs/12.x/http-tests#session-and-authe
 
 [SQL cheatsheet](./sql)
 <!-- {: .-crosslink} -->
+
+[Laravel Blade cheatsheet](./laravel-blade)
+<!-- {: .-crosslink} -->

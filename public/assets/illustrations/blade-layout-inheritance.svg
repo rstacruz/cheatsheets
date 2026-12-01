@@ -1,0 +1,55 @@
+<svg class="ill-blade-inherit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-blade-inherit .ill-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-blade-inherit .ill-chrome { fill: var(--muted-foreground); fill-opacity: .1; }
+    .ill-blade-inherit .ill-slot { fill: var(--card); stroke: var(--muted-foreground); stroke-opacity: .55; stroke-dasharray: 4 3; }
+    .ill-blade-inherit .ill-block { fill: var(--primary); fill-opacity: .12; stroke: var(--primary); stroke-width: 1.5; }
+    .ill-blade-inherit .ill-rule { fill: var(--muted-foreground); fill-opacity: .3; }
+    .ill-blade-inherit .ill-ink { fill: var(--foreground); }
+    .ill-blade-inherit .ill-mute { fill: var(--muted-foreground); }
+    .ill-blade-inherit .ill-arrow { stroke: var(--primary); fill: none; stroke-width: 2; }
+    .ill-blade-inherit .ill-head { fill: var(--primary); }
+    .ill-blade-inherit text {
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .ill-blade-inherit .mono {
+      font-family: var(--font-mono);
+      font-size: 8px;
+    }
+  </style>
+
+  <!-- A section block, sized and centred like the gap it will fill -->
+  <text class="ill-mute" x="8" y="86">child view</text>
+  <rect class="ill-block" x="8" y="96" width="96" height="48" rx="6" />
+  <text class="ill-ink mono" x="56" y="117" text-anchor="middle">@section('content')</text>
+  <text class="ill-ink" x="56" y="133" text-anchor="middle">Posts</text>
+
+  <!-- The parent page with its named, empty slot -->
+  <rect class="ill-frame" x="132" y="16" width="144" height="168" rx="8" />
+  <path class="ill-chrome" d="M132 24a8 8 0 0 1 8-8h128a8 8 0 0 1 8 8v18H132z" />
+  <text class="ill-mute" x="144" y="34">layout</text>
+  <rect class="ill-rule" x="144" y="58" width="70" height="5" rx="2.5" />
+  <rect class="ill-rule" x="144" y="72" width="96" height="5" rx="2.5" />
+  <rect class="ill-slot" x="156" y="96" width="96" height="48" rx="6" />
+  <text class="ill-mute mono" x="204" y="124" text-anchor="middle">@yield('content')</text>
+  <rect class="ill-rule" x="144" y="158" width="88" height="5" rx="2.5" />
+  <rect class="ill-rule" x="144" y="172" width="56" height="5" rx="2.5" />
+
+  <!-- The same page, composed -->
+  <rect class="ill-frame" x="300" y="16" width="112" height="168" rx="8" />
+  <path class="ill-chrome" d="M300 24a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8v18H300z" />
+  <text class="ill-mute" x="312" y="34">result</text>
+  <rect class="ill-rule" x="312" y="58" width="56" height="5" rx="2.5" />
+  <rect class="ill-rule" x="312" y="72" width="80" height="5" rx="2.5" />
+  <rect class="ill-block" x="308" y="96" width="96" height="48" rx="6" />
+  <text class="ill-ink" x="356" y="125" text-anchor="middle">Posts</text>
+  <rect class="ill-rule" x="312" y="158" width="88" height="5" rx="2.5" />
+  <rect class="ill-rule" x="312" y="172" width="56" height="5" rx="2.5" />
+
+  <!-- Insert into the named gap, then the composed page -->
+  <path class="ill-arrow" d="M104 120h44" />
+  <path class="ill-head" d="M156 120l-8-5v10z" />
+  <path class="ill-arrow" d="M276 120h16" />
+  <path class="ill-head" d="M300 120l-8-5v10z" />
+</svg>

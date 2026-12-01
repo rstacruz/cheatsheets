@@ -10,24 +10,30 @@ links:
 category: Networking
 weight: -1
 created_at: 2013-03-26
-updated: 2026-11-26
+updated: 2026-12-01
 last_verified_with: "rsync 3.5.2."
+last_verified_at: 2026-12-01
 tier: t3
 ---
 
-### Basic example
-
+### Trailing slashes
 <!-- {: .-prime} -->
 
-```bash
-# syncing folder src into dest:
-rsync -avz ./src /dest
-# syncing the content of src into dest:
-rsync -avz ./src/ /dest
-```
-<!-- {: data-highlight="rsync -avz"} -->
+![Copying src/ puts a.txt and nested/b.txt directly in dest; copying src adds a nested src folder](/assets/illustrations/rsync-trailing-slash.svg "The slash decides whether dest holds the files or an extra src folder.")
+<!-- {: .-figure } -->
 
-See: [rsync(1) usage](https://download.samba.org/pub/rsync/rsync.1#USAGE)
+#### Resulting trees
+
+```text
+rsync -a src/ dest/     rsync -a src dest/
+dest/a.txt              dest/src/a.txt
+dest/nested/b.txt       dest/src/nested/b.txt
+```
+<!-- {: data-highlight="src/; src dest/"} -->
+
+A trailing slash on `src` copies its contents; without it, `src` becomes a child of `dest`. A slash on `dest` changes nothing. With `--delete`, `src/` prunes `dest`, while `src` prunes `dest/src`.
+
+See: [rsync(1) USAGE](https://download.samba.org/pub/rsync/rsync.1#USAGE) — a trailing slash on the source avoids creating an additional directory level at the destination.
 
 ### OSX
 

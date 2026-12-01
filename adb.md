@@ -1,6 +1,6 @@
 ---
 title: adb (Android Debug Bridge)
-subtitle: Android device debugging bridge
+subtitle: Android device commands
 logo: { set: icon-park-outline, name: android }
 category: CLI
 weight: -1
@@ -8,17 +8,34 @@ authors:
   - github: ZackNeyland
 last_verified_with: "Android SDK Platform-Tools 37.0.3."
 created_at: 2018-03-06
-updated: 2026-11-14
+updated: 2026-12-01
 tier: t3
 intro: |
-  [adb](https://developer.android.com/tools/adb) talks to an Android device
-  over USB or Wi-Fi. This sheet targets platform-tools 37.
+  [adb](https://developer.android.com/tools/adb) runs commands on Android
+  devices over USB or Wi-Fi. This sheet covers the commands used most.
 links:
   - title: adb documentation
     url: https://developer.android.com/tools/adb
 ---
 
 ## Basics
+
+### Common commands
+
+| Command                 | Card                                      |
+| ----------------------- | ----------------------------------------- |
+| `adb devices`           | [Devices](#devices)                       |
+| `adb wait-for-device`   | [Devices](#devices)                       |
+| `adb connect HOST:PORT` | [Wireless debugging](#wireless-debugging) |
+| ---                     | ---                                      |
+| `adb install app.apk`   | [Installing apps](#installing-apps)       |
+| `adb pull REMOTE LOCAL` | [File transfer](#file-transfer)           |
+| `adb shell COMMAND`     | [Remote shell](#remote-shell)             |
+| `adb logcat`            | [Logcat](#logcat)                         |
+| `adb reboot`            | [Power and system](#power-and-system)     |
+<!-- {: .-headers} -->
+
+See: [adb documentation](https://developer.android.com/tools/adb)
 
 ### Devices
 
@@ -45,13 +62,12 @@ See: [adb documentation](https://developer.android.com/tools/adb)
 
 ```bash
 adb pair 192.168.1.20:37123     # code from the pairing dialog
-adb connect 192.168.1.20:5555   # wireless debugging port
+adb connect 192.168.1.20:37895   # wireless debugging port
 adb disconnect 192.168.1.20:5555
 adb tcpip 5555                  # Android 10 and lower, after USB
 ```
 
-`pair` uses the port shown in the pairing dialog; `connect` uses the wireless
-debugging port. `adb mdns services` discovers devices on the network.
+`pair` uses the port shown in the pairing dialog; `connect` uses the port shown for wireless debugging. `adb mdns services` discovers devices on the network.
 
 See: [Connect over Wi-Fi](https://developer.android.com/tools/adb#connect-to-a-device-over-wi-fi)
 
@@ -143,7 +159,7 @@ See: [Port forwarding](https://developer.android.com/tools/adb#forwardports)
 | `adb logcat -G 16M`         | Set the buffer size          |
 | ---                         | ---                          |
 | `adb logcat -s MyTag`       | Filter to one tag            |
-| `adb logcat *:E`            | Errors only                  |
+| `adb logcat '*:E'`          | Errors only                  |
 | `adb logcat -f out.log`     | Write to a file              |
 
 See: [Logcat](https://developer.android.com/tools/logcat)
@@ -180,7 +196,7 @@ See: [Bug reports](https://developer.android.com/studio/debug/bug-report)
 | Command                                              | Description       |
 | ---                                                  | ---               |
 | `adb shell am start -n com.example/.MainActivity`    | Start an activity |
-| `adb shell am start -a android.intent.action.VIEW`   | Send a VIEW intent|
+| `adb shell am start -a android.intent.action.VIEW`   | Send a VIEW intent |
 | `adb shell am force-stop com.example`                | Stop the app      |
 | `adb shell monkey -p com.example 1`                  | Launch the app    |
 | `adb shell input tap 500 800`                        | Tap a coordinate  |
@@ -219,6 +235,13 @@ adb emu avd name
 See: [Emulator console](https://developer.android.com/studio/run/emulator-console)
 
 ## Also see
+
+- [Wait for an Android device](./adb-wait-for-device)
+- [Fix adb not detecting a device](./adb-devices-not-showing)
+- [Copy files from an Android device](./adb-pull-file)
+- [Filter logcat by tag or app](./adb-logcat-filter)
+- [Connect adb over Wi-Fi](./adb-connect-wireless)
+- [Type and tap with adb shell input](./adb-shell-input)
 
 - [adb documentation](https://developer.android.com/tools/adb)
 - [Platform tools release notes](https://developer.android.com/tools/releases/platform-tools)

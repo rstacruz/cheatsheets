@@ -10,7 +10,6 @@ description: "Run `dotnet new sln -n shop` to create a solution file, then `dotn
 last_verified_with: ".NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28
-tier: t3
 links:
   - title: dotnet sln
     url: https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-sln

@@ -10,7 +10,6 @@ description: "Run `SET session:1 token EX 60` to expire a key after 60 seconds; 
 last_verified_with: "Redis 8.10.3."
 created_at: 2026-11-27
 updated: 2026-11-28
-tier: t3
 links:
   - title: Redis cheatsheet
     url: /redis

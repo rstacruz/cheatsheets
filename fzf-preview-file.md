@@ -10,7 +10,6 @@ description: "Run `fzf --preview 'cat {}'` to show the highlighted file's conten
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: fzf preview window
     url: https://github.com/junegunn/fzf#preview-window

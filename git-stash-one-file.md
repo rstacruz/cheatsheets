@@ -8,7 +8,6 @@ layout: snippet
 parent: /git-stash
 description: "Run `git stash push -- app.txt` to stash that file alone and leave the rest of the working tree untouched."
 last_verified_with: "git 2.56.0."
-tier: t3
 created_at: 2026-11-27
 updated: 2026-11-28
 links:

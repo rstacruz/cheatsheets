@@ -105,6 +105,23 @@ describe('getSEOPropsForPage()', () => {
     expect(output.meta.description).toContain('How to undo a Git commit')
   })
 
+  test('snippets never get a t1 date suffix', () => {
+    const page = {
+      slug: 'claude-code-code-review',
+      markdown: '',
+      frontmatter: {
+        title: 'How to run a Claude Code code review',
+        layout: 'snippet' as const,
+        created_at: new Date('2026-12-01'),
+        updated: new Date('2026-12-01')
+      },
+      tier: 't1' as const
+    }
+    expect(getSEOPropsForPage(page).title).toEqual(
+      'How to run a Claude Code code review'
+    )
+  })
+
   test('uses the description verbatim, without the intro', () => {
     const output = getSEOPropsForPage({
       slug,

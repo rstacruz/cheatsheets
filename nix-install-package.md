@@ -7,7 +7,6 @@ category: Package managers
 layout: snippet
 parent: /nix
 description: "Run `nix profile add nixpkgs#hello` to install a package into your profile for new shells."
-tier: t3
 last_verified_with: "Nix 2.35.6."
 created_at: 2026-11-28
 updated: 2026-11-28

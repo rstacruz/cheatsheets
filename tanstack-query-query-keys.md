@@ -8,7 +8,6 @@ layout: snippet
 parent: /tanstack-query
 description: "Use `queryKey: ['todo', todoId]` so each item caches separately and `['todos']` still invalidates by prefix."
 last_verified_with: "TanStack Query 5.108.4."
-tier: t3
 created_at: 2026-12-01
 updated: 2026-12-01
 links:

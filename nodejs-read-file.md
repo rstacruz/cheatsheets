@@ -10,7 +10,6 @@ description: "Use `readFile` from `node:fs/promises` with `await` to read a UTF-
 last_verified_with: "Node.js 26.13.1."
 created_at: 2026-11-23
 updated: 2026-11-28
-tier: t3
 links:
   - title: Node.js fs
     url: https://nodejs.org/api/fs.html

@@ -129,7 +129,7 @@ export const SheetFrontmatterSchema = z
       .enum(['t1', 't2', 't3'])
       .optional()
       .describe(
-        'Review tier: t1 weekly, t2 every six weeks, t3 best effort; see `_docs/tiers.md`. A t1 <title> ends with the `updated` month and year.'
+        'Review tier: t1 weekly, t2 every six weeks, t3 best effort; see `_docs/tiers.md`. Snippets inherit it from `parent` and must not set it. A t1 <title> ends with the `updated` month and year.'
       ),
     layout: z
       .enum(['snippet'])
@@ -212,6 +212,14 @@ export const SheetFrontmatterSchema = z
         code: z.ZodIssueCode.custom,
         path: ['intro'],
         message: '`intro` is required except on snippet and archived sheets'
+      })
+    }
+
+    if (value.layout === 'snippet' && value.tier) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['tier'],
+        message: 'snippets inherit their tier from `parent`; do not set `tier`'
       })
     }
 

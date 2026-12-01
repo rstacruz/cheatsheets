@@ -10,7 +10,6 @@ description: "Run `set -euo pipefail` to exit on errors, reject unset variables,
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-23
 updated: 2026-11-28
-tier: t3
 links:
   - title: Bash set builtin
     url: https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html

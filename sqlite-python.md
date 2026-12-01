@@ -7,7 +7,6 @@ category: Databases
 layout: snippet
 parent: /sqlite
 description: "Call `sqlite3.connect('app.db')` then `execute()` and `fetchall()` to open a database and read every row."
-tier: t3
 last_verified_with: "Python 3.14.10, SQLite 3.54.0."
 created_at: 2026-11-27
 updated: 2026-11-28

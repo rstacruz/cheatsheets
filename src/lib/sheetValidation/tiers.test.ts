@@ -1,5 +1,5 @@
 import { getPages } from '../page'
-import { isListed } from '../page/accessors'
+import { isListed, isSnippet } from '../page/accessors'
 
 test('every tiered sheet is listed', async () => {
   const pages = Object.values(await getPages())
@@ -22,5 +22,16 @@ test('every tiered sheet is listed', async () => {
       tiered.some((page) => page.frontmatter.tier === tier),
       `no sheets in ${tier}`
     ).toBe(true)
+  }
+})
+
+test('snippets have their parent tier', async () => {
+  const pages = await getPages()
+  const snippets = Object.values(pages).filter(isSnippet)
+  expect(snippets.length).toBeGreaterThan(0)
+
+  for (const page of snippets) {
+    const parentSlug = page.frontmatter.parent?.replace(/^\//, '')
+    expect(page.tier, page.slug).toBe(pages[parentSlug ?? '']?.frontmatter.tier)
   }
 })

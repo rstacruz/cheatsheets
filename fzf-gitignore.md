@@ -10,7 +10,6 @@ description: "Run `fd --type f --strip-cwd-prefix | fzf` to search only files th
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: Respecting .gitignore
     url: https://github.com/junegunn/fzf#respecting-gitignore

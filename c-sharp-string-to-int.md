@@ -10,7 +10,6 @@ description: "Call `int.TryParse` to convert a string without throwing; bad inpu
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-26
-tier: t3
 links:
   - title: Parse numbers
     url: https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/types/how-to-convert-a-string-to-a-number

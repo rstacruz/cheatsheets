@@ -7,7 +7,6 @@ category: Databases
 layout: snippet
 parent: /sqlite
 description: "Run `.import --csv people.csv people` to create the `people` table with columns named from the CSV header row."
-tier: t3
 last_verified_with: "SQLite 3.54.0."
 created_at: 2026-11-27
 updated: 2026-11-28

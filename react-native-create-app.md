@@ -7,7 +7,6 @@ category: JavaScript frameworks
 layout: snippet
 parent: /react-native
 description: "Run `npx create-expo-app@latest my-app` then `cd my-app` to create an Expo project from the default template."
-tier: t3
 last_verified_with: "React Native 0.88.1, Expo SDK 58.1.0."
 last_verified_at: 2026-11-28
 created_at: 2026-11-28

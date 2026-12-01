@@ -8,6 +8,7 @@ import {
   SheetFrontmatterSchema,
   type SheetFrontmatter
 } from '../src/types/SheetFrontmatter'
+import { getSheetTier } from '../src/lib/page/tiers'
 import { DEFAULT_LABEL, openPrSheetPaths } from './lib/openPrFiles'
 
 const DAY_MS = 86_400_000
@@ -39,7 +40,11 @@ export type Options = {
   label: string
 }
 
-type Sheet = { slug: string; frontmatter: SheetFrontmatter }
+type Sheet = {
+  slug: string
+  frontmatter: SheetFrontmatter
+  tier: SheetFrontmatter['tier']
+}
 type Dependencies = {
   root?: string
   excludedPaths?: Set<string>
@@ -94,14 +99,20 @@ export function parseOptions(args: string[]): Options {
 }
 
 /** Frontmatter straight from disk; Node cannot use `getPages()`' Vite glob */
-export function loadSheets(root = process.cwd()): Sheet[] {
-  return listSheetFiles(root).map((path) => {
+export function loadSheets(root = process.cwd()) {
+  const sheets = listSheetFiles(root).map((path) => {
     const source = readFileSync(join(root, path), 'utf8')
     return {
       slug: path.replace(/\.md$/, ''),
       frontmatter: SheetFrontmatterSchema.parse(grayMatter(source).data)
     }
   })
+  const bySlug = Object.fromEntries(sheets.map((sheet) => [sheet.slug, sheet]))
+
+  return sheets.map((sheet) => ({
+    ...sheet,
+    tier: getSheetTier(sheet, bySlug)
+  }))
 }
 
 export function findDueSheets(
@@ -112,8 +123,8 @@ export function findDueSheets(
   const asOf = Date.parse(`${options.date}T00:00:00Z`)
   const cutoff = asOf - AGE_DAYS[options.tier] * DAY_MS
 
-  const rows = sheets.flatMap(({ slug, frontmatter }) => {
-    if (frontmatter.tier !== options.tier || !isListed({ frontmatter })) {
+  const rows = sheets.flatMap(({ slug, frontmatter, tier }) => {
+    if (tier !== options.tier || !isListed({ frontmatter })) {
       return []
     }
     if (excluded.has(`${slug}.md`)) return []

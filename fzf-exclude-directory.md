@@ -10,7 +10,6 @@ description: "Run `fzf --walker-skip dist,coverage` to skip named directories du
 last_verified_with: "fzf 0.75.0."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: fzf usage
     url: https://github.com/junegunn/fzf#usage

@@ -7,7 +7,6 @@ category: JavaScript testing
 layout: snippet
 parent: /playwright-js
 description: "Use `expect(page.getByText('Saved')).toBeVisible()` to retry a web-first visibility assertion until the element appears."
-tier: t3
 last_verified_with: "Playwright 1.65.1."
 created_at: 2026-11-28
 updated: 2026-11-28

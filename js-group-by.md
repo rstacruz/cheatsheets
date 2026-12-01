@@ -7,7 +7,6 @@ category: JavaScript
 layout: snippet
 parent: /js-object
 description: "Call `Object.groupBy(people, person => person.team)` to group objects into arrays keyed by that property's value."
-tier: t3
 last_verified_with: "Node.js 26.13.1."
 created_at: 2026-11-28
 updated: 2026-11-28

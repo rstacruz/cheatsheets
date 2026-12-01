@@ -10,7 +10,6 @@ description: "Run `flatpak update` to refresh all installed apps, runtimes, and 
 created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_with: "Flatpak 1.18.4."
-tier: t3
 links:
   - title: flatpak update
     url: https://docs.flatpak.org/en/latest/flatpak-command-reference.html#flatpak-update

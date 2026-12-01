@@ -10,7 +10,6 @@ description: "Use `printf '\\033[38;2;255;0;0mred\\033[0m\\n'` to print red from
 last_verified_with: "ISO/IEC 8613-6, Bash 5.3.0."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: ANSI escape code
     url: https://en.wikipedia.org/wiki/ANSI_escape_code

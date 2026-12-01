@@ -10,7 +10,6 @@ description: "Run `for _ in {1..5}; do` with a body before `done` to repeat it f
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-27
 updated: 2026-11-28
-tier: t3
 links:
   - title: Bash for loop cheatsheet
     url: /bash-for-loop

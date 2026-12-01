@@ -10,7 +10,6 @@ description: "Use `1 or 2 => \"small\",` arms to match several values in a C# sw
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28
-tier: t3
 links:
   - title: Switch expression
     url: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/switch-expression

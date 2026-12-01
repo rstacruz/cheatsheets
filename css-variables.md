@@ -10,7 +10,6 @@ description: "Set `--accent: tomato;` on `:root` and read it with `color: var(--
 last_verified_with: "CSS Custom Properties Module Level 1, CSS Properties and Values API Level 1."
 created_at: 2026-11-24
 updated: 2026-11-28
-tier: t3
 links:
   - title: MDN custom properties
     url: https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties

@@ -4,11 +4,13 @@ import {
   SheetFrontmatterSchema,
   type SheetFrontmatter
 } from '~/types/SheetFrontmatter'
+import { getSheetTier, type SheetTier } from './page/tiers'
 
 export type SheetPage = {
   slug: string
   markdown: string
   frontmatter: SheetFrontmatter
+  tier?: SheetTier
 }
 
 class FrontmatterValidationError extends Error {
@@ -77,5 +79,10 @@ export function mapGlobToPages(
 
     result[slug] = { slug, markdown: res.content, frontmatter }
   }
+  for (const page of Object.values(result)) {
+    const tier = getSheetTier(page, result)
+    if (tier) page.tier = tier
+  }
+
   return result
 }

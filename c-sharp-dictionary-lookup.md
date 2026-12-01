@@ -10,7 +10,6 @@ description: "Call `TryGetValue` to look up a key and get its value in one step;
 last_verified_with: "C# 15, .NET 11.0.100."
 created_at: 2026-11-26
 updated: 2026-11-28
-tier: t3
 links:
   - title: Dictionary<TKey,TValue>
     url: https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2

@@ -10,7 +10,6 @@ description: "Use `while IFS= read -r line` with `< <(git ls-files)` to read com
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-27
 updated: 2026-11-28
-tier: t3
 links:
   - title: Bash for loop cheatsheet
     url: /bash-for-loop

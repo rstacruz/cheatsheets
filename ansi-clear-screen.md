@@ -10,7 +10,6 @@ description: "Use `printf '\\033[2J\\033[H'` to clear the screen and home the cu
 last_verified_with: "ECMA-48 5th edition, ncurses 6.6."
 created_at: 2026-11-28
 updated: 2026-11-28
-tier: t3
 links:
   - title: console_codes(4)
     url: https://man7.org/linux/man-pages/man4/console_codes.4.html

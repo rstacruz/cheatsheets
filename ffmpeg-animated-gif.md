@@ -10,7 +10,6 @@ description: "Run `ffmpeg -i in.mp4 out.gif` to convert a whole clip into an ani
 last_verified_with: "ffmpeg 9.0.2."
 created_at: 2026-11-25
 updated: 2026-11-28
-tier: t3
 intro: |
   Convert video to animated GIF with ffmpeg, including palette generation, trimming, and resizing.
 links:

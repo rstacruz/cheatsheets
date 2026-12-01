@@ -50,7 +50,6 @@ dest/nested/b.txt
 # mirror src into dest/src, deleting extras
 rsync -a --delete src dest/
 ```
-<!-- {: data-highlight="--delete src dest/"} -->
 
 #### Before
 

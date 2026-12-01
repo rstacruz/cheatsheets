@@ -43,7 +43,6 @@ dest/nested/b.txt
 # copy nested contents into dest
 rsync -a src/nested/ dest/
 ```
-<!-- {: data-highlight="src/nested/"} -->
 
 #### Result
 

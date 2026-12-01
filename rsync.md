@@ -24,12 +24,12 @@ tier: t3
 
 #### Resulting trees
 
-```text
-rsync -a src/ dest/     rsync -a src dest/
-dest/a.txt              dest/src/a.txt
-dest/nested/b.txt       dest/src/nested/b.txt
-```
-<!-- {: data-highlight="src/; src dest/"} -->
+| Command | Resulting tree |
+| --- | --- |
+| `rsync -a src/ dest/` | `dest/a.txt`, `dest/nested/b.txt` |
+| `rsync -a src dest/` | `dest/src/a.txt`, `dest/src/nested/b.txt` |
+| `rsync -a src/ dest` | Same tree as `src/ dest/` |
+<!-- {: .-headers} -->
 
 A trailing slash on `src` copies its contents; without it, `src` becomes a child of `dest`. For directory copies, a slash on `dest` changes nothing. With `--delete`, `src/` prunes `dest`; `src` prunes `dest/src`.
 
@@ -42,54 +42,53 @@ See: [rsync(1) USAGE](https://download.samba.org/pub/rsync/rsync.1#USAGE) — a 
 --exclude '.Spotlight-V100'
 --exclude '.fseventsd'
 ```
-<!-- {: data-highlight="--exclude"} -->
 
 See: [rsync(1) --exclude](https://download.samba.org/pub/rsync/rsync.1#opt--exclude)
 
 ### Transfer options
 
-```bash
--z, --compress
--n, --dry-run
-    --partial   # allows resuming of aborted syncs
-    --bwlimit=RATE    # limit socket I/O bandwidth
-```
-<!-- {: data-highlight="--compress; --dry-run; --partial; --bwlimit=RATE"} -->
+| Flag | Description |
+| --- | --- |
+| `-z, --compress` | Compress file data |
+| `-n, --dry-run` | Show what would transfer |
+| `--partial` | Keep partial files |
+| `--bwlimit=RATE` | Limit socket I/O bandwidth |
+<!-- {: .-headers} -->
 
 See: [rsync(1) --compress](https://download.samba.org/pub/rsync/rsync.1#opt--compress)
 
 ### Display options
 
-```bash
--q, --quiet
--v, --verbose
-    --stats
--h, --human-readable
-    --progress
--P                     # same as --partial --progress
-```
-<!-- {: data-highlight="--quiet; --verbose; --stats; --progress"} -->
+| Flag | Description |
+| --- | --- |
+| `-q, --quiet` | Suppress output |
+| `-v, --verbose` | Show transferred files |
+| `--stats` | Print transfer statistics |
+| `-h, --human-readable` | Human-readable numbers |
+| `--progress` | Show transfer progress |
+| `-P` | Same as `--partial --progress` |
+<!-- {: .-headers} -->
 
 See: [rsync(1) --verbose](https://download.samba.org/pub/rsync/rsync.1#opt--verbose)
 
 ### Skipping options
 
-```bash
--u, --update     # skip files newer on dest
--c, --checksum   # skip based on checksum, not mod-time & size
-```
-<!-- {: data-highlight="--update; --checksum"} -->
+| Flag | Description |
+| --- | --- |
+| `-u, --update` | Skip files newer on dest |
+| `-c, --checksum` | Compare checksums instead of mod-time and size |
+<!-- {: .-headers} -->
 
 See: [rsync(1) --update](https://download.samba.org/pub/rsync/rsync.1#opt--update)
 
 ### Backup options
 
-```bash
--b, --backup           # backup with suffix
-    --suffix=SUFFIX    # default ~ without --backup-dir
-    --backup-dir=DIR
-```
-<!-- {: data-highlight="--backup; --suffix=SUFFIX"} -->
+| Flag | Description |
+| --- | --- |
+| `-b, --backup` | Back up files with a suffix |
+| `--suffix=SUFFIX` | Suffix; defaults to `~` without `--backup-dir` |
+| `--backup-dir=DIR` | Write backups to a directory |
+<!-- {: .-headers} -->
 
 See: [rsync(1) --backup](https://download.samba.org/pub/rsync/rsync.1#opt--backup)
 
@@ -97,27 +96,27 @@ See: [rsync(1) --backup](https://download.samba.org/pub/rsync/rsync.1#opt--backu
 
 #### Patterns
 
-```bash
---exclude=PATTERN
---include=PATTERN
-```
-<!-- {: data-highlight="--exclude=PATTERN; --include=PATTERN"} -->
+| Flag | Description |
+| --- | --- |
+| `--exclude=PATTERN` | Exclude matching paths |
+| `--include=PATTERN` | Include matching paths |
+<!-- {: .-headers} -->
 
 #### From files
 
-```bash
---exclude-from=FILE
---include-from=FILE
---files-from=FILE    # read list of filenames from FILE
-```
-<!-- {: data-highlight="--exclude-from=FILE; --include-from=FILE; --files-from=FILE"} -->
+| Flag | Description |
+| --- | --- |
+| `--exclude-from=FILE` | Read exclude patterns from a file |
+| `--include-from=FILE` | Read include patterns from a file |
+| `--files-from=FILE` | Read a filename list from a file |
+<!-- {: .-headers} -->
 
 #### CVS excludes
 
-```bash
--C, --cvs-exclude    # exclude from local/global .cvsignore
-```
-<!-- {: data-highlight="--cvs-exclude"} -->
+| Flag | Description |
+| --- | --- |
+| `-C, --cvs-exclude` | Exclude from local and global `.cvsignore` |
+<!-- {: .-headers} -->
 
 See: [rsync(1) --include](https://download.samba.org/pub/rsync/rsync.1#opt--include)
 
@@ -125,29 +124,29 @@ See: [rsync(1) --include](https://download.samba.org/pub/rsync/rsync.1#opt--incl
 
 #### Archive mode
 
-```bash
--a, --archive    # archive (-rlptgoD)
-```
-<!-- {: data-highlight="--archive"} -->
+| Flag | Description |
+| --- | --- |
+| `-a, --archive` | Archive mode (`-rlptgoD`) |
+<!-- {: .-headers} -->
 
 #### Individual flags
 
-```bash
--r, --recursive
--l, --links      # copy symlinks as links
--p, --perms      # preserve permissions
--t, --times      # preserve times
--g, --group      # preserve group
--o, --owner      # preserve owner
--D               # same as --devices --specials
-```
-<!-- {: data-highlight="--recursive; --links; --perms; --times"} -->
+| Flag | Description |
+| --- | --- |
+| `-r, --recursive` | Recurse into directories |
+| `-l, --links` | Copy symlinks as links |
+| `-p, --perms` | Preserve permissions |
+| `-t, --times` | Preserve times |
+| `-g, --group` | Preserve group |
+| `-o, --owner` | Preserve owner |
+| `-D` | Same as `--devices --specials` |
+<!-- {: .-headers} -->
 
 #### Deletion
 
-```bash
---delete         # delete extra files
-```
-<!-- {: data-highlight="--delete"} -->
+| Flag | Description |
+| --- | --- |
+| `--delete` | Delete extra files in `dest` |
+<!-- {: .-headers} -->
 
 See: [rsync(1) --archive](https://download.samba.org/pub/rsync/rsync.1#opt--archive)

@@ -43,7 +43,6 @@ dest/nested/b.txt
 # copy src contents into dest
 rsync -a src/ dest
 ```
-<!-- {: data-highlight="src/ dest"} -->
 
 #### Result
 
@@ -61,7 +60,6 @@ dest/nested/b.txt
 # copy one file into a named directory
 rsync -a src/a.txt dest/
 ```
-<!-- {: data-highlight="src/a.txt dest/"} -->
 
 #### Result
 

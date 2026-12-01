@@ -53,7 +53,6 @@ nested/b.txt
 # list files that would be deleted
 rsync -avn --delete src/ dest/
 ```
-<!-- {: data-highlight="-avn --delete"} -->
 
 #### Input
 

@@ -43,7 +43,6 @@ dest/src/nested/b.txt
 # copy src into a new backup parent
 rsync -a src backup/
 ```
-<!-- {: data-highlight="src backup/"} -->
 
 #### Result
 

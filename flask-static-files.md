@@ -51,10 +51,11 @@ def report(name):
 #### Output
 
 ```text
-static body
+200
+quarter one
 ```
 
-**Accepts nested paths.** `send_from_directory()` safely resolves the name and returns 404 if missing. See [send_from_directory](https://flask.palletsprojects.com/en/stable/api/#flask.send_from_directory).
+**Serves nested paths.** `GET /reports/2026/q1.txt` returned this body; `send_from_directory()` resolves the name safely. See [send_from_directory](https://flask.palletsprojects.com/en/stable/api/#flask.send_from_directory).
 
 ### Force a download
 <!-- {: .-snippet} -->

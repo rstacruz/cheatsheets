@@ -303,7 +303,7 @@ response.set_cookie("theme", "dark")
 ```
 <!-- {: data-highlight="response.headers[; set_cookie("} -->
 
-Set headers and cookies on the response before returning it.
+Cookies last for the browser session unless `max_age` is set.
 
 See: [Response.set_cookie](https://flask.palletsprojects.com/en/stable/api/#flask.Response.set_cookie)
 
@@ -566,7 +566,7 @@ The built-in server is for development; point a WSGI server at the app factory.
 
 See: [Deploying to production](https://flask.palletsprojects.com/en/stable/deploying/)
 
-### Configure for production
+### Session cookie flags
 
 ```python
 app.config["SESSION_COOKIE_SECURE"] = True
@@ -574,6 +574,6 @@ app.config["SESSION_COOKIE_HTTPONLY"] = True
 ```
 <!-- {: data-highlight="SESSION_COOKIE_SECURE; SESSION_COOKIE_HTTPONLY"} -->
 
-Serve over HTTPS and keep debug mode off in production.
+`SECURE` sends cookies only over HTTPS; `HTTPONLY` blocks JavaScript access.
 
 See: [Configuration](https://flask.palletsprojects.com/en/stable/config/)

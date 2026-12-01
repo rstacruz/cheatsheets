@@ -20,11 +20,11 @@ links:
 ### Install the CLI
 
 ```sh
-npm install supabase --save-dev
+npm install supabase --save-dev --save-exact
 ```
 <!-- {: data-highlight="npm install supabase"} -->
 
-Pin an exact CLI version in `package.json` so the team shares one CLI. Update with `npm update supabase --save-dev`, `brew upgrade supabase`, or `scoop update supabase`.
+Pin an exact CLI version in `package.json` so the team shares one CLI. Update with `npm install supabase@latest --save-dev --save-exact`, `brew upgrade supabase`, or `scoop update supabase`.
 
 See: [Install the CLI](https://supabase.com/docs/guides/local-development/cli/getting-started#installing-the-supabase-cli)
 

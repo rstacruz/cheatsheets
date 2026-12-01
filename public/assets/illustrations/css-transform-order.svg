@@ -1,0 +1,59 @@
+<svg class="ill-transform-order" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-transform-order .ill-code {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .ill-transform-order .ill-caption {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .ill-transform-order .ill-start {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+    .ill-transform-order .ill-step {
+      fill: var(--card);
+      stroke: var(--muted-foreground);
+      stroke-width: 1.5;
+    }
+    .ill-transform-order .ill-end {
+      fill: var(--card);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .ill-transform-order .ill-arrow {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .ill-transform-order .ill-head { fill: var(--primary); }
+  </style>
+
+  <!-- translateX(50px) rotate(45deg): rotate() runs first -->
+  <text class="ill-code" x="14" y="18">translateX(50px) rotate(45deg)</text>
+  <text class="ill-caption" x="14" y="36">turn in place, then move right</text>
+
+  <rect class="ill-start" x="31" y="59" width="18" height="18" />
+  <line class="ill-arrow" x1="49" y1="68" x2="101" y2="68" />
+  <path class="ill-head" d="M94 64 L101 68 L94 72 Z" />
+  <rect class="ill-step" x="104.73" y="59" width="18" height="18" transform="rotate(45 113.73 68)" />
+  <line class="ill-arrow" x1="126.46" y1="68" x2="147.27" y2="68" />
+  <path class="ill-head" d="M140.27 64 L147.27 68 L140.27 72 Z" />
+  <rect class="ill-end" x="151" y="59" width="18" height="18" transform="rotate(45 160 68)" />
+
+  <!-- rotate(45deg) translateX(50px): translateX() runs first -->
+  <text class="ill-code" x="14" y="104">rotate(45deg) translateX(50px)</text>
+  <text class="ill-caption" x="14" y="122">move right, then turn — the move tilts too</text>
+
+  <rect class="ill-start" x="31" y="137" width="18" height="18" />
+  <line class="ill-arrow" x1="49" y1="146" x2="101" y2="146" />
+  <path class="ill-head" d="M94 142 L101 146 L94 150 Z" />
+  <rect class="ill-step" x="101" y="137" width="18" height="18" />
+  <line class="ill-arrow" x1="119" y1="155" x2="139.04" y2="175.04" />
+  <path class="ill-head" d="M131.26 172.92 L139.04 175.04 L136.92 167.26 Z" />
+  <rect class="ill-end" x="136.4" y="172.4" width="18" height="18" transform="rotate(45 145.4 181.4)" />
+</svg>

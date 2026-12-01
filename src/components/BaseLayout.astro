@@ -9,7 +9,7 @@ import '@fontsource/manrope/800.css'
 import '@fontsource-variable/geist'
 import GoogleAnalytics from '~/analytics/GoogleAnalytics.astro'
 import Fullres from '~/analytics/Fullres.astro'
-import { fullres, googleAnalytics } from '~/config'
+import { fullres, googleAnalytics, site } from '~/config'
 
 export type Props = {
   title?: string
@@ -35,6 +35,12 @@ const analyticsEnabled = googleAnalytics.enabled
     </script>
     <meta name="generator" content={Astro.generator} />
     <link rel="shortcut icon" type="image/png" href="/assets/favicon.png" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Devhints.io — new cheatsheets"
+      href={`${site.url}/rss.xml`}
+    />
     {/* Title */}
     {props.title ? <title>{props.title}</title> : null}
     {/* Google tag */}

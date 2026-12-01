@@ -44,12 +44,23 @@ const headingStyles = {
       links={{ canonical: `${site.url}/snippets` }}
       meta={{ description: t.description }}
     />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Devhints.io — new recipes"
+      href={`${site.url}/rss/new-recipes.xml`}
+    />
   </Fragment>
   <TopNav noEdit noShare />
   <div class={styles.body}>
     <div class={headingStyles.root}>
       <h1 class={headingStyles.h1}>{t.title}</h1>
       <p class={headingStyles.tagline}>{t.description}</p>
+      <p class="mt-4 text-base">
+        <a class="underline" href="/rss.xml">
+          RSS
+        </a>
+      </p>
     </div>
     <div role="main">
       {snippetCategories.map((category) => (

@@ -50,7 +50,7 @@ pnpm dlx --package cowsay \
 ```
 <!-- {: data-highlight="--package"} -->
 
-**Installs extra packages.** `-c` runs the command through a shell. See [pnx options](https://pnpm.io/cli/pnx#--package-name).
+**Adds helper packages.** `--package` installs them into the temporary environment; `-c` runs the command through a shell. See [pnx options](https://pnpm.io/cli/pnx#--package-name).
 
 ### Allow build scripts
 <!-- {: .-snippet} -->

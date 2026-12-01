@@ -78,4 +78,4 @@ pnpm -r run build
 ```
 <!-- {: data-highlight="--filter app"} -->
 
-**Lists projects differently.** pnpm reads `pnpm-workspace.yaml`; without one, install creates it from the `workspaces` field. See [Workspace](https://pnpm.io/workspaces).
+**Maps workspace flags.** `-w` becomes `--filter`; `--workspaces` becomes `-r`. pnpm reads `pnpm-workspace.yaml`, or creates it from `workspaces` in `package.json`. See [Workspace](https://pnpm.io/workspaces).

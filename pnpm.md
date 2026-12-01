@@ -27,7 +27,7 @@ fragments:
   - "--lockfile-only"
 keywords: [pnpm commands, pnpm workspace, pnpm vs npm, pnpm dlx, pnpm lockfile]
 intro: |
-  [pnpm](https://pnpm.io/) is a Node.js package manager that stores packages once in a content-addressed store and links them into projects.
+  [pnpm](https://pnpm.io/) is a Node.js package manager that keeps one copy of each package in a content-addressed store and links them into projects.
 links:
   - title: pnpm documentation
     url: https://pnpm.io/
@@ -62,6 +62,16 @@ See: [pnpm install](https://pnpm.io/cli/install)
 | `pnpm add -E lodash`      | Pin an exact version      |
 
 See: [pnpm add](https://pnpm.io/cli/add)
+
+### Update packages
+
+```bash
+pnpm update
+pnpm update --latest
+```
+<!-- {: data-highlight="pnpm update"} -->
+
+See: [pnpm update](https://pnpm.io/cli/update)
 
 ### Remove packages
 
@@ -169,19 +179,29 @@ pnpm --filter '@scope/*' test
 
 See: [Filtering](https://pnpm.io/filtering)
 
-### Include dependencies and dependents
+### Filter by relationship
 
 ```bash
 pnpm --filter 'app...' test
 pnpm --filter 'app^...' test
 pnpm --filter '...lib' test
-pnpm --filter '!app' run build
 ```
-<!-- {: data-highlight="app...; app^...; ...lib; !app"} -->
+<!-- {: data-highlight="app...; app^...; ...lib"} -->
 
-`...` follows dependencies; leading `...` follows dependents; `!` excludes.
+`...` follows dependencies; leading `...` follows dependents.
 
 See: [Filtering](https://pnpm.io/filtering#matching)
+
+### Exclude a package
+
+```bash
+pnpm --filter '!app' run build
+```
+<!-- {: data-highlight="!app"} -->
+
+A leading `!` removes matching projects from the selection.
+
+See: [Excluding](https://pnpm.io/filtering#excluding)
 
 ### Share a version with a catalog
 
@@ -240,13 +260,12 @@ CI enables frozen installs by default; the command fails when `pnpm-lock.yaml` i
 
 See: [pnpm install](https://pnpm.io/cli/install#--frozen-lockfile)
 
-### Regenerate the lockfile
+### Resolve and repair the lockfile
 
 ```bash
 pnpm install --lockfile-only
 pnpm install --fix-lockfile
 pnpm install --update-checksums
-pnpm update --latest
 ```
 <!-- {: data-highlight="--lockfile-only"} -->
 
@@ -265,7 +284,7 @@ pnpm store status
 ```
 <!-- {: data-highlight="pnpm store"} -->
 
-The store keeps unpacked packages once; `prune` removes unreferenced ones.
+The store keeps one copy of each unpacked package; `prune` removes unreferenced ones.
 
 See: [pnpm store](https://pnpm.io/cli/store)
 
@@ -288,24 +307,25 @@ See: [pnpm cache](https://pnpm.io/cli/cache)
 
 ```bash
 pnpm list --depth 0
+pnpm list --depth Infinity
 pnpm list --long
 pnpm why lodash
 ```
 <!-- {: data-highlight="pnpm list; pnpm why"} -->
 
-`--long` adds detail; `--depth Infinity` shows the full tree; `pnpm why` explains a package.
+`--depth 0` lists direct dependencies; `--depth Infinity` shows the full tree; `pnpm why` explains a package.
 
 See: [pnpm list](https://pnpm.io/cli/list), [pnpm why](https://pnpm.io/cli/why)
 
 ### Health checks
 
-| Command                     | Use                          |
-| --------------------------- | ---------------------------- |
-| `pnpm outdated`             | List outdated dependencies   |
-| `pnpm audit`                | Check known vulnerabilities  |
-| `pnpm audit --fix`          | Force safe versions          |
-| `pnpm audit --fix=update`   | Re-resolve safe versions     |
-| `pnpm doctor`               | Diagnose the installation    |
+| Command                     | Use                                |
+| --------------------------- | ---------------------------------- |
+| `pnpm outdated`             | List outdated dependencies         |
+| `pnpm audit`                | Check known vulnerabilities        |
+| `pnpm audit --fix`          | Adds overrides for fixed versions  |
+| `pnpm audit --fix=update`   | Updates packages to fixed versions |
+| `pnpm doctor`               | Diagnose the installation          |
 
 See: [pnpm audit](https://pnpm.io/cli/audit), [pnpm doctor](https://pnpm.io/cli/doctor)
 

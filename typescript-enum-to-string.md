@@ -51,7 +51,7 @@ enum Status { Active, Paused }
 console.log(Status[Status.Active])
 console.log(Status[1])
 ```
-<!-- {: data-highlight="Status[Status.Active]"} -->
+<!-- {: data-highlight="Status[Status.Active]; Status[1]"} -->
 
 #### Output
 
@@ -73,7 +73,7 @@ type StatusName = keyof typeof Status
 const statusName: StatusName = 'Paused'
 console.log(statusName)
 ```
-<!-- {: data-highlight="keyof typeof"} -->
+<!-- {: data-highlight="keyof typeof Status"} -->
 
 #### Output
 

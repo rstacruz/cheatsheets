@@ -48,7 +48,7 @@ const lengthOf = <T extends { length: number }>(
 
 console.log(lengthOf(['a', 'b']))
 ```
-<!-- {: data-highlight="<T extends"} -->
+<!-- {: data-highlight="<T extends { length: number }>"} -->
 
 #### Output
 

@@ -68,7 +68,7 @@ const editable = [...ids]
 editable.push(3)
 console.log(editable.sort((a, b) => b - a))
 ```
-<!-- {: data-highlight="[...ids]"} -->
+<!-- {: data-highlight="[...ids]; push; .sort("} -->
 
 #### Output
 

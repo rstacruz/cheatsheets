@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: tree }
 category: Build tools
 layout: snippet
 parent: /typescript
-description: 'Set `"paths": { "@/*": ["./src/*"] }` in tsconfig; TypeScript 7 removed `baseUrl` and requires targets to start with `./`.'
+description: 'Set `"paths": { "@/*": ["./src/*"] }` in tsconfig; TypeScript 7 removed `baseUrl`, so targets are relative to the config file.'
 last_verified_with: "TypeScript 7.0.2."
 created_at: 2026-12-01
 updated: 2026-12-01
@@ -34,7 +34,7 @@ links:
 ```
 <!-- {: data-highlight='"@/*": ["./src/*"]'} -->
 
-**Maps the alias.** TypeScript 7 removed `baseUrl`; each target path now starts with `./`. See [paths](https://www.typescriptlang.org/tsconfig#paths).
+**Maps the alias.** TypeScript 7 removed `baseUrl`; targets are relative to the config file. See [paths](https://www.typescriptlang.org/tsconfig#paths).
 
 ### Import through the alias
 <!-- {: .-snippet} -->
@@ -46,11 +46,11 @@ console.log(db)
 ```
 <!-- {: data-highlight="@/db"} -->
 
-#### Resolution trace
+#### Check resolution
 
 ```bash
-tsc -p . --listFiles \
-  | grep -o 'src/db.ts'
+tsc -p . --noEmit && \
+  ls src/db.ts
 ```
 
 #### Output
@@ -59,9 +59,9 @@ tsc -p . --listFiles \
 src/db.ts
 ```
 
-**Resolves at type check time.** `paths` changes module lookup but leaves the emitted specifier untouched. See [Modules](https://www.typescriptlang.org/docs/handbook/2/modules.html).
+**Resolves at type check time.** `paths` changes module lookup but leaves the emitted specifier untouched; a broken alias fails before `ls` runs. See [Modules](https://www.typescriptlang.org/docs/handbook/2/modules.html).
 
-### Mirror the alias for Node
+### Use Node subpath imports
 <!-- {: .-snippet} -->
 
 #### package.json

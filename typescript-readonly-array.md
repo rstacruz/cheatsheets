@@ -76,7 +76,7 @@ console.log(editable.sort((a, b) => b - a))
 [ 3, 2, 1 ]
 ```
 
-**Copies before sorting.** The spread makes a mutable array; the original stays untouched. See [Arrays](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#arrays).
+**Makes a mutable copy.** The spread makes a mutable array; the original stays untouched. See [Arrays](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#arrays).
 
 ### Use a readonly tuple
 <!-- {: .-snippet} -->

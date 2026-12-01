@@ -40,9 +40,9 @@ try {
 boom
 ```
 
-**Narrows before reading.** Caught values are `unknown` under `strict`; only `any` or `unknown` may be annotated. See [instanceof narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#instanceof-narrowing).
+**Narrows before reading.** Caught values are `unknown` under `strict`; check the value's type first. See [instanceof narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#instanceof-narrowing).
 
-### Check a string
+### Narrow to string
 <!-- {: .-snippet} -->
 
 ```ts

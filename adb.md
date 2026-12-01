@@ -1,6 +1,6 @@
 ---
 title: adb (Android Debug Bridge)
-subtitle: Android device debugging bridge
+subtitle: Android device commands
 logo: { set: icon-park-outline, name: android }
 category: CLI
 weight: -1
@@ -8,17 +8,34 @@ authors:
   - github: ZackNeyland
 last_verified_with: "Android SDK Platform-Tools 37.0.3."
 created_at: 2018-03-06
-updated: 2026-11-14
+updated: 2026-12-01
 tier: t3
 intro: |
-  [adb](https://developer.android.com/tools/adb) talks to an Android device
-  over USB or Wi-Fi. This sheet targets platform-tools 37.
+  [adb](https://developer.android.com/tools/adb) runs commands on Android
+  devices over USB or Wi-Fi. This sheet covers the commands used most.
 links:
   - title: adb documentation
     url: https://developer.android.com/tools/adb
 ---
 
 ## Basics
+
+### Common commands
+
+| Command                  | Card                            |
+| ------------------------ | ------------------------------- |
+| `adb devices`            | [Device states](#devices)       |
+| `adb wait-for-device`    | [Device states](#devices)       |
+| `adb connect HOST:PORT`  | [Wi-Fi setup](#wireless-debugging) |
+| --- | --- |
+| `adb install app.apk`    | [Install apps](#installing-apps) |
+| `adb pull REMOTE LOCAL`  | [File transfer](#file-transfer) |
+| `adb shell COMMAND`      | [Remote shell](#remote-shell)   |
+| `adb logcat`             | [Logcat](#logcat)               |
+| `adb reboot`             | [Power](#power-and-system)      |
+<!-- {: .-headers} -->
+
+See: [adb documentation](https://developer.android.com/tools/adb)
 
 ### Devices
 
@@ -219,6 +236,13 @@ adb emu avd name
 See: [Emulator console](https://developer.android.com/studio/run/emulator-console)
 
 ## Also see
+
+- [Wait for an Android device](./adb-wait-for-device)
+- [Fix adb not detecting a device](./adb-devices-not-showing)
+- [Copy files from an Android device](./adb-pull-file)
+- [Filter logcat by tag or app](./adb-logcat-filter)
+- [Connect adb over Wi-Fi](./adb-connect-wireless)
+- [Type and tap with adb shell input](./adb-shell-input)
 
 - [adb documentation](https://developer.android.com/tools/adb)
 - [Platform tools release notes](https://developer.android.com/tools/releases/platform-tools)

@@ -34,17 +34,17 @@ links:
 ```
 <!-- {: data-highlight="isActive"} -->
 
-**Applies a class when matched.** `NavLink` also adds a default `active` class. See [NavLink](https://reactrouter.com/start/framework/navigating#navlink).
+**Applies a class when matched.** Without a callback, `NavLink` adds `active` automatically. See [NavLink](https://reactrouter.com/start/framework/navigating#navlink).
 
 ### Exact match
 <!-- {: .-snippet} -->
 
 ```tsx
-<NavLink to='/' end>Home</NavLink>
+<NavLink to='/teams' end>Teams</NavLink>
 ```
 <!-- {: data-highlight="end"} -->
 
-**Matches one URL only.** Without `end`, `/` is active for every route. See [NavLink](https://reactrouter.com/api/components/NavLink).
+**Matches one URL only.** Without `end`, `/teams` also matches `/teams/42`. See [NavLink](https://reactrouter.com/api/components/NavLink).
 
 ### Pending state
 <!-- {: .-snippet} -->

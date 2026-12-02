@@ -37,6 +37,7 @@ revalidator.revalidate()
 ```tsx
 <Form
   action='/analytics'
+  method='post'
   defaultShouldRevalidate={false}
 >
 ```

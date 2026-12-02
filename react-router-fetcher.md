@@ -49,7 +49,7 @@ fetcher.submit(
 ```
 <!-- {: data-highlight="fetcher.submit("} -->
 
-**Posts from an event.** Use it when a button or timer, not a form, triggers the change. See [fetcher.submit](https://reactrouter.com/api/hooks/useFetcher#fetchersubmit).
+**Posts from an event.** Use it when a button or timer, not a form, triggers the change. See [fetcher.submit](https://reactrouter.com/api/hooks/useFetcher).
 
 ### Load extra data
 <!-- {: .-snippet} -->

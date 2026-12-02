@@ -76,7 +76,6 @@
   "rails-i18n#Form labels## helpers.label.<model>.<field>",
   "rails-i18n#Submit buttons## helpers.submit.<action>",
   "rails-plugins#acts as## your code will go here",
-  "react-router#URL params#// from the path `/inbox/messages/:id`",
   "react@16#Declaring multiple state variables#// ...",
   "react@16#Declaring multiple state variables#// Declare multiple state variables!",
   "react@16#Effect hook#// Update the document title using the browser API",

@@ -49,7 +49,7 @@ export async function action({
   return redirect(`/projects/${project.id}`)
 }
 ```
-<!-- {: data-highlight="redirect(`/projects"} -->
+<!-- {: data-highlight="redirect(`/projects/${project.id}`)"} -->
 
 **Opens the new record.** Actions commonly redirect after a successful write. See [Actions](https://reactrouter.com/start/data/actions).
 

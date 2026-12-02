@@ -63,7 +63,7 @@ const router = createBrowserRouter([
   { path: 'about', Component: About }
 ])
 ```
-<!-- {: data-highlight="createBrowserRouter"} -->
+<!-- {: data-highlight="createBrowserRouter("} -->
 
 #### Mount
 
@@ -90,7 +90,7 @@ import {
   </Routes>
 </BrowserRouter>
 ```
-<!-- {: data-highlight="BrowserRouter"} -->
+<!-- {: data-highlight="<BrowserRouter>"} -->
 
 Use `BrowserRouter` when a separate data layer handles fetching. See [Declarative mode](https://reactrouter.com/start/declarative/installation).
 
@@ -115,7 +115,7 @@ export default [
 ```
 <!-- {: data-highlight="@react-router/dev/routes"} -->
 
-Framework mode adds route modules, typed params and SSR. Hydration entries import `RouterProvider` from `react-router/dom`. See [Framework mode](https://reactrouter.com/start/framework/installation).
+Framework mode adds route modules, typed params and SSR. Templates hydrate with `HydratedRouter` from `react-router/dom`. See [Framework mode](https://reactrouter.com/start/framework/installation).
 
 ## Define routes
 
@@ -200,7 +200,7 @@ createBrowserRouter([
   { path: 'files/*', Component: Files }
 ])
 ```
-<!-- {: data-highlight=":teamId"} -->
+<!-- {: data-highlight=":teamId; :lang?; *"} -->
 
 #### Read params
 
@@ -339,7 +339,7 @@ if (!team) throw data('Not Found', { status: 404 })
 
 return redirect('/login')
 ```
-<!-- {: data-highlight="data("} -->
+<!-- {: data-highlight="data(; redirect("} -->
 
 Thrown responses render the nearest error boundary; `redirect()` returns a 302. See [redirect](https://reactrouter.com/api/utils/redirect).
 
@@ -521,7 +521,7 @@ isRouteErrorResponse(error) && <p>{error.status}</p>
 ```
 <!-- {: data-highlight="isRouteErrorResponse("} -->
 
-Errors bubble to the nearest `errorElement`. See [Route object](https://reactrouter.com/start/data/route-object#error-element).
+Errors bubble to the nearest `errorElement`. See [Route object](https://reactrouter.com/start/data/route-object).
 
 ### Route module boundaries
 

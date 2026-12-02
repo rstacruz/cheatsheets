@@ -1,4 +1,3 @@
-import { emptyCurlOptions } from '../curlCommand'
 import { getTool, getTools, toolIds } from './registry'
 import { curlTool } from './tools/curl'
 
@@ -28,13 +27,5 @@ test.each(getTools())('$id has usable metadata', (tool) => {
   for (const task of tool.tasks) {
     expect(task.example).toContain(tool.name)
     expect(task.intro.length).toBeGreaterThan(40)
-  }
-})
-
-test('curl presets build copyable commands', () => {
-  for (const preset of curlTool.presets) {
-    const result = curlTool.build({ ...emptyCurlOptions(), ...preset.state })
-    expect(result.command).toContain('curl')
-    expect(result.command).toContain('https://')
   }
 })

@@ -333,7 +333,6 @@ function setupCommandBuilder(root: HTMLElement) {
 
     if (hashTimer) window.clearTimeout(hashTimer)
     const command = tool.redact(result.command)
-    // Namespacing keeps share state distinct from heading anchors like #headers.
     const url = `${tool.sheet}#${HASH_PREFIX}${encodeURIComponent(command)}`
     hashTimer = window.setTimeout(
       () => history.replaceState(null, '', url),

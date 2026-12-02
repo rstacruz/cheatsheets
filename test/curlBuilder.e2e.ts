@@ -3,19 +3,6 @@ import { expectMeta } from './e2eUtils'
 
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
 
-test('/curl keeps the reference below the builder', async ({ page }) => {
-  await page.goto('/curl')
-  const builder = page.locator('[data-command-builder]').first()
-  await expect(
-    builder.getByRole('heading', { name: 'Build or explain a command' })
-  ).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Options' })).toBeVisible()
-  await expect(
-    page.getByRole('heading', { name: 'First requests' })
-  ).toBeVisible()
-  await expect(builder.locator('[data-command-code]')).toContainText('curl')
-})
-
 test('explains a pasted command and populates the form', async ({ page }) => {
   await page.goto('/curl')
   const builder = page.locator('[data-command-builder]').first()

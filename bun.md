@@ -408,7 +408,7 @@ bun test -t adds
 
 `-t` matches test names; a path filter needs a leading `./` or `/`.
 
-See: [Test CLI](https://bun.com/docs/test/configuration)
+See: [Run tests](https://bun.com/docs/test#run-tests)
 
 ### Write a test
 

@@ -52,5 +52,35 @@ const analyticsEnabled = googleAnalytics.enabled
   <body class={props.bodyClass ?? ''}>
     <Fullres siteKey={fullres.siteKey} enabled={fullres.enabled} />
     <slot />
+    <nav
+      aria-label="Footer"
+      class="px-6 py-8 text-xs text-muted-foreground-subtle"
+    >
+      <ul class="m-0 mx-auto flex max-w-home list-none flex-wrap items-center justify-center gap-x-2 gap-y-1 p-0">
+        <li>
+          <a class="inline-block py-1 underline" href="/rss.xml">
+            RSS
+          </a>
+        </li>
+        <li aria-hidden="true">·</li>
+        <li>
+          <a class="inline-block py-1 underline" href="/latest">
+            Latest
+          </a>
+        </li>
+        <li aria-hidden="true">·</li>
+        <li>
+          <a class="inline-block py-1 underline" href="/archive">
+            Archived
+          </a>
+        </li>
+        <li aria-hidden="true">·</li>
+        <li>
+          <a class="inline-block py-1 underline" href="/snippets">
+            Snippets
+          </a>
+        </li>
+      </ul>
+    </nav>
   </body>
 </html>

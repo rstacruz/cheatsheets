@@ -66,7 +66,7 @@ print(labeled)
 ```
 <!-- {: data-highlight="enumerated().map"} -->
 
-**Pairs values with offsets.** `enumerated()` yields `(offset:element:)` tuples. See [Array](https://developer.apple.com/documentation/swift/array).
+**Pairs values with offsets.** `enumerated()` yields `(offset: Int, element: String)` tuples. See [Array](https://developer.apple.com/documentation/swift/array).
 
 ### Map to a dictionary
 <!-- {: .-snippet} -->

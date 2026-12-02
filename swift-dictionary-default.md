@@ -33,7 +33,7 @@ links:
     url: ./swift
 ---
 
-## Dictionary lookups
+## Dictionary access
 <!-- {: .-snippets} -->
 
 ### Supply a default

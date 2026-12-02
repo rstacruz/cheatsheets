@@ -91,4 +91,4 @@ if let text = try? String(
 ```
 <!-- {: data-highlight="contentsOf:"} -->
 
-**Uses URL-based APIs.** `try?` turns a failed read into `nil`. See [Foundation](https://developer.apple.com/documentation/foundation/).
+**Reads from a URL.** `try?` turns a failed read into `nil`. See [Foundation](https://developer.apple.com/documentation/foundation/).

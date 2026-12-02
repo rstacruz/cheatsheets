@@ -75,7 +75,7 @@ let price: Double = 19.95
 ```
 <!-- {: data-highlight="let; var"} -->
 
-Prefer `let`; use `var` only when a value changes. Initializers usually determine the type.
+Prefer `let`; use `var` only when a value changes. The initial value usually sets the type.
 
 See: [The Basics](https://docs.swift.org/latest/documentation/the-swift-programming-language/thebasics/)
 
@@ -122,7 +122,7 @@ print(name[..<i])  // "Ma"
 ```
 <!-- {: data-highlight="name.index("} -->
 
-Strings use `String.Index`, not integer offsets; `..<` forms a half-open range.
+Subscripts take a `String.Index`; `index(_:offsetBy:)` advances from `startIndex`. `..<` forms a half-open range.
 
 See: [Strings and Characters](https://docs.swift.org/latest/documentation/the-swift-programming-language/stringsandcharacters/)
 
@@ -287,7 +287,7 @@ print(add(2))
 ```
 <!-- {: data-highlight="to b"} -->
 
-`_` omits a call label, `to` labels the second argument, and defaults make it optional.
+`_` omits a call label, `to` labels the second argument, and a default lets callers omit it.
 
 See: [Functions](https://docs.swift.org/latest/documentation/the-swift-programming-language/functions/)
 
@@ -396,7 +396,7 @@ struct User: Named {
 ```
 <!-- {: data-highlight="protocol Named"} -->
 
-Protocols state requirements; `{ get }` requires readability, not immutability.
+Protocols state requirements; `{ get }` requires a getter, and the property may still be settable.
 
 See: [Protocols](https://docs.swift.org/latest/documentation/the-swift-programming-language/protocols/)
 

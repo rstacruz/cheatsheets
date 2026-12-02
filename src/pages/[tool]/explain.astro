@@ -24,26 +24,7 @@ const canonical = tool
   ? `${site.url}${matchingTask ? `${tool.sheet}/${matchingTask.slug}` : tool.sheet}`
   : site.url
 
-const authFlagUsed = tool?.flags.some((flag) => {
-  const spellings = [flag.flag, ...(flag.aliases ?? [])]
-  const authFlag = /auth|password|token|credential/i.test(
-    `${flag.flag} ${flag.description} ${spellings.join(' ')}`
-  )
-  return (
-    authFlag &&
-    Boolean(parsed?.tokens.some((token) => spellings.includes(token.token)))
-  )
-})
-const secretInCommand =
-  /--(password|token|api[-_]?key|secret)\b|\bauthorization\s*:\s*bearer|-u\s/i.test(
-    command
-  )
-const hasSecret = Boolean(parsed?.secrets || authFlagUsed || secretInCommand)
-
-Astro.response.headers.set(
-  'Cache-Control',
-  hasSecret || !tool ? 'private, no-store' : 'public, s-maxage=3600'
-)
+Astro.response.headers.set('Cache-Control', 'private, no-store')
 if (!tool) Astro.response.status = 404
 
 const warnings = [...(parsed?.warnings ?? [])]

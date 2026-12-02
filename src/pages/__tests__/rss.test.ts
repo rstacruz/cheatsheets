@@ -37,7 +37,7 @@ const routes = [
     name: '/rss/new-recipes.xml',
     get: getRecipes,
     title: NEW_RECIPES_META.title,
-    includes: ['react-router-loader', 'gemini-cli-install'],
+    includes: ['react-router-loader', 'swift-unwrap-optional'],
     excludes: ['supabase', 'pnpm', ...EXCLUDED]
   }
 ] as const

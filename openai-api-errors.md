@@ -14,7 +14,7 @@ last_verified_at: 2026-12-02
 fragments:
   - "invalid_api_key"
   - "invalid_request"
-  - "status: 401"
+  - "error"
   - "error.message"
   - ".RateLimitError"
   - "APIConnectionE"
@@ -41,10 +41,11 @@ links:
 
 ```json
 {
-  "code": "invalid_api_key",
-  "param": null,
-  "type": "invalid_request_error",
-  "status": 401
+  "error": {
+    "code": "invalid_api_key",
+    "param": null,
+    "type": "invalid_request_error"
+  }
 }
 ```
 <!-- {: data-highlight="invalid_api_key"} -->
@@ -56,6 +57,9 @@ links:
 
 ```python
 import openai
+from openai import OpenAI
+
+client = OpenAI()
 
 try:
     response = client.responses.create(
@@ -65,8 +69,8 @@ except openai.APIConnectionError as e:
     print("Connection failed:", e)
 except openai.RateLimitError as e:
     print("Rate limited:", e)
-except openai.APIError as e:
-    print(e.status, e.code, e.message)
+except openai.APIStatusError as e:
+    print(e.status_code, e.code, e.message)
 ```
 <!-- {: data-highlight=".RateLimitError"} -->
 

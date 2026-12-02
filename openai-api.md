@@ -33,7 +33,7 @@ keywords:
   - Embeddings
   - Python SDK
 intro: |
-  The OpenAI API generates text and embeddings through the Responses API. This reference covers keys, requests, models, SDKs, and errors.
+  The OpenAI API generates text with the Responses API and vectors with the Embeddings API. This reference covers keys, requests, models, SDKs, and errors.
 links:
   - title: API reference
     url: https://developers.openai.com/api/reference/overview
@@ -169,7 +169,7 @@ response = client.responses.create(
     model="gpt-6.2-astra", input="Weather in Paris?", tools=tools
 )
 ```
-<!-- {: data-highlight="tools=tools"} -->
+<!-- {: data-highlight='"type": "function"'} -->
 
 Tool calls arrive as `function_call` items in `output`. See [Function calling](https://developers.openai.com/api/docs/guides/function-calling).
 
@@ -290,10 +290,11 @@ Each result carries an `index` matching its input. See [Embeddings guide](https:
 
 ```json
 {
-  "code": "invalid_api_key",
-  "param": null,
-  "type": "invalid_request_error",
-  "status": 401
+  "error": {
+    "code": "invalid_api_key",
+    "param": null,
+    "type": "invalid_request_error"
+  }
 }
 ```
 <!-- {: data-highlight="invalid_api_key"} -->
@@ -313,8 +314,8 @@ except openai.APIConnectionError as e:
     print("Connection failed:", e)
 except openai.RateLimitError as e:
     print("Rate limited:", e)
-except openai.APIError as e:
-    print(e.status, e.code, e.message)
+except openai.APIStatusError as e:
+    print(e.status_code, e.code, e.message)
 ```
 <!-- {: data-highlight=".RateLimitError"} -->
 
@@ -333,7 +334,7 @@ Inspect `code` to distinguish throttling from billing errors. See [Error codes](
 | `503`  | Model overloaded         |
 <!-- {: .-headers} -->
 
-Follow `Retry-After` on 429 and 503; spend limits need credits. See [Rate limits](https://developers.openai.com/api/docs/guides/rate-limits).
+Follow `Retry-After` on 429 and 503; spend-limit errors need a higher limit. See [Rate limits](https://developers.openai.com/api/docs/guides/rate-limits).
 
 ## Also see
 

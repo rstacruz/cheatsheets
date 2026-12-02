@@ -73,7 +73,7 @@ curl -N https://api.openai.com/v1/responses \
   -d '{"model":"gpt-6.2-astra",
        "input":"Say hello","stream":true}'
 ```
-<!-- {: data-highlight="-N"} -->
+<!-- {: data-highlight='"stream":true'} -->
 
 **Prints events as they arrive.** `-N` disables curl buffering. See [Streaming responses](https://developers.openai.com/api/docs/guides/streaming-responses).
 

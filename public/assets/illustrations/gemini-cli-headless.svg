@@ -1,0 +1,41 @@
+<svg class="ill-gemini-headless" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-gemini-headless .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-gemini-headless .ill-bar { fill: var(--muted); }
+    .ill-gemini-headless .ill-chip { fill: var(--muted); stroke: var(--border-strong); }
+    .ill-gemini-headless .ill-ink { fill: var(--foreground); }
+    .ill-gemini-headless .ill-mute { fill: var(--muted-foreground); }
+    .ill-gemini-headless .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-gemini-headless .ill-accent-fill { fill: var(--primary); }
+    .ill-gemini-headless text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-gemini-headless .mono { font-family: var(--font-mono); }
+    .ill-gemini-headless .ill-small { font-size: 8px; }
+  </style>
+
+  <!-- Terminal: one-shot command, JSON on stdout -->
+  <rect class="ill-frame" x="8" y="24" width="212" height="152" rx="8" />
+  <path class="ill-bar" d="M8 32a8 8 0 0 1 8-8h196a8 8 0 0 1 8 8v12H8z" />
+  <text class="ill-mute" x="18" y="38">terminal</text>
+
+  <text class="ill-ink mono ill-small" x="18" y="68">$ gemini -p "summarize package.json" \</text>
+  <text class="mono" x="18" y="86"><tspan class="ill-accent-fill">--output-format</tspan><tspan class="ill-ink"> json</tspan></text>
+  <text class="ill-mute mono" x="18" y="104">{"response":"adds headless mode"}</text>
+
+  <!-- Script / CI step reading the stream -->
+  <rect class="ill-frame" x="258" y="24" width="154" height="152" rx="8" />
+  <path class="ill-bar" d="M258 32a8 8 0 0 1 8-8h138a8 8 0 0 1 8 8v12H258z" />
+  <text class="ill-mute" x="270" y="38">script · CI</text>
+
+  <text class="ill-ink mono" x="270" y="104">$ jq -r '.response'</text>
+  <rect class="ill-chip" x="270" y="116" width="130" height="44" rx="6" />
+  <text class="ill-mute ill-small" x="280" y="132">result</text>
+  <text class="ill-ink mono" x="280" y="148">adds headless mode</text>
+
+  <!-- stdout stream, head landing on the consumer's border -->
+  <path class="ill-accent" d="M222 100h32" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m250 95 8 5-8 5z" />
+  <text class="ill-mute ill-small" x="240" y="90" text-anchor="middle">stdout</text>
+</svg>

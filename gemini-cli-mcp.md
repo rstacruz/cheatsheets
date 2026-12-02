@@ -1,0 +1,107 @@
+---
+title: How to add an MCP server to Gemini CLI
+link_title: Gemini CLI MCP servers
+subtitle: Connect tools over MCP
+logo: { src: /assets/logos/gemini.svg }
+category: Agents
+layout: snippet
+parent: /gemini-cli
+description: 'Add a server with `gemini mcp add`, choose `-s user` or project scope, and check connections with `gemini mcp list` or `/mcp list`.'
+last_verified_with: "Gemini CLI 0.72.0."
+created_at: 2026-12-02
+updated: 2026-12-02
+last_verified_at: 2026-12-02
+fragments:
+  - "gemini mcp add"
+  - "mcp list"
+  - "mcp remove"
+  - "-s user"
+  - "-s project"
+  - "--transport http"
+  - "--env"
+  - "--header"
+  - "--include-tools"
+  - "/mcp reload"
+  - "mcpServers"
+  - "httpUrl"
+  - "command"
+  - "env"
+  - "npx -y"
+links:
+  - title: Gemini CLI cheatsheet
+    url: /gemini-cli
+  - title: MCP servers
+    url: https://geminicli.com/docs/tools/mcp-server/
+  - title: CLI reference
+    url: https://geminicli.com/docs/cli/cli-reference/
+---
+
+## Connect servers
+<!-- {: .-snippets} -->
+
+### Add a stdio server
+<!-- {: .-snippet} -->
+
+```bash
+gemini mcp add github npx -y \
+  @modelcontextprotocol/server-github
+```
+<!-- {: data-highlight="gemini mcp add"} -->
+
+**Spawns a local MCP server.** The command and its arguments follow the server name. See [MCP servers](https://geminicli.com/docs/tools/mcp-server/).
+
+### Add an HTTP server
+<!-- {: .-snippet} -->
+
+```bash
+gemini mcp add --transport http api \
+  https://example.com/mcp
+```
+<!-- {: data-highlight="--transport http"} -->
+
+**Connects to a remote endpoint.** `--transport` also accepts `sse` and `stdio`, which is the default. See [MCP servers](https://geminicli.com/docs/tools/mcp-server/).
+
+### Choose a scope
+<!-- {: .-snippet} -->
+
+```bash
+gemini mcp add -s user db \
+  node server.js
+```
+<!-- {: data-highlight="-s user"} -->
+
+**Saves to user settings.** `-s project` is the default and writes `.gemini/settings.json`. See [MCP servers](https://geminicli.com/docs/tools/mcp-server/).
+
+### Configure in settings.json
+<!-- {: .-snippet} -->
+
+```json
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "API_KEY": "$API_KEY"
+      }
+    }
+  }
+}
+```
+<!-- {: data-highlight="mcpServers"} -->
+
+**Defines servers as JSON.** Use `httpUrl` or `url` instead of `command` for remote servers. See [server configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers).
+
+### Check connections
+<!-- {: .-snippet} -->
+
+```bash
+gemini mcp list
+gemini mcp remove github
+```
+<!-- {: data-highlight="gemini mcp list"} -->
+
+**Lists and removes configured servers.** In a session, `/mcp list` shows tools and `/mcp reload` restarts them. See [CLI reference](https://geminicli.com/docs/cli/cli-reference/#mcp-server-management).

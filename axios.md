@@ -162,9 +162,9 @@ const res = await axios.get('/users/1')
 res.data        // { id: 1, name: 'Ada' }
 res.status      // 200
 res.statusText  // 'OK'
-res.headers['content-type'] // 'application/json'
-res.config.method // 'get'
-res.request // underlying request object
+res.headers     // AxiosHeaders
+res.config      // { method: 'get', ... }
+res.request     // http.ClientRequest
 ```
 <!-- {: data-highlight="res.data; res.status"} -->
 
@@ -207,7 +207,7 @@ const [users, posts] = await Promise.all([
 ```
 <!-- {: data-highlight="Promise.all("} -->
 
-See: [axios on GitHub](https://github.com/axios/axios)
+See: [Promise.all()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all)
 
 ## Errors
 
@@ -267,13 +267,15 @@ api.interceptors.request.use((config) => {
 })
 
 api.interceptors.response.use(
-  (response) => response,
+  (response) => response.data,
   (error) => Promise.reject(error),
 )
+
+const users = await api.get('/users')
 ```
 <!-- {: data-highlight=".interceptors.request.use(; .interceptors.response.use("} -->
 
-Request interceptors run last-in-first-out. See: [Interceptors](https://axios.rest/pages/advanced/interceptors)
+Request interceptors run last-in-first-out; response interceptors run in order added. See: [Interceptors](https://axios.rest/pages/advanced/interceptors)
 
 ### Cancellation
 

@@ -34,6 +34,12 @@ const request = axios.get('/search', {
 })
 
 controller.abort()
+
+try {
+  await request
+} catch (error) {
+  console.log(axios.isCancel(error)) // true
+}
 ```
 <!-- {: data-highlight="controller.abort("} -->
 

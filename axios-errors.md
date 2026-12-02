@@ -57,16 +57,7 @@ try {
 ```
 <!-- {: data-highlight="error.code"} -->
 
-#### Common codes
-
-```js
-// 4xx: ERR_BAD_REQUEST; 5xx: ERR_BAD_RESPONSE
-// network: ERR_NETWORK; aborted: ERR_CANCELED
-// timeout: ECONNABORTED in http/xhr
-// timeout: ETIMEDOUT in fetch adapter
-```
-
-**Checks `error.code`.** Network errors have no `error.response`. See [Error handling](https://axios.rest/pages/advanced/error-handling).
+**Checks `error.code`.** Network errors have no `error.response`; see the [error-code table](./axios#error-codes). See [Error handling](https://axios.rest/pages/advanced/error-handling).
 
 ### Accept error statuses
 <!-- {: .-snippet} -->

@@ -48,7 +48,7 @@ await axios.get('/users', {
 ```
 <!-- {: data-highlight="https://other.example.com"} -->
 
-**Changes the prefix once.** Request config takes precedence over instance defaults. See [Base URL config](https://axios.rest/pages/advanced/request-config#baseurl).
+**Changes the prefix once.** This call overrides the default `baseURL`. See [Base URL config](https://axios.rest/pages/advanced/request-config#baseurl).
 
 ### Block absolute URLs
 <!-- {: .-snippet} -->

@@ -40,7 +40,7 @@ setTimeout(() => URL.revokeObjectURL(url), 1000)
 ```
 <!-- {: data-highlight="responseType: 'blob'"} -->
 
-**Opens a save dialog.** `createObjectURL` wraps the Blob; revoke it after the click. See [Response type](https://axios.rest/pages/advanced/request-config#responsetype).
+**Triggers a download.** `createObjectURL` wraps the Blob; revoke it after the click. See [Response type](https://axios.rest/pages/advanced/request-config#responsetype).
 
 ### Stream in Node.js
 <!-- {: .-snippet} -->

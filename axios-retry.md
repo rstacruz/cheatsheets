@@ -83,4 +83,4 @@ const retry = async (api, config, attempt) => {
 ```
 <!-- {: data-highlight="setTimeout("} -->
 
-**Waits before retrying.** Linear backoff spaces attempts; add jitter for parallel clients. See [Interceptors](https://axios.rest/pages/advanced/interceptors).
+**Waits before retrying.** Call `retry(api, config, attempt)` from the interceptor above; linear backoff spaces attempts. See [Interceptors](https://axios.rest/pages/advanced/interceptors).

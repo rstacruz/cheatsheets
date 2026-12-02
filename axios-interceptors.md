@@ -67,9 +67,7 @@ api.interceptors.response.use(
 <!-- {: .-snippet} -->
 
 ```js
-const id = api.interceptors.request.use(
-  logRequest,
-)
+const id = api.interceptors.request.use(log)
 
 api.interceptors.request.eject(id)
 ```

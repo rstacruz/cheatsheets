@@ -45,13 +45,11 @@ links:
 # Linux and macOS
 curl -fsSL https://bun.com/install | bash
 ```
-<!-- {: data-highlight="curl -fsSL"} -->
 
 ```bash
 # macOS with Homebrew
 brew install oven-sh/bun/bun
 ```
-<!-- {: data-highlight="brew install"} -->
 
 See: [Installation](https://bun.com/docs/installation)
 

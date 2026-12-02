@@ -172,6 +172,20 @@ aws s3 cp dist/ s3://mybucket/dist/ --exclude "*" --include "*.js"
 <!-- {: data-highlight="--exclude; --include"} -->
 ````
 
+### code/no-install-highlight
+
+🤖 Check: `code/no-install-highlight`.
+
+An H3 titled `Install` carries no `data-highlight`. The commands in that card are the whole message; tinting a URL, flag or package name adds noise. Installation steps that teach a named option belong in a separate card.
+
+````md
+### Install
+
+```bash
+curl -fsSL https://bun.com/install | bash
+```
+````
+
 ### code/highlight-the-token
 
 🤖 Check: `code/data-highlight-in-block`.

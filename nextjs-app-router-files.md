@@ -3,7 +3,7 @@ title: How to structure a Next.js App Router project
 link_title: App Router files
 subtitle: Route and layout files
 logo: { src: /assets/logos/nextjs.svg, mono: true }
-category: JavaScript libraries
+category: JavaScript frameworks
 layout: snippet
 parent: /nextjs
 description: "Place `page.tsx` or `route.ts` in a folder to make it routable; `layout.tsx` wraps every child segment."

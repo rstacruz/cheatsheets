@@ -3,7 +3,7 @@ title: How to create a Next.js route handler
 link_title: Route handlers
 subtitle: APIs in route.ts
 logo: { src: /assets/logos/nextjs.svg, mono: true }
-category: JavaScript libraries
+category: JavaScript frameworks
 layout: snippet
 parent: /nextjs
 description: "Add `route.ts` with `export async function GET()` returning `Response.json({ ok: true })` to serve a JSON endpoint."

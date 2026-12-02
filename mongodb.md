@@ -211,7 +211,10 @@ See: [projection](https://www.mongodb.com/docs/manual/reference/operator/project
 db.users.find()
   .sort({ age: -1 })
   .limit(10)
-db.users.find().skip(20).limit(10)
+db.users.find()
+  .sort({ age: 1 })
+  .skip(20)
+  .limit(10)
 ```
 <!-- {: data-highlight=".sort(; .limit("} -->
 
@@ -253,7 +256,7 @@ Dot notation reaches nested fields; `updateMany` updates every match.
 
 See: [updateOne](https://www.mongodb.com/docs/manual/reference/method/db.collection.updateOne/)
 
-### Increment values
+### Increment and multiply values
 
 ```js
 db.products.updateOne(
@@ -263,7 +266,7 @@ db.products.updateOne(
 ```
 <!-- {: data-highlight="$inc; $mul"} -->
 
-`$inc` is atomic, so concurrent updates do not lose increments.
+`$inc` is atomic; `$mul` scales a numeric field.
 
 See: [$inc](https://www.mongodb.com/docs/manual/reference/operator/update/inc/)
 
@@ -448,6 +451,7 @@ See: [getIndexes](https://www.mongodb.com/docs/manual/reference/method/db.collec
 
 ```js
 db.users.find({ email: 'ada@example.com' })
+  .limit(1)
   .explain('executionStats')
   .queryPlanner.winningPlan
 ```

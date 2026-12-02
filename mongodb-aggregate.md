@@ -50,23 +50,25 @@ db.orders.aggregate([
 
 **Filters before grouping.** Stages run in array order, so `$match` trims input early. See [$match](https://www.mongodb.com/docs/manual/reference/operator/aggregation/match/).
 
-### Compute a field
+### Reshape grouped results
 <!-- {: .-snippet} -->
 
 ```js
-db.users.aggregate([{ $project: {
-  name: 1,
-  label: {
-    $cond: [
-      { $gte: ['$score', 5] }, 'high', 'low'
-    ]
-  },
-  tagCount: { $size: '$tags' }
-} }])
+db.orders.aggregate([
+  { $group: {
+    _id: '$customerId',
+    total: { $sum: '$amount' }
+  } },
+  { $project: {
+    customer: '$_id',
+    total: 1,
+    _id: 0
+  } }
+])
 ```
-<!-- {: data-highlight="$cond"} -->
+<!-- {: data-highlight="$project"} -->
 
-**Adds computed fields to results.** `$cond` works as if/else and `$size` counts array items. See [$project](https://www.mongodb.com/docs/manual/reference/operator/aggregation/project/).
+**Renames grouped fields.** `$project` reshapes each group after `$group`. See [$project](https://www.mongodb.com/docs/manual/reference/operator/aggregation/project/).
 
 ### Count the grouped results
 <!-- {: .-snippet} -->

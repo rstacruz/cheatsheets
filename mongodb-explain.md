@@ -25,6 +25,7 @@ links:
 
 ```js
 db.users.find({ email: 'ada@example.com' })
+  .limit(1)
   .explain('executionStats')
   .queryPlanner.winningPlan
 ```
@@ -62,7 +63,7 @@ print('docsExamined', stats.totalDocsExamined,
 docsExamined 1 nReturned 1
 ```
 
-**Counts work per returned document.** A wide gap means the query scans too much. See [explain slow queries](https://www.mongodb.com/docs/manual/tutorial/explain-slow-queries/).
+**Compares examined with returned.** A wide gap means the query scans too much. See [explain slow queries](https://www.mongodb.com/docs/manual/tutorial/explain-slow-queries/).
 
 ### Spot a collection scan
 <!-- {: .-snippet} -->

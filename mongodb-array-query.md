@@ -30,7 +30,7 @@ db.posts.find({
 ```
 <!-- {: data-highlight="tags: 'mongodb'"} -->
 
-**Matches any array element.** A plain value tests every element of the array. See [query arrays](https://www.mongodb.com/docs/manual/tutorial/query-arrays/).
+**Matches any array element.** A scalar filter also matches when the field holds that value directly. See [query arrays](https://www.mongodb.com/docs/manual/tutorial/query-arrays/).
 
 ### Match several values
 <!-- {: .-snippet} -->

@@ -20,7 +20,7 @@ links:
 ## Joining collections
 <!-- {: .-snippets} -->
 
-### Join on two fields
+### Join two collections
 <!-- {: .-snippet} -->
 
 ```js

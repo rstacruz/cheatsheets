@@ -47,7 +47,7 @@ db.users.updateOne(
 ```
 <!-- {: data-highlight="$setOnInsert"} -->
 
-**Applies only on insert.** `$setOnInsert` applies only when a document is created. See [$setOnInsert](https://www.mongodb.com/docs/manual/reference/operator/update/setOnInsert/).
+**Applies only on insert.** When a document matches, the field is ignored. See [$setOnInsert](https://www.mongodb.com/docs/manual/reference/operator/update/setOnInsert/).
 
 ### Replace the whole document
 <!-- {: .-snippet} -->

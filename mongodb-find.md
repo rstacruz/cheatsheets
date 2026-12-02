@@ -78,4 +78,4 @@ db.users.countDocuments({
 ```
 <!-- {: data-highlight="countDocuments"} -->
 
-**Counts matching documents.** It scans documents, unlike the estimated collection count. See [countDocuments](https://www.mongodb.com/docs/manual/reference/method/db.collection.countDocuments/).
+**Counts matching documents.** It scans documents, unlike `estimatedDocumentCount()`. See [countDocuments](https://www.mongodb.com/docs/manual/reference/method/db.collection.countDocuments/).

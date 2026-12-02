@@ -66,7 +66,7 @@ curl https://api.openai.com/v1/responses \
 ```
 <!-- {: data-highlight="/v1/responses"} -->
 
-The `input` accepts a string or a list of messages. See [Create a model response](https://developers.openai.com/api/reference/resources/responses/methods/create).
+The `input` accepts a string or a list of input items. See [Create a model response](https://developers.openai.com/api/reference/resources/responses/methods/create).
 
 ### Call from Python
 
@@ -220,7 +220,7 @@ curl -s https://api.openai.com/v1/models \
 ```
 <!-- {: data-highlight=".data[].id"} -->
 
-Entries include `id`, `owned_by`, and `shutdown_date`. See [List models](https://developers.openai.com/api/reference/resources/models/methods/list).
+The list response includes `id`, `owned_by`, and `shutdown_date`. See [List models](https://developers.openai.com/api/reference/resources/models/methods/list).
 
 ### Pick a model
 

@@ -86,4 +86,4 @@ curl https://api.openai.com/v1/models \
 ```
 <!-- {: data-highlight="/v1/models"} -->
 
-**Returns available model IDs.** Each entry includes its owner. See [List models](https://developers.openai.com/api/reference/resources/models/methods/list).
+**Returns all available models.** Entries include `id`, `owned_by`, and `shutdown_date`. See [List models](https://developers.openai.com/api/reference/resources/models/methods/list).

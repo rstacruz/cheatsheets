@@ -83,6 +83,7 @@ except openai.APIStatusError as e:
 400  Bad request
 401  Invalid API key
 403  Region or access blocked
+404  Unknown resource
 429  Rate or spend limit
 500  Server error
 503  Model overloaded

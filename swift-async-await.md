@@ -74,10 +74,8 @@ print(await second)
 <!-- {: .-snippet} -->
 
 ```swift
-Task {
-  try? await Task.sleep(for: .seconds(1))
-  print("done")
-}
+try? await Task.sleep(for: .seconds(1))
+print("done")
 ```
 <!-- {: data-highlight="Task.sleep(for:"} -->
 

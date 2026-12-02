@@ -26,7 +26,7 @@ fragments:
   - "mutating"
   - "extension"
   - "try?"
-  - "async let"
+  - "await load("
   - "actor"
 keywords:
   - Variables
@@ -236,7 +236,7 @@ for (i, name) in names.enumerated() {
   print(i, name)
 }
 ```
-<!-- {: data-highlight="enumerated("} -->
+<!-- {: data-highlight="append(; .first; enumerated("} -->
 
 Arrays have value semantics; `first` and `last` return optionals.
 

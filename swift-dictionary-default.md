@@ -22,7 +22,7 @@ fragments:
   - "31"
   - "= nil"
   - "print("
-  - "String: Int"
+  - "print(ages["
   - "0"
 links:
   - title: Dictionary

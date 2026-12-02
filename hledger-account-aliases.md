@@ -62,12 +62,12 @@ income:salary
 ```sh
 hledger bal -N checking
 ```
+<!-- {: data-highlight="checking"} -->
 
 #### Output
 
 ```text
                 $300  assets:bank:checking
 ```
-<!-- {: data-highlight="checking"} -->
 
 **Reports the full name.** Reports, queries, and `print` show the full account name; subaccounts are rewritten too. See [Account aliases](https://hledger.org/2.0/hledger.html#account-aliases).

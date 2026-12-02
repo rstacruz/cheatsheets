@@ -32,7 +32,7 @@ links:
 ```
 <!-- {: data-highlight="$50.20 + $16.54"} -->
 
-#### Result
+#### Command
 
 ```sh
 hledger bal -N expenses:food

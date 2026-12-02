@@ -41,7 +41,7 @@ hledger bal expenses --chart
 
 ```sh
 # stacked bars, one per account type
-hledger bal expenses -M --chart=grouped
+hledger bal assets liabilities -M --chart=grouped
 ```
 <!-- {: data-highlight="--chart=grouped"} -->
 
@@ -55,6 +55,7 @@ hledger bal expenses -M --chart=net
 # graphical chart in SVG
 hledger bal expenses -M --chart -o chart.svg
 ```
+<!-- {: data-highlight="-o chart.svg"} -->
 
 `--chart` also works with `bs`, `is`, and `holdings`. Add a scale to compare charts, eg `--chart=5000`.
 
@@ -69,7 +70,7 @@ hledger balancesheet
 ```
 
 ```sh
-# monthly asset balances
+# monthly asset and liability balances
 hledger bal Assets Liabilities \
   --monthly --tree --historical
 ```
@@ -270,14 +271,14 @@ assert some  desc:opening
 ```sh
 hledger check 'assert none daily  type:A balance:<0'
 ```
+<!-- {: data-highlight="hledger check"} -->
 
-A double space separates the period expression from the query. Rules are checked whenever the journal is read; a failure names the period and the balances.
+Put two spaces before the query. Rules are checked whenever the journal is read; a failure names the period and the balances.
 
 See: [assert directive](https://hledger.org/2.0/hledger.html#assert-directive)
 
 ### Account aliases
 
-#### Journal
 ```
 account assets:bank:checking  ; alias: checking
 
@@ -293,7 +294,6 @@ See: [Account aliases](https://hledger.org/2.0/hledger.html#account-aliases)
 
 ### Commodity aliases
 
-#### Journal
 ```
 commodity USD 1.00  ; alias: $
 
@@ -412,7 +412,7 @@ hledger check              # validate the journal
 ```
 <!-- {: data-highlight="hledger init; hledger get; hledger import"} -->
 
-See: [init](https://hledger.org/2.0/hledger.html#init), [get](https://hledger.org/2.0/hledger.html#get), [import](https://hledger.org/2.0/hledger.html#import)
+See: [init](https://hledger.org/2.0/hledger.html#init), [get](https://hledger.org/2.0/hledger.html#get), [import](https://hledger.org/2.0/hledger.html#import), [check](https://hledger.org/2.0/hledger.html#check)
 
 ## See also
 

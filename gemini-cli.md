@@ -28,7 +28,7 @@ fragments:
   - "@src/app.ts"
   - "GEMINI.md"
   - "npm install -g"
-  - "$env:GEMINI_API"
+  - "settings.json"
 keywords:
   - Gemini CLI
   - AI coding agent
@@ -71,32 +71,6 @@ npx @google/gemini-cli
 Requires Node.js 20+. Windows uses the same npm command in PowerShell; release channels are `@latest`, `@preview`, and `@nightly`.
 
 See: [Installation](https://geminicli.com/docs/get-started/installation/)
-
-### Sign in
-
-#### Google account
-
-```bash
-gemini
-```
-
-#### API key (bash)
-
-```bash
-export GEMINI_API_KEY="..."
-gemini
-```
-
-#### API key (PowerShell)
-
-```powershell
-$env:GEMINI_API_KEY="..."
-gemini
-```
-
-The first run asks you to pick **Sign in with Google** or **Use Gemini API key**.
-
-See: [Authentication](https://geminicli.com/docs/get-started/authentication/)
 
 ### Sessions
 
@@ -246,12 +220,12 @@ See: [Keyboard shortcuts](https://geminicli.com/docs/reference/keyboard-shortcut
 
 ### Settings files
 
-```bash
-~/.gemini/settings.json        # user settings
-.gemini/settings.json          # project settings
-~/.gemini/.env                 # user-level environment
-/etc/gemini-cli/settings.json  # system override (Linux)
-```
+| File                            | Scope                      |
+| ------------------------------- | -------------------------- |
+| `~/.gemini/settings.json`       | User settings              |
+| `.gemini/settings.json`         | Project settings           |
+| `~/.gemini/.env`                | User-level environment     |
+| `/etc/gemini-cli/settings.json` | System override (Linux)    |
 
 Project settings override user settings; system settings override both. Environment variables and CLI flags win over files. See: [Configuration](https://geminicli.com/docs/reference/configuration/)
 
@@ -271,11 +245,11 @@ Project settings override user settings; system settings override both. Environm
 
 ### Memory
 
-```bash
-GEMINI.md                 # project instructions
-~/.gemini/GEMINI.md       # user-wide instructions
-src/GEMINI.md             # directory-specific instructions
-```
+| File                    | Scope                      |
+| ----------------------- | -------------------------- |
+| `GEMINI.md`             | Project instructions       |
+| `~/.gemini/GEMINI.md`   | User-wide instructions     |
+| `src/GEMINI.md`         | Directory-specific context |
 
 `/memory list`, `/memory show`, and `/memory refresh` inspect the loaded hierarchy; `/init` generates a project file. See: [Configuration](https://geminicli.com/docs/reference/configuration/)
 

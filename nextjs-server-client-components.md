@@ -3,7 +3,7 @@ title: How to make a Next.js component client-side
 link_title: Client components
 subtitle: Interactive components with state
 logo: { src: /assets/logos/nextjs.svg, mono: true }
-category: JavaScript libraries
+category: JavaScript frameworks
 layout: snippet
 parent: /nextjs
 description: "Add `'use client'` above the imports to make a component interactive with state, events, and browser APIs."

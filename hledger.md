@@ -69,7 +69,7 @@ hledger balancesheet
 ```
 
 ```sh
-# monthly changes in assets
+# monthly asset balances
 hledger bal Assets Liabilities \
   --monthly --tree --historical
 ```
@@ -146,7 +146,7 @@ See: [Balance and change queries](https://hledger.org/2.0/hledger.html#balance-a
 real:1           # -R, --real, no virtuals
 status:!         #     --pending
 status:*         # -C, --cleared
-status:          #     --uncleared
+status:          # -U, --unmarked
 type:A           # asset accounts
 ```
 <!-- {: data-highlight="status:; real:1; type:A"} -->
@@ -187,7 +187,7 @@ See: [Period expressions](https://hledger.org/2.0/hledger.html#period-expression
 | `-Q, --quarterly` | Quarterly |
 | `-Y, --yearly` | Yearly |
 
-Works on all commands (`bal`, `reg`, etc); `bal` shows multi-column output by default. `-p` accepts the same periods.
+Works on reports (`bal`, `reg`, etc); `bal` shows multi-column output by default. `-p` accepts the same periods.
 
 See: [Report intervals](https://hledger.org/2.0/hledger.html#report-intervals)
 
@@ -243,7 +243,7 @@ See: [Smart dates](https://hledger.org/2.0/hledger.html#smart-dates)
 
 #### Command
 ```sh
-hledger bal expenses
+hledger bal -N expenses
 ```
 
 #### Output
@@ -313,12 +313,14 @@ See: [Commodity aliases](https://hledger.org/2.0/hledger.html#commodity-aliases)
 # whole journal, with directives and comments
 hledger print --export
 ```
+<!-- {: data-highlight="--export"} -->
 
 ```sh
 # Beancount or Ledger output
 hledger print --export -O beancount
 hledger print --export -O ledger
 ```
+<!-- {: data-highlight="-O beancount; -O ledger"} -->
 
 `--export` inlines included files, normalises blank lines, and keeps the journal readable, so it is the mode for reformatting or regenerating a journal.
 
@@ -337,7 +339,6 @@ See: [print export mode](https://hledger.org/2.0/hledger.html#print-export-mode)
 | --- | --- |
 | `-B, --cost` | Show amounts at cost basis |
 | `-E, --empty` | Keep `$0` accounts |
-| `--date2` | Use secondary dates |
 | --- | --- |
 | `-O html` | Output format |
 | `-o report.html` | Output file |
@@ -359,7 +360,7 @@ See: [balance report](https://hledger.org/2.0/hledger.html#balance)
 | Option | Description |
 | --- | --- |
 | `--cumulative` | Ending balance per period |
-| `-I, --historical` | Like `--cumulative`, from journal start |
+| `-H, --historical` | Like `--cumulative`, from journal start |
 | `-A, --average` | Average per period |
 
 Use these with intervals such as `--weekly`.
@@ -398,7 +399,6 @@ hledger holdings           # investment performance
 hledger activity           # weekly transaction chart
 hledger stats
 ```
-<!-- {: data-highlight="holdings; activity"} -->
 
 See: [Standard report commands](https://hledger.org/2.0/hledger.html#report-commands)
 

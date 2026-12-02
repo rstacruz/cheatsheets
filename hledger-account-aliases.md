@@ -66,7 +66,7 @@ hledger bal -N checking
 #### Output
 
 ```text
-                 $300  assets:bank:checking
+                $300  assets:bank:checking
 ```
 <!-- {: data-highlight="checking"} -->
 

@@ -41,7 +41,7 @@ hledger bal -N expenses:food
 #### Output
 
 ```text
-               $66.74  expenses:food
+              $66.74  expenses:food
 ```
 
 **Sums in the posting.** The result is stored as `$66.74`; `print` shows the result, so record the parts in a comment if you need them. See [Amount expressions](https://hledger.org/2.0/hledger.html#amount-expressions).

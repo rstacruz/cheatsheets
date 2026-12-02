@@ -56,7 +56,7 @@ hledger tx '::2025-02'
 <!-- {: .-snippet} -->
 
 ```sh
-hledger tx '::coffee ::2025'
+hledger tx ::coffee ::2025
 ```
 <!-- {: data-highlight="::coffee ::2025"} -->
 

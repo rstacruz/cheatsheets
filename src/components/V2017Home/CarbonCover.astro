@@ -3,7 +3,7 @@ import { carbon } from '~/config'
 
 const useCarbon = carbon.enabled
 
-// Cover is the default; ?ad=a loads the classic ad instead.
+// Cover is the default; ?variant=classic loads the classic creative instead.
 const styles = {
   root: 'HomePage__carbonCover col-span-full max-[991px]:order-first min-[640px]:col-span-2',
   slot: 'HomePage__carbonCoverSlot flex min-h-[280px] w-full items-center justify-center overflow-clip rounded-xl bg-secondary max-[480px]:px-[16px]'
@@ -13,8 +13,8 @@ const styles = {
 <div class={styles.root} role="complementary">
   <div
     class={styles.slot}
-    data-home-ad-src-cover={carbon.coverSrc}
-    data-home-ad-src-default={carbon.src}
+    data-home-cover-src={carbon.coverSrc}
+    data-home-default-src={carbon.src}
   >
     {useCarbon && <script is:inline>
       ;(function () {
@@ -22,23 +22,21 @@ const styles = {
         if (!slot) return
 
         var forceClassic =
-          new URLSearchParams(window.location.search).get('ad') === 'a'
+          new URLSearchParams(window.location.search).get('variant') ===
+          'classic'
 
         // Carbon stacks the cover in narrow slots, where it runs about
         // 550px tall. Let the slot grow with it instead of clipping it.
         var showCover = !forceClassic
-        slot.setAttribute(
-          'data-home-ad-creative',
-          showCover ? 'cover' : 'default'
-        )
+        slot.setAttribute('data-home-variant', showCover ? 'cover' : 'default')
 
         var script = document.createElement('script')
         script.async = true
         script.type = 'text/javascript'
         script.id = '_carbonads_js'
         script.src = showCover
-          ? slot.getAttribute('data-home-ad-src-cover')
-          : slot.getAttribute('data-home-ad-src-default')
+          ? slot.getAttribute('data-home-cover-src')
+          : slot.getAttribute('data-home-default-src')
         slot.appendChild(script)
       })()
     </script>}

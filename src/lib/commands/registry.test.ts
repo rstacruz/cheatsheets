@@ -1,3 +1,4 @@
+import { emptyCurlOptions } from '../curlCommand'
 import { getTool, getTools, toolIds } from './registry'
 import { curlTool } from './tools/curl'
 
@@ -29,3 +30,12 @@ test.each(getTools())('$id has usable metadata', (tool) => {
     expect(task.intro.length).toBeGreaterThan(40)
   }
 })
+
+test.each(curlTool.presets)(
+  '$id preset builds a command with a URL',
+  (preset) => {
+    const result = curlTool.build({ ...emptyCurlOptions(), ...preset.state })
+    expect(result.command).toContain('curl')
+    expect(result.warnings).not.toContain('Add a URL to build a command.')
+  }
+)

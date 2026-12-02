@@ -11,7 +11,7 @@ type StateValue = string | boolean | StateObject | StateValue[]
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
 
 const HASH_DELAY = 300
-const HASH_PREFIX = 'cmd='
+const SHARE_HASH_PREFIX = 'cmd='
 const FEEDBACK_DELAY = 2000
 
 export function isStateObject(value: StateValue): value is StateObject {
@@ -333,7 +333,7 @@ function setupCommandBuilder(root: HTMLElement) {
 
     if (hashTimer) window.clearTimeout(hashTimer)
     const command = tool.redact(result.command)
-    const url = `${tool.sheet}#${HASH_PREFIX}${encodeURIComponent(command)}`
+    const url = `${tool.sheet}#${SHARE_HASH_PREFIX}${encodeURIComponent(command)}`
     hashTimer = window.setTimeout(
       () => history.replaceState(null, '', url),
       HASH_DELAY
@@ -460,9 +460,9 @@ function setupCommandBuilder(root: HTMLElement) {
 
   state = readForm()
   const hash = location.hash.slice(1)
-  if (hash.startsWith(HASH_PREFIX)) {
+  if (hash.startsWith(SHARE_HASH_PREFIX)) {
     try {
-      applyCommand(decodeURIComponent(hash.slice(HASH_PREFIX.length)))
+      applyCommand(decodeURIComponent(hash.slice(SHARE_HASH_PREFIX.length)))
       return
     } catch {
       buildAndRender(false)

@@ -3,6 +3,19 @@ import { expectMeta } from './e2eUtils'
 
 test.use({ permissions: ['clipboard-read', 'clipboard-write'] })
 
+test('/curl shows the builder above the reference', async ({ page }) => {
+  await page.goto('/curl')
+  const builder = page.locator('[data-command-builder]').first()
+  await expect(
+    builder.getByRole('heading', { name: 'Build or explain a command' })
+  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Options' })).toBeVisible()
+  const cardBox = await builder.boundingBox()
+  const optionBox = await page
+    .getByRole('heading', { name: 'Options' })
+    .boundingBox()
+  expect(cardBox?.y ?? 0).toBeLessThan(optionBox?.y ?? 0)
+})
 test('explains a pasted command and populates the form', async ({ page }) => {
   await page.goto('/curl')
   const builder = page.locator('[data-command-builder]').first()

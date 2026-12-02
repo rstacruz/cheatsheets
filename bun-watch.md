@@ -18,7 +18,7 @@ links:
     url: /bun
 ---
 
-## Reload
+## Watch and reload
 <!-- {: .-snippets} -->
 
 ### Restart on changes

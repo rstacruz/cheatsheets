@@ -27,7 +27,7 @@ fragments:
   - "Bun.spawn("
 keywords: [bun runtime, bun install, bun run, bun test, bun build, Bun.serve, bun:sqlite]
 intro: |
-  [Bun](https://bun.com/) is a JavaScript runtime with a package manager, test runner, bundler, and server built in. This sheet covers its everyday commands and APIs.
+  [Bun](https://bun.com/) is a JavaScript runtime with a package manager, test runner, bundler, and server built in.
 links:
   - title: Bun documentation
     url: https://bun.com/docs
@@ -71,16 +71,16 @@ bun create vite my-app
 
 See: [bun init](https://bun.com/docs/runtime/templating/init), [bun create](https://bun.com/docs/runtime/templating/create)
 
-### Check or upgrade
-
-#### Version
+### Check the version
 
 ```bash
 bun --version
 ```
 <!-- {: data-highlight="--version"} -->
 
-#### Update
+See: [Installation](https://bun.com/docs/installation)
+
+### Upgrade Bun
 
 ```bash
 bun upgrade
@@ -103,7 +103,7 @@ bun run index.ts
 
 See: [bun run](https://bun.com/docs/cli/run)
 
-### Run a script
+### Run a package.json script
 
 ```bash
 bun run dev
@@ -217,7 +217,7 @@ exact = true
 ```
 <!-- {: data-highlight="[install]"} -->
 
-Project `bunfig.toml` overrides `~/.bunfig.toml`; the global file only affects package-manager commands.
+Settings in the project `bunfig.toml` win over `~/.bunfig.toml`.
 
 See: [bunfig.toml](https://bun.com/docs/runtime/bunfig)
 
@@ -257,7 +257,7 @@ Routes with `:name` segments expose the value on `req.params`.
 
 See: [Routing](https://bun.com/docs/runtime/http/routing)
 
-### Handle methods
+### Route by method
 
 ```ts
 Bun.serve({
@@ -274,7 +274,7 @@ Bun.serve({
 ```
 <!-- {: data-highlight="GET; POST"} -->
 
-Method handlers replace `if` chains on `req.method`.
+Each key names an HTTP method; Bun calls the matching handler for that path.
 
 See: [Route handlers](https://bun.com/docs/runtime/http/server)
 
@@ -361,9 +361,11 @@ Use `?` or `$name` placeholders for values from users.
 
 See: [Prepared statements](https://bun.com/docs/runtime/sqlite)
 
-### Group writes
+### Wrap writes in a transaction
 
 ```ts
+const insert = db.prepare('INSERT INTO users (name) VALUES (?)')
+
 const addAll = db.transaction((names: string[]) => {
   for (const name of names) insert.run(name)
 })
@@ -406,7 +408,7 @@ bun test -t adds
 ```
 <!-- {: data-highlight="-t"} -->
 
-`-t` matches test names; a path filter needs a leading `./` or `/`.
+`-t` runs only tests whose name matches; the rest are skipped.
 
 See: [Run tests](https://bun.com/docs/test#run-tests)
 
@@ -452,23 +454,23 @@ expect(fn).toHaveBeenCalledTimes(1)
 
 See: [Mocks](https://bun.com/docs/test/mocks)
 
-### Update snapshots
+### Snapshots
 
-#### Assert
+#### Create
 
 ```ts
 expect({ ok: true }).toMatchSnapshot()
 ```
 <!-- {: data-highlight="toMatchSnapshot"} -->
 
-#### Refresh
+#### Rewrite
 
 ```bash
 bun test --update-snapshots
 ```
 <!-- {: data-highlight="--update-snapshots"} -->
 
-Creating a new snapshot needs this flag when `CI` is set.
+In CI, a new snapshot is written only when this flag is passed.
 
 See: [Snapshots](https://bun.com/docs/test/snapshots)
 
@@ -495,7 +497,7 @@ bun build ./src/index.ts \
 
 See: [Bundler CLI](https://bun.com/docs/bundler)
 
-### Compile an executable
+### Build an executable
 
 ```bash
 bun build ./cli.ts \
@@ -518,7 +520,7 @@ bun build ./src/a.ts ./src/b.ts \
 
 See: [Code splitting](https://bun.com/docs/bundler)
 
-### Build from code
+### Build from JavaScript
 
 ```ts
 const result = await Bun.build({

@@ -29,7 +29,7 @@ bun test --watch
 ```
 <!-- {: data-highlight="--watch"} -->
 
-**Reruns on file changes.** Bun restarts the run after a test or source file changes. See [watch mode](https://bun.com/docs/test#watch-mode).
+**Restarts after every save.** Bun restarts the run after a test or source file changes. See [watch mode](https://bun.com/docs/test#watch-mode).
 
 ### Filter by file name
 <!-- {: .-snippet} -->
@@ -49,7 +49,7 @@ bun test ./tests/math.test.ts
 ```
 <!-- {: data-highlight="./tests/math.test.ts"} -->
 
-**Runs one exact file.** Starting the path with `./` tells Bun it is a path, not a filter. See [run tests](https://bun.com/docs/test#run-tests).
+**Targets a single test file.** Starting the path with `./` tells Bun it is a path, not a filter. See [run tests](https://bun.com/docs/test#run-tests).
 
 ### Filter by test name
 <!-- {: .-snippet} -->
@@ -59,5 +59,5 @@ bun test -t addition
 ```
 <!-- {: data-highlight="-t"} -->
 
-**Matches test names.** `-t` is the short form of `--test-name-pattern`; other tests are skipped. See [run tests](https://bun.com/docs/test#run-tests).
+**Limits tests by regex.** `-t` is the short form of `--test-name-pattern`; other tests are skipped. See [run tests](https://bun.com/docs/test#run-tests).
 

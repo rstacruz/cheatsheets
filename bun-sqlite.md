@@ -1,6 +1,6 @@
 ---
-title: How to query SQLite with Bun
-link_title: Query SQLite with Bun
+title: How to use SQLite with Bun
+link_title: SQLite with Bun
 subtitle: Built-in SQLite driver
 description: 'Use `new Database(":memory:")` to open an in-memory SQLite database in Bun, then run prepared statements and wrap writes in transactions.'
 layout: snippet
@@ -18,7 +18,7 @@ links:
     url: /bun
 ---
 
-## Query SQLite
+## Work with SQLite
 <!-- {: .-snippets} -->
 
 ### Open and query

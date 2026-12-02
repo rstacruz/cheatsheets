@@ -29,7 +29,7 @@ bun --env-file=.env.staging index.ts
 ```
 <!-- {: data-highlight="--env-file"} -->
 
-**Loads a named file.** By default Bun reads `.env`, `.env.<NODE_ENV>`, and their `.local` variants (`.env.local` is skipped when `NODE_ENV=test`); `--env-file` replaces that set. See [Environment Variables](https://bun.com/docs/runtime/environment-variables).
+**Replaces the default set.** Bun reads `.env`, `.env.<NODE_ENV>`, and their `.local` variants by default (`.env.local` is skipped when `NODE_ENV=test`); `--env-file` swaps that set for the named file. See [Environment Variables](https://bun.com/docs/runtime/environment-variables).
 
 ### Layer several files
 <!-- {: .-snippet} -->
@@ -40,9 +40,9 @@ bun --env-file=.env \
 ```
 <!-- {: data-highlight=".env.staging"} -->
 
-**Layers several files.** Repeat the flag to load more than one file; later files win when the same key appears twice. See [Environment Variables](https://bun.com/docs/runtime/environment-variables).
+**Later files win.** Repeat the flag to load more than one file; when a key appears twice, the last file's value is used. See [Environment Variables](https://bun.com/docs/runtime/environment-variables).
 
-### Use with scripts
+### Pass to a script
 <!-- {: .-snippet} -->
 
 ```bash
@@ -50,7 +50,7 @@ bun run --env-file=.env.staging build
 ```
 <!-- {: data-highlight="bun run"} -->
 
-**Works with scripts.** The flag can go before or after `run`; the script's process sees the loaded values. See [Environment Variables](https://bun.com/docs/runtime/environment-variables).
+**Works before or after `run`.** The script's process sees the loaded values. See [Environment Variables](https://bun.com/docs/runtime/environment-variables).
 
 ### Keep shell overrides
 <!-- {: .-snippet} -->
@@ -71,4 +71,4 @@ bun --no-env-file index.ts
 ```
 <!-- {: data-highlight="--no-env-file"} -->
 
-**Disables default files.** Use it when the process should see only shell variables; an explicit `--env-file` still loads. See [Environment Variables](https://bun.com/docs/runtime/environment-variables).
+**Turns off automatic loading.** Use it when the process should see only shell variables; an explicit `--env-file` still loads. See [Environment Variables](https://bun.com/docs/runtime/environment-variables).

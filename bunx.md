@@ -18,7 +18,7 @@ links:
     url: /bun
 ---
 
-## Run a package
+## Run a package binary
 <!-- {: .-snippets} -->
 
 ### Run a binary
@@ -29,7 +29,7 @@ bunx cowsay "Hello world!"
 ```
 <!-- {: data-highlight="bunx"} -->
 
-**Runs a package binary.** Bun uses a local install when present; otherwise it downloads into its global cache. See [bunx](https://bun.com/docs/pm/bunx).
+**Fetches on first use.** Bun uses a local install when present; otherwise it downloads into its global cache. See [bunx](https://bun.com/docs/pm/bunx).
 
 ### Use Bun as the runtime
 <!-- {: .-snippet} -->
@@ -41,7 +41,7 @@ bunx --bun cowsay hi
 
 **Forces the Bun runtime.** Bun normally respects a package's `node` shebang; `--bun` before the binary overrides it. See [bunx](https://bun.com/docs/pm/bunx#shebangs).
 
-### Select a package
+### Name the package
 <!-- {: .-snippet} -->
 
 ```bash
@@ -49,7 +49,7 @@ bunx -p typescript sh -c "tsc --version"
 ```
 <!-- {: data-highlight="-p"} -->
 
-**Names the package explicitly.** Use `-p` when the binary name differs from the package name; later arguments go to the binary. See [bunx](https://bun.com/docs/pm/bunx#package-flag).
+**Names the package explicitly.** The binary may differ from its package name; later arguments go to the binary. See [bunx](https://bun.com/docs/pm/bunx#package-flag).
 
 ### Pin a version
 <!-- {: .-snippet} -->

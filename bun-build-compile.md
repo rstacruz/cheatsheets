@@ -18,7 +18,7 @@ links:
     url: /bun
 ---
 
-## Compile a binary
+## Build executables
 <!-- {: .-snippets} -->
 
 ### Build an executable
@@ -29,7 +29,7 @@ bun build ./cli.ts --compile --outfile=mycli
 ```
 <!-- {: data-highlight="--compile"} -->
 
-**Builds a standalone binary.** `--compile` bundles imports and a copy of the Bun runtime into one file. See [single-file executables](https://bun.com/docs/compiler/executables).
+**Builds a standalone executable.** `--compile` bundles imports and a copy of the Bun runtime into one file. See [single-file executables](https://bun.com/docs/compiler/executables).
 
 ### Run the binary
 <!-- {: .-snippet} -->

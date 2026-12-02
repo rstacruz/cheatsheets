@@ -104,6 +104,38 @@ See: [find](https://www.mongodb.com/docs/manual/reference/method/db.collection.f
 ## Filter documents
 <!-- {: .-three-column} -->
 
+### Predicate reference
+<!-- {: .-full-width} -->
+
+| Predicate | Meaning |
+| --- | --- |
+| `$ne` | Not equal to a value |
+| `$gt` | Greater than a value |
+| `$gte` | Greater than or equal |
+| `$lt` | Less than a value |
+| `$lte` | Less than or equal |
+| `$in` | Matches any listed value |
+| `$nin` | Matches no listed value |
+| --- | --- |
+| `$and` | All conditions match |
+| `$or` | Any condition matches |
+| `$nor` | No condition matches |
+| `$not` | Inverts an expression |
+| --- | --- |
+| `$exists` | Field is present or absent |
+| `$type` | Field has a BSON type |
+| `$all` | Array holds every listed value |
+| `$elemMatch` | One element meets all tests |
+| `$size` | Array has an exact length |
+| `$regex` | Value matches a regex |
+| `$expr` | Compares fields with expressions |
+
+<!-- {: .-headers} -->
+
+`find()` filters take these predicates; bare `field: value` means equality.
+
+See: [query operators](https://www.mongodb.com/docs/manual/reference/operator/query/)
+
 ### Compare values
 
 ```js
@@ -346,6 +378,7 @@ db.sales.aggregate([{ $group: {
   items: { $push: '$item' }
 } }])
 ```
+<!-- {: data-highlight="$group"} -->
 
 `$sum: 1` counts documents; accumulators collect values within `$group`.
 
@@ -455,7 +488,7 @@ db.users.find({ email: 'ada@example.com' })
   .explain('executionStats')
   .queryPlanner.winningPlan
 ```
-<!-- {: data-highlight="executionStats"} -->
+<!-- {: data-highlight="explain("} -->
 
 #### Output
 

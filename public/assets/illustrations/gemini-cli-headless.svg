@@ -22,7 +22,7 @@
 
   <text class="ill-ink mono ill-small" x="18" y="68">$ gemini -p "summarize package.json" \</text>
   <text class="mono" x="18" y="86"><tspan class="ill-accent-fill">--output-format</tspan><tspan class="ill-ink"> json</tspan></text>
-  <text class="ill-mute mono" x="18" y="104">{"response":"adds headless mode"}</text>
+  <text class="ill-mute mono" x="18" y="104">{"response":"express, vite"}</text>
 
   <!-- Script / CI step reading the stream -->
   <rect class="ill-frame" x="258" y="24" width="154" height="152" rx="8" />
@@ -32,7 +32,7 @@
   <text class="ill-ink mono" x="270" y="104">$ jq -r '.response'</text>
   <rect class="ill-chip" x="270" y="116" width="130" height="44" rx="6" />
   <text class="ill-mute ill-small" x="280" y="132">result</text>
-  <text class="ill-ink mono" x="280" y="148">adds headless mode</text>
+  <text class="ill-ink mono" x="280" y="148">express, vite</text>
 
   <!-- stdout stream, head landing on the consumer's border -->
   <path class="ill-accent" d="M222 100h32" stroke-width="1.5" />

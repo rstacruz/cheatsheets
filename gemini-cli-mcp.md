@@ -18,9 +18,9 @@ fragments:
   - "-s user"
   - "-s project"
   - "--transport http"
-  - "--env"
-  - "--header"
-  - "--include-tools"
+  - "stdio"
+  - "url"
+  - "args"
   - "/mcp reload"
   - "mcpServers"
   - "httpUrl"
@@ -43,8 +43,8 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-gemini mcp add github npx -y \
-  @modelcontextprotocol/server-github
+gemini mcp add files npx -y \
+  @modelcontextprotocol/server-filesystem .
 ```
 <!-- {: data-highlight="gemini mcp add"} -->
 
@@ -78,14 +78,11 @@ gemini mcp add -s user db \
 ```json
 {
   "mcpServers": {
-    "github": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-github"
-      ],
+    "local": {
+      "command": "node",
+      "args": ["server.js", "."],
       "env": {
-        "API_KEY": "$API_KEY"
+        "LOG_LEVEL": "$LOG_LEVEL"
       }
     }
   }

@@ -16,14 +16,14 @@ fragments:
   - "settings.json"
   - ".gemini/"
   - "~/.gemini/"
-  - "ui.theme"
-  - "model.name"
-  - "enableAutoUpdate"
+  - "theme"
+  - "name"
+  - "GitHub"
   - "defaultApproval"
   - "checkpointing"
-  - "context.fileName"
-  - "$VAR"
-  - "mcpServers"
+  - "flash"
+  - "user"
+  - "project"
   - "user settings"
   - "workspace"
 links:
@@ -56,7 +56,6 @@ links:
 .gemini/settings.json         # project
 /etc/gemini-cli/settings.json # system override
 ```
-<!-- {: data-highlight=".gemini/settings.json"} -->
 
 **Uses user and workspace files.** Project settings override user settings; system settings override both. See [configuration](https://geminicli.com/docs/reference/configuration/).
 

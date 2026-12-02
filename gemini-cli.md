@@ -12,9 +12,9 @@ tier: t1
 fragments:
   - "gemini"
   - "gemini -p"
-  - "-i \"prompt\""
+  - "gemini -i"
   - "-r latest"
-  - "-m flash"
+  - "flash"
   - "--approval-mode"
   - "--output-format"
   - "stream-json"
@@ -25,9 +25,9 @@ fragments:
   - "/memory"
   - "/mcp reload"
   - "!ls -la"
-  - "@file.md"
+  - "@src/app.ts"
   - "GEMINI.md"
-  - "gemini update"
+  - "npm install -g"
   - "$env:GEMINI_API"
 keywords:
   - Gemini CLI
@@ -126,7 +126,7 @@ Use `gemini -r <index>` or a session ID for older chats; `gemini --list-sessions
 | `gemini mcp`                   | Manage MCP servers          |
 | `gemini extensions`            | Manage extensions           |
 | `gemini skills`                | Manage agent skills         |
-| `gemini update`                | Update to the latest release |
+| `gemini hooks`                 | Manage hooks                |
 
 See: [CLI reference](https://geminicli.com/docs/cli/cli-reference/)
 
@@ -287,8 +287,8 @@ src/GEMINI.md             # directory-specific instructions
 #### Stdio
 
 ```bash
-gemini mcp add github npx -y \
-  @modelcontextprotocol/server-github
+gemini mcp add files npx -y \
+  @modelcontextprotocol/server-filesystem .
 ```
 <!-- {: data-highlight="gemini mcp add"} -->
 
@@ -318,11 +318,15 @@ Inside a session, `/mcp list` shows tools and `/mcp reload` restarts servers. Se
 ```json
 {
   "mcpServers": {
-    "github": {
+    "files": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "."
+      ],
       "env": {
-        "API_KEY": "$API_KEY"
+        "LOG_LEVEL": "$LOG_LEVEL"
       }
     }
   }
@@ -353,16 +357,16 @@ gemini -p "summarize package.json" \
 ```
 <!-- {: data-highlight="--output-format json"} -->
 
-`json` returns `response` plus `stats`; `stream-json` emits `init`, `message`, `tool_use`, `tool_result`, and `result` events. See: [Headless mode](https://geminicli.com/docs/cli/headless/)
+`json` returns `response` plus `stats`; `stream-json` emits `init`, `message`, `tool_use`, `tool_result`, `error`, and `result` events. See: [Headless mode](https://geminicli.com/docs/cli/headless/)
 
 ### Update and extensions
 
 ```bash
-gemini update
+npm install -g @google/gemini-cli@latest
 gemini extensions list
 gemini extensions install https://github.com/user/my-extension
 ```
-<!-- {: data-highlight="gemini update; gemini extensions"} -->
+<!-- {: data-highlight="npm install -g; gemini extensions"} -->
 
 `gemini --list-extensions` also works; extensions can add tools, commands, and skills. See: [CLI reference](https://geminicli.com/docs/cli/cli-reference/#extensions-management)
 

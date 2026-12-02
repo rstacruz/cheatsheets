@@ -17,7 +17,7 @@ fragments:
   - "gemini -i"
   - "gemini -r"
   - "-r latest"
-  - "\"explain\""
+  - "explain this"
   - "fix the tests"
   - "/help"
   - "/model"
@@ -55,7 +55,7 @@ gemini
 ```bash
 gemini "explain this repo"
 ```
-<!-- {: data-highlight="gemini \"explain"} -->
+<!-- {: data-highlight="explain this repo"} -->
 
 **Sends a prompt.** The TUI stays open after the first answer. See [CLI reference](https://geminicli.com/docs/cli/cli-reference/).
 
@@ -100,6 +100,6 @@ gemini -r latest "fix the tests"
 /memory
 /quit
 ```
-<!-- {: data-highlight="/help; /model; /chat; /mcp"} -->
+<!-- {: data-highlight="/model; /chat; /quit"} -->
 
 **Controls the current session.** Use `/model` to switch models, `/chat` to browse history, and `/quit` to exit. See [CLI commands](https://geminicli.com/docs/reference/commands/).

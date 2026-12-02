@@ -13,9 +13,9 @@ updated: 2026-12-02
 last_verified_at: 2026-12-02
 fragments:
   - "gemini -p"
-  - "-p \"query\""
+  - "summarize"
   - "git diff |"
-  - "< error.log"
+  - "package.json"
   - "--output-format"
   - "json"
   - "stream-json"
@@ -24,8 +24,8 @@ fragments:
   - "stats"
   - "result"
   - "> out.md"
-  - "exit 42"
-  - "exit 53"
+  - "error"
+  - "init"
 links:
   - title: Gemini CLI cheatsheet
     url: /gemini-cli
@@ -78,7 +78,7 @@ gemini -p "list failing tests" \
 ```
 <!-- {: data-highlight="stream-json"} -->
 
-**Emits newline-delimited events.** Events include `init`, `tool_use`, `tool_result`, and a final `result`. See [headless mode](https://geminicli.com/docs/cli/headless/).
+**Emits newline-delimited events.** Events include `init`, `tool_use`, `tool_result`, `error`, and a final `result`. See [headless mode](https://geminicli.com/docs/cli/headless/).
 
 ### Save the answer
 <!-- {: .-snippet} -->

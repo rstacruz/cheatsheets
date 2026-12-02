@@ -25,7 +25,7 @@ fragments:
   - "Homebrew"
   - "MacPorts"
   - "sudo port"
-  - "gemini update"
+  - "@latest"
   - "no install"
 links:
   - title: Gemini CLI cheatsheet
@@ -65,14 +65,16 @@ npx @google/gemini-cli
 ```bash
 brew install gemini-cli
 ```
+<!-- {: data-highlight="brew install"} -->
 
 #### MacPorts
 
 ```bash
 sudo port install gemini-cli
 ```
+<!-- {: data-highlight="sudo port install"} -->
 
-**Uses a system package manager.** Both commands work on macOS and Linux. See [installation](https://geminicli.com/docs/get-started/installation/).
+**Uses a system package manager.** Homebrew works on macOS and Linux; MacPorts is macOS-only. See [installation](https://geminicli.com/docs/get-started/installation/).
 
 ### On Windows
 <!-- {: .-snippet} -->
@@ -105,4 +107,4 @@ gemini --version
 0.72.0
 ```
 
-**Prints the installed version.** Run `gemini update` to move to the latest stable release. See [installation](https://geminicli.com/docs/get-started/installation/).
+**Prints the installed version.** Reinstall with `npm install -g @google/gemini-cli@latest` to move to the latest stable release. See [installation](https://geminicli.com/docs/get-started/installation/).

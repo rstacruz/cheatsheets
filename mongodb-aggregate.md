@@ -30,7 +30,7 @@ db.orders.aggregate([{ $group: {
   count: { $sum: 1 }
 } }])
 ```
-<!-- {: data-highlight="$sum"} -->
+<!-- {: data-highlight="$group; $sum"} -->
 
 **Adds values within each group.** `$sum: 1` counts the documents in a group. See [$group](https://www.mongodb.com/docs/manual/reference/operator/aggregation/group/).
 

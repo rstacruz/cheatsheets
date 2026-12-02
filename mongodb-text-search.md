@@ -56,7 +56,7 @@ db.articles.find({
   $text: { $search: 'mongodb -sql' }
 })
 ```
-<!-- {: data-highlight="-sql"} -->
+<!-- {: data-highlight="exact phrase; -sql"} -->
 
 **Quotes require a phrase.** A leading `-` excludes documents containing that term. See [$text](https://www.mongodb.com/docs/manual/reference/operator/query/text/).
 

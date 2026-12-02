@@ -43,7 +43,7 @@ db.sessions.getIndexes().find(
 ```
 <!-- {: data-highlight="getIndexes"} -->
 
-**Shows the configured delay.** The background task runs about every 60 seconds. See [TTL monitor](https://www.mongodb.com/docs/manual/core/index-ttl/#ttl-monitor).
+**Shows the configured delay.** The background task runs about every 60 seconds. See [TTL indexes](https://www.mongodb.com/docs/manual/core/index-ttl/).
 
 ### Expire only some documents
 <!-- {: .-snippet} -->
@@ -59,7 +59,7 @@ db.sessions.createIndex(
 ```
 <!-- {: data-highlight="partialFilterExpression"} -->
 
-**Limits expiry to matching documents.** A date equal to `expiresAt` deletes the document. See [partial indexes](https://www.mongodb.com/docs/manual/core/index-partial/).
+**Limits expiry to matching documents.** The document expires when the date in `expiresAt` has passed. See [partial indexes](https://www.mongodb.com/docs/manual/core/index-partial/).
 
 ### Change the delay
 <!-- {: .-snippet} -->

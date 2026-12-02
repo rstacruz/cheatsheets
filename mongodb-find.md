@@ -64,7 +64,7 @@ db.users.find()
   .sort({ age: -1 })
   .limit(10)
 ```
-<!-- {: data-highlight=".sort("} -->
+<!-- {: data-highlight=".sort(; .limit("} -->
 
 **Orders before limiting.** Use `-1` for descending and `1` for ascending. See [cursor.sort](https://www.mongodb.com/docs/manual/reference/method/cursor.sort/).
 

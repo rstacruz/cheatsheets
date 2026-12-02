@@ -38,7 +38,7 @@ links:
   - title: MongoDB manual
     url: https://www.mongodb.com/docs/manual/
   - title: mongosh reference
-    url: https://www.mongodb.com/docs/mongodb-shell/reference/
+    url: https://www.mongodb.com/docs/mongodb-shell/reference/methods/
   - title: Aggregation pipeline
     url: https://www.mongodb.com/docs/manual/core/aggregation-pipeline/
 ---
@@ -213,7 +213,7 @@ db.users.find()
   .limit(10)
 db.users.find().skip(20).limit(10)
 ```
-<!-- {: data-highlight=".sort("} -->
+<!-- {: data-highlight=".sort(; .limit("} -->
 
 Pair `skip` with a sort for stable pages of results.
 
@@ -227,7 +227,7 @@ db.users.countDocuments({
 })
 db.users.distinct('address.city')
 ```
-<!-- {: data-highlight="countDocuments"} -->
+<!-- {: data-highlight="countDocuments; distinct"} -->
 
 `distinct` returns unique values of a field across matches.
 
@@ -343,7 +343,6 @@ db.sales.aggregate([{ $group: {
   items: { $push: '$item' }
 } }])
 ```
-<!-- {: data-highlight="$avg"} -->
 
 `$sum: 1` counts documents; accumulators collect values within `$group`.
 
@@ -401,11 +400,31 @@ See: [aggregation variables](https://www.mongodb.com/docs/manual/reference/aggre
 
 ### Create indexes
 
+#### Single field
+
 ```js
 db.users.createIndex({ email: 1 })
-db.users.createIndex({ email: 1 }, { unique: true })
+```
+<!-- {: data-highlight="createIndex"} -->
+
+#### Unique constraint
+
+```js
+db.accounts.createIndex({ email: 1 }, { unique: true })
+```
+<!-- {: data-highlight="createIndex"} -->
+
+#### Compound
+
+```js
 db.orders.createIndex({ customerId: 1, createdAt: -1 })
-db.articles.createIndex({ title: 'text', body: 'text' })
+```
+<!-- {: data-highlight="createIndex"} -->
+
+#### Text
+
+```js
+db.pages.createIndex({ title: 'text', body: 'text' })
 ```
 <!-- {: data-highlight="createIndex"} -->
 
@@ -430,17 +449,22 @@ See: [getIndexes](https://www.mongodb.com/docs/manual/reference/method/db.collec
 ```js
 db.users.find({ email: 'ada@example.com' })
   .explain('executionStats')
+  .queryPlanner.winningPlan
 ```
 <!-- {: data-highlight="executionStats"} -->
 
 #### Output
 
 ```text
-indexName email_1 nReturned 1 docsExamined 1
-unindexed stage COLLSCAN docsExamined 3
+{
+  isCached: false,
+  stage: 'EXPRESS_IXSCAN',
+  keyPattern: { email: 1 },
+  indexName: 'email_1'
+}
 ```
 
-`COLLSCAN` means no index was used; compare examined documents with returned ones.
+`indexName` names the chosen index; `COLLSCAN` means no index was used.
 
 See: [Explain slow queries](https://www.mongodb.com/docs/manual/tutorial/explain-slow-queries/)
 

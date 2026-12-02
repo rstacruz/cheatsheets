@@ -1,6 +1,6 @@
 ---
 title: How to read a text file in Swift
-link_title: Read a text file in Swift
+link_title: Read a file in Swift
 subtitle: Foundation file APIs
 logo: { src: /assets/logos/swift.svg }
 category: C-like
@@ -63,7 +63,8 @@ import Foundation
 
 do {
   let text = try String(
-    contentsOfFile: "notes.txt"
+    contentsOfFile: "notes.txt",
+    encoding: .utf8
   )
   print(text)
 } catch {
@@ -82,7 +83,9 @@ import Foundation
 
 let url = URL(fileURLWithPath: "notes.txt")
 
-if let text = try? String(contentsOf: url) {
+if let text = try? String(
+  contentsOf: url, encoding: .utf8
+) {
   print(text)
 }
 ```

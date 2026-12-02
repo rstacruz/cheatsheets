@@ -104,7 +104,7 @@ print("Hello, \(name)!")
 print(name.uppercased())  // MAYA
 print(name.count)         // 4
 ```
-<!-- {: data-highlight="\(name); .count"} -->
+<!-- {: data-highlight="\(name)"} -->
 
 `\(...)` inserts values into strings; `count` measures extended grapheme clusters.
 
@@ -175,7 +175,7 @@ case 60..<90: print("Pass")
 default: print("Try again")
 }
 ```
-<!-- {: data-highlight="switch; ...; ..<"} -->
+<!-- {: data-highlight="if; switch; ...; ..<"} -->
 
 Switches must be exhaustive; `...` includes both bounds, `..<` excludes the last.
 
@@ -421,7 +421,7 @@ do {
   print("Error: \(error)")
 }
 
-print(try? parse("x") ?? 0)
+print((try? parse("x")) ?? 0)
 ```
 <!-- {: data-highlight="throw; catch"} -->
 

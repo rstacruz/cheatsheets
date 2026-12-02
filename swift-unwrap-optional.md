@@ -7,7 +7,7 @@ category: C-like
 layout: snippet
 parent: /swift
 description: 'Use `if let text = text` to unwrap a Swift optional, `?.` to chain access, and `??` to supply a default.'
-last_verified_with: "Swift 6.4."
+last_verified_with: "Swift 6.4.2."
 created_at: 2026-12-03
 updated: 2026-12-03
 last_verified_at: 2026-12-03

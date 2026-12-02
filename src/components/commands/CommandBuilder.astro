@@ -1,0 +1,542 @@
+---
+import { parseCurlCommand } from '~/lib/curlCommand'
+import type { CurlOptions } from '~/lib/curlCommand'
+import { getTool } from '~/lib/commands/registry'
+import type { Field, TokenExplanation } from '~/lib/commands/types'
+import {
+  asText,
+  emptyState,
+  getAtPath,
+  isStateObject,
+  mergeState,
+  type StateObject
+} from '~/scripts/commands/commandBuilder'
+
+export type Props = {
+  tool: string
+  initialCommand?: string
+  heading?: string
+}
+
+const {
+  tool: toolId,
+  initialCommand,
+  heading = 'Build or explain a command'
+} = Astro.props
+const tool = getTool(toolId)
+if (!tool) throw new Error(`Unknown command tool: ${toolId}`)
+
+let state: StateObject = emptyState(tool.fields)
+let tokens: TokenExplanation[] = []
+let warnings: string[] = []
+
+if (initialCommand?.trim()) {
+  const parsed = parseCurlCommand(initialCommand)
+  state = mergeState(state, parsed.state)
+  tokens = parsed.tokens
+  warnings = parsed.warnings
+}
+
+const result = tool.build(state as CurlOptions)
+const allWarnings = [...new Set([...warnings, ...result.warnings])]
+const flagCount = tokens.filter((token) => token.kind === 'flag').length
+const urlCount = state.url ? 1 : 0
+const statusText = `${flagCount} ${flagCount === 1 ? 'flag' : 'flags'}, ${urlCount} URL${urlCount === 1 ? '' : 's'} recognised`
+const primaryFields = tool.fields.slice(0, 2)
+const moreFields = tool.fields.slice(2)
+
+const cardClass =
+  'mt-8 w-full rounded-lg border border-border bg-card p-6 text-card-foreground max-[481px]:p-4'
+const controlClass =
+  'min-h-12 w-full rounded-md border border-border bg-background px-3 py-2 text-sm'
+const smallControlClass =
+  'min-h-12 w-full rounded-md border border-border bg-background px-2 py-1 text-sm'
+const labelClass =
+  'flex min-w-0 flex-col gap-1 text-sm font-medium text-muted-foreground'
+const buttonClass =
+  'min-h-12 rounded-md border border-border bg-muted px-4 text-sm font-medium'
+const removeClass =
+  'min-h-12 min-w-12 rounded-md border border-border bg-muted px-3 text-sm'
+const legendClass = 'mb-3 text-sm font-semibold text-card-foreground'
+const sectionTitleClass = 'mt-5 text-sm font-semibold text-card-foreground'
+
+function fieldValue(path: string) {
+  const value = getAtPath(state, path)
+  if (value === true || value === false) return value
+  return asText(value)
+}
+
+function isVisible(field: Field) {
+  const condition = field.visibleWhen
+  if (!condition) return true
+  const actual = getAtPath(state, condition.path)
+  if (Array.isArray(condition.equals)) {
+    return condition.equals.includes(asText(actual))
+  }
+  return actual === condition.equals
+}
+
+function rowsAt(path: string) {
+  const value = getAtPath(state, path)
+  if (!Array.isArray(value)) return []
+  return value.flatMap((row) => (isStateObject(row) ? [row] : []))
+}
+---
+
+<section
+  data-command-builder
+  data-tool={tool.id}
+  data-initial-command={initialCommand ?? ''}
+  class={cardClass}
+>
+  <h2 class="text-2xl font-semibold tracking-tight">{heading}</h2>
+
+  <div class="mt-5">
+    <label class={`${labelClass} mt-1`}>
+      <span>Paste a curl command</span>
+      <textarea
+        data-paste-command
+        rows="2"
+        placeholder="curl -sS https://example.com"
+        class={`${controlClass} font-mono`}
+      >{initialCommand ?? ''}</textarea>
+    </label>
+    <div class="mt-3 flex flex-wrap items-center gap-3">
+      <button type="button" data-explain class={buttonClass}>
+        Explain
+      </button>
+      <p
+        data-explain-status
+        role="status"
+        aria-live="polite"
+        class="text-sm text-muted-foreground"
+      >
+        {statusText}
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-6 grid gap-6 min-[769px]:grid-cols-2">
+    <fieldset class="min-w-0">
+      <legend class={legendClass}>Build</legend>
+      <div class="grid gap-4 min-[481px]:grid-cols-2">
+        {primaryFields.map((field) => (
+          <div
+            data-field-wrapper={field.path}
+            hidden={!isVisible(field)}
+            class="min-w-0"
+          >
+            {field.kind === 'custom' ? (
+              <p class={labelClass}>
+                {field.label}: {field.render}
+              </p>
+            ) : field.kind === 'checkbox' ? (
+              <label class="flex min-h-12 items-center gap-3 text-sm">
+                <input
+                  type="checkbox"
+                  data-field-path={field.path}
+                  checked={fieldValue(field.path) === true}
+                  class="h-5 w-5 accent-primary"
+                />
+                <span>{field.label}</span>
+              </label>
+            ) : field.kind === 'repeatable' ? (
+              <fieldset
+                data-repeat-path={field.path}
+                class="col-span-full min-w-0"
+              >
+                <legend class="mb-2 text-sm font-medium">{field.label}</legend>
+                {rowsAt(field.path).map((row, index) => (
+                  <div
+                    data-repeat-row
+                    data-index={index}
+                    class="mb-2 grid grid-cols-1 items-end gap-2 min-[481px]:grid-cols-[1fr_1fr_auto]"
+                  >
+                    {field.itemFields.map((item) => (
+                      <label class={labelClass}>
+                        <span>{item.label}</span>
+                        {item.kind === 'select' ? (
+                          <select
+                            data-item-path={item.path}
+                            class={smallControlClass}
+                          >
+                            {item.options.map((option) => (
+                              <option
+                                value={option.value}
+                                selected={
+                                  fieldValue(
+                                    `${field.path}.${index}.${item.path}`
+                                  ) === option.value
+                                }
+                              >
+                                {option.label}
+                              </option>
+                            ))}
+                          </select>
+                        ) : null}
+                        {item.kind === 'text' || item.kind === 'textarea' ? (
+                          <input
+                            type="text"
+                            data-item-path={item.path}
+                            value={asText(
+                              fieldValue(`${field.path}.${index}.${item.path}`)
+                            )}
+                            class={smallControlClass}
+                          />
+                        ) : null}
+                        {item.kind === 'checkbox' ? (
+                          <input
+                            type="checkbox"
+                            data-item-path={item.path}
+                            checked={
+                              fieldValue(
+                                `${field.path}.${index}.${item.path}`
+                              ) === true
+                            }
+                            class="h-5 w-5 accent-primary"
+                          />
+                        ) : null}
+                        {item.kind === 'custom' ? (
+                          <span class="text-xs text-muted-foreground">
+                            {item.render}
+                          </span>
+                        ) : null}
+                        {item.kind === 'repeatable' ? (
+                          <span class="text-xs text-muted-foreground">
+                            Nested options unavailable
+                          </span>
+                        ) : null}
+                      </label>
+                    ))}
+                    <button
+                      type="button"
+                      data-repeat-remove={index}
+                      aria-label={`Remove ${field.label} row ${index + 1}`}
+                      class={removeClass}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  data-repeat-add={field.path}
+                  class={buttonClass}
+                >
+                  Add {field.label}
+                </button>
+              </fieldset>
+            ) : (
+              <label class={labelClass}>
+                <span>{field.label}</span>
+                {field.kind === 'select' ? (
+                  <select data-field-path={field.path} class={controlClass}>
+                    {field.options.map((option) => (
+                      <option
+                        value={option.value}
+                        selected={fieldValue(field.path) === option.value}
+                      >
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                ) : null}
+                {field.kind === 'text' ? (
+                  <input
+                    type="text"
+                    data-field-path={field.path}
+                    value={asText(fieldValue(field.path))}
+                    placeholder={field.placeholder}
+                    class={controlClass}
+                  />
+                ) : null}
+                {field.kind === 'textarea' ? (
+                  <textarea
+                    data-field-path={field.path}
+                    rows="3"
+                    placeholder={field.placeholder}
+                    class={controlClass}
+                  >{asText(fieldValue(field.path))}</textarea>
+                ) : null}
+              </label>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <fieldset class="mt-4">
+        <legend class={legendClass}>Presets</legend>
+        <div class="flex flex-wrap gap-2">
+          {tool.presets.map((preset, index) => (
+            <button type="button" data-preset={index} class={buttonClass}>
+              {preset.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <details class="mt-4">
+        <summary
+          class={`min-h-12 cursor-pointer py-3 text-sm font-semibold ${legendClass}`}
+        >
+          More options
+        </summary>
+        <div class="mt-3 grid gap-4 min-[481px]:grid-cols-2">
+          {moreFields.map((field) => (
+            <div
+              data-field-wrapper={field.path}
+              hidden={!isVisible(field)}
+              class="min-w-0"
+            >
+              {field.kind === 'custom' ? (
+                <p class={labelClass}>
+                  {field.label}: {field.render}
+                </p>
+              ) : field.kind === 'checkbox' ? (
+                <label class="flex min-h-12 items-center gap-3 text-sm">
+                  <input
+                    type="checkbox"
+                    data-field-path={field.path}
+                    checked={fieldValue(field.path) === true}
+                    class="h-5 w-5 accent-primary"
+                  />
+                  <span>{field.label}</span>
+                  {field.help ? (
+                    <span class="text-xs text-muted-foreground">
+                      {field.help}
+                    </span>
+                  ) : null}
+                </label>
+              ) : field.kind === 'repeatable' ? (
+                <fieldset
+                  data-repeat-path={field.path}
+                  class="col-span-full min-w-0"
+                >
+                  <legend class="mb-2 text-sm font-medium">
+                    {field.label}
+                  </legend>
+                  {rowsAt(field.path).map((row, index) => (
+                    <div
+                      data-repeat-row
+                      data-index={index}
+                      class="mb-2 grid grid-cols-1 items-end gap-2 min-[481px]:grid-cols-[1fr_1fr_auto]"
+                    >
+                      {field.itemFields.map((item) => (
+                        <label class={labelClass}>
+                          <span>{item.label}</span>
+                          {item.kind === 'select' ? (
+                            <select
+                              data-item-path={item.path}
+                              class={smallControlClass}
+                            >
+                              {item.options.map((option) => (
+                                <option
+                                  value={option.value}
+                                  selected={
+                                    fieldValue(
+                                      `${field.path}.${index}.${item.path}`
+                                    ) === option.value
+                                  }
+                                >
+                                  {option.label}
+                                </option>
+                              ))}
+                            </select>
+                          ) : null}
+                          {item.kind === 'text' || item.kind === 'textarea' ? (
+                            <input
+                              type="text"
+                              data-item-path={item.path}
+                              value={asText(
+                                fieldValue(
+                                  `${field.path}.${index}.${item.path}`
+                                )
+                              )}
+                              class={smallControlClass}
+                            />
+                          ) : null}
+                          {item.kind === 'checkbox' ? (
+                            <input
+                              type="checkbox"
+                              data-item-path={item.path}
+                              checked={
+                                fieldValue(
+                                  `${field.path}.${index}.${item.path}`
+                                ) === true
+                              }
+                              class="h-5 w-5 accent-primary"
+                            />
+                          ) : null}
+                          {item.kind === 'custom' ? (
+                            <span class="text-xs text-muted-foreground">
+                              {item.render}
+                            </span>
+                          ) : null}
+                          {item.kind === 'repeatable' ? (
+                            <span class="text-xs text-muted-foreground">
+                              Nested options unavailable
+                            </span>
+                          ) : null}
+                        </label>
+                      ))}
+                      <button
+                        type="button"
+                        data-repeat-remove={index}
+                        aria-label={`Remove ${field.label} row ${index + 1}`}
+                        class={removeClass}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    data-repeat-add={field.path}
+                    class={buttonClass}
+                  >
+                    Add {field.label}
+                  </button>
+                </fieldset>
+              ) : (
+                <label class={labelClass}>
+                  <span>{field.label}</span>
+                  {field.kind === 'select' ? (
+                    <select data-field-path={field.path} class={controlClass}>
+                      {field.options.map((option) => (
+                        <option
+                          value={option.value}
+                          selected={fieldValue(field.path) === option.value}
+                        >
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                  ) : null}
+                  {field.kind === 'text' ? (
+                    <input
+                      type="text"
+                      data-field-path={field.path}
+                      value={asText(fieldValue(field.path))}
+                      placeholder={field.placeholder}
+                      class={controlClass}
+                    />
+                  ) : null}
+                  {field.kind === 'textarea' ? (
+                    <textarea
+                      data-field-path={field.path}
+                      rows="3"
+                      placeholder={field.placeholder}
+                      class={controlClass}
+                    >{asText(fieldValue(field.path))}</textarea>
+                  ) : null}
+                </label>
+              )}
+            </div>
+          ))}
+        </div>
+      </details>
+    </fieldset>
+
+    <fieldset class="min-w-0 min-[769px]:border-l min-[769px]:border-border min-[769px]:pl-6">
+      <legend class={legendClass}>Your command</legend>
+      <pre class="overflow-x-auto rounded-md border border-border bg-muted p-4 text-sm"><code
+          data-command-code>{result.command}</code
+        ></pre>
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        <button type="button" data-copy class={buttonClass}>
+          Copy
+        </button>
+        <span
+          data-copy-status
+          role="status"
+          aria-live="polite"
+          class="text-sm text-muted-foreground"
+        ></span>
+      </div>
+
+      <div class={sectionTitleClass}>
+        <h3 class={legendClass}>Warnings</h3>
+        <ul data-warnings class="list-disc pl-5 text-sm text-muted-foreground">
+          {allWarnings.map((warning) => (
+            <li>{warning}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class={sectionTitleClass}>
+        <h3 class={legendClass}>Flags used</h3>
+        <ul data-flags class="list-disc pl-5 text-sm">
+          {result.flags.length === 0 ? (
+            <li class="text-muted-foreground">none</li>
+          ) : (
+            result.flags.map((flag) => (
+              <li>
+                <a href={flag.href} class="font-mono underline">
+                  {flag.flag}
+                </a>
+                {' — '}
+                {flag.description}
+              </li>
+            ))
+          )}
+        </ul>
+      </div>
+
+      <div class={sectionTitleClass}>
+        <h3 class={legendClass}>Token breakdown</h3>
+        <table class="w-full text-left text-sm">
+          <thead class="text-xs uppercase text-muted-foreground">
+            <tr>
+              <th class="py-1 pr-3">Token</th>
+              <th class="py-1 pr-3">Kind</th>
+              <th class="py-1">Meaning</th>
+            </tr>
+          </thead>
+          <tbody data-tokens>
+            {tokens.length === 0 ? (
+              <tr>
+                <td colspan="3" class="py-1 text-muted-foreground">
+                  Explain a command to see its parts.
+                </td>
+              </tr>
+            ) : (
+              tokens.map((token) => (
+                <tr>
+                  <td class="py-1 pr-3 align-top font-mono">
+                    {token.href ? (
+                      <a href={token.href} class="underline">
+                        {token.token}
+                      </a>
+                    ) : (
+                      token.token
+                    )}
+                  </td>
+                  <td class="py-1 pr-3 align-top">{token.kind}</td>
+                  <td class="py-1 align-top text-muted-foreground">
+                    {token.description ?? ''}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+    </fieldset>
+  </div>
+
+  <p class="mt-4 text-xs text-muted-foreground">
+    Auth values are redacted in share links.
+  </p>
+  <noscript>
+    <p class="mt-2 text-xs text-muted-foreground">
+      JavaScript is off: the default command is shown. The reference below still
+      works.
+    </p>
+  </noscript>
+</section>
+
+<script>
+  import { setupCommandBuilders } from '~/scripts/commands/commandBuilder'
+
+  setupCommandBuilders()
+</script>

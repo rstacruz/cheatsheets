@@ -35,6 +35,9 @@ links:
     url: https://curl.se/docs/
   - title: curl man page
     url: https://curl.se/docs/manpage.html
+builder: curl
+seo_title: Curl cheatsheet — command builder, flags, POST JSON
+description: Build or explain curl commands, then use the full flag and recipe reference for POST JSON, headers, auth, downloads and TLS.
 ---
 
 ## Getting started

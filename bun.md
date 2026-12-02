@@ -71,9 +71,9 @@ bun create vite my-app
 
 See: [bun init](https://bun.com/docs/runtime/templating/init), [bun create](https://bun.com/docs/runtime/templating/create)
 
-### Check the version
+### Check or upgrade
 
-#### Print
+#### Version
 
 ```bash
 bun --version
@@ -88,21 +88,6 @@ bun upgrade
 <!-- {: data-highlight="bun upgrade"} -->
 
 See: [bun upgrade](https://bun.com/docs/guides/util/upgrade)
-
-### Configure Bun
-
-```toml
-[install]
-exact = true
-
-[test]
-coverage = true
-```
-<!-- {: data-highlight="[install]"} -->
-
-The global `~/.bunfig.toml` only affects package-manager commands.
-
-See: [bunfig.toml](https://bun.com/docs/runtime/bunfig)
 
 ## Run code
 
@@ -124,7 +109,7 @@ See: [bun run](https://bun.com/docs/cli/run)
 bun run dev
 bun run build
 ```
-<!-- {: data-highlight="bun run dev"} -->
+<!-- {: data-highlight="bun run"} -->
 
 Scripts come from the `scripts` field in `package.json`.
 
@@ -148,7 +133,7 @@ See: [Watch mode](https://bun.com/docs/runtime/watch-mode)
 bunx cowsay "Hello!"
 bunx --bun vite
 ```
-<!-- {: data-highlight="bunx --bun"} -->
+<!-- {: data-highlight="bunx"} -->
 
 `bunx --bun` forces a Node-targeted tool to run on Bun.
 
@@ -173,7 +158,7 @@ See: [Environment variables](https://bun.com/docs/runtime/environment-variables)
 bun install
 bun install --frozen-lockfile
 ```
-<!-- {: data-highlight="--frozen-lockfile"} -->
+<!-- {: data-highlight="bun install"} -->
 
 Installs write a text-based `bun.lock`; `--frozen-lockfile` rejects drift in CI.
 
@@ -197,7 +182,7 @@ See: [bun add](https://bun.com/docs/pm/cli/add)
 bun remove express
 bun update
 ```
-<!-- {: data-highlight="bun remove"} -->
+<!-- {: data-highlight="bun remove; bun update"} -->
 
 See: [bun remove](https://bun.com/docs/pm/cli/remove)
 
@@ -223,6 +208,18 @@ cowsay "Bun!"
 <!-- {: data-highlight="-g"} -->
 
 See: [Global packages](https://bun.com/docs/pm/cli/add)
+
+### Configure installs
+
+```toml
+[install]
+exact = true
+```
+<!-- {: data-highlight="[install]"} -->
+
+Project `bunfig.toml` overrides `~/.bunfig.toml`; the global file only affects package-manager commands.
+
+See: [bunfig.toml](https://bun.com/docs/runtime/bunfig)
 
 ## Serve HTTP
 
@@ -254,7 +251,7 @@ Bun.serve({
   })
 })
 ```
-<!-- {: data-highlight="req.params.id"} -->
+<!-- {: data-highlight="routes"} -->
 
 Routes with `:name` segments expose the value on `req.params`.
 
@@ -344,13 +341,13 @@ import { Database } from 'bun:sqlite'
 const db = new Database('app.db')
 db.query('SELECT * FROM users').all()
 ```
-<!-- {: data-highlight="bun:sqlite"} -->
+<!-- {: data-highlight="new Database("} -->
 
 `bun:sqlite` is built in; no package install is needed.
 
 See: [bun:sqlite](https://bun.com/docs/runtime/sqlite)
 
-### Insert with parameters
+### Prepare a statement
 
 ```ts
 const insert = db.prepare(
@@ -390,6 +387,18 @@ Bun finds `*.test.*`, `*_test.*`, `*.spec.*` and `*_spec.*` files.
 
 See: [Test runner](https://bun.com/docs/test)
 
+### Configure tests
+
+```toml
+[test]
+coverage = true
+```
+<!-- {: data-highlight="[test]"} -->
+
+`[test] coverage = true` turns on coverage without a CLI flag.
+
+See: [Test configuration](https://bun.com/docs/test/configuration)
+
 ### Filter test names
 
 ```bash
@@ -397,7 +406,7 @@ bun test -t adds
 ```
 <!-- {: data-highlight="-t"} -->
 
-`-t` matches test names; a path filter needs a leading `./`.
+`-t` matches test names; a path filter needs a leading `./` or `/`.
 
 See: [Test CLI](https://bun.com/docs/test/configuration)
 
@@ -410,7 +419,7 @@ test('adds', () => {
   expect(2 + 2).toBe(4)
 })
 ```
-<!-- {: data-highlight="bun:test"} -->
+<!-- {: data-highlight="test("} -->
 
 See: [Writing tests](https://bun.com/docs/test/writing-tests)
 
@@ -515,7 +524,8 @@ See: [Code splitting](https://bun.com/docs/bundler)
 const result = await Bun.build({
   entrypoints: ['./src/index.ts'],
   outdir: './dist',
-  minify: true
+  minify: true,
+  throw: false
 })
 
 if (!result.success) {
@@ -524,7 +534,7 @@ if (!result.success) {
 ```
 <!-- {: data-highlight="Bun.build("} -->
 
-`result.outputs` lists each artifact with `path`, `size`, and `hash`.
+With `throw: false`, failures set `success` to `false`; `result.outputs` lists artifacts with `path`, `size` and `hash`.
 
 See: [Bun.build](https://bun.com/docs/bundler)
 

@@ -29,7 +29,7 @@ bun --env-file=.env.staging index.ts
 ```
 <!-- {: data-highlight="--env-file"} -->
 
-**Loads a named file.** By default Bun reads `.env`, mode files, and `.env.local`; `--env-file` replaces that set with the files you pass. See [Environment Variables](https://bun.com/docs/runtime/environment-variables).
+**Loads a named file.** By default Bun reads `.env`, `.env.<NODE_ENV>`, and their `.local` variants (`.env.local` is skipped when `NODE_ENV=test`); `--env-file` replaces that set. See [Environment Variables](https://bun.com/docs/runtime/environment-variables).
 
 ### Layer several files
 <!-- {: .-snippet} -->

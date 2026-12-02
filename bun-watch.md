@@ -29,24 +29,7 @@ bun --watch index.ts
 ```
 <!-- {: data-highlight="--watch"} -->
 
-#### Output
-
-```text
-watching index.ts
-updated index.ts
-```
-
 **Restarts on every save.** Bun watches imported files and reruns the process with the same arguments and environment. See [Watch mode](https://bun.com/docs/runtime/watch-mode).
-
-### Watch tests
-<!-- {: .-snippet} -->
-
-```bash
-bun --watch test
-```
-<!-- {: data-highlight="test"} -->
-
-**Reruns the test suite.** Bun watches the imported test files and starts a fresh run after each saved edit. See [Watch mode](https://bun.com/docs/runtime/watch-mode).
 
 ### Type-check before restart
 <!-- {: .-snippet} -->

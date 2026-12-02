@@ -35,7 +35,7 @@ const query = db.query(
 console.log(JSON.stringify(query.get()));
 // {"message":"Hello world"}
 ```
-<!-- {: data-highlight="new Database("} -->
+<!-- {: data-highlight="new Database(; db.query("} -->
 
 **Opens an in-memory database.** `db.query()` prepares and caches the statement; `.get()` returns the first row. See [Database](https://bun.com/docs/runtime/sqlite#database).
 
@@ -95,7 +95,6 @@ const count = db.query(
   "SELECT count(*) AS n FROM cats"
 );
 console.log(count.get().n);
-// UNIQUE constraint failed: cats.name
 // 2
 ```
 <!-- {: data-highlight="db.transaction("} -->

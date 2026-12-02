@@ -61,12 +61,3 @@ bun test -t addition
 
 **Matches test names.** `-t` is the short form of `--test-name-pattern`; other tests are skipped. See [run tests](https://bun.com/docs/test#run-tests).
 
-### Preload setup code
-<!-- {: .-snippet} -->
-
-```bash
-bun test --preload ./setup.ts
-```
-<!-- {: data-highlight="--preload"} -->
-
-**Loads setup first.** A preload script can register hooks and fixtures before test files run. See [global setup](https://bun.com/docs/test/lifecycle#global-setup-and-teardown).

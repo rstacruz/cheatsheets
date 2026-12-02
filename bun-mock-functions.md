@@ -56,25 +56,6 @@ test("return values", () => {
 
 **Overrides one call.** `mockReturnValueOnce` applies to the next call; `mockReturnValue` sets the default for later calls. See [dynamic implementations](https://bun.com/docs/test/mocks#practical-examples).
 
-### Inspect calls
-<!-- {: .-snippet} -->
-
-```ts
-import { expect, mock, test } from "bun:test";
-
-test("call history", () => {
-  const double = mock((x: number) => x * 2);
-  double(4);
-  double(5);
-
-  expect(double.mock.calls).toEqual([[4], [5]]);
-  expect(double.mock.lastCall).toEqual([5]);
-});
-```
-<!-- {: data-highlight="mock.calls; mock.lastCall"} -->
-
-**Records each call.** `mock.calls` holds argument arrays and `mock.lastCall` holds the latest one. See [mock properties](https://bun.com/docs/test/mocks#mock-function-properties).
-
 ### Spy on a method
 <!-- {: .-snippet} -->
 
@@ -97,7 +78,7 @@ test("spy", () => {
 
 **Tracks real calls.** A spy keeps the original implementation until you replace it; `mockRestore()` removes the spy. See [spies](https://bun.com/docs/test/mocks#spies-with-spyon).
 
-### Mock a module
+### Mock before import
 <!-- {: .-snippet} -->
 
 ```ts
@@ -114,9 +95,9 @@ test("mocked import", async () => {
 ```
 <!-- {: data-highlight="mock.module("} -->
 
-**Replaces an import.** The factory supplies the module's exports to later `import()` and `require()` calls. See [module mocks](https://bun.com/docs/test/mocks#module-mocks-with-mockmodule).
+**Replaces later imports.** The factory supplies the module's exports to later `import()` and `require()` calls. See [module mocks](https://bun.com/docs/test/mocks#module-mocks-with-mockmodule).
 
-### Override an import
+### Mock after import
 <!-- {: .-snippet} -->
 
 ```ts

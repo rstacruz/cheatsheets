@@ -37,7 +37,7 @@ const routes = [
     name: '/rss/new-recipes.xml',
     get: getRecipes,
     title: NEW_RECIPES_META.title,
-    includes: ['supabase-storage-upload'],
+    includes: ['openai-api-curl'],
     excludes: ['supabase', 'pnpm', ...EXCLUDED]
   }
 ] as const

@@ -1,0 +1,341 @@
+---
+title: OpenAI API
+subtitle: responses, models, and embeddings
+logo: { set: icon-park-outline, name: command }
+category: API
+created_at: 2026-12-02
+updated: 2026-12-02
+last_verified_at: 2026-12-02
+last_verified_with: "Responses API (gpt-6.2-astra), openai Python 3.62.2."
+tier: t1
+fragments:
+  - "OPENAI_API_KEY"
+  - "api.openai.com"
+  - "v1/responses"
+  - "gpt-6.2-astra"
+  - "Bearer $OPENAI"
+  - "output_text"
+  - '"stream": true'
+  - "previous_respo"
+  - "v1/models"
+  - "gpt-6-luna"
+  - "v1/embeddings"
+  - "embedding-3-sm"
+  - "dimensions=256"
+  - "responses.parse"
+  - "RateLimitError"
+  - "Retry-After"
+keywords:
+  - OpenAI API
+  - Responses API
+  - API key
+  - Models
+  - Embeddings
+  - Python SDK
+intro: |
+  The OpenAI API generates text and embeddings through the Responses API. This reference covers keys, requests, models, SDKs, and errors.
+links:
+  - title: API reference
+    url: https://developers.openai.com/api/reference/overview
+  - title: Text generation guide
+    url: https://developers.openai.com/api/docs/guides/text
+  - title: Python SDK
+    url: https://github.com/openai/openai-python
+  - title: API playground
+    url: https://platform.openai.com/playground
+---
+
+## Get started
+
+### Set your API key
+
+```bash
+export OPENAI_API_KEY="your_key_here"
+```
+<!-- {: data-highlight="OPENAI_API_KEY"} -->
+
+SDKs read this variable automatically; prefer a project-scoped key. See [SDKs and CLI](https://developers.openai.com/api/docs/libraries).
+
+### Make a request
+
+```bash
+curl https://api.openai.com/v1/responses \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -d '{"model":"gpt-6.2-astra","input":"Say hello"}'
+```
+<!-- {: data-highlight="/v1/responses"} -->
+
+The `input` accepts a string or a list of messages. See [Create a model response](https://developers.openai.com/api/reference/resources/responses/methods/create).
+
+### Call from Python
+
+#### Install
+
+```bash
+pip install openai==3.62.2
+```
+<!-- {: data-highlight="pip install openai"} -->
+
+#### Request
+
+```python
+from openai import OpenAI
+
+client = OpenAI()
+response = client.responses.create(
+    model="gpt-6.2-astra", input="Say hello"
+)
+print(response.output_text)
+```
+<!-- {: data-highlight=".responses.create("} -->
+
+The SDK reads `OPENAI_API_KEY` automatically. See [Python SDK](https://github.com/openai/openai-python).
+
+### Read the output
+
+```python
+print(response.output_text)
+```
+<!-- {: data-highlight=".output_text"} -->
+
+`output_text` joins all text output; `output` can also hold tool calls and reasoning items. See [Text generation](https://developers.openai.com/api/docs/guides/text).
+
+### Stream a response
+
+```python
+stream = client.responses.create(
+    model="gpt-6.2-astra", input="Say hello", stream=True
+)
+for event in stream:
+    if event.type == "response.output_text.delta":
+        print(event.delta, end="")
+```
+<!-- {: data-highlight="response.output_text.delta"} -->
+
+Text arrives as typed events with a `type`. See [Streaming responses](https://developers.openai.com/api/docs/guides/streaming-responses).
+
+## Conversations and tools
+
+### Continue a response
+
+```python
+first = client.responses.create(
+    model="gpt-6.2-astra", input="Tell me a joke"
+)
+next_turn = client.responses.create(
+    model="gpt-6.2-astra",
+    previous_response_id=first.id,
+    input="Tell me another",
+)
+```
+<!-- {: data-highlight="previous_response_id"} -->
+
+Chaining reuses the stored response as context. See [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state).
+
+### Replay history statelessly
+
+```python
+history = [{"role": "user", "content": "Tell me a joke"}]
+first = client.responses.create(
+    model="gpt-6.2-astra", input=history, store=False
+)
+history += first.output
+history.append({"role": "user", "content": "Tell me another"})
+second = client.responses.create(
+    model="gpt-6.2-astra", input=history, store=False
+)
+```
+<!-- {: data-highlight="history += first.output"} -->
+
+Replay every output item, including encrypted reasoning. See [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state).
+
+### Define a function tool
+
+```python
+tools = [{
+    "type": "function",
+    "name": "get_weather",
+    "description": "Get weather for a city.",
+    "parameters": {
+        "type": "object",
+        "properties": {"city": {"type": "string"}},
+        "required": ["city"],
+        "additionalProperties": False,
+    },
+    "strict": True,
+}]
+response = client.responses.create(
+    model="gpt-6.2-astra", input="Weather in Paris?", tools=tools
+)
+```
+<!-- {: data-highlight="tools=tools"} -->
+
+Tool calls arrive as `function_call` items in `output`. See [Function calling](https://developers.openai.com/api/docs/guides/function-calling).
+
+### Parse structured output
+
+```python
+from pydantic import BaseModel
+
+class Event(BaseModel):
+    name: str
+    date: str
+
+response = client.responses.parse(
+    model="gpt-6.2-astra",
+    input=[
+        {"role": "system", "content": "Extract the event."},
+        {
+            "role": "user",
+            "content": "Alice and Bob meet on Friday.",
+        },
+    ],
+    text_format=Event,
+)
+print(response.output_parsed)
+```
+<!-- {: data-highlight="text_format=Event"} -->
+
+`output_parsed` is an `Event` instance. See [Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
+
+## Models
+
+### List models
+
+#### Request
+
+```bash
+curl https://api.openai.com/v1/models \
+  -H "Authorization: Bearer $OPENAI_API_KEY"
+```
+
+#### IDs only
+
+```bash
+curl -s https://api.openai.com/v1/models \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  | jq -r '.data[].id'
+```
+<!-- {: data-highlight=".data[].id"} -->
+
+Entries include `id`, `owned_by`, and `shutdown_date`. See [List models](https://developers.openai.com/api/reference/resources/models/methods/list).
+
+### Pick a model
+
+| Model ID        | Best for                  |
+| --------------- | ------------------------- |
+| `gpt-6.2-astra` | Hard reasoning and coding |
+| `gpt-6.2-sol`   | Everyday agents           |
+| `gpt-6.1-terra` | Visual reasoning          |
+| `gpt-6-luna`    | High-volume tasks         |
+<!-- {: .-headers} -->
+
+Pin production calls to a dated snapshot; aliases move with new releases. See [Models](https://developers.openai.com/api/docs/models).
+
+### Retrieve a model
+
+```bash
+curl https://api.openai.com/v1/models/gpt-6.2-astra \
+  -H "Authorization: Bearer $OPENAI_API_KEY"
+```
+<!-- {: data-highlight="/v1/models/"} -->
+
+A non-null `shutdown_date` announces retirement. See [Retrieve a model](https://developers.openai.com/api/reference/resources/models/methods/retrieve).
+
+## Embeddings
+
+### Create an embedding
+
+```bash
+curl https://api.openai.com/v1/embeddings \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -d '{"model":"text-embedding-3-small","input":"Hello"}'
+```
+<!-- {: data-highlight="/v1/embeddings"} -->
+
+The vector is in `data[0].embedding`. See [Embeddings guide](https://developers.openai.com/api/docs/guides/embeddings).
+
+### Reduce dimensions
+
+```python
+response = client.embeddings.create(
+    model="text-embedding-3-small",
+    input="Hello",
+    dimensions=256,
+)
+vector = response.data[0].embedding
+```
+<!-- {: data-highlight="dimensions=256"} -->
+
+Shorter vectors cut storage and search cost. See [Create embeddings](https://developers.openai.com/api/reference/resources/embeddings/methods/create).
+
+### Embed a batch
+
+```python
+response = client.embeddings.create(
+    model="text-embedding-3-small",
+    input=["first", "second"],
+)
+vectors = [item.embedding for item in response.data]
+```
+<!-- {: data-highlight='input=["first", "second"]'} -->
+
+Each result carries an `index` matching its input. See [Embeddings guide](https://developers.openai.com/api/docs/guides/embeddings).
+
+## Errors and limits
+
+### Inspect an error
+
+```json
+{
+  "code": "invalid_api_key",
+  "param": null,
+  "type": "invalid_request_error",
+  "status": 401
+}
+```
+<!-- {: data-highlight="invalid_api_key"} -->
+
+Filtered from a real 401 response; `error.message` holds the detail. See [Error codes](https://developers.openai.com/api/docs/guides/error-codes).
+
+### Catch exceptions
+
+```python
+import openai
+
+try:
+    response = client.responses.create(
+        model="gpt-6.2-astra", input="Say hello"
+    )
+except openai.APIConnectionError as e:
+    print("Connection failed:", e)
+except openai.RateLimitError as e:
+    print("Rate limited:", e)
+except openai.APIError as e:
+    print(e.status, e.code, e.message)
+```
+<!-- {: data-highlight=".RateLimitError"} -->
+
+Inspect `code` to distinguish throttling from billing errors. See [Error codes](https://developers.openai.com/api/docs/guides/error-codes).
+
+### Check status codes
+
+| Status | Meaning                  |
+| ------ | ------------------------ |
+| `400`  | Bad request              |
+| `401`  | Invalid API key          |
+| `403`  | Region or access blocked |
+| `404`  | Unknown resource         |
+| `429`  | Rate or spend limit      |
+| `500`  | Server error             |
+| `503`  | Model overloaded         |
+<!-- {: .-headers} -->
+
+Follow `Retry-After` on 429 and 503; spend limits need credits. See [Rate limits](https://developers.openai.com/api/docs/guides/rate-limits).
+
+## Also see
+
+- [OpenAI Codex cheatsheet](./codex)
+- [OpenAI Codex headless tasks](./codex-headless-tasks)

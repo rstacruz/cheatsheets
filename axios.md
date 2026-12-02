@@ -275,7 +275,7 @@ const users = await api.get('/users')
 ```
 <!-- {: data-highlight=".interceptors.request.use(; .interceptors.response.use("} -->
 
-Request interceptors run last-in-first-out; response interceptors run in order added. See: [Interceptors](https://axios.rest/pages/advanced/interceptors)
+Request interceptors run last-in-first-out; response interceptors run in the order they were added. See: [Interceptors](https://axios.rest/pages/advanced/interceptors)
 
 ### Cancellation
 

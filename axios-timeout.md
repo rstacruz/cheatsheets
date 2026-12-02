@@ -39,12 +39,14 @@ const { data } = await axios.get('/slow', {
 <!-- {: .-snippet} -->
 
 ```js
-const api = axios.create({ timeout: 5000 })
+const api = axios.create()
+
+api.defaults.timeout = 5000
 
 await api.get('/users')
 await api.post('/users', { name: 'Ada' })
 ```
-<!-- {: data-highlight="axios.create("} -->
+<!-- {: data-highlight="api.defaults.timeout"} -->
 
 **Applies to every call.** A per-request `timeout` overrides the instance default. See [Timeout config](https://axios.rest/pages/advanced/request-config#timeout).
 

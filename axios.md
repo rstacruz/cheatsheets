@@ -90,7 +90,6 @@ await axios.delete('/users/1')
 await axios.head('/users/1')
 await axios.options('/users')
 ```
-<!-- {: data-highlight="axios.put(; axios.patch(; axios.delete("} -->
 
 See: [Request aliases](https://axios.rest/pages/advanced/request-method-aliases)
 

@@ -188,7 +188,7 @@ export const curlFlags: FlagDef[] = [
 ]
 
 const SAFE = /^[A-Za-z0-9_@%+=:,./-]+$/
-const PLACEHOLDER = /\$[A-Z][A-Z0-9_]*\b/
+const PLACEHOLDER = /\$(?:[A-Za-z_][A-Za-z0-9_]*|\{[^}]+\})/
 const METHODS: HttpMethod[] = [
   'GET',
   'POST',
@@ -232,7 +232,7 @@ export function shellQuote(value: string) {
       .replaceAll('\\', '\\\\')
       .replaceAll('`', '\\`')
       .replaceAll('"', '\\"')
-      .replace(/\$(?![A-Z][A-Z0-9_]*\b)/g, '\\$')
+      .replace(/\$(?!(?:[A-Za-z_][A-Za-z0-9_]*|\{[^}]+\}))/g, '\\$')
     return `"${escaped}"`
   }
   return `'${value.replaceAll("'", "'\\''")}'`
@@ -347,24 +347,37 @@ export function buildCurlCommand(options: CurlOptions): CommandResult {
   return { command, flags, warnings }
 }
 
+function withQuote(token: Token, value: string) {
+  if (!token.quoted) return shellQuote(value)
+  if (token.raw.startsWith('"')) return `"${value.replaceAll('"', '\\"')}"`
+  return `'${value.replaceAll("'", "'\\''")}'`
+}
+
 export function redactCurlCommand(command: string) {
-  return command
-    .replace(
-      /(Authorization:\s*Bearer\s+)(['"])(.*?)\2/gi,
-      (_match, prefix: string, quote: string) =>
-        `${prefix}${quote}$TOKEN${quote}`
-    )
-    .replace(/(Authorization:\s*Bearer\s+)([^\s'"]+)/gi, '$1$TOKEN')
-    .replace(
-      /(-u\s+)(['"])([^'"]*)\2/g,
-      (_match, prefix: string, quote: string, value: string) =>
-        `${prefix}${quote}${value.includes(':') ? '$USER:$PASSWORD' : '$USER'}${quote}`
-    )
-    .replace(
-      /(-u\s+)([^\s'"]+)/g,
-      (_match, prefix: string, value: string) =>
-        `${prefix}${value.includes(':') ? '$USER:$PASSWORD' : '$USER'}`
-    )
+  const tokens = tokenize(command)
+
+  return tokens
+    .map((token, index) => {
+      const previous = tokens[index - 1]?.value
+      if (previous === '-u' || previous === '--user') {
+        return withQuote(
+          token,
+          token.value.includes(':') ? '$USER:$PASSWORD' : '$USER'
+        )
+      }
+      const auth =
+        /^(Authorization:\s*(?:Bearer|Basic|Token|Digest)\s+)(.+)$/i.exec(
+          token.value
+        )
+      if (auth) return withQuote(token, `${auth[1]}$TOKEN`)
+      const key =
+        /^((?:X-|Proxy-)?(?:Api-Key|Auth-Token|Access-Token|Token|Secret|Password)\s*:\s*)(.+)$/i.exec(
+          token.value
+        )
+      if (key) return withQuote(token, `${key[1]}$TOKEN`)
+      return token.raw
+    })
+    .join(' ')
 }
 
 export function parseCurlCommand(input: string): ParseResult<CurlOptions> {
@@ -391,7 +404,10 @@ export function parseCurlTokens(tokens: Token[]): ParseResult<CurlOptions> {
   }
   const consumeValue = (spelling: string) => {
     const next = tokens[index + 1]
-    if (!next) {
+    if (
+      !next ||
+      (next.value.startsWith('-') && flagBySpelling.has(next.value))
+    ) {
       warnings.push(`${spelling} needs a value.`)
       return ''
     }
@@ -407,7 +423,7 @@ export function parseCurlTokens(tokens: Token[]): ParseResult<CurlOptions> {
       next &&
       !next.value.startsWith('-') &&
       !/^https?:\/\//i.test(next.value) &&
-      !next.value.includes('/')
+      (!next.value.includes('/') || next.value.startsWith('/'))
     ) {
       state.extras.push(`${spelling} ${shellQuote(next.value)}`)
       index++

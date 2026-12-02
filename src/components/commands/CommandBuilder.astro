@@ -439,7 +439,10 @@ function rowsAt(path: string) {
 
     <fieldset class="min-w-0 min-[769px]:border-l min-[769px]:border-border min-[769px]:pl-6">
       <legend class={legendClass}>Your command</legend>
-      <pre class="overflow-x-auto rounded-md border border-border bg-muted p-4 text-sm"><code
+      <pre
+        tabindex="0"
+        class="overflow-x-auto rounded-md border border-border bg-muted p-4 text-sm"
+      ><code
           data-command-code>{result.command}</code
         ></pre>
       <div class="mt-3 flex flex-wrap items-center gap-3">

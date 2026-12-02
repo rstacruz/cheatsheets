@@ -235,7 +235,7 @@ See: [Using curl](https://ec.haxx.se/usingcurl/)
 
 ### JSON requests
 
-[curl POST JSON cheatsheet](./curl-post-json)
+[curl POST JSON command page](./curl/post-json)
 <!-- {: .-crosslink} -->
 
 ### Build commands

@@ -5,7 +5,8 @@ import { curlTool } from './tools/curl'
 test('every tool is discoverable by id', () => {
   expect(toolIds).toContain('curl')
   expect(getTool('curl')).toBe(curlTool)
-  expect(getTool('tar')).toBeUndefined()
+  expect(getTool('constructor')).toBeUndefined()
+  expect(getTool('nonexistent')).toBeUndefined()
 })
 
 test.each(getTools())('$id has usable metadata', (tool) => {

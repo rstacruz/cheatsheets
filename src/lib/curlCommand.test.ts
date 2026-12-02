@@ -242,3 +242,39 @@ it('accepts option values that begin with a dash', () => {
   expect(parsed.state.outputFile).toBe('-')
   expect(parsed.state.url).toBe('https://example.com')
 })
+
+it('redacts other auth schemes and API keys', () => {
+  expect(
+    redactCurlCommand(
+      `curl -H 'Authorization: Basic dXNlcjpwYXNz' https://example.com`
+    )
+  ).toBe(`curl -H 'Authorization: Basic $TOKEN' https://example.com`)
+  expect(
+    redactCurlCommand(`curl -H 'X-Api-Key: secret' https://example.com`)
+  ).toBe(`curl -H 'X-Api-Key: $TOKEN' https://example.com`)
+  expect(redactCurlCommand(`curl -H 'X: -u abc' https://example.com`)).toBe(
+    `curl -H 'X: -u abc' https://example.com`
+  )
+})
+
+it('expands brace and lowercase environment references', () => {
+  expect(shellQuote('${TOKEN}')).toBe('"${TOKEN}"')
+  expect(shellQuote('$token')).toBe('"$token"')
+})
+
+it('does not consume a known flag as an option value', () => {
+  const parsed = parseCurlCommand('curl -o -L https://example.com')
+  expect(parsed.state.outputFile).toBe('')
+  expect(parsed.state.flags.followRedirects).toBe(true)
+  expect(parsed.warnings).toContain('-o needs a value.')
+})
+
+it('preserves absolute-path values of unknown flags', () => {
+  const parsed = parseCurlCommand(
+    'curl --cacert /etc/ssl/ca.pem https://example.com'
+  )
+  expect(parsed.state.url).toBe('https://example.com')
+  expect(buildCurlCommand(parsed.state).command).toContain(
+    '--cacert /etc/ssl/ca.pem'
+  )
+})

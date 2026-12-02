@@ -113,3 +113,32 @@ test('without JavaScript the reference and default command remain', async ({
   ).toContainText('curl')
   await context.close()
 })
+
+test('task and explain pages keep their own URLs', async ({ page }) => {
+  await page.goto('/curl/post-json')
+  await page.waitForTimeout(500)
+  expect(page.url()).toContain('/curl/post-json')
+  expect(page.url()).not.toContain('#cmd=')
+
+  await page.goto('/curl/explain?cmd=curl%20https%3A%2F%2Fexample.com')
+  await page.waitForTimeout(500)
+  expect(page.url()).toContain('/curl/explain?cmd=')
+  expect(page.url()).not.toContain('#cmd=')
+})
+
+test('editing after Explain keeps unmodelled flags', async ({ page }) => {
+  await page.goto('/curl')
+  const builder = page.locator('[data-command-builder]').first()
+  await builder
+    .locator('[data-paste-command]')
+    .fill('curl --retry 3 https://example.com')
+  await builder.locator('[data-explain]').click()
+  await expect(builder.locator('[data-command-code]')).toContainText(
+    '--retry 3'
+  )
+
+  await builder.locator('[data-field-path="method"]').selectOption('POST')
+  await expect(builder.locator('[data-command-code]')).toContainText(
+    '--retry 3'
+  )
+})

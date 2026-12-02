@@ -105,6 +105,9 @@ function setupCommandBuilder(root: HTMLElement) {
   const paste = root.querySelector<HTMLTextAreaElement>('[data-paste-command]')
   if (!tool || !paste) return
 
+  const onSheet =
+    location.pathname === tool.sheet ||
+    location.pathname === `${tool.sheet}.html`
   let state: StateObject = emptyState(tool.fields)
   let tokens: TokenExplanation[] = []
   let warnings: string[] = []
@@ -332,8 +335,9 @@ function setupCommandBuilder(root: HTMLElement) {
     if (!syncHash) return
 
     if (hashTimer) window.clearTimeout(hashTimer)
+    if (!syncHash || !onSheet) return
     const command = tool.redact(result.command)
-    const url = `${tool.sheet}#${SHARE_HASH_PREFIX}${encodeURIComponent(command)}`
+    const url = `${location.pathname}#${SHARE_HASH_PREFIX}${encodeURIComponent(command)}`
     hashTimer = window.setTimeout(
       () => history.replaceState(null, '', url),
       HASH_DELAY
@@ -368,7 +372,9 @@ function setupCommandBuilder(root: HTMLElement) {
       return
     if (!target.matches('[data-field-path], [data-item-path]')) return
 
-    state = readForm()
+    const next = readForm()
+    if (Array.isArray(state.extras)) next.extras = state.extras
+    state = next
     tokensFromPaste = false
     if (status) status.textContent = ''
     buildAndRender()
@@ -459,7 +465,7 @@ function setupCommandBuilder(root: HTMLElement) {
   }
 
   state = readForm()
-  const hash = location.hash.slice(1)
+  const hash = onSheet ? location.hash.slice(1) : ''
   if (hash.startsWith(SHARE_HASH_PREFIX)) {
     try {
       applyCommand(decodeURIComponent(hash.slice(SHARE_HASH_PREFIX.length)))

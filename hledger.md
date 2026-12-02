@@ -37,6 +37,7 @@ See: [hledger commands](https://hledger.org/2.0/hledger.html#commands)
 # terminal bar chart
 hledger bal expenses --chart
 ```
+<!-- {: data-highlight="--chart"} -->
 
 ```sh
 # stacked bars, one per account type
@@ -55,7 +56,7 @@ hledger bal expenses -M --chart=net
 hledger bal expenses -M --chart -o chart.svg
 ```
 
-`--chart` also works with `bs`, `is`, `holdings`, and `activity`. Add a scale to compare charts, eg `--chart=5000`.
+`--chart` also works with `bs`, `is`, and `holdings`. Add a scale to compare charts, eg `--chart=5000`.
 
 See: [Charts](https://hledger.org/charts.html)
 
@@ -94,8 +95,8 @@ acct:Assets       # same
 acct:^Assets$     # exact account only
 
 amt:2000          # amount (absolute value)
-amt:<200          # also: <=, >, >=
-amt:<+200         # signed comparison
+amt:'<200'        # also: <=, >, >=
+amt:'<+200'       # signed comparison
 
 desc:REGEX        # description
 code:REGEX        # transaction code
@@ -111,7 +112,7 @@ not:...           # eg, not:status:!
 ```
 <!-- {: data-highlight="acct:; amt:; desc:"} -->
 
-Queries work on all commands (`bal`, `reg`, etc).
+Many commands accept queries (`bal`, `reg`, etc).
 
 See: [Queries](https://hledger.org/2.0/hledger.html#queries)
 
@@ -261,7 +262,7 @@ See: [Amount expressions](https://hledger.org/2.0/hledger.html#amount-expression
 #### Journal
 ```
 assert none daily  type:A balance:<0
-assert some desc:opening
+assert some  desc:opening
 ```
 <!-- {: data-highlight="assert none daily"} -->
 
@@ -334,7 +335,7 @@ See: [print export mode](https://hledger.org/2.0/hledger.html#print-export-mode)
 | `--depth 2` | Collapse accounts below depth 2 |
 | `--drop 1` | Drop top-level accounts |
 | --- | --- |
-| `-B, --cost` | Convert to default currency |
+| `-B, --cost` | Show amounts at cost basis |
 | `-E, --empty` | Keep `$0` accounts |
 | `--date2` | Use secondary dates |
 | --- | --- |

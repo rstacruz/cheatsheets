@@ -48,7 +48,7 @@ hledger bal -N assets -X USD
          USD 1000.00  assets:bank
 ```
 
-**Converts on output.** `-X` values amounts in the declared symbol; `print -x` converts the entries themselves. See [Commodity aliases](https://hledger.org/2.0/hledger.html#commodity-aliases).
+**Converts on output.** `-X` values amounts in the declared symbol; `print -x` shows canonical amounts. See [Commodity aliases](https://hledger.org/2.0/hledger.html#commodity-aliases).
 
 ### Scale the units
 <!-- {: .-snippet} -->
@@ -62,4 +62,4 @@ commodity 1.00 hrs  ; alias: 60 min
 ```
 <!-- {: data-highlight="alias: 60 min"} -->
 
-**Converts quantities too.** `60 min` is one `hr`, so `-X min` reports `120.00 min`; use `-X M` for scaled currency units. See [Commodity aliases](https://hledger.org/2.0/hledger.html#commodity-aliases).
+**Converts quantities too.** `60 min` is one `hr`, so `-X min` reports `120.00 min`. See [Commodity aliases](https://hledger.org/2.0/hledger.html#commodity-aliases).

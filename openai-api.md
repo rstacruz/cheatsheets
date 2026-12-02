@@ -7,7 +7,7 @@ created_at: 2026-12-02
 updated: 2026-12-02
 last_verified_at: 2026-12-02
 last_verified_with: "Responses API (gpt-6.2-astra), openai Python 3.62.2."
-tier: t1
+tier: t2
 fragments:
   - "OPENAI_API_KEY"
   - "api.openai.com"
@@ -56,7 +56,18 @@ export OPENAI_API_KEY="your_key_here"
 
 SDKs read this variable automatically; prefer a project-scoped key. See [SDKs and CLI](https://developers.openai.com/api/docs/libraries).
 
+### Install the SDK
+
+```bash
+pip install openai==3.62.2
+```
+<!-- {: data-highlight="pip install openai"} -->
+
+The Python client is optional; curl needs no install. See [Python SDK](https://github.com/openai/openai-python).
+
 ### Make a request
+
+#### curl
 
 ```bash
 curl https://api.openai.com/v1/responses \
@@ -66,18 +77,7 @@ curl https://api.openai.com/v1/responses \
 ```
 <!-- {: data-highlight="/v1/responses"} -->
 
-The `input` accepts a string or a list of input items. See [Create a model response](https://developers.openai.com/api/reference/resources/responses/methods/create).
-
-### Call from Python
-
-#### Install
-
-```bash
-pip install openai==3.62.2
-```
-<!-- {: data-highlight="pip install openai"} -->
-
-#### Request
+#### Python
 
 ```python
 from openai import OpenAI
@@ -90,18 +90,21 @@ print(response.output_text)
 ```
 <!-- {: data-highlight=".responses.create("} -->
 
-The SDK reads `OPENAI_API_KEY` automatically. See [Python SDK](https://github.com/openai/openai-python).
+`input` accepts a string or a list of input items; the SDK reads `OPENAI_API_KEY`. See [Create a model response](https://developers.openai.com/api/reference/resources/responses/methods/create).
 
 ### Read the output
 
 ```python
-print(response.output_text)
+for item in response.output:
+    print(item.type)
 ```
-<!-- {: data-highlight=".output_text"} -->
+<!-- {: data-highlight="response.output"} -->
 
 `output_text` joins all text output; `output` can also hold tool calls and reasoning items. See [Text generation](https://developers.openai.com/api/docs/guides/text).
 
 ### Stream a response
+
+#### Python
 
 ```python
 stream = client.responses.create(
@@ -113,11 +116,24 @@ for event in stream:
 ```
 <!-- {: data-highlight="response.output_text.delta"} -->
 
-Text arrives as typed events with a `type`. See [Streaming responses](https://developers.openai.com/api/docs/guides/streaming-responses).
+#### curl
+
+```bash
+curl -N https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6.2-astra",
+       "input":"Say hello","stream":true}'
+```
+<!-- {: data-highlight="-N"} -->
+
+Text arrives as typed events; `-N` disables curl buffering. See [Streaming responses](https://developers.openai.com/api/docs/guides/streaming-responses).
 
 ## Conversations and tools
 
 ### Continue a response
+
+#### Python
 
 ```python
 first = client.responses.create(
@@ -130,6 +146,18 @@ next_turn = client.responses.create(
 )
 ```
 <!-- {: data-highlight="previous_response_id"} -->
+
+#### curl
+
+```bash
+curl https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6.2-astra",
+       "previous_response_id":"resp_123",
+       "input":"Tell me another"}'
+```
+<!-- {: data-highlight='"previous_response_id"'} -->
 
 Chaining reuses the stored response as context. See [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state).
 
@@ -248,6 +276,8 @@ A non-null `shutdown_date` announces retirement. See [Retrieve a model](https://
 
 ### Create an embedding
 
+#### curl
+
 ```bash
 curl https://api.openai.com/v1/embeddings \
   -H "Content-Type: application/json" \
@@ -256,9 +286,25 @@ curl https://api.openai.com/v1/embeddings \
 ```
 <!-- {: data-highlight="/v1/embeddings"} -->
 
+#### Python
+
+```python
+from openai import OpenAI
+
+client = OpenAI()
+response = client.embeddings.create(
+    model="text-embedding-3-small",
+    input="Hello",
+)
+print(response.data[0].embedding)
+```
+<!-- {: data-highlight=".embeddings.create("} -->
+
 The vector is in `data[0].embedding`. See [Embeddings guide](https://developers.openai.com/api/docs/guides/embeddings).
 
 ### Reduce dimensions
+
+#### Python
 
 ```python
 response = client.embeddings.create(
@@ -269,6 +315,17 @@ response = client.embeddings.create(
 vector = response.data[0].embedding
 ```
 <!-- {: data-highlight="dimensions=256"} -->
+
+#### curl
+
+```bash
+curl https://api.openai.com/v1/embeddings \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"text-embedding-3-small",
+       "input":"Hello","dimensions":256}'
+```
+<!-- {: data-highlight='"dimensions":256'} -->
 
 Shorter vectors cut storage and search cost. See [Create embeddings](https://developers.openai.com/api/reference/resources/embeddings/methods/create).
 

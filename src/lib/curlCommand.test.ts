@@ -1,7 +1,6 @@
 import {
   buildCurlCommand,
   emptyCurlOptions,
-  hasCurlSecrets,
   parseCurlCommand,
   redactCurlCommand,
   shellQuote,
@@ -17,7 +16,10 @@ it.each([
   ['https://example.com', 'https://example.com'],
   ['https://example.com?a=1&b=2', "'https://example.com?a=1&b=2'"],
   ["It's here", "'It'\\''s here'"],
-  ['', "''"]
+  ['', "''"],
+  ['Authorization: Bearer $TOKEN', '"Authorization: Bearer $TOKEN"'],
+  ['$USER:$PASSWORD', '"$USER:$PASSWORD"'],
+  ['x $(id)', "'x $(id)'"]
 ])('quotes %s as %s', (input, expected) => {
   expect(shellQuote(input)).toBe(expected)
 })
@@ -196,6 +198,7 @@ it('round-trips built commands', () => {
   const parsed = parseCurlCommand(buildCurlCommand(state).command)
   expect(parsed.state).toEqual(state)
   expect(parsed.secrets).toBe(true)
+  expect(parsed.warnings).toEqual([])
 })
 
 it('redacts auth values from a shareable command', () => {
@@ -207,8 +210,35 @@ it('redacts auth values from a shareable command', () => {
   expect(redactCurlCommand(`curl -u 'ada:secret' https://example.com`)).toBe(
     `curl -u '$USER:$PASSWORD' https://example.com`
   )
+  expect(redactCurlCommand(`curl -u 'ada:pa ss' https://example.com`)).toBe(
+    `curl -u '$USER:$PASSWORD' https://example.com`
+  )
   expect(
-    hasCurlSecrets(options({ auth: { type: 'bearer', token: 'tok' } }))
-  ).toBe(true)
-  expect(hasCurlSecrets(options())).toBe(false)
+    redactCurlCommand(
+      `curl -H "Authorization: Bearer tok123" https://example.com`
+    )
+  ).toBe(`curl -H "Authorization: Bearer $TOKEN" https://example.com`)
+})
+
+it('keeps environment placeholders expandable', () => {
+  const result = buildCurlCommand(
+    options({
+      url: 'https://api.example.com/me',
+      auth: { type: 'bearer', token: '$TOKEN' }
+    })
+  )
+  expect(result.command).toContain('-H "Authorization: Bearer $TOKEN"')
+})
+
+it('ignores shell line continuations', () => {
+  const parsed = parseCurlCommand(`curl -H 'X: y' \\\n  https://example.com`)
+  expect(parsed.state.url).toBe('https://example.com')
+  expect(parsed.state.headers).toEqual([{ name: 'X', value: 'y' }])
+  expect(parsed.warnings).toEqual([])
+})
+
+it('accepts option values that begin with a dash', () => {
+  const parsed = parseCurlCommand('curl -o - https://example.com')
+  expect(parsed.state.outputFile).toBe('-')
+  expect(parsed.state.url).toBe('https://example.com')
 })

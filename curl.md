@@ -237,3 +237,14 @@ See: [Using curl](https://ec.haxx.se/usingcurl/)
 
 [curl POST JSON cheatsheet](./curl-post-json)
 <!-- {: .-crosslink} -->
+
+### Build commands
+
+- [curl POST JSON](./curl/post-json)
+- [curl bearer token](./curl/bearer-auth)
+- [curl follow redirects](./curl/follow-redirects)
+- [curl upload file](./curl/upload-file)
+- [curl download file](./curl/download-file)
+- [curl HEAD request](./curl/head-request)
+
+See: [curl manual](https://curl.se/docs/manpage.html)

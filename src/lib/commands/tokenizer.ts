@@ -26,9 +26,14 @@ export function tokenize(input: string) {
       if (char === quote) {
         quote = undefined
       } else if (char === '\\' && quote === '"' && index + 1 < input.length) {
-        index++
-        raw += input[index]!
-        value += input[index]!
+        const next = input[index + 1]!
+        if (next === '\n' || next === '\r') {
+          index += next === '\r' && input[index + 2] === '\n' ? 2 : 1
+        } else {
+          index++
+          raw += next
+          value += next
+        }
       } else {
         value += char
       }
@@ -47,9 +52,18 @@ export function tokenize(input: string) {
       quote = char
       quoted = true
     } else if (char === '\\' && index + 1 < input.length) {
-      index++
-      raw += input[index]!
-      value += input[index]!
+      const next = input[index + 1]!
+      if (next === '\n' || next === '\r') {
+        index += next === '\r' && input[index + 2] === '\n' ? 2 : 1
+        if (!value) {
+          started = false
+          raw = ''
+        }
+      } else {
+        index++
+        raw += next
+        value += next
+      }
     } else {
       value += char
     }

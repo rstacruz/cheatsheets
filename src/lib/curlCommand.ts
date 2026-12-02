@@ -68,7 +68,7 @@ export const curlFlags: FlagDef[] = [
   {
     flag: '-I',
     description: 'Send a HEAD request',
-    href: '/curl#request',
+    href: '/curl#options',
     group: 'request'
   },
   {
@@ -121,21 +121,21 @@ export const curlFlags: FlagDef[] = [
     aliases: ['--user'],
     takesValue: true,
     description: 'Set basic auth credentials',
-    href: '/curl#headers',
+    href: '/curl#options',
     group: 'request'
   },
   {
     flag: '-L',
     aliases: ['--location'],
     description: 'Follow redirects',
-    href: '/curl#transfers',
+    href: '/curl#request',
     group: 'request'
   },
   {
     flag: '-f',
     aliases: ['--fail'],
     description: 'Fail on HTTP errors',
-    href: '/curl#transfers',
+    href: '/curl#request',
     group: 'request'
   },
   {
@@ -154,7 +154,7 @@ export const curlFlags: FlagDef[] = [
   {
     flag: '--compressed',
     description: 'Request compressed responses',
-    href: '/curl#options',
+    href: '/curl#headers',
     group: 'request'
   },
   {
@@ -188,6 +188,7 @@ export const curlFlags: FlagDef[] = [
 ]
 
 const SAFE = /^[A-Za-z0-9_@%+=:,./-]+$/
+const PLACEHOLDER = /\$[A-Z][A-Z0-9_]*\b/
 const METHODS: HttpMethod[] = [
   'GET',
   'POST',
@@ -225,7 +226,16 @@ function helpFor(spelling: string): CurlFlagHelp | undefined {
 
 export function shellQuote(value: string) {
   if (!value) return "''"
-  return SAFE.test(value) ? value : `'${value.replaceAll("'", "'\\''")}'`
+  if (SAFE.test(value)) return value
+  if (PLACEHOLDER.test(value) && !value.includes('\n')) {
+    const escaped = value
+      .replaceAll('\\', '\\\\')
+      .replaceAll('`', '\\`')
+      .replaceAll('"', '\\"')
+      .replace(/\$(?![A-Z][A-Z0-9_]*\b)/g, '\\$')
+    return `"${escaped}"`
+  }
+  return `'${value.replaceAll("'", "'\\''")}'`
 }
 
 export function emptyCurlOptions(): CurlOptions {
@@ -339,16 +349,22 @@ export function buildCurlCommand(options: CurlOptions): CommandResult {
 
 export function redactCurlCommand(command: string) {
   return command
-    .replace(/(Bearer\s+)('?)([^'\s]+)\2/gi, '$1$2$TOKEN$2')
-    .replace(/(\s-u\s+)('?)([^:'\s]+):([^'\s]+)\2/g, '$1$2$USER:$PASSWORD$2')
-}
-
-export function hasCurlSecrets(options: CurlOptions) {
-  return (
-    (options.auth.type === 'bearer' && Boolean(options.auth.token.trim())) ||
-    (options.auth.type === 'basic' &&
-      Boolean(options.auth.username || options.auth.password))
-  )
+    .replace(
+      /(Authorization:\s*Bearer\s+)(['"])(.*?)\2/gi,
+      (_match, prefix: string, quote: string) =>
+        `${prefix}${quote}$TOKEN${quote}`
+    )
+    .replace(/(Authorization:\s*Bearer\s+)([^\s'"]+)/gi, '$1$TOKEN')
+    .replace(
+      /(-u\s+)(['"])([^'"]*)\2/g,
+      (_match, prefix: string, quote: string, value: string) =>
+        `${prefix}${quote}${value.includes(':') ? '$USER:$PASSWORD' : '$USER'}${quote}`
+    )
+    .replace(
+      /(-u\s+)([^\s'"]+)/g,
+      (_match, prefix: string, value: string) =>
+        `${prefix}${value.includes(':') ? '$USER:$PASSWORD' : '$USER'}`
+    )
 }
 
 export function parseCurlCommand(input: string): ParseResult<CurlOptions> {
@@ -375,7 +391,7 @@ export function parseCurlTokens(tokens: Token[]): ParseResult<CurlOptions> {
   }
   const consumeValue = (spelling: string) => {
     const next = tokens[index + 1]
-    if (!next || next.value.startsWith('-')) {
+    if (!next) {
       warnings.push(`${spelling} needs a value.`)
       return ''
     }

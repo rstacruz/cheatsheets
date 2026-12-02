@@ -1,6 +1,5 @@
-import { parseCurlCommand, redactCurlCommand } from '~/lib/curlCommand'
-import type { CurlOptions } from '~/lib/curlCommand'
 import { getTool } from '~/lib/commands/registry'
+import { tokenize } from '~/lib/commands/tokenizer'
 import type {
   CommandResult,
   Field,
@@ -323,9 +322,9 @@ function setupCommandBuilder(root: HTMLElement) {
   }
 
   function buildAndRender(syncHash = true) {
-    const result = tool.build(state as CurlOptions)
+    const result = tool.build(state as Parameters<typeof tool.build>[0])
     if (!tokensFromPaste) {
-      const parsed = parseCurlCommand(result.command)
+      const parsed = tool.parse(tokenize(result.command))
       tokens = parsed.tokens
       warnings = parsed.warnings
     }
@@ -333,8 +332,7 @@ function setupCommandBuilder(root: HTMLElement) {
     if (!syncHash) return
 
     if (hashTimer) window.clearTimeout(hashTimer)
-    const command =
-      tool.id === 'curl' ? redactCurlCommand(result.command) : result.command
+    const command = tool.redact(result.command)
     // Namespacing keeps share state distinct from heading anchors like #headers.
     const url = `${tool.sheet}#${HASH_PREFIX}${encodeURIComponent(command)}`
     hashTimer = window.setTimeout(
@@ -344,7 +342,7 @@ function setupCommandBuilder(root: HTMLElement) {
   }
 
   function applyCommand(input: string) {
-    const parsed = parseCurlCommand(input)
+    const parsed = tool.parse(tokenize(input))
     state = mergeState(emptyState(tool.fields), parsed.state)
     tokens = parsed.tokens
     warnings = parsed.warnings

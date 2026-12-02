@@ -60,9 +60,25 @@ test('/curl/<task> is indexable and prefilled', async ({ page }) => {
     'href',
     'https://devhints.io/curl/post-json'
   )
-  await expect(
-    page.locator('[data-command-builder] [data-command-code]')
-  ).toContainText('--json')
+  const builder = page.locator('[data-command-builder]')
+  await expect(builder.locator('[data-command-code]')).toContainText('--json')
+  await expect(builder.locator('[data-command-code]')).toContainText(
+    'https://api.example.com/users'
+  )
+  await expect(builder.locator('[data-warnings]')).not.toContainText(
+    'Unexpected argument'
+  )
+})
+
+test('/curl/bearer-auth keeps the token expandable', async ({ page }) => {
+  await page.goto('/curl/bearer-auth')
+  const builder = page.locator('[data-command-builder]')
+  await expect(builder.locator('[data-command-code]')).toContainText(
+    '"Authorization: Bearer $TOKEN"'
+  )
+  await expect(builder.locator('[data-command-code]')).toContainText(
+    'https://api.example.com/me'
+  )
 })
 
 test('/curl/explain is noindex, canonical and never cached', async ({

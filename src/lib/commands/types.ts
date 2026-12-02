@@ -83,11 +83,5 @@ export type ToolDefinition<T> = {
   examples: string[]
   parse(tokens: Token[]): ParseResult<T>
   build(state: T): CommandResult
-  hasSecrets(state: T): boolean
-}
-
-export type AnyTool = ToolDefinition<never> & {
-  parse(tokens: Token[]): ParseResult<never>
-  build(state: never): CommandResult
-  hasSecrets(state: never): boolean
+  redact(command: string): string
 }

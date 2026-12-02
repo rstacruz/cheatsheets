@@ -2,8 +2,8 @@ import {
   buildCurlCommand,
   curlFlags,
   emptyCurlOptions,
-  hasCurlSecrets,
-  parseCurlTokens
+  parseCurlTokens,
+  redactCurlCommand
 } from '../../curlCommand'
 import type { CurlOptions } from '../../curlCommand'
 import type { Field, Task, ToolDefinition } from '../types'
@@ -259,5 +259,5 @@ export const curlTool: ToolDefinition<CurlOptions> = {
   examples: tasks.map((task) => task.example),
   parse: parseCurlTokens,
   build: buildCurlCommand,
-  hasSecrets: hasCurlSecrets
+  redact: redactCurlCommand
 }

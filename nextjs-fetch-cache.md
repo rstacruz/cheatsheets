@@ -3,7 +3,7 @@ title: How to cache data in Next.js
 link_title: Next.js caching
 subtitle: Fetch options and use cache
 logo: { src: /assets/logos/nextjs.svg, mono: true }
-category: JavaScript libraries
+category: JavaScript frameworks
 layout: snippet
 parent: /nextjs
 description: "Pass `cache: 'force-cache'` to `fetch` to reuse a stored response; with no cache option, requests are not cached."

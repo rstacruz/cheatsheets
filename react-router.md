@@ -36,7 +36,7 @@ keywords:
   - NavLink
   - errorElement
 intro: |
-  [React Router](https://reactrouter.com/) maps URLs to React components and loads data for them. This reference covers Data and Framework modes in version 8.
+  [React Router](https://reactrouter.com/) maps URLs to React components and loads data for them. This reference covers Data, Declarative and Framework modes in version 8.
 links:
   - title: Documentation
     url: https://reactrouter.com/
@@ -374,10 +374,33 @@ Return unawaited promises inside an object; `<Await>` reads them in `<Suspense>`
 
 ### Actions
 
-#### Action
+#### Data mode
 
 ```ts
-export async function action({ request }) {
+createBrowserRouter([
+  {
+    path: 'projects',
+    action: async ({ request }) => {
+      const form = await request.formData()
+
+      return createProject({
+        title: form.get('title')
+      })
+    },
+    Component: NewProject
+  }
+])
+```
+<!-- {: data-highlight="request.formData()"} -->
+
+#### Framework mode
+
+```ts
+import type { Route } from './+types/projects'
+
+export async function action({
+  request
+}: Route.ActionArgs) {
   const form = await request.formData()
 
   return createProject({
@@ -385,7 +408,6 @@ export async function action({ request }) {
   })
 }
 ```
-<!-- {: data-highlight="request.formData()"} -->
 
 #### Form
 
@@ -477,21 +499,23 @@ revalidator.revalidate()
 ```
 <!-- {: data-highlight="useRevalidator("} -->
 
-#### Per route
+#### Framework module
 
 ```ts
+import type { ShouldRevalidateFunctionArgs } from 'react-router'
+
 export function shouldRevalidate({
   formMethod,
   formAction,
   defaultShouldRevalidate
-}) {
+}: ShouldRevalidateFunctionArgs) {
   if (formMethod === 'POST' &&
       formAction?.endsWith('/analytics')) return false
 
   return defaultShouldRevalidate
 }
 ```
-<!-- {: data-highlight="shouldRevalidate"} -->
+<!-- {: data-highlight="shouldRevalidate("} -->
 
 `shouldRevalidate` overrides defaults for one route; parent loaders still run. See [Revalidation](https://reactrouter.com/how-to/optimize-revalidation).
 
@@ -515,7 +539,9 @@ createBrowserRouter([
 ```tsx
 const error = useRouteError()
 
-isRouteErrorResponse(error) && <p>{error.status}</p>
+if (isRouteErrorResponse(error)) {
+  return <p>{error.status}</p>
+}
 ```
 <!-- {: data-highlight="isRouteErrorResponse("} -->
 
@@ -537,3 +563,15 @@ export function ErrorBoundary() {
 <!-- {: data-highlight="ErrorBoundary"} -->
 
 Framework route modules export `ErrorBoundary` instead of setting `errorElement`. See [Route module](https://reactrouter.com/start/framework/route-module#errorboundary).
+
+## Also see
+
+- [Load route data](./react-router-loader)
+- [Submit a form](./react-router-form)
+- [Update data without navigating](./react-router-fetcher)
+- [Navigate from code](./react-router-navigate)
+- [Handle route errors](./react-router-error-boundary)
+- [Nest routes](./react-router-nested-routes)
+- [Style active links](./react-router-navlink)
+- [Redirect](./react-router-redirect)
+- [Revalidate data](./react-router-revalidate)

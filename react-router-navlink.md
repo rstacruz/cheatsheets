@@ -63,14 +63,3 @@ links:
 
 **Shows in-flight navigation.** `isPending` is available in Data and Framework modes. See [NavLink](https://reactrouter.com/api/components/NavLink).
 
-### Prefetch a route
-<!-- {: .-snippet} -->
-
-```tsx
-<Link to='/reports' prefetch='intent'>
-  Reports
-</Link>
-```
-<!-- {: data-highlight="prefetch='intent'"} -->
-
-**Loads before the click.** `prefetch` is a Framework mode feature. See [prefetch](https://reactrouter.com/api/components/Link).

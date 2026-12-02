@@ -39,7 +39,7 @@ revalidator.revalidate()
   action='/analytics'
   method='post'
   defaultShouldRevalidate={false}
->
+/>
 ```
 <!-- {: data-highlight="defaultShouldRevalidate"} -->
 

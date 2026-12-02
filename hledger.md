@@ -172,7 +172,7 @@ date2:PERIODEXPR
 | `-p 2009/01/01 to 2009/12/31` | Date range |
 | `-p 2009/01/01to2009/12/31` | Spaces are optional |
 | `-p 1/1 to 12/31` | Range in the default year |
-| `-p "to 2009"` | Up to the end of 2009 |
+| `-p "to 2009"` | Everything before 2009 |
 | `-p weekly` | `-W, --weekly` |
 | `-p "weekly 2009/01/01 to 2009/12/31"` | Weekly periods in a range |
 

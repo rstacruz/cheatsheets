@@ -58,5 +58,6 @@ hledger bal -N liabilities balance:'<0'
 ```sh
 hledger reg -M expenses change:'>10'
 ```
+<!-- {: data-highlight="hledger reg -M"} -->
 
 **Works across reports.** Use these terms with `bal`, `reg -M`, and `areg`, where they test each report line rather than each posting. See [Balance and change queries](https://hledger.org/2.0/hledger.html#balance-and-change-queries).

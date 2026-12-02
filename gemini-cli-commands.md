@@ -57,7 +57,7 @@ gemini "explain this repo"
 ```
 <!-- {: data-highlight="explain this repo"} -->
 
-**Sends a prompt.** The TUI stays open after the first answer. See [CLI reference](https://geminicli.com/docs/cli/cli-reference/).
+**Starts with a prompt.** The TUI opens with the prompt as its first message. See [CLI reference](https://geminicli.com/docs/cli/cli-reference/).
 
 ### Print one answer
 <!-- {: .-snippet} -->
@@ -77,7 +77,7 @@ gemini -i "explain this repo"
 ```
 <!-- {: data-highlight="gemini -i"} -->
 
-**Runs, then chats.** The prompt executes and the TUI stays open. `-i` is `--prompt-interactive`. See [CLI reference](https://geminicli.com/docs/cli/cli-reference/).
+**Runs, then chats.** `-i` is `--prompt-interactive`; a bare prompt also stays interactive. See [CLI reference](https://geminicli.com/docs/cli/cli-reference/).
 
 ### Resume a session
 <!-- {: .-snippet} -->

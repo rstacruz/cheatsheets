@@ -56,7 +56,7 @@ git diff | gemini -p "review this diff"
 ```
 <!-- {: data-highlight="git diff"} -->
 
-**Adds stdin to the prompt.** Stdin is appended to the `-p` prompt; there is no need to paste the diff. See [headless mode](https://geminicli.com/docs/cli/headless/).
+**Reads stdin with the prompt.** The `-p` prompt is appended to stdin; there is no need to paste the diff. See [headless mode](https://geminicli.com/docs/cli/headless/).
 
 ### JSON output
 <!-- {: .-snippet} -->
@@ -78,7 +78,7 @@ gemini -p "list failing tests" \
 ```
 <!-- {: data-highlight="stream-json"} -->
 
-**Emits newline-delimited events.** Events include `init`, `tool_use`, `tool_result`, `error`, and a final `result`. See [headless mode](https://geminicli.com/docs/cli/headless/).
+**Emits newline-delimited events.** Events include `init`, `message`, `tool_use`, `tool_result`, `error`, and a final `result`. See [headless mode](https://geminicli.com/docs/cli/headless/).
 
 ### Save the answer
 <!-- {: .-snippet} -->

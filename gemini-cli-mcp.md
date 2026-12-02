@@ -6,7 +6,7 @@ logo: { src: /assets/logos/gemini.svg }
 category: Agents
 layout: snippet
 parent: /gemini-cli
-description: 'Add a server with `gemini mcp add`, choose `-s user` or project scope, and check connections with `gemini mcp list` or `/mcp list`.'
+description: 'Add a server with `gemini mcp add`, choose `--scope user` or project scope, and check connections with `gemini mcp list` or `/mcp list`.'
 last_verified_with: "Gemini CLI 0.72.0."
 created_at: 2026-12-02
 updated: 2026-12-02
@@ -15,15 +15,15 @@ fragments:
   - "gemini mcp add"
   - "mcp list"
   - "mcp remove"
-  - "-s user"
-  - "-s project"
+  - "--scope user"
+  - "--scope project"
   - "--transport http"
   - "stdio"
   - "url"
   - "args"
   - "/mcp reload"
   - "mcpServers"
-  - "httpUrl"
+  - "type"
   - "command"
   - "env"
   - "npx -y"
@@ -65,12 +65,12 @@ gemini mcp add --transport http api \
 <!-- {: .-snippet} -->
 
 ```bash
-gemini mcp add -s user db \
+gemini mcp add --scope user db \
   node server.js
 ```
-<!-- {: data-highlight="-s user"} -->
+<!-- {: data-highlight="--scope user"} -->
 
-**Saves to user settings.** `-s project` is the default and writes `.gemini/settings.json`. See [MCP servers](https://geminicli.com/docs/tools/mcp-server/).
+**Saves to user settings.** `--scope project` is the default and writes `.gemini/settings.json`. Project scope needs a trusted folder; use user scope otherwise. See [MCP servers](https://geminicli.com/docs/tools/mcp-server/).
 
 ### Configure in settings.json
 <!-- {: .-snippet} -->
@@ -90,9 +90,9 @@ gemini mcp add -s user db \
 ```
 <!-- {: data-highlight="mcpServers"} -->
 
-**Defines servers as JSON.** Use `httpUrl` or `url` instead of `command` for remote servers. See [server configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers).
+**Defines servers as JSON.** Use `url` with `type: "http"` for HTTP or `url` alone for SSE. See [server configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers).
 
-### Check connections
+### List and remove servers
 <!-- {: .-snippet} -->
 
 ```bash

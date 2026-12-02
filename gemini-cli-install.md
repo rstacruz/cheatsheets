@@ -79,19 +79,13 @@ sudo port install gemini-cli
 ### On Windows
 <!-- {: .-snippet} -->
 
-#### Install
-
-```powershell
-npm install -g @google/gemini-cli
-```
-
-#### Set a key
+#### Key in PowerShell
 
 ```powershell
 $env:GEMINI_API_KEY="..."
 ```
 
-**Uses PowerShell on Windows 11.** Set `GEMINI_API_KEY` with `$env:` rather than `export`. See [authentication](https://geminicli.com/docs/get-started/authentication/).
+**Sets the key in PowerShell.** Use `$env:` rather than `export`. See [authentication](https://geminicli.com/docs/get-started/authentication/).
 
 ### Check the version
 <!-- {: .-snippet} -->

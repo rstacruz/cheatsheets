@@ -57,7 +57,7 @@ links:
 /etc/gemini-cli/settings.json # system override
 ```
 
-**Uses user and workspace files.** Project settings override user settings; system settings override both. See [configuration](https://geminicli.com/docs/reference/configuration/).
+**Uses user and project files.** Project settings override user settings; system settings override both. Environment variables and CLI flags win. See [configuration](https://geminicli.com/docs/reference/configuration/).
 
 ### Set a model and theme
 <!-- {: .-snippet} -->
@@ -86,7 +86,7 @@ links:
 
 **Allows `/restore` to undo edits.** Checkpointing is off by default and needs a restart after enabling. See [configuration](https://geminicli.com/docs/reference/configuration/).
 
-### Restrict approvals
+### Set approval defaults
 <!-- {: .-snippet} -->
 
 ```json
@@ -101,4 +101,4 @@ links:
 ```
 <!-- {: data-highlight="defaultApprovalMode; disableYoloMode"} -->
 
-**Sets the starting permission mode.** `default` prompts, `auto_edit` allows edits, and `plan` stays read-only. See [settings](https://geminicli.com/docs/cli/settings/).
+**Sets the starting mode.** `default` prompts and `plan` is read-only; `auto_edit` allows edits. `security.disableYoloMode` blocks YOLO even when requested by flag. See [settings](https://geminicli.com/docs/cli/settings/).

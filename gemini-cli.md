@@ -80,21 +80,21 @@ See: [Installation](https://geminicli.com/docs/get-started/installation/)
 gemini
 ```
 
-#### API key
+#### API key (bash)
 
 ```bash
 export GEMINI_API_KEY="..."
 gemini
 ```
 
-#### PowerShell
+#### API key (PowerShell)
 
 ```powershell
 $env:GEMINI_API_KEY="..."
 gemini
 ```
 
-The first run asks you to pick **Sign in with Google** or **Use Gemini API key**. In PowerShell, set the same variable with `$env:GEMINI_API_KEY`.
+The first run asks you to pick **Sign in with Google** or **Use Gemini API key**.
 
 See: [Authentication](https://geminicli.com/docs/get-started/authentication/)
 
@@ -102,8 +102,8 @@ See: [Authentication](https://geminicli.com/docs/get-started/authentication/)
 
 ```bash
 gemini                            # interactive TUI
-gemini "explain this repo"        # start with a prompt
-gemini -i "explain this repo"     # prompt, then stay in TUI
+gemini "explain this repo"        # open the TUI with a prompt
+gemini -i "explain this repo"     # run prompt, then stay in TUI
 gemini -r latest "fix the tests"  # resume the last session
 ```
 <!-- {: data-highlight="gemini -r latest"} -->
@@ -119,6 +119,7 @@ Use `gemini -r <index>` or a session ID for older chats; `gemini --list-sessions
 | Command                        | Use                         |
 | ------------------------------ | --------------------------- |
 | `gemini`                       | Start the interactive TUI   |
+| `gemini "query"`               | Open TUI with a prompt      |
 | `gemini -p "query"`            | Answer once and exit        |
 | `gemini -i "query"`            | Run a prompt, then chat     |
 | `gemini -r latest`             | Resume the last session     |
@@ -252,7 +253,7 @@ See: [Keyboard shortcuts](https://geminicli.com/docs/reference/keyboard-shortcut
 /etc/gemini-cli/settings.json  # system override (Linux)
 ```
 
-Project settings override user settings; environment variables and CLI flags override both. See: [Configuration](https://geminicli.com/docs/reference/configuration/)
+Project settings override user settings; system settings override both. Environment variables and CLI flags win over files. See: [Configuration](https://geminicli.com/docs/reference/configuration/)
 
 ### Settings keys
 
@@ -266,7 +267,7 @@ Project settings override user settings; environment variables and CLI flags ove
 | `context.fileFiltering.respectGitIgnore` | Skip ignored files     |
 | `mcpServers`                             | MCP server definitions |
 
-`/settings` edits these in the TUI; string values support `$VAR` expansion. See: [Settings](https://geminicli.com/docs/cli/settings/)
+`/settings` edits the keys it exposes; set `general.checkpointing.enabled`, `context.fileName`, and `mcpServers` in JSON. String values support `$VAR` expansion. See: [Settings](https://geminicli.com/docs/cli/settings/)
 
 ### Memory
 
@@ -300,7 +301,7 @@ gemini mcp add --transport http api \
 ```
 <!-- {: data-highlight="--transport http"} -->
 
-`-s, --scope` picks `user` (`~/.gemini/settings.json`) or `project` (`.gemini/settings.json`, the default). See: [MCP servers](https://geminicli.com/docs/tools/mcp-server/)
+`--scope` picks `user` (`~/.gemini/settings.json`) or `project` (`.gemini/settings.json`, the default). See: [MCP servers](https://geminicli.com/docs/tools/mcp-server/)
 
 ### Manage connections
 
@@ -334,7 +335,7 @@ Inside a session, `/mcp list` shows tools and `/mcp reload` restarts servers. Se
 ```
 <!-- {: data-highlight="mcpServers"} -->
 
-Use `httpUrl` or `url` instead of `command` for remote servers; `mcp.allowed` limits which ones load. See: [MCP configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers)
+Use `url` with `type: "http"` for HTTP or `url` alone for SSE; `mcp.allowed` limits which ones load. See: [MCP configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers)
 
 ## Common workflows
 

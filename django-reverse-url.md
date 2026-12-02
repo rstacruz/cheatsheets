@@ -31,7 +31,7 @@ reverse("shop:detail", args=["widget"])
 ```
 <!-- {: data-highlight="args="} -->
 
-**Builds the path.** Positional `args` fill URL converters in order; use `kwargs={"slug": "widget"}` for named ones. See [reverse()](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse).
+**Builds the path.** Positional `args` fill URL converters in order; use `kwargs={"slug": "widget"}` for named captures. See [reverse()](https://docs.djangoproject.com/en/6.1/ref/urlresolvers/#django.urls.reverse).
 
 ### Reverse without arguments
 <!-- {: .-snippet} -->

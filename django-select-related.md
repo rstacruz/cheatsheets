@@ -33,7 +33,7 @@ product.category.name
 ```
 <!-- {: data-highlight="select_related("} -->
 
-**Fetches in one query.** A SQL join loads the related category with each row; without it, each product needs its own lookup. See [select_related](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#select-related).
+**Fetches in one query.** An SQL join loads the related category with each row; without it, each product needs its own lookup. See [select_related](https://docs.djangoproject.com/en/6.1/ref/models/querysets/#select-related).
 
 ### Prefetch many-to-many
 <!-- {: .-snippet} -->

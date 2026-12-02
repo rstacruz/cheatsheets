@@ -37,7 +37,7 @@ python manage.py migrate
 ```
 <!-- {: data-highlight="manage.py migrate"} -->
 
-**Generates and applies files.** Run both after editing models; the second command updates the database. See [Migrations](https://docs.djangoproject.com/en/6.1/topics/migrations/).
+**Generates and applies migrations.** Run both after editing models; the second command updates the database. See [Migrations](https://docs.djangoproject.com/en/6.1/topics/migrations/).
 
 ### Inspect status
 <!-- {: .-snippet} -->

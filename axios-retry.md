@@ -33,7 +33,8 @@ api.interceptors.response.use(
   undefined,
   (error) => {
     const config = error.config
-    if (error.response?.status === 500 &&
+    if ((error.response?.status === 500 ||
+         error.code === 'ERR_NETWORK') &&
         !config._retried) {
       config._retried = true
       return api(config)
@@ -56,7 +57,8 @@ api.interceptors.response.use(
     const config = error.config
     const method = config.method
     const safe = ['get', 'head', 'options']
-    if (!safe.includes(method)) {
+    if (!safe.includes(method) ||
+        config._retried) {
       return Promise.reject(error)
     }
     config._retried = true
@@ -81,4 +83,4 @@ const retry = async (api, config, attempt) => {
 ```
 <!-- {: data-highlight="setTimeout("} -->
 
-**Waits before retrying.** Linear backoff, with jitter, reduces bursts on a struggling server. See [Interceptors](https://axios.rest/pages/advanced/interceptors).
+**Waits before retrying.** Linear backoff spaces attempts; add jitter for parallel clients. See [Interceptors](https://axios.rest/pages/advanced/interceptors).

@@ -56,11 +56,14 @@ try {
   await axios.get('/slow', { timeout: 5000 })
 } catch (error) {
   if (axios.isAxiosError(error) &&
-      error.code === 'ECONNABORTED') {
+      (error.code === 'ECONNABORTED' ||
+       error.code === 'ETIMEDOUT')) {
     console.log('Request timed out')
+  } else {
+    throw error
   }
 }
 ```
 <!-- {: data-highlight="ECONNABORTED"} -->
 
-**Checks the error code.** `clarifyTimeoutError: true` makes http and xhr use `ETIMEDOUT`. See [Handling timeouts](https://axios.rest/pages/advanced/error-handling#handling-timeouts).
+**Checks either timeout code.** `transitional.clarifyTimeoutError: true` makes http and xhr use `ETIMEDOUT`. See [Handling timeouts](https://axios.rest/pages/advanced/error-handling#handling-timeouts).

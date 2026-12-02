@@ -50,7 +50,7 @@ await axios.post('/upload', form)
 ```
 <!-- {: data-highlight="new Blob("} -->
 
-**Includes a filename.** The `Blob` filename becomes the multipart part name. See [Request data](https://axios.rest/pages/advanced/request-config#data).
+**Includes a filename.** The third argument sets the multipart `filename`; the part stays `name="file"`. See [Request data](https://axios.rest/pages/advanced/request-config#data).
 
 ### Track upload progress
 <!-- {: .-snippet} -->

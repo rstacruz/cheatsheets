@@ -36,11 +36,11 @@ const link = document.createElement('a')
 link.href = url
 link.download = 'report.pdf'
 link.click()
-URL.revokeObjectURL(url)
+setTimeout(() => URL.revokeObjectURL(url), 1000)
 ```
 <!-- {: data-highlight="responseType: 'blob'"} -->
 
-**Opens a save dialog.** `createObjectURL` turns the Blob into a link target. See [Response type](https://axios.rest/pages/advanced/request-config#responsetype).
+**Opens a save dialog.** `createObjectURL` wraps the Blob; revoke it after the click. See [Response type](https://axios.rest/pages/advanced/request-config#responsetype).
 
 ### Stream in Node.js
 <!-- {: .-snippet} -->

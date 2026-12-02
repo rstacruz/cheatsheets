@@ -74,6 +74,6 @@ const requests = [
 controller.abort()
 await Promise.allSettled(requests)
 ```
-<!-- {: data-highlight="Promise.allSettled("} -->
+<!-- {: data-highlight="signal: controller.signal"} -->
 
 **Cancels both requests.** One `signal` can abort any number of calls. See [Cancellation](https://axios.rest/pages/advanced/cancellation).

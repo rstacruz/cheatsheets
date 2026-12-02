@@ -103,10 +103,12 @@ let name = "Maya"
 print("Hello, \(name)!")
 print(name.uppercased())  // MAYA
 print(name.count)         // 4
+
+print(#"He said "hi""#)  // He said "hi"
 ```
 <!-- {: data-highlight="\(name)"} -->
 
-`\(...)` inserts values into strings; `count` measures extended grapheme clusters.
+`\(...)` inserts values; `count` measures grapheme clusters. `#"..."` keeps quotes and backslashes literal.
 
 See: [Strings and Characters](https://docs.swift.org/latest/documentation/the-swift-programming-language/stringsandcharacters/)
 
@@ -174,10 +176,18 @@ case 90...100: print("A")
 case 60..<90: print("Pass")
 default: print("Try again")
 }
+
+let food = "red pepper"
+
+switch food {
+case let s where s.hasSuffix("pepper"):
+  print("Spicy \(s)")
+default: print("Mild")
+}
 ```
 <!-- {: data-highlight="if; switch; ...; ..<"} -->
 
-Switches must be exhaustive; `...` includes both bounds, `..<` excludes the last.
+Switches must be exhaustive; `...` includes both bounds, `..<` excludes the last. `where` adds a condition to a pattern.
 
 See: [Control Flow](https://docs.swift.org/latest/documentation/the-swift-programming-language/controlflow/)
 
@@ -192,10 +202,16 @@ for n in stride(from: 6, to: 0, by: -2) {
 
 var left = 2
 while left > 0 { left -= 1 }
+
+var tries = 0
+repeat {
+  tries += 1
+} while tries < 2
+print(tries)  // 2
 ```
 <!-- {: data-highlight="stride("} -->
 
-`stride(to:)` stops before the end; `break` exits a loop and `continue` skips ahead.
+`stride(to:)` stops before the end; `repeat` runs at least once; `break` exits and `continue` skips ahead.
 
 See: [Control Flow](https://docs.swift.org/latest/documentation/the-swift-programming-language/controlflow/)
 
@@ -284,10 +300,18 @@ func add(_ a: Int, to b: Int = 0) -> Int {
 
 print(add(2, to: 3))
 print(add(2))
+
+func bump(_ value: inout Int) {
+  value += 1
+}
+
+var count = 0
+bump(&count)
+print(count)  // 1
 ```
 <!-- {: data-highlight="to b"} -->
 
-`_` omits a call label, `to` labels the second argument, and a default lets callers omit it.
+`_` omits a call label, `to` labels the second argument, and a default lets callers omit it. `inout` allows write-back with `&`.
 
 See: [Functions](https://docs.swift.org/latest/documentation/the-swift-programming-language/functions/)
 

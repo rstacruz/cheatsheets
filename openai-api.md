@@ -94,6 +94,19 @@ print(response.output_text)
 
 ### Read the output
 
+#### curl
+
+```bash
+curl -sS https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6.2-astra","input":"Say hello"}' \
+  | jq -r '.output[].type'
+```
+<!-- {: data-highlight=".output[].type"} -->
+
+#### Python
+
 ```python
 for item in response.output:
     print(item.type)
@@ -103,6 +116,17 @@ for item in response.output:
 `output_text` joins all text output; `output` can also hold tool calls and reasoning items. See [Text generation](https://developers.openai.com/api/docs/guides/text).
 
 ### Stream a response
+
+#### curl
+
+```bash
+curl -N https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6.2-astra",
+       "input":"Say hello","stream":true}'
+```
+<!-- {: data-highlight="-N"} -->
 
 #### Python
 
@@ -116,22 +140,23 @@ for event in stream:
 ```
 <!-- {: data-highlight="response.output_text.delta"} -->
 
-#### curl
-
-```bash
-curl -N https://api.openai.com/v1/responses \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"gpt-6.2-astra",
-       "input":"Say hello","stream":true}'
-```
-<!-- {: data-highlight="-N"} -->
-
 Text arrives as typed events; `-N` disables curl buffering. See [Streaming responses](https://developers.openai.com/api/docs/guides/streaming-responses).
 
 ## Conversations and tools
 
 ### Continue a response
+
+#### curl
+
+```bash
+curl https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6.2-astra",
+       "previous_response_id":"resp_123",
+       "input":"Tell me another"}'
+```
+<!-- {: data-highlight='"previous_response_id"'} -->
 
 #### Python
 
@@ -147,6 +172,10 @@ next_turn = client.responses.create(
 ```
 <!-- {: data-highlight="previous_response_id"} -->
 
+Chaining reuses the stored response as context. See [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state).
+
+### Pass history statelessly
+
 #### curl
 
 ```bash
@@ -154,14 +183,14 @@ curl https://api.openai.com/v1/responses \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"gpt-6.2-astra",
-       "previous_response_id":"resp_123",
-       "input":"Tell me another"}'
+       "store":false,
+       "input":[{"role":"user","content":"Tell me a joke"},
+                {"role":"assistant","content":"Knock, knock."},
+                {"role":"user","content":"Tell me another"}]}'
 ```
-<!-- {: data-highlight='"previous_response_id"'} -->
+<!-- {: data-highlight='"store":false'} -->
 
-Chaining reuses the stored response as context. See [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state).
-
-### Replay history statelessly
+#### Python
 
 ```python
 history = [{"role": "user", "content": "Tell me a joke"}]
@@ -176,9 +205,30 @@ second = client.responses.create(
 ```
 <!-- {: data-highlight="history += first.output"} -->
 
-Replay every output item, including encrypted reasoning. See [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state).
+Pass earlier messages as `input`; replay all output items for reasoning models. See [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state).
 
 ### Define a function tool
+
+#### curl
+
+```bash
+curl https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6.2-astra",
+       "input":"Weather in Paris?",
+       "tools":[{"type":"function",
+                 "name":"get_weather",
+                 "description":"Get weather for a city.",
+                 "parameters":{"type":"object",
+                   "properties":{"city":{"type":"string"}},
+                   "required":["city"],
+                   "additionalProperties":false},
+                 "strict":true}]}'
+```
+<!-- {: data-highlight='"type":"function"'} -->
+
+#### Python
 
 ```python
 tools = [{
@@ -202,6 +252,27 @@ response = client.responses.create(
 Tool calls arrive as `function_call` items in `output`. See [Function calling](https://developers.openai.com/api/docs/guides/function-calling).
 
 ### Parse structured output
+
+#### curl
+
+```bash
+curl https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6.2-astra",
+       "input":"Alice and Bob meet on Friday.",
+       "text":{"format":{"type":"json_schema",
+               "name":"event",
+               "schema":{"type":"object",
+                 "properties":{"name":{"type":"string"},
+                               "date":{"type":"string"}},
+                 "required":["name","date"],
+                 "additionalProperties":false},
+               "strict":true}}}'
+```
+<!-- {: data-highlight='"type":"json_schema"'} -->
+
+#### Python
 
 ```python
 from pydantic import BaseModel
@@ -231,7 +302,7 @@ print(response.output_parsed)
 
 ### List models
 
-#### Request
+#### curl
 
 ```bash
 curl https://api.openai.com/v1/models \
@@ -239,7 +310,7 @@ curl https://api.openai.com/v1/models \
 ```
 <!-- {: data-highlight="/v1/models"} -->
 
-#### IDs only
+#### jq
 
 ```bash
 curl -s https://api.openai.com/v1/models \
@@ -247,6 +318,14 @@ curl -s https://api.openai.com/v1/models \
   | jq -r '.data[].id'
 ```
 <!-- {: data-highlight=".data[].id"} -->
+
+#### Python
+
+```python
+models = client.models.list()
+print([model.id for model in models.data])
+```
+<!-- {: data-highlight=".models.list("} -->
 
 The list response includes `id`, `owned_by`, and `shutdown_date`. See [List models](https://developers.openai.com/api/reference/resources/models/methods/list).
 
@@ -264,11 +343,21 @@ Pin production calls to a dated snapshot; aliases move with new releases. See [M
 
 ### Retrieve a model
 
+#### curl
+
 ```bash
 curl https://api.openai.com/v1/models/gpt-6.2-astra \
   -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
 <!-- {: data-highlight="gpt-6.2-astra"} -->
+
+#### Python
+
+```python
+model = client.models.retrieve("gpt-6.2-astra")
+print(model.shutdown_date)
+```
+<!-- {: data-highlight=".models.retrieve("} -->
 
 A non-null `shutdown_date` announces retirement. See [Retrieve a model](https://developers.openai.com/api/reference/resources/models/methods/retrieve).
 
@@ -304,6 +393,17 @@ The vector is in `data[0].embedding`. See [Embeddings guide](https://developers.
 
 ### Reduce dimensions
 
+#### curl
+
+```bash
+curl https://api.openai.com/v1/embeddings \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"text-embedding-3-small",
+       "input":"Hello","dimensions":256}'
+```
+<!-- {: data-highlight='"dimensions":256'} -->
+
 #### Python
 
 ```python
@@ -316,6 +416,10 @@ vector = response.data[0].embedding
 ```
 <!-- {: data-highlight="dimensions=256"} -->
 
+Shorter vectors cut storage and search cost. See [Create embeddings](https://developers.openai.com/api/reference/resources/embeddings/methods/create).
+
+### Embed a batch
+
 #### curl
 
 ```bash
@@ -323,13 +427,11 @@ curl https://api.openai.com/v1/embeddings \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"text-embedding-3-small",
-       "input":"Hello","dimensions":256}'
+       "input":["first","second"]}'
 ```
-<!-- {: data-highlight='"dimensions":256'} -->
+<!-- {: data-highlight='"input":["first","second"]'} -->
 
-Shorter vectors cut storage and search cost. See [Create embeddings](https://developers.openai.com/api/reference/resources/embeddings/methods/create).
-
-### Embed a batch
+#### Python
 
 ```python
 response = client.embeddings.create(

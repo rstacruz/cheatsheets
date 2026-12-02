@@ -1,6 +1,6 @@
 ---
 title: OpenAI API
-subtitle: responses, models, and embeddings
+subtitle: Responses, models, and embeddings
 logo: { set: icon-park-outline, name: command }
 category: API
 created_at: 2026-12-02
@@ -209,6 +209,7 @@ print(response.output_parsed)
 curl https://api.openai.com/v1/models \
   -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
+<!-- {: data-highlight="/v1/models"} -->
 
 #### IDs only
 
@@ -239,7 +240,7 @@ Pin production calls to a dated snapshot; aliases move with new releases. See [M
 curl https://api.openai.com/v1/models/gpt-6.2-astra \
   -H "Authorization: Bearer $OPENAI_API_KEY"
 ```
-<!-- {: data-highlight="/v1/models/"} -->
+<!-- {: data-highlight="gpt-6.2-astra"} -->
 
 A non-null `shutdown_date` announces retirement. See [Retrieve a model](https://developers.openai.com/api/reference/resources/models/methods/retrieve).
 
@@ -313,7 +314,7 @@ try:
 except openai.APIConnectionError as e:
     print("Connection failed:", e)
 except openai.RateLimitError as e:
-    print("Rate limited:", e)
+    print("Rate limited:", e.code, e.message)
 except openai.APIStatusError as e:
     print(e.status_code, e.code, e.message)
 ```

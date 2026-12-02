@@ -135,7 +135,7 @@ const tasks: Task<CurlOptions>[] = [
     slug: 'post-json',
     title: 'curl POST JSON',
     description:
-      'Send a JSON body with curl POST JSON, with the right Content-Type header.',
+      'Send a JSON body with curl and the right Content-Type header.',
     h1: 'curl POST JSON',
     intro:
       'Use --json to send a JSON body. It sets Content-Type automatically, so a separate header is only needed for a custom media type.',
@@ -225,7 +225,7 @@ const tasks: Task<CurlOptions>[] = [
     description: 'Fetch only response headers with curl -I.',
     h1: 'curl HEAD request',
     intro:
-      'The -I flag sends a HEAD request, so the server returns headers without a body. It is useful for checking status codes and cache rules.',
+      'The -I flag sends a HEAD request, so the server returns headers without a body. Use it to check status codes and cache rules.',
     example: 'curl -I https://example.com',
     preset: { method: 'HEAD', url: 'https://example.com' }
   }

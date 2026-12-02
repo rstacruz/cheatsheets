@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "@astrojs/partytown": "^2.1.9",
+    "@astrojs/rss": "^4.0.19",
     "@astrojs/ts-plugin": "^1.10.12",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource/cousine": "^5.0.15",

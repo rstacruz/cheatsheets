@@ -44,6 +44,12 @@ const headingStyles = {
       links={{ canonical: `${site.url}/snippets` }}
       meta={{ description: t.description }}
     />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Devhints.io — new recipes"
+      href={`${site.url}/rss/new-recipes.xml`}
+    />
   </Fragment>
   <TopNav noEdit noShare />
   <div class={styles.body}>

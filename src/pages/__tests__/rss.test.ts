@@ -37,7 +37,7 @@ const routes = [
     name: '/rss/new-recipes.xml',
     get: getRecipes,
     title: NEW_RECIPES_META.title,
-    includes: ['openai-api-curl', 'gemini-cli-install'],
+    includes: ['react-router-loader', 'gemini-cli-install'],
     excludes: ['supabase', 'pnpm', ...EXCLUDED]
   }
 ] as const

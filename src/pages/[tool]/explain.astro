@@ -1,0 +1,170 @@
+---
+import CommandBuilder from '~/components/commands/CommandBuilder.astro'
+import CommandPage from '~/components/commands/CommandPage.astro'
+import { site } from '~/config'
+import { getTool } from '~/lib/commands/registry'
+import { tokenize } from '~/lib/commands/tokenizer'
+
+export const prerender = false
+
+const maxLength = 4096
+const maxTokens = 200
+
+const requestedTool = Astro.params.tool
+const tool = requestedTool ? getTool(requestedTool) : undefined
+const rawCommand = Astro.url.searchParams.get('cmd') ?? ''
+const command = rawCommand.slice(0, maxLength)
+const allTokens = tokenize(command)
+const truncated = rawCommand.length > maxLength || allTokens.length > maxTokens
+const parsed = tool?.parse(allTokens.slice(0, maxTokens))
+const matchingTask = tool?.tasks.find(
+  (task) => task.example.trim() === rawCommand.trim()
+)
+const canonical = tool
+  ? `${site.url}${matchingTask ? `${tool.sheet}/${matchingTask.slug}` : tool.sheet}`
+  : site.url
+
+const authFlagUsed = tool?.flags.some((flag) => {
+  const spellings = [flag.flag, ...(flag.aliases ?? [])]
+  const authFlag = /auth|password|token|credential/i.test(
+    `${flag.flag} ${flag.description} ${spellings.join(' ')}`
+  )
+  return (
+    authFlag &&
+    Boolean(parsed?.tokens.some((token) => spellings.includes(token.token)))
+  )
+})
+const secretInCommand =
+  /--(password|token|api[-_]?key|secret)\b|\bauthorization\s*:\s*bearer|-u\s/i.test(
+    command
+  )
+const hasSecret = Boolean(parsed?.secrets || authFlagUsed || secretInCommand)
+
+Astro.response.headers.set(
+  'Cache-Control',
+  hasSecret || !tool ? 'private, no-store' : 'public, s-maxage=3600'
+)
+if (!tool) Astro.response.status = 404
+
+const warnings = [...(parsed?.warnings ?? [])]
+if (truncated) {
+  warnings.unshift(
+    `Command truncated to ${maxLength} characters and ${maxTokens} tokens.`
+  )
+}
+const title = tool
+  ? `Explain this ${tool.name} command — Devhints.io cheatsheets`
+  : 'Unknown command tool — Devhints.io cheatsheets'
+const description = tool
+  ? `Token and flag breakdown for a ${tool.name} command.`
+  : 'That command tool is not available.'
+---
+
+<CommandPage
+  title={title}
+  description={description}
+  canonical={canonical}
+  robots="noindex, follow"
+>
+  {tool ? (
+    <>
+      <h1 class="text-3xl font-bold text-heading">
+        Explain this {tool.name} command
+      </h1>
+      <p
+        role="alert"
+        class="mt-4 rounded-lg border border-border bg-muted p-3 text-sm"
+      >
+        This URL contains a command; do not share secrets.
+      </p>
+
+      {command ? (
+        <figure class="mt-6">
+          <figcaption id="command-caption" class="mb-2 text-sm font-medium">
+            Command
+          </figcaption>
+          <pre
+            role="region"
+            aria-labelledby="command-caption"
+            tabindex="0"
+            class="overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm"
+          ><code>{command}</code></pre>
+        </figure>
+      ) : null}
+
+      <div class="mt-8">
+        <CommandBuilder
+          tool={tool.id}
+          initialCommand={command}
+          heading="Edit this command"
+        />
+      </div>
+
+      {warnings.length ? (
+        <section aria-labelledby="warnings-heading" class="mt-8">
+          <h2 id="warnings-heading" class="text-xl font-semibold">
+            Warnings
+          </h2>
+          <ul class="mt-3 list-disc space-y-1 pl-5 text-sm">
+            {warnings.map((warning) => (
+              <li>{warning}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <section aria-labelledby="tokens-heading" class="mt-10">
+        <h2 id="tokens-heading" class="text-xl font-semibold">
+          Token breakdown
+        </h2>
+        <div
+          role="region"
+          aria-labelledby="tokens-heading"
+          tabindex="0"
+          class="mt-3 overflow-x-auto"
+        >
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-border">
+                <th scope="col" class="py-2 pr-4">
+                  Token
+                </th>
+                <th scope="col" class="py-2 pr-4">
+                  Kind
+                </th>
+                <th scope="col" class="py-2 pr-4">
+                  Meaning
+                </th>
+                <th scope="col" class="py-2">
+                  Reference
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {parsed?.tokens.map((token) => (
+                <tr class="border-b border-border/60">
+                  <th scope="row" class="py-2 pr-4 font-mono font-normal">
+                    <code>{token.token}</code>
+                  </th>
+                  <td class="py-2 pr-4">{token.kind}</td>
+                  <td class="py-2 pr-4">{token.description ?? '—'}</td>
+                  <td class="py-2">
+                    {token.href ? <a href={token.href}>reference</a> : '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  ) : (
+    <>
+      <h1 class="text-3xl font-bold text-heading">Unknown tool</h1>
+      <p class="mt-4">That command tool is not in the registry.</p>
+      <p class="mt-4">
+        <a href="/">Back to cheatsheets</a>
+      </p>
+    </>
+  )}
+</CommandPage>

@@ -263,7 +263,7 @@ See: [File operations](https://superfile.dev/guides/file-operations/)
 | `c` | Copy current folder path |
 <!-- {: .-shortcuts} -->
 
-A copied item stays on the clipboard after pasting; a cut clears it. A name clash makes `name(1).ext` on copy, while a cut replaces a file or merges a folder. `ctrl+p` needs `wl-copy`, `xclip`, or `xsel` on Linux.
+A copied item stays on the clipboard after pasting; a cut clears it. A name clash on paste makes `name(1).ext` for copied items, while a cut replaces a file or merges a folder. `ctrl+p` needs `wl-copy`, `xclip`, or `xsel` on Linux.
 
 See: [Copy, cut, and paste](https://superfile.dev/guides/file-operations/#copy-cut-and-paste)
 

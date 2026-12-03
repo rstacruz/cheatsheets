@@ -11,20 +11,20 @@ last_verified_with: "OpenSSH 10.6p2."
 fragments:
   - "ssh-keygen -t"
   - "-t ed25519"
+  - "SHA256:"
   - "-b 4096"
-  - '-C "me@ex.co"'
+  - '-C "me@exam'
+  - "known_hosts"
   - "-f ~/.ssh/id_"
   - "-N ''"
+  - "-lf key.pub"
   - "-p"
   - "-c"
-  - "-lf key.pub"
-  - "-E sha256"
-  - "SHA256:"
-  - "-y -f id_ed"
   - "-F github.com"
+  - "-E md5"
   - "-R github.com"
   - "-H"
-  - "known_hosts"
+  - "-y -f id_ed"
 intro: |
   `ssh-keygen` creates SSH key pairs and manages comments, passphrases, and host keys. This sheet covers key types, fingerprints, and `known_hosts` maintenance.
 links:
@@ -103,7 +103,7 @@ Recreates the public key from the private one; copy it into `authorized_keys`.
 
 See: [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1)
 
-### Other hash format
+### MD5 fingerprint
 
 ```bash
 ssh-keygen -l -E md5 \
@@ -179,14 +179,14 @@ Removes the host key and saves the previous file as `.old`. Use `[host]:2222` fo
 
 See: [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1)
 
-### Hash a file
+### Hash hostnames
 
 ```bash
 ssh-keygen -H -f ~/.ssh/known_hosts
 ```
 <!-- {: data-highlight="-H"} -->
 
-Replaces hostnames with hashes; delete the `.old` copy once it is verified.
+Replaces hostnames and addresses with hashes; delete the `.old` copy once it is verified.
 
 See: [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1)
 

@@ -46,10 +46,10 @@ ssh-keygen -t ed25519 \
 <!-- {: .-snippet} -->
 
 ```sh
-ssh-keygen -q -t ed25519 \
+ssh-keygen -t ed25519 \
   -f ~/.ssh/id_deploy \
-  -N "" -C "ci"
+  -N '' -C "ci"
 ```
-<!-- {: data-highlight='-N ""'} -->
+<!-- {: data-highlight="-N ''"} -->
 
-**Skips prompts.** `-N ""` sets an empty passphrase; protect the private key elsewhere. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).
+**Skips prompts.** `-f` names the file and `-N ''` sets an empty passphrase; protect the private key elsewhere. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).

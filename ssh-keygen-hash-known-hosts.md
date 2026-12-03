@@ -28,7 +28,7 @@ ssh-keygen -H -f ~/.ssh/known_hosts
 ```
 <!-- {: data-highlight="-H"} -->
 
-**Hides hostnames.** Host lookups still work, and `-F` finds entries by host. Delete the `.old` copy to remove plaintext names. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).
+**Hides hostnames and addresses.** Host lookups still work, and `-F` finds entries by host. Delete the `.old` copy to remove plaintext names. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).
 
 ### Hash another file
 <!-- {: .-snippet} -->
@@ -38,4 +38,4 @@ ssh-keygen -H -f ~/.ssh/known_hosts.alt
 ```
 <!-- {: data-highlight="-f ~/.ssh/known_hosts.alt"} -->
 
-**Targets another file.** `-f` hashes the named file instead of the default. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).
+**Targets an existing file.** The file must already exist; `-f` hashes it instead of the default. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).

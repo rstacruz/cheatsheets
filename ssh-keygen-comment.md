@@ -20,7 +20,7 @@ links:
 ## Change a comment
 <!-- {: .-snippets} -->
 
-### Change an existing key
+### Change an existing comment
 <!-- {: .-snippet} -->
 
 ```sh

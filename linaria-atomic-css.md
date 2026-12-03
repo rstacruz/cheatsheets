@@ -42,6 +42,10 @@ const blue = css`
 
 ```jsx
 import { cx } from '@linaria/core'
+import { css } from '@linaria/atomic'
+
+const red = css`background: red;`
+const blue = css`background: blue;`
 
 <div className={cx(red, blue)} />
 ```

@@ -45,6 +45,8 @@ export const globals = css`
 ### Import it once
 <!-- {: .-snippet} -->
 
+#### main.jsx
+
 ```js
 import './globals'
 ```

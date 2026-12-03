@@ -26,6 +26,7 @@ links:
 ```text
 Shift + i
 ```
+<!-- {: data-highlight="Shift + i"} -->
 
 **Marks a thread read.** `Shift + i` clears the unread indicator on the selected conversation. See [Actions](https://support.google.com/mail/answer/6594?hl=en).
 
@@ -35,6 +36,7 @@ Shift + i
 ```text
 Shift + u
 ```
+<!-- {: data-highlight="Shift + u"} -->
 
 **Marks a thread unread.** `Shift + u` restores the unread indicator on the selected conversation. See [Actions](https://support.google.com/mail/answer/6594?hl=en).
 
@@ -44,5 +46,6 @@ Shift + u
 ```text
 _
 ```
+<!-- {: data-highlight="_"} -->
 
 **Marks unread from here.** `_` marks the selected message and the messages after it unread. See [Actions](https://support.google.com/mail/answer/6594?hl=en).

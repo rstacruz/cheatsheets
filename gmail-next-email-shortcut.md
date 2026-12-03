@@ -27,8 +27,9 @@ links:
 j
 k
 ```
+<!-- {: data-highlight="j ; k"} -->
 
-**Moves down the list.** `j` opens the older conversation and `k` the newer one. See [Navigation](https://support.google.com/mail/answer/6594?hl=en).
+**Moves down the list.** `j` moves to the older conversation and `k` to the newer one. See [Navigation](https://support.google.com/mail/answer/6594?hl=en).
 
 ### Open and go back
 <!-- {: .-snippet} -->
@@ -37,5 +38,6 @@ k
 o
 u
 ```
+<!-- {: data-highlight="o ; u"} -->
 
 **Opens and exits.** `o` or Enter opens the selected thread; `u` returns to the thread list. See [Navigation](https://support.google.com/mail/answer/6594?hl=en).

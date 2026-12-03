@@ -27,6 +27,7 @@ links:
 c
 d
 ```
+<!-- {: data-highlight="c ; d"} -->
 
 **Opens a new draft.** `c` starts a compose window; `d` opens one in a new tab. See [Application](https://support.google.com/mail/answer/6594?hl=en).
 
@@ -36,5 +37,6 @@ d
 ```text
 Ctrl + Enter
 ```
+<!-- {: data-highlight="Ctrl + Enter"} -->
 
 **Sends the message.** `Ctrl + Enter` sends the draft; on Mac use ⌘ + Enter. See [Compose & chat](https://support.google.com/mail/answer/6594?hl=en).

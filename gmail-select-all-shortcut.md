@@ -24,9 +24,9 @@ links:
 <!-- {: .-snippet} -->
 
 ```text
-*
-a
+* a
 ```
+<!-- {: data-highlight="* a"} -->
 
 **Selects every conversation.** Press `*` then `a` to select all conversations on the current page. See [Threadlist selection](https://support.google.com/mail/answer/6594?hl=en).
 
@@ -37,6 +37,7 @@ a
 * r
 * u
 ```
+<!-- {: data-highlight="* r ; * u"} -->
 
 **Selects by read status.** `* r` picks read threads and `* u` picks unread ones; `* s` and `* t` split by star. See [Threadlist selection](https://support.google.com/mail/answer/6594?hl=en).
 
@@ -46,5 +47,6 @@ a
 ```text
 * n
 ```
+<!-- {: data-highlight="* n"} -->
 
 **Clears the selection.** `* n` deselects every conversation on the page. See [Threadlist selection](https://support.google.com/mail/answer/6594?hl=en).

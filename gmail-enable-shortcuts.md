@@ -36,5 +36,6 @@ Keyboard shortcuts on → Save Changes
 ```text
 ?
 ```
+<!-- {: data-highlight="?"} -->
 
 **Opens the in-app list.** `?` (Shift + slash) shows every binding and marks those that need shortcuts on. See [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en).

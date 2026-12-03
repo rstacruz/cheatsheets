@@ -26,8 +26,9 @@ links:
 ```text
 /
 ```
+<!-- {: data-highlight="/"} -->
 
-**Focuses Gmail search.** `/` puts the cursor in the search box; type a query and press Enter to run it. See [Search mail](https://support.google.com/mail/answer/7190?hl=en).
+**Focuses Gmail search.** `/` puts the cursor in the search box; type a query and press Enter to run it. See [Application](https://support.google.com/mail/answer/6594?hl=en).
 
 ### Search chat contacts
 <!-- {: .-snippet} -->
@@ -35,5 +36,6 @@ links:
 ```text
 q
 ```
+<!-- {: data-highlight="q"} -->
 
 **Finds a chat contact.** `q` focuses chat contact search instead of mail search. See [Application](https://support.google.com/mail/answer/6594?hl=en).

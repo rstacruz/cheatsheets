@@ -26,6 +26,7 @@ links:
 ```text
 #
 ```
+<!-- {: data-highlight="#"} -->
 
 **Deletes the thread.** `#` moves the selected conversation to Trash; `z` restores the last action. See [Delete email](https://support.google.com/mail/answer/9259770?hl=en).
 
@@ -35,5 +36,6 @@ links:
 ```text
 !
 ```
+<!-- {: data-highlight="!"} -->
 
 **Reports spam.** `!` marks the conversation as spam instead of deleting it. See [Actions](https://support.google.com/mail/answer/6594?hl=en).

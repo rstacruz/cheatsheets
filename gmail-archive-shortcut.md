@@ -26,6 +26,7 @@ links:
 ```text
 e
 ```
+<!-- {: data-highlight="e"} -->
 
 **Archives the conversation.** `e` moves the open or selected thread out of the inbox; find it later in All Mail. See [Archive email](https://support.google.com/mail/answer/9259770?hl=en).
 
@@ -36,5 +37,6 @@ e
 ]
 [
 ```
+<!-- {: data-highlight="] ; ["} -->
 
 **Archives and moves on.** `]` and `[` archive the conversation and go to the next or previous one. See [Actions](https://support.google.com/mail/answer/6594?hl=en).

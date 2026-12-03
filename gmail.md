@@ -1,6 +1,6 @@
 ---
 title: Gmail
-subtitle: keyboard shortcuts for email
+subtitle: Keyboard shortcuts for email
 logo: { set: simple-icons, name: gmail }
 category: Apps
 created_at: 2026-12-04
@@ -56,6 +56,7 @@ links:
 | `z` | Undo last action |
 | `Shift + i` | Mark read |
 | `Shift + u` | Mark unread |
+| `b` | Snooze (not classic Gmail) |
 <!-- {: .-shortcuts} -->
 
 Shortcuts need focus outside a text field; `Shift + Esc` returns focus to the main window.
@@ -169,7 +170,7 @@ See: [Threadlist selection](https://support.google.com/mail/answer/6594?hl=en)
 | `:` | Collapse all |
 <!-- {: .-shortcuts} -->
 
-See: [Compose & chat](https://support.google.com/mail/answer/6594?hl=en)
+See: [Keyboard shortcuts](https://support.google.com/mail/answer/6594?hl=en)
 
 ### Format text
 

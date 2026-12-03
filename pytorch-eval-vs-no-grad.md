@@ -57,6 +57,9 @@ dropout(x)  # tensor([1., 1., 1., 1.])
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+from torch import nn
+
 model = nn.Linear(2, 2)
 with torch.no_grad():
     out = model(torch.randn(1, 2))
@@ -70,6 +73,10 @@ out.requires_grad  # False
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+from torch import nn
+
+model = nn.Linear(2, 2)
 with torch.inference_mode():
     out = model(torch.randn(1, 2))
 out.requires_grad  # False

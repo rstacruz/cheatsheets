@@ -64,6 +64,8 @@ len(optimizer.param_groups[0]["params"])
 <!-- {: .-snippet} -->
 
 ```python
+from torch import nn
+
 frozen = nn.BatchNorm1d(4)
 frozen.eval()
 ```

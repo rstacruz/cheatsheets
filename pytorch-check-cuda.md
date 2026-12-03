@@ -39,6 +39,11 @@ torch.cuda.is_available()
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+from torch import nn
+
+model = nn.Linear(2, 2)
+inputs = torch.randn(1, 2)
 device = torch.device(
     "cuda" if torch.cuda.is_available()
     else "cpu"

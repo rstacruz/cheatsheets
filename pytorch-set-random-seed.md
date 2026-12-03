@@ -55,6 +55,7 @@ torch.manual_seed(42)
 <!-- {: .-snippet} -->
 
 ```python
+import torch
 from torch.utils.data import DataLoader
 
 data = torch.arange(6)

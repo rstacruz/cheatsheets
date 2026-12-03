@@ -58,6 +58,10 @@ model.load_state_dict(state)
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+from torch import nn
+
+model = nn.Sequential(nn.Linear(2, 2))
 optimizer = torch.optim.AdamW(
     model.parameters()
 )

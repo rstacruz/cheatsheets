@@ -497,6 +497,7 @@ See: [DataLoader](https://docs.pytorch.org/docs/stable/data.html#torch.utils.dat
 ### Reproducible runs
 
 ```python
+import torch
 import random
 import numpy as np
 

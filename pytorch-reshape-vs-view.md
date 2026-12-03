@@ -41,6 +41,8 @@ x.reshape(2, 3)
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+
 x = torch.arange(6)
 x.view(2, 3)
 # tensor([[0, 1, 2],
@@ -54,6 +56,8 @@ x.view(2, 3)
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+
 x = torch.arange(6).reshape(2, 3)
 y = x.transpose(0, 1)
 y.is_contiguous()  # False
@@ -68,6 +72,8 @@ y.reshape(6)
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+
 x = torch.arange(6)
 x.reshape(2, -1).shape
 # torch.Size([2, 3])

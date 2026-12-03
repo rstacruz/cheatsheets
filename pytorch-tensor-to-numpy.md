@@ -39,6 +39,8 @@ t.numpy()  # array([1, 2, 3])
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+
 t = torch.tensor(2.0, requires_grad=True)
 t.detach().numpy()
 # array(2., dtype=float32)
@@ -51,6 +53,8 @@ t.detach().numpy()
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+
 t = torch.randn(2, device="cuda")
 t.detach().cpu().numpy()
 ```
@@ -58,11 +62,12 @@ t.detach().cpu().numpy()
 
 **Copies to host memory.** NumPy cannot read GPU memory directly, so move the tensor to CPU before calling `numpy()`. See [CUDA semantics](https://docs.pytorch.org/docs/stable/notes/cuda.html).
 
-### Avoid shared storage
+### Shared storage
 <!-- {: .-snippet} -->
 
 ```python
 import numpy as np
+import torch
 
 arr = np.array([1, 2, 3])
 t = torch.from_numpy(arr)

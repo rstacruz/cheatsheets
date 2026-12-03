@@ -248,7 +248,7 @@ See: [Zoxide](https://superfile.dev/guides/navigation/#zoxide)
 | `A` | Select all |
 <!-- {: .-shortcuts} -->
 
-Selection mode works like Vim's visual mode. Copy, cut, delete, compress, and copy path use the selection; rename and parent-directory keys only work in normal mode (the footer says Browser).
+Selection mode works like Vim's visual mode. Copy, cut, delete, compress, and copy path use the selection; rename and parent-directory keys only work in normal mode (the footer says Browser); `c` and `/` also stay in normal mode.
 
 See: [File operations](https://superfile.dev/guides/file-operations/)
 
@@ -263,7 +263,7 @@ See: [File operations](https://superfile.dev/guides/file-operations/)
 | `c` | Copy current folder path |
 <!-- {: .-shortcuts} -->
 
-A copy stays on the clipboard after pasting; a cut clears it. A clash on paste makes `name(1).ext` for copies, while a cut replaces a file or merges a folder. `ctrl+p` needs `wl-copy`, `xclip`, or `xsel` on Linux.
+A copy stays on the clipboard after pasting; a cut clears it. A clash on paste makes `name(1).ext` for copies, while a cut replaces a file or merges a folder. `ctrl+p` and `c` need `wl-copy`, `xclip`, or `xsel` on Linux.
 
 See: [Copy, cut, and paste](https://superfile.dev/guides/file-operations/#copy-cut-and-paste)
 
@@ -401,7 +401,7 @@ delete_items = ['ctrl+d', 'delete']
 ```
 <!-- {: data-highlight="copy_items; cut_items; paste_items; delete_items"} -->
 
-Each action takes a list of keys; write printable characters as-is and other keys by name (`enter`, `esc`, `pgup`, `f1`), with modifiers ordered `ctrl`, `alt`, `shift`. The docs include a vim-like preset.
+Each action takes a list of keys; write printable characters as-is and other keys by name (`enter`, `esc`, `pgup`, `f1`), with modifiers ordered `ctrl`, `alt`, `shift`; `''` is only a placeholder. The docs include a vim-like preset.
 
 See: [Custom hotkeys](https://superfile.dev/configure/custom-hotkeys/)
 

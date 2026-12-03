@@ -323,6 +323,15 @@ See: [Variants](https://stylexjs.com/docs/learn/recipes/variants)
 ### Compound variants
 
 ```jsx
+const styles = stylex.create({
+  base: { borderWidth: 0 },
+  disabled: { cursor: 'not-allowed' },
+})
+const sizeVariants = stylex.create({
+  small: { fontSize: '1rem' },
+  medium: { fontSize: '1.2rem' },
+});
+
 <button
   {...stylex.props(
     styles.base,

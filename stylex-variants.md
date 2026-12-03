@@ -64,6 +64,11 @@ const sizeVariants = stylex.create({
 <!-- {: .-snippet} -->
 
 ```jsx
+const styles = stylex.create({
+  base: { borderWidth: 0 },
+  disabled: { cursor: 'not-allowed' },
+});
+
 <button
   {...stylex.props(
     styles.base,

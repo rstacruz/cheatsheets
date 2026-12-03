@@ -13,7 +13,7 @@ updated: 2026-12-04
 links:
   - title: cd on quit
     url: https://superfile.dev/guides/shell-integration/#cd-on-quit
-  - title: Superfile cheatsheet
+  - title: superfile cheatsheet
     url: /superfile
 ---
 

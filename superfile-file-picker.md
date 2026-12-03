@@ -13,7 +13,7 @@ updated: 2026-12-04
 links:
   - title: File picker
     url: https://superfile.dev/guides/shell-integration/#file-picker
-  - title: Superfile cheatsheet
+  - title: superfile cheatsheet
     url: /superfile
 ---
 

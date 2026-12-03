@@ -13,7 +13,7 @@ updated: 2026-12-04
 links:
   - title: File operations
     url: https://superfile.dev/guides/file-operations/
-  - title: Superfile cheatsheet
+  - title: superfile cheatsheet
     url: /superfile
 ---
 

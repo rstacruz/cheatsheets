@@ -27,7 +27,7 @@ links:
 ctrl+p   # cursor item or selection
 c        # current folder
 ```
-<!-- {: data-highlight="ctrl+p"} -->
+<!-- {: data-highlight="ctrl+p; c"} -->
 
 **Sends paths to the clipboard.** With selection mode on, `ctrl+p` copies every marked item. See [Copy paths](https://superfile.dev/guides/file-operations/#copy-paths).
 

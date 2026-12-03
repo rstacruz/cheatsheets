@@ -13,7 +13,7 @@ updated: 2026-12-04
 links:
   - title: Compress and extract
     url: https://superfile.dev/guides/file-operations/#compress-and-extract
-  - title: Superfile cheatsheet
+  - title: superfile cheatsheet
     url: /superfile
 ---
 

@@ -119,6 +119,8 @@ spf() {
   if SPF_LAST_DIR="$(command spf path-list --lastdir-file)"
   then
     export SPF_LAST_DIR
+  else
+    SPF_LAST_DIR=''
   fi
 
   command spf "$@"
@@ -365,7 +367,7 @@ See: [Prompt](https://superfile.dev/guides/prompt/#shell-mode)
 ```
 <!-- {: data-highlight="cd ~/projects; split; open"} -->
 
-`split`, `open <PATH>`, and `cd <PATH>` act on panels. `${VAR}` and `$(cmd)` expand, `$VAR` does not; quote paths with spaces.
+`split`, `open <PATH>`, and `cd <PATH>` create or change panels. `${VAR}` and `$(cmd)` expand, `$VAR` does not; quote paths with spaces.
 
 See: [SPF mode](https://superfile.dev/guides/prompt/#spf-mode)
 
@@ -382,7 +384,7 @@ default_sort_type = 4
 ```
 <!-- {: data-highlight="editor; default_directory; default_sort_type"} -->
 
-Only the keys you set override the defaults. `spf --fix-config-file` adds missing keys after a backup, but drops comments; the shipped file is the full reference.
+Only the keys you set override the defaults. `spf --fix-config-file` adds missing keys after a backup, but drops comments; the default config lists every key.
 
 See: [superfile config](https://superfile.dev/configure/superfile-config/)
 
@@ -411,7 +413,7 @@ theme = "gruvbox"
 ```
 <!-- {: data-highlight="theme"} -->
 
-Built-in themes live in `~/.config/superfile/theme`; add your own `<name>.toml` there and set `theme` to its name. Built-in files are overwritten on update, and a missing theme falls back to `catppuccin-mocha`.
+Built-in themes live in `~/.config/superfile/theme`; add your own `<name>.toml` there and set `theme` to its name. Built-in theme files are overwritten on update, and a missing theme falls back to `catppuccin-mocha`.
 
 See: [Custom theme](https://superfile.dev/configure/custom-theme/)
 
@@ -423,7 +425,6 @@ See: [Custom theme](https://superfile.dev/configure/custom-theme/)
 metadata = true
 zoxide_support = true
 ```
-<!-- {: data-highlight="metadata"} -->
 
 `metadata` needs exiftool, `zoxide_support` needs zoxide, and `enable_md5_checksum` needs nothing. Changing a plugin setting takes a restart.
 

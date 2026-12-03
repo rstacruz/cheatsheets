@@ -6,14 +6,14 @@ logo: { src: /assets/logos/superfile.svg }
 category: Terminal
 layout: snippet
 parent: /superfile
-description: "Edit `~/.config/superfile/hotkeys.toml` and set `copy_items = ['y']` to rebind a superfile action; each action takes a list of key names."
+description: "Edit `~/.config/superfile/hotkeys.toml` and set `copy_items = ['y', '']` to rebind a superfile action; each action takes a list of key names."
 last_verified_with: "superfile 1.6.1."
 created_at: 2026-12-04
 updated: 2026-12-04
 links:
   - title: Custom hotkeys
     url: https://superfile.dev/configure/custom-hotkeys/
-  - title: Superfile cheatsheet
+  - title: superfile cheatsheet
     url: /superfile
 ---
 

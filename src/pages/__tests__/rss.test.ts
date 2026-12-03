@@ -37,7 +37,7 @@ const routes = [
     name: '/rss/new-recipes.xml',
     get: getRecipes,
     title: NEW_RECIPES_META.title,
-    includes: ['react-router-loader', 'swift-unwrap-optional'],
+    includes: [],
     excludes: ['supabase', 'pnpm', ...EXCLUDED]
   }
 ] as const

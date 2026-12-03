@@ -39,4 +39,4 @@ e
 ```
 <!-- {: data-highlight="] ; ["} -->
 
-**Archives and moves on.** `]` and `[` archive the conversation and go to the next or previous one. See [Actions](https://support.google.com/mail/answer/6594?hl=en).
+**Archives and moves on.** `]` or `[` archives the conversation and goes to the previous or next one. See [Actions](https://support.google.com/mail/answer/6594?hl=en).

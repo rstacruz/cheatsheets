@@ -248,7 +248,7 @@ See: [Zoxide](https://superfile.dev/guides/navigation/#zoxide)
 | `A` | Select all |
 <!-- {: .-shortcuts} -->
 
-Selection mode works like Vim's visual mode. Copy, cut, delete, compress, and copy path use the selection; rename and going to the parent stay in normal mode.
+Selection mode works like Vim's visual mode. Copy, cut, delete, compress, and copy path use the selection; rename and going to the parent stay in browser mode.
 
 See: [File operations](https://superfile.dev/guides/file-operations/)
 

@@ -326,6 +326,7 @@ See: [Open files](https://superfile.dev/guides/file-operations/#open-files)
 | `pdftoppm` | **PDF** |
 | `gs` | **PostScript** |
 | `ffmpeg` | **Video** |
+<!-- {: .-headers} -->
 
 `f` toggles the panel. Images use the Kitty protocol in kitty, Ghostty, WezTerm, iTerm2, Konsole, and Warp; elsewhere they draw as half blocks and need a full hex `file_panel_bg`. SVG and ICO are not supported.
 

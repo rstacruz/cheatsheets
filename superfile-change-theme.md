@@ -35,16 +35,13 @@ theme = "gruvbox"
 ### Add a custom theme
 <!-- {: .-snippet} -->
 
-#### ~/.config/superfile/theme/mine.toml
-
-```toml
-full_screen_fg = "#a6adc8"
-full_screen_bg = "#1e1e2e"
-cursor = "#f5e0dc"
+```bash
+cp ~/.config/superfile/theme/gruvbox.toml \
+  ~/.config/superfile/theme/mine.toml
 ```
-<!-- {: data-highlight="full_screen_fg; full_screen_bg; cursor"} -->
+<!-- {: data-highlight="mine.toml"} -->
 
-**Names the theme file.** Set `theme = "mine"` in `config.toml`; built-in files are overwritten on update, so keep custom themes separate. See [Custom theme](https://superfile.dev/configure/custom-theme/).
+**Starts from a built-in theme.** Edit the copy, then set `theme = "mine"` in `config.toml`; built-in files are overwritten on update. See [Custom theme](https://superfile.dev/configure/custom-theme/).
 
 ### List installed themes
 <!-- {: .-snippet} -->

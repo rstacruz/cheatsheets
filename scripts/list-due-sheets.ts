@@ -44,6 +44,8 @@ type Sheet = {
   slug: string
   frontmatter: SheetFrontmatter
   tier: SheetFrontmatter['tier']
+  /** Snippets inherit their parent's stamp; other sheets use their own */
+  verifiedAt: Date | null
 }
 type Dependencies = {
   root?: string
@@ -109,10 +111,24 @@ export function loadSheets(root = process.cwd()) {
   })
   const bySlug = Object.fromEntries(sheets.map((sheet) => [sheet.slug, sheet]))
 
-  return sheets.map((sheet) => ({
-    ...sheet,
-    tier: getSheetTier(sheet, bySlug)
-  }))
+  return sheets.map((sheet) => {
+    const tier = getSheetTier(sheet, bySlug)
+    if (sheet.frontmatter.layout !== 'snippet') {
+      return {
+        ...sheet,
+        tier,
+        verifiedAt: sheet.frontmatter.last_verified_at ?? null
+      }
+    }
+
+    const parentSlug = sheet.frontmatter.parent?.replace(/^\//, '')
+    const parent = parentSlug ? bySlug[parentSlug] : undefined
+    return {
+      ...sheet,
+      tier,
+      verifiedAt: parent?.frontmatter.last_verified_at ?? null
+    }
+  })
 }
 
 export function findDueSheets(
@@ -123,13 +139,13 @@ export function findDueSheets(
   const asOf = Date.parse(`${options.date}T00:00:00Z`)
   const cutoff = asOf - AGE_DAYS[options.tier] * DAY_MS
 
-  const rows = sheets.flatMap(({ slug, frontmatter, tier }) => {
+  const rows = sheets.flatMap(({ slug, frontmatter, tier, verifiedAt }) => {
     if (tier !== options.tier || !isListed({ frontmatter })) {
       return []
     }
     if (excluded.has(`${slug}.md`)) return []
 
-    const stamp = frontmatter.last_verified_at
+    const stamp = verifiedAt
     if (stamp && stamp.getTime() > cutoff) return []
 
     return [

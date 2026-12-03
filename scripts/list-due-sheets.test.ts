@@ -119,7 +119,8 @@ test('prints dashes when a stamp is missing', () => {
       {
         slug: 'undated',
         frontmatter: { created_at: new Date(DATE), tier: 't1' },
-        tier: 't1'
+        tier: 't1',
+        verifiedAt: null
       }
     ],
     { tier: 't1', date: DATE }
@@ -141,11 +142,27 @@ describe('snippet tiers', () => {
       join(snippetRoot, 'orphan.md'),
       snippetFixture('missing', '2026-10-31')
     )
+    writeFileSync(
+      join(snippetRoot, 'fresh-parent.md'),
+      fixture('t2', '2026-11-20')
+    )
+    writeFileSync(
+      join(snippetRoot, 'fresh-child.md'),
+      snippetFixture('fresh-parent')
+    )
+    writeFileSync(
+      join(snippetRoot, 'stale-own-child.md'),
+      snippetFixture('fresh-parent', '2026-10-01')
+    )
+    writeFileSync(
+      join(snippetRoot, 'fresh-own-child.md'),
+      snippetFixture('parent', '2026-11-20')
+    )
   })
 
   afterAll(() => rmSync(snippetRoot, { recursive: true, force: true }))
 
-  test('lists snippets at their parent tier', () => {
+  test('lists snippets at their parent tier and cadence', () => {
     const output = run(['--tier', 't2', '--date', DATE, '--json'], {
       root: snippetRoot,
       excludedPaths: new Set(),
@@ -153,6 +170,7 @@ describe('snippet tiers', () => {
     })
     expect((JSON.parse(output) as DueSheet[]).map((row) => row.slug)).toEqual([
       'child',
+      'fresh-own-child',
       'parent'
     ])
   })
@@ -230,7 +248,7 @@ function dueRows(args: string[], excluded = new Set<string>()): DueSheet[] {
   return JSON.parse(output) as DueSheet[]
 }
 
-function snippetFixture(parent: string, stamp: string) {
+function snippetFixture(parent: string, stamp?: string) {
   return [
     '---',
     'category: Test',
@@ -240,8 +258,8 @@ function snippetFixture(parent: string, stamp: string) {
     '    url: https://example.com/docs',
     'layout: snippet',
     `parent: /${parent}`,
-    `updated: ${stamp}`,
-    `last_verified_at: ${stamp}`,
+    `updated: ${stamp ?? '2026-11-01'}`,
+    ...(stamp ? [`last_verified_at: ${stamp}`] : []),
     '---',
     '',
     '# Body'

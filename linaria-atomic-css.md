@@ -61,4 +61,4 @@ const blue = css`background: blue;`
 .atm_3f_97hwo{border:1px solid black;}
 ```
 
-**Finds two atomic rules.** Import `css` from `@linaria/atomic` for this output; the `@linaria/core` tag emits one class. See [Atomic CSS](https://github.com/callstack/linaria/blob/master/docs/ATOMIC_CSS.md).
+**Shows the two atoms.** Import `css` from `@linaria/atomic` for this output; the `@linaria/core` tag emits one class. See [Atomic CSS](https://github.com/callstack/linaria/blob/master/docs/ATOMIC_CSS.md).

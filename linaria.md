@@ -208,7 +208,7 @@ const Spinner = styled.div`
 ```
 <!-- {: data-highlight="@keyframes"} -->
 
-The animation name is renamed per class at build time, such as `spin-hash`, so it cannot clash.
+Linaria renames the animation per class at build time, as `spin-s596u7t`, so it cannot clash.
 
 See: [Keyframes](https://github.com/callstack/linaria/blob/master/docs/BASICS.md)
 
@@ -250,7 +250,7 @@ const Article = styled.article`
 ```
 <!-- {: data-highlight="${Paragraph}"} -->
 
-Interpolating a styled component turns it into its class selector, so this styles descendants.
+Interpolating a styled component turns it into its class selector, so the rule targets every `Paragraph` inside `Article`.
 
 See: [Referring to components](https://github.com/callstack/linaria/blob/master/docs/BASICS.md)
 
@@ -548,7 +548,7 @@ app.get('/', (req, res) => {
 ```
 <!-- {: data-highlight="critical"} -->
 
-Inlines the critical rules. Serve the `other` string as a separate stylesheet after the markup.
+Inlines the critical rules; serve the remaining CSS from a separate stylesheet.
 
 See: [Critical CSS](https://github.com/callstack/linaria/blob/master/docs/CRITICAL_CSS.md)
 

@@ -1,6 +1,6 @@
 ---
-title: How to use atomic styles in Linaria
-link_title: Linaria atomic styles
+title: How to use atomic CSS in Linaria
+link_title: Linaria atomic CSS
 subtitle: One class per declaration
 logo: { set: icon-park-outline, name: paint }
 category: CSS
@@ -17,10 +17,10 @@ links:
     url: /linaria
 ---
 
-## Atomic styles
+## Atomic CSS
 <!-- {: .-snippets} -->
 
-### Use the atomic css tag
+### Use the atomic `css` tag
 <!-- {: .-snippet} -->
 
 ```jsx
@@ -61,4 +61,4 @@ const blue = css`background: blue;`
 .atm_3f_97hwo{border:1px solid black;}
 ```
 
-**Shows the two atoms.** Import `css` from `@linaria/atomic` for this output; the `@linaria/core` tag emits one class. See [Atomic CSS](https://github.com/callstack/linaria/blob/master/docs/ATOMIC_CSS.md).
+**Splits one rule into atoms.** The atomic tag emits a class per declaration, while the `@linaria/core` tag emits one class for the whole rule. See [Atomic CSS](https://github.com/callstack/linaria/blob/master/docs/ATOMIC_CSS.md).

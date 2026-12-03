@@ -51,6 +51,11 @@ it.each(['2026-02-30', '2026-13-01', '26-11-28'])(
   }
 )
 
+test('parses --upcoming', () => {
+  const options = parseOptions(['--tier', 't2', '--date', DATE, '--upcoming'])
+  expect(options.upcoming).toBe(true)
+})
+
 it.each([
   ['t1', '2026-11-14'],
   ['t2', '2026-10-31']
@@ -66,6 +71,15 @@ test('t1 excludes sheets younger than 14 days', () => {
 
 test('t2 uses a 28-day cadence', () => {
   expect(dueRows(['--tier', 't2']).map((row) => row.slug)).toEqual(['older-t2'])
+})
+
+test('--upcoming includes sheets due next', () => {
+  const rows = findDueSheets(loadSheets(root), {
+    tier: 't2',
+    date: DATE,
+    upcoming: true
+  })
+  expect(rows.map((row) => row.slug)).toEqual(['older-t2', 'recent-t2'])
 })
 
 test('limits the oldest-first result', () => {
@@ -111,6 +125,22 @@ test('prints a TSV table with dated rows', () => {
   expect(lines[1]).toBe('')
   expect(lines[2]).toBe('slug\tlast_verified_at\tage')
   expect(lines[3]).toBe('oldest\t2026-11-01\t27d')
+})
+
+test('prints upcoming due dates with --upcoming', () => {
+  const output = run(['--tier', 't2', '--date', DATE, '--upcoming'], {
+    root,
+    excludedPaths: new Set(),
+    print: vi.fn()
+  })
+  const lines = output.split('\n')
+
+  expect(lines[0]).toBe(
+    '1 t2 sheet is due for verification; 1 is upcoming, oldest first. Sheets in open sheet-refresh PRs are excluded.'
+  )
+  expect(lines[2]).toBe('slug\tlast_verified_at\tage\tdue')
+  expect(lines[3]).toBe('older-t2\t2026-10-31\t28d\t2026-11-28')
+  expect(lines[4]).toBe('recent-t2\t2026-11-01\t27d\t2026-11-29')
 })
 
 test('prints dashes when a stamp is missing', () => {

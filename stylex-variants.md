@@ -27,7 +27,7 @@ links:
 const colorVariants = stylex.create({
   primary: { backgroundColor: 'blue' },
   secondary: { backgroundColor: 'gray' },
-})
+});
 
 <button
   {...stylex.props(colorVariants[color])}
@@ -41,6 +41,14 @@ const colorVariants = stylex.create({
 <!-- {: .-snippet} -->
 
 ```jsx
+const styles = stylex.create({
+  base: { padding: 8 },
+})
+const sizeVariants = stylex.create({
+  small: { fontSize: '1rem' },
+  medium: { fontSize: '1.2rem' },
+});
+
 <button
   {...stylex.props(
     styles.base,
@@ -49,7 +57,6 @@ const colorVariants = stylex.create({
   )}
 />
 ```
-<!-- {: data-highlight="sizeVariants[size]"} -->
 
 **Combines independent props.** Later styles override earlier ones when two groups set the same property. See [Variants](https://stylexjs.com/docs/learn/recipes/variants).
 

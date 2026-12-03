@@ -150,7 +150,7 @@ const styles = stylex.create({
   },
 })
 ```
-<!-- {: data-highlight="':hover'"} -->
+<!-- {: data-highlight="default; ':hover'; ':active'"} -->
 
 Contextual values need a `default` case, even when it is `null`.
 
@@ -219,8 +219,8 @@ const HOVER = '@media (hover: hover)'
 
 const styles = stylex.create({
   button: {
-    color: {
-      default: 'var(--blue-link)',
+    transform: {
+      default: 'scale(1)',
       ':hover': {
         default: null,
         [HOVER]: 'scale(1.1)',
@@ -275,7 +275,7 @@ const styles = stylex.create({
 #### Markup
 
 ```jsx
-const marker = stylex.defaultMarker()
+const marker = stylex.defaultMarker();
 
 <div {...stylex.props(marker)}>
   <div
@@ -286,7 +286,7 @@ const marker = stylex.defaultMarker()
 </div>
 ```
 
-Mark the observed node; lookahead selectors rely on `:has()` support.
+Mark the observed node; `descendant`, `anySibling`, and `siblingAfter` rely on `:has()`.
 
 See: [stylex.when.*](https://stylexjs.com/docs/api/javascript/when/)
 
@@ -308,7 +308,7 @@ const colorVariants = stylex.create({
     backgroundColor: 'gray',
     color: 'white',
   },
-})
+});
 
 <button
   {...stylex.props(colorVariants[color])}
@@ -358,6 +358,7 @@ function Box({ style, ...props }: Props) {
         style,
       )}
     />
+  )
 }
 ```
 <!-- {: data-highlight="style?: StyleXStyles"} -->
@@ -384,7 +385,7 @@ export const colors = stylex.defineVars({
 ```
 <!-- {: data-highlight="defineVars("} -->
 
-Named exports must live in `.stylex.js` or `.stylex.ts` files.
+Named exports must live in a `.stylex.*` file, such as `.stylex.js` or `.stylex.ts`.
 
 See: [Defining variables](https://stylexjs.com/docs/learn/theming/defining-variables/)
 
@@ -395,7 +396,7 @@ const dark = stylex.createTheme(colors, {
   accent: 'lightblue',
   background: 'black',
   line: 'lightgray',
-})
+});
 
 <div {...stylex.props(dark)}>
   {children}
@@ -473,6 +474,15 @@ See: [stylex.keyframes](https://stylexjs.com/docs/api/javascript/keyframes/)
 ### Chain animations
 
 ```jsx
+const fadeIn = stylex.keyframes({
+  from: { opacity: 0 },
+  to: { opacity: 1 },
+})
+const expand = stylex.keyframes({
+  from: { maxHeight: '0px' },
+  to: { maxHeight: '1000px' },
+})
+
 const styles = stylex.create({
   open: {
     animationName: `${fadeIn}, ${expand}`,
@@ -480,7 +490,7 @@ const styles = stylex.create({
   },
 })
 ```
-<!-- {: data-highlight="animationName:"} -->
+<!-- {: data-highlight="${fadeIn}, ${expand}"} -->
 
 Comma-separated animation values run together on one element.
 
@@ -496,7 +506,7 @@ const styles = stylex.create({
   bar: (height) => ({
     height,
   }),
-})
+});
 
 <div
   {...stylex.props(styles.bar(height))}

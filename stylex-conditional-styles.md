@@ -48,11 +48,11 @@ links:
   )}
 />
 ```
-<!-- {: data-highlight="styles.primary"} -->
+<!-- {: data-highlight="styles.primary; styles.secondary"} -->
 
 **Picks one branch.** A ternary keeps both predefined styles in the same `props()` call. See [Using styles](https://stylexjs.com/docs/learn/styling-ui/using-styles/).
 
-### Accept style props
+### Merge conditional style props
 <!-- {: .-snippet} -->
 
 ```jsx
@@ -60,16 +60,23 @@ import type {
   StyleXStyles,
 } from '@stylexjs/stylex'
 
-type Props = { style?: StyleXStyles }
+type Props = {
+  isActive?: boolean
+  style?: StyleXStyles
+}
 
-function Box({ style }: Props) {
+function Box({ isActive, style }: Props) {
   return (
     <div
-      {...stylex.props(styles.base, style)}
+      {...stylex.props(
+        styles.base,
+        isActive && styles.active,
+        style,
+      )}
     />
   )
 }
 ```
-<!-- {: data-highlight="StyleXStyles"} -->
+<!-- {: data-highlight="style?: StyleXStyles"} -->
 
-**Types caller styles.** `StyleXStyles` accepts any StyleX style; applying it last gives callers precedence. See [Static types](https://stylexjs.com/docs/learn/static-types).
+**Forwards conditions.** Caller styles join the same conditional merge and apply last. See [Static types](https://stylexjs.com/docs/learn/static-types).

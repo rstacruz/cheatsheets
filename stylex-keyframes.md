@@ -44,6 +44,15 @@ const styles = stylex.create({
 <!-- {: .-snippet} -->
 
 ```jsx
+const fadeIn = stylex.keyframes({
+  from: { opacity: 0 },
+  to: { opacity: 1 },
+})
+const expand = stylex.keyframes({
+  from: { maxHeight: '0px' },
+  to: { maxHeight: '1000px' },
+})
+
 const styles = stylex.create({
   open: {
     animationName: `${fadeIn}, ${expand}`,
@@ -51,6 +60,6 @@ const styles = stylex.create({
   },
 })
 ```
-<!-- {: data-highlight="animationName:"} -->
+<!-- {: data-highlight="${fadeIn}, ${expand}"} -->
 
 **Runs both together.** Comma-separated animation values pair by position with their durations. See [stylex.keyframes](https://stylexjs.com/docs/api/javascript/keyframes/).

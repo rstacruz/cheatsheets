@@ -35,7 +35,7 @@ export const colors = stylex.defineVars({
 ```
 <!-- {: data-highlight="defineVars("} -->
 
-**Creates CSS variables.** `defineVars()` needs named exports in a `.stylex.js` or `.stylex.ts` file. See [Defining variables](https://stylexjs.com/docs/learn/theming/defining-variables/).
+**Creates CSS variables.** `defineVars()` needs named exports in a `.stylex.*` file, such as `.stylex.js` or `.stylex.ts`. See [Defining variables](https://stylexjs.com/docs/learn/theming/defining-variables/).
 
 ### Override tokens
 <!-- {: .-snippet} -->
@@ -45,14 +45,20 @@ const dark = stylex.createTheme(colors, {
   accent: 'lightblue',
   background: 'black',
 })
+const panel = stylex.createTheme(colors, {
+  accent: 'yellow',
+  background: '#222',
+});
 
 <div {...stylex.props(dark)}>
-  {children}
+  <section {...stylex.props(panel)}>
+    {children}
+  </section>
 </div>
 ```
 <!-- {: data-highlight="createTheme("} -->
 
-**Themes a subtree.** Spread the returned style on the root that should see the new values. See [stylex.createTheme](https://stylexjs.com/docs/api/javascript/createTheme/).
+**Themes a subtree.** Spread the returned style on a root; a nested theme overrides it. See [stylex.createTheme](https://stylexjs.com/docs/api/javascript/createTheme/).
 
 ### Follow system theme
 <!-- {: .-snippet} -->

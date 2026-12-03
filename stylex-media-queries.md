@@ -63,6 +63,8 @@ const styles = stylex.create({
 #### breakpoints.stylex.js
 
 ```js
+import * as stylex from '@stylexjs/stylex'
+
 export const breakpoints = stylex.defineConsts({
   small: '@media (max-width: 600px)',
   large: '@media (min-width: 1025px)',

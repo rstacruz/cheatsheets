@@ -28,7 +28,7 @@ const styles = stylex.create({
   bar: (height) => ({
     height,
   }),
-})
+});
 
 <div {...stylex.props(styles.bar(height))} />
 ```
@@ -61,6 +61,6 @@ const styles = stylex.create({
   }),
 })
 ```
-<!-- {: data-highlight="default: height"} -->
+<!-- {: data-highlight="'@media (max-width: 600px)': height / 2"} -->
 
 **Varies by condition.** Dynamic values work inside nested media queries and pseudo-classes. See [Defining styles](https://stylexjs.com/docs/learn/styling-ui/defining-styles/).

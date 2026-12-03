@@ -76,7 +76,7 @@ spf ~/notes/todo.md      # parent folder, cursor on todo.md
 spf --version
 ```
 
-`q` or `esc` quits. `Q` quits and changes the shell directory once the [cd-on-quit setup](#cd-on-quit) is in place. Without a path, `default_directory` decides where the panel opens.
+`q` or `esc` quits. Without a path, `default_directory` decides where the panel opens.
 
 See: [Command line](https://superfile.dev/reference/cli/)
 
@@ -102,40 +102,6 @@ spf --fix-hotkeys              # add missing hotkeys
 `--fix-config-file` and `--fix-hotkeys` back up the old file, then rewrite it without comments. macOS and Windows use different directories; `spf pl` prints the paths in effect.
 
 See: [Config file path](https://superfile.dev/configure/config-file-path/)
-
-### cd on quit
-
-#### ~/.config/superfile/config.toml
-
-```toml
-cd_on_quit = true
-```
-<!-- {: data-highlight="cd_on_quit"} -->
-
-#### Shell function
-
-```sh
-spf() {
-  if SPF_LAST_DIR="$(command spf path-list --lastdir-file)"
-  then
-    export SPF_LAST_DIR
-  else
-    SPF_LAST_DIR=''
-  fi
-
-  command spf "$@"
-
-  [ ! -f "$SPF_LAST_DIR" ] || {
-    . "$SPF_LAST_DIR"
-    rm -f -- "$SPF_LAST_DIR"
-  }
-}
-```
-<!-- {: data-highlight="spf path-list --lastdir-file"} -->
-
-Reload your shell rc after adding the function. `Q` quits and cds once even when `cd_on_quit` is false. Fish and PowerShell versions are in the docs.
-
-See: [cd on quit](https://superfile.dev/guides/shell-integration/#cd-on-quit)
 
 ## Navigation
 

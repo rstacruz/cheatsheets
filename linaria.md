@@ -44,16 +44,16 @@ links:
 #### Runtime
 
 ```bash
-npm install @linaria/core @linaria/react
+pnpm add @linaria/core @linaria/react
 ```
 
-#### Bundler plugin
+#### Vite plugin
 
 ```bash
-npm install -D @wyw-in-js/vite
+pnpm add -D @wyw-in-js/vite
 ```
 
-`@linaria/core` provides the `css` tag. `@linaria/react` adds `styled`; the bundler plugin extracts the CSS.
+`@linaria/core` provides the `css` tag. `@linaria/react` adds `styled`; the bundler plugin extracts the CSS. Linaria 8 requires Node 22.12 or newer.
 
 See: [Installation](https://github.com/callstack/linaria#installation)
 
@@ -77,6 +77,12 @@ See: [Vite setup](https://wyw-in-js.dev/bundlers/vite)
 
 ### Configure Next.js
 
+#### Install
+
+```bash
+pnpm add -D @wyw-in-js/nextjs
+```
+
 #### next.config.mjs
 
 ```js
@@ -88,26 +94,9 @@ export default withWyw({
 ```
 <!-- {: data-highlight="withWyw("} -->
 
-The adapter registers the loader for both webpack and Turbopack builds. Install `@wyw-in-js/nextjs` first; Linaria 8 requires Node 22.12 or newer. It writes `*.wyw-in-js.module.css` beside each module, so add those to `.gitignore`.
+The adapter registers the loader for both webpack and Turbopack builds. It writes `*.wyw-in-js.module.css` beside each module, so add those to `.gitignore`.
 
 See: [Next.js setup](https://wyw-in-js.dev/bundlers/nextjs)
-
-### TypeScript props
-
-```tsx
-type Props = { color: string }
-
-const Badge = styled.span<Props>`
-  color: ${(p) => p.color};
-`
-
-<Badge color="tomato">New</Badge>
-```
-<!-- {: data-highlight="styled.span<Props>"} -->
-
-TSX works with the default transform; add a type parameter to type props used in interpolations.
-
-See: [TypeScript API](https://github.com/callstack/linaria/blob/master/docs/TYPESCRIPT.md)
 
 ### Write a class
 
@@ -146,6 +135,23 @@ const Title = styled.h1`
 `styled` wraps an element or component and applies the generated class to it.
 
 See: [styled tag](https://github.com/callstack/linaria/blob/master/docs/API.md#styled)
+
+### TypeScript props
+
+```tsx
+type Props = { color: string }
+
+const Badge = styled.span<Props>`
+  color: ${(p) => p.color};
+`
+
+<Badge color="tomato">New</Badge>
+```
+<!-- {: data-highlight="styled.span<Props>"} -->
+
+TSX works with the default transform; add a type parameter to type props used in interpolations.
+
+See: [TypeScript API](https://github.com/callstack/linaria/blob/master/docs/TYPESCRIPT.md)
 
 ## Styles
 <!-- {: .-three-column} -->
@@ -318,9 +324,9 @@ See: [Overriding styles](https://github.com/callstack/linaria/blob/master/docs/B
 ### Style a custom component
 
 ```jsx
-function Card({ className, style, title }) {
+function Card({ className, title }) {
   return (
-    <div className={className} style={style}>
+    <div className={className}>
       {title}
     </div>
   )
@@ -334,11 +340,11 @@ const StyledCard = styled(Card)`
 ```
 <!-- {: data-highlight="styled(Card)"} -->
 
-The wrapped component must forward `className`; it also needs `style` when the styles use props.
+The wrapped component must forward `className`; without it the generated class never reaches the DOM.
 
 See: [Custom components](https://github.com/callstack/linaria/blob/master/docs/BASICS.md)
 
-### Choose the element
+### Swap the element with the as prop
 
 ```jsx
 const Button = styled.button`
@@ -434,7 +440,7 @@ const blue = css`
 .atm_3f_97hwo{border:1px solid black;}
 ```
 
-Each declaration becomes its own class. Duplicate declarations are reused across components.
+Install `@linaria/atomic` first. Each declaration becomes its own class, and duplicate declarations are reused across components.
 
 See: [Atomic CSS](https://github.com/callstack/linaria/blob/master/docs/ATOMIC_CSS.md)
 
@@ -526,7 +532,7 @@ const { critical, other } = collect(html, css)
 ```
 <!-- {: data-highlight="collect(html"} -->
 
-`collect` returns the rules the rendered HTML uses and the rest, so the first paint loads less CSS.
+Install `@linaria/server` first. `collect` returns the rules the rendered HTML uses and the rest, so the first paint loads less CSS.
 
 See: [Critical CSS](https://github.com/callstack/linaria/blob/master/docs/CRITICAL_CSS.md)
 
@@ -542,7 +548,7 @@ app.get('/', (req, res) => {
 ```
 <!-- {: data-highlight="critical"} -->
 
-Inlines the critical half. Serve the `other` string as a separate stylesheet after the markup.
+Inlines the critical rules. Serve the `other` string as a separate stylesheet after the markup.
 
 See: [Critical CSS](https://github.com/callstack/linaria/blob/master/docs/CRITICAL_CSS.md)
 

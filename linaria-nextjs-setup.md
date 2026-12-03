@@ -51,7 +51,7 @@ export default withWyw({
 ```
 <!-- {: data-highlight="withWyw("} -->
 
-**Wraps your Next config.** Keep the app config inside the `withWyw()` call so both settings apply. See [Next.js setup](https://wyw-in-js.dev/bundlers/nextjs).
+**Wraps your Next config.** Keep the app config inside the `withWyw()` call so your Next options still apply. See [Next.js setup](https://wyw-in-js.dev/bundlers/nextjs).
 
 ### Style a page
 <!-- {: .-snippet} -->

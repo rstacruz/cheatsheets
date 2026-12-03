@@ -37,7 +37,7 @@ const Spinner = styled.div`
 
 **Scopes the animation name.** The built CSS renames it to something like `spin-s596u7t`, so the name cannot collide. See [Keyframes](https://github.com/callstack/linaria/blob/master/docs/BASICS.md).
 
-### Keep names independent
+### Reuse a keyframe name safely
 <!-- {: .-snippet} -->
 
 ```js

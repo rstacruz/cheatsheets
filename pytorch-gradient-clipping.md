@@ -61,7 +61,15 @@ model.weight.grad.abs().max()
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+from torch import nn
 from torch.nn.utils import clip_grad_norm_
+
+model = nn.Linear(2, 2)
+optimizer = torch.optim.AdamW(
+    model.parameters()
+)
+loss = model(torch.ones(1, 2)).sum()
 
 loss.backward()
 clip_grad_norm_(model.parameters(), 1.0)

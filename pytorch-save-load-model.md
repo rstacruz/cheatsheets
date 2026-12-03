@@ -40,6 +40,10 @@ torch.save(model.state_dict(), "model.pt")
 <!-- {: .-snippet} -->
 
 ```python
+import torch
+from torch import nn
+
+model = nn.Sequential(nn.Linear(2, 2))
 state = torch.load(
     "model.pt", weights_only=True
 )

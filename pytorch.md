@@ -75,7 +75,7 @@ torch.arange(0, 10, 2)
 torch.eye(3)
 ```
 
-`tensor()` copies data; most factories default to `torch.float32`, but `arange()` returns `torch.int64` and `ones_like()` inherits the input dtype.
+`tensor()` copies data; most factories default to `torch.float32`, while integer `arange()` calls return `torch.int64` and `ones_like()` inherits the input dtype.
 
 See: [Creating tensors](https://docs.pytorch.org/docs/stable/tensors.html)
 
@@ -167,6 +167,23 @@ Operations without `_` return new tensors; `dim` collapses one axis.
 
 See: [matmul](https://docs.pytorch.org/docs/stable/generated/torch.matmul.html)
 
+### NumPy interchange
+
+```python
+import numpy as np
+
+arr = np.array([1, 2, 3])
+t = torch.from_numpy(arr)
+arr[0] = 9
+t                # tensor([9, 2, 3])
+t.numpy()
+```
+<!-- {: data-highlight="from_numpy("} -->
+
+Both objects share memory; copy the array before `from_numpy()` or use `t.clone()` afterward.
+
+See: [torch.from_numpy](https://docs.pytorch.org/docs/stable/generated/torch.from_numpy.html)
+
 ## Combine tensors
 
 ### Broadcasting
@@ -193,23 +210,6 @@ torch.stack([a, a]) # shape (2, 3)
 `cat()` joins along an existing axis; `stack()` inserts a new one.
 
 See: [cat](https://docs.pytorch.org/docs/stable/generated/torch.cat.html), [stack](https://docs.pytorch.org/docs/stable/generated/torch.stack.html)
-
-### NumPy interchange
-
-```python
-import numpy as np
-
-arr = np.array([1, 2, 3])
-t = torch.from_numpy(arr)
-arr[0] = 9
-t                # tensor([9, 2, 3])
-t.numpy()
-```
-<!-- {: data-highlight="from_numpy("} -->
-
-Both objects share memory; call `.copy()` when you need independent data.
-
-See: [torch.from_numpy](https://docs.pytorch.org/docs/stable/generated/torch.from_numpy.html)
 
 ## Autograd
 
@@ -329,12 +329,12 @@ See: [Neural network layers](https://docs.pytorch.org/docs/stable/nn.html)
 
 ### Loss functions
 
-| Loss                      | Use                              |
-| ------------------------- | -------------------------------- |
-| `nn.CrossEntropyLoss()`   | Class indices, multi-class       |
-| `nn.MSELoss()`            | Continuous regression targets    |
-| `nn.BCEWithLogitsLoss()`  | Binary targets with raw logits   |
-| `nn.NLLLoss()`            | Log probabilities from log-softmax |
+| Loss                     | Use                                |
+| ------------------------ | ---------------------------------- |
+| `nn.CrossEntropyLoss()`  | Class indices, multi-class         |
+| `nn.MSELoss()`           | Continuous regression targets      |
+| `nn.BCEWithLogitsLoss()` | Binary targets with raw logits     |
+| `nn.NLLLoss()`           | Log probabilities from log-softmax |
 
 `CrossEntropyLoss` applies log-softmax itself, so pass raw logits.
 
@@ -371,11 +371,11 @@ optimizer.zero_grad()
 
 #### Options
 
-| Optimizer    | Typical use                     |
-| ------------ | ------------------------------- |
-| `optim.SGD`  | Plain gradient descent          |
-| `optim.Adam` | Adaptive per-parameter rates    |
-| `optim.AdamW`| Adam with decoupled weight decay|
+| Optimizer     | Typical use                      |
+| ------------- | -------------------------------- |
+| `optim.SGD`   | Plain gradient descent           |
+| `optim.Adam`  | Adaptive per-parameter rates     |
+| `optim.AdamW` | Adam with decoupled weight decay |
 
 Construct the optimizer after the model so it receives the right weights.
 
@@ -419,7 +419,7 @@ with torch.inference_mode():
     logits = model(inputs)
     preds = logits.argmax(dim=1)
 ```
-<!-- {: data-highlight="torch.inference_mode("} -->
+<!-- {: data-highlight="model.eval(); .argmax(; torch.inference_mode("} -->
 
 `eval()` freezes dropout and batch statistics for consistent predictions.
 
@@ -525,9 +525,7 @@ The first calls are slower while the graph is compiled; shapes that vary trigger
 
 See: [torch.compile](https://docs.pytorch.org/docs/stable/generated/torch.compile.html)
 
-### Mixed precision
-
-#### Autocast
+### Use autocast
 
 ```python
 with torch.autocast("cuda", dtype=torch.bfloat16):
@@ -535,7 +533,11 @@ with torch.autocast("cuda", dtype=torch.bfloat16):
 ```
 <!-- {: data-highlight="torch.autocast("} -->
 
-#### Gradient scaling
+`bfloat16` keeps most values accurate without a scaler.
+
+See: [Automatic mixed precision](https://docs.pytorch.org/docs/stable/amp.html)
+
+### Scale float16 gradients
 
 ```python
 scaler = torch.amp.GradScaler("cuda")
@@ -543,7 +545,8 @@ scaler.scale(loss).backward()
 scaler.step(optimizer)
 scaler.update()
 ```
+<!-- {: data-highlight="GradScaler("} -->
 
-On CUDA, `bfloat16` usually needs no scaler; `float16` uses one to avoid underflow.
+A scaler prevents small `float16` gradients from underflowing to zero.
 
 See: [Automatic mixed precision](https://docs.pytorch.org/docs/stable/amp.html)

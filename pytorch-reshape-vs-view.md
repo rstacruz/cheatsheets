@@ -41,13 +41,14 @@ x.reshape(2, 3)
 <!-- {: .-snippet} -->
 
 ```python
+x = torch.arange(6)
 x.view(2, 3)
 # tensor([[0, 1, 2],
 #         [3, 4, 5]])
 ```
 <!-- {: data-highlight=".view("} -->
 
-**Shares the same storage.** `view()` requires compatible strides and raises `RuntimeError` when the tensor is non-contiguous. See [torch.Tensor.view](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.view.html).
+**Shares the same storage.** `view()` needs strides compatible with the requested shape; a transpose often breaks a flatten view. See [torch.Tensor.view](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.view.html).
 
 ### Handle non-contiguous data
 <!-- {: .-snippet} -->
@@ -61,12 +62,13 @@ y.reshape(6)
 # tensor([0, 3, 1, 4, 2, 5])
 ```
 
-**Transposes break view.** `view size is not compatible with input tensor's size and stride`; `reshape()` inserts a copy. See [torch.Tensor.reshape](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.reshape.html).
+**Transposes can break view.** `x.transpose(0, 1).view(3, 2)` works, but `view(6)` fails with `view size is not compatible with input tensor's size and stride`; `reshape()` copies when needed. See [torch.Tensor.reshape](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.reshape.html).
 
 ### Infer one dimension
 <!-- {: .-snippet} -->
 
 ```python
+x = torch.arange(6)
 x.reshape(2, -1).shape
 # torch.Size([2, 3])
 ```

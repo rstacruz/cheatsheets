@@ -40,6 +40,7 @@ torch.randn(2)
 <!-- {: .-snippet} -->
 
 ```python
+import torch
 import random
 import numpy as np
 

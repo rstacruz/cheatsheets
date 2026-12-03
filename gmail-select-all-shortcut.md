@@ -1,6 +1,6 @@
 ---
 title: How to select all emails with a keyboard shortcut in Gmail
-link_title: Select all Gmail email
+link_title: Select all in Gmail
 subtitle: Selecting conversations
 logo: { set: icon-park-outline, name: mail }
 category: Apps

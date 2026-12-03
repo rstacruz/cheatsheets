@@ -1,6 +1,6 @@
 ---
-title: How to move to the next email with a keyboard in Gmail
-link_title: Move to next Gmail email
+title: How to move to the next email with a keyboard shortcut in Gmail
+link_title: Move between emails in Gmail
 subtitle: Moving through messages
 logo: { set: icon-park-outline, name: arrow-right }
 category: Apps
@@ -17,7 +17,7 @@ links:
     url: /gmail
 ---
 
-## Move through mail
+## Move through messages
 <!-- {: .-snippets} -->
 
 ### Go older or newer
@@ -29,7 +29,7 @@ k
 ```
 <!-- {: data-highlight="j ; k"} -->
 
-**Moves down the list.** `j` moves to the older conversation and `k` to the newer one. See [Navigation](https://support.google.com/mail/answer/6594?hl=en).
+**Moves through the list.** `j` moves to the older conversation and `k` to the newer one. See [Navigation](https://support.google.com/mail/answer/6594?hl=en).
 
 ### Open and go back
 <!-- {: .-snippet} -->

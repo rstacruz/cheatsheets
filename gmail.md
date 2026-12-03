@@ -92,6 +92,19 @@ See: [Actions](https://support.google.com/mail/answer/6594?hl=en)
 
 See: [Compose & chat](https://support.google.com/mail/answer/6594?hl=en)
 
+### Compose fields
+
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl + Shift + c` | Add cc |
+| `Ctrl + Shift + b` | Add bcc |
+| `Ctrl + Shift + f` | Custom From |
+| `Ctrl + k` | Insert link |
+| `Ctrl + m` | Spelling suggestions |
+<!-- {: .-shortcuts} -->
+
+See: [Compose & chat](https://support.google.com/mail/answer/6594?hl=en)
+
 ### Search and menus
 
 | Shortcut | Action |
@@ -158,7 +171,6 @@ Press `x` first to select a single conversation for actions like archive.
 See: [Threadlist selection](https://support.google.com/mail/answer/6594?hl=en)
 
 ## Read and write
-<!-- {: .-three-column} -->
 
 ### Read a thread
 
@@ -189,21 +201,7 @@ See: [Keyboard shortcuts](https://support.google.com/mail/answer/6594?hl=en)
 
 See: [Formatting text](https://support.google.com/mail/answer/6594?hl=en)
 
-### Compose fields
-
-| Shortcut | Action |
-| --- | --- |
-| `Ctrl + Shift + c` | Add cc |
-| `Ctrl + Shift + b` | Add bcc |
-| `Ctrl + Shift + f` | Custom From |
-| `Ctrl + k` | Insert link |
-| `Ctrl + m` | Spelling suggestions |
-<!-- {: .-shortcuts} -->
-
-See: [Compose & chat](https://support.google.com/mail/answer/6594?hl=en)
-
 ## Set up shortcuts
-<!-- {: .-three-column} -->
 
 ### Turn shortcuts on
 
@@ -211,20 +209,9 @@ See: [Compose & chat](https://support.google.com/mail/answer/6594?hl=en)
 2. Select **Keyboard shortcuts on**.
 3. Select **Save Changes**.
 
-Actions like archive stay inactive until shortcuts are on.
+Actions like archive stay inactive until shortcuts are on. Press `?` for the in-app list; use Ctrl on PC, ⌘ on Mac.
 
 See: [Turn on keyboard shortcuts](https://support.google.com/mail/answer/6594?hl=en)
-
-### Find your keys
-
-| Key | Opens |
-| --- | --- |
-| `?` | Shortcuts dialog |
-<!-- {: .-shortcuts} -->
-
-Press `?` (Shift + slash) to see every binding and which ones need enabling. Use Ctrl on PC, ⌘ on Mac.
-
-See: [Keyboard shortcuts for Gmail](https://support.google.com/mail/answer/6594?hl=en)
 
 ### Customize shortcuts
 

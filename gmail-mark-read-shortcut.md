@@ -1,6 +1,6 @@
 ---
-title: How to mark an email as read or unread with the keyboard in Gmail
-link_title: Mark Gmail email read
+title: How to mark an email as read or unread with a keyboard shortcut in Gmail
+link_title: Mark email read in Gmail
 subtitle: Changing read status
 logo: { set: icon-park-outline, name: check-correct }
 category: Apps
@@ -30,7 +30,7 @@ Shift + i
 
 **Marks a thread read.** `Shift + i` clears the unread indicator on the selected conversation. See [Actions](https://support.google.com/mail/answer/6594?hl=en).
 
-### Mark it unread
+### Mark a thread unread
 <!-- {: .-snippet} -->
 
 ```text

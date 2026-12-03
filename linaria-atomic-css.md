@@ -35,7 +35,7 @@ const blue = css`
 ```
 <!-- {: data-highlight="@linaria/atomic"} -->
 
-**Emits one class per rule.** Each declaration becomes an atom such as `atm_26_13q2bts`, so duplicate values are shared. See [Atomic CSS](https://github.com/callstack/linaria/blob/master/docs/ATOMIC_CSS.md).
+**Emits one class per declaration.** Each declaration becomes an atom such as `atm_26_13q2bts`, so duplicate values are shared. See [Atomic CSS](https://github.com/callstack/linaria/blob/master/docs/ATOMIC_CSS.md).
 
 ### Combine atoms with cx
 <!-- {: .-snippet} -->

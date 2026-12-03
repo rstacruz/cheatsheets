@@ -54,23 +54,17 @@ pnpm add -D @wyw-in-js/vite
 
 **Installs the runtime and plugin.** `@linaria/core` supplies `css`; add `@linaria/react` only when you use `styled`. See [Installation](https://github.com/callstack/linaria#installation).
 
-### Enable TypeScript and JSX
+### Include TypeScript files
 <!-- {: .-snippet} -->
 
 ```js
 wyw({
   include: ['**/*.{ts,tsx}'],
-  babelOptions: {
-    presets: [
-      '@babel/preset-typescript',
-      '@babel/preset-react',
-    ],
-  },
 })
 ```
-<!-- {: data-highlight="babelOptions"} -->
+<!-- {: data-highlight="include"} -->
 
-**Parses TSX with Babel.** Linaria evaluates files with Babel, so pass the presets that understand your syntax. See [TypeScript](https://github.com/callstack/linaria/blob/master/docs/TYPESCRIPT.md).
+**Narrows the file filter.** WyW 2 parses TSX with Oxc, and the defaults already cover it; set `include` only when you replace the default filter. See [Vite setup](https://wyw-in-js.dev/bundlers/vite).
 
 ### Check the output
 <!-- {: .-snippet} -->

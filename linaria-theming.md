@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: paint }
 category: CSS
 layout: snippet
 parent: /linaria
-description: 'Set `--bg: #111` and `--fg: #eee` on a `.dark` class, then read them with `var(--bg, white)` in styled components.'
+description: 'Set `--bg: #111` and `--fg: #eee` in a theme class, then read them with `var(--bg, white)` in styled components.'
 last_verified_with: "Linaria 8.4.0, WyW-in-JS 2.7.2."
 created_at: 2026-12-03
 updated: 2026-12-03
@@ -23,11 +23,13 @@ links:
 ### Set variables on a class
 <!-- {: .-snippet} -->
 
-```js
+```jsx
 const dark = css`
   --bg: #111;
   --fg: #eee;
 `
+
+<div className={dark}>...</div>
 ```
 <!-- {: data-highlight="--bg"} -->
 

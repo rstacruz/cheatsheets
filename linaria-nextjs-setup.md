@@ -20,14 +20,22 @@ links:
 ## Next.js setup
 <!-- {: .-snippets} -->
 
-### Install the adapter
+### Install the packages
 <!-- {: .-snippet} -->
+
+#### Runtime
+
+```bash
+pnpm add @linaria/core @linaria/react
+```
+
+#### Adapter
 
 ```bash
 pnpm add -D @wyw-in-js/nextjs
 ```
 
-**Adds the Next.js integration.** It registers the WyW loader for webpack and Turbopack builds. See [Next.js setup](https://wyw-in-js.dev/bundlers/nextjs).
+**Adds the runtime and adapter.** The adapter registers the WyW loader for webpack and Turbopack builds. See [Next.js setup](https://wyw-in-js.dev/bundlers/nextjs).
 
 ### Wrap the config
 <!-- {: .-snippet} -->
@@ -64,3 +72,14 @@ export default function Page() {
 <!-- {: data-highlight="styled.div"} -->
 
 **Styles server components.** The class is extracted during the build, so the page ships no style runtime. See [Linaria with Next.js](https://github.com/callstack/linaria#setup).
+
+### Ignore generated CSS
+<!-- {: .-snippet} -->
+
+#### .gitignore
+
+```text
+**/*.wyw-in-js.module.css
+```
+
+**Ignores generated CSS.** The adapter writes the extracted CSS next to each source module. See [Next.js setup](https://wyw-in-js.dev/bundlers/nextjs).

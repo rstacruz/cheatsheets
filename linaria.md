@@ -88,28 +88,26 @@ export default withWyw({
 ```
 <!-- {: data-highlight="withWyw("} -->
 
-The adapter registers the loader for both webpack and Turbopack builds. WyW packages require Node 22 or newer.
+The adapter registers the loader for both webpack and Turbopack builds. Install `@wyw-in-js/nextjs` first; Linaria 8 requires Node 22.12 or newer. It writes `*.wyw-in-js.module.css` beside each module, so add those to `.gitignore`.
 
 See: [Next.js setup](https://wyw-in-js.dev/bundlers/nextjs)
 
-### TypeScript and JSX
+### TypeScript props
 
-```js
-wyw({
-  include: ['**/*.{ts,tsx}'],
-  babelOptions: {
-    presets: [
-      '@babel/preset-typescript',
-      '@babel/preset-react',
-    ],
-  },
-})
+```tsx
+type Props = { color: string }
+
+const Badge = styled.span<Props>`
+  color: ${(p) => p.color};
+`
+
+<Badge color="tomato">New</Badge>
 ```
-<!-- {: data-highlight="babelOptions"} -->
+<!-- {: data-highlight="styled.span<Props>"} -->
 
-Linaria parses your files with Babel during extraction, so pass the presets that handle TSX.
+TSX works with the default transform; add a type parameter to type props used in interpolations.
 
-See: [TypeScript setup](https://github.com/callstack/linaria/blob/master/docs/TYPESCRIPT.md)
+See: [TypeScript API](https://github.com/callstack/linaria/blob/master/docs/TYPESCRIPT.md)
 
 ### Write a class
 
@@ -150,6 +148,7 @@ const Title = styled.h1`
 See: [styled tag](https://github.com/callstack/linaria/blob/master/docs/API.md#styled)
 
 ## Styles
+<!-- {: .-three-column} -->
 
 ### Nest selectors
 
@@ -406,7 +405,7 @@ const Header = styled.h1`
   }
 `
 ```
-<!-- {: data-highlight=".theme-dark &"} -->
+<!-- {: data-highlight=".theme-dark &; .theme-light &"} -->
 
 Nesting the theme class before `&` works in browsers without custom property support.
 
@@ -457,11 +456,16 @@ const blue = css`background: blue;`
 See: [Atomic CSS](https://github.com/callstack/linaria/blob/master/docs/ATOMIC_CSS.md)
 
 ## Configuration
+<!-- {: .-three-column} -->
 
 ### Display names
 
+#### wyw-in-js.config.mjs
+
 ```js
-wyw({ displayName: true })
+export default {
+  displayName: true,
+}
 ```
 <!-- {: data-highlight="displayName"} -->
 
@@ -477,8 +481,12 @@ See: [displayName](https://github.com/callstack/linaria/blob/master/docs/CONFIGU
 
 ### Class name slugs
 
+#### wyw-in-js.config.mjs
+
 ```js
-wyw({ classNameSlug: '[title]' })
+export default {
+  classNameSlug: '[title]',
+}
 ```
 <!-- {: data-highlight="classNameSlug"} -->
 
@@ -494,10 +502,10 @@ See: [classNameSlug](https://github.com/callstack/linaria/blob/master/docs/CONFI
 
 ### Evaluation strategy
 
-#### wyw-in-js.config.js
+#### wyw-in-js.config.mjs
 
 ```js
-module.exports = {
+export default {
   eval: { strategy: 'execute' },
 }
 ```
@@ -534,7 +542,7 @@ app.get('/', (req, res) => {
 ```
 <!-- {: data-highlight="critical"} -->
 
-Inline the critical half, then load the remaining stylesheet after the markup.
+Inlines the critical half. Serve the `other` string as a separate stylesheet after the markup.
 
 See: [Critical CSS](https://github.com/callstack/linaria/blob/master/docs/CRITICAL_CSS.md)
 

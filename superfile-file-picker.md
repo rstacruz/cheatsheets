@@ -38,8 +38,8 @@ cat "$tmp"
 ```text
 v        # selection mode
 enter    # mark or unmark
-e        # write the marked paths
+e        # marked paths or cursor item
 ```
 <!-- {: data-highlight="e"} -->
 
-**Writes one path per line.** Paths keep panel order and have no trailing newline; `E` writes the current folder instead. See [File picker](https://superfile.dev/guides/shell-integration/#file-picker).
+**Writes one path per line.** Paths keep panel order and have no trailing newline; without a selection, `e` writes the cursor item, including folders. `E` writes the current folder. See [File picker](https://superfile.dev/guides/shell-integration/#file-picker).

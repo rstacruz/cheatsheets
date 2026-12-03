@@ -42,13 +42,3 @@ cp ~/.config/superfile/theme/gruvbox.toml \
 <!-- {: data-highlight="mine.toml"} -->
 
 **Starts from a built-in theme.** Edit the copy, then set `theme = "mine"` in `config.toml`; built-in files are overwritten on update. See [Custom theme](https://superfile.dev/configure/custom-theme/).
-
-### List installed themes
-<!-- {: .-snippet} -->
-
-```bash
-ls ~/.config/superfile/theme
-```
-<!-- {: data-highlight="~/.config/superfile/theme"} -->
-
-**Shows every available theme.** Each `.toml` file name is a value for `theme` in `config.toml`. See [Theme list](https://superfile.dev/list/theme-list/).

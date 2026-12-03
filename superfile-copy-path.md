@@ -37,12 +37,14 @@ c        # current folder
 #### Wayland
 
 ```bash
+# Arch Linux
 sudo pacman -S wl-clipboard
 ```
 
 #### X11
 
 ```bash
+# Arch Linux
 sudo pacman -S xclip
 ```
 

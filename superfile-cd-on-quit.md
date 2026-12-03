@@ -30,17 +30,21 @@ cd_on_quit = true
 ```
 <!-- {: data-highlight="cd_on_quit"} -->
 
-**Writes the last folder.** The shell function in the next card reads that file. See [cd on quit](https://superfile.dev/guides/shell-integration/#cd-on-quit).
+**Enables cd on quit.** On exit, superfile writes a `cd` command to the lastdir file; the shell function in the next card sources it. See [cd on quit](https://superfile.dev/guides/shell-integration/#cd-on-quit).
 
 ### Add the bash function
 <!-- {: .-snippet} -->
 
 ```sh
 spf() {
-  SPF_LAST_DIR="$(
+  if SPF_LAST_DIR="$(
     command spf path-list --lastdir-file
   )"
-  export SPF_LAST_DIR
+  then
+    export SPF_LAST_DIR
+  else
+    SPF_LAST_DIR=''
+  fi
   command spf "$@"
   [ ! -f "$SPF_LAST_DIR" ] || {
     . "$SPF_LAST_DIR"

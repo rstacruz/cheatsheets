@@ -38,4 +38,4 @@ ctrl+e   # extract under the cursor
 ```
 <!-- {: data-highlight="ctrl+e"} -->
 
-**Creates a folder.** `photos.tar.gz` extracts into `photos/`; `.xz` and `.zst` are not supported. See [Compress and extract](https://superfile.dev/guides/file-operations/#compress-and-extract).
+**Creates a folder.** `photos.tar.gz` extracts into `photos/`; `.tar.bz2`, `.tgz`, `.xz`, and `.zst` are not supported. See [Compress and extract](https://superfile.dev/guides/file-operations/#compress-and-extract).

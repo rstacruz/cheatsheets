@@ -33,7 +33,7 @@ delete_items = ['d', '']
 ```
 <!-- {: data-highlight="copy_items; cut_items; paste_items; delete_items"} -->
 
-**Adds Vim-style file keys.** Each action takes a list of keys, and the first entry cannot be empty. The docs include the full vim preset. See [Custom hotkeys](https://superfile.dev/configure/custom-hotkeys/).
+**Adds Vim-style file keys.** Each action takes a list of keys; the first entry cannot be empty, and `''` is only a placeholder. The docs include the full vim preset. See [Custom hotkeys](https://superfile.dev/configure/custom-hotkeys/).
 
 ### Use key names
 <!-- {: .-snippet} -->

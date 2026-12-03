@@ -78,4 +78,4 @@ theme = "gruvbox"
 dark = "catppuccin-mocha"
 ```
 
-**Both use TOML differently.** superfile has `config.toml` and `hotkeys.toml`; Yazi uses `yazi.toml`, `keymap.toml`, `theme.toml`, and `init.lua`. See [superfile config](https://superfile.dev/configure/superfile-config/) and [Yazi configuration](https://yazi-rs.github.io/docs/configuration/overview).
+**Store themes differently.** superfile sets `theme` in `config.toml`; Yazi sets a `[flavor]` in `theme.toml`. superfile also has `hotkeys.toml`; Yazi splits config across `yazi.toml`, `keymap.toml`, and `theme.toml`, plus `init.lua` for Lua. See [superfile config](https://superfile.dev/configure/superfile-config/) and [Yazi configuration](https://yazi-rs.github.io/docs/configuration/overview).

@@ -63,7 +63,7 @@ brew install superfile
 nix profile install github:yorukot/superfile#superfile
 ```
 
-A Nerd Font is recommended; set `nerdfont = false` if the interface looks broken. The script installs to `/usr/local/bin`, or to `~/.local/bin` without sudo.
+A Nerd Font is recommended; set `nerdfont = false` if the interface looks broken. The script installs to `/usr/local/bin`, or to `~/.local/bin` when it cannot use sudo.
 
 See: [Installation](https://superfile.dev/getting-started/installation/)
 
@@ -248,7 +248,7 @@ See: [Zoxide](https://superfile.dev/guides/navigation/#zoxide)
 | `A` | Select all |
 <!-- {: .-shortcuts} -->
 
-Selection mode works like Vim's visual mode. Copy, cut, delete, compress, and copy path use the selection; rename and going to the parent stay in browser mode.
+Selection mode works like Vim's visual mode. Copy, cut, delete, compress, and copy path use the selection; rename and parent-directory keys only work in normal mode (the footer says Browser).
 
 See: [File operations](https://superfile.dev/guides/file-operations/)
 
@@ -259,11 +259,11 @@ See: [File operations](https://superfile.dev/guides/file-operations/)
 | `ctrl+c` | Copy |
 | `ctrl+x` | Cut |
 | `ctrl+v` / `ctrl+w` | Paste |
-| `ctrl+p` | Copy selected paths |
+| `ctrl+p` | Copy cursor or selected paths |
 | `c` | Copy current folder path |
 <!-- {: .-shortcuts} -->
 
-A copied item stays on the clipboard after pasting; a cut clears it. A name clash on paste makes `name(1).ext` for copied items, while a cut replaces a file or merges a folder. `ctrl+p` needs `wl-copy`, `xclip`, or `xsel` on Linux.
+A copy stays on the clipboard after pasting; a cut clears it. A clash on paste makes `name(1).ext` for copies, while a cut replaces a file or merges a folder. `ctrl+p` needs `wl-copy`, `xclip`, or `xsel` on Linux.
 
 See: [Copy, cut, and paste](https://superfile.dev/guides/file-operations/#copy-cut-and-paste)
 
@@ -328,7 +328,7 @@ See: [Open files](https://superfile.dev/guides/file-operations/#open-files)
 | `ffmpeg` | **Video** |
 <!-- {: .-headers} -->
 
-`f` toggles the panel. Images use the Kitty protocol in kitty, Ghostty, WezTerm, iTerm2, Konsole, and Warp; elsewhere they draw as half blocks and need a full hex `file_panel_bg`. SVG and ICO are not supported.
+`f` toggles the panel. Images use the Kitty protocol in kitty, Ghostty, WezTerm, iTerm2, Konsole, and Warp. Elsewhere they render as half blocks and need `file_panel_bg` set to a full `#RRGGBB` color. SVG and ICO are not supported.
 
 See: [File preview](https://superfile.dev/getting-started/image-preview/)
 
@@ -342,7 +342,7 @@ See: [File preview](https://superfile.dev/getting-started/image-preview/)
 | `Attributes` | `lsattr`, `chflags`, or RHSAD |
 | `MD5Checksum` | With `enable_md5_checksum` |
 
-Press `m` to focus the panel; a folder size shows `(focus)` until then. `metadata = true` adds exiftool fields, and `enable_md5_checksum = true` reads each file to hash it. Restart after changing either.
+Press `m` to focus the panel. A folder's size shows `(focus)` until then; focusing sums every file and can be slow. `metadata = true` adds exiftool fields, and `enable_md5_checksum = true` hashes each file. Restart after changing either.
 
 See: [Metadata](https://superfile.dev/guides/metadata/)
 
@@ -394,14 +394,14 @@ See: [superfile config](https://superfile.dev/configure/superfile-config/)
 #### ~/.config/superfile/hotkeys.toml
 
 ```toml
-copy_items = ['y', '']
-cut_items = ['x', '']
-paste_items = ['p', '']
-delete_items = ['d', '']
+copy_items = ['ctrl+c', '']
+cut_items = ['ctrl+x', '']
+paste_items = ['ctrl+v', 'ctrl+w']
+delete_items = ['ctrl+d', 'delete']
 ```
 <!-- {: data-highlight="copy_items; cut_items; paste_items; delete_items"} -->
 
-Each action takes a list of keys; write printable characters as-is and other keys by name (`enter`, `esc`, `pgup`, `f1`), with modifiers ordered `ctrl`, `alt`, `shift`. A vim-like preset is in the docs.
+Each action takes a list of keys; write printable characters as-is and other keys by name (`enter`, `esc`, `pgup`, `f1`), with modifiers ordered `ctrl`, `alt`, `shift`. The docs include a vim-like preset.
 
 See: [Custom hotkeys](https://superfile.dev/configure/custom-hotkeys/)
 

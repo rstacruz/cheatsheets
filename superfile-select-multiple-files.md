@@ -1,7 +1,7 @@
 ---
 title: How to select multiple files in superfile
 link_title: Select multiple files
-subtitle: Bulk operations in select mode
+subtitle: Bulk operations in selection mode
 logo: { src: /assets/logos/superfile.svg }
 category: Terminal
 layout: snippet
@@ -31,7 +31,7 @@ A        # mark everything
 ```
 <!-- {: data-highlight="v"} -->
 
-**Switches to select mode.** The footer shows the current mode; `J` and `K` mark items while moving. See [File operations](https://superfile.dev/guides/file-operations/).
+**Switches to selection mode.** The footer shows the current mode; `J` and `K` mark items while moving. See [File operations](https://superfile.dev/guides/file-operations/).
 
 ### Act on the selection
 <!-- {: .-snippet} -->
@@ -43,4 +43,4 @@ ctrl+a   # compress to zip
 ```
 <!-- {: data-highlight="ctrl+c; ctrl+d; ctrl+a"} -->
 
-**Acts on every marked item.** Rename and parent-directory keys only work in browser mode. See [File operations](https://superfile.dev/guides/file-operations/).
+**Acts on every marked item.** Rename and parent-directory keys only work in normal mode (Browser in the footer). See [File operations](https://superfile.dev/guides/file-operations/).

@@ -35,8 +35,8 @@ ssh-keygen -F github.com
 
 ```sh
 ssh-keygen -F github.com \
-  -f ~/.ssh/known_hosts
+  -f ~/.ssh/known_hosts.alt
 ```
-<!-- {: data-highlight="-f ~/.ssh/known_hosts"} -->
+<!-- {: data-highlight="-f ~/.ssh/known_hosts.alt"} -->
 
 **Uses a chosen file.** `-f` overrides the default `~/.ssh/known_hosts`. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).

@@ -61,7 +61,7 @@ ssh-keygen -t ed25519-sk
 ```
 <!-- {: data-highlight="-t ed25519; -t rsa; -t ecdsa; -t ed25519-sk"} -->
 
-Ed25519 is the usual default. RSA needs a size, and `-sk` keys live on a security key.
+Ed25519 is the usual default. RSA defaults to 3072 bits; add `-b 4096` for a larger key. `-sk` keys live on a security key.
 
 See: [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1)
 

@@ -28,7 +28,7 @@ ssh-keygen -t rsa -b 4096
 ```
 <!-- {: data-highlight="-t rsa -b 4096"} -->
 
-**Creates an RSA key pair.** RSA needs an explicit size; 4096 bits is the common choice. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).
+**Creates an RSA key pair.** RSA defaults to 3072 bits; `-b 4096` selects the larger size. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).
 
 ### Add a comment
 <!-- {: .-snippet} -->

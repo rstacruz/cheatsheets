@@ -71,7 +71,7 @@ export default function Page() {
 ```
 <!-- {: data-highlight="styled.div"} -->
 
-**Styles server components.** The class is extracted during the build, so the page ships no style runtime. See [Linaria with Next.js](https://github.com/callstack/linaria#setup).
+**Styles server components.** The class is extracted during the build, so the page ships no style runtime. See [Next.js setup](https://wyw-in-js.dev/bundlers/nextjs).
 
 ### Ignore generated CSS
 <!-- {: .-snippet} -->

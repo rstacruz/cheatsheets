@@ -35,7 +35,7 @@ pnpm add @linaria/core @linaria/react
 pnpm add -D @wyw-in-js/vite
 ```
 
-**Installs the runtime and plugin.** `@linaria/core` supplies `css`; add `@linaria/react` only when you use `styled`. See [Installation](https://github.com/callstack/linaria#installation).
+**Installs the runtime and plugin.** `@linaria/core` supplies `css`; `@linaria/react` adds `styled`. See [Installation](https://github.com/callstack/linaria#installation).
 
 ### Add the plugin
 <!-- {: .-snippet} -->

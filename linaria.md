@@ -371,7 +371,7 @@ cx(bold, isActive && red)
 ```
 <!-- {: data-highlight="cx(bold"} -->
 
-`cx` joins truthy class names and drops `false`, `null`, and `undefined`. It also dedupes atomic classes.
+`cx` joins truthy class names and drops `false`, `null`, and `undefined`.
 
 See: [cx](https://github.com/callstack/linaria/blob/master/docs/API.md)
 
@@ -532,7 +532,7 @@ const { critical, other } = collect(html, css)
 ```
 <!-- {: data-highlight="collect(html"} -->
 
-Install `@linaria/server` first. `collect` returns the rules the rendered HTML uses and the rest, so the first paint loads less CSS.
+Install `@linaria/server` first. `collect` returns the rules the rendered HTML uses and the rest, so the first paint loads less CSS. Pass the built stylesheet text as `css`.
 
 See: [Critical CSS](https://github.com/callstack/linaria/blob/master/docs/CRITICAL_CSS.md)
 
@@ -548,7 +548,7 @@ app.get('/', (req, res) => {
 ```
 <!-- {: data-highlight="critical"} -->
 
-Inlines the critical rules; serve the remaining CSS from a separate stylesheet.
+Inlines the critical rules; serve the remaining CSS from a separate stylesheet. `css` is the stylesheet text and `html` is the rendered page.
 
 See: [Critical CSS](https://github.com/callstack/linaria/blob/master/docs/CRITICAL_CSS.md)
 

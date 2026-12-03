@@ -20,23 +20,6 @@ links:
 ## Vite setup
 <!-- {: .-snippets} -->
 
-### Add the plugin
-<!-- {: .-snippet} -->
-
-#### vite.config.js
-
-```js
-import { defineConfig } from 'vite'
-import wyw from '@wyw-in-js/vite'
-
-export default defineConfig({
-  plugins: [wyw()],
-})
-```
-<!-- {: data-highlight="wyw()"} -->
-
-**Registers the transform.** The plugin extracts the CSS at build time and lets Vite emit it as a stylesheet. See [Vite setup](https://wyw-in-js.dev/bundlers/vite).
-
 ### Install the packages
 <!-- {: .-snippet} -->
 
@@ -54,16 +37,25 @@ pnpm add -D @wyw-in-js/vite
 
 **Installs the runtime and plugin.** `@linaria/core` supplies `css`; add `@linaria/react` only when you use `styled`. See [Installation](https://github.com/callstack/linaria#installation).
 
-### Include TypeScript files
+### Add the plugin
 <!-- {: .-snippet} -->
 
+#### vite.config.js
+
 ```js
+import { defineConfig } from 'vite'
+import wyw from '@wyw-in-js/vite'
+
+export default defineConfig({
+  plugins: [wyw()],
 wyw({
   include: ['**/*.{ts,tsx}'],
 })
 ```
+<!-- {: data-highlight="wyw()"} -->
 <!-- {: data-highlight="include"} -->
 
+**Registers the transform.** The plugin extracts the CSS at build time and lets Vite emit it as a stylesheet. See [Vite setup](https://wyw-in-js.dev/bundlers/vite).
 **Narrows the file filter.** WyW 2 parses TSX with Oxc, and the defaults already cover it; set `include` only when you replace the default filter. See [Vite setup](https://wyw-in-js.dev/bundlers/vite).
 
 ### Check the output

@@ -4,8 +4,8 @@ subtitle: Zero-runtime CSS in JS
 logo: { set: icon-park-outline, name: paint }
 category: CSS
 created_at: 2026-12-03
-updated: 2026-12-03
-last_verified_at: 2026-12-03
+updated: 2026-12-04
+last_verified_at: 2026-12-04
 last_verified_with: "Linaria 8.4.0, WyW-in-JS 2.7.2."
 tier: t2
 fragments:

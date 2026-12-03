@@ -9,7 +9,7 @@ parent: /linaria
 description: 'Add `wyw()` from `@wyw-in-js/vite` to the Vite `plugins` array so Linaria extracts CSS during the build.'
 last_verified_with: "Linaria 8.4.0, WyW-in-JS 2.7.2, Vite 7.3.8."
 created_at: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 links:
   - title: Vite setup
     url: https://wyw-in-js.dev/bundlers/vite

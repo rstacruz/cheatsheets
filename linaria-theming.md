@@ -9,7 +9,7 @@ parent: /linaria
 description: 'Set `--bg: #111` and `--fg: #eee` in a theme class, then read them with `var(--bg, white)` in styled components.'
 last_verified_with: "Linaria 8.4.0, WyW-in-JS 2.7.2."
 created_at: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 links:
   - title: Theming
     url: https://github.com/callstack/linaria/blob/master/docs/THEMING.md

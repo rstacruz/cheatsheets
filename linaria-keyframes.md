@@ -9,7 +9,7 @@ parent: /linaria
 description: 'Declare `@keyframes spin` inside the styled tag; Linaria renames the animation per class so it cannot clash.'
 last_verified_with: "Linaria 8.4.0, WyW-in-JS 2.7.2."
 created_at: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 links:
   - title: Keyframes
     url: https://github.com/callstack/linaria/blob/master/docs/BASICS.md

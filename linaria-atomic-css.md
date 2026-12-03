@@ -9,7 +9,7 @@ parent: /linaria
 description: 'Import `css` from `@linaria/atomic` to emit one class per declaration, then combine them with `cx()`.'
 last_verified_with: "Linaria 8.4.0, WyW-in-JS 2.7.2."
 created_at: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 links:
   - title: Atomic CSS
     url: https://github.com/callstack/linaria/blob/master/docs/ATOMIC_CSS.md

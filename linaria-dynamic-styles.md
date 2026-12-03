@@ -9,7 +9,7 @@ parent: /linaria
 description: 'Pass a changing value through `var(--box-size)` and a `style` prop, or read props in `styled`; the `css` tag cannot read props itself.'
 last_verified_with: "Linaria 8.4.0, WyW-in-JS 2.7.2, React 19.3.1."
 created_at: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 links:
   - title: Dynamic styles
     url: https://github.com/callstack/linaria/blob/master/docs/DYNAMIC_STYLES.md

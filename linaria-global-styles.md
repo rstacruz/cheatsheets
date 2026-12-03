@@ -9,7 +9,7 @@ parent: /linaria
 description: 'Wrap the rules in `:global()` inside a `css` tag, then import the module once; the rules ship unscoped.'
 last_verified_with: "Linaria 8.4.0, WyW-in-JS 2.7.2."
 created_at: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 links:
   - title: Global styles
     url: https://github.com/callstack/linaria/blob/master/docs/BASICS.md

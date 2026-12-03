@@ -9,7 +9,7 @@ parent: /linaria
 description: 'Give the component a `className` prop (and `style` for dynamic values) before wrapping it with `styled(Card)`.'
 last_verified_with: "Linaria 8.4.0, WyW-in-JS 2.7.2, React 19.3.1."
 created_at: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 links:
   - title: Styling custom components
     url: https://github.com/callstack/linaria/blob/master/docs/BASICS.md

@@ -6,7 +6,7 @@ description: 'Run `bunx cowsay "Hello world!"` to fetch a package into Bun''s ca
 layout: snippet
 parent: /bun
 category: Node.js
-logo: { src: /assets/logos/bun.svg }
+logo: { src: /assets/logos/bun-v2.svg }
 created_at: 2026-12-03
 updated: 2026-12-03
 last_verified_at: 2026-12-03

@@ -30,7 +30,7 @@ bash <skill-dir>/scripts/sdd-workspace PLAN_FILE
 ```
 <!-- {: data-highlight="sdd-workspace"} -->
 
-**Names one directory per plan.** `<skill-dir>` is the installed skill directory; run from the project working tree. The workspace holds the ledger, briefs, reports, and review packages. See [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0.2/skills/subagent-driven-development/SKILL.md).
+**Names one directory per plan.** `<skill-dir>` is the installed skill directory; run from the project root. The workspace holds the ledger, briefs, reports, and review packages. See [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0.2/skills/subagent-driven-development/SKILL.md).
 
 ### Read the ledger
 <!-- {: .-snippet} -->

@@ -1,7 +1,7 @@
 ---
 title: How to execute a Superpowers plan inline
-link_title: Superpowers executing plans
-subtitle: Execute a plan inline
+link_title: Execute a Superpowers plan
+subtitle: Log each completed task
 logo: { set: icon-park-outline, name: power }
 category: Agents
 layout: snippet
@@ -29,7 +29,7 @@ bash <skill-dir>/scripts/task-start PLAN 1
 ```
 <!-- {: data-highlight="task-start"} -->
 
-**Prints the brief and BASE.** `<skill-dir>` is the installed skill directory; run from the project working tree. Read the brief for every task. See [executing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/executing-plans/SKILL.md).
+**Prints the brief and BASE.** `<skill-dir>` is the installed skill directory; run from the project root. Read the brief for every task. See [executing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/executing-plans/SKILL.md).
 
 ### Complete the task
 <!-- {: .-snippet} -->

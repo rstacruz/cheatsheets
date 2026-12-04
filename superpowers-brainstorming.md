@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: power }
 category: Agents
 layout: snippet
 parent: /superpowers
-description: "Run `superpowers:brainstorming` before building; a project writes `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` for approval before planning."
+description: "Run `/superpowers:brainstorming` before building; a project writes `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` for approval before planning."
 last_verified_with: "obra/superpowers 7.0.2."
 created_at: 2026-12-05
 updated: 2026-12-05

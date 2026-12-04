@@ -240,7 +240,7 @@ HEAD_SHA=$(git rev-parse HEAD)
 ```
 <!-- {: data-highlight="BASE_SHA; HEAD_SHA"} -->
 
-The reviewer brief fills `{DESCRIPTION}`, `{PLAN_OR_REQUIREMENTS}`, `{BASE_SHA}`, and `{HEAD_SHA}`. Critical and Important issues block progress; Minor ones wait.
+Fill `{DESCRIPTION}`, `{PLAN_OR_REQUIREMENTS}`, `{BASE_SHA}`, and `{HEAD_SHA}` in the reviewer brief. Critical and Important issues block progress; Minor ones wait.
 
 See: [requesting-code-review](https://github.com/obra/superpowers/blob/v7.0.2/skills/requesting-code-review/SKILL.md), [Code review snippet](./superpowers-code-review)
 
@@ -266,7 +266,7 @@ bash <skill-dir>/scripts/sdd-workspace PLAN_FILE
 ```
 <!-- {: data-highlight="sdd-workspace"} -->
 
-Run by absolute path from the project working tree. `<skill-dir>` is the installed skill directory; each plan owns one git-ignored ledger.
+Run by absolute path from the project root. `<skill-dir>` is the installed skill directory; each plan owns one git-ignored workspace.
 
 See: [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0.2/skills/subagent-driven-development/SKILL.md), [SDD workspace](./superpowers-sdd-workspace)
 
@@ -285,7 +285,7 @@ bash <skill-dir>/scripts/task-done PLAN_FILE 1 BASE \
 ```
 <!-- {: data-highlight="task-done"} -->
 
-Use the `executing-plans` skill directory and run from the project working tree. `task-done` writes the ledger only when the test command passes; deviations get a `Ruling:` line.
+Use the `executing-plans` skill directory and run from the project root. `task-done` writes the ledger only when the test command passes; deviations get a `Ruling:` line.
 
 See: [executing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/executing-plans/SKILL.md), [Executing plans](./superpowers-executing-plans)
 
@@ -312,7 +312,7 @@ See: [Visual companion](https://github.com/obra/superpowers/blob/v7.0.2/skills/b
 # detached HEAD: options 2 and 3 only
 ```
 
-Discard is not on the menu: it happens only when asked for in so many words, then needs a typed `discard`.
+Discard is not on the menu: it happens only when you ask for it explicitly, and then you must type `discard`.
 
 See: [finishing-a-development-branch](https://github.com/obra/superpowers/blob/v7.0.2/skills/finishing-a-development-branch/SKILL.md)
 

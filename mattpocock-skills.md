@@ -2,7 +2,7 @@
 title: Matt Pocock skills
 subtitle: Spec-to-PR agent workflow
 logo: { set: icon-park-outline, name: toolkit }
-category: Agents
+category: Agent skills
 tier: t2
 created_at: 2026-11-22
 updated: 2026-11-23

@@ -2,7 +2,7 @@
 title: Grill me
 subtitle: Relentless design interview
 logo: { set: icon-park-outline, name: people-speak }
-category: Agents
+category: Agent skills
 tier: t2
 created_at: 2026-11-22
 updated: 2026-11-22

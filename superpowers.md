@@ -2,7 +2,7 @@
 title: Superpowers skills
 subtitle: Agentic development methodology
 logo: { set: icon-park-outline, name: power }
-category: Agents
+category: Agent skills
 tier: t2
 created_at: 2026-12-05
 updated: 2026-12-05

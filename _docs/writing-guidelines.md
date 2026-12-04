@@ -140,6 +140,10 @@ Renames the checked-out branch; see the [git-branch manual](https://git-scm.com/
 
 Snippet pages are left out of the normal homepage category, featured, and recent lists. They appear in a weekly rotating **Snippets** section on the homepage; `/snippets` lists all of them grouped by category.
 
+## Skill pack sheets
+
+A sheet about an agent skill pack teaches the workflows the reader runs, not the pack's packaging. See [Skill pack sheets](skill-packs.md).
+
 ## Content organisation
 
 - **Progressive complexity:** Start with basics, move to advanced

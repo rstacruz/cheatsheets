@@ -31,7 +31,7 @@ class User(TypedDict):
 
 u: User = {"name": "Ada", "age": 36}
 ```
-<!-- {: data-highlight="TypedDict"} -->
+<!-- {: data-highlight="(TypedDict)"} -->
 
 **Checks key names.** Missing or extra keys are errors at check time. See [TypedDict](https://docs.python.org/3/library/typing.html#typing.TypedDict).
 

@@ -449,7 +449,7 @@ print(get_args(dict[str, int]))
 print(get_args(int | None))
 # (<class 'int'>, <class 'NoneType'>)
 ```
-<!-- {: data-highlight="get_type_hints; get_origin; get_args"} -->
+<!-- {: data-highlight="get_type_hints(; get_origin(; get_args("} -->
 
 See: [get_type_hints](https://docs.python.org/3/library/typing.html#typing.get_type_hints)
 

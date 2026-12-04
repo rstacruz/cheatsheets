@@ -33,7 +33,7 @@ def first(xs: list[T]) -> T:
 n = first([1, 2])
 s = first(["a"])
 ```
-<!-- {: data-highlight="TypeVar"} -->
+<!-- {: data-highlight="TypeVar("} -->
 
 **Returns the input type.** `n` is `int` and `s` is `str`. See [TypeVar](https://docs.python.org/3/library/typing.html#typing.TypeVar).
 

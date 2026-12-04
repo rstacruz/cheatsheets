@@ -31,7 +31,7 @@ class Named(Protocol):
 def show(x: Named) -> str:
     return x.name
 ```
-<!-- {: data-highlight="Protocol"} -->
+<!-- {: data-highlight="(Protocol)"} -->
 
 **Requires the members.** Any class with `name` can be passed to `show`. See [Protocol](https://docs.python.org/3/library/typing.html#typing.Protocol).
 
@@ -51,6 +51,6 @@ class User:
 def check(value: object) -> bool:
     return isinstance(value, Named)
 ```
-<!-- {: data-highlight="runtime_checkable"} -->
+<!-- {: data-highlight="@runtime_checkable"} -->
 
 **Checks attributes only.** `isinstance` sees `name`, not its annotation. See [runtime_checkable](https://docs.python.org/3/library/typing.html#typing.runtime_checkable).

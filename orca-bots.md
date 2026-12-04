@@ -125,8 +125,6 @@ See: [Scheduled automations](https://orca.dev/docs/cli/automations#bot-automatio
 
 ### Start on an event
 
-#### Event trigger
-
 ```bash
 orca automations create --bot scout \
   --name "CI failures" \
@@ -135,15 +133,7 @@ orca automations create --bot scout \
 ```
 <!-- {: data-highlight="--on \"github.ci_failed"} -->
 
-#### One-off wait
-
-```bash
-orca automations watch-pr acme/web#482 --bot scout \
-  --for 2h --prompt "Fix failures, then say when it is ready"
-```
-<!-- {: data-highlight="watch-pr"} -->
-
-`--on` replaces `--trigger` and repeats for more events; schedules need a second automation. `watch-pr` fires once on the next CI, conflict or review, then deletes itself. Events silent? Sign in and add the connector.
+`--on` replaces `--trigger` and repeats for more events; schedules need a second automation. See [Orca bot triggers](./orca-bot-triggers) for every event and filter, or [watch a PR](./orca-bot-watch-pr) for a one-off wait.
 
 See: [Bot automations and events](https://orca.dev/docs/cli/automations#bot-automations-and-events)
 

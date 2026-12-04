@@ -14,16 +14,16 @@ last_verified_at: 2026-12-05
 fragments:
   - "Antigravity"
   - "Claude Code"
-  - "agy CLI"
-  - "IDE panels"
-  - "Gemini 4"
-  - "Claude 5.5"
+  - "no editor"
+  - "terminal"
+  - "Ctrl+R"
+  - "/artifacts"
+  - "claude --chrome"
+  - "Gemini 4 Neon"
+  - "/model opus"
   - "claude.ai"
-  - "Chrome"
-  - "plans"
-  - "diffs"
-  - "recordings"
   - "Bring over"
+  - "shareable pages"
 links:
   - title: Antigravity cheatsheet
     url: /antigravity

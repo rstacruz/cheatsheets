@@ -17,12 +17,12 @@ fragments:
   - "Chrome 144"
   - "chrome://inspect"
   - "Allow"
-  - "60 s"
+  - "60 seconds"
   - "tab"
   - "Stop"
   - "MFA"
   - "CAPTCHA"
-  - "session"
+  - "resume"
   - "MCP"
 links:
   - title: Antigravity cheatsheet
@@ -70,6 +70,6 @@ agy -i "/browser check the layout"
 ```text
 Browser panel → Stop
 ```
-<!-- {: data-highlight="Browser panel"} -->
+<!-- {: data-highlight="Stop"} -->
 
-**Halts that tab's agent.** The tab returns to manual control; sign-in, MFA, and CAPTCHA pauses resume after you reply in the conversation. See [Browser](https://antigravity.google/docs/browser/).
+**Stops that tab's agent.** The tab returns to manual control. If the agent pauses for sign-in, MFA, or a CAPTCHA, reply in the conversation to continue. See [Browser](https://antigravity.google/docs/browser/).

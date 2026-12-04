@@ -144,7 +144,7 @@ See: [Projects](https://antigravity.google/docs/projects/)
 | `/teamwork <task>` | Long-horizon agent teams |
 | `Alt+S` | Open the live swarm board |
 
-Subagents run in isolated contexts and worktrees; `Alt+J` jumps to one awaiting approval. See: [Swarm](https://antigravity.google/docs/swarm/)
+Subagents run in isolated contexts, optionally in a separate worktree; `Alt+J` jumps to one awaiting approval. See: [Swarm](https://antigravity.google/docs/swarm/)
 
 ### Conversations
 
@@ -174,7 +174,7 @@ See: [Modes](https://antigravity.google/docs/cli/modes/)
 
 ### Review in the CLI
 
-![A review panel opens over the terminal session, showing a plan and a diff with y to approve and n to reject](/assets/illustrations/antigravity-artifact-review.svg "Ctrl+R opens review; y approves and n rejects.")
+![A review panel opens over the terminal session, showing a plan and a diff with y to approve and n to reject](/assets/illustrations/antigravity-artifact-review.svg "Approve the plan before the agent edits files.")
 <!-- {: .-figure } -->
 
 | Key | Action |
@@ -403,6 +403,6 @@ See: [Antigravity overview](https://antigravity.google/docs/overview/)
 App → Bring over my setup
 ```
 
-First launch can import MCP servers, skills, rules, and instructions from other agents. Cursor is now Grok Build; its `agent` CLI keeps working.
+First launch can import MCP servers, skills, rules, and instructions from other agents.
 
 See: [Migration](https://antigravity.google/docs/migration/claude-code)

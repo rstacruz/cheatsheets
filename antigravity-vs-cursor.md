@@ -15,15 +15,15 @@ fragments:
   - "agy"
   - "agent"
   - "Grok Build"
-  - "no IDE"
-  - "VS Code"
+  - "desktop app"
   - "App"
+  - "no editor"
   - "/swarm"
   - "/multitask"
   - "Projects"
+  - "Agents Window"
+  - "SpaceX"
   - "agent -p"
-  - "agy -p"
-  - "Nov 2026"
 links:
   - title: Antigravity cheatsheet
     url: /antigravity

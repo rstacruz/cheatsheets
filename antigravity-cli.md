@@ -16,13 +16,13 @@ fragments:
   - "agy -i"
   - "agy -p"
   - "agy -c"
-  - "--add-dir"
-  - "--mode"
-  - "--model"
-  - "--effort"
-  - "--output-format"
-  - "json"
-  - "stream-json"
+  - "--prompt"
+  - "--conversation"
+  - "explain this"
+  - "failing tests"
+  - "summarize"
+  - "jq -r"
+  - "response"
   - "agy models"
 links:
   - title: Antigravity cheatsheet
@@ -52,7 +52,7 @@ agy -i "explain this repo"
 ```
 <!-- {: data-highlight="-i"} -->
 
-**Starts interactive with a question.** `-i` is short for `--prompt-interactive`. See [CLI commands](https://antigravity.google/docs/cli/reference/).
+**Opens TUI with a prompt.** `-i` is short for `--prompt-interactive`. See [CLI commands](https://antigravity.google/docs/cli/reference/).
 
 ### Run once
 <!-- {: .-snippet} -->
@@ -64,7 +64,7 @@ agy -p "list the failing tests"
 
 **Prints one answer and exits.** `-p` is short for `--print`, also spelled `--prompt`. See [Headless mode](https://antigravity.google/docs/cli/headless/).
 
-### Resume a chat
+### Resume a conversation
 <!-- {: .-snippet} -->
 
 ```bash
@@ -81,7 +81,7 @@ agy -c
 agy -p "summarize README" \
   --output-format json | jq -r '.response'
 ```
-<!-- {: data-highlight="--output-format"} -->
+<!-- {: data-highlight="--output-format json"} -->
 
 **Returns one JSON envelope.** It carries `response`, `usage`, and `conversation_id`. See [Headless mode](https://antigravity.google/docs/cli/headless/).
 

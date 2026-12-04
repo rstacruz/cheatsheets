@@ -84,7 +84,7 @@ agy --project=my-app
 
 **Opens the Agent Manager panel.** `Alt+J` jumps to a subagent awaiting approval. See [Agent Manager](https://antigravity.google/docs/cli/commands/agents).
 
-### List saved chats
+### List saved conversations
 <!-- {: .-snippet} -->
 
 ```bash

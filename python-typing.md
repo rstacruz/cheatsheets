@@ -122,7 +122,7 @@ pyright app.py
 pyright --warnings
 python -m mypy app.py
 ```
-<!-- {: data-highlight="mypy --strict"} -->
+<!-- {: data-highlight="mypy; pyright"} -->
 
 Both tools exit non-zero when they find errors.
 
@@ -144,7 +144,7 @@ u: User = {"name": "Ada", "age": 36}
 v: User = {"name": "Bob", "age": 30, "email": "b@x.io"}
 print(u["name"], v.get("email"))
 ```
-<!-- {: data-highlight="TypedDict; NotRequired"} -->
+<!-- {: data-highlight="User(TypedDict); NotRequired["} -->
 
 Use a dataclass when instances need methods or identity.
 
@@ -165,7 +165,7 @@ class Pair(NamedTuple):
 
 print(point, label, rest, Pair(1, "x").right)
 ```
-<!-- {: data-highlight="NamedTuple"} -->
+<!-- {: data-highlight="(NamedTuple)"} -->
 
 See: [NamedTuple](https://docs.python.org/3/library/typing.html#typing.NamedTuple)
 
@@ -184,7 +184,7 @@ class Config:
 c = Config("demo")
 print(c.name, c.tags, Config.kind)
 ```
-<!-- {: data-highlight="@dataclass; default_factory; ClassVar"} -->
+<!-- {: data-highlight="@dataclass; default_factory; ClassVar["} -->
 
 See: [dataclasses](https://docs.python.org/3/library/dataclasses.html)
 
@@ -208,7 +208,7 @@ class User:
 
 print(show(User()), check(User()))
 ```
-<!-- {: data-highlight="Protocol; runtime_checkable"} -->
+<!-- {: data-highlight="@runtime_checkable; (Protocol)"} -->
 
 Structural typing needs no base class or inheritance.
 
@@ -236,7 +236,7 @@ def same(x: N) -> N:
 
 print(first([1, 2]), keep(2), same(1.5))
 ```
-<!-- {: data-highlight="TypeVar; bound=int"} -->
+<!-- {: data-highlight='TypeVar("T"); bound=int'} -->
 
 A bound accepts subclasses; constraints list the exact choices.
 
@@ -267,7 +267,8 @@ See: [Generic](https://docs.python.org/3/library/typing.html#typing.Generic)
 ### Callbacks and ParamSpec
 
 ```py
-from typing import Callable, ParamSpec, TypeVar
+from collections.abc import Callable
+from typing import ParamSpec, TypeVar
 
 P = ParamSpec("P")
 R = TypeVar("R")
@@ -284,7 +285,7 @@ def call(fn: Callable[[int], str], x: int) -> str:
 
 print(add(1, 2), call(str, 3))
 ```
-<!-- {: data-highlight="Callable; ParamSpec"} -->
+<!-- {: data-highlight='Callable[P, R]; ParamSpec("P")'} -->
 
 Use `Callable[[int], str]` for plain callbacks and `ParamSpec` for decorators.
 
@@ -328,7 +329,7 @@ def go(cmd: Literal["up", "down"]) -> int:
 
 print(ROOT, open_it("x"), go("up"), mode)
 ```
-<!-- {: data-highlight="Literal; Final"} -->
+<!-- {: data-highlight='Literal["r", "w"]; Final['} -->
 
 See: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)
 
@@ -348,7 +349,7 @@ def label(tag: Annotated[str, "title"]) -> str:
 
 print(birthday(36), label("ada"), where)
 ```
-<!-- {: data-highlight="Annotated"} -->
+<!-- {: data-highlight="Annotated[int"} -->
 
 Frameworks read the metadata; checkers ignore it by default.
 
@@ -370,9 +371,12 @@ class Builder:
     def __enter__(self) -> Self:
         return self
 
+    def __exit__(self, *args: object) -> None:
+        pass
+
 print(Builder().add("x").parts)
 ```
-<!-- {: data-highlight="Self"} -->
+<!-- {: data-highlight="-> Self"} -->
 
 `Self` keeps the subclass type in chained calls.
 
@@ -393,15 +397,16 @@ def join(xs: list[object]) -> str:
 
 print(join(["a", "b"]))
 ```
-<!-- {: data-highlight="TypeGuard"} -->
+<!-- {: data-highlight="TypeGuard[list[str]]"} -->
 
 See: [TypeGuard](https://docs.python.org/3/library/typing.html#typing.TypeGuard)
+
 ## Runtime
 
 ### Deferred annotations
 
 ```py
-from __future__ import annotations
+from annotationlib import Format, get_annotations
 
 class Node:
     def next(self) -> Node | None:
@@ -413,12 +418,16 @@ def echo(x: "int") -> int:
     return x
 
 print(Node().next(), ref, echo(1))
+# None None 1
+
+print(get_annotations(Node.next, format=Format.STRING))
+# {'return': 'Node | None'}
 ```
-<!-- {: data-highlight="from __future__ import annotations"} -->
+<!-- {: data-highlight="get_annotations("} -->
 
-The future import stores hints as strings, so forward references work.
+Python 3.14 defers hints without a future import.
 
-See: [Deferred annotations](https://peps.python.org/pep-0563/)
+See: [annotationlib](https://docs.python.org/3/library/annotationlib.html)
 
 ### Inspect hints
 
@@ -451,14 +460,14 @@ def check(x: object) -> bool:
     return isinstance(x, list)
 
 def exact(x: object) -> bool:
-    return type(x) is list[int]
+    return type(x) is list
 
 def generic(x: object) -> bool:
     return isinstance(x, list[int])  # type: ignore[misc]
 
 xs = [1, 2]
 print(check(xs), exact(xs))
-# True False
+# True True
 
 try:
     generic(xs)
@@ -468,7 +477,7 @@ except TypeError as e:
 ```
 <!-- {: data-highlight="isinstance"} -->
 
-`isinstance` cannot check item types; use `type(x) is ...` only for exact checks.
+`isinstance` cannot check item types; `type(x) is list` checks the exact class.
 
 See: [isinstance](https://docs.python.org/3/library/functions.html#isinstance)
 
@@ -499,7 +508,7 @@ See: [cast](https://docs.python.org/3/library/typing.html#typing.cast)
 ```toml
 [tool.mypy]
 strict = true
-files = ["src"]
+files = ["src", "tests"]
 python_version = "3.14"
 warn_unreachable = true
 
@@ -526,7 +535,7 @@ See: [mypy config file](https://mypy.readthedocs.io/en/stable/config_file.html)
 ```
 <!-- {: data-highlight='"typeCheckingMode": "strict"'} -->
 
-`basic` is the default; `strict` enables the full diagnostic set.
+`standard` is the default; `strict` enables the full diagnostic set.
 
 See: [Pyright configuration](https://microsoft.github.io/pyright/#/configuration)
 
@@ -544,7 +553,7 @@ def consume(xs: "Iterable[int]") -> int:
 print(consume([1, 2]))
 # 3
 ```
-<!-- {: data-highlight="TYPE_CHECKING"} -->
+<!-- {: data-highlight="if TYPE_CHECKING:"} -->
 
 The guarded import runs only in the checker, so cycles stay out of runtime.
 

@@ -11,7 +11,7 @@ updated: 2026-12-04
 last_verified_with: "Python 3.14.10, mypy 2.4.1."
 links:
   - title: Callable
-    url: https://docs.python.org/3/library/typing.html#typing.Callable
+    url: https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable
   - title: Python typing cheatsheet
     url: /python-typing
 ---
@@ -32,13 +32,14 @@ print(run(str, 3))
 ```
 <!-- {: data-highlight="Callable[[int], str]"} -->
 
-**Names arguments and result.** `[int]` lists the parameters; `str` is the return type. See [Callable](https://docs.python.org/3/library/typing.html#typing.Callable).
+**Names arguments and result.** `[int]` lists the parameters; `str` is the return type. See [Callable](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable).
 
 ### Decorator signature
 <!-- {: .-snippet} -->
 
 ```py
-from typing import Callable, ParamSpec, TypeVar
+from collections.abc import Callable
+from typing import ParamSpec, TypeVar
 
 P = ParamSpec("P")
 R = TypeVar("R")
@@ -46,6 +47,6 @@ R = TypeVar("R")
 def wrap(fn: Callable[P, R]) -> Callable[P, R]:
     return fn
 ```
-<!-- {: data-highlight="ParamSpec"} -->
+<!-- {: data-highlight='ParamSpec("P")'} -->
 
 **Keeps the wrapped signature.** `ParamSpec` forwards every argument and keyword. See [ParamSpec](https://docs.python.org/3/library/typing.html#typing.ParamSpec).

@@ -66,6 +66,51 @@ print(greet(), count, x)
 
 See: [Function annotations](https://docs.python.org/3/tutorial/controlflow.html#function-annotations)
 
+### Optional and unions
+
+```py
+from typing import Optional
+
+def double(x: int | None) -> int:
+    if x is None:
+        return 0
+    return x * 2
+
+x: int = 1
+maybe: str | None = "hi"
+assert maybe is not None
+
+# legacy
+legacy: Optional[int] = 1
+```
+<!-- {: data-highlight="int | None; Optional[int]"} -->
+
+See: [Optional](https://docs.python.org/3/library/typing.html#typing.Optional)
+
+### Run a checker
+
+```bash
+# mypy
+mypy app.py
+mypy --strict src/
+mypy -p package
+python -m mypy app.py
+```
+<!-- {: data-highlight="mypy"} -->
+
+```bash
+# pyright
+pyright app.py
+pyright --warnings
+```
+<!-- {: data-highlight="pyright"} -->
+
+Both tools exit non-zero when they find errors.
+
+See: [mypy command line](https://mypy.readthedocs.io/en/stable/command_line.html)
+
+## Structures
+
 ### Built-in generics
 
 ```py
@@ -88,47 +133,6 @@ print(first(nums), list(walk(scores)), names, pair, rest)
 <!-- {: data-highlight="list[int]; dict[str, int]; tuple[int, ...]"} -->
 
 See: [Generic aliases](https://peps.python.org/pep-0585/)
-
-### Optional and unions
-
-```py
-from typing import Optional
-
-def double(x: int | None) -> int:
-    if x is None:
-        return 0
-    return x * 2
-
-x: int = 1
-maybe: str | None = "hi"
-legacy: Optional[int] = 1
-assert maybe is not None
-
-print(double(None), double(3), x, maybe.upper(), legacy)
-```
-<!-- {: data-highlight="int | None; Optional[int]"} -->
-
-`Optional[T]` is the older spelling of `T | None`.
-
-See: [Optional](https://docs.python.org/3/library/typing.html#typing.Optional)
-
-### Run a checker
-
-```bash
-mypy app.py
-mypy --strict src/
-mypy -p package
-pyright app.py
-pyright --warnings
-python -m mypy app.py
-```
-<!-- {: data-highlight="mypy; pyright"} -->
-
-Both tools exit non-zero when they find errors.
-
-See: [mypy command line](https://mypy.readthedocs.io/en/stable/command_line.html)
-
-## Structures
 
 ### TypedDict
 

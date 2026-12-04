@@ -9,9 +9,10 @@
     .ill-herdr .ill-accent { fill: var(--primary); stroke: var(--primary); }
     .ill-herdr .ill-focus {
       fill: none;
-      stroke: var(--primary);
-      stroke-width: 1.6;
-      stroke-dasharray: 5 3;
+      stroke: light-dark(#16a34a, #4ade80);
+      stroke-width: 2;
+      stroke-dasharray: 0.5 5;
+      stroke-linecap: round;
       stroke-linejoin: round;
     }
     .ill-herdr text {

@@ -14,6 +14,8 @@ last_verified_with: "Orca 1.4.282."
 links:
   - title: Bot automations and events
     url: https://orca.dev/docs/cli/automations#bot-automations-and-events
+  - title: All bot triggers
+    url: /orca-bot-triggers
 ---
 
 ## GitHub events

@@ -29,6 +29,7 @@ links:
   }
 }
 ```
+<!-- {: data-highlight="ctrl-alt-t" } -->
 
 **Binds the action everywhere.** Add it to `~/.config/herdr-app/keys.json`; sections are `global`, `layout:<name>`, `terminal`, and `mod:<name>`, and the more specific one wins. See [keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#keys-keysjson).
 
@@ -46,6 +47,7 @@ links:
   }
 }
 ```
+<!-- {: data-highlight="direction" } -->
 
 **Uses typed arguments.** A string action fills its first argument after `:`, as `space.select:3` does. See [keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#keys-keysjson).
 
@@ -60,5 +62,6 @@ links:
   }
 }
 ```
+<!-- {: data-highlight="ctrl-alt-c" } -->
 
 **Passes the chord through.** The special action `terminal` passes the key through Herdr instead of running a command. See [keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#keys-keysjson).

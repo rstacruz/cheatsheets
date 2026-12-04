@@ -27,6 +27,7 @@ herdr-app do space.new --name api \
   --folder ~/code/api --argv '["claude"]' \
   --task "Fix the login bug"
 ```
+<!-- {: data-highlight="space.new" } -->
 
 **Creates the space and agent.** The task becomes the agent's first message; add `--focus false` to keep the current space shown. See [commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md).
 
@@ -37,6 +38,7 @@ herdr-app do space.new --name api \
 herdr-app do tab.new --name "fix login" \
   --argv '["claude"]' --task "Look at the bug"
 ```
+<!-- {: data-highlight="tab.new" } -->
 
 **Starts in the selected space.** Without `--folder`, the tab starts in the focused terminal's folder. See [commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md).
 
@@ -49,5 +51,6 @@ herdr-app do agent.focus --terminal t7
 herdr-app do pane.split --direction right \
   --pane p12
 ```
+<!-- {: data-highlight="herdr-app ls" } -->
 
 **Uses IDs from `ls`.** `do` prints created IDs, or `{ "error": ... }` and exits 1. See [commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md).

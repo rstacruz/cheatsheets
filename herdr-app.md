@@ -311,7 +311,7 @@ herdr-app do layout.clone --name main --as mine
 herdr-app do layout.switch --name mine
 herdr-app do layout.reset --name main
 ```
-<!-- {: data-highlight="layout.clone"} -->
+<!-- {: data-highlight="layout.clone; layout.switch"} -->
 
 Clones keep their mod references; clone a mod too before editing its code. Herdr restores its shipped layouts on start, and an edited shipped file is moved aside as `<name>-edited`.
 
@@ -452,7 +452,7 @@ hc run --bg --name web bun dev
 hc attach web
 hc ls
 ```
-<!-- {: data-highlight="--bg"} -->
+<!-- {: data-highlight="hc run; hc attach"} -->
 
 `hc run` waits and returns the exit code; `--bg` returns at once. After 180 seconds `hc run` leaves the program running and prints its address. Detach with `ctrl+\`.
 
@@ -520,7 +520,7 @@ hc server status
 hc server stop
 hc update
 ```
-<!-- {: data-highlight="hc server"} -->
+<!-- {: data-highlight="hc server; hc update"} -->
 
 `server stop` parks kept terminals; the next core start gives them shells. `hc update` keeps running terminals and restarts an older core.
 
@@ -565,7 +565,7 @@ herdr-app shot /tmp/window.png
 herdr-app check ~/.config/herdr-app/mods/hello
 herdr-app feedback "The sidebar froze"
 ```
-<!-- {: data-highlight="herdr-app shot"} -->
+<!-- {: data-highlight="herdr-app shot; herdr-app feedback"} -->
 
 `shot` saves the window's own frame at full pixel size. `feedback` drafts a report for you to review; it never sends by itself.
 

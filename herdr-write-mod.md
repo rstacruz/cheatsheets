@@ -29,6 +29,7 @@ links:
 ├── main.js
 └── mod.json
 ```
+<!-- {: data-highlight="mods/hello" } -->
 
 #### Manifest
 
@@ -36,6 +37,7 @@ links:
 { "place": "right", "size": 320,
   "title": "Hello" }
 ```
+<!-- {: data-highlight="place" } -->
 
 **Docks on first load.** `place` is `left`, `right`, `top`, `bottom`, or `none`; `none` waits for a layout. See [mods](https://github.com/herdrdev/herdr-app/blob/master/docs/mods.md).
 
@@ -54,6 +56,7 @@ export default class Hello extends View {
   }
 }
 ```
+<!-- {: data-highlight="agents()" } -->
 
 **Describes GPUI elements, not HTML.** There is no DOM, CSS, or `setTimeout`; `gpui-kit.d.ts` and `herdr.d.ts` list the API. See [gpui-kit](https://gpui-kit.com).
 
@@ -65,5 +68,6 @@ herdr-app check ~/.config/herdr-app/mods/hello
 herdr-app status
 herdr-app shot /tmp/hello.png
 ```
+<!-- {: data-highlight="herdr-app check" } -->
 
 **Renders the mod once.** A broken save keeps the last working copy and writes the error to `status`; `shot` shows the real frame. See [mods](https://github.com/herdrdev/herdr-app/blob/master/docs/mods.md).

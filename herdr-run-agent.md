@@ -30,6 +30,7 @@ hc run --bg --name review claude \
 hc wait review
 hc read --lines 60 review
 ```
+<!-- {: data-highlight="hc run --bg" } -->
 
 **Returns and keeps it running.** `wait` returns when the agent stops working, and `read` shows its screen. Started from a shell, add `--outlive-parent` to survive that shell. See [herdr-core](https://herdr.dev/core/).
 
@@ -40,6 +41,7 @@ hc read --lines 60 review
 hc send review "Now check the tests"
 hc wait review --timeout 300
 ```
+<!-- {: data-highlight="hc wait" } -->
 
 **Waits for the new turn.** `wait` checks in every 180 seconds by default; on an agent it returns status, not output. See [hc manual](https://raw.githubusercontent.com/herdrdev/herdr-core/master/skills/herdr-core/SKILL.md).
 
@@ -50,5 +52,6 @@ hc wait review --timeout 300
 hc kill review
 hc rm review
 ```
+<!-- {: data-highlight="hc kill" } -->
 
 **Ends and removes the terminal.** `kill` ends the program and its children; `rm` removes the finished record. See [hc manual](https://raw.githubusercontent.com/herdrdev/herdr-core/master/skills/herdr-core/SKILL.md).

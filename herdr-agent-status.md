@@ -25,6 +25,7 @@ links:
 ```bash
 printf '\e]7501;state=working:app=my-agent\e\\'
 ```
+<!-- {: data-highlight="state=working" } -->
 
 **Makes the program an agent.** Herdr puts it in the sidebar with the reported state. See [herdr-core](https://herdr.dev/core/).
 
@@ -35,6 +36,7 @@ printf '\e]7501;state=working:app=my-agent\e\\'
 printf '\e]7501;state=blocked:app=my-agent\e\\'
 printf '\e]7501;state=idle:app=my-agent\e\\'
 ```
+<!-- {: data-highlight="state=blocked" } -->
 
 **Shows a blocked program.** States are `idle`, `working`, `blocked`, `done`, and `error`; `done` means it finished unseen. See [herdr-core](https://herdr.dev/core/).
 
@@ -45,5 +47,6 @@ printf '\e]7501;state=idle:app=my-agent\e\\'
 hc ls
 hc get t7
 ```
+<!-- {: data-highlight="hc get t7" } -->
 
 **Reads the core's view.** A program that never reports stays a plain terminal, not an agent. See [herdr-core](https://herdr.dev/core/).

@@ -35,6 +35,7 @@ links:
   ]
 }
 ```
+<!-- {: data-highlight="ansi" } -->
 
 **Fills the 16 ANSI colors.** Save it as `~/.config/herdr-app/themes/catppuccin-mocha.json`; panel colors derive from these; add a `colors` object to override names such as `canvas` or `accent`. See [the look](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#the-look-on-the-layout-cascading).
 
@@ -44,6 +45,7 @@ links:
 ```bash
 herdr-app do app.theme --name catppuccin-mocha
 ```
+<!-- {: data-highlight="app.theme" } -->
 
 **Switches the shown layout's theme.** Settings lists new theme files by themselves; the picker overrides the layout and settings. See [commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md).
 
@@ -58,5 +60,6 @@ herdr-app do app.theme --name catppuccin-mocha
   "appearance": "dark"
 }
 ```
+<!-- {: data-highlight="theme" } -->
 
 **Uses a theme per appearance.** `settings.json`'s `theme` applies where a layout sets none; `appearance` pins light or dark. See [settings guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#the-person-settingsjson).

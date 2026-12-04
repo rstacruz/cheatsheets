@@ -28,6 +28,7 @@ links:
 herdr-app do layout.clone --name main --as mine
 herdr-app do layout.switch --name mine
 ```
+<!-- {: data-highlight="layout.clone" } -->
 
 **Copies the shipped layout.** Clones are yours; Herdr's `main`, `terminals`, and `win98` reset on start. See [layouts guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#layouts-layoutsnamejson).
 
@@ -50,6 +51,7 @@ herdr-app do layout.switch --name mine
   ]
 }
 ```
+<!-- {: data-highlight="row" } -->
 
 **Uses rows, columns, and blocks.** A block holds a `mod`, `terminal`, `tab`, or `agent`; `size` takes `px` or `weight`. See [layouts guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#layouts-layoutsnamejson).
 
@@ -60,5 +62,6 @@ herdr-app do layout.switch --name mine
 herdr-app do layout.switch --name mine
 herdr-app do layout.reset --name main
 ```
+<!-- {: data-highlight="layout.reset" } -->
 
-**Switches to the layout.** `layout.reset` restores a shipped layout and its saved clicks. See [commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md).
+**Switches to the layout.** `layout.reset` resets a shipped layout and its clicks. See [commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md).

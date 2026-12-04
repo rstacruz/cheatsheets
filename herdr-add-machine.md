@@ -30,6 +30,7 @@ hc machine add box@10.0.0.7:2222
 hc machine login vps
 hc machine ls
 ```
+<!-- {: data-highlight="hc machine add" } -->
 
 **Creates an SSH-backed machine.** The name defaults to the host label; `--name` picks another, and `--via` wraps a non-SSH command. Run `hc machine login` only when it asks for a password or code. See [herdr-core](https://herdr.dev/core/).
 
@@ -40,6 +41,7 @@ hc machine ls
 herdr-app do space.new --name api \
   --machine vps --folder /srv/api
 ```
+<!-- {: data-highlight="space.new" } -->
 
 **Runs its terminals remotely.** Tabs and splits in that space stay on the machine. See [commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md).
 
@@ -51,5 +53,6 @@ hc run --on vps --cwd /srv/app cargo test
 hc exec --on vps git status
 hc file read --on vps /srv/app/README.md
 ```
+<!-- {: data-highlight="--on" } -->
 
-**Lists every machine together.** `hc ls` shows both, and remote addresses use `vps/t7`. See [herdr-core](https://herdr.dev/core/).
+**Runs the same commands there.** Remote addresses use `vps/t7`. See [herdr-core](https://herdr.dev/core/).

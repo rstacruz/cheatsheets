@@ -116,12 +116,12 @@ See: [Frontmatter fields](https://agentskills.io/specification)
 
 ```yaml
 # Use one invocation flag, not both
-disable-model-invocation: true   # only /name runs it
-# user-invocable: false          # only the model runs it
+disable-model-invocation: true     # only /name runs it
+# user-invocable: false            # only the model runs it
 
-paths: "src/**/*.ts"             # activate on matching files
+paths: "src/**/*.ts"               # activate on matching files
 when_to_use: "user mentions PDFs"  # extra trigger phrases
-context: fork                    # run in a subagent
+context: fork                      # run in a subagent
 ```
 <!-- {: data-highlight="disable-model-invocation; paths; when_to_use; context: fork"} -->
 

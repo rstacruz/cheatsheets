@@ -47,7 +47,7 @@ herdr-app do app.theme --name catppuccin-mocha
 ```
 <!-- {: data-highlight="app.theme" } -->
 
-**Switches the shown layout's theme.** Settings lists new theme files by themselves; the picker overrides the layout and settings. See [commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md).
+**Switches the shown layout's theme.** New theme files appear in Settings automatically; the picker overrides the layout and settings. See [commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md).
 
 ### Set a default
 <!-- {: .-snippet} -->

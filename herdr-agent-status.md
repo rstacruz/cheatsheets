@@ -40,7 +40,7 @@ printf '\e]7501;state=idle:app=my-agent\e\\'
 
 **Shows a blocked program.** States are `idle`, `working`, `blocked`, `done`, and `error`; `done` means it finished unseen. See [herdr-core](https://herdr.dev/core/).
 
-### Check the sidebar
+### Check the core
 <!-- {: .-snippet} -->
 
 ```bash

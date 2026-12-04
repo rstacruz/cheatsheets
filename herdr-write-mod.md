@@ -70,4 +70,4 @@ herdr-app shot /tmp/hello.png
 ```
 <!-- {: data-highlight="herdr-app check" } -->
 
-**Renders the mod once.** A broken save keeps the last working copy and writes the error to `status`; `shot` shows the real frame. See [mods](https://github.com/herdrdev/herdr-app/blob/master/docs/mods.md).
+**Renders the mod once.** A broken save keeps the last working copy and shows the error in `herdr-app status`; `shot` shows the real frame. See [mods](https://github.com/herdrdev/herdr-app/blob/master/docs/mods.md).

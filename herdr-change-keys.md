@@ -49,7 +49,7 @@ links:
 ```
 <!-- {: data-highlight="direction" } -->
 
-**Uses typed arguments.** A string action fills its first argument after `:`, as `space.select:3` does. See [keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#keys-keysjson).
+**Uses typed arguments.** The object form passes `command` and named `args`; a string action fills its first argument after `:`, as `space.select:3` does. See [keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#keys-keysjson).
 
 ### Pass a key through
 <!-- {: .-snippet} -->

@@ -11,7 +11,7 @@ tier: t1
 fragments:
   - "herdr-app"
   - "hc run --bg"
-  - "hc machine add"
+  - "hc attach"
   - "hc wait"
   - "space.new"
   - "tab.new"
@@ -63,7 +63,7 @@ curl -fsSL https://releases.herdr.dev/app/install.sh | sh
 irm https://releases.herdr.dev/app/install.ps1 | iex
 ```
 
-Both installers add herdr-core. On Linux and macOS, `herdr-app` lands in `~/.local/bin`; add that to `PATH` if needed. macOS is Apple silicon, and Linux needs a desktop session with a Vulkan driver.
+Both installers add herdr-core. On Linux and macOS, `herdr-app` lands in `~/.local/bin`; add that to `PATH` if needed. The macOS build is Apple silicon, and Linux needs a desktop session with a Vulkan driver.
 
 See: [Download](https://herdr.dev/download/)
 
@@ -126,7 +126,7 @@ See: [Guide](https://herdr.dev/guide/)
 | `done` | Finished while you looked away |
 | `idle` | Ready, or already seen |
 
-A space and tab roll up their most urgent agent: `blocked`, then `done`, `working`, `idle`.
+A space or tab rolls up its most urgent agent: `blocked`, then `done`, `working`, `idle`.
 
 See: [Herdr agents](./herdr-agents)
 
@@ -166,7 +166,7 @@ See: [herdr-core](https://herdr.dev/core/)
 
 <!-- {: .-shortcuts} -->
 
-The shortcuts above are Linux and Windows defaults. On macOS: `cmd-t`, `cmd-w`, `cmd-d`, `cmd-shift-d`, `cmd-shift-enter` zoom, `cmd-shift-p` palette, `cmd-/` help; `cmd-1..9` picks tabs and `ctrl-1..9` picks spaces.
+On macOS: `cmd-n` new space, `cmd-t` new tab, `cmd-w` close tab, `cmd-shift-w` close pane, `cmd-d` / `cmd-shift-d` split right/down, `cmd-shift-enter` zoom, `cmd-shift-l` next layout, `cmd-shift-p` palette, `cmd-,` settings, `cmd-/` help; `cmd-1..9` picks tabs and `ctrl-1..9` picks spaces.
 
 See: [Linux and Windows keys](https://github.com/herdrdev/herdr-app/blob/master/defaults/keys.json), [macOS keys](https://github.com/herdrdev/herdr-app/blob/master/defaults/keys.macos.json)
 
@@ -192,7 +192,7 @@ See: [Linux and Windows keys](https://github.com/herdrdev/herdr-app/blob/master/
 
 ### Mouse and selection
 
-| Action | Does |
+| Action | Effect |
 | --- | --- |
 | Drag pane border | Resize the split |
 | Drag pane grip | Move the pane |
@@ -336,7 +336,7 @@ See: [Commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.
 }
 ```
 
-`header` adds a mod to every pane; `reveal: "hover"` overlays it, and `lone: true` frames a tab's only pane.
+`header` adds a mod to every pane; set `header.reveal: "hover"` to overlay it, and `lone: true` frames a tab's only pane.
 
 See: [Pane frames](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#pane-frames)
 
@@ -483,7 +483,7 @@ hc read --lines 60 review
 ```
 <!-- {: data-highlight="hc wait"} -->
 
-A child reports with `hc send $HC_TERMINAL_ID`; `wait` returns status, not output, so read afterward. `hc run` without a command starts a shell.
+A child reports with `hc send <parent-id> "done"`; `wait` returns status, not output, so read afterward. `hc run` without a command starts a shell.
 
 See: [herdr-core](https://herdr.dev/core/)
 
@@ -509,7 +509,7 @@ printf '\e]7501;state=blocked:app=my-agent\e\\'
 ```
 <!-- {: data-highlight="state=blocked"} -->
 
-Any program in a pane can report with OSC 7501. States are `idle`, `working`, `blocked`, `done`, and `error`; a program that never reports stays a plain terminal.
+Any program in a pane can report with OSC 7501. States are `idle`, `working`, `blocked`, and `done`; the protocol also accepts `error`, and a program that never reports stays a plain terminal.
 
 See: [herdr-core](https://herdr.dev/core/)
 
@@ -537,7 +537,7 @@ herdr-app commands
 ```
 <!-- {: data-highlight="herdr-app ls"} -->
 
-`ls` prints spaces > tabs > terminals with pane IDs. `status` shows the layout, focus, overlays, and file errors; `commands` works without a window.
+`ls` prints spaces, their tabs, and their terminals with pane IDs. `status` shows the layout, focus, overlays, and file errors; `commands` works without a window.
 
 See: [Commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md)
 

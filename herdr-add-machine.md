@@ -55,4 +55,4 @@ hc file read --on vps /srv/app/README.md
 ```
 <!-- {: data-highlight="--on" } -->
 
-**Runs the same commands there.** Remote addresses use `vps/t7`. See [herdr-core](https://herdr.dev/core/).
+**Runs commands there.** The same commands work on that machine; addresses use `vps/t7`. See [herdr-core](https://herdr.dev/core/).

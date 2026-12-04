@@ -7,9 +7,10 @@ category: Agents
 layout: snippet
 parent: /ollama
 description: "Add `FROM qwen3.5:0.8b` to a Modelfile, set `PARAMETER temperature 0.7`, then build with `ollama create assistant -f Modelfile`."
-last_verified_with: "Ollama 0.40.16."
+last_verified_with: "Ollama 0.40.21."
 created_at: 2026-11-30
 updated: 2026-11-30
+last_verified_at: 2026-12-05
 links:
   - title: Modelfile reference
     url: https://docs.ollama.com/modelfile.md

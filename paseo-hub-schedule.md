@@ -7,9 +7,10 @@ category: Agents
 layout: snippet
 parent: /paseo-hub
 description: "Set `schedule.tick` with `recurrence` and `timezone` to run a Hub agent on a weekday schedule in local wall-clock time."
-last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
+last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.19.1."
 created_at: 2026-11-28
 updated: 2026-11-28
+last_verified_at: 2026-12-05
 links:
   - title: Scheduled triggers
     url: https://paseo.sh/docs/hub/triggers/schedules

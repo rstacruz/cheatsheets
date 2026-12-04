@@ -9,6 +9,7 @@ description: "Set `cron: '0 6 * * 1-5'` under `schedule` to run the workflow at 
 last_verified_with: "GitHub Actions workflow schema."
 created_at: 2026-11-27
 updated: 2026-11-28
+last_verified_at: 2026-12-05
 links:
   - title: schedule event
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule

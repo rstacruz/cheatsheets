@@ -63,28 +63,9 @@ curl -fsSL https://releases.herdr.dev/app/install.sh | sh
 irm https://releases.herdr.dev/app/install.ps1 | iex
 ```
 
-Both installers add herdr-core. On Linux and macOS, `herdr-app` lands in `~/.local/bin`; add that to `PATH` if needed. The macOS build is Apple silicon, and Linux needs a desktop session with a Vulkan driver.
+Both installers add herdr-core. On Linux and macOS, `herdr-app` lands in `~/.local/bin`; add that to `PATH` if needed. The macOS build is Apple silicon, and Linux needs a desktop session with a Vulkan driver. Launch it with `herdr-app`.
 
 See: [Download](https://herdr.dev/download/)
-
-### First run
-
-```bash
-herdr-app
-```
-
-#### Parts
-
-| Part | Meaning |
-| --- | --- |
-| **Space** | One repo or task, on one machine |
-| **Tab** | A piece of work in a space |
-| **Pane** | A terminal or a mod panel |
-| **Agent** | A terminal that reports its status |
-
-Start an agent from the `+` in the tab bar. An unnamed space follows its first terminal's folder.
-
-See: [Guide](https://herdr.dev/guide/)
 
 ### Architecture
 
@@ -99,13 +80,22 @@ flowchart LR
   Core --> SSH["`**SSH machines**<br>remote cores`"]
 ```
 
-Closing or updating the app leaves every terminal running in herdr-core. Closing a pane, tab, or space ends its terminals.
+#### Parts
+
+| Part | Meaning |
+| --- | --- |
+| **Space** | One repo or task, on one machine |
+| **Tab** | A piece of work in a space |
+| **Pane** | A terminal or a mod panel |
+| **Agent** | A terminal that reports its status |
+
+Closing or updating the app leaves every terminal running in herdr-core. Closing a pane, tab, or space ends its terminals. After a reboot, kept panes return with a shell; agents do not resume.
 
 See: [herdr-core](https://herdr.dev/core/)
 
 ### The window
 
-![Herdr window with spaces and agents in the sidebar, tabs above split panes](/assets/illustrations/herdr-app-window.svg "Spaces and agents on the left; tabs above the panes.")
+![Herdr window with the sidebar, tab bar, and split panes outlined](/assets/illustrations/herdr-app-window.svg "Sidebar, tabs, and panes, outlined.")
 <!-- {: .-figure } -->
 
 - **Sidebar** Spaces by machine, then every agent
@@ -129,19 +119,6 @@ See: [Guide](https://herdr.dev/guide/)
 A space or tab rolls up its most urgent agent: `blocked`, then `done`, `working`, `idle`.
 
 See: [Herdr agents](./herdr-agents)
-
-### Quit and restart
-
-| Action | Effect |
-| --- | --- |
-| Quit or update the app | Terminals keep running |
-| Close a pane, tab, or space | Ends its terminals |
-| Reboot or core crash | Programs stop |
-| `hc server stop` | Parks kept terminals |
-
-After a reboot, kept panes return with a shell in their last folder. Herdr does not resume an agent's work.
-
-See: [herdr-core](https://herdr.dev/core/)
 
 ## Keyboard
 
@@ -335,6 +312,7 @@ See: [Commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.
   }
 }
 ```
+<!-- {: data-highlight="pane"} -->
 
 `header` adds a mod to every pane; set `header.reveal: "hover"` to overlay it, and `lone: true` frames a tab's only pane.
 
@@ -349,6 +327,7 @@ See: [Pane frames](https://github.com/herdrdev/herdr-app/blob/master/defaults/AG
   "font_size": 14
 }
 ```
+<!-- {: data-highlight="theme"} -->
 
 Built-in themes are `graphite`, `ink`, `moss`, and `paper`; a file in `themes/` adds another. The `light` and `dark` pair follows the system appearance. A layout's look wins over `settings.json`, and the theme picker wins over both.
 
@@ -373,74 +352,16 @@ See: [The look](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENT
 
 See: [Settings guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#the-person-settingsjson)
 
-### Mod folder
-
-#### Folder
+### Mods
 
 ```text
-~/.config/herdr-app/mods/hello/
-├── main.js
-└── mod.json
+~/.config/herdr-app/mods/
 ```
 
-#### Manifest
+Panels, menus, and dialogs are JavaScript programs in `mods/<name>/`. Each has a `main.js` and `mod.json`.
 
-```json
-{ "place": "right", "size": 320,
-  "title": "Hello" }
-```
-
-`place` is `left`, `right`, `top`, `bottom`, or `none`; `none` waits for a layout to show it. The first copy docks once, then layouts decide.
-
-See: [Mods guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#mods-modsname)
-
-### Mod code
-
-```js
-import { View, div } from "gpui-kit";
-import { agents } from "herdr";
-
-export default class Hello extends View {
-  render() {
-    return div()
-      .p(12)
-      .child(`${agents().length} agents`);
-  }
-}
-```
-
-Mods describe native GPUI elements, not HTML: there is no DOM, CSS, or `setTimeout`. `gpui-kit.d.ts` and `herdr.d.ts` are the API for this version.
-
-See: [gpui-kit](https://gpui-kit.com)
-
-### Mod API
-
-| Import | Use |
-| --- | --- |
-| `spaces()`, `agents()` | The live window model |
-| `run("pane.split", …)` | Run an app command |
-| `hc([...])`, `exec(...)` | Run programs |
-| `readTextFile`, `writeTextFile` | Read and write files |
-| `theme()`, `shared()` | Look and saved state |
-| `openOverlay`, `notify` | Dialogs and notices |
-| `watchFolder` | Live folder updates |
-
-Mods are trusted JavaScript with command and network access; read a mod before installing it.
-
-See: [herdr.d.ts](https://github.com/herdrdev/herdr-app/blob/master/defaults/herdr.d.ts)
-
-### Check and reload
-
-```bash
-herdr-app check ~/.config/herdr-app/mods/hello
-herdr-app status
-herdr-app shot /tmp/window.png
-```
-<!-- {: data-highlight="herdr-app check"} -->
-
-Saving reloads every copy in place. `check` renders the mod once; `status` lists file and mod errors; `shot` captures the real frame, even when covered.
-
-See: [Mods guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#changing-things-safely)
+[Herdr mods cheatsheet](./herdr-mods)
+<!-- {: .-crosslink} -->
 
 ## herdr-core
 

@@ -4,7 +4,7 @@ link_title: Write a Herdr mod
 subtitle: Panels in plain JavaScript
 description: "Create `mods/hello/main.js` with a `View` class, add `mod.json`, then run `herdr-app check` on the folder."
 layout: snippet
-parent: /herdr-app
+parent: /herdr-mods
 category: Agent IDEs
 logo: { src: /assets/logos/herdr.svg, mono: true }
 created_at: 2026-12-04
@@ -12,6 +12,8 @@ updated: 2026-12-04
 last_verified_at: 2026-12-04
 last_verified_with: "Herdr app 0.1.18."
 links:
+  - title: Herdr mods cheatsheet
+    url: ./herdr-mods
   - title: Layouts and mods
     url: https://github.com/herdrdev/herdr-app/blob/master/docs/mods.md
 ---

@@ -7,6 +7,13 @@
     .ill-herdr .ill-ink { fill: var(--foreground); }
     .ill-herdr .ill-mute { fill: var(--muted-foreground); }
     .ill-herdr .ill-accent { fill: var(--primary); stroke: var(--primary); }
+    .ill-herdr .ill-focus {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.6;
+      stroke-dasharray: 5 3;
+      stroke-linejoin: round;
+    }
     .ill-herdr text {
       font-family: var(--font-body);
       font-size: 10px;
@@ -63,4 +70,9 @@
   <text class="ill-ink mono" x="284" y="92">› review src/x.rs</text>
   <text class="ill-accent mono" x="284" y="107">✓ 2 files</text>
   <text class="ill-mute mono" x="284" y="122">waiting</text>
+
+  <!-- Section callouts -->
+  <rect class="ill-focus" x="11" y="13" width="114" height="174" rx="7" />
+  <rect class="ill-focus" x="132" y="13" width="276" height="28" rx="6" />
+  <rect class="ill-focus" x="132" y="48" width="276" height="138" rx="8" />
 </svg>

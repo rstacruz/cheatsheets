@@ -119,7 +119,7 @@ ssh-keygen -t ecdsa -b 384 \
 ```
 <!-- {: data-highlight="-b 384"} -->
 
-Use P-384 where ML-DSA is unavailable. Hardware `-sk` keys are P-256 only; use a software key here.
+Use P-384 where ML-DSA is unavailable. Hardware `ecdsa-sk` keys are P-256 only; use a software key here.
 
 See: the key upgrade guide for the stopgap advice
 

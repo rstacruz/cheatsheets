@@ -29,7 +29,7 @@ ssh-keygen -t ecdsa -b 384 \
 ```
 <!-- {: data-highlight="-b 384"} -->
 
-**Selects the P-384 curve.** ECDSA defaults to 256 bits, so `-b 384` matters. Hardware `-sk` keys are P-256 only. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).
+**Selects the P-384 curve.** ECDSA defaults to 256 bits, so `-b 384` matters. Hardware `ecdsa-sk` keys are P-256 only. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).
 
 ### Check the fingerprint
 <!-- {: .-snippet} -->

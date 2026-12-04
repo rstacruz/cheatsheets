@@ -85,12 +85,12 @@ copilot login
 
 **Opens the OAuth flow.** Use `copilot login --device-code` on remote shells; automation needs a fine-grained PAT with Copilot Requests. See [authentication](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli).
 
-### Update
+### Check the version
 <!-- {: .-snippet} -->
 
 ```bash
-copilot update
+copilot version
 ```
-<!-- {: data-highlight="copilot update"} -->
+<!-- {: data-highlight="copilot version"} -->
 
-**Upgrades the CLI.** `copilot version` prints the installed version. See [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).
+**Prints the installed version.** Run `copilot update` to upgrade. See [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).

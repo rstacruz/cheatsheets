@@ -78,7 +78,6 @@ Ctrl+Q    queue while busy
 Ctrl+R    search command history
 ?         quick help on empty prompt
 ```
-<!-- {: data-highlight="Ctrl+C"} -->
 
 **Handles common keys.** `Ctrl+X`, `/` runs a slash command mid-prompt. See [keyboard shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#global-shortcuts-in-the-interactive-interface).
 
@@ -90,7 +89,6 @@ Ctrl+R    search command history
 /resume
 /exit
 ```
-<!-- {: data-highlight="/resume"} -->
 
 **Changes sessions.** `copilot --continue` resumes the latest session for this branch or repository. See [work with sessions](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/work-with-multiple-sessions).
 

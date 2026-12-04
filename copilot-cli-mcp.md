@@ -17,7 +17,7 @@ fragments:
   - "--transport http"
   - "npx -y"
   - "stdio"
-  - "sse"
+  - "playwright"
   - "context7"
   - "mcpServers"
   - "command"
@@ -56,7 +56,7 @@ copilot mcp add --transport http notion \
 ```
 <!-- {: data-highlight="--transport http"} -->
 
-**Connects over HTTP.** `--transport` also accepts `sse`; `stdio` is the default. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
+**Connects over HTTP.** `--transport` selects `stdio` (default) or `http`. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
 ### Pass credentials
 <!-- {: .-snippet} -->
@@ -107,6 +107,5 @@ copilot mcp list
 copilot mcp get context7
 copilot mcp remove context7
 ```
-<!-- {: data-highlight="copilot mcp get"} -->
 
 **Inspects and removes servers.** `copilot mcp disable` keeps a server configured but inactive. See [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).

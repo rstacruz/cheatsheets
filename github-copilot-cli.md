@@ -74,7 +74,7 @@ curl -fsSL https://gh.io/copilot-install | bash
 winget install GitHub.Copilot
 ```
 
-Requires an active Copilot subscription unless you use your own model provider or Microsoft Entra.
+Requires an active Copilot subscription unless you use your own model provider or Microsoft Entra. `copilot update` upgrades the CLI; `copilot version` prints the installed version.
 
 See: [Installing Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
 
@@ -98,16 +98,6 @@ export COPILOT_GITHUB_TOKEN=github_pat_...
 `/login` in a session opens the same flow. Automation needs a fine-grained PAT with Copilot Requests; `GH_TOKEN` works too, but classic `ghp_` tokens are rejected.
 
 See: [Authenticating Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli)
-
-### Update
-
-```bash
-copilot update
-copilot version
-```
-<!-- {: data-highlight="copilot update"} -->
-
-See: [CLI command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
 
 ### Launch
 
@@ -182,7 +172,6 @@ See: [Keyboard shortcuts](https://docs.github.com/en/copilot/reference/copilot-c
 copilot -r
 copilot --continue
 ```
-<!-- {: data-highlight="-r"} -->
 
 #### Inside a session
 
@@ -191,7 +180,6 @@ copilot --continue
 /resume
 /exit
 ```
-<!-- {: data-highlight="/resume"} -->
 
 `/new worktree` starts a fresh session in a Git worktree.
 

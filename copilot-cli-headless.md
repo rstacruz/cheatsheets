@@ -51,7 +51,7 @@ copilot -p "summarize the failing tests"
 ```bash
 echo "explain this repo" | copilot
 ```
-<!-- {: data-highlight="echo"} -->
+<!-- {: data-highlight="copilot"} -->
 
 **Pipes a prompt in.** Piped input is ignored when `-p` is supplied. See [programmatic guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically).
 

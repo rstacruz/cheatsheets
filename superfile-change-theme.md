@@ -1,0 +1,44 @@
+---
+title: How to change the superfile theme
+link_title: Change the superfile theme
+subtitle: Pick colors for the interface
+logo: { src: /assets/logos/superfile.svg }
+category: Terminal
+layout: snippet
+parent: /superfile
+description: "Set `theme = \"gruvbox\"` in `config.toml`, or add `<name>.toml` under `~/.config/superfile/theme` and select it by name."
+last_verified_with: "superfile 1.6.1."
+created_at: 2026-12-04
+updated: 2026-12-04
+links:
+  - title: Custom theme
+    url: https://superfile.dev/configure/custom-theme/
+  - title: Theme list
+    url: https://superfile.dev/list/theme-list/
+---
+
+## Changing the theme
+<!-- {: .-snippets} -->
+
+### Choose a built-in theme
+<!-- {: .-snippet} -->
+
+#### ~/.config/superfile/config.toml
+
+```toml
+theme = "gruvbox"
+```
+<!-- {: data-highlight="theme"} -->
+
+**Sets the color scheme.** `gruvbox` ships with superfile; `ls ~/.config/superfile/theme` lists the other names. See [Custom theme](https://superfile.dev/configure/custom-theme/).
+
+### Add a custom theme
+<!-- {: .-snippet} -->
+
+```bash
+cp ~/.config/superfile/theme/gruvbox.toml \
+  ~/.config/superfile/theme/mine.toml
+```
+<!-- {: data-highlight="mine.toml"} -->
+
+**Starts from a built-in theme.** Edit the copy, then set `theme = "mine"` in `config.toml`; built-in files are overwritten on update. See [Custom theme](https://superfile.dev/configure/custom-theme/).

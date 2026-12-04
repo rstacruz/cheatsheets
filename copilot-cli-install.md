@@ -32,7 +32,7 @@ links:
     url: https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli
 ---
 
-## Install
+## Set up
 <!-- {: .-snippets} -->
 
 ### npm

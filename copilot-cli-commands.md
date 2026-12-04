@@ -33,7 +33,7 @@ links:
     url: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/work-with-multiple-sessions
 ---
 
-## Interact
+## Interactive mode
 <!-- {: .-snippets} -->
 
 ### Start a session
@@ -77,9 +77,10 @@ Ctrl+L    clear the screen
 Ctrl+Q    queue while busy
 Ctrl+R    search command history
 ?         quick help on empty prompt
+Ctrl+X    run a slash command
 ```
 
-**Handles common keys.** `Ctrl+X`, `/` runs a slash command mid-prompt. See [keyboard shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#global-shortcuts-in-the-interactive-interface).
+**Handles common keys.** `Ctrl+X` or `/` runs a slash command mid-prompt. See [keyboard shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#global-shortcuts-in-the-interactive-interface).
 
 ### Switch sessions
 <!-- {: .-snippet} -->
@@ -101,4 +102,4 @@ Ctrl+R    search command history
 ```
 <!-- {: data-highlight="/permissions"} -->
 
-**Switches permission modes.** `/allow-all` and `/yolo` are aliases for allow-all. See [assisted approval](https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands).
+**Switches permission modes.** `/allow-all` or `/yolo` grants every request. See [assisted approval](https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands).

@@ -33,7 +33,7 @@ links:
     url: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
 ---
 
-## Connect servers
+## MCP servers
 <!-- {: .-snippets} -->
 
 ### Add a local server
@@ -86,7 +86,7 @@ copilot mcp add docs \
 ```
 <!-- {: data-highlight="mcpServers"} -->
 
-**Defines servers as JSON.** Put it in `~/.copilot/mcp-config.json` or `.mcp.json`. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
+**Defines servers as JSON.** User config is `~/.copilot/mcp-config.json`; project files are `.mcp.json` or `.github/mcp.json`. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
 ### Browse servers
 <!-- {: .-snippet} -->

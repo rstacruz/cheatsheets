@@ -31,7 +31,7 @@ hc machine login vps
 hc machine ls
 ```
 
-**Creates an SSH-backed machine.** The name defaults to the host label; `--name` picks another, and `--via` wraps a non-SSH command. See [herdr-core](https://herdr.dev/core/).
+**Creates an SSH-backed machine.** The name defaults to the host label; `--name` picks another, and `--via` wraps a non-SSH command. Run `hc machine login` only when it asks for a password or code. See [herdr-core](https://herdr.dev/core/).
 
 ### Open a space there
 <!-- {: .-snippet} -->

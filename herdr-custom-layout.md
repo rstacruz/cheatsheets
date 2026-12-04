@@ -40,7 +40,11 @@ herdr-app do layout.switch --name mine
   "type": "row",
   "children": [
     { "id": "sidebar", "type": "column",
-      "size": { "px": 240 } },
+      "size": { "px": 240 },
+      "children": [
+        { "id": "agents", "type": "block",
+          "content": { "mod": "agents" } }
+      ] },
     { "id": "main", "type": "block",
       "content": { "tab": "active" } }
   ]

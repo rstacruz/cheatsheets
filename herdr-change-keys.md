@@ -30,7 +30,7 @@ links:
 }
 ```
 
-**Binds the action everywhere.** Sections are `global`, `layout:<name>`, `terminal`, and `mod:<name>`; the more specific one wins. See [keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#keys-keysjson).
+**Binds the action everywhere.** Add it to `~/.config/herdr-app/keys.json`; sections are `global`, `layout:<name>`, `terminal`, and `mod:<name>`, and the more specific one wins. See [keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#keys-keysjson).
 
 ### Pass arguments
 <!-- {: .-snippet} -->

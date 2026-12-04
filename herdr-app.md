@@ -63,7 +63,7 @@ curl -fsSL https://releases.herdr.dev/app/install.sh | sh
 irm https://releases.herdr.dev/app/install.ps1 | iex
 ```
 
-Both installers add herdr-core. On Linux and macOS, `herdr-app` lands in `~/.local/bin`; macOS is Apple silicon, and Intel Macs build from source.
+Both installers add herdr-core. On Linux and macOS, `herdr-app` lands in `~/.local/bin`; add that to `PATH` if needed. macOS is Apple silicon, and Linux needs a desktop session with a Vulkan driver.
 
 See: [Download](https://herdr.dev/download/)
 
@@ -91,6 +91,7 @@ See: [Guide](https://herdr.dev/guide/)
 ```mermaid
 flowchart LR
   accTitle: Herdr app on herdr-core
+  accDescr: The app sits on herdr-core, which runs the terminals.
   App["`**Herdr app**<br>window, layouts, mods`"]
   Core["`**herdr-core**<br>persistent terminals`"]
   App -->|hc| Core
@@ -107,14 +108,12 @@ See: [herdr-core](https://herdr.dev/core/)
 ![Herdr window with spaces and agents in the sidebar, tabs above split panes](/assets/illustrations/herdr-app-window.svg "Spaces and agents on the left; tabs above the panes.")
 <!-- {: .-figure } -->
 
-#### Zones
-
 - **Sidebar** Spaces by machine, then every agent
 - **Tab bar** One tab per task; `+` starts an agent
 - **Panes** Terminals and mod panels
 <!-- {: .-term-tiles} -->
 
-The sidebar groups spaces by machine and lists every agent. Click an agent to open it; `ctrl-shift-b` folds the sidebar.
+Click an agent to open it; `ctrl-shift-b` folds the sidebar (`cmd-b` on macOS).
 
 See: [Guide](https://herdr.dev/guide/)
 
@@ -148,6 +147,8 @@ See: [herdr-core](https://herdr.dev/core/)
 
 ### Global keys
 
+#### Linux and Windows
+
 | Shortcut | Action |
 | --- | --- |
 | `ctrl-shift-n` | New space |
@@ -165,11 +166,13 @@ See: [herdr-core](https://herdr.dev/core/)
 
 <!-- {: .-shortcuts} -->
 
-On macOS most actions move to `cmd`: `cmd-t`, `cmd-w`, `cmd-d`, `cmd-shift-d`, `cmd-shift-enter` for zoom, and `cmd-shift-p` for the palette.
+The shortcuts above are Linux and Windows defaults. On macOS: `cmd-t`, `cmd-w`, `cmd-d`, `cmd-shift-d`, `cmd-shift-enter` zoom, `cmd-shift-p` palette, `cmd-/` help; `cmd-1..9` picks tabs and `ctrl-1..9` picks spaces.
 
-See: [Default keys](https://github.com/herdrdev/herdr-app/blob/master/defaults/keys.json)
+See: [Linux and Windows keys](https://github.com/herdrdev/herdr-app/blob/master/defaults/keys.json), [macOS keys](https://github.com/herdrdev/herdr-app/blob/master/defaults/keys.macos.json)
 
 ### Navigation
+
+#### Linux and Windows
 
 | Shortcut | Action |
 | --- | --- |
@@ -183,9 +186,9 @@ See: [Default keys](https://github.com/herdrdev/herdr-app/blob/master/defaults/k
 
 <!-- {: .-shortcuts} -->
 
-The mouse covers the same actions: click to focus, drag borders to resize, and right-click for menus.
+On macOS, `cmd-alt` plus an arrow focuses panes, `cmd-alt-shift` plus an arrow swaps them, and `cmd-[` / `cmd-]` moves between agents. The mouse covers the same actions: click to focus, drag borders to resize, and right-click for menus.
 
-See: [Default keys](https://github.com/herdrdev/herdr-app/blob/master/defaults/keys.json)
+See: [Linux and Windows keys](https://github.com/herdrdev/herdr-app/blob/master/defaults/keys.json), [macOS keys](https://github.com/herdrdev/herdr-app/blob/master/defaults/keys.macos.json)
 
 ### Mouse and selection
 
@@ -196,11 +199,9 @@ See: [Default keys](https://github.com/herdrdev/herdr-app/blob/master/defaults/k
 | Drag terminal text | Select; copies on release |
 | `Shift` + drag | Select when the program owns the mouse |
 | `ctrl-shift-f` | Search screen and history |
-| `ctrl-shift-c` / `ctrl-shift-v` | Copy / paste |
+| `ctrl-shift-c` / `ctrl-shift-v` | Copy / paste (`cmd-c` / `cmd-v` on macOS) |
 
-<!-- {: .-shortcuts} -->
-
-The find bar searches scrollback without changing the selection; click the terminal to put Escape back in the program.
+The find bar (`cmd-f` on macOS) searches scrollback without changing the selection; click the terminal to put Escape back in the program.
 
 See: [Keyboard](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#keys-keysjson)
 
@@ -232,7 +233,7 @@ See: [Keyboard](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENT
 | `terminal` | Pass the key to the program |
 | `hello.open` | Deliver to a mod's `nextCommand()` |
 
-Sections are `global`, `layout:<name>`, `terminal`, and `mod:<name>`; the specific section wins. Edits apply live, and a bad file keeps the last good version and writes `keys.error`.
+Sections are `global`, `layout:<name>`, `terminal`, and `mod:<name>`; the specific section wins. Edits apply live, a bad file keeps the last good version and writes `keys.error`, and new shipped bindings are not merged once you edit the file.
 
 See: [Keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#keys-keysjson)
 
@@ -252,7 +253,7 @@ See: [Keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGE
 └── themes/
 ```
 
-#### Files
+#### Paths
 
 | Path | Purpose |
 | --- | --- |
@@ -319,7 +320,8 @@ See: [Commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.
 ### Pane frames
 
 ```json
-"main": {
+{
+  "id": "main",
   "type": "block",
   "content": {
     "tab": "active",
@@ -348,7 +350,7 @@ See: [Pane frames](https://github.com/herdrdev/herdr-app/blob/master/defaults/AG
 }
 ```
 
-Built-in themes are `graphite`, `ink`, `moss`, and `paper`; a file in `themes/` adds another. A layout's look wins over `settings.json`, and the theme picker wins over both.
+Built-in themes are `graphite`, `ink`, `moss`, and `paper`; a file in `themes/` adds another. The `light` and `dark` pair follows the system appearance. A layout's look wins over `settings.json`, and the theme picker wins over both.
 
 See: [The look](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#the-look-on-the-layout-cascading)
 

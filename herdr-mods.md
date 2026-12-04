@@ -107,11 +107,20 @@ See: [herdr.d.ts](https://github.com/herdrdev/herdr-app/blob/master/defaults/her
 ### Check and reload
 
 ```bash
+# check the mod
 herdr-app check ~/.config/herdr-app/mods/hello
-herdr-app status
-herdr-app shot /tmp/window.png
 ```
 <!-- {: data-highlight="herdr-app check"} -->
+
+```bash
+# show file and mod errors
+herdr-app status
+```
+
+```bash
+# capture the real frame
+herdr-app shot /tmp/window.png
+```
 
 Saving reloads every copy in place. `check` renders the mod once; `status` lists file and mod errors; `shot` captures the real frame, even when covered.
 

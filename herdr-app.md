@@ -284,11 +284,22 @@ See: [Layouts guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/
 ### Clone and switch
 
 ```bash
+# copy the shipped layout
 herdr-app do layout.clone --name main --as mine
+```
+<!-- {: data-highlight="layout.clone"} -->
+
+```bash
+# switch to the copy
 herdr-app do layout.switch --name mine
+```
+<!-- {: data-highlight="layout.switch"} -->
+
+```bash
+# restore the shipped main
 herdr-app do layout.reset --name main
 ```
-<!-- {: data-highlight="layout.clone; layout.switch"} -->
+<!-- {: data-highlight="layout.reset"} -->
 
 Clones keep their mod references; clone a mod too before editing its code. Herdr restores its shipped layouts on start, and an edited shipped file is moved aside as `<name>-edited`.
 
@@ -368,12 +379,27 @@ Panels, menus, and dialogs are JavaScript programs in `mods/<name>/`. Each has a
 ### Run and attach
 
 ```bash
+# run it and wait
 hc run cargo test
+```
+<!-- {: data-highlight="hc run"} -->
+
+```bash
+# start a server in the background
 hc run --bg --name web bun dev
+```
+<!-- {: data-highlight="--bg"} -->
+
+```bash
+# take over its terminal
 hc attach web
+```
+<!-- {: data-highlight="hc attach"} -->
+
+```bash
+# list live terminals
 hc ls
 ```
-<!-- {: data-highlight="hc run; hc attach"} -->
 
 `hc run` waits and returns the exit code; `--bg` returns at once. After 180 seconds `hc run` leaves the program running and prints its address. Detach with `ctrl+\`.
 
@@ -382,13 +408,31 @@ See: [herdr-core](https://herdr.dev/core/)
 ### Read and send
 
 ```bash
+# read the last 100 lines
 hc read --lines 100 web
+```
+<!-- {: data-highlight="hc read"} -->
+
+```bash
+# send a command
 hc send web "npm test"
+```
+<!-- {: data-highlight="hc send"} -->
+
+```bash
+# press a key
 hc keys web esc
+```
+
+```bash
+# wait for output
 hc wait web --output ready
+```
+
+```bash
+# stop the current turn
 hc interrupt web
 ```
-<!-- {: data-highlight="hc read; hc send"} -->
 
 `read --lines 0` shows only the visible screen. `send` pastes and presses Enter; `wait --output` matches text printed after the wait starts.
 
@@ -397,12 +441,21 @@ See: [hc manual](https://herdr.dev/core/)
 ### Agents
 
 ```bash
+# start an agent with a task
 hc run --bg --name review claude \
   "Review src/x.rs; no other files"
+```
+
+```bash
+# wait for it to stop
 hc wait review
-hc read --lines 60 review
 ```
 <!-- {: data-highlight="hc wait"} -->
+
+```bash
+# read its screen
+hc read --lines 60 review
+```
 
 A child reports with `hc send <parent-id> "done"`; `wait` returns status, not output, so read afterward. `hc run` without a command starts a shell.
 
@@ -411,13 +464,26 @@ See: [herdr-core](https://herdr.dev/core/)
 ### Remote files
 
 ```bash
+# run on another machine
 hc run --on vps --cwd /srv/app cargo test
+```
+<!-- {: data-highlight="--on"} -->
+
+```bash
+# run without a terminal
 hc exec --on vps --cwd /srv/app git status
+```
+
+```bash
+# read a file there
 hc file read --on vps /srv/app/main.rs
+```
+
+```bash
+# edit a file there
 hc file edit --on vps /srv/app/main.rs \
   --old 'let x = 1;' --new 'let x = 2;'
 ```
-<!-- {: data-highlight="hc file"} -->
 
 Remote paths start at that machine's home; `--cwd` sets the folder. `file edit` needs the old text exactly once, and all `--old`/`--new` pairs succeed or none do.
 
@@ -437,11 +503,21 @@ See: [herdr-core](https://herdr.dev/core/)
 ### Server and update
 
 ```bash
+# show the core
 hc server status
+```
+<!-- {: data-highlight="hc server"} -->
+
+```bash
+# stop the core
 hc server stop
+```
+
+```bash
+# update and restart
 hc update
 ```
-<!-- {: data-highlight="hc server; hc update"} -->
+<!-- {: data-highlight="hc update"} -->
 
 `server stop` parks kept terminals; the next core start gives them shells. `hc update` keeps running terminals and restarts an older core.
 
@@ -452,11 +528,20 @@ See: [hc manual](https://herdr.dev/core/)
 ### Inspect
 
 ```bash
+# list spaces, tabs, and terminals
 herdr-app ls
-herdr-app status
-herdr-app commands
 ```
 <!-- {: data-highlight="herdr-app ls"} -->
+
+```bash
+# show the window state
+herdr-app status
+```
+
+```bash
+# list every command
+herdr-app commands
+```
 
 `ls` prints spaces, their tabs, and their terminals with pane IDs. `status` shows the layout, focus, overlays, and file errors; `commands` works without a window.
 
@@ -465,15 +550,27 @@ See: [Commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.
 ### Run a command
 
 ```bash
+# create a space rooted at a repo
 herdr-app do space.new --name api \
   --folder /path/to/api
+```
+
+```bash
+# start a task tab with its agent
 herdr-app do tab.new --name "fix login" \
   --argv '["claude"]' --task "Look at the login bug"
+```
+
+```bash
+# split a pane beside p12
 herdr-app do pane.split --direction right \
   --pane p12
+```
+
+```bash
+# jump the window to an agent
 herdr-app do agent.focus --terminal t7
 ```
-<!-- {: data-highlight="herdr-app do"} -->
 
 `do` prints the created IDs, or `{ "error": "..." }` and exits 1. Pass `--focus false` to make a space or tab without showing it; `--machine` places it on another computer.
 
@@ -482,11 +579,21 @@ See: [Commands](https://github.com/herdrdev/herdr-app/blob/master/docs/commands.
 ### Screenshot and feedback
 
 ```bash
+# save the window frame
 herdr-app shot /tmp/window.png
+```
+<!-- {: data-highlight="herdr-app shot"} -->
+
+```bash
+# check a mod
 herdr-app check ~/.config/herdr-app/mods/hello
+```
+
+```bash
+# draft feedback
 herdr-app feedback "The sidebar froze"
 ```
-<!-- {: data-highlight="herdr-app shot; herdr-app feedback"} -->
+<!-- {: data-highlight="herdr-app feedback"} -->
 
 `shot` saves the window's own frame at full pixel size. `feedback` drafts a report for you to review; it never sends by itself.
 

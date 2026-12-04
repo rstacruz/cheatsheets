@@ -2,7 +2,13 @@
 title: Vagrantfile
 subtitle: Vagrant configuration file
 logo: { src: /assets/logos/vagrant.svg }
-category: Devops
+category: Hidden
+# Vagrant reached end of life in 2026; HCP Vagrant boxes end 2026-12-31.
+tags: [Archived]
+archived: |
+  Vagrant reached end of life in 2026, and HashiCorp's public box registry
+  ends operations on 31 December 2026. Use [Docker](./docker) or a
+  self-hosted box instead.
 intro: |
   A Vagrantfile defines boxes, networking, providers, and provisioning for Vagrant development environments.
 links:
@@ -12,7 +18,6 @@ links:
     url: https://developer.hashicorp.com/vagrant/docs/boxes
   - title: Synced folders
     url: https://developer.hashicorp.com/vagrant/docs/synced-folders/basic_usage
-tier: t3
 last_verified_with: "Vagrant 2.4.9."
 created_at: 2014-02-25
 updated: 2026-11-26

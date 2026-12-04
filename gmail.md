@@ -1,7 +1,7 @@
 ---
 title: Gmail
 subtitle: Keyboard shortcuts for email
-logo: { set: simple-icons, name: gmail }
+logo: { src: /assets/logos/gmail.svg }
 category: Apps
 created_at: 2026-12-04
 updated: 2026-12-04

@@ -1,7 +1,7 @@
 ---
 title: PyTorch
 subtitle: Tensor library for deep learning
-logo: { set: simple-icons, name: pytorch }
+logo: { src: /assets/logos/pytorch.svg }
 category: Python
 created_at: 2026-12-04
 updated: 2026-12-04

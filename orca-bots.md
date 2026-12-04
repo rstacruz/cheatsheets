@@ -46,6 +46,9 @@ links:
 
 ### Create a bot
 
+![The New bot dialog names the bot, describes its job, and picks its computer and agent](/assets/illustrations/orca-new-bot.svg "Name the bot, say what it does, then pick its computer and agent.")
+<!-- {: .-figure } -->
+
 1. In **Bots**, select **+** → **New bot** → **Start from scratch**, or **Browse templates**.
 2. Name it, describe its job in one sentence, and check the computer and agent it runs on.
 3. Select **Create**. A template arrives with a purpose; its schedules start off.
@@ -194,18 +197,6 @@ A tool added this way belongs to that bot only. For apps Orca does not connect i
 See: [Other apps and tools](https://orca.dev/docs/bots/connectors#other-apps-and-tools)
 
 ## Manage safely
-
-### Permissions
-
-| **Mode** | Behaviour |
-| --- | --- |
-| **Ask for approval** | Stops before it acts |
-| **Accept edits / Approve for me** | Fewer prompts; agent-dependent |
-| **Full access** | Runs without stopping |
-
-New bots start in **Full access**; switch a shared bot to **Ask for approval** if its agent supports it. Every chat and automation run stays in history; remove a connector or pause an automation from the bot's settings.
-
-See: [Permissions](https://orca.dev/docs/bots/security#permissions)
 
 ### Who can ask
 

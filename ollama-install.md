@@ -7,9 +7,10 @@ category: Agents
 layout: snippet
 parent: /ollama
 description: "Run `curl -fsSL https://ollama.com/install.sh | sh` to install the CLI and server; rerun it to upgrade the install."
-last_verified_with: "Ollama 0.40.16."
+last_verified_with: "Ollama 0.40.21."
 created_at: 2026-11-30
-updated: 2026-11-30
+updated: 2026-12-05
+last_verified_at: 2026-12-05
 links:
   - title: Quickstart
     url: https://docs.ollama.com/quickstart.md
@@ -52,4 +53,4 @@ ollama --version
 ```
 <!-- {: data-highlight="--version"} -->
 
-**Prints the CLI version.** Running `ollama` with no arguments starts interactive setup. See [Quickstart](https://docs.ollama.com/quickstart.md#get-started).
+**Prints the CLI version.** Run `ollama help` to list the commands. See [CLI reference](https://docs.ollama.com/cli.md).

@@ -7,9 +7,10 @@ category: Agents
 layout: snippet
 parent: /ollama
 description: "Run `CUDA_VISIBLE_DEVICES=0 ollama serve` to limit Ollama to one NVIDIA GPU; use UUIDs when device IDs vary."
-last_verified_with: "Ollama 0.40.16."
+last_verified_with: "Ollama 0.40.21."
 created_at: 2026-11-30
 updated: 2026-11-30
+last_verified_at: 2026-12-05
 links:
   - title: Hardware support
     url: https://docs.ollama.com/gpu.md

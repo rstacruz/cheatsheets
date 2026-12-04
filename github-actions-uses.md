@@ -6,9 +6,10 @@ category: Devops
 layout: snippet
 parent: /github-actions
 description: "Call `actions/setup-node@v7` with `with` to pass inputs like `node-version: 24` to a published action."
-last_verified_with: "actions/setup-node 7.1.0, actions/checkout 7.0.1, codeql-action 4."
+last_verified_with: "actions/setup-node 7.2.0, actions/checkout 7.0.1, codeql-action 4, docker/build-push-action 7.4.0."
 created_at: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-05
+last_verified_at: 2026-12-05
 links:
   - title: steps.uses
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsuses
@@ -63,11 +64,11 @@ links:
 <!-- {: .-snippet} -->
 
 ```yaml
-- uses: docker://alpine:3.21
+- uses: docker://alpine:3.25
   with:
     args: echo hello
 ```
-<!-- {: data-highlight="docker://alpine:3.21"} -->
+<!-- {: data-highlight="docker://alpine:3.25"} -->
 
 **Runs a Docker image.** It runs as a step. `args` and `entrypoint` control what it executes. See [Docker actions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsuses).
 

@@ -44,9 +44,13 @@ from typing import ParamSpec, TypeVar
 P = ParamSpec("P")
 R = TypeVar("R")
 
-def wrap(fn: Callable[P, R]) -> Callable[P, R]:
-    return fn
+def log(fn: Callable[P, R]) -> Callable[P, R]:
+    def w(
+        *args: P.args, **kwargs: P.kwargs
+    ) -> R:
+        return fn(*args, **kwargs)
+    return w
 ```
-<!-- {: data-highlight='ParamSpec("P")'} -->
+<!-- {: data-highlight="P.args; P.kwargs"} -->
 
-**Keeps the wrapped signature.** `ParamSpec` forwards every argument and keyword. See [ParamSpec](https://docs.python.org/3/library/typing.html#typing.ParamSpec).
+**Keeps the whole signature.** `P` holds every parameter and `R` the result, so decorated functions keep their types. See [ParamSpec](https://docs.python.org/3/library/typing.html#typing.ParamSpec).

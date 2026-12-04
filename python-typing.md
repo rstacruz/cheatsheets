@@ -268,7 +268,30 @@ print(ints.get(), text.get())
 
 See: [Generic](https://docs.python.org/3/library/typing.html#typing.Generic)
 
-### Callbacks and ParamSpec
+### Callbacks
+
+```py
+from collections.abc import Callable
+
+def apply(fn: Callable[[int], str], x: int) -> str:
+    return fn(x)
+
+def compare(fn: Callable[[int, str], bool]) -> bool:
+    return fn(1, "x")
+
+def run(fn: Callable[..., str]) -> str:
+    return fn()
+
+print(apply(str, 3), compare(lambda n, s: n > 0))
+print(run(lambda: "ok"))
+```
+<!-- {: data-highlight="Callable[[int], str]"} -->
+
+The last item in `[...]` is the return type; the rest are parameters.
+
+See: [Callable](https://docs.python.org/3/library/typing.html#typing.Callable)
+
+### ParamSpec decorators
 
 ```py
 from collections.abc import Callable
@@ -277,21 +300,21 @@ from typing import ParamSpec, TypeVar
 P = ParamSpec("P")
 R = TypeVar("R")
 
-def wrap(fn: Callable[P, R]) -> Callable[P, R]:
-    return fn
+def log(fn: Callable[P, R]) -> Callable[P, R]:
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
+        print("call", fn.__name__)
+        return fn(*args, **kwargs)
+    return wrapper
 
-@wrap
+@log
 def add(x: int, y: int) -> int:
     return x + y
 
-def call(fn: Callable[[int], str], x: int) -> str:
-    return fn(x)
-
-print(add(1, 2), call(str, 3))
+print(add(1, 2))
 ```
-<!-- {: data-highlight='Callable[P, R]; ParamSpec("P")'} -->
+<!-- {: data-highlight='ParamSpec("P"); P.args; P.kwargs'} -->
 
-Use `Callable[[int], str]` for plain callbacks and `ParamSpec` for decorators.
+`P` captures every parameter; `R` captures only the return type.
 
 See: [ParamSpec](https://docs.python.org/3/library/typing.html#typing.ParamSpec)
 

@@ -45,20 +45,6 @@ links:
 
 ## Get started
 
-### Desktop app
-
-| Install | Platform |
-| --- | --- |
-| `Antigravity.dmg` → Applications | macOS 13+ |
-| `Antigravity-x64.exe` wizard | Windows 10+ |
-| `tar -xzf Antigravity.tar.gz` | Linux |
-
-<!-- {: .-headers} -->
-
-Linux needs glibc ≥ 2.28 and glibcxx ≥ 3.4.25. The App is a standalone command center; the separate IDE keeps the editor and Agent panel.
-
-See: [Get started](https://antigravity.google/docs/getting-started/)
-
 ### CLI install
 
 #### Unix
@@ -73,41 +59,21 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash
 agy --version
 ```
 
-#### Output
-
-```text
-1.5.24
-```
-
 The binary lands in `~/.local/bin/agy`. On Windows, run `irm https://antigravity.google/cli/install.ps1 | iex`; there is no official npm package.
 
 See: [Get started](https://antigravity.google/docs/getting-started/)
 
-### Sign in
+### Editors and desktop
 
-| Method | How |
-| --- | --- |
-| Personal | Browser OAuth; the keyring reuses the session |
-| Over SSH | Open the printed URL, paste the code |
-| Headless | `modelProvider: "gemini"` + `GEMINI_API_KEY` |
-| Enterprise | `AGY_ADC_AUTH=true` with ADC |
-
-A bare `GEMINI_API_KEY` has no effect without `modelProvider`. Use `/logout` in the CLI to purge saved profiles.
-
-See: [Authenticate](https://antigravity.google/docs/install/)
-
-### IDE extensions
-
-| Minimum | Editor |
-| --- | --- |
-| `1.90` | VS Code |
-| `2026.2.1` | JetBrains |
-| `0.140.0` | Zed |
-| `17.14` | Visual Studio |
-| `27 beta 6` | Xcode |
-| `2026-06` | Eclipse |
-
-VS Code installs `Google.google-antigravity`; the standalone IDE is downloaded from the same page. Enterprise sign-in works in extensions, not the standalone IDE.
+- [Desktop app](https://antigravity.google/docs/getting-started/)
+- [VS Code](https://antigravity.google/docs/ide/extensions/vscode/)
+- [JetBrains](https://antigravity.google/docs/ide/extensions/jetbrains/)
+- [Visual Studio](https://antigravity.google/docs/ide/extensions/visual-studio/)
+- [Zed](https://antigravity.google/docs/ide/extensions/zed/)
+- [Xcode](https://antigravity.google/docs/ide/extensions/xcode/)
+- [Eclipse](https://antigravity.google/docs/ide/extensions/eclipse/)
+- [Android Studio](https://antigravity.google/docs/ide/extensions/android-studio/)
+<!-- {: .-also-see} -->
 
 See: [IDE extensions](https://antigravity.google/docs/ide/extensions/)
 
@@ -121,127 +87,47 @@ Requires Python 3.10+; use `export GEMINI_API_KEY=...` or Google Cloud ADC for c
 
 See: [SDK overview](https://antigravity.google/docs/sdk/overview/)
 
-## Agent Manager
+## Shortcuts
 
-### Projects
+### App
 
-| Command | Use |
+| Shortcut | Action |
 | --- | --- |
-| `agy --project=my-app` | Join an existing project |
-| `agy --new-project` | Create a project at startup |
-| `agy --add-dir ../api` | Add a workspace folder |
-
-In the App, use **New Project** → **Add Folder**. Projects group folders and can run agents in a separate Git worktree.
-
-See: [Projects](https://antigravity.google/docs/projects/)
-
-### Parallel agents
-
-| Command | Use |
-| --- | --- |
-| `/agents` | Open the Agent Manager panel |
-| `/swarm <task>` | Named workers and a verifier |
-| `/teamwork <task>` | Long-horizon agent teams |
-| `Alt+S` | Open the live swarm board |
-
-Subagents run in isolated contexts, optionally in a separate worktree; `Alt+J` jumps to one awaiting approval. See: [Swarm](https://antigravity.google/docs/swarm/)
-
-### Conversations
-
-| Command | Use |
-| --- | --- |
-| `agy -c` | Continue the most recent conversation |
-| `agy --conversation <id>` | Resume by conversation ID |
-| `agy conversations list` | List saved conversations |
-| `/fork` | Clone the current thread |
-
-The picker also imports conversations started in the Antigravity App. See: [Resume](https://antigravity.google/docs/cli/commands/resume/)
-
-### Execution modes
-
-| Mode | Behaviour |
-| --- | --- |
-| `default` | Ask before edits and commands |
-| `accept-edits` | Auto-approve workspace edits |
-| `auto` | Sandbox commands, auto-approve edits |
-| `plan` | Research and outline before coding |
-
-Press `Shift+Tab` to cycle modes, or set one at launch with `--mode`. `auto` needs the terminal sandbox and is unavailable for business accounts.
-
-See: [Modes](https://antigravity.google/docs/cli/modes/)
-
-## Artifacts
-
-### Review in the CLI
-
-![A review panel opens over the terminal session, showing a plan and a diff with y to approve and n to reject](/assets/illustrations/antigravity-artifact-review.svg "Approve the plan before the agent edits files.")
-<!-- {: .-figure } -->
-
-| Key | Action |
-| --- | --- |
-| `Ctrl+R` | Open Artifact Review |
-| `y` / `n` | Approve or reject |
-| `Shift+A` | Approve all artifacts |
-| `p` | Preview an artifact |
+| `Cmd/Ctrl+K` | Conversation picker |
+| `Cmd/Ctrl+P` | File search |
+| `Cmd/Ctrl+N` | New conversation |
+| `Cmd/Ctrl+L` | Focus message box |
+| `Cmd/Ctrl+J` | Toggle terminal |
+| `Cmd/Ctrl+,` | Settings |
 <!-- {: .-shortcuts} -->
 
-`Ctrl+R` also opens the Artifact Picker when a status-bar notification appears. See: [Artifacts](https://antigravity.google/docs/cli/artifacts/)
+Use **Cmd** on macOS and **Ctrl** on Windows/Linux. See: [Get started](https://antigravity.google/docs/getting-started/)
 
-### Review in the App
+### CLI
 
-| Where | Shows |
+| Shortcut | Action |
 | --- | --- |
-| **Side panel** | Plans, diffs, recordings |
-| **Overview** | Artifacts from this conversation |
-| **Inline comment** | Steering feedback |
+| `Ctrl+R` | Artifact Review |
+| `Shift+Tab` | Cycle execution modes |
+| `Ctrl+C` | Interrupt; press twice to exit |
+| `Ctrl+D` | Exit on an empty prompt |
+| `Alt+J` | Next subagent awaiting approval |
+| `Ctrl+K` | Approve a pending request |
+<!-- {: .-shortcuts} -->
 
-Comment on a plan before the agent edits files; approval gates pause at milestones rather than every tool call.
+`Esc` closes panels and halts streams. See: [CLI commands](https://antigravity.google/docs/cli/reference/)
 
-See: [Artifacts](https://antigravity.google/docs/artifacts/)
+### IDE
 
-### Types
-
-- `Implementation plan`
-- `Multi-file diff`
-- `Architecture diagram`
-- `Browser recording`
-- `Interactive HTML`
-- `Image`
-<!-- {: .-enum-wide} -->
-
-Artifacts are mostly produced in Planning mode. See: [Artifacts](https://antigravity.google/docs/artifacts/)
-
-### Plan before edits
-
-```bash
-agy -i "/plan a fix for the failing checkout tests"
-```
-<!-- {: data-highlight="/plan"} -->
-
-The plan is reviewable before the agent writes code. See: [Plan mode](https://antigravity.google/docs/plan/)
-
-## Browser control
-
-### Built-in browser
-
-```text
-/browser test the signup flow
-```
-<!-- {: data-highlight="/browser"} -->
-
-Personal accounts on App v2.30.0+ get a built-in browser with parallel `browser` subagents, isolated tabs, and pause-and-resume at sign-in steps.
-
-See: [Browser](https://antigravity.google/docs/browser/)
-
-### Chrome DevTools
-
-| Setup | Step |
+| Shortcut | Action |
 | --- | --- |
-| `chrome://inspect/#remote-debugging` | Allow remote debugging |
-| `/browser check the layout` | Delegate the UI check |
-| **Allow** | Approve within 60 seconds |
+| `Cmd/Ctrl+L` | Focus the Agent panel |
+| `Cmd/Ctrl+Shift+L` | New conversation |
+| `Option/Alt+Enter` | Accept inline change |
+| `Option/Alt+Shift+Enter` | Reject inline change |
+<!-- {: .-shortcuts} -->
 
-The CLI, business accounts, and IDE extensions drive local Chrome 144+ through Chrome DevTools MCP. See: [Browser](https://antigravity.google/docs/browser/)
+Selecting lines before `Cmd/Ctrl+L` adds them to the prompt. See: [Get started](https://antigravity.google/docs/getting-started/)
 
 ## CLI reference
 
@@ -298,11 +184,135 @@ Run `agy help <subcommand>` for flags. See: [CLI commands](https://antigravity.g
 agy -p "summarize README" \
   --output-format json | jq -r '.response'
 ```
-<!-- {: data-highlight="--output-format json"} -->
+<!-- {: data-highlight="-p; --output-format json"} -->
 
 `json` prints one envelope with `response`, `usage`, and `conversation_id`; `stream-json` emits newline-delimited events.
 
 See: [Headless mode](https://antigravity.google/docs/cli/headless/)
+
+## Agent Manager
+
+### Execution modes
+
+| Mode | Behaviour |
+| --- | --- |
+| `default` | Ask before edits and commands |
+| `accept-edits` | Auto-approve workspace edits |
+| `auto` | Sandbox commands, auto-approve edits |
+| `plan` | Research and outline before coding |
+
+Press `Shift+Tab` to cycle modes, or set one at launch with `--mode`. `auto` needs the terminal sandbox and is unavailable for business accounts.
+
+See: [Modes](https://antigravity.google/docs/cli/modes/)
+
+### Conversations
+
+| Command | Use |
+| --- | --- |
+| `agy -c` | Continue the most recent conversation |
+| `agy --conversation <id>` | Resume by conversation ID |
+| `agy conversations list` | List saved conversations |
+| `/fork` | Clone the current thread |
+
+The picker also imports conversations started in the Antigravity App. See: [Resume](https://antigravity.google/docs/cli/commands/resume/)
+
+### Parallel agents
+
+| Command | Use |
+| --- | --- |
+| `/agents` | Open the Agent Manager panel |
+| `/swarm <task>` | Named workers and a verifier |
+| `/teamwork <task>` | Long-horizon agent teams |
+| `Alt+S` | Open the live swarm board |
+
+Subagents run in isolated contexts, optionally in a separate worktree; `Alt+J` jumps to one awaiting approval. See: [Swarm](https://antigravity.google/docs/swarm/)
+
+### Projects
+
+| Command | Use |
+| --- | --- |
+| `agy --project=my-app` | Join an existing project |
+| `agy --new-project` | Create a project at startup |
+| `agy --add-dir ../api` | Add a workspace folder |
+
+In the App, use **New Project** → **Add Folder**. Projects group folders and can run agents in a separate Git worktree.
+
+See: [Projects](https://antigravity.google/docs/projects/)
+
+## Artifacts
+
+### Plan before edits
+
+```bash
+agy -i "/plan a fix for the failing checkout tests"
+```
+<!-- {: data-highlight="/plan"} -->
+
+The plan is reviewable before the agent writes code. See: [Plan mode](https://antigravity.google/docs/plan/)
+
+### Review in the CLI
+
+![A review panel opens over the terminal session, showing a plan and a diff with y to approve and n to reject](/assets/illustrations/antigravity-artifact-review.svg "Approve the plan before the agent edits files.")
+<!-- {: .-figure } -->
+
+| Key | Action |
+| --- | --- |
+| `Ctrl+R` | Open Artifact Review |
+| `y` / `n` | Approve or reject |
+| `Shift+A` | Approve all artifacts |
+| `p` | Preview an artifact |
+<!-- {: .-shortcuts} -->
+
+`Ctrl+R` also opens the Artifact Picker when a status-bar notification appears. See: [Artifacts](https://antigravity.google/docs/cli/artifacts/)
+
+### Review in the App
+
+![Review an artifact beside the conversation and comment inline before approving](/assets/illustrations/antigravity-app-review.svg "Artifacts sit beside the chat, with comments inline.")
+<!-- {: .-figure } -->
+
+| Where | Shows |
+| --- | --- |
+| **Side panel** | Plans, diffs, recordings |
+| **Overview** | Artifacts from this conversation |
+| **Inline comment** | Steering feedback |
+
+Comment on a plan before the agent edits files; approval gates pause at milestones rather than every tool call.
+
+See: [Artifacts](https://antigravity.google/docs/artifacts/)
+
+### Types
+
+- `Implementation plan`
+- `Multi-file diff`
+- `Architecture diagram`
+- `Browser recording`
+- `Interactive HTML`
+- `Image`
+<!-- {: .-enum-wide} -->
+
+Artifacts are mostly produced in Planning mode. See: [Artifacts](https://antigravity.google/docs/artifacts/)
+
+## Browser control
+
+### Built-in browser
+
+```text
+/browser test the signup flow
+```
+<!-- {: data-highlight="/browser"} -->
+
+Personal accounts on App v2.30.0+ get a built-in browser with parallel `browser` subagents, isolated tabs, and pause-and-resume at sign-in steps.
+
+See: [Browser](https://antigravity.google/docs/browser/)
+
+### Chrome DevTools
+
+| Setup | Step |
+| --- | --- |
+| `chrome://inspect/#remote-debugging` | Allow remote debugging |
+| `/browser check the layout` | Delegate the UI check |
+
+The CLI, business accounts, and IDE extensions drive local Chrome 144+ through Chrome DevTools MCP. Approve the connection in Chrome within 60 seconds. See: [Browser](https://antigravity.google/docs/browser/)
 
 ## Customize
 
@@ -344,65 +354,10 @@ Remote servers use Streamable HTTP; legacy HTTP+SSE is unsupported. See: [MCP](h
 
 Edit `~/.gemini/antigravity-cli/settings.json` or run `/config`. See: [CLI commands](https://antigravity.google/docs/cli/reference/)
 
-## Shortcuts
-
-### App
-
-| Shortcut | Action |
-| --- | --- |
-| `Cmd/Ctrl+K` | Conversation picker |
-| `Cmd/Ctrl+P` | File search |
-| `Cmd/Ctrl+N` | New conversation |
-| `Cmd/Ctrl+L` | Focus message box |
-| `Cmd/Ctrl+J` | Toggle terminal |
-| `Cmd/Ctrl+,` | Settings |
-<!-- {: .-shortcuts} -->
-
-Use **Cmd** on macOS and **Ctrl** on Windows/Linux. See: [Get started](https://antigravity.google/docs/getting-started/)
-
-### CLI
-
-| Shortcut | Action |
-| --- | --- |
-| `Ctrl+R` | Artifact Review |
-| `Shift+Tab` | Cycle execution modes |
-| `Ctrl+C` | Interrupt; press twice to exit |
-| `Ctrl+D` | Exit on an empty prompt |
-| `Alt+J` | Next subagent awaiting approval |
-| `Ctrl+K` | Approve a pending request |
-<!-- {: .-shortcuts} -->
-
-`Esc` closes panels and halts streams. See: [CLI commands](https://antigravity.google/docs/cli/reference/)
-
-### IDE
-
-| Shortcut | Action |
-| --- | --- |
-| `Cmd/Ctrl+L` | Focus the Agent panel |
-| `Cmd/Ctrl+Shift+L` | New conversation |
-| `Option/Alt+Enter` | Accept inline change |
-| `Option/Alt+Shift+Enter` | Reject inline change |
-<!-- {: .-shortcuts} -->
-
-Selecting lines before `Cmd/Ctrl+L` adds them to the prompt. See: [Get started](https://antigravity.google/docs/getting-started/)
-
-## Related tools
-
-### Pick a companion sheet
+## Also see
 
 - [Gemini CLI cheatsheet](./gemini-cli)
 - [Claude Code cheatsheet](./claude-code)
 - [Cursor CLI cheatsheet](./cursor-cli)
 - [VS Code cheatsheet](./vscode)
-
-See: [Antigravity overview](https://antigravity.google/docs/overview/)
-
-### Bring your setup
-
-```text
-App → Bring over my setup
-```
-
-First launch can import MCP servers, skills, rules, and instructions from other agents.
-
-See: [Migration](https://antigravity.google/docs/migration/claude-code)
+- [Antigravity overview](https://antigravity.google/docs/overview/)

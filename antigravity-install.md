@@ -16,7 +16,7 @@ fragments:
   - "curl -fsSL"
   - "install.sh"
   - "irm"
-  - "1.5.24"
+  - "agy update"
   - "~/.local/bin"
   - "Antigravity.dmg"
   - "tar -xzf"
@@ -48,18 +48,10 @@ curl -fsSL "$url" | bash
 ### Check the version
 <!-- {: .-snippet} -->
 
-#### Command
-
 ```bash
 agy --version
 ```
 <!-- {: data-highlight="agy --version"} -->
-
-#### Output
-
-```text
-1.5.24
-```
 
 **Prints the installed version.** Use `agy update` to upgrade. See [CLI commands](https://antigravity.google/docs/cli/reference/).
 

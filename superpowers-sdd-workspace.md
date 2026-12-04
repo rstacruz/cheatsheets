@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: power }
 category: Agents
 layout: snippet
 parent: /superpowers
-description: "Run `bash scripts/sdd-workspace PLAN_FILE` to create the plan's `.superpowers/sdd/` workspace, then read `progress.md` before dispatching tasks."
+description: "Run `bash <skill-dir>/scripts/sdd-workspace PLAN_FILE` from the skill directory to create the `.superpowers/sdd/` ledger workspace for a plan."
 last_verified_with: "obra/superpowers 7.0.2."
 created_at: 2026-12-05
 updated: 2026-12-05
@@ -25,12 +25,12 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-bash scripts/sdd-workspace PLAN_FILE
+bash <skill-dir>/scripts/sdd-workspace PLAN_FILE
 # <repo>/.superpowers/sdd/<plan>/
 ```
 <!-- {: data-highlight="sdd-workspace"} -->
 
-**Names one directory per plan.** The workspace holds the ledger, briefs, reports, and review packages. See [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0.2/skills/subagent-driven-development/SKILL.md).
+**Names one directory per plan.** `<skill-dir>` is `skills/subagent-driven-development/`; the workspace holds the ledger, briefs, reports, and review packages. See [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0.2/skills/subagent-driven-development/SKILL.md).
 
 ### Read the ledger
 <!-- {: .-snippet} -->
@@ -47,7 +47,7 @@ cat .superpowers/sdd/<plan>/progress.md
 <!-- {: .-snippet} -->
 
 ```bash
-bash scripts/sdd-workspace \
+bash <skill-dir>/scripts/sdd-workspace \
   -C /path/to/repo PLAN_FILE
 ```
 <!-- {: data-highlight="-C /path/to/repo"} -->

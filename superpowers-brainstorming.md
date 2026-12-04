@@ -46,9 +46,9 @@ docs/superpowers/specs/2026-12-05-sso-design.md
 <!-- {: .-snippet} -->
 
 ```bash
-bash scripts/start-server.sh \
+bash <skill-dir>/scripts/start-server.sh \
   --project-dir . --open
 ```
-<!-- {: data-highlight="--project-dir"} -->
+<!-- {: data-highlight="start-server.sh"} -->
 
-**Shows screens in a browser.** The server records clicks in `state_dir/events`; add `.superpowers/` to `.gitignore`. See [visual companion](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/visual-companion.md).
+**Shows screens in a browser.** Run from `skills/brainstorming/`. The server serves HTML from `screen_dir` and records clicks in `state_dir/events`; add `.superpowers/` to `.gitignore`. See [visual companion](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/visual-companion.md).

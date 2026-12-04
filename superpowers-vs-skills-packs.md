@@ -7,7 +7,7 @@ category: Agents
 layout: snippet
 parent: /superpowers
 description: "Choose Superpowers for plugin-installed, model-invoked work with an SDD ledger; choose Matt Pocock skills for user-invoked spec-to-tickets work with ADRs."
-last_verified_with: "obra/superpowers 7.0.2., mattpocock-skills 1.3.2."
+last_verified_with: "obra/superpowers 7.0.2, mattpocock-skills 1.3.2."
 created_at: 2026-12-05
 updated: 2026-12-05
 last_verified_at: 2026-12-05
@@ -36,20 +36,10 @@ Matt Pocock: user-invoked, tickets
 <!-- {: .-snippet} -->
 
 ```text
-docs/superpowers/specs/ → .superpowers/sdd/
-GLOSSARY.md → docs/adr/
+Spec:   docs/superpowers/specs/
+Ledger: .superpowers/sdd/
+Terms:  GLOSSARY.md, docs/adr/
 ```
 <!-- {: data-highlight=".superpowers/sdd/; docs/adr/"} -->
 
-**Tracks work differently.** Superpowers keeps one ledger per plan; the other pack slices a spec into tracker tickets and records domain terms and ADRs. See [writing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/writing-plans/SKILL.md) and [to-tickets](https://www.aihero.dev/skills-to-tickets).
-
-### Read both references
-<!-- {: .-snippet} -->
-
-```text
-/superpowers
-/mattpocock-skills
-```
-<!-- {: data-highlight="/superpowers; /mattpocock-skills"} -->
-
-**Uses both cheatsheets.** Each sheet owns its install and pipeline details; this page only names the seam. See [Superpowers cheatsheet](/superpowers) and [Matt Pocock skills cheatsheet](/mattpocock-skills).
+**Tracks artifacts separately.** Superpowers keeps a design doc, plan, and ledger; the other pack keeps a spec, glossary, ADRs, and tickets. See [writing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/writing-plans/SKILL.md) and [to-tickets](https://www.aihero.dev/skills-to-tickets).

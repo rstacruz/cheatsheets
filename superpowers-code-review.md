@@ -52,6 +52,6 @@ Critical → fix immediately
 Important → fix before proceeding
 Minor → note for later
 ```
-<!-- {: data-highlight="Critical"} -->
+<!-- {: data-highlight="Critical; Important; Minor"} -->
 
 **Push back with reasoning.** Verify a finding against the code before implementing it. See [receiving-code-review](https://github.com/obra/superpowers/blob/v7.0.2/skills/receiving-code-review/SKILL.md).

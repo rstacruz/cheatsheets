@@ -47,14 +47,11 @@ links:
 
 | Layer | What it supplies |
 | --- | --- |
-| Skill pack | 15 skills in `skills/<name>/SKILL.md`, each with `name` and `description` frontmatter |
-| Bootstrap | `using-superpowers` tells the agent to invoke a skill before any response |
-| Methodology | Design → plan → execute → review → finish, with gates between stages |
+| Skill pack | 15 skills in `SKILL.md` |
+| Bootstrap | Invoke a skill before responding |
+| Methodology | Design → plan → execute → review → finish |
 
 See: [Superpowers](https://github.com/obra/superpowers)
-
-[Matt Pocock skills cheatsheet](./mattpocock-skills)
-<!-- {: .-crosslink} -->
 
 ### Install
 
@@ -67,6 +64,7 @@ See: [Superpowers](https://github.com/obra/superpowers)
 | `pi install git:github.com/obra/superpowers` | Pi |
 | `/add-plugin superpowers` | Cursor |
 | --- | --- |
+| `copilot plugin marketplace add obra/superpowers-marketplace` | Copilot CLI (first) |
 | `copilot plugin install superpowers@superpowers-marketplace` | Copilot CLI |
 | `/plugins` → search `superpowers` → Install | Codex |
 | `devin plugins install obra/superpowers` | Devin CLI |
@@ -94,11 +92,11 @@ See: [Acceptance test](https://github.com/obra/superpowers/blob/v7.0.2/AGENTS.md
 ```text
 SessionStart → hooks/session-start → using-superpowers
 Claude Code: superpowers:brainstorming
-OpenCode:    brainstormingskill tool → name: brainstorming
+OpenCode:    skill tool → name: brainstorming
 ```
 <!-- {: data-highlight="superpowers:brainstorming"} -->
 
-OpenCode:    skill tool → name: brainstorming
+Namespacing is harness-specific. The bootstrap announces `Using [skill] to [purpose]` before following it.
 
 See: [using-superpowers](https://github.com/obra/superpowers/blob/v7.0.2/skills/using-superpowers/SKILL.md)
 
@@ -127,7 +125,7 @@ See: [Basic workflow](https://github.com/obra/superpowers#the-basic-workflow)
 
 ```text
 docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md
-# goals, constraints, approaches, what is left to the builder
+# goals, non-goals, constraints, approaches
 ```
 <!-- {: data-highlight="docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md"} -->
 
@@ -145,11 +143,17 @@ See: [brainstorming](https://github.com/obra/superpowers/blob/v7.0.2/skills/brai
 **Spec:** docs/superpowers/specs/YYYY-MM-DD-feature-design.md
 
 ## Global Constraints
+- One-line project-wide rules
+
+## Review Focus
+- What reviewers must check
+
+### Task 1: short name
 - [ ] Write the failing test — `path/to/test.ts`
-- [ ] Run: `npm test <file>`
+- [ ] Run `npm test <file>`
 - [ ] Expected: RED, then GREEN
 ```
-<!-- {: data-highlight="Run:"} -->
+<!-- {: data-highlight="## Global Constraints"} -->
 
 Plans go to `docs/superpowers/plans/YYYY-MM-DD-<feature>.md`. Each task names exact files, interfaces, and verification.
 
@@ -189,14 +193,14 @@ See: [using-git-worktrees](https://github.com/obra/superpowers/blob/v7.0.2/skill
 | `brainstorming` | Before building anything | Agreed design or design doc |
 | `using-git-worktrees` | Design approved | Isolated worktree and baseline |
 | `writing-plans` | Design ready | Bite-sized TDD tasks |
-| --- | --- |
 | `subagent-driven-development` | Independent tasks | Fresh implementer per task |
+| --- | --- | --- |
 | `executing-plans` | Inline execution chosen | Same ledger, one context |
 | `test-driven-development` | Any feature or fix | RED → GREEN → REFACTOR |
 | `systematic-debugging` | Any bug or test failure | Root cause before a fix |
 | `verification-before-completion` | Before claiming done | Fresh command output |
 | `requesting-code-review` | Between tasks and before merge | Reviewer brief with SHAs |
-| --- | --- |
+| --- | --- | --- |
 | `receiving-code-review` | On review comments | Verified, one-at-a-time fixes |
 | `dispatching-parallel-agents` | 2+ independent problems | Concurrent domain agents |
 | `finishing-a-development-branch` | Tests green, work complete | Merge, PR, or keep menu |
@@ -259,36 +263,36 @@ See: [dispatching-parallel-agents](https://github.com/obra/superpowers/blob/v7.0
 ### SDD workspace
 
 ```bash
-bash scripts/sdd-workspace docs/superpowers/plans/feature.md
+bash <skill-dir>/scripts/sdd-workspace PLAN_FILE
 # <repo>/.superpowers/sdd/feature/progress.md
 ```
 <!-- {: data-highlight="sdd-workspace"} -->
 
-Each plan owns one git-ignored directory. The ledger survives compaction; a missing ledger means resume from `git log`.
+`<skill-dir>` is `skills/subagent-driven-development/`. Each plan owns one git-ignored directory; the ledger survives compaction.
 
 See: [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0.2/skills/subagent-driven-development/SKILL.md)
 
 ### Inline ledger
 
 ```bash
-bash scripts/task-start PLAN_FILE 1
-bash scripts/task-done PLAN_FILE 1 BASE \
+bash <skill-dir>/scripts/task-start PLAN_FILE 1
+bash <skill-dir>/scripts/task-done PLAN_FILE 1 BASE \
   -- npm test
 ```
 <!-- {: data-highlight="task-start; task-done"} -->
 
-`task-done` writes the ledger only when the named test command passes. Deviations get a `Ruling:` line.
+Run both helpers from `skills/executing-plans/`. `task-done` writes the ledger only when the named test command passes; deviations get a `Ruling:` line.
 
 See: [executing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/executing-plans/SKILL.md)
 
 ### Visual companion
 
 ```bash
-bash scripts/start-server.sh --project-dir . --open
+bash <skill-dir>/scripts/start-server.sh --project-dir . --open
 ```
-<!-- {: data-highlight="--project-dir"} -->
+<!-- {: data-highlight="start-server.sh"} -->
 
-The server writes HTML to `screen_dir` and records clicks in `state_dir/events`. Without `--project-dir`, files land in `/tmp`. Set `SUPERPOWERS_DISABLE_TELEMETRY` to opt out of the version ping.
+The agent writes HTML to `screen_dir`; the server serves it and records clicks in `state_dir/events`. Without `--project-dir`, files land in `/tmp`. Set `SUPERPOWERS_DISABLE_TELEMETRY` to opt out of the version ping. Run from `skills/brainstorming/`.
 
 See: [Visual companion](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/visual-companion.md)
 
@@ -302,7 +306,6 @@ See: [Visual companion](https://github.com/obra/superpowers/blob/v7.0.2/skills/b
 3. Keep the branch as-is
 # detached HEAD: options 2 and 3 only
 ```
-<!-- {: data-highlight="Pull Request"} -->
 
 Discard is not on the menu: it happens only when asked for in so many words, then needs a typed `discard`.
 
@@ -363,11 +366,9 @@ See: [writing-skills](https://github.com/obra/superpowers/blob/v7.0.2/skills/wri
 ### Locations
 
 ```text
-~/.claude/skills/<name>/SKILL.md   personal
-~/.agents/skills/<name>/SKILL.md   cross-runtime
+~/.agents/skills/<name>/SKILL.md
 ```
-<!-- {: data-highlight="~/.agents/skills/"} -->
 
-Name the folder after the skill. The body holds instructions, references, and scripts loaded on demand.
+Cross-runtime skills live here; see `/skills` for harness-specific paths.
 
 See: [Agent skills cheatsheet](/skills), [writing-skills](https://github.com/obra/superpowers/blob/v7.0.2/skills/writing-skills/SKILL.md)

@@ -25,11 +25,12 @@ links:
 <!-- {: .-snippet} -->
 
 ```text
-superpowers@claude-plugins-official
+/plugin install \
+  superpowers@claude-plugins-official
 ```
-<!-- {: data-highlight="superpowers@claude-plugins-official"} -->
+<!-- {: data-highlight="/plugin install"} -->
 
-**Installs from the official marketplace.** Run `/plugin install` with this plugin id. The alternate marketplace needs `/plugin marketplace add obra/superpowers-marketplace` first. See [Claude Code install](https://github.com/obra/superpowers#claude-code).
+**Installs from the official marketplace.** The alternate marketplace needs `/plugin marketplace add obra/superpowers-marketplace` first. See [Claude Code install](https://github.com/obra/superpowers#claude-code).
 
 ### Other harnesses
 <!-- {: .-snippet} -->

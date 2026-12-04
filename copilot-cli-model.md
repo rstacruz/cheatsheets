@@ -17,12 +17,12 @@ fragments:
   - "--session"
   - "--global"
   - "--repo"
-  - "--local"
+  - "reasoning effort"
   - "-p"
   - "--model"
   - "COPILOT_MODEL"
   - "claude-haiku-4.5"
-  - "settings.json"
+  - "gpt-5.3-codex"
 links:
   - title: Copilot CLI cheatsheet
     url: /github-copilot-cli
@@ -41,8 +41,9 @@ links:
 ```text
 /model
 ```
+<!-- {: data-highlight="/model"} -->
 
-**Opens the model picker.** `/models` lists available models; `/model auto` lets Copilot choose. See [command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).
+**Opens the model picker.** `/models` lists available models, `/model auto` lets Copilot choose, and the picker sets reasoning effort. See [command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).
 
 ### Change one session
 <!-- {: .-snippet} -->
@@ -50,6 +51,7 @@ links:
 ```text
 /model --session
 ```
+<!-- {: data-highlight="--session"} -->
 
 **Limits the change.** This is the default scope; saved settings stay untouched. See [command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).
 
@@ -60,6 +62,7 @@ links:
 /model --global
 /model --repo
 ```
+<!-- {: data-highlight="--global; --repo"} -->
 
 **Persists the choice.** `--global` writes user settings; `--repo` pins a repository default. See [command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).
 
@@ -70,6 +73,7 @@ links:
 copilot -p "explain @src/app.js" \
   --model claude-haiku-4.5
 ```
+<!-- {: data-highlight="--model"} -->
 
 **Pins a single run.** `--model` overrides `COPILOT_MODEL` and saved defaults. See [programmatic reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference#choosing-a-model).
 
@@ -79,5 +83,6 @@ copilot -p "explain @src/app.js" \
 ```bash
 export COPILOT_MODEL=gpt-5.3-codex
 ```
+<!-- {: data-highlight="COPILOT_MODEL"} -->
 
 **Sets a shell-wide model.** Useful for CI jobs that run several prompts. See [programmatic reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference#environment-variables).

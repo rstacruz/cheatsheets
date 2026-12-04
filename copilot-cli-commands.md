@@ -42,6 +42,7 @@ links:
 ```bash
 copilot
 ```
+<!-- {: data-highlight="copilot"} -->
 
 **Opens the interactive TUI.** Add `-i "explain this repo"` to start with a prompt. See [Copilot CLI overview](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview).
 
@@ -52,6 +53,7 @@ copilot
 @src/app.js explain this file
 #123 summarize the discussion
 ```
+<!-- {: data-highlight="@src/app.js; #123"} -->
 
 **Includes files and issues.** `@` adds a file; `#` adds a GitHub issue or PR. See [global shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#global-shortcuts-in-the-interactive-interface).
 
@@ -61,18 +63,22 @@ copilot
 ```bash
 !git status
 ```
+<!-- {: data-highlight="!git status"} -->
 
-**Executes locally.** `!` bypasses Copilot; a lone `$` opens a real shell. See [global shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#global-shortcuts-in-the-interactive-interface).
+**Executes locally.** `!` bypasses Copilot; `!` alone opens shell mode, and `$` needs a local, trusted, idle TTY. See [global shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#global-shortcuts-in-the-interactive-interface).
 
 ### Keyboard shortcuts
 <!-- {: .-snippet} -->
 
 ```text
 Esc       cancel; twice to interrupt
-Ctrl+C    clear input; twice to exit
+Ctrl+C    cancel; twice to exit
 Ctrl+L    clear the screen
+Ctrl+Q    queue while busy
 Ctrl+R    search command history
+?         quick help on empty prompt
 ```
+<!-- {: data-highlight="Ctrl+C"} -->
 
 **Handles common keys.** `Ctrl+X`, `/` runs a slash command mid-prompt. See [keyboard shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#global-shortcuts-in-the-interactive-interface).
 
@@ -84,8 +90,9 @@ Ctrl+R    search command history
 /resume
 /exit
 ```
+<!-- {: data-highlight="/resume"} -->
 
-**Changes sessions.** `copilot --continue` resumes the latest one from a shell. See [work with sessions](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/work-with-multiple-sessions).
+**Changes sessions.** `copilot --continue` resumes the latest session for this branch or repository. See [work with sessions](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/work-with-multiple-sessions).
 
 ### Change approvals
 <!-- {: .-snippet} -->
@@ -94,5 +101,6 @@ Ctrl+R    search command history
 /permissions assisted
 /permissions allow-all
 ```
+<!-- {: data-highlight="/permissions"} -->
 
 **Switches permission modes.** `/allow-all` and `/yolo` are aliases for allow-all. See [assisted approval](https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands).

@@ -16,12 +16,12 @@ fragments:
   - "--output-format"
   - "json"
   - "echo"
-  - "@src/app.js"
+  - "name this branch"
   - "--allow-tool"
-  - "--allow-all"
+  - "lint errors"
   - "failing tests"
-  - "--continue"
-  - "--resume"
+  - "--no-ask-user"
+  - "--trust-folder"
   - "shell(npm:*)"
 links:
   - title: Copilot CLI cheatsheet
@@ -41,6 +41,7 @@ links:
 ```bash
 copilot -p "summarize the failing tests"
 ```
+<!-- {: data-highlight="-p"} -->
 
 **Runs one prompt and exits.** The CLI prints the answer and a resume hint. See [programmatic guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically).
 
@@ -50,6 +51,7 @@ copilot -p "summarize the failing tests"
 ```bash
 echo "explain this repo" | copilot
 ```
+<!-- {: data-highlight="echo"} -->
 
 **Pipes a prompt in.** Piped input is ignored when `-p` is supplied. See [programmatic guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically).
 
@@ -59,6 +61,7 @@ echo "explain this repo" | copilot
 ```bash
 copilot -p "name this branch" -s
 ```
+<!-- {: data-highlight="-s"} -->
 
 **Prints only the answer.** `-s` hides stats and decoration for scripts. See [programmatic reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference).
 
@@ -69,6 +72,7 @@ copilot -p "name this branch" -s
 copilot -p "list failing tests" \
   --output-format json
 ```
+<!-- {: data-highlight="--output-format json"} -->
 
 **Emits JSON lines.** One JSON object per line; parse the final record for the result. See [programmatic reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference#command-line-options).
 
@@ -79,14 +83,17 @@ copilot -p "list failing tests" \
 copilot -p "fix the lint errors" \
   --allow-tool='shell(npm:*), write'
 ```
+<!-- {: data-highlight="--allow-tool"} -->
 
 **Grants named tools.** `--assisted-approval` reviews eligible requests instead. See [programmatic reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference#using-assisted-permissions).
 
-### Resume a run
+### Skip clarifying questions
 <!-- {: .-snippet} -->
 
 ```bash
-copilot --continue
+copilot -p "fix the failing tests" \
+  --no-ask-user
 ```
+<!-- {: data-highlight="--no-ask-user"} -->
 
-**Reopens the last session.** Use `--resume` to pick a session by ID or name. See [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).
+**Runs unattended.** `--trust-folder` allows project hooks and workspace MCP servers in a reviewed checkout. See [programmatic reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference#command-line-options).

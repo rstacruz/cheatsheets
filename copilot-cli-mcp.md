@@ -15,7 +15,7 @@ fragments:
   - "/mcp list"
   - "copilot mcp add"
   - "--transport http"
-  - "--header"
+  - "npx -y"
   - "stdio"
   - "sse"
   - "context7"
@@ -36,16 +36,6 @@ links:
 ## Connect servers
 <!-- {: .-snippets} -->
 
-### Browse servers
-<!-- {: .-snippet} -->
-
-```text
-/mcp
-/mcp list
-```
-
-**Opens the MCP dashboard.** `/mcp list` prints servers and connection status. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
-
 ### Add a local server
 <!-- {: .-snippet} -->
 
@@ -53,6 +43,7 @@ links:
 copilot mcp add context7 -- \
   npx -y @upstash/context7-mcp
 ```
+<!-- {: data-highlight="copilot mcp add"} -->
 
 **Starts a stdio server.** The command after `--` launches the process. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
@@ -63,8 +54,21 @@ copilot mcp add context7 -- \
 copilot mcp add --transport http notion \
   https://mcp.notion.com/mcp
 ```
+<!-- {: data-highlight="--transport http"} -->
 
 **Connects over HTTP.** `--transport` also accepts `sse`; `stdio` is the default. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
+
+### Pass credentials
+<!-- {: .-snippet} -->
+
+```bash
+copilot mcp add docs \
+  --env CONTEXT7_API_KEY=TOKEN \
+  -- npx -y @upstash/context7-mcp
+```
+<!-- {: data-highlight="--env"} -->
+
+**Sets server variables.** Repeat `--env` for more keys; use environment references in shared files. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
 ### Configure in a file
 <!-- {: .-snippet} -->
@@ -80,8 +84,20 @@ copilot mcp add --transport http notion \
   }
 }
 ```
+<!-- {: data-highlight="mcpServers"} -->
 
 **Defines servers as JSON.** Put it in `~/.copilot/mcp-config.json` or `.mcp.json`. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
+
+### Browse servers
+<!-- {: .-snippet} -->
+
+```text
+/mcp
+/mcp list
+```
+<!-- {: data-highlight="/mcp list"} -->
+
+**Opens the MCP dashboard.** `/mcp auth NAME` signs in to OAuth servers. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
 ### Manage servers
 <!-- {: .-snippet} -->
@@ -91,5 +107,6 @@ copilot mcp list
 copilot mcp get context7
 copilot mcp remove context7
 ```
+<!-- {: data-highlight="copilot mcp get"} -->
 
 **Inspects and removes servers.** `copilot mcp disable` keeps a server configured but inactive. See [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).

@@ -15,7 +15,7 @@ fragments:
   - "copilot login"
   - "copilot update"
   - "/model"
-  - "/mcp add"
+  - "/mcp list"
   - "-s"
   - "--yolo"
   - "--allow-tool"
@@ -74,6 +74,8 @@ curl -fsSL https://gh.io/copilot-install | bash
 winget install GitHub.Copilot
 ```
 
+Requires an active Copilot subscription unless you use your own model provider or Microsoft Entra.
+
 See: [Installing Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli)
 
 ### Sign in
@@ -93,7 +95,7 @@ export COPILOT_GITHUB_TOKEN=github_pat_...
 ```
 <!-- {: data-highlight="COPILOT_GITHUB_TOKEN"} -->
 
-`/login` inside a session opens the same flow; `GH_TOKEN` works too.
+`/login` in a session opens the same flow. Automation needs a fine-grained PAT with Copilot Requests; `GH_TOKEN` works too, but classic `ghp_` tokens are rejected.
 
 See: [Authenticating Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli)
 
@@ -129,7 +131,7 @@ See: [Using Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/
 @src/app.js explain this file
 #123 summarize the discussion
 ```
-<!-- {: data-highlight="@src/app.js"} -->
+<!-- {: data-highlight="@src/app.js; #123"} -->
 
 #### Shell commands
 
@@ -137,7 +139,19 @@ See: [Using Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/
 !git status
 ```
 
-A lone `$` opens a real shell in a local session.
+#### Shell mode
+
+```bash
+!
+```
+
+#### Full shell
+
+```text
+$
+```
+
+`@` adds a file, `#` an issue; `!` runs a shell command or opens shell mode alone, and `$` needs a local, trusted, idle TTY.
 
 See: [Global shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#global-shortcuts-in-the-interactive-interface)
 
@@ -145,14 +159,16 @@ See: [Global shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli
 
 | Shortcut | Action |
 | --- | --- |
+| `?` | Quick help on empty prompt |
 | `Esc` | Cancel; press twice to stop |
-| `Ctrl+C` | Clear input; twice to exit |
+| `Ctrl+C` | Cancel turn or input; twice to exit |
 | `Ctrl+D` | Shut down the CLI |
 | `Ctrl+G` | Edit in `$EDITOR` |
 | --- | --- |
 | `Ctrl+L` | Clear the screen |
 | `Ctrl+R` | Search command history |
 | `Ctrl+X`, `/` | Run a slash command |
+| `Ctrl+Q` | Queue a prompt while busy |
 | `Shift+Tab` | Cycle standard, plan, autopilot |
 <!-- {: .-shortcuts} -->
 
@@ -200,6 +216,8 @@ See: [Assisted approval](https://docs.github.com/en/copilot/concepts/customizati
 | --- | --- |
 | `/help` | List available commands |
 | `/model` | Choose a model |
+| `/autopilot` | Run toward an objective |
+| `/plan` | Draft an implementation plan |
 | `/mcp` | Manage MCP servers |
 | `/init` | Add repository instructions |
 | `/compact` | Shorten the conversation |
@@ -207,6 +225,7 @@ See: [Assisted approval](https://docs.github.com/en/copilot/concepts/customizati
 | `/context` | Show context usage |
 | `/diff` | Review local changes |
 | `/agent` | Pick a custom agent |
+| `/review` | Run the review agent |
 | `/fleet` | Run parallel subagents |
 | --- | --- |
 | `/settings` | Open settings |
@@ -255,7 +274,7 @@ See: [Model selection](https://docs.github.com/en/copilot/reference/copilot-cli-
 ```
 <!-- {: data-highlight="model"} -->
 
-Settings live in `~/.copilot/settings.json`; `--local` writes repo-local settings.
+Settings live in `~/.copilot/settings.json`; `--local` writes repo-local settings. The `/model` picker also sets reasoning effort and context.
 
 See: [Choosing a model](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference#choosing-a-model)
 
@@ -338,19 +357,18 @@ copilot -p "fix the failing tests" \
 ```
 <!-- {: data-highlight="--assisted-approval"} -->
 
-`--allow-all` grants tools, paths, and URLs; use it only in a sandbox.
+`--no-ask-user` stops clarifying questions; `--secret-env-vars` redacts named values. `--allow-all` grants tools, paths, and URLs; use it only in a sandbox.
 
 See: [Assisted permissions](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-programmatic-reference#using-assisted-permissions)
 
 ### Resume a run
 
 ```bash
-copilot --continue
-copilot --resume
+copilot -p "continue the review" --continue
 ```
 <!-- {: data-highlight="--continue"} -->
 
-`--resume` opens the session picker; `--continue` picks the latest session.
+`--continue` reopens the latest session for this branch or repository; `--resume=<id>` picks one explicitly.
 
 See: [CLI command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
 
@@ -407,6 +425,15 @@ copilot mcp add --transport http \
 ```
 <!-- {: data-highlight="--header"} -->
 
+#### With an environment variable
+
+```bash
+copilot mcp add docs \
+  --env CONTEXT7_API_KEY=TOKEN \
+  -- npx -y @upstash/context7-mcp
+```
+<!-- {: data-highlight="--env"} -->
+
 Servers are saved to `~/.copilot/mcp-config.json`.
 
 See: [Adding MCP servers](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers)
@@ -440,12 +467,12 @@ copilot mcp disable context7
 copilot mcp enable context7
 ```
 
-`/mcp edit` and `/mcp reload` work inside a session.
+`/mcp edit` and `/mcp reload` work in a session; `/mcp auth NAME` signs in to OAuth servers.
 
 See: [CLI command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference)
 
 ## Also see
 
-- [Claude Code cheatsheet](/claude-code)
-- [Codex cheatsheet](/codex)
-- [Gemini CLI cheatsheet](/gemini-cli)
+- [Claude Code cheatsheet](./claude-code)
+- [OpenAI Codex cheatsheet](./codex)
+- [Gemini CLI cheatsheet](./gemini-cli)

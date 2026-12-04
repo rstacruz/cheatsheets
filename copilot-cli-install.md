@@ -41,8 +41,9 @@ links:
 ```bash
 npm install -g @github/copilot
 ```
+<!-- {: data-highlight="npm install -g"} -->
 
-**Installs the npm package.** Requires Node.js 22 or later. See [install guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
+**Installs the npm package.** Requires Node.js 22 or later and a Copilot subscription. See [install guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
 
 ### Homebrew
 <!-- {: .-snippet} -->
@@ -50,6 +51,7 @@ npm install -g @github/copilot
 ```bash
 brew install --cask copilot-cli
 ```
+<!-- {: data-highlight="brew install --cask"} -->
 
 **Installs via Homebrew.** Works on macOS and Linux. See [install guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
 
@@ -59,6 +61,7 @@ brew install --cask copilot-cli
 ```bash
 curl -fsSL https://gh.io/copilot-install | bash
 ```
+<!-- {: data-highlight="curl -fsSL"} -->
 
 **Installs with a script.** Add `| sudo bash` to install in `/usr/local/bin`. See [install guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
 
@@ -68,6 +71,7 @@ curl -fsSL https://gh.io/copilot-install | bash
 ```powershell
 winget install GitHub.Copilot
 ```
+<!-- {: data-highlight="winget install"} -->
 
 **Installs via WinGet.** PowerShell is required on Windows. See [install guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli).
 
@@ -77,8 +81,9 @@ winget install GitHub.Copilot
 ```bash
 copilot login
 ```
+<!-- {: data-highlight="copilot login"} -->
 
-**Opens the OAuth flow.** Use `copilot login --device-code` on remote shells. See [authentication](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli).
+**Opens the OAuth flow.** Use `copilot login --device-code` on remote shells; automation needs a fine-grained PAT with Copilot Requests. See [authentication](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli).
 
 ### Update
 <!-- {: .-snippet} -->
@@ -86,5 +91,6 @@ copilot login
 ```bash
 copilot update
 ```
+<!-- {: data-highlight="copilot update"} -->
 
 **Upgrades the CLI.** `copilot version` prints the installed version. See [CLI reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference).

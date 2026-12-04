@@ -20,8 +20,8 @@ fragments:
   - "cc"
   - "<C-a>"
 created_at: 2026-11-16
-updated: 2026-11-16
-last_verified_at: 2026-11-16
+updated: 2026-12-05
+last_verified_at: 2026-12-05
 last_verified_with: "Yazi 26.9.1."
 keywords:
   - yazi
@@ -45,12 +45,15 @@ links:
 
 ```bash
 # Arch Linux
-sudo pacman -S yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide
+sudo pacman -S yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide \
+  resvg imagemagick
 ```
 
 ```bash
 # macOS
-brew install yazi ffmpeg sevenzip jq poppler fd ripgrep fzf zoxide
+brew install yazi ffmpeg-full sevenzip jq poppler fd ripgrep \
+  fzf zoxide resvg imagemagick-full font-symbols-only-nerd-font
+brew link ffmpeg-full imagemagick-full -f --overwrite
 ```
 
 ```bash
@@ -64,7 +67,7 @@ printf '%s %s\n' \
 sudo apt update && sudo apt install yazi
 ```
 
-`file(1)` is required; `ffmpeg`, `7z`, `jq`, `poppler`, `fd`, `rg`, `fzf`, and `zoxide` unlock extra previews and searches. A Nerd Font is recommended.
+`file(1)` is required; `ffmpeg`, `7z`, `jq`, `poppler`, `fd`, `rg`, `fzf`, `zoxide`, `resvg`, and ImageMagick unlock extra previews and searches. A Nerd Font is recommended.
 
 See: [Installation](https://yazi-rs.github.io/docs/installation)
 
@@ -73,7 +76,7 @@ See: [Installation](https://yazi-rs.github.io/docs/installation)
 ```bash
 yazi                  # current directory
 yazi ~/Downloads      # start elsewhere
-yazi a.txt b.txt      # preset the selection
+yazi a.txt b.txt      # start at these entries
 yazi --version
 ```
 

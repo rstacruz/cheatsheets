@@ -5,9 +5,9 @@ logo: { set: icon-park-outline, name: layers }
 category: Agents
 tags: [Featured]
 created_at: 2026-11-11
-updated: 2026-11-11
-last_verified_at: 2026-11-11
-last_verified_with: "Agent Skills specification (unversioned)."
+updated: 2026-12-05
+last_verified_at: 2026-12-05
+last_verified_with: "Agent Skills specification (unversioned), Claude Code 2.1.332, Codex 0.172.0."
 tier: t2
 fragments:
   - "SKILL.md"
@@ -119,9 +119,10 @@ See: [Frontmatter fields](https://agentskills.io/specification)
 disable-model-invocation: true   # only /name runs it
 # user-invocable: false          # only the model runs it
 paths: "src/**/*.ts"             # activate on matching files
+when_to_use: "user mentions PDFs"  # extra trigger phrases
 context: fork                    # run in a subagent
 ```
-<!-- {: data-highlight="disable-model-invocation; paths; context: fork"} -->
+<!-- {: data-highlight="disable-model-invocation; paths; when_to_use; context: fork"} -->
 
 These extras work in Claude Code, but claude.ai uploads and the Skills API accept only the six spec fields.
 
@@ -164,7 +165,7 @@ See: [Optimizing descriptions](https://agentskills.io/skill-creation/optimizing-
 | --- | --- | --- |
 | Discovery | every skill's name and description | ~100 tokens |
 | Activation | the full `SKILL.md` | under 5k tokens |
-| Execution | `scripts/`, `references/` | none until read |
+| Execution | `scripts/` and `references/` | none until read |
 <!-- {: .-headers} -->
 
 Keep `SKILL.md` under 500 lines, keep references one level deep, and say when to read each file.

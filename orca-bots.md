@@ -133,9 +133,22 @@ orca automations create --bot scout \
 ```
 <!-- {: data-highlight="--on \"github.ci_failed"} -->
 
-`--on` replaces `--trigger` and repeats for more events; schedules need a second automation. See [Orca bot triggers](./orca-bot-triggers) for every event and filter, or [watch a PR](./orca-bot-watch-pr) for a one-off wait.
+`--on` replaces `--trigger` and repeats for more events; schedules need a second automation. For a one-off wait, use [watch a PR](./orca-bot-watch-pr).
 
 See: [Bot automations and events](https://orca.dev/docs/cli/automations#bot-automations-and-events)
+
+### Triggers
+
+| Source | Starts on |
+| --- | --- |
+| `github.*` | Pull requests, issues, CI, reviews, deploys, alerts |
+| `slack.*` | Mentions, messages, reactions |
+| `linear.*` | Assigned, mentioned, created, moved |
+| `gmail.*`, `calendar.*` | New mail, calendar starts soon |
+| `webhook.call` | Its URL is called |
+
+[Orca Bot Triggers cheatsheet](./orca-bot-triggers)
+<!-- {: .-crosslink} -->
 
 ### Background runs
 

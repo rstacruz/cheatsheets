@@ -68,6 +68,7 @@ See: [Bot automations and events](https://orca.dev/docs/cli/automations#bot-auto
 orca automations trigger-options \
   --bot scout
 ```
+<!-- {: data-highlight="trigger-options"} -->
 
 Run this before creating a rule: it lists only the events the bot's connectors, Orca Cloud version and Google account can deliver.
 
@@ -111,16 +112,15 @@ See: [GitHub connector](https://orca.dev/docs/bots/connectors#github)
 
 ### CI and deploys
 
-| Event | Fires when |
-| --- | --- |
-| `ci_failed` | A check, status or workflow run finishes without passing |
-| `ci_passed` | Every check and status on a commit passes |
-| `ci_finished` | Every check and status on a commit finishes |
-| `deploy_finished` | A deployment succeeds or fails |
-| `security_alert` | A Dependabot, code scanning or secret alert opens |
-| `workflow_finished` | The GitHub Actions run named by `run=` finishes |
+- `ci_failed`
+- `ci_passed`
+- `ci_finished`
+- `deploy_finished`
+- `security_alert`
+- `workflow_finished`
+<!-- {: .-enum-wide} -->
 
-`ci_failed` fires once per commit on the first failing result; cancelled, timed out and waiting runs count. `workflow_finished` is always a wait: add `--once --by <time>`.
+`ci_failed` fires once per commit on the first failing result; cancelled and timed-out runs count. `ci_passed` and `ci_finished` need `subject=` and report `result=`. `workflow_finished` takes `run=` and needs `--once --by`.
 
 See: [GitHub connector](https://orca.dev/docs/bots/connectors#github)
 
@@ -146,11 +146,10 @@ See: [GitHub events](https://github.com/stablyai/orca/blob/main/skill-guides/orc
 
 ### Slack events
 
-| Event | Fires when |
-| --- | --- |
-| `mentioned` | Your owner is mentioned in a channel the bot is in |
-| `message` | A new message is posted in a channel |
-| `reaction` | Someone reacts to a message in a channel |
+- `mentioned`
+- `message`
+- `reaction`
+<!-- {: .-enum} -->
 
 `message` counts top-level posts unless `subject=` names a thread. A DM or a mention of the bot asks it directly instead.
 

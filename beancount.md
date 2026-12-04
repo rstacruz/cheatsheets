@@ -4,7 +4,7 @@ subtitle: Plain-text double-entry accounting
 logo: { set: icon-park-outline, name: book-open }
 category: Plain-text accounting
 tier: t2
-last_verified_with: "Beancount 3.2.3."
+last_verified_with: "Beancount 3.2.3, beanquery 0.2.0, Fava 1.31."
 fragments:
   - "bean-check"
   - "bean-format"
@@ -21,8 +21,8 @@ fragments:
   - "commodity"
   - "close"
 created_at: 2026-11-16
-updated: 2026-11-16
-last_verified_at: 2026-11-16
+updated: 2026-12-03
+last_verified_at: 2026-12-03
 keywords:
   - beancount
   - bean-check
@@ -53,8 +53,7 @@ pipx install beanquery    # bean-query
 pipx install fava         # web UI
 ```
 
-Version 3 splits the tools across three packages; Fava replaces the old
-`bean-web`.
+Version 3 splits the tools across three packages; Fava replaces the old `bean-web`.
 
 See: [Installing Beancount](https://beancount.github.io/docs/installing_beancount/)
 
@@ -95,8 +94,7 @@ See: [Getting started](https://beancount.github.io/docs/getting_started_with_bea
 | `Income` | Money earned |
 | `Expenses` | Money spent |
 
-Components are `:`-separated and start with a capital letter or digit;
-letters, digits and dashes may follow. Commodities are all-caps, like `USD`.
+Components are `:`-separated and start with a capital letter or digit; letters, digits and dashes may follow. Commodities are all-caps, like `USD`.
 
 See: [Accounts](https://beancount.github.io/docs/beancount_language_syntax/#accounts)
 
@@ -110,8 +108,7 @@ See: [Accounts](https://beancount.github.io/docs/beancount_language_syntax/#acco
 ```
 <!-- {: data-highlight="open; close"} -->
 
-The currency list constrains what an account may hold. A posting before `open`
-or after `close` is an error; `close` takes no currency.
+The currency list constrains what an account may hold. A posting before `open` or after `close` is an error; `close` takes no currency.
 
 See: [Open](https://beancount.github.io/docs/beancount_language_syntax/#open)
 
@@ -124,8 +121,7 @@ See: [Open](https://beancount.github.io/docs/beancount_language_syntax/#open)
 ```
 <!-- {: data-highlight="commodity"} -->
 
-Declaring a commodity is optional; using it is enough. The directive attaches
-metadata that plugins and reports read.
+Declaring a commodity is optional; using it is enough. The directive attaches metadata that plugins and reports read.
 
 See: [Commodity](https://beancount.github.io/docs/beancount_language_syntax/#commodity)
 
@@ -148,8 +144,7 @@ See: [Commodity](https://beancount.github.io/docs/beancount_language_syntax/#com
 ```
 <!-- {: data-highlight="Cafe Mogador; Lamb tagine"} -->
 
-Two strings are payee then narration; one string is just the narration. An
-empty narration keeps a payee without a description.
+Two strings are payee then narration; one string is just the narration. An empty narration keeps a payee without a description.
 
 See: [Payee & narration](https://beancount.github.io/docs/beancount_language_syntax/#payee-narration)
 
@@ -172,8 +167,7 @@ poptag #berlin
 ```
 <!-- {: data-highlight="#berlin; ^invoice-42; pushtag; poptag"} -->
 
-`*` is settled and `!` needs review; `txn` is the spelled-out form of `*`.
-`pushtag`/`poptag` apply a tag to every transaction between them.
+`*` is settled and `!` needs review; `txn` is the spelled-out form of `*`. `pushtag`/`poptag` apply a tag to every transaction between them.
 
 See: [Tags](https://beancount.github.io/docs/beancount_language_syntax/#tags)
 
@@ -190,8 +184,7 @@ See: [Tags](https://beancount.github.io/docs/beancount_language_syntax/#tags)
 ```
 <!-- {: data-highlight="; 37.45 USD"} -->
 
-At most one posting per currency may omit its amount; Beancount fills it in so
-the weights sum to zero.
+At most one posting in a transaction may omit its amount; Beancount fills it in, inserting one posting per commodity as needed so the weights sum to zero.
 
 See: [Amount interpolation](https://beancount.github.io/docs/beancount_language_syntax/#amount-interpolation)
 
@@ -205,8 +198,7 @@ See: [Amount interpolation](https://beancount.github.io/docs/beancount_language_
 ```
 <!-- {: data-highlight="balance"} -->
 
-The check runs at the start of the date, one commodity at a time, and includes
-child accounts and every lot.
+The check runs at the start of the date, one commodity at a time, and includes child accounts and every lot.
 
 See: [Balance assertions](https://beancount.github.io/docs/beancount_language_syntax/#balance-assertions)
 
@@ -218,8 +210,7 @@ See: [Balance assertions](https://beancount.github.io/docs/beancount_language_sy
 ```
 <!-- {: data-highlight="~"} -->
 
-An assertion tolerates one unit in its last digit, so `319.020` accepts
-`319.019` to `319.021`. `~` overrides that for one line.
+An assertion tolerates one unit in its last digit, so `319.020` accepts `319.019` to `319.021`. `~` overrides that for one line.
 
 See: [Explicit tolerances](https://beancount.github.io/docs/precision_tolerances/)
 
@@ -231,8 +222,7 @@ See: [Explicit tolerances](https://beancount.github.io/docs/precision_tolerances
 ```
 <!-- {: data-highlight="pad"} -->
 
-If the next assertion needs more units, Beancount inserts a `P` transaction for
-the difference against the second account.
+Pad inserts a `P` transaction with the signed difference needed by the next balance assertion, in date order rather than file order; it does not work with lots held at cost.
 
 See: [Pad](https://beancount.github.io/docs/beancount_language_syntax/#pad)
 
@@ -254,8 +244,7 @@ See: [Pad](https://beancount.github.io/docs/beancount_language_syntax/#pad)
 ```
 <!-- {: data-highlight="price; @ 1.35 CAD; @@ 135.00 CAD"} -->
 
-`@` is a per-unit price and `@@` is the total. A price on a posting sets its
-weight when it has no cost.
+`@` is a per-unit price and `@@` is the total. A price on a posting sets its weight when it has no cost.
 
 See: [Prices](https://beancount.github.io/docs/beancount_language_syntax/#prices)
 
@@ -297,9 +286,7 @@ See: [Prices](https://beancount.github.io/docs/beancount_language_syntax/#prices
 ```
 <!-- {: data-highlight="lot-a"} -->
 
-Braces hold the cost basis. A reduction must match one lot: name its cost, its
-date or its label, or write `{}` when only one lot fits. `open` selects the
-booking method, `STRICT` by default.
+Braces hold the cost basis. A reduction matches a lot by cost, date or label; `{}` can total several lots. `open` selects the booking method, `STRICT` by default.
 
 See: [How inventories work](https://beancount.github.io/docs/how_inventories_work/)
 
@@ -313,8 +300,7 @@ See: [How inventories work](https://beancount.github.io/docs/how_inventories_wor
 ```
 <!-- {: data-highlight="note; document"} -->
 
-Both appear in the account's journal. `document` points at a file that must
-exist on disk.
+Both appear in the account's journal. `document` points at a file that must exist on disk.
 
 See: [Notes](https://beancount.github.io/docs/beancount_language_syntax/#notes)
 
@@ -327,8 +313,7 @@ See: [Notes](https://beancount.github.io/docs/beancount_language_syntax/#notes)
 ```
 <!-- {: data-highlight="event; query; custom"} -->
 
-`event` records a value over time, `query` saves a BQL statement, and `custom`
-carries directives that plugins define.
+`event` records a value over time, `query` saves a BQL statement, and `custom` carries directives that plugins define.
 
 See: [Events](https://beancount.github.io/docs/beancount_language_syntax/#events)
 
@@ -343,9 +328,7 @@ See: [Events](https://beancount.github.io/docs/beancount_language_syntax/#events
 ```
 <!-- {: data-highlight="statement:; decision:"} -->
 
-Indented `key: value` lines attach to the directive, or to a posting when
-indented further. Keys start lowercase; values may be dates, accounts, tags,
-numbers or strings.
+Indented `key: value` lines attach to the directive, or to a posting when indented further. Keys start lowercase; values may be dates, accounts, tags, numbers or strings.
 
 See: [Metadata](https://beancount.github.io/docs/beancount_language_syntax/#metadata)
 
@@ -359,8 +342,7 @@ include "transactions/2024.beancount"
 ```
 <!-- {: data-highlight="include"} -->
 
-Paths are relative to the including file. Everything is merged before sorting
-by date, so the include order does not matter.
+Paths are relative to the including file. Entries merge before date sorting, so include order does not affect transactions; options in included files are parsed but only the top-level file's options are kept (`operating_currency` aggregates).
 
 See: [Includes](https://beancount.github.io/docs/beancount_language_syntax/#includes)
 
@@ -373,9 +355,7 @@ option "documents" "/home/me/statements"
 ```
 <!-- {: data-highlight="option"} -->
 
-`documents` scans a directory of `<Account>/<YYYY-MM-DD>.*` files and adds a
-`document` entry for each hit. `operating_currency` only affects reports, and
-may be repeated.
+`documents` scans a directory of `<Account>/<YYYY-MM-DD>.*` files and adds a `document` entry for each hit. `operating_currency` only affects reports, and may be repeated.
 
 See: [Options reference](https://beancount.github.io/docs/beancount_options_reference/)
 
@@ -388,8 +368,7 @@ bean-check ledger.beancount    # silent when valid
 ```
 <!-- {: data-highlight="bean-check"} -->
 
-Parses the file, runs plugins and verifies assertions. Errors print as
-`file:line: message`.
+Parses the file, runs plugins and verifies assertions. Errors print as `file:line: message`.
 
 See: [bean-check](https://beancount.github.io/docs/running_beancount_and_generating_reports/#bean-check)
 
@@ -398,10 +377,9 @@ See: [bean-check](https://beancount.github.io/docs/running_beancount_and_generat
 ```bash
 bean-format -i ledger.beancount    # align amounts in place
 ```
-<!-- {: data-highlight="-i"} -->
+<!-- {: data-highlight="bean-format"} -->
 
-Aligns posting amounts into one column. It works on lines, not on parsed
-entries, so it never reports ledger errors.
+Aligns posting amounts into one column. It works on lines, not on parsed entries, so it never reports ledger errors.
 
 See: [bean-format](https://beancount.github.io/docs/running_beancount_and_generating_reports/#bean-format)
 
@@ -413,8 +391,7 @@ bean-report ledger.beancount print
 ```
 <!-- {: data-highlight="bean-report"} -->
 
-Beancount 2 shipped `bean-report`; version 3 dropped it. Use `bean-query` or
-Fava for the same reports.
+Beancount 2 shipped `bean-report`; version 3 dropped it. Use `bean-query` or Fava for the same reports.
 
 See: [Running Beancount](https://beancount.github.io/docs/running_beancount_and_generating_reports/)
 
@@ -425,8 +402,7 @@ fava ledger.beancount    # http://localhost:5000
 ```
 <!-- {: data-highlight="fava"} -->
 
-Fava is the web UI: journal, balance sheet, income statement, documents, and a
-BQL editor.
+Fava is the web UI: journal, balance sheet, income statement, documents, and a BQL editor.
 
 See: [Fava](https://beancount.github.io/fava/)
 
@@ -462,8 +438,7 @@ FROM has_account("Expenses")
 ```
 <!-- {: data-highlight="FROM"} -->
 
-`WHERE` filters postings; `FROM` filters whole transactions and keeps their
-postings together. `~` is a regex match and `IN` tests tags and links.
+`WHERE` filters postings; `FROM` filters whole transactions and keeps their postings together. `~` is a regex match and `IN` tests tags and links.
 
 See: [Transactions and postings](https://beancount.github.io/docs/beancount_query_language/#transactions-and-postings)
 
@@ -486,8 +461,7 @@ GROUP BY account
 ```
 <!-- {: data-highlight="cost(sum(position))"} -->
 
-`SUM(position)` builds an inventory; `UNITS()` and `COST()` collapse it to a
-single amount.
+`SUM(position)` builds an inventory; `UNITS()` and `COST()` collapse it to a single amount.
 
 See: [Aggregate functions](https://beancount.github.io/docs/beancount_query_language/#aggregate-functions)
 
@@ -500,15 +474,11 @@ PRINT FROM year = 2024
 ```
 <!-- {: data-highlight="BALANCES; JOURNAL; PRINT"} -->
 
-`BALANCES`, `JOURNAL` and `PRINT` expand to SELECTs.
-`FROM CLOSE ON 2024-12-31 CLEAR` turns one into a period report.
+`BALANCES`, `JOURNAL` and `PRINT` expand to SELECTs. Closing dates are exclusive, so `FROM CLOSE ON 2025-01-01 CLEAR` includes all of 2024.
 
 See: [High-level shortcuts](https://beancount.github.io/docs/beancount_query_language/#high-level-shortcuts)
 
 ## Also see
 
-[Ledger CLI cheatsheet](./ledger)
-<!-- {: .-crosslink} -->
-
-[Hledger cheatsheet](./hledger)
-<!-- {: .-crosslink} -->
+- [Ledger CLI cheatsheet](./ledger)
+- [Hledger cheatsheet](./hledger)

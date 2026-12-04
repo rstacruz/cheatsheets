@@ -40,4 +40,4 @@ gpg -k --keyid-format long
 ```
 <!-- {: data-highlight="gpg -k"} -->
 
-**Prints the full keyring.** Each primary key and subkey shows its algorithm and long key ID. See [GnuPG manual](https://www.gnupg.org/documentation/manuals/gnupg/).
+**Prints the public keyring.** Each primary key and subkey shows its algorithm and long key ID. See [GnuPG manual](https://www.gnupg.org/documentation/manuals/gnupg/).

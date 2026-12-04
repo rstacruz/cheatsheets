@@ -28,7 +28,7 @@ ssh-add -d ~/.ssh/id_ed25519.pub
 ```
 <!-- {: data-highlight="ssh-add -d"} -->
 
-**Drops the old key.** Unregister it from services first, then delete the local files. See [ssh-add(1)](https://man.openbsd.org/ssh-add.1).
+**Drops the old key.** Once the new key works, unregister this one from services. See [ssh-add(1)](https://man.openbsd.org/ssh-add.1).
 
 ### List remaining keys
 <!-- {: .-snippet} -->

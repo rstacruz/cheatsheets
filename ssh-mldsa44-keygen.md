@@ -29,7 +29,7 @@ ssh-keygen -t mldsa44-ed25519 \
 ```
 <!-- {: data-highlight="-t mldsa44-ed25519"} -->
 
-**Creates a hybrid key pair.** OpenSSH 10.6 enables it by default; regenerate experimental `@openssh.com` keys. See [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6).
+**Creates a hybrid key pair.** Writes `~/.ssh/id_mldsa44_ed25519` and `.pub`; regenerate experimental `@openssh.com` keys. See [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6).
 
 ### Show the fingerprint
 <!-- {: .-snippet} -->
@@ -39,4 +39,4 @@ ssh-keygen -lf ~/.ssh/id_mldsa44_ed25519.pub
 ```
 <!-- {: data-highlight="-lf"} -->
 
-**Prints the key's algorithm.** The output ends with `(MLDSA44-ED25519)`. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).
+**Prints the fingerprint and type.** The output ends with `(MLDSA44-ED25519)`. See [ssh-keygen(1)](https://man.openbsd.org/ssh-keygen.1).

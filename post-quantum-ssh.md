@@ -61,7 +61,7 @@ See: the key upgrade guide for the grep filters
 
 ```bash
 gpg -k --keyid-format long \
-  | grep -E '^(pub|sub|sec|ssb)[#>]? +[^/ ]*(25519|256)' \
+  | grep -E '^(pub|sub) +[^/ ]*(25519|256)' \
   | grep -viE 'ky[0-9]|dil[0-9]|ml-?kem|ml-?dsa'
 ```
 <!-- {: data-highlight="25519|256"} -->
@@ -72,7 +72,7 @@ See: the key upgrade guide for the grep filters
 
 ## Check support
 
-### Local algorithms
+### Client support
 
 ```bash
 ssh -Q key | grep -i mldsa
@@ -83,9 +83,9 @@ OpenSSH 10.6 prints `ssh-mldsa44-ed25519` and its `-cert` variant. No output mea
 
 See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
 
-### Service support
+### Remote services
 
-| Service | ML-DSA SSH keys |
+| Target | ML-DSA SSH keys |
 | --- | --- |
 | GitHub | Not accepted for auth or signing yet |
 | `OpenSSH 10.6+` | Enabled by default |
@@ -119,7 +119,7 @@ ssh-keygen -t ecdsa -b 384 \
 ```
 <!-- {: data-highlight="-b 384"} -->
 
-Use P-384 where ML-DSA is unavailable. `-b` is ignored for `-sk` hardware keys, so check the resulting key.
+Use P-384 where ML-DSA is unavailable. Hardware `-sk` keys are P-256 only; use a software key here.
 
 See: the key upgrade guide for the stopgap advice
 
@@ -136,8 +136,9 @@ RSA-4096 works with services and password managers that reject newer key types. 
 See: the key upgrade guide for the stopgap advice
 
 ## Rotate keys
+<!-- {: .-three-column} -->
 
-### Add the new key
+### Add a key to the agent
 
 ```bash
 ssh-add ~/.ssh/id_mldsa44_ed25519
@@ -148,13 +149,24 @@ Agent-loaded keys are offered to servers automatically.
 
 See: [ssh-add(1)](https://man.openbsd.org/ssh-add.1)
 
-### Remove the old key
+### Register and test
+
+```bash
+cat ~/.ssh/id_mldsa44_ed25519.pub
+```
+<!-- {: data-highlight="cat"} -->
+
+Paste the public key into each service, then test a login before retiring the old key.
+
+See: the key upgrade guide for the registration steps
+
+### Remove a key from the agent
 
 ```bash
 ssh-add -d ~/.ssh/id_ed25519.pub
 ```
 <!-- {: data-highlight="ssh-add -d"} -->
 
-Unregister the old key from services first, then remove it from the agent and disk.
+After the new key works, unregister the old one from services, then remove it from the agent.
 
 See: [ssh-add(1)](https://man.openbsd.org/ssh-add.1)

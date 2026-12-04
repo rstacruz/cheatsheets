@@ -1,0 +1,51 @@
+<svg class="ill-offload" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-offload .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-offload .ill-gpu-frame { stroke: var(--primary); }
+    .ill-offload .ill-gpu-tile { fill: var(--primary); fill-opacity: .12; stroke: var(--primary); }
+    .ill-offload .ill-cpu-tile { fill: var(--muted); stroke: var(--muted-foreground); stroke-opacity: .45; }
+    .ill-offload .ill-mute { fill: var(--muted-foreground); }
+    .ill-offload .ill-primary { fill: var(--primary); }
+    .ill-offload .ill-arrow { stroke: var(--primary); fill: none; stroke-width: 1.5; }
+    .ill-offload .ill-head { fill: var(--primary); }
+    .ill-offload text {
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .ill-offload .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-frame" x="12" y="36" width="184" height="104" rx="8" />
+  <rect class="ill-frame ill-gpu-frame" x="240" y="36" width="168" height="104" rx="8" />
+
+  <text class="ill-mute" x="24" y="58">System RAM</text>
+  <text class="ill-primary" x="252" y="58">GPU VRAM</text>
+
+  <rect class="ill-cpu-tile" x="24" y="70" width="40" height="40" rx="5" />
+  <rect class="ill-cpu-tile" x="80" y="70" width="40" height="40" rx="5" />
+  <rect class="ill-cpu-tile" x="136" y="70" width="40" height="40" rx="5" />
+  <rect class="ill-gpu-tile" x="248" y="70" width="40" height="40" rx="5" />
+  <rect class="ill-gpu-tile" x="304" y="70" width="40" height="40" rx="5" />
+  <rect class="ill-gpu-tile" x="360" y="70" width="40" height="40" rx="5" />
+
+  <path class="ill-arrow" d="M4 90h16" />
+  <path class="ill-head" d="m18 86 6 4-6 4z" />
+  <path class="ill-arrow" d="M64 90h12" />
+  <path class="ill-head" d="m74 86 6 4-6 4z" />
+  <path class="ill-arrow" d="M120 90h12" />
+  <path class="ill-head" d="m130 86 6 4-6 4z" />
+  <path class="ill-arrow" d="M176 90h68" />
+  <path class="ill-head" d="m242 86 6 4-6 4z" />
+  <path class="ill-arrow" d="M288 90h12" />
+  <path class="ill-head" d="m298 86 6 4-6 4z" />
+  <path class="ill-arrow" d="M344 90h12" />
+  <path class="ill-head" d="m354 86 6 4-6 4z" />
+  <path class="ill-arrow" d="M400 90h12" />
+  <path class="ill-head" d="m410 86 6 4-6 4z" />
+  <text class="ill-mute" x="212" y="82" text-anchor="middle" font-size="10">tokens</text>
+
+  <path class="ill-arrow" d="M218 142v10" />
+  <text class="ill-primary mono" x="218" y="166" text-anchor="middle" font-size="11">-ngl 40</text>
+  <text class="ill-mute" x="104" y="166" text-anchor="middle" font-size="10">the rest</text>
+  <text class="ill-primary" x="324" y="166" text-anchor="middle" font-size="10">last 40 layers</text>
+</svg>

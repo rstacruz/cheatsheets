@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: power }
 category: Agents
 layout: snippet
 parent: /superpowers
-description: "Run `bash <skill-dir>/scripts/task-start PLAN_FILE N` from the skill directory, then `task-done` to log the task only when its test command passes."
+description: "Run `bash <skill-dir>/scripts/task-start PLAN 1` by absolute path from the project root, then `task-done` to log tasks when their test command passes."
 last_verified_with: "obra/superpowers 7.0.2."
 created_at: 2026-12-05
 updated: 2026-12-05
@@ -29,13 +29,14 @@ bash <skill-dir>/scripts/task-start PLAN 1
 ```
 <!-- {: data-highlight="task-start"} -->
 
-**Prints the brief and BASE.** Run from `skills/executing-plans/`. Read the brief for every task, even one you remember; it holds the exact values and test cases. See [executing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/executing-plans/SKILL.md).
+**Prints the brief and BASE.** `<skill-dir>` is the installed skill directory; run from the project working tree. Read the brief for every task. See [executing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/executing-plans/SKILL.md).
 
 ### Complete the task
 <!-- {: .-snippet} -->
 
 ```bash
 bash <skill-dir>/scripts/task-done PLAN 1 BASE \
+  -- npm test
 ```
 <!-- {: data-highlight="task-done"} -->
 

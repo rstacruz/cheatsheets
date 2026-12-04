@@ -25,9 +25,9 @@ links:
 <!-- {: .-snippet} -->
 
 ```text
-superpowers:brainstorming add SSO
+/superpowers:brainstorming add SSO
 ```
-<!-- {: data-highlight="superpowers:brainstorming"} -->
+<!-- {: data-highlight="/superpowers:brainstorming"} -->
 
 **Asks before building.** The skill draws out intent, plays it back for correction, then lays out approaches. See [brainstorming](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/SKILL.md).
 
@@ -47,8 +47,8 @@ docs/superpowers/specs/2026-12-05-sso-design.md
 
 ```bash
 bash <skill-dir>/scripts/start-server.sh \
-  --project-dir . --open
+  --project-dir /path/to/project --open
 ```
 <!-- {: data-highlight="start-server.sh"} -->
 
-**Shows screens in a browser.** Run from `skills/brainstorming/`. The server serves HTML from `screen_dir` and records clicks in `state_dir/events`; add `.superpowers/` to `.gitignore`. See [visual companion](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/visual-companion.md).
+**Shows screens in a browser.** Run the script by absolute path; `--project-dir` is the project root. The server serves HTML from `screen_dir` and records clicks in `state_dir/events`; add `.superpowers/` to `.gitignore`. See [visual companion](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/visual-companion.md).

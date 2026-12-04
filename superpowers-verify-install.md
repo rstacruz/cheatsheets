@@ -45,8 +45,8 @@ Using brainstorming to draw out intent
 <!-- {: .-snippet} -->
 
 ```text
-superpowers:brainstorming add SSO to the console
+/superpowers:brainstorming add SSO
 ```
-<!-- {: data-highlight="superpowers:brainstorming"} -->
+<!-- {: data-highlight="/superpowers:brainstorming"} -->
 
 **Invokes the skill directly.** If that works, the bootstrap is missing; on OpenCode use the `skill` tool with the bare name `brainstorming`. See [OpenCode guide](https://github.com/obra/superpowers/blob/v7.0.2/docs/README.opencode.md).

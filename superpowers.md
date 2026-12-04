@@ -58,6 +58,7 @@ See: [Superpowers](https://github.com/obra/superpowers)
 | Command | Harness |
 | --- | --- |
 | `/plugin install superpowers@claude-plugins-official` | Claude Code |
+| `/plugin marketplace add obra/superpowers-marketplace` | Claude marketplace (first) |
 | `/plugin install superpowers@superpowers-marketplace` | Claude marketplace |
 | `gemini extensions install https://github.com/obra/superpowers` | Gemini CLI |
 | `"plugins": ["superpowers@git+https://github.com/obra/superpowers.git"]` | OpenCode V2 |
@@ -85,16 +86,16 @@ Let's make a react todo list
 
 A wrong install usually shows up here: the agent starts building without asking about intent.
 
-See: [Acceptance test](https://github.com/obra/superpowers/blob/v7.0.2/AGENTS.md)
+See: [Acceptance test](https://github.com/obra/superpowers/blob/v7.0.2/AGENTS.md), [Verify install](./superpowers-verify-install)
 
 ### How skills load
 
 ```text
 SessionStart → hooks/session-start → using-superpowers
-Claude Code: superpowers:brainstorming
+Claude Code: /superpowers:brainstorming
 OpenCode:    skill tool → name: brainstorming
 ```
-<!-- {: data-highlight="superpowers:brainstorming"} -->
+<!-- {: data-highlight="/superpowers:brainstorming"} -->
 
 Namespacing is harness-specific. The bootstrap announces `Using [skill] to [purpose]` before following it.
 
@@ -173,15 +174,20 @@ See: [Execution choice](https://github.com/obra/superpowers/blob/v7.0.2/skills/w
 ### Worktrees
 
 ```bash
+# check whether this is already a worktree
 git rev-parse --git-dir --git-common-dir \
   --show-superproject-working-tree
+```
+
+```bash
+# create the isolated worktree
 git worktree add .worktrees/feature -b feature
 ```
 <!-- {: data-highlight="git worktree add"} -->
 
 Prefer a native worktree tool when the harness has one. Run project setup and a clean baseline test before planning.
 
-See: [using-git-worktrees](https://github.com/obra/superpowers/blob/v7.0.2/skills/using-git-worktrees/SKILL.md)
+See: [using-git-worktrees](https://github.com/obra/superpowers/blob/v7.0.2/skills/using-git-worktrees/SKILL.md), [Git worktrees](/git-worktrees)
 
 ## Skills reference
 
@@ -234,17 +240,9 @@ HEAD_SHA=$(git rev-parse HEAD)
 ```
 <!-- {: data-highlight="BASE_SHA; HEAD_SHA"} -->
 
-#### Severities
+The reviewer brief fills `{DESCRIPTION}`, `{PLAN_OR_REQUIREMENTS}`, `{BASE_SHA}`, and `{HEAD_SHA}`. Critical and Important issues block progress; Minor ones wait.
 
-| Severity | Action |
-| --- | --- |
-| **Critical** | Fix immediately; blocks progress |
-| **Important** | Fix before proceeding |
-| **Minor** | Note for later |
-
-The reviewer brief fills `{DESCRIPTION}`, `{PLAN_OR_REQUIREMENTS}`, `{BASE_SHA}`, and `{HEAD_SHA}`.
-
-See: [requesting-code-review](https://github.com/obra/superpowers/blob/v7.0.2/skills/requesting-code-review/SKILL.md)
+See: [requesting-code-review](https://github.com/obra/superpowers/blob/v7.0.2/skills/requesting-code-review/SKILL.md), [Code review snippet](./superpowers-code-review)
 
 ### Parallel agents
 
@@ -268,33 +266,40 @@ bash <skill-dir>/scripts/sdd-workspace PLAN_FILE
 ```
 <!-- {: data-highlight="sdd-workspace"} -->
 
-`<skill-dir>` is `skills/subagent-driven-development/`. Each plan owns one git-ignored directory; the ledger survives compaction.
+Run by absolute path from the project working tree. `<skill-dir>` is the installed skill directory; each plan owns one git-ignored ledger.
 
-See: [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0.2/skills/subagent-driven-development/SKILL.md)
+See: [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0.2/skills/subagent-driven-development/SKILL.md), [SDD workspace](./superpowers-sdd-workspace)
 
 ### Inline ledger
 
 ```bash
+# take a task
 bash <skill-dir>/scripts/task-start PLAN_FILE 1
+```
+<!-- {: data-highlight="task-start"} -->
+
+```bash
+# record completion
 bash <skill-dir>/scripts/task-done PLAN_FILE 1 BASE \
   -- npm test
 ```
-<!-- {: data-highlight="task-start; task-done"} -->
+<!-- {: data-highlight="task-done"} -->
 
-Run both helpers from `skills/executing-plans/`. `task-done` writes the ledger only when the named test command passes; deviations get a `Ruling:` line.
+Use the `executing-plans` skill directory and run from the project working tree. `task-done` writes the ledger only when the test command passes; deviations get a `Ruling:` line.
 
-See: [executing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/executing-plans/SKILL.md)
+See: [executing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/executing-plans/SKILL.md), [Executing plans](./superpowers-executing-plans)
 
 ### Visual companion
 
 ```bash
-bash <skill-dir>/scripts/start-server.sh --project-dir . --open
+bash <skill-dir>/scripts/start-server.sh \
+  --project-dir /path/to/project --open
 ```
 <!-- {: data-highlight="start-server.sh"} -->
 
-The agent writes HTML to `screen_dir`; the server serves it and records clicks in `state_dir/events`. Without `--project-dir`, files land in `/tmp`. Set `SUPERPOWERS_DISABLE_TELEMETRY` to opt out of the version ping. Run from `skills/brainstorming/`.
+The agent writes HTML to `screen_dir`; the server serves it and records clicks in `state_dir/events`. `--project-dir` is the project root, not the skill directory. Set `SUPERPOWERS_DISABLE_TELEMETRY` to opt out of the version ping.
 
-See: [Visual companion](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/visual-companion.md)
+See: [Visual companion](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/visual-companion.md), [Design doc](./superpowers-brainstorming)
 
 ## Finishing
 
@@ -314,15 +319,23 @@ See: [finishing-a-development-branch](https://github.com/obra/superpowers/blob/v
 ### Cleanup
 
 ```bash
+# remove the worktree
 git worktree remove .worktrees/feature
+```
+
+```bash
+# prune stale worktree metadata
 git worktree prune
+```
+
+```bash
+# delete the merged branch
 git branch -d feature
 ```
-<!-- {: data-highlight="git worktree remove"} -->
 
 Capture `git rev-parse --show-toplevel` before leaving the worktree; cleanup needs that path.
 
-See: [Worktree cleanup](https://github.com/obra/superpowers/blob/v7.0.2/skills/finishing-a-development-branch/SKILL.md)
+See: [finishing-a-development-branch](https://github.com/obra/superpowers/blob/v7.0.2/skills/finishing-a-development-branch/SKILL.md), [Git worktrees](/git-worktrees)
 
 ## Troubleshooting
 
@@ -345,8 +358,6 @@ See: [diagnosing-superpowers](https://github.com/obra/superpowers/blob/v7.0.2/sk
 | OpenCode skills | Use the native skill tool with the bare name: `brainstorming` |
 | Skill descriptions | Start with `Use when...`; describe triggers, not the workflow |
 | Bundled scripts | Invoke through `bash scripts/tool.sh`, not a bare path |
-
-Personal skills go in the harness skills directory; cross-runtime skills go in `~/.agents/skills/`.
 
 See: [OpenCode guide](https://github.com/obra/superpowers/blob/v7.0.2/docs/README.opencode.md)
 

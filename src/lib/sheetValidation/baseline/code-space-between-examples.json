@@ -98,7 +98,6 @@
   "sinon#Call data#// → [ [ { url: '/x' } ] ]",
   "sinon#Call data#// → [ { url: '/x' } ]",
   "sinon#Matchers#// → true",
-  "skills#Claude Code## user-invocable: false          # only the model runs it",
   "stylus#Property lookup#// or",
   "superagent#Response object#// Example of parsed object from res.text",
   "superagent#Response object#// Header object with each header field as a property",

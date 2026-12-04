@@ -7,9 +7,10 @@ category: Agents
 layout: snippet
 parent: /paseo-hub
 description: "Run `paseo hub deploy` to validate every trigger YAML file and install triggers by name while preserving webhook URLs."
-last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
+last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.19.1."
 created_at: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-05
+last_verified_at: 2026-12-05
 links:
   - title: Hub configuration
     url: https://paseo.sh/docs/hub/configuration
@@ -48,7 +49,7 @@ paseo hub init
 ```
 <!-- {: data-highlight="paseo hub init"} -->
 
-**Writes a validated starter.** Setup asks for a provider, user ID, and deployment choice. See [Generated starter trigger](https://paseo.sh/docs/hub/configuration).
+**Writes a validated starter.** Setup asks for an agent provider and model, your member ID, and whether to deploy. See [Generated starter trigger](https://paseo.sh/docs/hub/configuration).
 
 ### Use an explicit origin
 <!-- {: .-snippet} -->

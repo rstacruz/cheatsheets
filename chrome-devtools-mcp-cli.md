@@ -1,0 +1,86 @@
+---
+title: How to use the chrome-devtools CLI
+link_title: chrome-devtools CLI
+subtitle: Drive Chrome from the shell
+category: Agents
+layout: snippet
+parent: /chrome-devtools-mcp
+description: 'Run `chrome-devtools list_pages`, `chrome-devtools navigate_page 1 --url URL`, and `chrome-devtools stop` to drive a browser from the shell.'
+last_verified_with: "chrome-devtools-mcp 1.15.0."
+created_at: 2026-12-05
+updated: 2026-12-05
+last_verified_at: 2026-12-05
+fragments:
+  - "chrome-devtools"
+  - "status"
+  - "start"
+  - "stop"
+  - "list_pages"
+  - "navigate_page"
+  - "--url"
+  - "--sessionId"
+  - "--idleTimeout"
+  - "--rpc-timeout"
+  - "--output-format"
+  - "json"
+links:
+  - title: Chrome DevTools MCP cheatsheet
+    url: /chrome-devtools-mcp
+  - title: CLI guide
+    url: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md
+---
+
+## Chrome-devtools CLI
+<!-- {: .-snippets} -->
+
+### Start the daemon
+<!-- {: .-snippet} -->
+
+```bash
+chrome-devtools status
+chrome-devtools start
+```
+
+**Starts a background daemon.** The first tool call starts it automatically too. See [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#how-it-works).
+
+### Navigate a page
+<!-- {: .-snippet} -->
+
+```bash
+chrome-devtools list_pages
+chrome-devtools navigate_page 1 \
+  --url "https://example.com"
+```
+<!-- {: data-highlight="navigate_page"} -->
+
+**Loads a URL.** Page 1 is the target; page-scoped tools take the ID first. See [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md).
+
+### Output as JSON
+<!-- {: .-snippet} -->
+
+```bash
+chrome-devtools list_pages \
+  --output-format=json
+```
+
+**Returns machine-readable output.** Use it in scripts. See [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#output-format).
+
+### Stop the daemon
+<!-- {: .-snippet} -->
+
+```bash
+chrome-devtools stop
+```
+<!-- {: data-highlight="chrome-devtools stop"} -->
+
+**Stops the background daemon.** It closes the browser launched by the CLI. See [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#troubleshooting).
+
+### Use a session
+<!-- {: .-snippet} -->
+
+```bash
+chrome-devtools start --sessionId="$ID"
+chrome-devtools stop --sessionId="$ID"
+```
+
+**Separates browsers by ID.** Pass the same ID to every tool command. See [CLI sessions](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#sessions).

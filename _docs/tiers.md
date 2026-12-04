@@ -35,6 +35,8 @@ Run `pnpm sheets:due --tier t1` or `--tier t2` after pulling `origin/master`.
 It prints a one-sentence summary, a blank line, then TSV rows under the
 `slug`, `last_verified_at`, `age` header; `--json` prints a pure array instead.
 Both full sheets and snippets appear, with snippets on their parent's cadence.
+Pass `--upcoming` to include sheets that are not due yet, soonest first; the
+report gains a `due` column with each sheet's next verification date.
 A sheet is due when its stamp is 14 days (t1) or 28 days (t2) old or older,
 oldest first. Sheets in open PRs labelled `sheet-refresh` are excluded by
 default. Create the label once:

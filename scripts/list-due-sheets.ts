@@ -13,7 +13,7 @@ import { DEFAULT_LABEL, openPrSheetPaths } from './lib/openPrFiles'
 
 const DAY_MS = 86_400_000
 const USAGE =
-  'Usage: sheets:due --tier <t1|t2> [--date YYYY-MM-DD] [--limit N] [--json] [--exclude-label <label>]'
+  'Usage: sheets:due --tier <t1|t2> [--date YYYY-MM-DD] [--limit N] [--upcoming] [--json] [--exclude-label <label>]'
 
 function isIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
@@ -30,12 +30,14 @@ export type DueSheet = {
   tier: Tier
   verifiedAt: string | null
   ageDays: number | null
+  dueAt: string | null
 }
 
 export type Options = {
   tier: Tier
   date: string
   limit?: number
+  upcoming: boolean
   json: boolean
   label: string
 }
@@ -44,6 +46,8 @@ type Sheet = {
   slug: string
   frontmatter: SheetFrontmatter
   tier: SheetFrontmatter['tier']
+  /** Snippets inherit their parent's stamp; other sheets use their own */
+  verifiedAt: Date | null
 }
 type Dependencies = {
   root?: string
@@ -56,6 +60,7 @@ export function parseOptions(args: string[]): Options {
   let tier: Tier | undefined
   let date = new Date().toISOString().slice(0, 10)
   let limit: number | undefined
+  let upcoming = false
   let json = false
   let label = DEFAULT_LABEL
 
@@ -78,6 +83,10 @@ export function parseOptions(args: string[]): Options {
       date = args[++index]
       continue
     }
+    if (arg === '--upcoming') {
+      upcoming = true
+      continue
+    }
     if (arg === '--limit') {
       limit = Number(args[++index])
       if (!Number.isInteger(limit) || limit < 1) {
@@ -95,7 +104,7 @@ export function parseOptions(args: string[]): Options {
 
   if (!tier) throw new Error('--tier is required')
   if (!isIsoDate(date)) throw new Error('--date must be YYYY-MM-DD')
-  return { tier, date, limit, json, label }
+  return { tier, date, limit, upcoming, json, label }
 }
 
 /** Frontmatter straight from disk; Node cannot use `getPages()`' Vite glob */
@@ -109,35 +118,56 @@ export function loadSheets(root = process.cwd()) {
   })
   const bySlug = Object.fromEntries(sheets.map((sheet) => [sheet.slug, sheet]))
 
-  return sheets.map((sheet) => ({
-    ...sheet,
-    tier: getSheetTier(sheet, bySlug)
-  }))
+  return sheets.map((sheet) => {
+    const tier = getSheetTier(sheet, bySlug)
+    if (sheet.frontmatter.layout !== 'snippet') {
+      return {
+        ...sheet,
+        tier,
+        verifiedAt: sheet.frontmatter.last_verified_at ?? null
+      }
+    }
+
+    const parentSlug = sheet.frontmatter.parent?.replace(/^\//, '')
+    const parent = parentSlug ? bySlug[parentSlug] : undefined
+    return {
+      ...sheet,
+      tier,
+      verifiedAt: parent?.frontmatter.last_verified_at ?? null
+    }
+  })
 }
 
 export function findDueSheets(
   sheets: Sheet[],
-  options: Pick<Options, 'tier' | 'date' | 'limit'>,
+  options: Pick<Options, 'tier' | 'date' | 'limit'> & { upcoming?: boolean },
   excluded: Set<string> = new Set()
 ): DueSheet[] {
   const asOf = Date.parse(`${options.date}T00:00:00Z`)
   const cutoff = asOf - AGE_DAYS[options.tier] * DAY_MS
 
-  const rows = sheets.flatMap(({ slug, frontmatter, tier }) => {
+  const rows = sheets.flatMap(({ slug, frontmatter, tier, verifiedAt }) => {
     if (tier !== options.tier || !isListed({ frontmatter })) {
       return []
     }
     if (excluded.has(`${slug}.md`)) return []
 
-    const stamp = frontmatter.last_verified_at
-    if (stamp && stamp.getTime() > cutoff) return []
+    const stamp = verifiedAt
+    if (!options.upcoming && stamp && stamp.getTime() > cutoff) return []
+
+    const dueAt = stamp
+      ? new Date(stamp.getTime() + AGE_DAYS[options.tier] * DAY_MS)
+          .toISOString()
+          .slice(0, 10)
+      : null
 
     return [
       {
         slug,
         tier: options.tier,
         verifiedAt: stamp ? stamp.toISOString().slice(0, 10) : null,
-        ageDays: stamp ? Math.floor((asOf - stamp.getTime()) / DAY_MS) : null
+        ageDays: stamp ? Math.floor((asOf - stamp.getTime()) / DAY_MS) : null,
+        dueAt
       }
     ]
   })
@@ -150,30 +180,58 @@ export function findDueSheets(
   return options.limit ? rows.slice(0, options.limit) : rows
 }
 
-function summary(count: number, tier: Tier, label: string): string {
-  if (count === 0) {
-    return `No ${tier} sheets are due for verification; sheets in open ${label} PRs are excluded.`
+function summary(
+  rows: DueSheet[],
+  tier: Tier,
+  label: string,
+  upcoming: boolean
+) {
+  const dueCount = rows.filter(
+    (row) => row.ageDays === null || row.ageDays >= AGE_DAYS[tier]
+  ).length
+  const upcomingCount = rows.length - dueCount
+
+  if (!upcoming || upcomingCount === 0) {
+    if (rows.length === 0) {
+      return `No ${tier} sheets are due for verification; sheets in open ${label} PRs are excluded.`
+    }
+    if (rows.length === 1) {
+      return `1 ${tier} sheet is due for verification, oldest first; sheets in open ${label} PRs are excluded.`
+    }
+    return `${rows.length} ${tier} sheets are due for verification, oldest first; sheets in open ${label} PRs are excluded.`
   }
-  if (count === 1) {
-    return `1 ${tier} sheet is due for verification, oldest first; sheets in open ${label} PRs are excluded.`
+
+  let duePart: string
+  if (dueCount === 0) {
+    duePart = `No ${tier} sheets are due for verification`
+  } else if (dueCount === 1) {
+    duePart = `1 ${tier} sheet is due for verification`
+  } else {
+    duePart = `${dueCount} ${tier} sheets are due for verification`
   }
-  return `${count} ${tier} sheets are due for verification, oldest first; sheets in open ${label} PRs are excluded.`
+  const upcomingPart =
+    upcomingCount === 1 ? '1 is upcoming' : `${upcomingCount} are upcoming`
+  return `${duePart}; ${upcomingPart}, oldest first. Sheets in open ${label} PRs are excluded.`
 }
 
 export function formatReport(
   rows: DueSheet[],
   tier: Tier,
-  label: string
-): string {
+  label: string,
+  upcoming = false
+) {
   const lines = [
-    summary(rows.length, tier, label),
+    summary(rows, tier, label, upcoming),
     '',
-    'slug\tlast_verified_at\tage',
+    upcoming
+      ? 'slug\tlast_verified_at\tage\tdue'
+      : 'slug\tlast_verified_at\tage',
     ...rows.map((row) =>
       [
         row.slug,
         row.verifiedAt ?? '-',
-        row.ageDays === null ? '-' : `${row.ageDays}d`
+        row.ageDays === null ? '-' : `${row.ageDays}d`,
+        ...(upcoming ? [row.dueAt ?? '-'] : [])
       ].join('\t')
     )
   ]
@@ -188,7 +246,7 @@ export function run(args: string[], deps: Dependencies = {}): string {
   const due = findDueSheets(sheets, options, excluded)
   const output = options.json
     ? JSON.stringify(due, null, 2)
-    : formatReport(due, options.tier, options.label)
+    : formatReport(due, options.tier, options.label, options.upcoming)
 
   const print = deps.print ?? ((text: string) => console.log(text))
   print(output)

@@ -46,6 +46,9 @@ links:
 
 ### Create a bot
 
+![The New bot dialog names the bot, describes its job, and picks its computer and agent](/assets/illustrations/orca-new-bot.svg "Name the bot, say what it does, then pick its computer and agent.")
+<!-- {: .-figure } -->
+
 1. In **Bots**, select **+** → **New bot** → **Start from scratch**, or **Browse templates**.
 2. Name it, describe its job in one sentence, and check the computer and agent it runs on.
 3. Select **Create**. A template arrives with a purpose; its schedules start off.
@@ -125,8 +128,6 @@ See: [Scheduled automations](https://orca.dev/docs/cli/automations#bot-automatio
 
 ### Start on an event
 
-#### Event trigger
-
 ```bash
 orca automations create --bot scout \
   --name "CI failures" \
@@ -135,17 +136,22 @@ orca automations create --bot scout \
 ```
 <!-- {: data-highlight="--on \"github.ci_failed"} -->
 
-#### One-off wait
-
-```bash
-orca automations watch-pr acme/web#482 --bot scout \
-  --for 2h --prompt "Fix failures, then say when it is ready"
-```
-<!-- {: data-highlight="watch-pr"} -->
-
-`--on` replaces `--trigger` and repeats for more events; schedules need a second automation. `watch-pr` fires once on the next CI, conflict or review, then deletes itself. Events silent? Sign in and add the connector.
+`--on` replaces `--trigger` and repeats for more events; schedules need a second automation. For a one-off wait, use [watch a PR](./orca-bot-watch-pr).
 
 See: [Bot automations and events](https://orca.dev/docs/cli/automations#bot-automations-and-events)
+
+### Triggers
+
+| Source | Starts on |
+| --- | --- |
+| `github.*` | Pull requests, issues, CI, reviews, deploys, alerts |
+| `slack.*` | Mentions, messages, reactions |
+| `linear.*` | Assigned, mentioned, created, moved |
+| `gmail.*`, `calendar.*` | New mail, calendar starts soon |
+| `webhook.call` | Its URL is called |
+
+[Orca Bot Triggers cheatsheet](./orca-bot-triggers)
+<!-- {: .-crosslink} -->
 
 ### Background runs
 
@@ -192,18 +198,6 @@ See: [Other apps and tools](https://orca.dev/docs/bots/connectors#other-apps-and
 
 ## Manage safely
 
-### Permissions
-
-| **Mode** | Behaviour |
-| --- | --- |
-| **Ask for approval** | Stops before it acts |
-| **Accept edits / Approve for me** | Fewer prompts; agent-dependent |
-| **Full access** | Runs without stopping |
-
-New bots start in **Full access**; switch a shared bot to **Ask for approval** if its agent supports it. Every chat and automation run stays in history; remove a connector or pause an automation from the bot's settings.
-
-See: [Permissions](https://orca.dev/docs/bots/security#permissions)
-
 ### Who can ask
 
 - **Default:** only you can ask; add teammates under **Who can ask** to let them ask from Slack, GitHub or Linear.
@@ -231,4 +225,5 @@ See: [Bot command specs](https://github.com/stablyai/orca/blob/main/src/cli/spec
 
 - [Orca cheatsheet](./orca)
 - [Orca CLI cheatsheet](./orca-cli)
+- [Orca bot triggers](./orca-bot-triggers)
 <!-- {: .-also-see} -->

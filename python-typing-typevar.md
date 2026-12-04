@@ -35,7 +35,7 @@ s = first(["a"])
 ```
 <!-- {: data-highlight="TypeVar("} -->
 
-**Returns the input type.** `n` is `int` and `s` is `str`. See [TypeVar](https://docs.python.org/3/library/typing.html#typing.TypeVar).
+**Returns the input type.** `T` is a placeholder: `n` is `int` and `s` is `str`. See [TypeVar](https://docs.python.org/3/library/typing.html#typing.TypeVar).
 
 ### Constrain the choices
 <!-- {: .-snippet} -->

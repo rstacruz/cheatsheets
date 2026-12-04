@@ -33,7 +33,7 @@ def show(x: Named) -> str:
 ```
 <!-- {: data-highlight="(Protocol)"} -->
 
-**Requires the members.** Any class with `name` can be passed to `show`. See [Protocol](https://docs.python.org/3/library/typing.html#typing.Protocol).
+**Checks the shape.** A protocol is a checklist: any class with `name` works, with no inheritance. See [Protocol](https://docs.python.org/3/library/typing.html#typing.Protocol).
 
 ### Check at runtime
 <!-- {: .-snippet} -->

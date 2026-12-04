@@ -214,7 +214,7 @@ print(show(User()), check(User()))
 ```
 <!-- {: data-highlight="@runtime_checkable; (Protocol)"} -->
 
-Structural typing needs no base class or inheritance.
+`Named` is a checklist: any object with a `name: str` fits, even without inheriting. `@runtime_checkable` adds a runtime `isinstance` check, but only for names, not their types.
 
 See: [Protocol](https://docs.python.org/3/library/typing.html#typing.Protocol)
 
@@ -242,7 +242,7 @@ print(first([1, 2]), keep(2), same(1.5))
 ```
 <!-- {: data-highlight='TypeVar("T"); bound=int'} -->
 
-A bound accepts subclasses; constraints list the exact choices.
+`T` is a placeholder: the type you pass in is the type you get back. A bound allows subclasses; constraints list the exact choices.
 
 See: [TypeVar](https://docs.python.org/3/library/typing.html#typing.TypeVar)
 
@@ -260,11 +260,13 @@ class Box(Generic[T]):
     def get(self) -> T:
         return self.value
 
-ints = Box(1)
-text = Box("a")
+ints: Box[int] = Box(1)
+text: Box[str] = Box("a")
 print(ints.get(), text.get())
 ```
 <!-- {: data-highlight="Generic[T]"} -->
+
+`Box[int]` holds ints; `Box[str]` holds strings. The checker tracks which is which.
 
 See: [Generic](https://docs.python.org/3/library/typing.html#typing.Generic)
 

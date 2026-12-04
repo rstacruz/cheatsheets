@@ -1,0 +1,160 @@
+---
+title: Post-quantum SSH keys
+subtitle: ML-DSA key migration
+logo: { set: icon-park-outline, name: key }
+category: Networking
+created_at: 2026-12-05
+updated: 2026-12-05
+last_verified_at: 2026-12-05
+last_verified_with: "OpenSSH 10.6p2, GnuPG 2.4.9."
+tier: t2
+fragments:
+  - "ssh-add -L"
+  - "ssh -Q key"
+  - "gpg -k"
+  - "mldsa44-ed25519"
+  - "ssh-keygen -t"
+  - "-t ecdsa"
+  - "-b 384"
+  - "-b 4096"
+  - "nistp256"
+  - "ml-?dsa"
+  - "ssh-add -d"
+  - "grep -i mldsa"
+  - "25519"
+  - "P-384"
+  - "RSA-4096"
+  - "me@laptop"
+keywords:
+  - post quantum ssh
+  - mldsa44 ed25519
+  - p384 ssh key
+  - ssh key upgrade
+intro: |
+  SSH and PGP keys using 256-bit curves are worth replacing. Check support first, then move to ML-DSA or use P-384 and RSA-4096 as stopgaps.
+links:
+  - title: Key upgrade guide
+    url: https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys
+  - title: NSA/CNSA 2.0 guidance
+    url: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+  - title: OpenSSH 10.6 release notes
+    url: https://www.openssh.org/txt/release-10.6
+  - title: GitHub ML-DSA discussion
+    url: https://github.com/orgs/community/discussions/214623
+---
+
+## Find keys
+
+### SSH keys in the agent
+
+```bash
+ssh-add -L | grep -E '^[^ ]*(nistp256|25519)' \
+  | grep -vE '^[^ ]*ml-?dsa'
+```
+<!-- {: data-highlight="nistp256|25519"} -->
+
+Lists P-256 and Ed25519 keys loaded in the agent. The second grep drops ML-DSA hybrids, which also match `25519`.
+
+See: the key upgrade guide for the grep filters
+
+### PGP keys
+
+```bash
+gpg -k --keyid-format long \
+  | grep -E '^(pub|sub|sec|ssb)[#>]? +[^/ ]*(25519|256)' \
+  | grep -viE 'ky[0-9]|dil[0-9]|ml-?kem|ml-?dsa'
+```
+<!-- {: data-highlight="25519|256"} -->
+
+Finds Curve25519 and 256-bit keys; the second grep removes post-quantum keys.
+
+See: the key upgrade guide for the grep filters
+
+## Check support
+
+### Local algorithms
+
+```bash
+ssh -Q key | grep -i mldsa
+```
+<!-- {: data-highlight="-Q key"} -->
+
+OpenSSH 10.6 prints `ssh-mldsa44-ed25519` and its `-cert` variant. No output means the client cannot generate the key.
+
+See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
+
+### Service support
+
+| Service | ML-DSA SSH keys |
+| --- | --- |
+| GitHub | Not accepted for auth or signing yet |
+| `OpenSSH 10.6+` | Enabled by default |
+
+<!-- {: .-headers} -->
+
+GitHub tracks `ssh-mldsa44-ed25519` but has not shipped it. Use a stopgap key there.
+
+See: the GitHub ML-DSA SSH discussion for current status
+
+## Generate keys
+<!-- {: .-three-column} -->
+
+### ML-DSA hybrid
+
+```bash
+ssh-keygen -t mldsa44-ed25519 \
+  -C 'me@laptop'
+```
+<!-- {: data-highlight="-t mldsa44-ed25519"} -->
+
+OpenSSH 10.6 enables `ssh-mldsa44-ed25519` by default. Regenerate keys made with the older `@openssh.com` experimental variant.
+
+See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
+
+### P-384 stopgap
+
+```bash
+ssh-keygen -t ecdsa -b 384 \
+  -C 'me@laptop'
+```
+<!-- {: data-highlight="-b 384"} -->
+
+Use P-384 where ML-DSA is unavailable. `-b` is ignored for `-sk` hardware keys, so check the resulting key.
+
+See: the key upgrade guide for the stopgap advice
+
+### RSA-4096 stopgap
+
+```bash
+ssh-keygen -t rsa -b 4096 \
+  -C 'me@laptop'
+```
+<!-- {: data-highlight="-b 4096"} -->
+
+RSA-4096 works with services and password managers that reject newer key types. It is not post-quantum.
+
+See: the key upgrade guide for the stopgap advice
+
+## Rotate keys
+
+### Add the new key
+
+```bash
+ssh-add ~/.ssh/id_mldsa44_ed25519
+```
+<!-- {: data-highlight="ssh-add"} -->
+
+Agent-loaded keys are offered to servers automatically.
+
+See: [ssh-add(1)](https://man.openbsd.org/ssh-add.1)
+
+### Remove the old key
+
+```bash
+ssh-add -d ~/.ssh/id_ed25519.pub
+```
+<!-- {: data-highlight="ssh-add -d"} -->
+
+Unregister the old key from services first, then remove it from the agent and disk.
+
+See: [ssh-add(1)](https://man.openbsd.org/ssh-add.1)

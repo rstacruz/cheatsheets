@@ -45,7 +45,16 @@ class Circle:
 
 class Square:
     kind: Literal["square"] = "square"
+
+Shape = Circle | Square
+
+def label(shape: Shape) -> str:
+    if shape.kind == "circle":
+        return "round"
+    return shape.kind
+
+print(label(Circle()), label(Square()))
 ```
 <!-- {: data-highlight='Literal["circle"]'} -->
 
-**Tags each shape.** Checkers narrow a union by comparing `kind`. See [Literal](https://docs.python.org/3/library/typing.html#typing.Literal).
+**Tags each shape.** Union checks narrow on `kind`. See [Literal](https://docs.python.org/3/library/typing.html#typing.Literal).

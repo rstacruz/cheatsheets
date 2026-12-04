@@ -61,4 +61,4 @@ disallow_untyped_defs = false
 ```
 <!-- {: data-highlight="disallow_untyped_defs = false"} -->
 
-**Keeps tests loose.** Overrides replace checks for matching modules. See [mypy overrides](https://mypy.readthedocs.io/en/stable/config_file.html#per-module-and-global-options).
+**Keeps tests loose.** Overrides relax checks for matching modules. See [mypy overrides](https://mypy.readthedocs.io/en/stable/config_file.html#per-module-and-global-options).

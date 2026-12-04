@@ -58,4 +58,4 @@ name: Optional[str] = None
 ```
 <!-- {: data-highlight="Optional[str]"} -->
 
-**Matches Python 3.9.** `Optional[T]` is the older spelling of `T | None`. See [Optional](https://docs.python.org/3/library/typing.html#typing.Optional).
+**Needed before 3.10.** `Optional[T]` is the older spelling of `T | None`. See [Optional](https://docs.python.org/3/library/typing.html#typing.Optional).

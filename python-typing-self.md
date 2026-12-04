@@ -32,10 +32,16 @@ class Builder:
     def add(self, part: str) -> Self:
         self.parts.append(part)
         return self
+
+class CountBuilder(Builder):
+    def count(self, n: int) -> Self:
+        return self.add(str(n))
+
+print(CountBuilder().add("a").count(1).parts)
 ```
 <!-- {: data-highlight="-> Self"} -->
 
-**Follows subclasses.** Chained calls keep the concrete class, unlike a quoted name. See [Self](https://docs.python.org/3/library/typing.html#typing.Self).
+**Follows subclasses.** Chained calls keep `CountBuilder`. See [Self](https://docs.python.org/3/library/typing.html#typing.Self).
 
 ### Context manager
 <!-- {: .-snippet} -->

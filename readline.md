@@ -22,7 +22,7 @@ fragments:
   - "set -o vi"
 created_at: 2026-11-16
 updated: 2026-11-16
-last_verified_at: 2026-11-16
+last_verified_at: 2026-12-05
 intro: |
   [GNU Readline](https://tiswww.case.edu/php/chet/readline/rltop.html) edits
   the input line in bash, psql, python, and most REPLs. This reference covers

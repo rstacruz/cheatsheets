@@ -4,7 +4,7 @@ subtitle: Structured messages that drive releases
 logo: { set: icon-park-outline, name: message }
 category: Git
 tier: t2
-last_verified_with: "Conventional Commits 1.0.0."
+last_verified_with: "Conventional Commits 1.0.0, commitlint 21.3.0."
 fragments:
   - "feat:"
   - "fix:"
@@ -21,8 +21,8 @@ fragments:
   - "style:"
   - "revert:"
 created_at: 2026-11-16
-updated: 2026-11-16
-last_verified_at: 2026-11-16
+updated: 2026-12-05
+last_verified_at: 2026-12-05
 intro: |
   [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) maps commit messages to SemVer releases. This reference covers message grammar, recommended types, breaking-change markers, and the tooling that reads them.
 links:
@@ -95,7 +95,7 @@ docs(api): document the retry option
 ```
 <!-- {: data-highlight="(lang); (parser); (api)"} -->
 
-A scope names the section of the codebase: a package, module, or route. Parentheses are required. Parsers treat type and scope as case-insensitive, so pick one casing and keep it.
+A scope names the section of the codebase: a package, module, or route. Parentheses are required. The spec leaves casing open, but `@commitlint/config-conventional` requires a lowercase type, so pick one casing and keep it.
 
 See: [Specification](https://www.conventionalcommits.org/en/v1.0.0/#specification)
 
@@ -270,6 +270,7 @@ See: [git log](https://git-scm.com/docs/git-log)
 #### commitlint.config.js
 
 ```js
+// In an ESM package, name this file commitlint.config.cjs
 module.exports = {
   extends: ['@commitlint/config-conventional'],
   rules: {

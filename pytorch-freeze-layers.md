@@ -80,5 +80,6 @@ frozen.eval()
 for p in model[0].parameters():
     p.requires_grad_(True)
 ```
+<!-- {: data-highlight="requires_grad_(True)"} -->
 
 **Rebuilds the optimizer.** Newly trainable parameters are not in an optimizer created earlier, so construct it again. See [Autograd mechanics](https://docs.pytorch.org/docs/stable/notes/autograd.html).

@@ -50,7 +50,7 @@ state = torch.load(
 model.load_state_dict(state)
 # <All keys matched successfully>
 ```
-<!-- {: data-highlight="torch.load("} -->
+<!-- {: data-highlight="load_state_dict("} -->
 
 **Restores a matching model.** Keys must match exactly; pass `strict=False` to load a partial state. See [torch.load](https://docs.pytorch.org/docs/stable/generated/torch.load.html).
 
@@ -78,5 +78,6 @@ checkpoint = torch.load(
 )
 checkpoint["epoch"]  # 3
 ```
+<!-- {: data-highlight="torch.save("} -->
 
 **Keeps training state.** Store the optimizer too when you plan to resume, then load both state dicts. See [Serialization](https://docs.pytorch.org/docs/stable/notes/serialization.html).

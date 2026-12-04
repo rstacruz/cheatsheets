@@ -87,7 +87,7 @@ x.dtype          # torch.float32
 x.device         # device(type='cpu')
 x.numel()        # 4
 ```
-<!-- {: data-highlight=".shape"} -->
+<!-- {: data-highlight=".shape; .dtype; .device; .numel("} -->
 
 Use `x.item()` only when the tensor holds exactly one element.
 
@@ -119,6 +119,7 @@ x[:, 1]          # tensor([1, 5, 9])
 x[1:3, :2]       # tensor([[4, 5], [8, 9]])
 x[x > 7]         # tensor([ 8,  9, 10, 11])
 ```
+<!-- {: data-highlight="x[0]; x[:, 1]; x[x > 7]"} -->
 
 A boolean mask selects every position where the condition is true.
 
@@ -146,7 +147,7 @@ x.T               # 2-D only
 x.transpose(0, 1) # swap two dimensions
 x.permute(1, 0)   # reorder every dimension
 ```
-<!-- {: data-highlight=".permute("} -->
+<!-- {: data-highlight=".T; .transpose(; .permute("} -->
 
 Use `permute()` for three or more dimensions; `.T` reverses all axes.
 
@@ -162,6 +163,7 @@ a.sum()           # tensor(6.)
 a.mean()          # tensor(1.)
 a.argmax(dim=1)   # index per row
 ```
+<!-- {: data-highlight="@; .sum("} -->
 
 Operations without `_` return new tensors; `dim` collapses one axis.
 
@@ -178,7 +180,7 @@ arr[0] = 9
 t                # tensor([9, 2, 3])
 t.numpy()
 ```
-<!-- {: data-highlight="from_numpy("} -->
+<!-- {: data-highlight="from_numpy(; .numpy()"} -->
 
 Both objects share memory; copy the array before `from_numpy()` or use `t.clone()` afterward.
 
@@ -221,7 +223,7 @@ y = w**2
 y.backward()
 w.grad            # tensor(4.)
 ```
-<!-- {: data-highlight=".backward()"} -->
+<!-- {: data-highlight="requires_grad=True"} -->
 
 Only floating-point and complex tensors can require gradients.
 
@@ -352,7 +354,7 @@ for inputs, labels in loader:
     loss.backward()
     optimizer.step()
 ```
-<!-- {: data-highlight="optimizer.step()"} -->
+<!-- {: data-highlight="model.train()"} -->
 
 `train()` enables layers such as dropout and batch normalization.
 
@@ -434,7 +436,7 @@ model.load_state_dict(
     torch.load("model.pt", weights_only=True)
 )
 ```
-<!-- {: data-highlight="state_dict("} -->
+<!-- {: data-highlight="state_dict(; load_state_dict("} -->
 
 `weights_only=True` blocks arbitrary code; still load only files you trust.
 
@@ -488,7 +490,7 @@ loader = DataLoader(
 )
 x_batch, y_batch = next(iter(loader))
 ```
-<!-- {: data-highlight="DataLoader("} -->
+<!-- {: data-highlight="batch_size=32; shuffle=True"} -->
 
 Shuffle training data; keep validation data in a fixed order.
 

@@ -48,6 +48,7 @@ random.seed(42)
 np.random.seed(42)
 torch.manual_seed(42)
 ```
+<!-- {: data-highlight="random.seed(; np.random.seed("} -->
 
 **Covers other generators.** Python and NumPy keep separate random state, so seed each library you use. See [Reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html).
 
@@ -70,5 +71,6 @@ for run in range(2):
 # [[5, 1, 0], [3, 2, 4]]
 # [[5, 1, 0], [3, 2, 4]]
 ```
+<!-- {: data-highlight="generator=g"} -->
 
 **Keeps shuffled batches stable.** A dedicated generator avoids disturbing the global random stream. See [Reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html).

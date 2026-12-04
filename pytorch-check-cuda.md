@@ -63,6 +63,6 @@ inputs = inputs.to(device)
 torch.cuda.device_count()  # 0
 torch.version.cuda         # None
 ```
-<!-- {: data-highlight="torch.cuda.device_count("} -->
+<!-- {: data-highlight="torch.cuda.device_count(; torch.version.cuda"} -->
 
 **Reports the visible devices.** A CUDA build reports its device count and the CUDA version it was compiled against; `None` here reflects the CPU-only wheel. See [CUDA semantics](https://docs.pytorch.org/docs/stable/notes/cuda.html).

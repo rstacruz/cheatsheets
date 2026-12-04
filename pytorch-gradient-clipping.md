@@ -76,5 +76,6 @@ clip_grad_norm_(model.parameters(), 1.0)
 optimizer.step()
 optimizer.zero_grad()
 ```
+<!-- {: data-highlight="optimizer.step()"} -->
 
 **Edits `.grad` in place.** Clip after `backward()` and before `step()`; clearing gradients first discards the values you want to clip. See [clip_grad_norm_](https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html).

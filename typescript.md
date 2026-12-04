@@ -21,9 +21,9 @@ fragments:
   - "satisfies"
 tags: [Featured]
 created_at: 2017-02-20
-updated: 2026-11-11
-last_verified_at: 2026-11-12
-last_verified_with: "TypeScript 7."
+updated: 2026-12-03
+last_verified_at: 2026-12-03
+last_verified_with: "TypeScript 7.0.2."
 intro: |
   TypeScript adds static types to JavaScript; they're erased during builds.
   `tsc` 7 is the native compiler; defaults include `strict`, `module: esnext`
@@ -59,7 +59,9 @@ function fail(msg: string): never {
 | `boolean` | `true` |
 | `bigint` | `42n` |
 | `symbol` | `Symbol('id')` |
-| `null` / `undefined` | `null` |
+| --- | --- |
+| `null` | `null` |
+| `undefined` | `undefined` |
 | `object` | `{ id: 1 }` |
 
 #### Special types
@@ -439,8 +441,7 @@ See: [Parameter properties](https://www.typescriptlang.org/docs/handbook/2/class
 
 ```ts
 class Point {
-  // assigned outside the constructor, e.g. in init()
-  value!: number
+  value!: number  // assigned outside the constructor, e.g. in init()
 }
 ```
 <!-- {: data-highlight="value!"} -->
@@ -600,7 +601,7 @@ See: [using declarations](https://www.typescriptlang.org/docs/handbook/release-n
 | Syntax | Erasable? |
 | --- | --- |
 | `interface`, `type`, `as` | yes |
-| `enum`, `namespace` | no |
+| `enum`, `namespace` with code | no |
 | Parameter properties | no |
 | `import x = require('x')` | no |
 

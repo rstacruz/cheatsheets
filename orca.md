@@ -307,6 +307,7 @@ See: [Mobile companion](https://orca.dev/docs/mobile)
 
 - [Create an Orca worktree](./orca-worktree-create)
 - [Run parallel agents](./orca-parallel-agents)
+- [Reference Orca bot triggers](./orca-bot-triggers)
 - [Run supervised workers](./orca-cli-orchestration)
 - [Run Orca headless](./orca-cli-remote-server)
 - [Share worktree dependencies](./orca-share-worktree-deps)

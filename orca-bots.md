@@ -231,4 +231,5 @@ See: [Bot command specs](https://github.com/stablyai/orca/blob/main/src/cli/spec
 
 - [Orca cheatsheet](./orca)
 - [Orca CLI cheatsheet](./orca-cli)
+- [Orca bot triggers](./orca-bot-triggers)
 <!-- {: .-also-see} -->

@@ -73,22 +73,25 @@ See: [Installing mise](https://mise.jdx.dev/installing-mise.html)
 # add to ~/.zshrc
 eval "$(mise activate zsh)"
 ```
-<!-- {: data-highlight="activate"} -->
+<!-- {: data-highlight="mise activate zsh"} -->
 
 ```bash
 # add to ~/.bashrc
 eval "$(mise activate bash)"
 ```
+<!-- {: data-highlight="mise activate bash"} -->
 
 ```bash
 # if mise is not on PATH
 eval "$(~/.local/bin/mise activate bash)"
 ```
+<!-- {: data-highlight="mise activate bash"} -->
 
 ```bash
 # fish
 mise activate fish | source
 ```
+<!-- {: data-highlight="mise activate fish"} -->
 
 Activation re-exports `PATH` and project env on every prompt. Put it in the interactive rc file — not `~/.profile`/`~/.zprofile` — then restart the shell.
 

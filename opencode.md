@@ -80,16 +80,19 @@ See: [Intro](https://opencode.ai/docs/)
 # pick a model for this session
 /models
 ```
+<!-- {: data-highlight="/models"} -->
 
 ```bash
 # sign in from the CLI
 opencode auth login anthropic
 ```
+<!-- {: data-highlight="opencode auth login"} -->
 
 ```bash
 # list connected accounts
 opencode auth list
 ```
+<!-- {: data-highlight="opencode auth list"} -->
 
 Catalogs come from [models.dev](https://models.dev), so most providers work once you connect an account or export its API key.
 
@@ -101,16 +104,19 @@ See: [Providers](https://opencode.ai/docs/providers)
 # start the full-screen TUI
 opencode
 ```
+<!-- {: data-highlight="opencode"} -->
 
 ```bash
 # work in another project
 opencode ~/code/project
 ```
+<!-- {: data-highlight="opencode ~/code/project"} -->
 
 ```bash
 # one-shot: print and exit
 opencode run "explain this repo"
 ```
+<!-- {: data-highlight="opencode run"} -->
 
 ```bash
 # minimal interactive interface
@@ -122,6 +128,7 @@ opencode mini
 # continue the latest session
 opencode run --continue "go on"
 ```
+<!-- {: data-highlight="--continue"} -->
 
 Sessions live in the shared server's database, so every client sees them. Use `opencode session list --format json` to inspect them.
 
@@ -206,11 +213,13 @@ opencode --standalone
 # point at a server
 opencode --server http://localhost:4096
 ```
+<!-- {: data-highlight="--server"} -->
 
 ```bash
 # stop the shared service
 opencode service set disabled true
 ```
+<!-- {: data-highlight="opencode service set disabled"} -->
 
 One background server per user owns sessions and tools. In CI, `opencode run --standalone` gives a run its own server, so a secret reaches it.
 
@@ -508,11 +517,13 @@ See: [run](https://opencode.ai/docs/cli/commands#run)
 # stage a rollback of the last message and its edits
 /undo
 ```
+<!-- {: data-highlight="/undo"} -->
 
 ```bash
 # cancel the staged rollback and restore the work
 /redo
 ```
+<!-- {: data-highlight="/redo"} -->
 
 `/undo` returns the prompt to the composer; submitting it commits the rollback. Snapshots bring files back too, and turn off with `"snapshots": false`.
 

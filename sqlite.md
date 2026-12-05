@@ -52,11 +52,13 @@ links:
 # create or open a file
 sqlite3 app.db
 ```
+<!-- {: data-highlight="sqlite3 app.db"} -->
 
 ```sh
 # temporary in-memory database
 sqlite3 :memory:
 ```
+<!-- {: data-highlight="sqlite3 :memory:"} -->
 
 `:memory:` disappears when the process exits.
 

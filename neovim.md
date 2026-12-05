@@ -46,21 +46,25 @@ links:
 # default config
 nvim
 ```
+<!-- {: data-highlight="nvim"} -->
 
 ```bash
 # open a file
 nvim file.lua
 ```
+<!-- {: data-highlight="nvim file.lua"} -->
 
 ```bash
 # test one config
 nvim -u init.lua
 ```
+<!-- {: data-highlight="-u"} -->
 
 ```bash
 # no config/plugins
 nvim --clean
 ```
+<!-- {: data-highlight="--clean"} -->
 
 `--clean` skips user config, plugins, and shada; use `-u` to test a single init file.
 

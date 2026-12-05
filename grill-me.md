@@ -45,15 +45,18 @@ links:
 
 ### Pick a front door
 
-| Command | Situation |
-| --- | --- |
-| `/grill-me` | Idea is fuzzy, no repo |
-| `/grill-with-docs` | Fuzzy, in a repo |
-| `/wayfinder` | Fog spans sessions |
-| `/prototype` | A question you must see or feel |
-| `/grilling` | A bare interview |
+```text
+Grill me on the RSS feed design.
+```
+<!-- {: data-highlight="Grill me"} -->
 
-`/grill-me` and `/grill-with-docs` are the two user-invoked front doors; both run the same interview. `/wayfinder` and `/prototype` are separate routes. `/grilling` is the bare primitive underneath both.
+#### What it does
+
+1. `/grill-me` interviews a loose idea with no repo.
+2. `/grill-with-docs` runs the same interview in a repo and writes the paper trail.
+3. `/wayfinder` handles fog spanning sessions; `/prototype` answers a question you must see or feel.
+
+Both front doors run the same interview. `/grilling` is the bare primitive underneath.
 
 See: [Front doors](https://www.aihero.dev/skills-grilling)
 
@@ -123,24 +126,36 @@ See: [Start a fresh conversation](https://www.aihero.dev/skills-grill-me)
 
 ### Answer a round
 
-- **`1 yes`** Accept the recommendation for Q1
-- **`1 no`** Reject it
-- **`2 the second option`** Pick a listed alternative
-- **"answer the recommendation"** Use when the recommendation argues against its own question
-<!-- {: .-term-tiles} -->
+```text
+1 yes
+```
+<!-- {: data-highlight="1 yes"} -->
 
-Numbered answers work because the format is fixed. Add a reason when it changes what the agent asks next.
+#### What it does
+
+1. `1 yes` accepts the recommendation for Q1.
+2. `1 no` rejects it.
+3. `2 the second option` picks a listed alternative.
+4. "answer the recommendation" works when the recommendation argues against its own question.
+
+Add a reason when it changes what the agent asks next.
 
 See: [The round](https://www.aihero.dev/skills-grilling)
 
 ### Steer the session
 
-- **Push back on a vague question** Scope belongs to you
-- **Say "I don't know"** A real answer; often a prototype signal
-- **Count rounds, not questions** Forty-six questions over four rounds is ordinary
-- **Around 200 questions** Scope signal, not a cap: split the work
-- **No question cap** A cap is out of scope on purpose
-<!-- {: .-term-tiles} -->
+```text
+Push back on the retention question.
+```
+<!-- {: data-highlight="Push back"} -->
+
+#### What it does
+
+- **Push back on a vague question** Scope belongs to you.
+- **Say "I don't know"** A real answer; often a prototype signal.
+- **Count rounds, not questions** Forty-six questions over four rounds is ordinary.
+- **Around 200 questions** Scope signal, not a cap: split the work.
+- **No question cap** A cap is out of scope on purpose.
 
 Long sessions drift into the dumb zone, where questions get worse. Ask it to wrap up, or accept the plan where it stands.
 
@@ -148,10 +163,15 @@ See: [Long sessions and passivity](https://www.aihero.dev/skills-grill-me)
 
 ### Avoid passive answers
 
-- **"Agreed, agreed, agreed"** Push back or ask for more detail
-- **Scope drifting** Say so in the round
-- **End with no disagreement** You did not need the session
-<!-- {: .-term-tiles} -->
+```text
+Agreed, agreed, agreed.
+```
+
+#### What it does
+
+1. Push back or ask for more detail.
+2. Say so when scope drifts in the round.
+3. Treat no disagreement as a sign the session was not needed.
 
 The quality of your answers decides the result. A long interview is not evidence that you decided anything.
 
@@ -159,9 +179,15 @@ See: [A conversation, not an interview](https://www.aihero.dev/skills-grill-me)
 
 ### Spot an ungrillable question
 
-- **"How should this interaction feel?"** Stop asking, build a throwaway
-- **"One long form or three pages?"** Use `/prototype`, look, then answer in one line
-<!-- {: .-term-tiles} -->
+```text
+How should the feed settings feel?
+```
+<!-- {: data-highlight="How should the feed settings feel?"} -->
+
+#### What it does
+
+1. Stop asking and build a throwaway.
+2. Use `/prototype`, look at it, then answer in one line.
 
 Talking cannot settle a question that needs something to react to. Building the throwaway is faster than rephrasing the same question.
 

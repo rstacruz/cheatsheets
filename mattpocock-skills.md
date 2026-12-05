@@ -43,7 +43,13 @@ links:
 ```
 <!-- {: data-highlight="/setup-matt-pocock-skills"} -->
 
-Once per repo, before other engineering skills. It explores the repo, confirms answers one section at a time, and writes repo-local markdown. Only the human can invoke it.
+#### What it does
+
+1. Explores the repo.
+2. Confirms answers one section at a time.
+3. Writes the tracker, domain docs, and label mapping under `docs/agents/`.
+
+Only the human can invoke it.
 
 See: [Setup skill](https://www.aihero.dev/skills-setup-matt-pocock-skills)
 
@@ -54,7 +60,13 @@ See: [Setup skill](https://www.aihero.dev/skills-setup-matt-pocock-skills)
 ```
 <!-- {: data-highlight="/grill-with-docs"} -->
 
-The result is shared understanding you hand to `/to-spec`; the next sheet covers how the interview runs.
+#### What it does
+
+1. Interviews you in rounds until the design frontier is empty.
+2. Writes `GLOSSARY.md` terms as they settle, and an ADR only for hard-to-reverse decisions.
+3. Hands shared understanding to `/to-spec`.
+
+The next sheet covers how the interview runs.
 
 See: [grill-with-docs](https://www.aihero.dev/skills-grill-with-docs)
 
@@ -69,7 +81,11 @@ See: [grill-with-docs](https://www.aihero.dev/skills-grill-with-docs)
 ```
 <!-- {: data-highlight="/to-spec; /to-tickets"} -->
 
-`/to-spec` synthesises the conversation without a new interview; `/to-tickets` slices the spec into demoable work with blocking edges.
+#### What it does
+
+1. `/to-spec` turns the conversation into a durable spec without a new interview.
+2. `/to-tickets` slices it into demoable work with blocking edges.
+3. Publishes the tickets as `ready-for-agent`.
 
 See: [to-spec](https://www.aihero.dev/skills-to-spec)
 
@@ -82,7 +98,11 @@ See: [to-spec](https://www.aihero.dev/skills-to-spec)
 ```
 <!-- {: data-highlight="/implement; /code-review; /pr"} -->
 
-One ticket per fresh context. `/implement` drives red-green tests at the agreed seams, calls review and commits; `/pr` shapes the body.
+#### What it does
+
+1. `/implement` drives red-green tests for one ticket and commits.
+2. `/code-review` checks standards and spec.
+3. `/pr` writes the body and before/after evidence.
 
 See: [pr](https://www.aihero.dev/skills-pr)
 

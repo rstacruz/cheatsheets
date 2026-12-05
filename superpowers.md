@@ -82,6 +82,7 @@ See: [brainstorming](https://github.com/obra/superpowers/blob/v7.0.2/skills/brai
 ```text
 Plan the RSS feed.
 ```
+<!-- {: data-highlight="Plan"} -->
 
 #### What it does
 
@@ -109,6 +110,7 @@ See: [writing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/writ
 ```text
 Execute the RSS feed plan.
 ```
+<!-- {: data-highlight="Execute"} -->
 
 #### What it does
 
@@ -123,7 +125,7 @@ See: [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0
 ```text
 Review the RSS feed branch before merging.
 ```
-<!-- {: data-highlight="Review the RSS feed branch"} -->
+<!-- {: data-highlight="Review"} -->
 
 #### What it does
 
@@ -140,6 +142,7 @@ See: [requesting-code-review](https://github.com/obra/superpowers/blob/v7.0.2/sk
 ```text
 Finish the RSS feed branch.
 ```
+<!-- {: data-highlight="Finish"} -->
 
 #### What it does
 
@@ -158,7 +161,7 @@ See: [finishing-a-development-branch](https://github.com/obra/superpowers/blob/v
 ```text
 Debug the RSS feed returning 500 on refresh.
 ```
-<!-- {: data-highlight="Debug the RSS feed"} -->
+<!-- {: data-highlight="Debug"} -->
 
 #### What it does
 
@@ -173,7 +176,7 @@ See: [systematic-debugging](https://github.com/obra/superpowers/blob/v7.0.2/skil
 ```text
 Run the RSS feed tests and tell me if they pass.
 ```
-<!-- {: data-highlight="Run the RSS feed tests"} -->
+<!-- {: data-highlight="tests; pass"} -->
 
 #### What it does
 

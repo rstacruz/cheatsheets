@@ -96,6 +96,40 @@ GitHub tracks `ssh-mldsa44-ed25519` but has not shipped it. Use a stopgap key th
 
 See: the GitHub ML-DSA SSH discussion for current status
 
+## Algorithm guide
+
+### Preferred
+
+| Algorithm | Outlook |
+| --- | --- |
+| `ssh-mldsa44-ed25519` | Hybrid PQ key; use when both ends support it |
+| `ssh-mldsa44-ed25519-cert` | Certificate form of the same key type |
+| `ML-DSA-87` | CNSA 2.0 signature target; not an OpenSSH 10.6 key type |
+
+<!-- {: .-headers} -->
+
+`ssh -Q key` shows which key types this client can actually generate.
+
+See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
+
+### Replace or avoid
+
+| Algorithm | Outlook |
+| --- | --- |
+| `ecdsa-sha2-nistp384` | P-384 stopgap; not post-quantum |
+| `rsa` with `-b 4096` | RSA-4096 stopgap; not post-quantum |
+| `ssh-ed25519` | 256-bit curve; replace |
+| `ecdsa-sha2-nistp256` | P-256; replace |
+| `sk-ssh-ed25519@openssh.com` | 256-bit hardware key; replace |
+| `sk-ecdsa-sha2-nistp256@openssh.com` | P-256 hardware key; replace |
+| **DSA** | Removed in OpenSSH 10.0 |
+
+<!-- {: .-headers} -->
+
+The upgrade guide targets 256-bit curves; DSA no longer works in OpenSSH 10.0.
+
+See: the key upgrade guide for the replacement advice
+
 ## Generate keys
 <!-- {: .-three-column} -->
 

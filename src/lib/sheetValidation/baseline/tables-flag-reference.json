@@ -8,8 +8,6 @@
   "git-log:79: flags listed one per line; use a table",
   "git-log:98: flags listed one per line; use a table",
   "git-log:109: flags listed one per line; use a table",
-  "grep:58: flags listed one per line; use a table",
-  "grep:71: flags listed one per line; use a table",
   "ledger:254: flags listed one per line; use a table",
   "ronn:138: flags listed one per line; use a table",
   "ronn:145: flags listed one per line; use a table",

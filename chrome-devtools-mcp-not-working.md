@@ -57,7 +57,12 @@ NODE_DEBUG=* npx chrome-devtools-mcp@latest \
 <!-- {: .-snippet} -->
 
 ```bash
+# check the daemon
 chrome-devtools status
+```
+
+```bash
+# stop the daemon
 chrome-devtools stop
 ```
 <!-- {: data-highlight="chrome-devtools stop"} -->
@@ -68,7 +73,12 @@ chrome-devtools stop
 <!-- {: .-snippet} -->
 
 ```bash
+# remove cached npx tools
 rm -rf ~/.npm/_npx
+```
+
+```bash
+# clear the npm cache
 npm cache clean --force
 ```
 <!-- {: data-highlight="npm cache clean"} -->

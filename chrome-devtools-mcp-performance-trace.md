@@ -40,8 +40,13 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
+# navigate to the target URL
 chrome-devtools navigate_page 1 \
   --url "https://example.com"
+```
+
+```bash
+# record and auto-stop the trace
 chrome-devtools performance_start_trace 1 \
   --reload --autoStop
 ```

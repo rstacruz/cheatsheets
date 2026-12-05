@@ -37,7 +37,12 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
+# check the daemon
 chrome-devtools status
+```
+
+```bash
+# start the daemon
 chrome-devtools start
 ```
 
@@ -47,7 +52,12 @@ chrome-devtools start
 <!-- {: .-snippet} -->
 
 ```bash
+# list open pages
 chrome-devtools list_pages
+```
+
+```bash
+# load a URL
 chrome-devtools navigate_page 1 \
   --url "https://example.com"
 ```
@@ -79,8 +89,17 @@ chrome-devtools stop
 <!-- {: .-snippet} -->
 
 ```bash
+# create a session ID
 ID=$(uuidgen)
+```
+
+```bash
+# start an isolated daemon
 chrome-devtools start --sessionId="$ID"
+```
+
+```bash
+# stop that session
 chrome-devtools stop --sessionId="$ID"
 ```
 

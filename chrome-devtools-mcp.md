@@ -14,7 +14,6 @@ fragments:
   - "mcp@latest"
   - "mcpServers"
   - "claude mcp add"
-  - "codex mcp add"
   - "chrome-devtools"
   - "list_pages"
   - "navigate_page"
@@ -82,7 +81,12 @@ claude mcp add chrome-devtools --scope user \
 #### MCP and skills
 
 ```bash
+# register the plugin marketplace
 /plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+```
+
+```bash
+# install the server and skills
 /plugin install chrome-devtools-mcp@chrome-devtools-plugins
 ```
 <!-- {: data-highlight="/plugin install"} -->
@@ -91,24 +95,17 @@ Restart Claude Code and check `/skills`. Remove an older manual MCP entry first.
 
 See: [Claude Code setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md)
 
-### Other clients
-
-| Command | Client |
-| --- | --- |
-| `codex mcp add chrome-devtools -- npx chrome-devtools-mcp@latest` | Codex |
-| `gemini mcp add chrome-devtools npx chrome-devtools-mcp@latest` | Gemini CLI |
-| `amp mcp add chrome-devtools -- npx chrome-devtools-mcp@latest` | Amp |
-
-Cursor uses **Settings → MCP → New MCP Server** with the standard config. In VS Code, run **Chat: Install Plugin From Source** and enter `ChromeDevTools/chrome-devtools-mcp`.
-
-See: [Client configurations](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md)
-
 ## Use the CLI
 
 ### Install
 
 ```bash
+# make the CLI available
 npm i chrome-devtools-mcp@latest -g
+```
+
+```bash
+# check that the CLI starts
 chrome-devtools status
 ```
 
@@ -118,10 +115,13 @@ See: [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main
 
 ### Navigate a page
 
-#### Command
+```bash
+# list open pages
+chrome-devtools list_pages
+```
 
 ```bash
-chrome-devtools list_pages
+# load a URL in page 1
 chrome-devtools navigate_page 1 --url "https://example.com"
 ```
 <!-- {: data-highlight="chrome-devtools navigate_page"} -->
@@ -160,10 +160,13 @@ See: [Tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob
 
 ### Stop the daemon
 
-#### Stop
+```bash
+# check the daemon
+chrome-devtools status
+```
 
 ```bash
-chrome-devtools status
+# stop the daemon and browser
 chrome-devtools stop
 ```
 <!-- {: data-highlight="chrome-devtools stop"} -->
@@ -181,9 +184,22 @@ See: [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main
 ### Isolate sessions
 
 ```bash
+# create a session ID
 SESSION_ID=$(uuidgen)
+```
+
+```bash
+# start an isolated daemon
 chrome-devtools start --sessionId="$SESSION_ID"
+```
+
+```bash
+# list pages in this session
 chrome-devtools list_pages --sessionId="$SESSION_ID"
+```
+
+```bash
+# stop this session
 chrome-devtools stop --sessionId="$SESSION_ID"
 ```
 <!-- {: data-highlight="--sessionId"} -->
@@ -243,11 +259,14 @@ See: [Advanced usage](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob
 
 ### Record a trace
 
-#### Command
-
 ```bash
+# navigate before tracing
 chrome-devtools navigate_page 1 \
   --url "https://example.com"
+```
+
+```bash
+# record and auto-stop the trace
 chrome-devtools performance_start_trace 1 \
   --reload --autoStop --ignoreCache \
   --filePath trace.json.gz
@@ -281,9 +300,18 @@ See: [LCP breakdown insight](https://developer.chrome.com/docs/performance/insig
 ### Record interactions
 
 ```bash
+# start a manual trace
 chrome-devtools performance_start_trace 1 \
   --reload=false --autoStop=false
+```
+
+```bash
+# interact with the page
 chrome-devtools click 1 "uid-from-snapshot"
+```
+
+```bash
+# stop and save the trace
 chrome-devtools performance_stop_trace 1 \
   --filePath trace.json
 ```
@@ -296,39 +324,29 @@ See: [Tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob
 
 ### Install as a plugin
 
-#### Claude Code
+```bash
+# register the plugin marketplace
+/plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+```
 
 ```bash
-/plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+# install the server and skills
 /plugin install chrome-devtools-mcp@chrome-devtools-plugins
 ```
 
-#### Codex
-
-```bash
-codex plugin marketplace add ChromeDevTools/chrome-devtools-mcp
-codex plugin add chrome-devtools-mcp@chrome-devtools-plugins
-```
-
-#### Gemini CLI
-
-```bash
-gemini extensions install --auto-update \
-  https://github.com/ChromeDevTools/chrome-devtools-mcp
-```
-
-#### VS Code
-
-Run **Chat: Install Plugin From Source**, then enter `ChromeDevTools/chrome-devtools-mcp`.
-
-Plugins install the MCP server plus every skill, including the CLI skill.
+The plugin installs the MCP server and every skill, including the CLI skill.
 
 See: [Skills](https://github.com/ChromeDevTools/chrome-devtools-mcp#skills)
 
 ### Install manually
 
 ```bash
+# install the package globally
 npm i chrome-devtools-mcp@latest -g
+```
+
+```bash
+# copy skills into Claude Code
 SKILLS=$(npm root -g)/chrome-devtools-mcp/skills
 mkdir -p ~/.claude/skills
 cp -R "$SKILLS/." ~/.claude/skills
@@ -342,7 +360,12 @@ See: [CLI skill](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main
 ### Keep skills current
 
 ```bash
+# upgrade the package
 npm i chrome-devtools-mcp@latest -g
+```
+
+```bash
+# refresh the copied skills
 SKILLS=$(npm root -g)/chrome-devtools-mcp/skills
 cp -R "$SKILLS/." ~/.claude/skills
 ```

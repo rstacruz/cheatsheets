@@ -40,7 +40,12 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
+# run Chrome DevTools MCP
 npx -y chrome-devtools-mcp@latest
+```
+
+```bash
+# run Playwright MCP
 npx -y @playwright/mcp@latest
 ```
 

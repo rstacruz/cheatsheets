@@ -265,6 +265,16 @@ Don't add GitHub Actions workflow YAML to a sheet unless the sheet is about GitH
 
 **Bad:** the same sheet embeds a 30-line `deploy.yml` for GitHub Pages.
 
+### content/muscle-memory-first
+
+A reference sheet is read by someone returning to the tool, not only by a newcomer. Name the five things a regular user should remember tomorrow: the default command, keybindings, execution modes, resume, and review steps. Put those cards in the first screenful, before setup detail, reference tables, configuration, and comparisons.
+
+Ask: "If a reader remembers five things from this sheet tomorrow, what are they?" Those come first. Install can still open the sheet; the next section should be daily use, not taxonomy.
+
+**Good:** shortcuts and core `agy` commands before Agent Manager, artifacts, and settings.
+
+**Bad:** shortcuts after browser control, customization, and settings reference.
+
 ### code/highlight-parallel-set
 
 When a block lists parallel alternatives — flags, expansion forms, quote
@@ -316,6 +326,8 @@ d.isBetween(start, end)
 ```
 <!-- {: data-highlight=".isBetween("} -->
 ````
+
+The same rule applies to comments: if a token also appears in code, don't let a `#` or `//` caption take the tint. Use an H4 label for the caption instead. Tokens that appear only in a comment, such as `# type: ignore`, are fine.
 
 ### code/data-highlight-in-block
 
@@ -793,6 +805,20 @@ key = "value" # trailing comment
 quoted = "# not a comment"
 ````
 
+### prose/define-terms
+
+When a card teaches a concept a newcomer cannot infer from the code, add one plain-language sentence before the `See:` line. Say what the idea lets you do, not just what it is called. Keep the upstream term in the heading and code; explain it in the prose. If the H3 itself names the concept, the sentence belongs in this card, not only in a snippet or the `See:` link.
+
+````md
+// Good:
+`Named` is a checklist: any object with a `name: str` fits, even without inheriting.
+
+// Bad:
+Structural typing needs no base class or inheritance.
+````
+
+Terms like *protocol*, *generic*, *ParamSpec* and *structural typing* need this sentence. Obvious mechanics do not; see `prose/omit-redundant`.
+
 ### prose/no-marketing
 
 A reference sheet describes its own tool. Leave out bundle-size comparisons, competitor tables and "why choose us" claims: they date quickly and read as marketing. Put a library comparison in its own snippet (eg `dayjs-vs-moment`) or link the upstream project's status page.
@@ -829,6 +855,8 @@ intro: |
 Use H4s to split an H3 into labelled segments: concept variants, topics, or reference groups. Keep labels short and use 2–4 segments.
 
 Use H4s when a card shows two or more distinct variants or workflows, or two or more code blocks. Leave a single example, a sequence of steps, or alternative syntax for one step (package managers, values of one flag) unlabelled.
+
+H4s label variants of one idea. If the segments teach different ideas, split them into separate H3 cards.
 
 ````markdown
 ### Create
@@ -891,7 +919,7 @@ Every listed H2 needs at least two H3 cards; a footer that only lists links is e
 
 ### cards/first-h2-first-journey
 
-The opening H2 should be the reader's first journey through the tool: the everyday action, not the API taxonomy. Defer configuration details and internals to later sections.
+The opening H2 should be the reader's first journey through the tool: the everyday action, not the API taxonomy. Lead with the handful of forms worth committing to muscle memory — the ones a reader copies without thinking. Everything after that is reference: configuration, internals and rare APIs should earn their place later or be cut.
 
 ### prose/paragraphs-last
 

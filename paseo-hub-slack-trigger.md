@@ -7,9 +7,10 @@ category: Agents
 layout: snippet
 parent: /paseo-hub
 description: "Set `slack.mention` with `from_users` filters to reply to a member's mention and keep thread follow-ups in one agent conversation."
-last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
+last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.19.1."
 created_at: 2026-11-28
 updated: 2026-11-28
+last_verified_at: 2026-12-05
 links:
   - title: Slack triggers
     url: https://paseo.sh/docs/hub/triggers/slack

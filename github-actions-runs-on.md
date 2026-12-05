@@ -5,10 +5,11 @@ subtitle: Hosted and self-hosted labels
 category: Devops
 layout: snippet
 parent: /github-actions
-description: "Set `runs-on: ubuntu-latest` to run a job on GitHub's hosted Ubuntu image; pin `ubuntu-24.04` to freeze it."
-last_verified_with: "GitHub Actions runner images, ubuntu 24.04 and macos 15 labels."
+description: "Set `runs-on: ubuntu-latest` to run a job on GitHub's hosted Ubuntu image; pin `ubuntu-26.04` to freeze it."
+last_verified_with: "GitHub Actions runner images, ubuntu 26.04 and macos 26 labels."
 created_at: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-05
+last_verified_at: 2026-12-05
 links:
   - title: GitHub-hosted runners
     url: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
@@ -35,9 +36,9 @@ jobs:
 <!-- {: .-snippet} -->
 
 ```yaml
-runs-on: ubuntu-24.04
+runs-on: ubuntu-26.04
 ```
-<!-- {: data-highlight="ubuntu-24.04"} -->
+<!-- {: data-highlight="ubuntu-26.04"} -->
 
 **Pins the image version.** The `-latest` label moves as GitHub promotes new images, while a versioned label stays put. See [runner images](https://github.com/actions/runner-images).
 
@@ -45,9 +46,9 @@ runs-on: ubuntu-24.04
 <!-- {: .-snippet} -->
 
 ```yaml
-runs-on: ubuntu-24.04-arm
+runs-on: ubuntu-26.04-arm
 ```
-<!-- {: data-highlight="ubuntu-24.04-arm"} -->
+<!-- {: data-highlight="ubuntu-26.04-arm"} -->
 
 **Runs on arm64.** Useful for Apple Silicon parity and ARM container builds. See [arm64 runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners#supported-runners-and-hardware-resources).
 

@@ -7,9 +7,10 @@ category: Agents
 layout: snippet
 parent: /paseo-hub
 description: "Set `permissions` with `contents: write` and `pull_requests: write` to give a Hub agent scoped GitHub write access via `GH_TOKEN`."
-last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
+last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.19.1."
 created_at: 2026-11-28
 updated: 2026-11-28
+last_verified_at: 2026-12-05
 links:
   - title: GitHub access
     url: https://paseo.sh/docs/hub/github

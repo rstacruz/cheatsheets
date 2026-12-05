@@ -108,7 +108,7 @@ See: the GitHub ML-DSA SSH discussion for current status
 
 <!-- {: .-headers} -->
 
-`ssh -Q key` shows which key types this client can actually generate.
+`ssh -Q key` lists supported types; use `ssh -Q key-plain` for types `ssh-keygen` can generate.
 
 See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
 

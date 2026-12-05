@@ -48,6 +48,18 @@ Avoid a card whose only example is:
 /brainstorming <idea>
 ```
 
+### skill-packs/single-invocation
+
+🤖 Check: `skill-packs/single-invocation`.
+
+Show one invocation form per workflow card. Put alternate harness forms in the `Invocation forms` reference table, not beside the example.
+
+```md
+### Brainstorm an idea
+
+superpowers:brainstorming add an RSS feed
+```
+
 ### skill-packs/invocation-first
 
 The first block shows what the reader types, with the harness-specific prefix and the artifact it produces. Put the explanation after the block.
@@ -118,7 +130,7 @@ last_verified_with: "obra/superpowers 7.0.2."
 
 ## Checks
 
-Skill-pack rules are prose rules, not automated checks. Run the sheet checks after editing:
+`skill-packs/single-invocation` is automated; the rest are prose rules. Run the sheet checks after editing:
 
 ```bash
 pnpm vitest run src/lib/sheetValidation

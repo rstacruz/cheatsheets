@@ -20,8 +20,8 @@ fragments:
   - ".worktrees/"
   - "specs/YYYY-MM-DD"
   - "plans/YYYY-MM-DD"
-  - "BASE_SHA"
-  - "HEAD_SHA"
+  - "review branch"
+  - "Critical"
   - "Use when..."
   - "failing test"
   - "diagnose"
@@ -67,35 +67,37 @@ See: [Basic workflow](https://github.com/obra/superpowers#the-basic-workflow)
 ### Brainstorm an idea
 
 ```text
-/brainstorming add an RSS feed
-
 /superpowers:brainstorming add an RSS feed
 ```
-<!-- {: data-highlight="/brainstorming"} -->
+<!-- {: data-highlight="brainstorming"} -->
 
-Projects write `docs/superpowers/specs/2026-12-05-rss-feed-design.md`; small changes get agreed in chat. No build starts before approval. `/brainstorming` is the short form.
+Projects write `docs/superpowers/specs/2026-12-05-rss-feed-design.md`; small changes get agreed in chat. No build starts before approval.
 
 See: [brainstorming](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/SKILL.md), [Design doc snippet](./superpowers-brainstorming)
 
 ### Plan the work
 
-```text
-/superpowers:writing-plans
+```md
+### Task 1: RSS fetcher
+- [ ] Write the failing test — `src/feed.test.ts`
+- [ ] Run `npm test src/feed.test.ts`
+- [ ] Expected: RED, then GREEN
 ```
-<!-- {: data-highlight="writing-plans"} -->
+<!-- {: data-highlight="src/feed.test.ts"} -->
 
-For the RSS feed design, this writes `docs/superpowers/plans/2026-12-05-rss-feed.md`. Each task names exact files, interfaces, and its verification command.
+The agent writes `docs/superpowers/plans/2026-12-05-rss-feed.md`. Each task names exact files, interfaces, and its verification command.
 
 See: [writing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/writing-plans/SKILL.md)
 
 ### Execute the plan
 
+![Subagent-driven assigns a fresh implementer and reviewer per task; inline runs every task in one context and reviews once at the end.](/assets/illustrations/superpowers-sdd-vs-inline.svg "Fresh review per task, or one final review.")
+<!-- {: .-figure } -->
+
 ```text
 /superpowers:subagent-driven-development
-
-/superpowers:executing-plans
 ```
-<!-- {: data-highlight="subagent-driven-development; executing-plans"} -->
+<!-- {: data-highlight="subagent-driven-development"} -->
 
 SDD dispatches a fresh implementer per task; inline execution keeps one context and reviews the branch at the end. For the RSS feed plan, both share `.superpowers/sdd/<plan>/progress.md`, which survives compaction.
 
@@ -103,24 +105,20 @@ See: [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0
 
 ### Review the branch
 
-```bash
-BASE_SHA=$(git rev-parse HEAD~1)
-
-HEAD_SHA=$(git rev-parse HEAD)
+```text
+Review the RSS feed branch before merging.
 ```
-<!-- {: data-highlight="BASE_SHA; HEAD_SHA"} -->
+<!-- {: data-highlight="Review the RSS feed branch"} -->
 
-Use `git merge-base origin/main HEAD` for `BASE_SHA` when the branch has several commits. Fill `{DESCRIPTION}`, `{PLAN_OR_REQUIREMENTS}`, `{BASE_SHA}`, and `{HEAD_SHA}` in the reviewer brief.
+The agent computes the SHAs and fills the reviewer brief. Critical and Important findings block progress.
 
 See: [requesting-code-review](https://github.com/obra/superpowers/blob/v7.0.2/skills/requesting-code-review/SKILL.md), [Code review snippet](./superpowers-code-review)
 
 ### Finish the branch
 
-```text
-1. Merge back to the base branch
-2. Push and open a Pull Request
-3. Keep the branch as-is
-```
+1. **Merge** back to the base branch.
+2. **Push and open a Pull Request.**
+3. **Keep the branch as-is.**
 
 On a detached HEAD, the menu offers options 2 and 3 only. Discard is not on the menu: it happens only when you ask for it explicitly, and then you must type `discard`.
 

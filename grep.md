@@ -72,7 +72,7 @@ tail -f server.log | grep -iC 5 error
 
 | Flag | Description |
 | --- | --- |
-| `-e, --regexp=PATTERN` | Use PATTERN as a search pattern |
+| `-e, --regexp=PATTERN` | Match PATTERN |
 | `-f, --file=FILE` | Read patterns from FILE |
 | `-i, --ignore-case` | Ignore case in patterns and input |
 | `-v, --invert-match` | Select non-matching lines |

@@ -23,8 +23,6 @@ fragments:
   - "Cmd/Ctrl+K"
   - "mod+shift+a"
   - "Full access"
-  - "codex login"
-  - "gh auth login"
   - "t3 doctor"
 keywords:
   - T3 Code
@@ -79,24 +77,6 @@ The CLI lands in `~/.local/bin`. `npx` tries it once without installing. Desktop
 
 See: [Install](https://t3.codes/docs/install)
 
-### Connect an agent
-
-#### Claude
-```bash
-claude auth login
-```
-<!-- {: data-highlight="claude auth login"} -->
-
-#### Codex
-```bash
-codex login
-```
-<!-- {: data-highlight="codex login"} -->
-
-Enable the CLI in **Settings → Providers**; set **Binary path** when a version manager hides it.
-
-See: [Providers](https://t3.codes/docs/install#providers)
-
 ### Start the server
 
 #### Open web app
@@ -126,10 +106,22 @@ See: [CLI](https://t3.codes/docs/cli)
 
 ### Check status
 
+#### Command
 ```bash
 t3 status
 ```
 <!-- {: data-highlight="t3 status"} -->
+
+#### Output
+
+```text
+This machine
+  Service        not installed
+  T3 Connect     off
+  Local network  off
+
+Change access: `npx t3 up`.
+```
 
 `t3 status` shows how other devices reach the host. Use `t3 pair` for a one-time pairing link and `t3 doctor` to reclaim database space. Updates are covered in the [updating docs](https://t3.codes/docs/updating).
 
@@ -216,11 +208,12 @@ See: [Permission modes](https://t3.codes/docs/permission-modes)
 
 ### Push hooks
 
-```text
-pre-push
-reference-transaction
-hook.<name>.command
-```
+| Hook | When it runs |
+| --- | --- |
+| `pre-push` | Before the push sends refs |
+| `reference-transaction` | As Git refs change |
+| `hook.<name>.command` | From configured Git hooks |
+<!-- {: .-headers} -->
 
 Below Full access, the built-in PR tool asks every time before a push runs these hooks. Direct `git push` follows the provider's normal approval rules.
 
@@ -232,53 +225,26 @@ See: [Push hooks](https://t3.codes/docs/permission-modes#git-push-hooks-below-fu
 
 ### Review changes
 
-```text
-Turn changes
-Uncommitted
-Changes
-Commits
-```
+![The Diff pane's source picker switches between turn changes, uncommitted edits, branch changes, and local commits; selecting a line attaches a review note to the composer.](/assets/illustrations/t3-code-diff-pane.svg "Pick a source, then select a line to attach a note.")
+<!-- {: .-figure } -->
+
+- Turn changes — one agent turn.
+- Uncommitted — the working tree.
+- Changes — the branch comparison.
+- Commits — local commits.
 
 Open the Diff pane in the right panel. Select lines to attach review comments to your composer.
 
 See: [Diffs](https://t3.codes/docs/diffs)
 
-### Commit and push
-
-```text
-Git actions → Commit
-Git actions → Push
-```
-<!-- {: data-highlight="Commit; Push"} -->
-
-Set the commit style in **Settings → Source control & issues → Commits & pull requests**.
-
-See: [Source control](https://t3.codes/docs/source-control#create-review-and-merge-pull-requests)
-
-### Open a pull request
-
-#### Create
-```bash
-gh pr create
-```
-<!-- {: data-highlight="gh pr create"} -->
-
-#### GitHub CLI
-
-```bash
-gh auth login
-```
-<!-- {: data-highlight="gh auth login"} -->
-
-Git actions can commit, push, and open a PR with an AI-written title and body. PRs from `gh pr create` link to the thread; `gh auth login` provides GitHub credentials.
-
-See: [Source control](https://t3.codes/docs/source-control#create-review-and-merge-pull-requests)
-
 ### Watch a PR
 
-- Ask an agent to watch or babysit a PR, or toggle it in **Linked items**.
-- The server polls every two minutes and wakes the agent on failures or comments.
-- Watched threads stay in **Working** while checks run.
+![A host watcher polls a watched PR every two minutes, while failed checks, new comments or reviews, and merge-queue drops wake the parent agent thread.](/assets/illustrations/t3-code-pr-watch.svg "Polling watches; events wake the parent thread.")
+<!-- {: .-figure } -->
+
+- Failed checks
+- New comments and reviews
+- Merge-queue drops
 
 Watching stops on merge or close. Subagents cannot watch; the parent thread does.
 
@@ -347,37 +313,3 @@ A background service keeps agents running after the desktop app closes. The host
 
 See: [Background service](https://t3.codes/docs/background-service)
 
-## Connect outside agents
-
-<!-- {: .-two-column} -->
-
-### Add an MCP client
-
-#### Claude Code
-```bash
-claude mcp add --transport http t3 https://<address>/mcp
-```
-<!-- {: data-highlight="claude mcp add"} -->
-
-#### Codex
-```bash
-codex mcp add t3 --url https://<address>/mcp
-```
-<!-- {: data-highlight="codex mcp add"} -->
-
-Model Context Protocol (MCP) lets an outside agent launch and message T3 Code threads. Copy the URL from **Settings → Sharing & access**, then run `claude mcp login t3` or `codex mcp login t3`. Sign-ins last 30 days.
-
-See: [Outside agents](https://t3.codes/docs/outside-agents)
-
-### Grant scopes
-
-| Scope | Allows |
-| --- | --- |
-| `orchestration:read` | Inspect projects and threads |
-| `source-control:write` | Act on PRs and issues |
-| `filesystem:write` | Edit workspace files |
-| `terminal:operate` | Run commands |
-
-Pass `--scope <scope>` to `t3 pair`, `t3 auth pairing create`, or `t3 auth session issue`. Re-pair with a fresh link to change a client's scopes.
-
-See: [Manage access](https://t3.codes/docs/remote-access#manage-or-revoke-access)

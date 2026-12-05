@@ -359,6 +359,7 @@ string.to-lower-case(hello)
 string.str-length(hello world)
 string.str-slice(hello, 2, 5)      // "ello" - 1-based, not 0-based
 string.str-insert("abcd", "X", 1)  // "Xabcd"
+string.index("Helvetica Neue", "Neue")  // 11
 ```
 <!-- {: data-highlight="string.str-length"} -->
 

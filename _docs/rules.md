@@ -265,6 +265,16 @@ Don't add GitHub Actions workflow YAML to a sheet unless the sheet is about GitH
 
 **Bad:** the same sheet embeds a 30-line `deploy.yml` for GitHub Pages.
 
+### content/muscle-memory-first
+
+A reference sheet is read by someone returning to the tool, not only by a newcomer. Name the five things a regular user should remember tomorrow: the default command, keybindings, execution modes, resume, and review steps. Put those cards in the first screenful, before setup detail, reference tables, configuration, and comparisons.
+
+Ask: "If a reader remembers five things from this sheet tomorrow, what are they?" Those come first. Install can still open the sheet; the next section should be daily use, not taxonomy.
+
+**Good:** shortcuts and core `agy` commands before Agent Manager, artifacts, and settings.
+
+**Bad:** shortcuts after browser control, customization, and settings reference.
+
 ### code/highlight-parallel-set
 
 When a block lists parallel alternatives — flags, expansion forms, quote

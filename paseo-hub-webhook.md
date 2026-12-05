@@ -7,9 +7,10 @@ category: Agents
 layout: snippet
 parent: /paseo-hub
 description: "Set `webhook.received` in a trigger to accept authenticated HTTP POSTs and queue an agent run for each delivery."
-last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.17.0."
+last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.19.1."
 created_at: 2026-11-28
 updated: 2026-11-28
+last_verified_at: 2026-12-05
 links:
   - title: Inbound webhooks
     url: https://paseo.sh/docs/hub/triggers/webhooks

@@ -1,0 +1,75 @@
+<svg class="ill-newbot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220">
+  <style>
+    .ill-newbot .frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-newbot .side { fill: var(--muted); }
+    .ill-newbot .veil { fill: var(--background); opacity: .5; }
+    .ill-newbot .modal { fill: var(--card); stroke: var(--border-strong); }
+    .ill-newbot .field { fill: var(--background); stroke: var(--border); }
+    .ill-newbot .skeleton { fill: var(--muted-foreground); opacity: .16; }
+    .ill-newbot .ink { fill: var(--foreground); }
+    .ill-newbot .mute { fill: var(--muted-foreground); }
+    .ill-newbot .strong { fill: var(--heading); }
+    .ill-newbot .avatar { fill: var(--primary-surface); }
+    .ill-newbot .btn { fill: var(--primary-solid); }
+    .ill-newbot .btn-text { fill: var(--primary-foreground); }
+    .ill-newbot .plus { fill: none; stroke: var(--muted-foreground); stroke-width: 1.5; stroke-linecap: round; }
+    .ill-newbot .rule { stroke: var(--border); fill: none; }
+    .ill-newbot .primary-rule { stroke: var(--primary); fill: none; stroke-width: 2; }
+    .ill-newbot text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+  </style>
+
+  <!-- Bots page -->
+  <rect class="frame" x="8" y="10" width="404" height="200" rx="10" />
+  <path class="side" d="M18 10h82v200H18a10 10 0 0 1-10-10V20a10 10 0 0 1 10-10z" />
+
+  <text class="strong" x="18" y="36" font-size="10" font-weight="bold">Bots</text>
+  <rect class="field" x="76" y="24" width="16" height="16" rx="4" />
+  <path class="plus" d="M84 28v8M80 32h8" />
+
+  <circle class="avatar" cx="24" cy="58" r="7" />
+  <text class="ink" x="24" y="61" text-anchor="middle" font-size="8" font-weight="bold">S</text>
+  <text class="ink" x="38" y="57">Scout</text>
+  <text class="mute" x="38" y="68" font-size="7">2 working</text>
+
+  <circle class="avatar" cx="24" cy="86" r="7" />
+  <text class="ink" x="24" y="89" text-anchor="middle" font-size="8" font-weight="bold">C</text>
+  <text class="ink" x="38" y="85">CI Watch</text>
+  <text class="mute" x="38" y="96" font-size="7">idle</text>
+
+  <!-- Dimmed chat behind the dialog -->
+  <path class="veil" d="M100 10h302a10 10 0 0 1 10 10v180a10 10 0 0 1-10 10H100z" />
+  <rect class="skeleton" x="116" y="48" width="180" height="10" rx="5" />
+  <rect class="skeleton" x="116" y="66" width="230" height="10" rx="5" />
+  <rect class="skeleton" x="116" y="84" width="160" height="10" rx="5" />
+
+  <!-- New bot dialog -->
+  <rect class="modal" x="112" y="26" width="286" height="180" rx="8" />
+
+  <text class="strong" x="126" y="46" font-size="12" font-weight="bold">New bot</text>
+
+  <text class="ink" x="126" y="62" font-size="9" font-weight="bold">Start from scratch</text>
+  <path class="primary-rule" d="M126 67h66" />
+  <text class="mute" x="220" y="62" font-size="9">Browse templates</text>
+
+  <path class="rule" d="M126 74h258" />
+
+  <text class="mute" x="126" y="88" font-size="8">Name</text>
+  <rect class="field" x="126" y="92" width="258" height="20" rx="5" />
+  <text class="ink" x="134" y="105">Scout</text>
+
+  <text class="mute" x="126" y="122" font-size="8">Who it is and what it does</text>
+  <rect class="field" x="126" y="126" width="258" height="34" rx="5" />
+  <text class="ink" x="134" y="139">Triage new issues and</text>
+  <text class="ink" x="134" y="151">summarize blockers.</text>
+
+  <text class="mute" x="126" y="174" font-size="8">Runs on</text>
+  <text class="ink" x="166" y="174">Maya's MacBook · Claude Code</text>
+
+  <rect class="field" x="294" y="182" width="46" height="18" rx="5" />
+  <text class="mute" x="317" y="194" text-anchor="middle" font-size="8">Cancel</text>
+  <rect class="btn" x="346" y="182" width="38" height="18" rx="5" />
+  <text class="btn-text" x="365" y="194" text-anchor="middle" font-size="8">Create</text>
+</svg>

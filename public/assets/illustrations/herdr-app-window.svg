@@ -1,0 +1,79 @@
+<svg class="ill-herdr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-herdr .ill-frame { fill: var(--card); stroke: var(--border); }
+    .ill-herdr .ill-side { fill: var(--background); }
+    .ill-herdr .ill-rule { stroke: var(--border); }
+    .ill-herdr .ill-tab-on { fill: var(--card); stroke: var(--primary); }
+    .ill-herdr .ill-ink { fill: var(--foreground); }
+    .ill-herdr .ill-mute { fill: var(--muted-foreground); }
+    .ill-herdr .ill-accent { fill: var(--primary); stroke: var(--primary); }
+    .ill-herdr .ill-focus {
+      fill: none;
+      stroke: light-dark(#16a34a, #4ade80);
+      stroke-width: 2;
+      stroke-dasharray: 0.5 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ill-herdr text {
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .ill-herdr .mono { font-family: var(--font-mono); font-size: 9px; }
+    .ill-herdr .group {
+      font-size: 9px;
+      letter-spacing: 0.4px;
+    }
+  </style>
+
+  <!-- Window and sidebar -->
+  <rect class="ill-frame" x="8" y="10" width="404" height="180" rx="8" stroke-width="1.2" />
+  <path class="ill-side" d="M16 10h112v180H16a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z" />
+  <line class="ill-rule" x1="128" y1="10" x2="128" y2="190" stroke-width="1" />
+
+  <text class="ill-ink" x="20" y="32" font-size="13" font-weight="600">Herdr</text>
+
+  <text class="ill-mute group" x="20" y="54">spaces</text>
+  <circle class="ill-accent" cx="22" cy="65" r="2.5" stroke="none" />
+  <text class="ill-ink" x="31" y="68.5">api</text>
+  <circle class="ill-mute" cx="22" cy="81" r="2.5" />
+  <text class="ill-ink" x="31" y="84.5">web</text>
+  <circle class="ill-mute" cx="22" cy="97" r="2.5" />
+  <text class="ill-ink" x="31" y="100.5">vps</text>
+
+  <text class="ill-mute group" x="20" y="122">agents</text>
+  <circle class="ill-accent" cx="22" cy="133" r="3" stroke="none" />
+  <text class="ill-ink" x="31" y="136.5">claude<tspan class="ill-mute"> · working</tspan></text>
+  <circle class="ill-ink" cx="22" cy="149" r="3" />
+  <text class="ill-ink" x="31" y="152.5">codex<tspan class="ill-mute"> · blocked</tspan></text>
+  <circle class="ill-mute" cx="22" cy="165" r="3" />
+  <text class="ill-ink" x="31" y="168.5">omp<tspan class="ill-mute"> · idle</tspan></text>
+
+  <!-- Tabs -->
+  <rect class="ill-tab-on" x="138" y="16" width="62" height="22" rx="4" stroke-width="1.2" />
+  <text class="ill-ink" x="169" y="31" text-anchor="middle">fix login</text>
+  <text class="ill-mute" x="210" y="31">review</text>
+  <text class="ill-mute" x="252" y="32" font-size="13">+</text>
+  <line class="ill-rule" x1="128" y1="44" x2="412" y2="44" stroke-width="1" />
+
+  <!-- Left pane -->
+  <rect class="ill-frame" x="136" y="52" width="130" height="130" rx="4" stroke-width="1" />
+  <text class="ill-mute" x="146" y="69" font-size="9">bash</text>
+  <line class="ill-rule" x1="144" y1="75" x2="258" y2="75" stroke-width="1" />
+  <text class="ill-ink mono" x="146" y="92">$ pnpm test</text>
+  <text class="ill-accent mono" x="146" y="107">✓ 42 passed</text>
+  <text class="ill-mute mono" x="146" y="122">done in 1.2s</text>
+
+  <!-- Right pane -->
+  <rect class="ill-frame" x="274" y="52" width="130" height="130" rx="4" stroke-width="1" />
+  <text class="ill-mute" x="284" y="69" font-size="9">claude</text>
+  <line class="ill-rule" x1="282" y1="75" x2="396" y2="75" stroke-width="1" />
+  <text class="ill-ink mono" x="284" y="92">› review src/x.rs</text>
+  <text class="ill-accent mono" x="284" y="107">✓ 2 files</text>
+  <text class="ill-mute mono" x="284" y="122">waiting</text>
+
+  <!-- Section callouts -->
+  <rect class="ill-focus" x="11" y="13" width="114" height="174" rx="7" />
+  <rect class="ill-focus" x="132" y="13" width="276" height="28" rx="6" />
+  <rect class="ill-focus" x="132" y="48" width="276" height="138" rx="8" />
+</svg>

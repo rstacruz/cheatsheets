@@ -10,6 +10,7 @@ description: "Call `vi.useFakeTimers()` then `vi.advanceTimersByTime(1000)` to r
 last_verified_with: "Vitest 5.1.2."
 created_at: 2026-11-26
 updated: 2026-11-28
+last_verified_at: 2026-12-05
 links:
   - title: Mocking timers
     url: https://vitest.dev/guide/mocking/timers

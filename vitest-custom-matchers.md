@@ -9,7 +9,8 @@ parent: /vitest
 description: "Use `expect.extend` to register a matcher that returns `pass` and a `message` function for a reusable Vitest assertion."
 last_verified_with: "Vitest 5.1.2."
 created_at: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-05
+last_verified_at: 2026-12-05
 links:
   - title: Extending matchers
     url: https://vitest.dev/guide/extending-matchers
@@ -55,12 +56,12 @@ expect(11).not.toBeWithin(1, 10)
 import 'vitest'
 
 declare module 'vitest' {
-  interface Matchers<R> {
+  interface Matchers<R, T> {
     toBeWithin: (min: number, max: number) => R
   }
 }
 ```
-<!-- {: data-highlight="Matchers<R>"} -->
+<!-- {: data-highlight="Matchers<R, T>"} -->
 
 **Adds TypeScript types.** Put the declaration in `vitest.d.ts`. See [Extending matchers](https://vitest.dev/guide/extending-matchers).
 

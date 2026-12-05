@@ -140,6 +140,10 @@ Renames the checked-out branch; see the [git-branch manual](https://git-scm.com/
 
 Snippet pages are left out of the normal homepage category, featured, and recent lists. They appear in a weekly rotating **Snippets** section on the homepage; `/snippets` lists all of them grouped by category.
 
+## Skill pack sheets
+
+A sheet about an agent skill pack teaches the workflows the reader runs, not the pack's packaging. See [Skill pack sheets](skill-packs.md).
+
 ## Content organisation
 
 - **Progressive complexity:** Start with basics, move to advanced
@@ -147,7 +151,7 @@ Snippet pages are left out of the normal homepage category, featured, and recent
 - **H2 and H3:** Organise documents into H2 and H3 sections
 - **Every H2 needs at least two H3s:** one card renders as a stub; a footer that only lists links (`Also see`, `References`) is the exception.
 - **No H2 preamble:** start every H2 with an H3; intro text belongs in a card.
-- **Most-used first:** order H2s by how often a reader reaches for them; for an interactive tool, keyboard and everyday commands come before reference material.
+- **Muscle memory first:** name the five actions a returning reader should remember — default command, keys, modes, resume, review. Put those cards immediately after install, before setup detail, reference tables, configuration, and comparisons. For interactive tools, shortcuts and everyday commands belong here. See `content/muscle-memory-first`.
 - **Tables:** keep a card under 20 table rows total; split into more H3s when a reference table grows. See `tables/row-limit`.
 - **Unique headings:** no repeated H2/H3 titles in one sheet; anchors collide. See `headings/unique`.
 
@@ -235,6 +239,7 @@ shows the shape.
 - Table descriptions: keep them short — 8 words max. Prefer parentheticals over separate sentences
 - Sentence case headings, never Title Case
 - Omit explanations if they are obvious. See `prose/omit-redundant`.
+- Explain jargon in one plain sentence when the card teaches the term; see `prose/define-terms`. Skip it when the code already shows the idea.
 - Omit mechanics (stdout and JSON shapes, exit codes, internal tokens) unless the sheet is about them
 - Leave out third-party trivia (eg which desktop owns a key chord); link the upstream docs instead
 - Link install and upgrade instructions rather than restating them
@@ -265,7 +270,7 @@ Put a `.-figure` image directly under the H3, before the first example, so it op
 
 ## Content priorities
 
-1. **Essential first**: Most commonly used 20% of functionality
+1. **Essential first**: The top of the sheet is muscle memory — the 20% readers will copy without looking. Push everything else down, and cut cards that are merely interesting.
 2. **Progressive disclosure**: Basic → intermediate → advanced
 3. **Practical examples**: Real-world use cases over theoretical
 4. **Quick reference**: Dense information for experienced developers

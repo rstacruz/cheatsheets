@@ -80,7 +80,7 @@ ssh-add -L \
 
 **In your local agent.** `ssh-add -L` reads this machine's agent, not a server. It lists P-256 and Ed25519 keys; ML-DSA hybrids also match `25519`, so the second grep drops them.
 
-See: the key upgrade guide for the grep filters
+See: [key upgrade guide](https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys) for the grep filters
 
 ### Client or service
 
@@ -93,7 +93,7 @@ See: the key upgrade guide for the grep filters
 
 A key works only when the local client can use it and the remote service accepts it.
 
-See: client and service support cards below
+See: [check support](#check-ml-dsa-support) and [service support](#service-support)
 
 ## Algorithm guide
 
@@ -127,7 +127,7 @@ See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
 
 The upgrade guide targets 256-bit curves; DSA no longer works in OpenSSH 10.0.
 
-See: the key upgrade guide for the replacement advice
+See: [key upgrade guide](https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys) for the replacement advice
 
 ### Service support
 
@@ -140,7 +140,7 @@ See: the key upgrade guide for the replacement advice
 
 Your client may support a key that a service refuses: GitHub tracks `ssh-mldsa44-ed25519` but has not shipped it. Use a stopgap there.
 
-See: the GitHub ML-DSA SSH discussion for current status
+See: [GitHub ML-DSA SSH discussion](https://github.com/orgs/community/discussions/214623)
 
 ## Stopgaps
 
@@ -154,7 +154,7 @@ ssh-keygen -t ecdsa -b 384 \
 
 Run `ssh-keygen` locally. Use P-384 where ML-DSA is unavailable; hardware `ecdsa-sk` keys are P-256 only, so use a software key here.
 
-See: the key upgrade guide for the stopgap advice
+See: [key upgrade guide](https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys) for the stopgap advice
 
 ### RSA-4096 stopgap
 
@@ -166,7 +166,7 @@ ssh-keygen -t rsa -b 4096 \
 
 Run `ssh-keygen` locally. RSA-4096 works with services and password managers that reject newer key types; it is not post-quantum.
 
-See: the key upgrade guide for the stopgap advice
+See: [key upgrade guide](https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys) for the stopgap advice
 
 ## PGP keys
 
@@ -181,7 +181,7 @@ gpg -k --keyid-format long \
 
 **On your machine.** `gpg -k` reads this computer's public keyring. It finds Curve25519 and 256-bit keys; the second grep removes post-quantum keys.
 
-See: the key upgrade guide for the grep filters
+See: [key upgrade guide](https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys) for the grep filters
 
 ### List all keys
 
@@ -217,7 +217,7 @@ cat ~/.ssh/id_mldsa44_ed25519.pub
 
 **On your machine.** `cat` prints the public key to paste into each service's SSH settings; test a login from this client before retiring the old key.
 
-See: the key upgrade guide for the registration steps
+See: [key upgrade guide](https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys) for the registration steps
 
 ### Remove a key from the agent
 

@@ -147,7 +147,7 @@ Snippet pages are left out of the normal homepage category, featured, and recent
 - **H2 and H3:** Organise documents into H2 and H3 sections
 - **Every H2 needs at least two H3s:** one card renders as a stub; a footer that only lists links (`Also see`, `References`) is the exception.
 - **No H2 preamble:** start every H2 with an H3; intro text belongs in a card.
-- **Most-used first:** order H2s by how often a reader reaches for them; for an interactive tool, keyboard and everyday commands come before reference material.
+- **Muscle memory first:** name the five actions a returning reader should remember — default command, keys, modes, resume, review. Put those cards immediately after install, before setup detail, reference tables, configuration, and comparisons. For interactive tools, shortcuts and everyday commands belong here. See `content/muscle-memory-first`.
 - **Tables:** keep a card under 20 table rows total; split into more H3s when a reference table grows. See `tables/row-limit`.
 - **Unique headings:** no repeated H2/H3 titles in one sheet; anchors collide. See `headings/unique`.
 

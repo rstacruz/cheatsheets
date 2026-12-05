@@ -82,19 +82,6 @@ ssh-add -L \
 
 See: [key upgrade guide](https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys) for the grep filters
 
-### Client or service
-
-| Runs on | What it means |
-| --- | --- |
-| **Client** | Your local terminal: `ssh -Q key`, `ssh-keygen`, `ssh-add`, `gpg -k` |
-| **Service** | The remote host or GitHub accepts your registered public key |
-
-<!-- {: .-headers} -->
-
-A key works only when the local client can use it and the remote service accepts it.
-
-See: [check support](#check-ml-dsa-support) and [service support](#service-support)
-
 ## Algorithm guide
 
 ### Preferred

@@ -42,7 +42,7 @@ links:
 chrome-devtools start
 ```
 
-**Enables both by default.** The CLI runs headless with an isolated profile. See [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#how-it-works).
+**Enables both by default.** Headless runs Chrome without a visible window; isolated uses a temporary profile that is deleted on close. See [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#how-it-works).
 
 ### MCP config
 <!-- {: .-snippet} -->

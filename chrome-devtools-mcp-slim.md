@@ -47,7 +47,7 @@ links:
 ```
 <!-- {: data-highlight="--slim"} -->
 
-**Limits the tool set.** The `chrome-devtools` skill does not apply in slim mode. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md).
+**Limits the tool set.** Slim mode leaves three tools for basic browser tasks; the `chrome-devtools` skill does not apply. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md).
 
 ### Navigate
 <!-- {: .-snippet} -->

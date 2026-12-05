@@ -52,7 +52,7 @@ chrome-devtools performance_start_trace 1 \
 ```
 <!-- {: data-highlight="performance_start_trace"} -->
 
-**Records a fresh page load.** Add `--ignoreCache` for a cold load. See [Tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md#performance_start_trace).
+**Records a fresh page load.** A trace captures page activity for timing analysis. Add `--ignoreCache` for a cold load. See [Tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md#performance_start_trace).
 
 ### Inspect an insight
 <!-- {: .-snippet} -->
@@ -63,7 +63,7 @@ chrome-devtools performance_analyze_insight 1 \
 ```
 <!-- {: data-highlight="performance_analyze_insight"} -->
 
-**Explains one insight.** Use the set ID and insight name printed by the trace. See [LCP breakdown](https://developer.chrome.com/docs/performance/insights/lcp-breakdown).
+**Explains one insight.** An insight set groups findings from one navigation. Use its ID and an insight name from the trace. See [LCP breakdown](https://developer.chrome.com/docs/performance/insights/lcp-breakdown).
 
 ### Save the raw trace
 <!-- {: .-snippet} -->

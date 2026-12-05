@@ -48,53 +48,6 @@ links:
     url: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md
 ---
 
-## Connect a client
-
-### Standard config
-
-```json
-{
-  "mcpServers": {
-    "chrome-devtools": {
-      "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@latest"]
-    }
-  }
-}
-```
-<!-- {: data-highlight="mcpServers"} -->
-
-The browser starts on the first tool call, not when the client connects. `@latest` picks up new server versions automatically.
-
-See: [Client configurations](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md)
-
-### Claude Code
-
-#### MCP only
-
-```bash
-claude mcp add chrome-devtools --scope user \
-  npx chrome-devtools-mcp@latest
-```
-<!-- {: data-highlight="claude mcp add"} -->
-
-#### MCP and skills
-
-```bash
-# register the plugin marketplace
-/plugin marketplace add ChromeDevTools/chrome-devtools-mcp
-```
-
-```bash
-# install the server and skills
-/plugin install chrome-devtools-mcp@chrome-devtools-plugins
-```
-<!-- {: data-highlight="/plugin install"} -->
-
-Restart Claude Code and check `/skills`. Remove an older manual MCP entry first.
-
-See: [Claude Code setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md)
-
 ## Use the CLI
 
 ### Install
@@ -208,6 +161,53 @@ Use hex digits and dashes, such as a UUID. `CHROME_DEVTOOLS_SESSION_ID` sets the
 
 See: [CLI sessions](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#sessions)
 
+## Connect a client
+
+### Standard config
+
+```json
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    }
+  }
+}
+```
+<!-- {: data-highlight="mcpServers"} -->
+
+The browser starts on the first tool call, not when the client connects. `@latest` picks up new server versions automatically.
+
+See: [Client configurations](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md)
+
+### Claude Code
+
+#### MCP only
+
+```bash
+claude mcp add chrome-devtools --scope user \
+  npx chrome-devtools-mcp@latest
+```
+<!-- {: data-highlight="claude mcp add"} -->
+
+#### MCP and skills
+
+```bash
+# register the plugin marketplace
+/plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+```
+
+```bash
+# install the server and skills
+/plugin install chrome-devtools-mcp@chrome-devtools-plugins
+```
+<!-- {: data-highlight="/plugin install"} -->
+
+Restart Claude Code and check `/skills`. Remove an older manual MCP entry first.
+
+See: [Claude Code setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md)
+
 ## Browser options
 <!-- {: .-three-column} -->
 
@@ -240,7 +240,7 @@ See: [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/
 }
 ```
 
-Exposes three tools: `navigate`, `evaluate`, `screenshot`.
+Slim mode leaves three tools for basic browser tasks: `navigate`, `evaluate`, and `screenshot`.
 
 See: [Slim tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/slim-tool-reference.md)
 
@@ -281,7 +281,7 @@ The performance trace has been stopped.
 URL: https://example.com/
 ```
 
-The full output also prints the saved path, trace bounds, throttling, and insight sets. Navigate before starting with `--reload`; `--ignoreCache` measures a cold load.
+A trace records page activity so DevTools can break down load times. The full output also prints the saved path, trace bounds, throttling, and insight sets. Navigate before starting with `--reload`; `--ignoreCache` measures a cold load.
 
 See: [Tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md#performance_start_trace)
 
@@ -293,7 +293,7 @@ chrome-devtools performance_analyze_insight 1 \
 ```
 <!-- {: data-highlight="performance_analyze_insight"} -->
 
-Use the insight set ID and insight name printed by the trace. Names include `DocumentLatency` and `LCPBreakdown`.
+An insight set groups findings from one navigation in the trace. Use its ID with an insight name such as `LCPBreakdown`.
 
 See: [LCP breakdown insight](https://developer.chrome.com/docs/performance/insights/lcp-breakdown)
 

@@ -69,11 +69,22 @@ See: [User-defined functions](https://www.php.net/manual/en/functions.user-defin
 ### Running PHP
 
 ```bash
-$ php hello.php        # Hello, world!
-$ php -a               # REPL
-$ php -l hello.php     # lint syntax
+# run a script
+php hello.php
 ```
-<!-- {: data-highlight="-a; -l"} -->
+<!-- {: data-highlight="php hello.php"} -->
+
+```bash
+# open a REPL
+php -a
+```
+<!-- {: data-highlight="-a"} -->
+
+```bash
+# lint syntax
+php -l hello.php
+```
+<!-- {: data-highlight="-l"} -->
 
 See: [Command-line usage](https://www.php.net/manual/en/features.commandline.usage.php)
 

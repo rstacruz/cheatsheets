@@ -82,7 +82,7 @@ pandoc notes.md --toc -o notes.pdf
 ```
 <!-- {: data-highlight="-o notes.pdf"} -->
 
-`--toc` adds a table of contents. PDF defaults to LaTeX; `typst` and `weasyprint` avoid it.
+`--toc` adds a table of contents. PDF defaults to LaTeX; `typst` and `weasyprint` avoid LaTeX.
 
 See: [--pdf-engine](https://pandoc.org/MANUAL.html#option--pdf-engine)
 

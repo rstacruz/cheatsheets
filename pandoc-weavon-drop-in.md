@@ -1,7 +1,7 @@
 ---
 title: How to use Weavon as pandoc
 link_title: Weavon drop-in mode
-subtitle: Weavon as pandoc
+subtitle: Pandoc compatibility mode
 category: Markup
 layout: snippet
 parent: /pandoc

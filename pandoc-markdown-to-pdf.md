@@ -5,7 +5,7 @@ subtitle: PDF from Markdown
 category: Markup
 layout: snippet
 parent: /pandoc
-description: 'Run `pandoc notes.md -o notes.pdf --pdf-engine=xelatex` to write a PDF; use the Weavon `embedded` engine without TeX.'
+description: 'Run `pandoc notes.md -o notes.pdf` to write a PDF; choose an engine or use the Weavon embedded engine.'
 last_verified_with: "Pandoc 3.13, Weavon 0.2.0."
 created_at: 2026-12-06
 updated: 2026-12-06
@@ -23,11 +23,21 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
+pandoc notes.md -o notes.pdf
+```
+<!-- {: data-highlight="-o notes.pdf"} -->
+
+**Writes a PDF document.** The extension picks the writer; a PDF engine must be installed. See [PDF output](https://pandoc.org/MANUAL.html#option--pdf-engine).
+
+### Pick a PDF engine
+<!-- {: .-snippet} -->
+
+```bash
 pandoc notes.md -o notes.pdf --pdf-engine=xelatex
 ```
 <!-- {: data-highlight="--pdf-engine=xelatex"} -->
 
-**Chooses the PDF engine.** `xelatex` is one option; `typst` and `weasyprint` avoid TeX. See [PDF output](https://pandoc.org/MANUAL.html#option--pdf-engine).
+**Chooses the PDF engine.** `xelatex` uses LaTeX; `typst` and `weasyprint` avoid LaTeX. See [PDF output](https://pandoc.org/MANUAL.html#option--pdf-engine).
 
 ### Write a PDF without TeX
 <!-- {: .-snippet} -->

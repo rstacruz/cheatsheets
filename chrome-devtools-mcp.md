@@ -192,6 +192,7 @@ SESSION_ID=$(uuidgen)
 # start an isolated daemon
 chrome-devtools start --sessionId="$SESSION_ID"
 ```
+<!-- {: data-highlight="--sessionId"} -->
 
 ```bash
 # list pages in this session
@@ -202,7 +203,6 @@ chrome-devtools list_pages --sessionId="$SESSION_ID"
 # stop this session
 chrome-devtools stop --sessionId="$SESSION_ID"
 ```
-<!-- {: data-highlight="--sessionId"} -->
 
 Use hex digits and dashes, such as a UUID. `CHROME_DEVTOOLS_SESSION_ID` sets the same scope for every command.
 

@@ -74,10 +74,10 @@ zellij -s work -l compact
 
 See: [Documentation](https://zellij.dev/documentation/)
 
-### Attach, list, and kill
+### List sessions
 
 ```bash
-# list sessions
+# show all sessions
 zellij ls
 ```
 
@@ -90,6 +90,12 @@ zellij ls -s
 # long form
 zellij list-sessions -s
 ```
+
+`ls` aliases `list-sessions`.
+
+See: [Documentation](https://zellij.dev/documentation/)
+
+### Attach to a session
 
 ```bash
 # attach to the last session
@@ -106,12 +112,16 @@ zellij a work
 zellij attach -c work
 ```
 
+`a` aliases `attach`.
+
+See: [Documentation](https://zellij.dev/documentation/)
+
+### Kill a session
+
 ```bash
-# kill a session
+# kill by name
 zellij k work
 ```
-
-`ls` aliases `list-sessions`; `a` aliases `attach`.
 
 See: [Documentation](https://zellij.dev/documentation/)
 

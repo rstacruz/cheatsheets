@@ -905,7 +905,7 @@ Every listed H2 needs at least two H3 cards; a footer that only lists links is e
 
 ### cards/first-h2-first-journey
 
-The opening H2 should be the reader's first journey through the tool: the everyday action, not the API taxonomy. Defer configuration details and internals to later sections.
+The opening H2 should be the reader's first journey through the tool: the everyday action, not the API taxonomy. Lead with the handful of forms worth committing to muscle memory — the ones a reader copies without thinking. Everything after that is reference: configuration, internals and rare APIs should earn their place later or be cut.
 
 ### prose/paragraphs-last
 

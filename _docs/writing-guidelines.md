@@ -266,7 +266,7 @@ Put a `.-figure` image directly under the H3, before the first example, so it op
 
 ## Content priorities
 
-1. **Essential first**: Most commonly used 20% of functionality
+1. **Essential first**: The top of the sheet is muscle memory — the 20% readers will copy without looking. Push everything else down, and cut cards that are merely interesting.
 2. **Progressive disclosure**: Basic → intermediate → advanced
 3. **Practical examples**: Real-world use cases over theoretical
 4. **Quick reference**: Dense information for experienced developers

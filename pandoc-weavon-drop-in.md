@@ -27,7 +27,7 @@ weavon setup --as-pandoc
 ```
 <!-- {: data-highlight="--as-pandoc"} -->
 
-**Links `pandoc` to Weavon.** The link goes beside the program, or into `~/.local/bin`. See [Drop-in Pandoc](https://github.com/weavon/weavon#drop-in-pandoc).
+**Links `pandoc` to Weavon.** An unrelated `pandoc` stays put; add `--force` to replace it. See [Drop-in Pandoc](https://github.com/weavon/weavon#drop-in-pandoc).
 
 ### Install with drop-in mode
 <!-- {: .-snippet} -->
@@ -53,4 +53,4 @@ pandoc 3.13
 Weavon 0.2.0 (compatible with Pandoc 3.13)
 ```
 
-**Shows the compatibility banner.** The first line says `pandoc 3.13`; the second names Weavon. See [Drop-in Pandoc](https://github.com/weavon/weavon#drop-in-pandoc).
+**Shows the compatibility banner.** The `pandoc` name selects compat mode. See [Drop-in Pandoc](https://github.com/weavon/weavon#drop-in-pandoc).

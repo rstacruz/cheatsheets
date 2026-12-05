@@ -27,7 +27,7 @@ pandoc notes.md -o notes.pdf --pdf-engine=xelatex
 ```
 <!-- {: data-highlight="--pdf-engine=xelatex"} -->
 
-**Needs a LaTeX engine.** `--pdf-engine` picks the renderer; `lualatex` and `tectonic` are other options. See [PDF output](https://pandoc.org/MANUAL.html#option--pdf-engine).
+**Chooses the PDF engine.** `xelatex` is one option; `typst` and `weasyprint` avoid TeX. See [PDF output](https://pandoc.org/MANUAL.html#option--pdf-engine).
 
 ### Write a PDF without TeX
 <!-- {: .-snippet} -->

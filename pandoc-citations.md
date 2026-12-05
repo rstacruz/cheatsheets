@@ -26,7 +26,7 @@ links:
 pandoc paper.md --citeproc \
   --bibliography=refs.bib -o paper.html
 ```
-<!-- {: data-highlight="--bibliography"} -->
+<!-- {: data-highlight="--citeproc"} -->
 
 **Resolves `@key` citations.** `--citeproc` adds the bibliography; `-C` is the short form. See [Citations](https://pandoc.org/MANUAL.html#citations).
 
@@ -35,7 +35,8 @@ pandoc paper.md --citeproc \
 
 ```bash
 pandoc paper.md --citeproc \
-  --csl=apa.csl -o paper.html
+  --bibliography=refs.bib --csl=apa.csl \
+  -o paper.html
 ```
 <!-- {: data-highlight="--csl"} -->
 

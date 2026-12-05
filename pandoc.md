@@ -80,9 +80,9 @@ See: [--standalone](https://pandoc.org/MANUAL.html#option--standalone)
 ```bash
 pandoc notes.md --toc -o notes.pdf
 ```
-<!-- {: data-highlight="--toc"} -->
+<!-- {: data-highlight="-o notes.pdf"} -->
 
-PDF output needs a LaTeX engine; `--toc` adds a table of contents.
+`--toc` adds a table of contents. PDF defaults to LaTeX; `typst` and `weasyprint` avoid it.
 
 See: [--pdf-engine](https://pandoc.org/MANUAL.html#option--pdf-engine)
 
@@ -210,7 +210,9 @@ See: [Citations](https://pandoc.org/MANUAL.html#citations)
 ### Pick a style
 
 ```bash
-pandoc paper.md --citeproc --csl=apa.csl -o paper.html
+pandoc paper.md --citeproc \
+  --bibliography=refs.bib --csl=apa.csl \
+  -o paper.html
 ```
 <!-- {: data-highlight="--csl"} -->
 
@@ -239,7 +241,7 @@ weavon setup --as-pandoc
 ```
 <!-- {: data-highlight="--as-pandoc"} -->
 
-A `pandoc` link then runs Weavon in Pandoc 3.13 compatibility mode.
+A `pandoc` link runs Weavon in 3.13 compatibility mode. An unrelated `pandoc` stays put; add `--force`.
 
 See: [Drop-in Pandoc](https://github.com/weavon/weavon#drop-in-pandoc)
 

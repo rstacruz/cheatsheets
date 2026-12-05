@@ -228,6 +228,8 @@ See: [Push hooks](https://t3.codes/docs/permission-modes#git-push-hooks-below-fu
 ![The Diff pane's source picker switches between turn changes, uncommitted edits, branch changes, and local commits; selecting a line attaches a review note to the composer.](/assets/illustrations/t3-code-diff-pane.svg "Pick a source, then select a line to attach a note.")
 <!-- {: .-figure } -->
 
+> Turn changes shows one turn; Changes compares the full branch.
+
 Open the Diff pane in the right panel. Select lines to attach review comments to your composer.
 
 See: [Diffs](https://t3.codes/docs/diffs)

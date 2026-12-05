@@ -1,55 +1,127 @@
 # Skill pack sheets
 
-A skill pack is a library of agent instructions: Superpowers, Matt Pocock skills, and similar packs. Its cheatsheet teaches the workflows the reader runs, not the pack's packaging.
+## Rules
 
-## Put the work first
+Each rule has a stable slug that reviewers and the sheet skill link to. Rules describe sheets for agent skill packs: Superpowers, Matt Pocock skills, and similar packs. General authoring guidance is in [writing guidelines](writing-guidelines.md).
 
-- **One H3 per workflow the reader performs.** Brainstorm, plan, execute, review, finish, debug, verify, write a skill, diagnose a session.
-- **Name the card with the action.** `Brainstorm an idea`, not `The brainstorming skill`.
-- **Lead with the invocation.** The first block shows what the reader types, with the harness-specific prefix and the artifact it produces.
-- **Keep the reference last.** A trigger table or skill list belongs after the workflows, not before them.
+### skill-packs/workflow-first
 
-```text
+Teach the workflows the reader runs, not the pack's packaging. Give each workflow its own H3, and lead the sheet with those cards.
+
+```md
+## Workflows
+
 ### Brainstorm an idea
-
-/brainstorming <idea>
-/superpowers:brainstorming <idea>
-# same skill; the harness decides the prefix
+### Plan the work
+### Execute the plan
 ```
 
-## What to include
+### skill-packs/action-titles
 
-- **Invocation forms** for each harness the pack supports: slash command, native skill tool, or plugin command.
-- **Artifacts and gates**: the design doc, plan, ledger, and the condition that ends each stage.
-- **Stop conditions**: the failing test first, the three-fix debugging cap, the review severities, the finish menu.
-- **Links to the pack's own skills** for detail rather than copying their bodies.
-- **Sibling sheets**: the format standard (`/skills`), other packs, and the harness sheet that owns install and configuration.
+Name the card with the action, not the skill. A reader scans for what they are trying to do.
 
-## What to leave out
+```md
+### Brainstorm an idea
+```
 
-- **`SKILL.md` anatomy and frontmatter.** `/skills` owns the format.
-- **Install and upgrade matrices.** A one-task snippet owns install; the hub links to it.
-- **Skill counts, star counts, and release history.** They date the page without teaching the workflow.
-- **Marketing and comparisons inside the hub.** Put a pack comparison in its own snippet, as with `dayjs-vs-moment`.
-- **Model advice presented as fact.** Attribute it to the pack's docs or leave it out.
+Avoid:
 
-## Shape
+```md
+### The brainstorming skill
+```
 
-- 3–4 H2s, each with 2–5 H3 cards; one workflow per card.
-- Code or a table first, then one short paragraph, then a `See:` line.
-- Keep the pack's reference table under 20 rows and label it `Find the right skill`.
-- Name the sheet after the pack, not the methodology; put the methodology in the subtitle.
+### skill-packs/practical-examples
 
-## Companion snippets
+Every workflow card carries a concrete example: a command with a real target, a real filename, or a real payload. Placeholders such as `<idea>` belong only in syntax references, never in the only example.
 
-- Add 3–10 one-task pages for the copyable commands: install, verify, first workflow, helpers, review, comparison.
-- Parent every snippet to the hub; keep install and verify separate when search intent differs (`install …` vs `not working`).
-- Use the candidate evidence in the PR description, not in the sheet.
+````md
+### Brainstorm an idea
 
-## Verify
+```text
+superpowers:brainstorming add an RSS feed
+```
+````
 
-- Pin the tag or version checked; record it in `last_verified_with`.
-- Run every command against that version. If the pack is agent instructions with no CLI, say so instead of claiming a runtime check.
-- Re-check paths and invocation names each release; they drift faster than the prose.
+Avoid a card whose only example is:
+
+```md
+/brainstorming <idea>
+```
+
+### skill-packs/invocation-first
+
+The first block shows what the reader types, with the harness-specific prefix and the artifact it produces. Put the explanation after the block.
+
+````md
+### Brainstorm an idea
+
+```text
+/superpowers:brainstorming add an RSS feed
+```
+````
+
+### skill-packs/reference-last
+
+Trigger tables, skill lists, frontmatter fields, and setup artifacts are reference material. Put them after the workflow cards, in their own `Reference` section.
+
+```md
+## Reference
+
+### Find the right skill
+### Invocation forms
+```
+
+### skill-packs/omit-packaging
+
+Leave out `SKILL.md` anatomy, install matrices, skill counts, star counts, release history, and marketing. `/skills` owns the format; an install snippet owns installation; a comparison snippet owns pack comparisons.
+
+```md
+### Install
+
+Use the [install snippet](./superpowers-install) instead of a harness matrix here.
+```
+
+### skill-packs/artifacts-and-gates
+
+Name the artifact each stage produces and the condition that ends it. Keep the path and the gate in the card, not only in the skill body.
+
+```md
+Projects write `docs/superpowers/specs/2026-12-05-rss-feed-design.md`; no build starts before approval.
+```
+
+### skill-packs/stop-conditions
+
+State the stopping rules readers must remember: failing test first, three failed fixes then question the architecture, Critical and Important findings block progress, discard needs explicit confirmation.
+
+```md
+After three failed fixes, question the architecture instead of trying a fourth.
+```
+
+### skill-packs/companion-snippets
+
+Add 3–10 one-task snippets for the copyable commands: install, verify, first workflow, helpers, review, comparison. Parent every snippet to the hub, and keep install and verify separate when search intent differs.
+
+```md
+| Slug | Task |
+| --- | --- |
+| `superpowers-install` | Install the pack |
+| `superpowers-verify-install` | Check it fires |
+```
+
+### skill-packs/verify
+
+Pin the tag or version checked in `last_verified_with`. Run every command against that version; if the pack is agent instructions with no CLI, say so instead of claiming a runtime check.
+
+```yaml
+last_verified_with: "obra/superpowers 7.0.2."
+```
+
+## Checks
+
+Skill-pack rules are prose rules, not automated checks. Run the sheet checks after editing:
+
+```bash
+pnpm vitest run src/lib/sheetValidation
+```
 
 See: [Writing guidelines](writing-guidelines.md) · [Snippets](snippets.md) · [Review tiers](tiers.md)

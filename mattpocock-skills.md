@@ -5,8 +5,8 @@ logo: { set: icon-park-outline, name: toolkit }
 category: Agent skills
 tier: t2
 created_at: 2026-11-22
-updated: 2026-11-23
-last_verified_at: 2026-11-23
+updated: 2026-12-05
+last_verified_at: 2026-12-05
 last_verified_with: mattpocock-skills 1.3.2.
 fragments:
   - "/grill-with-docs"
@@ -34,9 +34,9 @@ links:
     url: /grill-me
 ---
 
-## Getting started
+## Workflow
 
-### First run
+### Set up the repo
 
 ```text
 /setup-matt-pocock-skills
@@ -47,18 +47,7 @@ Once per repo, before other engineering skills. It explores the repo, confirms a
 
 See: [Setup skill](https://www.aihero.dev/skills-setup-matt-pocock-skills)
 
-### What setup writes
-
-| File | Contents |
-| --- | --- |
-| `docs/agents/issue-tracker.md` | GitHub, GitLab, local markdown, or described workflow |
-| `docs/agents/domain.md` | Single- or multi-context doc layout |
-| `docs/agents/triage-labels.md` | Label mapping, only with `triage` installed |
-| `CLAUDE.md` or `AGENTS.md` | `## Agent skills` block pointing at those files |
-
-See: [Setup SKILL.md](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/setup-matt-pocock-skills/SKILL.md)
-
-### Blur to decided
+### Grill the plan
 
 ```text
 /grill-with-docs add SSO for the admin console
@@ -72,7 +61,7 @@ See: [grill-with-docs](https://www.aihero.dev/skills-grill-with-docs)
 [Grill me cheatsheet](./grill-me)
 <!-- {: .-crosslink} -->
 
-### Decided to tickets
+### Write the spec and tickets
 
 ```text
 /to-spec add SSO for the admin console
@@ -80,11 +69,11 @@ See: [grill-with-docs](https://www.aihero.dev/skills-grill-with-docs)
 ```
 <!-- {: data-highlight="/to-spec; /to-tickets"} -->
 
-/to-spec synthesises the conversation without a new interview; `/to-tickets` slices the spec into demoable work with blocking edges.
+`/to-spec` synthesises the conversation without a new interview; `/to-tickets` slices the spec into demoable work with blocking edges.
 
 See: [to-spec](https://www.aihero.dev/skills-to-spec)
 
-### Tickets to PR
+### Implement and open the PR
 
 ```text
 /implement #43
@@ -96,89 +85,6 @@ See: [to-spec](https://www.aihero.dev/skills-to-spec)
 One ticket per fresh context. `/implement` drives red-green tests at the agreed seams, calls review and commits; `/pr` shapes the body.
 
 See: [pr](https://www.aihero.dev/skills-pr)
-
-## The pipeline
-
-### Flow
-
-```mermaid
-flowchart LR
-  accTitle: Matt Pocock skills flow
-  accDescr: Spec-to-PR flow, with triage feeding implementation.
-  G["`**/grill-with-docs**<br>shared understanding`"]
-  S["`**/to-spec**<br>durable spec`"]
-  T["`**/to-tickets**<br>demoable slices`"]
-  I["`**/implement**<br>one ticket, one commit`"]
-  C["`**/code-review**<br>standards and spec`"]
-  P["`**/pr**<br>body and evidence`"]
-  R["`**/retro**<br>environment changes`"]
-  D["`**GLOSSARY.md, ADRs**<br>domain docs`"]
-  W["`**/wayfinder**<br>multi-session fog`"]
-  Q["`**/triage**<br>incoming issues`"]
-  E["`**ready-for-agent**<br>queue`"]
-  G --> S --> T --> I --> C --> P --> R
-  G --> D
-  G --> W
-  Q --> E --> I
-```
-
-See: [Flow map](https://www.aihero.dev/skills-ask-matt)
-
-### Gates
-
-| Command | End state |
-| --- | --- |
-| `/grill-with-docs` | frontier empty, user confirms shared understanding |
-| `/to-spec` | seam check confirmed, spec published `ready-for-agent` |
-| `/to-tickets` | numbered breakdown approved, demoable slices with blocking edges |
-| `/implement` | typecheck, single tests, full suite once, review, commit |
-| `/code-review` | resolvable point, non-empty diff, Standards and Spec reports |
-| `/pr` | body: Summary, before/after Evidence, door, blast radius |
-
-See: [Flow map](https://www.aihero.dev/skills-ask-matt)
-
-### Which command
-
-#### Find the skill
-
-| Command | Situation |
-| --- | --- |
-| `/ask-matt` | Unsure which skill fits |
-| `/grill-me` | Idea is fuzzy, no repo |
-| `/grill-with-docs` | Fuzzy, in a repo |
-| `/wayfinder` | Fog spans sessions |
-| `/to-spec` | Decided, need a durable spec |
-<!-- {: .-headers} -->
-
-#### Build the work
-
-| Command | Situation |
-| --- | --- |
-| `/to-tickets` | Spec ready to slice |
-| `/implement` | Decided, ready to code |
-| `/implement-spec` | Whole spec, many tickets |
-<!-- {: .-headers} -->
-
-See: [Router](https://www.aihero.dev/skills-ask-matt)
-
-### Around the flow
-
-| Command | Role |
-| --- | --- |
-| `/triage` | Moves incoming issues through state roles to `ready-for-agent` |
-| `/handoff` | Portable summary in the OS temp dir |
-| `/retro` | Suggests environment changes after a session |
-
-See: [Triage](https://www.aihero.dev/skills-triage)
-
-### Invocation
-
-- **Human only** `/grill-me`, `/grill-with-docs`, `/to-spec`, `/implement`, `/triage`, `/setup-matt-pocock-skills`
-- **Model or human, via Skill tool** `grilling`, `tdd`, `code-review`, `pr`
-- **Never** A Skill tool call to a user-invoked skill
-<!-- {: .-term-tiles} -->
-
-See: [Invocation rules](https://github.com/mattpocock/skills/blob/v1.3.2/.agents/invocation.md)
 
 ## Planning
 
@@ -284,3 +190,97 @@ See: [tdd](https://www.aihero.dev/skills-tdd)
 <!-- {: data-highlight="## Summary; ## Evidence"} -->
 
 See: [code-review](https://www.aihero.dev/skills-code-review)
+
+## Reference
+
+### What setup writes
+
+| File | Contents |
+| --- | --- |
+| `docs/agents/issue-tracker.md` | GitHub, GitLab, local markdown, or described workflow |
+| `docs/agents/domain.md` | Single- or multi-context doc layout |
+| `docs/agents/triage-labels.md` | Label mapping, only with `triage` installed |
+| `CLAUDE.md` or `AGENTS.md` | `## Agent skills` block pointing at those files |
+
+See: [Setup SKILL.md](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/setup-matt-pocock-skills/SKILL.md)
+
+### Flow
+
+```mermaid
+flowchart LR
+  accTitle: Matt Pocock skills flow
+  accDescr: Spec-to-PR flow, with triage feeding implementation.
+  G["`**/grill-with-docs**<br>shared understanding`"]
+  S["`**/to-spec**<br>durable spec`"]
+  T["`**/to-tickets**<br>demoable slices`"]
+  I["`**/implement**<br>one ticket, one commit`"]
+  C["`**/code-review**<br>standards and spec`"]
+  P["`**/pr**<br>body and evidence`"]
+  R["`**/retro**<br>environment changes`"]
+  D["`**GLOSSARY.md, ADRs**<br>domain docs`"]
+  W["`**/wayfinder**<br>multi-session fog`"]
+  Q["`**/triage**<br>incoming issues`"]
+  E["`**ready-for-agent**<br>queue`"]
+  G --> S --> T --> I --> C --> P --> R
+  G --> D
+  G --> W
+  Q --> E --> I
+```
+
+See: [Flow map](https://www.aihero.dev/skills-ask-matt)
+
+### Gates
+
+| Command | End state |
+| --- | --- |
+| `/grill-with-docs` | frontier empty, user confirms shared understanding |
+| `/to-spec` | seam check confirmed, spec published `ready-for-agent` |
+| `/to-tickets` | numbered breakdown approved, demoable slices with blocking edges |
+| `/implement` | typecheck, single tests, full suite once, review, commit |
+| `/code-review` | resolvable point, non-empty diff, Standards and Spec reports |
+| `/pr` | body: Summary, before/after Evidence, door, blast radius |
+
+See: [Flow map](https://www.aihero.dev/skills-ask-matt)
+
+### Which command
+
+#### Find the skill
+
+| Command | Situation |
+| --- | --- |
+| `/ask-matt` | Unsure which skill fits |
+| `/grill-me` | Idea is fuzzy, no repo |
+| `/grill-with-docs` | Fuzzy, in a repo |
+| `/wayfinder` | Fog spans sessions |
+| `/to-spec` | Decided, need a durable spec |
+<!-- {: .-headers} -->
+
+#### Build the work
+
+| Command | Situation |
+| --- | --- |
+| `/to-tickets` | Spec ready to slice |
+| `/implement` | Decided, ready to code |
+| `/implement-spec` | Whole spec, many tickets |
+<!-- {: .-headers} -->
+
+See: [Router](https://www.aihero.dev/skills-ask-matt)
+
+### Around the flow
+
+| Command | Role |
+| --- | --- |
+| `/triage` | Moves incoming issues through state roles to `ready-for-agent` |
+| `/handoff` | Portable summary in the OS temp dir |
+| `/retro` | Suggests environment changes after a session |
+
+See: [Triage](https://www.aihero.dev/skills-triage)
+
+### Invocation
+
+- **Human only** `/grill-me`, `/grill-with-docs`, `/to-spec`, `/implement`, `/triage`, `/setup-matt-pocock-skills`
+- **Model or human, via Skill tool** `grilling`, `tdd`, `code-review`, `pr`
+- **Never** A Skill tool call to a user-invoked skill
+<!-- {: .-term-tiles} -->
+
+See: [Invocation rules](https://github.com/mattpocock/skills/blob/v1.3.2/.agents/invocation.md)

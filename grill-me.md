@@ -5,8 +5,8 @@ logo: { set: icon-park-outline, name: people-speak }
 category: Agent skills
 tier: t2
 created_at: 2026-11-22
-updated: 2026-11-22
-last_verified_at: 2026-11-22
+updated: 2026-12-05
+last_verified_at: 2026-12-05
 last_verified_with: mattpocock-skills 1.3.2
 fragments:
   - "/grill-me"
@@ -41,20 +41,9 @@ links:
     url: /mattpocock-skills
 ---
 
-## Getting started
+## Start
 
-### What it does
-
-- **Input** A loose idea, not a plan
-- **Output** Decisions you can commit to
-- **Constraint** No repo; nothing written to disk
-<!-- {: .-term-tiles} -->
-
-`/grill-me` runs the `grilling` primitive under another name. You type `/grill-me`; the agent never invokes it on its own. The session is stateless, so the result stays in the conversation.
-
-See: [grill-me docs](https://www.aihero.dev/skills-grill-me)
-
-### Front doors
+### Pick a front door
 
 | Command | Situation |
 | --- | --- |
@@ -67,9 +56,6 @@ See: [grill-me docs](https://www.aihero.dev/skills-grill-me)
 `/grill-me` and `/grill-with-docs` are the two user-invoked front doors; both run the same interview. `/wayfinder` and `/prototype` are separate routes. `/grilling` is the bare primitive underneath both.
 
 See: [Front doors](https://www.aihero.dev/skills-grilling)
-
-[Matt Pocock skills cheatsheet](./mattpocock-skills)
-<!-- {: .-crosslink} -->
 
 ### The round
 
@@ -111,7 +97,7 @@ The next round contains only questions those two answers unblocked. Later rounds
 
 See: [grill-me docs](https://www.aihero.dev/skills-grill-me)
 
-### One at a time
+### Ask one question at a time
 
 ```text
 # add to your global CLAUDE.md
@@ -123,7 +109,7 @@ The round-based default is a supported setting, not the only mode. Readers who p
 
 See: [One question at a time](https://www.aihero.dev/skills-grilling)
 
-### Plan mode off
+### Keep plan mode off
 
 - **Plan mode on** The agent hurries to produce a plan
 - **Plan mode off** Rounds continue until the frontier is empty
@@ -133,53 +119,9 @@ The session ends when every branch is visited. The agent then asks you to confir
 
 See: [Start a fresh conversation](https://www.aihero.dev/skills-grill-me)
 
-## How it runs
+## Run a session
 
-### Tree and frontier
-
-```text
-storage
-├── where: Postgres or SQLite?
-│   └── migrations: which tool?
-└── retention: how long?
-    └── delete: hard or soft?
-```
-
-A decision branches into the decisions hanging off it. The frontier is every branch whose prerequisites are settled; a round asks all of it. Questions depending on another open question wait for a later round.
-
-See: [Tree, frontier, rounds](https://www.aihero.dev/skills-grilling)
-
-### Facts vs decisions
-
-| Concern | Owner | Move |
-| --- | --- | --- |
-| Fact | Agent | Dispatch a sub-agent with fresh context |
-| Decision | You | Put it to you, then wait |
-| Async mode | Nobody | No consolidated memo in your absence |
-
-<!-- {.-headers} -->
-
-A running exploration is an unsettled prerequisite. Only the questions downstream of it wait; the rest of the frontier still gets asked. An agent answering its own decisions has broken the skill.
-
-See: [Facts vs decisions](https://www.aihero.dev/skills-grilling)
-
-### Dependencies
-
-| Skill | Needs |
-| --- | --- |
-| `/grill-me` | `grilling` |
-| `/grill-with-docs` | `grilling` and `domain-modeling` |
-
-A one-line wrapper delegates with a Skill tool call. Selective installs miss the primitives; ask the agent which skills it loaded if the round has no recommendations.
-
-See: [Invocation rules](https://github.com/mattpocock/skills/blob/v1.3.2/.agents/invocation.md)
-
-[Agent skills cheatsheet](./skills)
-<!-- {: .-crosslink} -->
-
-## Running one well
-
-### Answering a round
+### Answer a round
 
 - **`1 yes`** Accept the recommendation for Q1
 - **`1 no`** Reject it
@@ -191,7 +133,7 @@ Numbered answers work because the format is fixed. Add a reason when it changes 
 
 See: [The round](https://www.aihero.dev/skills-grilling)
 
-### Steering
+### Steer the session
 
 - **Push back on a vague question** Scope belongs to you
 - **Say "I don't know"** A real answer; often a prototype signal
@@ -204,7 +146,7 @@ Long sessions drift into the dumb zone, where questions get worse. Ask it to wra
 
 See: [Long sessions and passivity](https://www.aihero.dev/skills-grill-me)
 
-### Passivity
+### Avoid passive answers
 
 - **"Agreed, agreed, agreed"** Push back or ask for more detail
 - **Scope drifting** Say so in the round
@@ -215,7 +157,7 @@ The quality of your answers decides the result. A long interview is not evidence
 
 See: [A conversation, not an interview](https://www.aihero.dev/skills-grill-me)
 
-### Ungrillable
+### Spot an ungrillable question
 
 - **"How should this interaction feel?"** Stop asking, build a throwaway
 - **"One long form or three pages?"** Use `/prototype`, look, then answer in one line
@@ -267,3 +209,61 @@ Context, decision, and reason in one to three sentences.
 Files are numbered `docs/adr/NNNN-slug.md`. All three gates must pass, so most sessions produce none; a sharper glossary with zero ADRs is normal.
 
 See: [ADR-FORMAT.md](https://github.com/mattpocock/skills/blob/v1.3.2/skills/engineering/domain-modeling/ADR-FORMAT.md)
+
+## Reference
+
+### What it does
+
+- **Input** A loose idea, not a plan
+- **Output** Decisions you can commit to
+- **Constraint** No repo; nothing written to disk
+<!-- {: .-term-tiles} -->
+
+`/grill-me` runs the `grilling` primitive under another name. You type `/grill-me`; the agent never invokes it on its own. The session is stateless, so the result stays in the conversation.
+
+See: [grill-me docs](https://www.aihero.dev/skills-grill-me)
+
+[Agent skills cheatsheet](./skills)
+<!-- {: .-crosslink} -->
+
+### Tree and frontier
+
+```text
+storage
+├── where: Postgres or SQLite?
+│   └── migrations: which tool?
+└── retention: how long?
+    └── delete: hard or soft?
+```
+
+A decision branches into the decisions hanging off it. The frontier is every branch whose prerequisites are settled; a round asks all of it. Questions depending on another open question wait for a later round.
+
+See: [Tree, frontier, rounds](https://www.aihero.dev/skills-grilling)
+
+### Facts vs decisions
+
+| Concern | Owner | Move |
+| --- | --- | --- |
+| **Fact** | Agent | Dispatch a sub-agent with fresh context |
+| **Decision** | You | Put it to you, then wait |
+| **Async mode** | Nobody | No consolidated memo in your absence |
+
+<!-- {.-headers} -->
+
+A running exploration is an unsettled prerequisite. Only the questions downstream of it wait; the rest of the frontier still gets asked. An agent answering its own decisions has broken the skill.
+
+See: [Facts vs decisions](https://www.aihero.dev/skills-grilling)
+
+### Dependencies
+
+| Skill | Needs |
+| --- | --- |
+| `/grill-me` | `grilling` |
+| `/grill-with-docs` | `grilling` and `domain-modeling` |
+
+A one-line wrapper delegates with a Skill tool call. Selective installs miss the primitives; ask the agent which skills it loaded if the round has no recommendations.
+
+See: [Invocation rules](https://github.com/mattpocock/skills/blob/v1.3.2/.agents/invocation.md)
+
+[Matt Pocock skills cheatsheet](./mattpocock-skills)
+<!-- {: .-crosslink} -->

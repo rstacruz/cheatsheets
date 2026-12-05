@@ -67,13 +67,13 @@ See: [Basic workflow](https://github.com/obra/superpowers#the-basic-workflow)
 ### Brainstorm an idea
 
 ```text
-/brainstorming <idea>
+/brainstorming add an RSS feed
 
-/superpowers:brainstorming <idea>
+/superpowers:brainstorming add an RSS feed
 ```
 <!-- {: data-highlight="/brainstorming"} -->
 
-Projects write `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`; small changes get agreed in chat. No build starts before approval. `/brainstorming` is the short form.
+Projects write `docs/superpowers/specs/2026-12-05-rss-feed-design.md`; small changes get agreed in chat. No build starts before approval. `/brainstorming` is the short form.
 
 See: [brainstorming](https://github.com/obra/superpowers/blob/v7.0.2/skills/brainstorming/SKILL.md), [Design doc snippet](./superpowers-brainstorming)
 
@@ -84,7 +84,7 @@ See: [brainstorming](https://github.com/obra/superpowers/blob/v7.0.2/skills/brai
 ```
 <!-- {: data-highlight="writing-plans"} -->
 
-Plans save to `docs/superpowers/plans/YYYY-MM-DD-<feature>.md`. Each task names exact files, interfaces, and its verification command.
+For the RSS feed design, this writes `docs/superpowers/plans/2026-12-05-rss-feed.md`. Each task names exact files, interfaces, and its verification command.
 
 See: [writing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/writing-plans/SKILL.md)
 
@@ -97,7 +97,7 @@ See: [writing-plans](https://github.com/obra/superpowers/blob/v7.0.2/skills/writ
 ```
 <!-- {: data-highlight="subagent-driven-development; executing-plans"} -->
 
-SDD dispatches a fresh implementer per task; inline execution keeps one context and reviews the branch at the end. Both share `.superpowers/sdd/<plan>/progress.md`, which survives compaction.
+SDD dispatches a fresh implementer per task; inline execution keeps one context and reviews the branch at the end. For the RSS feed plan, both share `.superpowers/sdd/<plan>/progress.md`, which survives compaction.
 
 See: [subagent-driven-development](https://github.com/obra/superpowers/blob/v7.0.2/skills/subagent-driven-development/SKILL.md), [Executing plans snippet](./superpowers-executing-plans)
 
@@ -135,20 +135,18 @@ See: [finishing-a-development-branch](https://github.com/obra/superpowers/blob/v
 ```
 <!-- {: data-highlight="systematic-debugging"} -->
 
-The four phases are root cause, pattern analysis, hypothesis, then implementation. Do not propose a fix before Phase 1; after three failed fixes, question the architecture.
+For example, debug the RSS feed returning 500 on refresh. The four phases are root cause, pattern analysis, hypothesis, then implementation. Do not propose a fix before Phase 1; after three failed fixes, question the architecture.
 
 See: [systematic-debugging](https://github.com/obra/superpowers/blob/v7.0.2/skills/systematic-debugging/SKILL.md)
 
 ### Verify before done
 
 ```text
-run the full command
-read its output and exit code
-only then claim done
+npm test
 ```
-<!-- {: data-highlight="exit code"} -->
+<!-- {: data-highlight="npm test"} -->
 
-A status message is not evidence. No done, fixed, or passing claim without fresh output from the command you ran.
+Run the full command, read its output and exit code, and only then claim done; `npm test` should show 42 passing and exit 0. A status message is not evidence.
 
 See: [verification-before-completion](https://github.com/obra/superpowers/blob/v7.0.2/skills/verification-before-completion/SKILL.md)
 
@@ -173,7 +171,7 @@ See: [diagnosing-superpowers](https://github.com/obra/superpowers/blob/v7.0.2/sk
 ```
 <!-- {: data-highlight="writing-skills"} -->
 
-The author loop is baseline-fail, write, verify compliance, then close loopholes. Start descriptions with `Use when...` and name triggers, not the workflow.
+Use it to write a feed-discovery skill, for example. The author loop is baseline-fail, write, verify compliance, then close loopholes. Start descriptions with `Use when...` and name triggers, not the workflow.
 
 See: [writing-skills](https://github.com/obra/superpowers/blob/v7.0.2/skills/writing-skills/SKILL.md)
 
@@ -206,8 +204,8 @@ See: [Skills library](https://github.com/obra/superpowers#whats-inside)
 
 | Invocation | Harness |
 | --- | --- |
-| `/superpowers:<skill>` | Claude Code |
-| `skill` tool with the bare name | OpenCode |
+| `/superpowers:brainstorming` | Claude Code |
+| `skill` tool with `brainstorming` | OpenCode |
 
 The bootstrap announces `Using [skill] to [purpose]` before following it. Personal skills live in `~/.claude/skills/`; cross-runtime skills live in `~/.agents/skills/`.
 

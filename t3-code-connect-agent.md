@@ -8,6 +8,8 @@ parent: /t3-code
 description: "Run `claude auth login` or `codex login` on the host machine, then enable the CLI in Settings → Providers in T3 Code."
 created_at: 2026-12-06
 updated: 2026-12-06
+last_verified_with: "T3 Code CLI 0.1.13."
+last_verified_at: 2026-12-06
 keywords: [T3 Code providers, Claude Code, Codex login]
 links:
   - title: Provider setup
@@ -54,7 +56,7 @@ Binary path → /absolute/path/to/cli
 Use Update now on an outdated provider card
 ```
 
-**Helps version managers.** T3 Code cannot find CLIs that are absent from the server's `PATH`. See [Provider check timeouts](https://t3.codes/docs/install#provider-check-timeouts).
+**Helps version managers.** T3 Code cannot find CLIs that are absent from the server's `PATH`. See [Providers](https://t3.codes/docs/install#providers).
 
 ### Extend the probe timeout
 <!-- {: .-snippet} -->
@@ -62,5 +64,6 @@ Use Update now on an outdated provider card
 ```sh
 T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 t3 serve
 ```
+<!-- {: data-highlight="T3CODE_CODEX_PROBE_TIMEOUT_MS"} -->
 
 **Extends the probe.** Set the matching variable for another provider and restart the server. See [Provider check timeouts](https://t3.codes/docs/install#provider-check-timeouts).

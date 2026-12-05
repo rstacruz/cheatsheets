@@ -5,9 +5,11 @@ subtitle: MCP client setup
 category: Agent IDEs
 layout: snippet
 parent: /t3-code
-description: "Copy the environment's MCP URL from Settings → Sharing & access, then run `claude mcp add --transport http t3 <url>` or the Codex equivalent."
+description: "Run `claude mcp add --transport http t3 <url>` with the MCP URL from Settings → Sharing & access, or use the Codex equivalent."
 created_at: 2026-12-06
 updated: 2026-12-06
+last_verified_with: "T3 Code CLI 0.1.13."
+last_verified_at: 2026-12-06
 keywords: [T3 Code MCP, Claude Code MCP, Codex MCP]
 links:
   - title: Outside agents
@@ -19,15 +21,6 @@ links:
 ## Outside agents
 <!-- {: .-snippets} -->
 
-### Copy the MCP URL
-<!-- {: .-snippet} -->
-
-```text
-https://<environment-address>/mcp
-```
-
-**Finds the MCP URL.** OAuth needs `https://` or `localhost`; a plain HTTP LAN address cannot complete sign-in. See [Outside agents](https://t3.codes/docs/outside-agents#quick-setup).
-
 ### Connect Claude Code
 <!-- {: .-snippet} -->
 
@@ -35,13 +28,24 @@ https://<environment-address>/mcp
 ```sh
 claude mcp add --transport http t3 <url>
 ```
+<!-- {: data-highlight="claude mcp add"} -->
 
 #### Sign in
 ```sh
 claude mcp login t3
 ```
 
-**Adds the MCP server.** Use `--no-browser` on headless hosts. See [CLI clients](https://t3.codes/docs/outside-agents#cli-clients-and-chatgpt).
+**Adds the MCP server.** Model Context Protocol (MCP) lets an outside agent launch and message T3 Code threads. Use `--no-browser` on headless hosts. See [CLI clients](https://t3.codes/docs/outside-agents#cli-clients-and-chatgpt).
+
+### Copy the MCP URL
+<!-- {: .-snippet} -->
+
+```text
+Settings → Sharing & access → MCP URL
+```
+<!-- {: data-highlight="MCP URL"} -->
+
+**OAuth needs `https://` or `localhost`.** The copied address ends in `/mcp`; a plain HTTP LAN address cannot complete sign-in. See [Outside agents](https://t3.codes/docs/outside-agents#quick-setup).
 
 ### Connect Codex
 <!-- {: .-snippet} -->
@@ -50,6 +54,7 @@ claude mcp login t3
 ```sh
 codex mcp add t3 --url <url>
 ```
+<!-- {: data-highlight="codex mcp add"} -->
 
 #### Sign in
 ```sh
@@ -64,5 +69,6 @@ codex mcp login t3
 ```sh
 t3 pair --scope orchestration:read
 ```
+<!-- {: data-highlight="--scope orchestration:read"} -->
 
 **Grants scoped permissions.** Repeat `--scope` for more scopes, or set read versus full access on the sign-in page. See [Approve access](https://t3.codes/docs/outside-agents#approve-access-and-permissions).

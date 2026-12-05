@@ -15,16 +15,16 @@ fragments:
   - "t3 pair"
   - "t3 app"
   - "t3 status"
-  - "t3 update"
+  - "t3 thread start"
   - "t3 thread"
   - "--worktree"
   - "--wait"
   - "New worktree"
-  - "Cmd+K"
+  - "Cmd/Ctrl+K"
   - "mod+shift+a"
   - "Full access"
   - "codex login"
-  - "GH_TOKEN"
+  - "gh auth login"
   - "t3 doctor"
 keywords:
   - T3 Code
@@ -54,7 +54,7 @@ links:
 
 - The server runs where your code and provider CLIs live, not in the client.
 - Desktop, web, and phone are remote controls; the server does the work.
-- Keep the host awake — agents stop when it sleeps or shuts down.
+- Keep the host awake — agents pause when it sleeps or shuts down.
 
 See: [How T3 Code works](https://t3.codes/docs)
 
@@ -93,13 +93,7 @@ codex login
 ```
 <!-- {: data-highlight="codex login"} -->
 
-#### GitHub
-```bash
-gh auth login
-```
-<!-- {: data-highlight="gh auth login"} -->
-
-Enable the CLI in **Settings → Providers**; set **Binary path** when a version manager hides it. Git push and PRs need separate Git credentials; `gh` 2.81.0+ works for GitHub.
+Enable the CLI in **Settings → Providers**; set **Binary path** when a version manager hides it.
 
 See: [Providers](https://t3.codes/docs/install#providers)
 
@@ -130,21 +124,14 @@ t3 app ../my-project
 
 See: [CLI](https://t3.codes/docs/cli)
 
-### Check and update
+### Check status
 
-#### Status
 ```bash
 t3 status
 ```
 <!-- {: data-highlight="t3 status"} -->
 
-#### Update
-```bash
-t3 update
-```
-<!-- {: data-highlight="t3 update"} -->
-
-`t3 status` shows how other devices reach the host. Use `t3 pair` for a one-time pairing link and `t3 doctor` to reclaim database space.
+`t3 status` shows how other devices reach the host. Use `t3 pair` for a one-time pairing link and `t3 doctor` to reclaim database space. Updates are covered in the [updating docs](https://t3.codes/docs/updating).
 
 See: [CLI](https://t3.codes/docs/cli)
 
@@ -154,19 +141,14 @@ See: [CLI](https://t3.codes/docs/cli)
 
 ### Start a thread
 
-#### Start
 ```bash
 id=$(t3 thread start . "Find why the tests are slow")
 ```
 <!-- {: data-highlight="t3 thread start"} -->
 
-#### Inspect
-```bash
-t3 thread show "$id"
-t3 thread list
-```
-
 **New thread** creates a task thread; `Shift`-click picks the current project. `mod+alt+n` starts a scratch thread; `Cmd/Ctrl+Enter` submits and opens another draft.
+
+Inspect and follow up from the host; see Script threads below.
 
 See: [Working with threads](https://t3.codes/docs/thread-sidebar)
 
@@ -211,7 +193,7 @@ See: [Host scripts](https://t3.codes/docs/outside-agents#host-scripts-t3-thread)
 | **Snooze** | Hide until wake time; keeps working |
 | **Archive** | Leave sidebar and search; refuse messages |
 
-Pin or drag threads between sections; `mod+z` undoes settle, snooze, and archive for five seconds.
+Pin or drag threads between sections; `Cmd/Ctrl+K` jumps to any thread across environments. `mod+z` undoes settle, snooze, and archive for five seconds.
 
 See: [Working with threads](https://t3.codes/docs/thread-sidebar#settle-snooze-and-archive)
 
@@ -263,22 +245,32 @@ See: [Diffs](https://t3.codes/docs/diffs)
 
 ### Commit and push
 
-```bash
-git status
+```text
+Git actions → Commit
+Git actions → Push
 ```
+<!-- {: data-highlight="Commit; Push"} -->
 
-Commit and push from the thread's Git actions; set the commit style in **Settings → Source control & issues → Commits & pull requests**.
+Set the commit style in **Settings → Source control & issues → Commits & pull requests**.
 
 See: [Source control](https://t3.codes/docs/source-control#create-review-and-merge-pull-requests)
 
 ### Open a pull request
 
+#### Create
 ```bash
 gh pr create
 ```
 <!-- {: data-highlight="gh pr create"} -->
 
-Git actions can commit, push, and open a PR with an AI-written title and body. PRs created with `gh pr create` link to the thread automatically.
+#### GitHub CLI
+
+```bash
+gh auth login
+```
+<!-- {: data-highlight="gh auth login"} -->
+
+Git actions can commit, push, and open a PR with an AI-written title and body. PRs from `gh pr create` link to the thread; `gh auth login` provides GitHub credentials.
 
 See: [Source control](https://t3.codes/docs/source-control#create-review-and-merge-pull-requests)
 
@@ -310,7 +302,7 @@ t3 pair
 ```
 <!-- {: data-highlight="t3 pair"} -->
 
-T3 Connect avoids port-forwarding; `t3 pair` prints a one-time link or QR code. Sign in on the phone with the same account and pick the environment.
+T3 Connect avoids port-forwarding: run `t3 up`, sign in with the same account, and pick the environment. For LAN or Tailscale, enable network access and use `t3 pair` for a one-time link or QR code.
 
 See: [Remote access](https://t3.codes/docs/remote-access)
 
@@ -367,7 +359,7 @@ codex mcp add t3 --url https://<address>/mcp
 ```
 <!-- {: data-highlight="codex mcp add"} -->
 
-Copy the MCP URL from **Settings → Sharing & access**, then run `claude mcp login t3` or `codex mcp login t3`. Sign-ins last 30 days.
+Model Context Protocol (MCP) lets an outside agent launch and message T3 Code threads. Copy the URL from **Settings → Sharing & access**, then run `claude mcp login t3` or `codex mcp login t3`. Sign-ins last 30 days.
 
 See: [Outside agents](https://t3.codes/docs/outside-agents)
 

@@ -8,6 +8,8 @@ parent: /t3-code
 description: "Install the `t3` CLI with `curl -fsSL https://t3.codes/install.sh | sh`, or try `npx t3@latest` once without installing."
 created_at: 2026-12-06
 updated: 2026-12-06
+last_verified_with: "T3 Code CLI 0.1.13."
+last_verified_at: 2026-12-06
 keywords: [T3 Code install, t3 CLI, npx t3]
 links:
   - title: Install T3 Code
@@ -44,7 +46,7 @@ npx t3@latest
 irm https://t3.codes/install.ps1 | iex
 ```
 
-**Uses PowerShell.** The script installs the same `t3` launcher and background service. See [Install T3 Code](https://t3.codes/docs/install#command-line).
+**Uses PowerShell.** The script installs the `t3` CLI. Run `t3 up` or `t3 service install` for the background service. See [Install T3 Code](https://t3.codes/docs/install#command-line).
 
 ### Install the desktop app
 <!-- {: .-snippet} -->
@@ -61,17 +63,13 @@ winget install T3Tools.T3Code
 
 **Adds a desktop client.** The app bundles `t3` and sets it up on first launch. See [Install T3 Code](https://t3.codes/docs/install#desktop-app).
 
-### Update and check
+### Try a nightly build
 <!-- {: .-snippet} -->
 
-#### Update
 ```sh
-t3 update
+T3CODE_CHANNEL=nightly \
+  curl -fsSL https://t3.codes/install.sh | sh
 ```
+<!-- {: data-highlight="T3CODE_CHANNEL=nightly"} -->
 
-#### Version
-```sh
-t3 --version
-```
-
-**Updates the CLI and service.** Pin a version with `T3CODE_VERSION` or use `T3CODE_CHANNEL=nightly` when installing. See [Updating T3 Code](https://t3.codes/docs/updating).
+**Pins a release channel.** Set `T3CODE_VERSION=<ver>` to pin one version. See [Install T3 Code](https://t3.codes/docs/install#command-line).

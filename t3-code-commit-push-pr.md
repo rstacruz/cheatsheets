@@ -8,6 +8,8 @@ parent: /t3-code
 description: "Use a thread's Git actions to review the diff, commit, push, and open a PR; `gh pr create` links the PR back to the thread automatically."
 created_at: 2026-12-06
 updated: 2026-12-06
+last_verified_with: "T3 Code CLI 0.1.13."
+last_verified_at: 2026-12-06
 keywords: [T3 Code pull request, git actions, commit push]
 links:
   - title: Source control
@@ -23,18 +25,26 @@ links:
 <!-- {: .-snippet} -->
 
 ```text
-Turn changes → Uncommitted → Changes
+Right panel → Diff
+Turn changes
+Uncommitted
+Changes
+Commits
 ```
+<!-- {: data-highlight="Turn changes"} -->
 
-**Opens the right-panel diff.** The source picker selects a single turn, the working tree, or the full branch comparison. See [Review turn changes](https://t3.codes/docs/source-control#review-turn-changes).
+**Opens the right-panel diff.** Select a source to see a single turn, the working tree, the branch comparison, or local commits. See [Review turn changes](https://t3.codes/docs/source-control#review-turn-changes).
 
 ### Commit and push
 <!-- {: .-snippet} -->
 
-```sh
-git status
+```text
+Git actions → Commit
+Git actions → Push
 ```
-**Uses the thread's Git actions.** Commit and push there to keep the change tied to the thread; set commit style in **Settings → Source control & issues**. See [Create, review, and merge pull requests](https://t3.codes/docs/source-control#create-review-and-merge-pull-requests).
+<!-- {: data-highlight="Commit; Push"} -->
+
+**Uses the thread's Git actions.** Set the commit style in **Settings → Source control & issues**. See [Create, review, and merge pull requests](https://t3.codes/docs/source-control#create-review-and-merge-pull-requests).
 
 ### Open the pull request
 <!-- {: .-snippet} -->
@@ -42,6 +52,7 @@ git status
 ```sh
 gh pr create
 ```
+<!-- {: data-highlight="gh pr create"} -->
 
 **Links the PR automatically.** Git actions can also commit, push, and open a PR with an AI-written title and body. See [Source control](https://t3.codes/docs/source-control#create-review-and-merge-pull-requests).
 
@@ -49,8 +60,9 @@ gh pr create
 <!-- {: .-snippet} -->
 
 ```text
-Failures → Required checks
-New comments → Merge queue drops
+Failed checks
+New comments and reviews
+Merge-queue drops
 ```
 
 **Wakes the agent on events.** Ask a thread to watch a PR or toggle it in **Linked items**; the server polls every two minutes. See [Linked pull requests](https://t3.codes/docs/source-control#linked-pull-requests-and-watching).

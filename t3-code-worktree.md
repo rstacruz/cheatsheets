@@ -5,9 +5,11 @@ subtitle: Worktree threads in T3 Code
 category: Agent IDEs
 layout: snippet
 parent: /t3-code
-description: "Choose New worktree when starting a T3 Code thread, or run `t3 thread start . --worktree main` from the host CLI."
+description: "Choose New worktree when starting a T3 Code thread, or run `t3 thread start . \"Fix login\" --worktree main` from the host CLI."
 created_at: 2026-12-06
 updated: 2026-12-06
+last_verified_with: "T3 Code CLI 0.1.13."
+last_verified_at: 2026-12-06
 keywords: [T3 Code worktree, thread branch, parallel agents]
 links:
   - title: Working with threads
@@ -25,6 +27,7 @@ links:
 ```sh
 t3 thread start . "Fix login" --worktree main
 ```
+<!-- {: data-highlight="--worktree"} -->
 
 **Creates an isolated branch.** `--worktree` takes the base branch and gives the thread its own directory. See [Host scripts](https://t3.codes/docs/outside-agents#host-scripts-t3-thread).
 
@@ -52,10 +55,8 @@ New thread in this worktree
 ### Clean up on settle
 <!-- {: .-snippet} -->
 
-```text
-Settings → Threads → project action
-Run in the thread's worktree
-when the thread settles → cargo clean
+```sh
+cargo clean
 ```
 
-**Reclaims disk space.** The same setting is `"runOnSettle": true` in `t3.json`. See [Settlement rules](https://t3.codes/docs/thread-sidebar#settlement-rules-and-hooks).
+**Runs on settle.** Enable *Run in the thread's worktree when the thread settles* on a project action at Settings → Projects → `<project>` → Actions, or set `"runOnSettle": true` in `t3.json`. See [Settlement rules](https://t3.codes/docs/thread-sidebar#settlement-rules-and-hooks).

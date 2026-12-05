@@ -107,7 +107,7 @@ pyright --warnings
 ```
 <!-- {: data-highlight="pyright"} -->
 
-Both tools exit non-zero when they find errors.
+Both commands fail when they find errors.
 
 See: [mypy command line](https://mypy.readthedocs.io/en/stable/command_line.html)
 
@@ -134,6 +134,8 @@ print(first(nums), list(walk(scores)), names, pair, rest)
 ```
 <!-- {: data-highlight="list[int]; dict[str, int]; tuple[int, ...]"} -->
 
+These types accept any matching container, not just `list` or `dict`.
+
 See: [Generic aliases](https://peps.python.org/pep-0585/)
 
 ### TypedDict
@@ -152,7 +154,7 @@ print(u["name"], v.get("email"))
 ```
 <!-- {: data-highlight="User(TypedDict); NotRequired["} -->
 
-Use a dataclass when instances need methods or identity.
+Use a dataclass when entries need methods or must be distinct objects.
 
 See: [TypedDict](https://docs.python.org/3/library/typing.html#typing.TypedDict)
 
@@ -173,6 +175,8 @@ print(point, label, rest, Pair(1, "x").right)
 ```
 <!-- {: data-highlight="(NamedTuple)"} -->
 
+A `NamedTuple` gives each position a name; a plain tuple does not.
+
 See: [NamedTuple](https://docs.python.org/3/library/typing.html#typing.NamedTuple)
 
 ### Data classes
@@ -191,6 +195,8 @@ c = Config("demo")
 print(c.name, c.tags, Config.kind)
 ```
 <!-- {: data-highlight="@dataclass; default_factory; ClassVar["} -->
+
+`ClassVar` is shared by every instance; `field` gives each one a fresh list.
 
 See: [dataclasses](https://docs.python.org/3/library/dataclasses.html)
 
@@ -338,7 +344,7 @@ print(parse("a"), parse("{}", json=True))
 ```
 <!-- {: data-highlight="@overload"} -->
 
-Stubs describe the calls; the implementation handles them all.
+Each `@overload` line describes one allowed call; the final function handles them all.
 
 See: [overload](https://docs.python.org/3/library/typing.html#typing.overload)
 
@@ -362,6 +368,8 @@ print(ROOT, open_it("x"), go("up"), mode)
 ```
 <!-- {: data-highlight='Literal["r", "w"]; Final['} -->
 
+`Literal` limits values to the listed strings; `Final` prevents reassignment.
+
 See: [Literal](https://docs.python.org/3/library/typing.html#typing.Literal)
 
 ### Annotated metadata
@@ -382,7 +390,7 @@ print(birthday(36), label("ada"), where)
 ```
 <!-- {: data-highlight="Annotated[int"} -->
 
-Frameworks read the metadata; checkers ignore it by default.
+Tools like FastAPI read the metadata; mypy and pyright ignore it.
 
 See: [Annotated](https://docs.python.org/3/library/typing.html#typing.Annotated)
 
@@ -409,7 +417,7 @@ print(Builder().add("x").parts)
 ```
 <!-- {: data-highlight="-> Self"} -->
 
-`Self` keeps the subclass type in chained calls.
+`Self` means "this exact class", including subclasses, so chains stay typed.
 
 See: [Self](https://docs.python.org/3/library/typing.html#typing.Self)
 
@@ -429,6 +437,8 @@ def join(xs: list[object]) -> str:
 print(join(["a", "b"]))
 ```
 <!-- {: data-highlight="TypeGuard[list[str]]"} -->
+
+A type guard is a function whose `True` result narrows the checked value.
 
 See: [TypeGuard](https://docs.python.org/3/library/typing.html#typing.TypeGuard)
 
@@ -482,6 +492,8 @@ print(get_args(int | None))
 ```
 <!-- {: data-highlight="get_type_hints(; get_origin(; get_args("} -->
 
+These helpers read hints at runtime: `get_origin` strips the outer type, `get_args` lists its parts.
+
 See: [get_type_hints](https://docs.python.org/3/library/typing.html#typing.get_type_hints)
 
 ### isinstance limits
@@ -528,7 +540,7 @@ print(text.upper(), num + 1, bad)
 ```
 <!-- {: data-highlight='cast(; type: ignore'} -->
 
-`cast` changes the checker's view only; neither tool checks the claim.
+mypy and pyright trust `cast` without checking that it is true.
 
 See: [cast](https://docs.python.org/3/library/typing.html#typing.cast)
 
@@ -549,7 +561,7 @@ disallow_untyped_defs = false
 ```
 <!-- {: data-highlight="strict = true"} -->
 
-Overrides relax individual checks for matching modules.
+This override turns one strict check off for test files.
 
 See: [mypy config file](https://mypy.readthedocs.io/en/stable/config_file.html)
 
@@ -586,6 +598,6 @@ print(consume([1, 2]))
 ```
 <!-- {: data-highlight="if TYPE_CHECKING:"} -->
 
-The guarded import runs only in the checker, so cycles stay out of runtime.
+`TYPE_CHECKING` is false at runtime, so the import is skipped there and cycles stay out of execution.
 
 See: [TYPE_CHECKING](https://docs.python.org/3/library/typing.html#typing.TYPE_CHECKING)

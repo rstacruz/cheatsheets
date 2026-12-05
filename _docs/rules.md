@@ -797,7 +797,7 @@ quoted = "# not a comment"
 
 ### prose/define-terms
 
-When a card teaches a concept a newcomer cannot infer from the code, add one plain-language sentence before the `See:` line. Say what the idea lets you do, not just what it is called. Keep the upstream term in the heading and code; explain it in the prose.
+When a card teaches a concept a newcomer cannot infer from the code, add one plain-language sentence before the `See:` line. Say what the idea lets you do, not just what it is called. Keep the upstream term in the heading and code; explain it in the prose. If the H3 itself names the concept, the sentence belongs in this card, not only in a snippet or the `See:` link.
 
 ````md
 // Good:
@@ -845,6 +845,8 @@ intro: |
 Use H4s to split an H3 into labelled segments: concept variants, topics, or reference groups. Keep labels short and use 2–4 segments.
 
 Use H4s when a card shows two or more distinct variants or workflows, or two or more code blocks. Leave a single example, a sequence of steps, or alternative syntax for one step (package managers, values of one flag) unlabelled.
+
+H4s label variants of one idea. If the segments teach different ideas, split them into separate H3 cards.
 
 ````markdown
 ### Create

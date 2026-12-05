@@ -182,8 +182,6 @@ pr.select(1.5) // → 'other'
 ```
 <!-- {: data-highlight="select(1.5)"} -->
 
-For English, only 1 is `one`; `1.0` still counts as 1, and other decimals such as 1.5 are `other`.
-
 See: [select()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules/select)
 
 ### Fraction digits

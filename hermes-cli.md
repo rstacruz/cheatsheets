@@ -55,11 +55,19 @@ See: [Installation](https://hermes-agent.nousresearch.com/docs/getting-started/i
 ### Setup
 
 ```bash
-hermes setup --portal   # Portal login, provider, Tool Gateway
-hermes setup            # full reconfiguration wizard
-hermes setup model      # one section at a time
+# set up portal login, provider and Tool Gateway
+hermes setup --portal
 ```
-<!-- {: data-highlight="hermes setup"} -->
+
+```bash
+# run the full reconfiguration wizard
+hermes setup
+```
+
+```bash
+# set up one section at a time
+hermes setup model
+```
 
 Sections are `model`, `tts`, `terminal`, `gateway`, `tools`, and `agent`. Returning users get the wizard with current values as defaults.
 
@@ -68,13 +76,29 @@ See: [`hermes setup`](https://hermes-agent.nousresearch.com/docs/reference/cli-c
 ### First chat and resume
 
 ```bash
-hermes                                     # interactive session
-hermes chat -q "Summarize the latest PRs"  # seeds the first turn
+# start an interactive session
+hermes
+```
+
+```bash
+# seed the first turn
+hermes chat -q "Summarize the latest PRs"
+```
+
+```bash
+# answer once and exit
 hermes chat --oneshot -q "Summarize this repo"
-hermes -c                                  # continue the last session
+```
+
+```bash
+# continue the last session
+hermes -c
+```
+
+```bash
+# resume in another project
 hermes --resume latest --in ./my-project
 ```
-<!-- {: data-highlight="hermes chat; --oneshot; -c; --resume"} -->
 
 On a real TTY, `-q` submits the prompt literally and stays interactive. `--oneshot` answers and exits.
 
@@ -110,11 +134,19 @@ See: [`hermes chat`](https://hermes-agent.nousresearch.com/docs/reference/cli-co
 ### One-shot and scripting
 
 ```bash
-hermes -z "What's the capital of France?"  # → Paris.
+# print only the final answer
+hermes -z "What's the capital of France?"
+```
+
+```bash
+# read the prompt from a file
 answer=$(hermes -z "summarize this" < notes.txt)
+```
+
+```bash
+# include usage in the output
 hermes -z "review this diff" --usage-file usage.json
 ```
-<!-- {: data-highlight="-z"} -->
 
 #### Options
 
@@ -134,11 +166,19 @@ See: [Scripted one-shot](https://hermes-agent.nousresearch.com/docs/reference/cl
 ### Models
 
 ```bash
-hermes model   # provider wizard: keys, OAuth, endpoints
-/model         # switch configured providers and models
+# add providers and keys
+hermes model
+```
+
+```bash
+# switch configured providers and models
+/model
+```
+
+```bash
+# override the model for one run
 hermes chat --model anthropic/claude-sonnet-4.6
 ```
-<!-- {: data-highlight="hermes model; /model; --model"} -->
 
 `hermes model` adds providers; `/model` can only switch the ones already set up. Override per run with `--model` or `--provider`.
 
@@ -147,13 +187,29 @@ See: [`hermes model`](https://hermes-agent.nousresearch.com/docs/reference/cli-c
 ### Credentials
 
 ```bash
-hermes auth                             # interactive wizard
-hermes auth add openrouter --api-key sk-or-v1-xxx
-hermes auth add anthropic --type oauth  # browser login
-hermes auth list                        # show credential pools
-hermes auth reset openrouter            # clear cooldowns
+# run the interactive wizard
+hermes auth
 ```
-<!-- {: data-highlight="hermes auth"} -->
+
+```bash
+# add an API key
+hermes auth add openrouter --api-key sk-or-v1-xxx
+```
+
+```bash
+# sign in through the browser
+hermes auth add anthropic --type oauth
+```
+
+```bash
+# show credential pools
+hermes auth list
+```
+
+```bash
+# clear cooldowns
+hermes auth reset openrouter
+```
 
 Subcommands: `add`, `list`, `remove`, `reset`, `priority`, `refresh`, `status`, and `logout`.
 
@@ -407,11 +463,19 @@ See: [Scripted one-shot](https://hermes-agent.nousresearch.com/docs/reference/cl
 ### Parallel agents
 
 ```bash
-hermes -w                     # session in a worktree
-hermes -w -z "Fix issue #123" # one-shot in a worktree
-/worktree new my-experiment   # mid-session worktree
+# session in a worktree
+hermes -w
 ```
-<!-- {: data-highlight="-w; /worktree new"} -->
+
+```bash
+# one-shot in a worktree
+hermes -w -z "Fix issue #123"
+```
+
+```bash
+# mid-session worktree
+/worktree new my-experiment
+```
 
 Exiting an interactive session asks whether to keep or archive a dirty tree. One-shot runs keep it for the stale sweep; `hermes worktree restore` brings an archive back.
 

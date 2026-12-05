@@ -51,12 +51,24 @@ links:
 <!-- {: .-prime} -->
 
 ```bash
-zellij                      # Start a new session
-zellij -s work              # Name it
-zellij -l compact           # Load a layout
-zellij -s work -l compact   # Both
+# start a new session
+zellij
 ```
-<!-- {: data-highlight="-s work; -l compact"} -->
+
+```bash
+# name it
+zellij -s work
+```
+
+```bash
+# load a layout
+zellij -l compact
+```
+
+```bash
+# name it and load a layout
+zellij -s work -l compact
+```
 
 `-s` names the session; `-l` loads a built-in or saved layout.
 
@@ -65,15 +77,39 @@ See: [Documentation](https://zellij.dev/documentation/)
 ### Attach, list, and kill
 
 ```bash
-zellij ls                    # List sessions
-zellij ls -s                 # Names only
-zellij list-sessions -s      # Long form
-zellij a                     # Attach to last session
-zellij a work                # Attach by name
-zellij attach -c work        # Create if missing
-zellij k work                # Kill a session
+# list sessions
+zellij ls
 ```
-<!-- {: data-highlight="zellij ls; zellij a; zellij k"} -->
+
+```bash
+# list names only
+zellij ls -s
+```
+
+```bash
+# long form
+zellij list-sessions -s
+```
+
+```bash
+# attach to the last session
+zellij a
+```
+
+```bash
+# attach by name
+zellij a work
+```
+
+```bash
+# create if missing
+zellij attach -c work
+```
+
+```bash
+# kill a session
+zellij k work
+```
 
 `ls` aliases `list-sessions`; `a` aliases `attach`.
 
@@ -226,8 +262,6 @@ See: [Keybindings](https://zellij.dev/documentation/keybindings)
 
 <!-- {: .-shortcuts} -->
 
-Break a pane into a tab, or cycle the tab's swap layout.
-
 See: [Keybindings](https://zellij.dev/documentation/keybindings)
 
 ## Scrolling and search
@@ -379,11 +413,19 @@ See: [Keybindings](https://zellij.dev/documentation/keybindings)
 ### Session commands
 
 ```bash
-zellij a -c work       # Attach or create
-zellij a -c -b work    # Create detached
-zellij w work          # Watch read-only
+# attach or create
+zellij a -c work
 ```
-<!-- {: data-highlight="-c work; -b work; zellij w"} -->
+
+```bash
+# create detached
+zellij a -c -b work
+```
+
+```bash
+# watch read-only
+zellij w work
+```
 
 See: [Documentation](https://zellij.dev/documentation/)
 

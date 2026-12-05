@@ -312,8 +312,6 @@ pyenv global 3.12.16
 pyenv uninstall 3.12.15
 ```
 
-Install the new patch release, move the version files, then remove the old one.
-
 See: [pyenv latest](https://github.com/pyenv/pyenv/blob/master/COMMANDS.md#pyenv-latest)
 
 ## References

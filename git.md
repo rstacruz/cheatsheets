@@ -74,8 +74,6 @@ git add .
 git add -p
 ```
 
-`-p` stages hunks one at a time.
-
 See: [git add](https://git-scm.com/docs/git-add)
 
 ### Commit

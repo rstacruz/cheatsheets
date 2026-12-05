@@ -275,11 +275,19 @@ codex exec fork <id> --worktree "try another approach"
 ### Code review
 
 ```bash
-codex review --uncommitted   # staged, unstaged, and untracked
-codex review --base main     # changes against a base branch
-codex review --commit <sha>  # a single commit
+# staged, unstaged, and untracked
+codex review --uncommitted
 ```
-<!-- {: data-highlight="codex review"} -->
+
+```bash
+# changes against a base branch
+codex review --base main
+```
+
+```bash
+# a single commit
+codex review --commit <sha>
+```
 
 Pass exactly one target, or give custom instructions as a prompt. `--title` only works with `--commit`. See: [Code review](https://learn.chatgpt.com/docs/code-review)
 

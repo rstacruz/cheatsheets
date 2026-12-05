@@ -49,10 +49,14 @@ links:
 ### Open a database
 
 ```sh
-sqlite3 app.db      # create or open a file
-sqlite3 :memory:    # temporary in-memory database
+# create or open a file
+sqlite3 app.db
 ```
-<!-- {: data-highlight="sqlite3 app.db; sqlite3 :memory:"} -->
+
+```sh
+# temporary in-memory database
+sqlite3 :memory:
+```
 
 `:memory:` disappears when the process exits.
 

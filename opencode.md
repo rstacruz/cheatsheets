@@ -45,10 +45,23 @@ links:
 ### Install
 
 ```bash
-curl -fsSL https://opencode.ai/v2/install | bash  # macOS, Linux
-brew install anomalyco/tap/opencode-v2            # Homebrew
-npm install -g @opencode/cli                      # npm
-bun install -g --trust @opencode/cli              # bun
+# macOS and Linux
+curl -fsSL https://opencode.ai/v2/install | bash
+```
+
+```bash
+# Homebrew
+brew install anomalyco/tap/opencode-v2
+```
+
+```bash
+# npm
+npm install -g @opencode/cli
+```
+
+```bash
+# bun
+bun install -g --trust @opencode/cli
 ```
 
 Windows gets a standalone zip; the package managers cover macOS and Linux.
@@ -58,12 +71,25 @@ See: [Intro](https://opencode.ai/docs/)
 ### Connect a provider
 
 ```bash
-/connect                        # add a provider account
-/models                         # pick a model for this session
-opencode auth login anthropic   # sign in from the CLI
-opencode auth list              # list connected accounts
+# add a provider account
+/connect
 ```
 <!-- {: data-highlight="/connect"} -->
+
+```bash
+# pick a model for this session
+/models
+```
+
+```bash
+# sign in from the CLI
+opencode auth login anthropic
+```
+
+```bash
+# list connected accounts
+opencode auth list
+```
 
 Catalogs come from [models.dev](https://models.dev), so most providers work once you connect an account or export its API key.
 
@@ -72,13 +98,30 @@ See: [Providers](https://opencode.ai/docs/providers)
 ### Sessions
 
 ```bash
-opencode                          # start the full-screen TUI
-opencode ~/code/project           # work in another project
-opencode run "explain this repo"  # one-shot: prints and exits
-opencode mini                     # minimal interactive interface
-opencode run --continue "go on"   # continue the latest session
+# start the full-screen TUI
+opencode
 ```
-<!-- {: data-highlight="opencode mini; --continue"} -->
+
+```bash
+# work in another project
+opencode ~/code/project
+```
+
+```bash
+# one-shot: print and exit
+opencode run "explain this repo"
+```
+
+```bash
+# minimal interactive interface
+opencode mini
+```
+<!-- {: data-highlight="opencode mini"} -->
+
+```bash
+# continue the latest session
+opencode run --continue "go on"
+```
 
 Sessions live in the shared server's database, so every client sees them. Use `opencode session list --format json` to inspect them.
 
@@ -154,11 +197,20 @@ See: [run](https://opencode.ai/docs/cli/commands#run)
 ### Shared server
 
 ```bash
-opencode --standalone                # private server
-opencode --server http://localhost:4096
-opencode service set disabled true   # stop the shared service
+# run a private server
+opencode --standalone
 ```
 <!-- {: data-highlight="--standalone"} -->
+
+```bash
+# point at a server
+opencode --server http://localhost:4096
+```
+
+```bash
+# stop the shared service
+opencode service set disabled true
+```
 
 One background server per user owns sessions and tools. In CI, `opencode run --standalone` gives a run its own server, so a secret reaches it.
 
@@ -453,10 +505,14 @@ See: [run](https://opencode.ai/docs/cli/commands#run)
 ### Undo and snapshots
 
 ```bash
-/undo     # stage a rollback of the last message and its edits
-/redo     # cancel the staged rollback and restore the work
+# stage a rollback of the last message and its edits
+/undo
 ```
-<!-- {: data-highlight="/undo; /redo"} -->
+
+```bash
+# cancel the staged rollback and restore the work
+/redo
+```
 
 `/undo` returns the prompt to the composer; submitting it commits the rollback. Snapshots bring files back too, and turn off with `"snapshots": false`.
 

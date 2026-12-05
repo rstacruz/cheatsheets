@@ -43,12 +43,24 @@ links:
 ### Start Neovim
 
 ```bash
-nvim               # default config
-nvim file.lua      # open a file
-nvim -u init.lua   # test one config
-nvim --clean       # no config/plugins
+# default config
+nvim
 ```
-<!-- {: data-highlight="nvim --clean"} -->
+
+```bash
+# open a file
+nvim file.lua
+```
+
+```bash
+# test one config
+nvim -u init.lua
+```
+
+```bash
+# no config/plugins
+nvim --clean
+```
 
 `--clean` skips user config, plugins, and shada; use `-u` to test a single init file.
 

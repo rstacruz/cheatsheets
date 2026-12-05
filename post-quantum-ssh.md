@@ -215,7 +215,7 @@ cat ~/.ssh/id_mldsa44_ed25519.pub
 ```
 <!-- {: data-highlight="cat"} -->
 
-**At the service.** Paste the public key into each service's SSH settings, then test a login from this client before retiring the old key.
+**On your machine.** `cat` prints the public key to paste into each service's SSH settings; test a login from this client before retiring the old key.
 
 See: the key upgrade guide for the registration steps
 

@@ -43,36 +43,10 @@ links:
     url: https://github.com/orgs/community/discussions/214623
 ---
 
-## Find keys
+## Quick start
+<!-- {: .-three-column} -->
 
-### SSH keys in the agent
-
-```bash
-ssh-add -L | grep -E '^[^ ]*(nistp256|25519)' \
-  | grep -vE '^[^ ]*ml-?dsa'
-```
-<!-- {: data-highlight="nistp256|25519"} -->
-
-Lists P-256 and Ed25519 keys loaded in the agent. The second grep drops ML-DSA hybrids, which also match `25519`.
-
-See: the key upgrade guide for the grep filters
-
-### PGP keys
-
-```bash
-gpg -k --keyid-format long \
-  | grep -E '^(pub|sub) +[^/ ]*(25519|256)' \
-  | grep -viE 'ky[0-9]|dil[0-9]|ml-?kem|ml-?dsa'
-```
-<!-- {: data-highlight="25519|256"} -->
-
-Finds Curve25519 and 256-bit keys; the second grep removes post-quantum keys.
-
-See: the key upgrade guide for the grep filters
-
-## Check support
-
-### Client support
+### Check ML-DSA support
 
 ```bash
 ssh -Q key | grep -i mldsa
@@ -83,18 +57,30 @@ OpenSSH 10.6 prints `ssh-mldsa44-ed25519` and its `-cert` variant. No output mea
 
 See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
 
-### Remote services
+### Generate a hybrid key
 
-| Target | ML-DSA SSH keys |
-| --- | --- |
-| GitHub | Not accepted for auth or signing yet |
-| `OpenSSH 10.6+` | Enabled by default |
+```bash
+ssh-keygen -t mldsa44-ed25519 \
+  -C 'me@laptop'
+```
+<!-- {: data-highlight="-t mldsa44-ed25519"} -->
 
-<!-- {: .-headers} -->
+OpenSSH 10.6 enables `ssh-mldsa44-ed25519` by default. Regenerate keys made with the older `@openssh.com` experimental variant.
 
-GitHub tracks `ssh-mldsa44-ed25519` but has not shipped it. Use a stopgap key there.
+See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
 
-See: the GitHub ML-DSA SSH discussion for current status
+### Find keys to replace
+
+```bash
+ssh-add -L \
+  | grep -E '^[^ ]*(nistp256|25519)' \
+  | grep -vE '^[^ ]*ml-?dsa'
+```
+<!-- {: data-highlight="nistp256|25519"} -->
+
+Lists P-256 and Ed25519 keys loaded in the agent. The second grep drops ML-DSA hybrids, which also match `25519`.
+
+See: the key upgrade guide for the grep filters
 
 ## Algorithm guide
 
@@ -130,20 +116,20 @@ The upgrade guide targets 256-bit curves; DSA no longer works in OpenSSH 10.0.
 
 See: the key upgrade guide for the replacement advice
 
-## Generate keys
-<!-- {: .-three-column} -->
+### Service support
 
-### ML-DSA hybrid
+| Target | ML-DSA SSH keys |
+| --- | --- |
+| GitHub | Not accepted for auth or signing yet |
+| `OpenSSH 10.6+` | Enabled by default |
 
-```bash
-ssh-keygen -t mldsa44-ed25519 \
-  -C 'me@laptop'
-```
-<!-- {: data-highlight="-t mldsa44-ed25519"} -->
+<!-- {: .-headers} -->
 
-OpenSSH 10.6 enables `ssh-mldsa44-ed25519` by default. Regenerate keys made with the older `@openssh.com` experimental variant.
+GitHub tracks `ssh-mldsa44-ed25519` but has not shipped it. Use a stopgap key there.
 
-See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
+See: the GitHub ML-DSA SSH discussion for current status
+
+## Stopgaps
 
 ### P-384 stopgap
 
@@ -168,6 +154,32 @@ ssh-keygen -t rsa -b 4096 \
 RSA-4096 works with services and password managers that reject newer key types. It is not post-quantum.
 
 See: the key upgrade guide for the stopgap advice
+
+## PGP keys
+
+### Find weak keys
+
+```bash
+gpg -k --keyid-format long \
+  | grep -E '^(pub|sub) +[^/ ]*(25519|256)' \
+  | grep -viE 'ky[0-9]|dil[0-9]|ml-?kem|ml-?dsa'
+```
+<!-- {: data-highlight="25519|256"} -->
+
+Finds Curve25519 and 256-bit keys; the second grep removes post-quantum keys.
+
+See: the key upgrade guide for the grep filters
+
+### List all keys
+
+```bash
+gpg -k --keyid-format long
+```
+<!-- {: data-highlight="gpg -k"} -->
+
+Prints every public key and subkey with its algorithm and long key ID.
+
+See: [GnuPG manual](https://www.gnupg.org/documentation/manuals/gnupg/)
 
 ## Rotate keys
 <!-- {: .-three-column} -->

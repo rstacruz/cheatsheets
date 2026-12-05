@@ -67,9 +67,9 @@ winget install T3Tools.T3Code
 <!-- {: .-snippet} -->
 
 ```sh
-T3CODE_CHANNEL=nightly \
-  curl -fsSL https://t3.codes/install.sh | sh
+curl -fsSL https://t3.codes/install.sh \
+  | T3CODE_CHANNEL=nightly sh
 ```
 <!-- {: data-highlight="T3CODE_CHANNEL=nightly"} -->
 
-**Pins a release channel.** Set `T3CODE_VERSION=<ver>` to pin one version. See [Install T3 Code](https://t3.codes/docs/install#command-line).
+**Installs the nightly channel.** Set `T3CODE_VERSION=<ver>` to pin one version. See [Install T3 Code](https://t3.codes/docs/install#command-line).

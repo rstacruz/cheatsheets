@@ -45,7 +45,7 @@ Enable the signed-in CLI
 New thread → model picker → choose provider
 ```
 
-**Runs on the host machine.** Provider sign-in and installation always happen where the agents run. See [User guide](https://t3.codes/docs).
+**Turns the signed-in CLI on.** The provider then appears in the model picker for new threads. See [User guide](https://t3.codes/docs).
 
 ### Fix a missing CLI
 <!-- {: .-snippet} -->
@@ -66,4 +66,4 @@ T3CODE_CODEX_PROBE_TIMEOUT_MS=60000 t3 serve
 ```
 <!-- {: data-highlight="T3CODE_CODEX_PROBE_TIMEOUT_MS"} -->
 
-**Extends the probe.** Set the matching variable for another provider and restart the server. See [Provider check timeouts](https://t3.codes/docs/install#provider-check-timeouts).
+**Raises the provider check timeout.** Set the matching variable for another provider and restart the server. See [Provider check timeouts](https://t3.codes/docs/install#provider-check-timeouts).

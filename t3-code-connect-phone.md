@@ -39,7 +39,7 @@ t3 pair
 ```
 <!-- {: data-highlight="t3 pair"} -->
 
-**Pairs the phone.** Install the iOS or Android app, then scan the QR code or open the pairing link. See [Remote access](https://t3.codes/docs/remote-access).
+**Creates a pairing link.** Install the iOS or Android app, then scan the QR code or open the link. See [Remote access](https://t3.codes/docs/remote-access).
 
 ### Pair over a LAN
 <!-- {: .-snippet} -->

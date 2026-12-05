@@ -142,7 +142,7 @@ See: [CLI](https://t3.codes/docs/cli)
 ### Start a thread
 
 ```bash
-id=$(t3 thread start . "Find why the tests are slow")
+t3 thread start . "Find why the tests are slow"
 ```
 <!-- {: data-highlight="t3 thread start"} -->
 
@@ -313,6 +313,12 @@ See: [Remote access](https://t3.codes/docs/remote-access)
 t3 serve --lan
 ```
 <!-- {: data-highlight="--lan"} -->
+
+#### Pair over LAN
+
+```bash
+t3 pair
+```
 
 #### Tailscale
 ```bash

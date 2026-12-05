@@ -31,7 +31,7 @@ keywords:
   - p384 ssh key
   - ssh key upgrade
 intro: |
-  SSH and PGP keys using 256-bit curves are worth replacing. Check support first, then move to ML-DSA or use P-384 and RSA-4096 as stopgaps.
+  Every command runs on the client, not the server. Replace 256-bit SSH/PGP keys with ML-DSA, or use P-384 and RSA-4096 as stopgaps.
 links:
   - title: Key upgrade guide
     url: https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys
@@ -53,7 +53,7 @@ ssh -Q key | grep -i mldsa
 ```
 <!-- {: data-highlight="-Q key"} -->
 
-OpenSSH 10.6 prints `ssh-mldsa44-ed25519` and its `-cert` variant. No output means the client cannot generate the key.
+**On the client.** `ssh -Q key` describes this OpenSSH install, not the server. OpenSSH 10.6 prints `ssh-mldsa44-ed25519` and its `-cert` variant; no output means no support.
 
 See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
 
@@ -65,7 +65,7 @@ ssh-keygen -t mldsa44-ed25519 \
 ```
 <!-- {: data-highlight="-t mldsa44-ed25519"} -->
 
-OpenSSH 10.6 enables `ssh-mldsa44-ed25519` by default. Regenerate keys made with the older `@openssh.com` experimental variant.
+**On your machine.** `ssh-keygen` writes the key pair locally; OpenSSH 10.6 enables this type by default. Regenerate keys made with the older `@openssh.com` experimental variant.
 
 See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
 
@@ -78,9 +78,22 @@ ssh-add -L \
 ```
 <!-- {: data-highlight="nistp256|25519"} -->
 
-Lists P-256 and Ed25519 keys loaded in the agent. The second grep drops ML-DSA hybrids, which also match `25519`.
+**In your local agent.** `ssh-add -L` reads this machine's agent, not a server. It lists P-256 and Ed25519 keys; ML-DSA hybrids also match `25519`, so the second grep drops them.
 
 See: the key upgrade guide for the grep filters
+
+### Client or service
+
+| Runs on | What it means |
+| --- | --- |
+| **Client** | Your local terminal: `ssh -Q key`, `ssh-keygen`, `ssh-add`, `gpg -k` |
+| **Service** | The remote host or GitHub accepts your registered public key |
+
+<!-- {: .-headers} -->
+
+A key works only when the local client can use it and the remote service accepts it.
+
+See: client and service support cards below
 
 ## Algorithm guide
 
@@ -94,7 +107,7 @@ See: the key upgrade guide for the grep filters
 
 <!-- {: .-headers} -->
 
-`ssh -Q key` lists supported types; use `ssh -Q key-plain` for types `ssh-keygen` can generate.
+Both `ssh -Q key` and `ssh -Q key-plain` run on the client; the latter lists types `ssh-keygen` can generate.
 
 See: [OpenSSH 10.6 release notes](https://www.openssh.org/txt/release-10.6)
 
@@ -125,7 +138,7 @@ See: the key upgrade guide for the replacement advice
 
 <!-- {: .-headers} -->
 
-GitHub tracks `ssh-mldsa44-ed25519` but has not shipped it. Use a stopgap key there.
+Your client may support a key that a service refuses: GitHub tracks `ssh-mldsa44-ed25519` but has not shipped it. Use a stopgap there.
 
 See: the GitHub ML-DSA SSH discussion for current status
 
@@ -139,7 +152,7 @@ ssh-keygen -t ecdsa -b 384 \
 ```
 <!-- {: data-highlight="-b 384"} -->
 
-Use P-384 where ML-DSA is unavailable. Hardware `ecdsa-sk` keys are P-256 only; use a software key here.
+Run `ssh-keygen` locally. Use P-384 where ML-DSA is unavailable; hardware `ecdsa-sk` keys are P-256 only, so use a software key here.
 
 See: the key upgrade guide for the stopgap advice
 
@@ -151,7 +164,7 @@ ssh-keygen -t rsa -b 4096 \
 ```
 <!-- {: data-highlight="-b 4096"} -->
 
-RSA-4096 works with services and password managers that reject newer key types. It is not post-quantum.
+Run `ssh-keygen` locally. RSA-4096 works with services and password managers that reject newer key types; it is not post-quantum.
 
 See: the key upgrade guide for the stopgap advice
 
@@ -166,7 +179,7 @@ gpg -k --keyid-format long \
 ```
 <!-- {: data-highlight="25519|256"} -->
 
-Finds Curve25519 and 256-bit keys; the second grep removes post-quantum keys.
+**On your machine.** `gpg -k` reads this computer's public keyring. It finds Curve25519 and 256-bit keys; the second grep removes post-quantum keys.
 
 See: the key upgrade guide for the grep filters
 
@@ -177,7 +190,7 @@ gpg -k --keyid-format long
 ```
 <!-- {: data-highlight="gpg -k"} -->
 
-Prints every public key and subkey with its algorithm and long key ID.
+**On your machine.** `gpg -k` prints the public keyring: every primary key and subkey with its algorithm and long key ID.
 
 See: [GnuPG manual](https://www.gnupg.org/documentation/manuals/gnupg/)
 
@@ -191,7 +204,7 @@ ssh-add ~/.ssh/id_mldsa44_ed25519
 ```
 <!-- {: data-highlight="ssh-add"} -->
 
-Agent-loaded keys are offered to servers automatically.
+**On your machine.** Agent-loaded keys are offered to servers automatically.
 
 See: [ssh-add(1)](https://man.openbsd.org/ssh-add.1)
 
@@ -202,7 +215,7 @@ cat ~/.ssh/id_mldsa44_ed25519.pub
 ```
 <!-- {: data-highlight="cat"} -->
 
-Paste the public key into each service, then test a login before retiring the old key.
+**At the service.** Paste the public key into each service's SSH settings, then test a login from this client before retiring the old key.
 
 See: the key upgrade guide for the registration steps
 
@@ -213,6 +226,6 @@ ssh-add -d ~/.ssh/id_ed25519.pub
 ```
 <!-- {: data-highlight="ssh-add -d"} -->
 
-After the new key works, unregister the old one from services, then remove it from the agent.
+**On your machine.** After the new key works, unregister the old one from services, then remove it from the agent.
 
 See: [ssh-add(1)](https://man.openbsd.org/ssh-add.1)

@@ -192,6 +192,21 @@ See: [Headless mode](https://antigravity.google/docs/cli/headless/)
 
 ## Agent Manager
 
+### Parallel agents
+<!-- {: .-full-width} -->
+
+![Three agents run in parallel, one on its own worktree branch and one waiting for approval](/assets/illustrations/antigravity-parallel-agents.svg "Each agent keeps its own conversation and worktree.")
+<!-- {: .-figure } -->
+
+| Command | Use |
+| --- | --- |
+| `/agents` | Open the Agent Manager panel |
+| `/swarm <task>` | Named workers and a verifier |
+| `/teamwork <task>` | Long-horizon agent teams |
+| `Alt+S` | Open the live swarm board |
+
+Subagents run in isolated contexts, optionally in a separate worktree; `Alt+J` jumps to one awaiting approval. See: [Swarm](https://antigravity.google/docs/swarm/)
+
 ### Execution modes
 
 | Mode | Behaviour |
@@ -216,17 +231,6 @@ See: [Modes](https://antigravity.google/docs/cli/modes/)
 
 The picker also imports conversations started in the Antigravity App. See: [Resume](https://antigravity.google/docs/cli/commands/resume/)
 
-### Parallel agents
-
-| Command | Use |
-| --- | --- |
-| `/agents` | Open the Agent Manager panel |
-| `/swarm <task>` | Named workers and a verifier |
-| `/teamwork <task>` | Long-horizon agent teams |
-| `Alt+S` | Open the live swarm board |
-
-Subagents run in isolated contexts, optionally in a separate worktree; `Alt+J` jumps to one awaiting approval. See: [Swarm](https://antigravity.google/docs/swarm/)
-
 ### Projects
 
 | Command | Use |
@@ -240,6 +244,7 @@ In the App, use **New Project** → **Add Folder**. Projects group folders and c
 See: [Projects](https://antigravity.google/docs/projects/)
 
 ## Artifacts
+<!-- {: .-one-column} -->
 
 ### Plan before edits
 
@@ -295,6 +300,10 @@ Artifacts are mostly produced in Planning mode. See: [Artifacts](https://antigra
 ## Browser control
 
 ### Built-in browser
+<!-- {: .-full-width} -->
+
+![A browser subagent pauses at a sign-in prompt while the user takes over the tab](/assets/illustrations/antigravity-browser-control.svg "The agent resumes after the sign-in is handled.")
+<!-- {: .-figure } -->
 
 ```text
 /browser test the signup flow

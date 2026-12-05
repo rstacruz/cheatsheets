@@ -1,0 +1,13 @@
+---
+import CommandBuilder from '~/components/commands/CommandBuilder.astro'
+import { getTool } from '~/lib/commands/registry'
+
+type Props = {
+  name?: string
+}
+
+const { name } = Astro.props
+const tool = name ? getTool(name) : undefined
+---
+
+{tool ? <CommandBuilder tool={tool.id} /> : null}

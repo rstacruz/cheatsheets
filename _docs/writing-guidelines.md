@@ -235,6 +235,7 @@ shows the shape.
 - Table descriptions: keep them short — 8 words max. Prefer parentheticals over separate sentences
 - Sentence case headings, never Title Case
 - Omit explanations if they are obvious. See `prose/omit-redundant`.
+- Explain jargon in one plain sentence when the card teaches the term; see `prose/define-terms`. Skip it when the code already shows the idea.
 - Omit mechanics (stdout and JSON shapes, exit codes, internal tokens) unless the sheet is about them
 - Leave out third-party trivia (eg which desktop owns a key chord); link the upstream docs instead
 - Link install and upgrade instructions rather than restating them

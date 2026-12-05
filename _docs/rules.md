@@ -793,6 +793,20 @@ key = "value" # trailing comment
 quoted = "# not a comment"
 ````
 
+### prose/define-terms
+
+When a card teaches a concept a newcomer cannot infer from the code, add one plain-language sentence before the `See:` line. Say what the idea lets you do, not just what it is called. Keep the upstream term in the heading and code; explain it in the prose.
+
+````md
+// Good:
+`Named` is a checklist: any object with a `name: str` fits, even without inheriting.
+
+// Bad:
+Structural typing needs no base class or inheritance.
+````
+
+Terms like *protocol*, *generic*, *ParamSpec* and *structural typing* need this sentence. Obvious mechanics do not; see `prose/omit-redundant`.
+
 ### prose/no-marketing
 
 A reference sheet describes its own tool. Leave out bundle-size comparisons, competitor tables and "why choose us" claims: they date quickly and read as marketing. Put a library comparison in its own snippet (eg `dayjs-vs-moment`) or link the upstream project's status page.

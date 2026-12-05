@@ -89,8 +89,9 @@ See: [Optional](https://docs.python.org/3/library/typing.html#typing.Optional)
 
 ### Run a checker
 
+#### Mypy
+
 ```bash
-# mypy
 mypy app.py
 mypy --strict src/
 mypy -p package
@@ -98,8 +99,9 @@ python -m mypy app.py
 ```
 <!-- {: data-highlight="mypy"} -->
 
+#### Pyright
+
 ```bash
-# pyright
 pyright app.py
 pyright --warnings
 ```

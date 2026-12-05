@@ -317,6 +317,8 @@ d.isBetween(start, end)
 <!-- {: data-highlight=".isBetween("} -->
 ````
 
+The same rule applies to comments: if a token also appears in code, don't let a `#` or `//` caption take the tint. Use an H4 label for the caption instead. Tokens that appear only in a comment, such as `# type: ignore`, are fine.
+
 ### code/data-highlight-in-block
 
 🤖 Check: `code/data-highlight-in-block`.

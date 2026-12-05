@@ -31,7 +31,7 @@ client.access_token # => "tok2"
 ```
 <!-- {: data-highlight="refresh!"} -->
 
-**Refreshes proactively.** `refresh!` updates `access_token`, `refresh_token`, and `expires_at` in place. See [refresh!](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#refresh!-instance_method).
+**Refreshes proactively.** `refresh!` requires a refresh token and updates `access_token` and `expires_at` in place; `refresh_token` changes only when the provider returns a new one. See [refresh!](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#refresh!-instance_method).
 
 ### Check expiry
 <!-- {: .-snippet} -->

@@ -44,7 +44,7 @@ client = Signet::OAuth2::Client.new(
   token_credential_uri: token_uri,
   client_id: ENV["GOOGLE_CLIENT_ID"],
   client_secret: ENV["GOOGLE_CLIENT_SECRET"],
-  scope: ["email", "profile"],
+  scope: ["openid", "email", "profile"],
   redirect_uri: redirect
 )
 ```

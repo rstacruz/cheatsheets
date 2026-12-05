@@ -32,11 +32,15 @@ rescue Signet::AuthorizationError => e
   e.response.body
 rescue Signet::RemoteServerError
   retry
+rescue Signet::UnexpectedStatusError, \
+       Signet::ParseError
+
+  # report the token response
 end
 ```
 <!-- {: data-highlight="AuthorizationError; RemoteServerError"} -->
 
-**Maps HTTP statuses to classes.** 400/401/403 raises `AuthorizationError`, 5xx raises `RemoteServerError`, and malformed bodies raise `ParseError`. `e.response.body` carries the provider's error description. See [error classes](https://github.com/googleapis/signet/blob/main/lib/signet/errors.rb).
+**Maps HTTP statuses to classes.** 400/401/403 raises `AuthorizationError`, 5xx raises `RemoteServerError`, other statuses raise `UnexpectedStatusError`, and malformed bodies raise `ParseError`. `e.response.body` carries the provider's error description. See [error classes](https://github.com/googleapis/signet/blob/main/lib/signet/errors.rb).
 
 ### Unauthorized resource
 <!-- {: .-snippet} -->

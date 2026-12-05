@@ -49,7 +49,7 @@ client.grant_type = "client_credentials"
 client.fetch_access_token!(scope: "api.read")
 ```
 
-**Assigns the grant after `new`.** `grant_type` is not a constructor option, and scope is only sent when passed explicitly. See [grant types](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#grant_type-instance_method).
+**Assigns the grant after `new`.** `grant_type` is not a constructor option, and scope is only sent with `scope:` or `use_configured_scope: true`. See [grant types](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#grant_type-instance_method).
 
 ### Use configured scope
 <!-- {: .-snippet} -->

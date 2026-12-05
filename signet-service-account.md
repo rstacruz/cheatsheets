@@ -14,7 +14,7 @@ updated: 2026-12-06
 keywords: [Signet service account, JWT bearer grant, Google OAuth Ruby]
 links:
   - title: Service accounts
-    url: https://cloud.google.com/docs/authentication/service-accounts
+    url: https://cloud.google.com/iam/docs/service-account-overview
   - title: Signet cheatsheet
     url: /signet
 ---
@@ -50,9 +50,10 @@ client.fetch_access_token!
 ```
 <!-- {: data-highlight="issuer; signing_key"} -->
 
-**Infers the JWT-bearer grant.** `issuer` and `signing_key` select it automatically; add `sub:` to impersonate a user. See [service accounts](https://cloud.google.com/docs/authentication/service-accounts).
+**Infers the JWT-bearer grant.** `issuer` and `signing_key` select it automatically; add `sub:` to impersonate a user. See [service accounts](https://cloud.google.com/iam/docs/service-account-overview).
 
 ### Inspect the assertion
+
 <!-- {: .-snippet} -->
 
 ```ruby

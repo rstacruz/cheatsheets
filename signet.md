@@ -84,7 +84,7 @@ redirect_to url.to_s
 ```
 <!-- {: data-highlight="authorization_uri"} -->
 
-Returns an `Addressable::URI`. The endpoint must use HTTPS, and `redirect_uri` must be absolute. Extra options become query parameters.
+Returns an `Addressable::URI`. The endpoint must use HTTPS, and `redirect_uri` must be absolute. Signet adds `response_type=code` and `access_type=offline` by default; pass `access_type: "online"` to opt out. Extra options become query parameters.
 
 See: [Authorization URI](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#authorization_uri-instance_method)
 
@@ -118,6 +118,8 @@ See: [Protected resource](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/
 
 ## Token lifetime
 
+<!-- {: .-three-column} -->
+
 ### Check expiry
 
 ```ruby
@@ -134,7 +136,9 @@ See: [Expiry methods](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Clie
 ### Refresh proactively
 
 ```ruby
-client.refresh! if client.expires_within?(60)
+if client.expires_within?(60)
+  client.refresh!
+end
 ```
 <!-- {: data-highlight="refresh!"} -->
 
@@ -160,7 +164,7 @@ client.update_token!(JSON.parse(json))
 
 The JSON contains `client_secret` and every token, so store it as securely as a password.
 
-See: [Token state](https://github.com/googleapis/google-api-ruby-client/blob/main/docs/auth-guide.md)
+See: [to_json](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#to_json-instance_method), [update_token!](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#update_token!-instance_method)
 
 ## Grants and credentials
 
@@ -197,9 +201,9 @@ client.fetch_access_token!
 ```
 <!-- {: data-highlight="issuer; signing_key"} -->
 
-`issuer` and `signing_key` infer the JWT-bearer grant; use `sub:` to impersonate a user. String keys use HS256.
+`issuer` and `signing_key` infer the JWT-bearer grant; use `sub:` to impersonate a user. String keys use HS256. The client signs a short-lived JWT with `signing_key` and exchanges it at `token_credential_uri`.
 
-See: [Service accounts](https://cloud.google.com/docs/authentication/service-accounts)
+See: [Service accounts](https://cloud.google.com/iam/docs/service-account-overview)
 
 ### OAuth 1.0 credentials
 
@@ -228,7 +232,7 @@ response = client.fetch_protected_resource(
   body: "a=1"
 )
 ```
-<!-- {: data-highlight="method: :post; body:"} -->
+<!-- {: data-highlight="method: :post; headers:; body:"} -->
 
 Returns a Faraday response for any status except 401; there are no `client.get` or `client.post` helpers.
 
@@ -273,6 +277,7 @@ end
 | `Signet::RemoteServerError` | 5xx |
 | `Signet::UnexpectedStatusError` | other non-200 |
 | `Signet::ParseError` | malformed body |
+<!-- {: .-headers} -->
 
 An HTTPS authorization endpoint avoids `Signet::UnsafeOperationError`.
 

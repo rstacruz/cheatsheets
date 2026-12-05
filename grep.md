@@ -4,7 +4,8 @@ subtitle: Pattern search utility
 logo: { set: icon-park-outline, name: search }
 category: CLI
 created_at: 2021-09-26
-updated: 2026-11-23
+updated: 2026-12-06
+last_verified_at: 2026-12-06
 last_verified_with: "GNU grep 3.12."
 tier: t3
 intro: |
@@ -25,7 +26,7 @@ grep <options> pattern <file...>
 ```
 <!-- {: data-highlight="grep"} -->
 
-See: [Usage examples](https://www.gnu.org/software/grep/manual/grep.html#Usage)
+[Usage examples](https://www.gnu.org/software/grep/manual/grep.html#Usage)
 
 ### Examples
 
@@ -63,81 +64,85 @@ tail -f server.log | grep -iC 5 error
 ```
 <!-- {: data-highlight="-iC"} -->
 
-Follows the log with five context lines around each match.
-
-See: [Usage examples](https://www.gnu.org/software/grep/manual/grep.html#Usage)
+[Usage examples](https://www.gnu.org/software/grep/manual/grep.html#Usage)
 
 ## Options
 
 ### Matching options
 
-```bash
--e, --regexp=PATTERN
--f, --file=FILE
--i, --ignore-case
--v, --invert-match
--w, --word-regexp
--x, --line-regexp
-```
+| Flag | Description |
+| --- | --- |
+| `-e, --regexp=PATTERN` | Use PATTERN as a search pattern |
+| `-f, --file=FILE` | Read patterns from FILE |
+| `-i, --ignore-case` | Ignore case in patterns and input |
+| `-v, --invert-match` | Select non-matching lines |
+| `-w, --word-regexp` | Match whole words only |
+| `-x, --line-regexp` | Match whole lines only |
 
-See: [Matching Control](https://www.gnu.org/software/grep/manual/grep.html#Matching-Control)
+[Matching Control](https://www.gnu.org/software/grep/manual/grep.html#Matching-Control)
 
 ### Pattern options
 
-```bash
--F, --fixed-strings   # list of fixed strings
--G, --basic-regexp    # basic regular expression (default)
--E, --extended-regexp # extended regular expression
--P, --perl-regexp     # perl compatible regular expression
-```
-<!-- {: data-highlight="-F; -G; -E; -P"} -->
+| Flag | Description |
+| --- | --- |
+| `-F, --fixed-strings` | Treat pattern as a fixed string |
+| `-G, --basic-regexp` | Use BRE (default) |
+| `-E, --extended-regexp` | Use ERE |
+| `-P, --perl-regexp` | Use PCRE |
 
-See: [`grep` Programs](https://www.gnu.org/software/grep/manual/grep.html#grep-Programs)
+[`grep` Programs](https://www.gnu.org/software/grep/manual/grep.html#grep-Programs)
 
 ### Expressions
 
 #### Basic Regular Expressions (BRE)
 
-In BRE, these characters have a special meaning unless they are escaped with a backslash:
-
-`^ $ . * [ ] \`
-
-However, these characters do not have any special meaning unless they are escaped with a backslash:
-
-`? + { } | ( )`
+| Pattern | Meaning |
+| --- | --- |
+| `^` `$` | Anchor only at line edges |
+| `.` | Any single character |
+| `*` | Repeats the previous item |
+| `?` `+` `{` `\|` `(` `)` | Literal until backslashed |
+| `[abc]` | Bracket expression |
 
 #### Extended Regular Expressions (ERE)
 
-ERE gives all of these characters a special meaning unless they are escaped with a backslash:
-
-`^ $ . * + ? [ ] ( ) | { }`
+| Pattern | Meaning |
+| --- | --- |
+| `foo\|oof` | Alternation without escaping |
+| `(foo)` | Group without backslashes |
+| `o{2,3}` | Interval without backslashes |
+| `^` `$` `.` `*` | Same operators as BRE |
 
 #### Perl Compatible Regular Expressions (PCRE)
 
-PCRE has even more options such as additional anchors and character classes, lookahead/lookbehind, conditional expressions, comments, and more. See the [regexp cheatsheet](/regexp).
+| Syntax | Meaning |
+| --- | --- |
+| `\d` `\w` `\s` | Character classes (`\d` is ASCII) |
+| `(?=foo)` `(?!foo)` | Lookahead |
+| `(?<=foo)` `(?<!foo)` | Lookbehind |
+| `(?# comment)` | Inline comment |
 
-See: [Regular Expressions](https://www.gnu.org/software/grep/manual/grep.html#Regular-Expressions)
+[Regular Expressions](https://www.gnu.org/software/grep/manual/grep.html#Regular-Expressions)
 
 ### Output options
 
-```bash
--c, --count           # count matching lines, suppress normal output
-    --color[=WHEN]    # color matches: never, always, or auto
--m, --max-count=NUM   # stop reading after max count is reached
--o, --only-matching   # only print the matched part of a line
--q, --quiet, --silent
--s, --no-messages     # suppress errors on unreadable files
-```
+| Flag | Description |
+| --- | --- |
+| `-c, --count` | Count matching lines per file |
+| `--color[=WHEN]` | Color matches: never, always, or auto |
+| `-m, --max-count=NUM` | Stop after NUM selected lines |
+| `-o, --only-matching` | Print only matched parts |
+| `-q, --quiet, --silent` | Write nothing to standard output |
+| `-s, --no-messages` | Suppress errors on unreadable files |
 
-See: [General Output Control](https://www.gnu.org/software/grep/manual/grep.html#General-Output-Control)
+[General Output Control](https://www.gnu.org/software/grep/manual/grep.html#General-Output-Control)
 
 ### Context options
 
-```bash
--B NUM, --before-context=NUM  # print NUM lines before a match
--A NUM, --after-context=NUM   # print NUM lines after a match
--C NUM, -NUM, --context=NUM   # NUM lines before and after a match
-```
-<!-- {: data-highlight="-B; -A; -C"} -->
+| Flag | Description |
+| --- | --- |
+| `-B NUM, --before-context=NUM` | Print NUM lines before a match |
+| `-A NUM, --after-context=NUM` | Print NUM lines after a match |
+| `-C NUM, -NUM, --context=NUM` | Print NUM lines before and after |
 
-See: [Context Line Control](https://www.gnu.org/software/grep/manual/grep.html#Context-Line-Control)
+[Context Line Control](https://www.gnu.org/software/grep/manual/grep.html#Context-Line-Control)

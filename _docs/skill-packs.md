@@ -60,6 +60,24 @@ Show one invocation form per workflow card. Put alternate harness forms in the `
 superpowers:brainstorming add an RSS feed
 ```
 
+### skill-packs/prompt-card
+
+Start each workflow card with the prompt the user types, then an H4 `What it does`, then the actions the agent takes.
+
+````md
+### Review the branch
+
+```text
+Review the RSS feed branch before merging.
+```
+
+#### What it does
+
+1. Computes the base and head SHAs.
+2. Fills the reviewer brief.
+3. Reports findings by severity.
+````
+
 ### skill-packs/invocation-first
 
 The first block shows what the reader types, with the harness-specific prefix and the artifact it produces. Put the explanation after the block.

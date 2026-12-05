@@ -1106,6 +1106,24 @@ End the paragraph with `See [label](url)`, using an inline Markdown link. `See t
 **Renders in place.** Sharing the caller's context. See [Include](https://jinja.palletsprojects.com/en/stable/templates/#include).
 ```
 
+### skill-packs/prompt-card
+
+Start each workflow card with the prompt the user types, then an H4 `What it does`, then the actions the agent takes.
+
+````md
+### Review the branch
+
+```text
+Review the RSS feed branch before merging.
+```
+
+#### What it does
+
+1. Computes the base and head SHAs.
+2. Fills the reviewer brief.
+3. Reports findings by severity.
+````
+
 ### skill-packs/single-invocation
 
 🤖 Check: `skill-packs/single-invocation`.

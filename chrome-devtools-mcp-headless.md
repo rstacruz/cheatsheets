@@ -39,14 +39,12 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-chrome-devtools start \
-  --headless --isolated
+chrome-devtools start
 ```
-<!-- {: data-highlight="--headless --isolated"} -->
 
-**Enables both flags.** The CLI already uses these defaults. See [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#how-it-works).
+**Enables both by default.** The CLI runs headless with an isolated profile. See [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#how-it-works).
 
-### MCP server defaults
+### MCP config
 <!-- {: .-snippet} -->
 
 ```json
@@ -55,7 +53,7 @@ chrome-devtools start \
            "--headless", "--isolated"]
 }
 ```
-<!-- {: data-highlight="--headless"} -->
+<!-- {: data-highlight="--headless; --isolated"} -->
 
 **Overrides MCP defaults.** The server leaves both flags off unless you set them. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md).
 
@@ -68,7 +66,7 @@ chrome-devtools start \
 ```
 <!-- {: data-highlight="--no-headless"} -->
 
-**Uses a visible window.** `--no-isolated` keeps the default user data directory. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md#isolated).
+**Uses a visible window.** `--no-isolated` keeps the default user data directory. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md).
 
 ### Keep a profile
 <!-- {: .-snippet} -->
@@ -79,4 +77,4 @@ chrome-devtools start \
 ```
 <!-- {: data-highlight="--userDataDir"} -->
 
-**Reuses one profile.** Setting `--userDataDir` disables the CLI's isolated default. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md#userdatadir-user-data-dir).
+**Reuses one profile.** Setting `--userDataDir` disables the CLI's isolated default. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md).

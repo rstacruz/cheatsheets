@@ -43,7 +43,7 @@ claude mcp add chrome-devtools \
 ```
 <!-- {: data-highlight="claude mcp add"} -->
 
-**Adds a user-scoped server.** Use `--scope project` for an `.mcp.json` in the repo. See [Claude Code setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md#claude-code).
+**Adds a user-scoped server.** Use `--scope project` for an `.mcp.json` in the repo. See [Claude Code setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md).
 
 ### Add config manually
 <!-- {: .-snippet} -->
@@ -70,4 +70,4 @@ claude mcp add chrome-devtools \
 claude mcp list
 ```
 
-**Lists configured servers.** Restart Claude Code, then check `/skills` if you also installed the plugin. See [Claude Code setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md#claude-code).
+**Lists configured servers.** Restart Claude Code, then check `/skills` if you also installed the plugin. See [Claude Code setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md).

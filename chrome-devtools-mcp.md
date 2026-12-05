@@ -89,7 +89,7 @@ claude mcp add chrome-devtools --scope user \
 
 Restart Claude Code and check `/skills`. Remove an older manual MCP entry first.
 
-See: [Claude Code setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md#claude-code)
+See: [Claude Code setup](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md)
 
 ### Other clients
 
@@ -112,7 +112,7 @@ npm i chrome-devtools-mcp@latest -g
 chrome-devtools status
 ```
 
-Needs Node.js LTS and current Chrome or Chrome for Testing. `npx` users already have the server and can call `chrome-devtools` through the installed package.
+Needs Node.js LTS and current Chrome or Chrome for Testing. Install globally to get the `chrome-devtools` command; MCP clients can keep using `npx`.
 
 See: [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md)
 
@@ -139,6 +139,8 @@ See: [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main
 
 ### Take a screenshot
 
+#### Viewport
+
 ```bash
 chrome-devtools take_screenshot 1 \
   --filePath shot.png
@@ -157,6 +159,8 @@ Omit `--filePath` to attach the image to the response. Formats are `png`, `jpeg`
 See: [Tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md#take_screenshot)
 
 ### Stop the daemon
+
+#### Stop
 
 ```bash
 chrome-devtools status
@@ -207,7 +211,7 @@ See: [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/
 chrome-devtools start --isolated
 ```
 
-CLI default is `true` unless a profile is set; MCP default is `false`. The temporary profile is deleted on close.
+CLI default is `true` unless a profile or remote connection is set; MCP default is `false`. The temporary profile is deleted on close.
 
 See: [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md)
 
@@ -250,19 +254,15 @@ chrome-devtools performance_start_trace 1 \
 ```
 <!-- {: data-highlight="performance_start_trace"} -->
 
-#### Output
+#### Output excerpt
 
 ```text
 The performance trace has been stopped.
 ## Summary of Performance trace findings:
 URL: https://example.com/
-## insight set id: NAVIGATION_0
-Metrics (lab / observed):
-  - LCP: 336 ms
-  - CLS: 0.00
 ```
 
-Navigate before starting when using `--reload`. `--ignoreCache` measures a cold load.
+The full output also prints the saved path, trace bounds, throttling, and insight sets. Navigate before starting with `--reload`; `--ignoreCache` measures a cold load.
 
 See: [Tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md#performance_start_trace)
 
@@ -331,7 +331,7 @@ See: [Skills](https://github.com/ChromeDevTools/chrome-devtools-mcp#skills)
 npm i chrome-devtools-mcp@latest -g
 SKILLS=$(npm root -g)/chrome-devtools-mcp/skills
 mkdir -p ~/.claude/skills
-cp -R "$SKILLS/chrome-devtools-cli" ~/.claude/skills
+cp -R "$SKILLS/." ~/.claude/skills
 ```
 <!-- {: data-highlight="cp -R"} -->
 
@@ -344,7 +344,7 @@ See: [CLI skill](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main
 ```bash
 npm i chrome-devtools-mcp@latest -g
 SKILLS=$(npm root -g)/chrome-devtools-mcp/skills
-cp -R "$SKILLS/chrome-devtools" ~/.claude/skills
+cp -R "$SKILLS/." ~/.claude/skills
 ```
 
 Skills describe one server version. Copy them again after upgrading; plugin managers use their own update commands.

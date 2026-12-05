@@ -20,7 +20,7 @@ fragments:
   - "--url"
   - "--sessionId"
   - "--idleTimeout"
-  - "--rpc-timeout"
+  - "example.com"
   - "--output-format"
   - "json"
 links:
@@ -30,7 +30,7 @@ links:
     url: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md
 ---
 
-## Chrome-devtools CLI
+## Chrome DevTools CLI
 <!-- {: .-snippets} -->
 
 ### Start the daemon
@@ -79,8 +79,19 @@ chrome-devtools stop
 <!-- {: .-snippet} -->
 
 ```bash
+ID=$(uuidgen)
 chrome-devtools start --sessionId="$ID"
 chrome-devtools stop --sessionId="$ID"
 ```
 
 **Separates browsers by ID.** Pass the same ID to every tool command. See [CLI sessions](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#sessions).
+
+### Auto-stop the daemon
+<!-- {: .-snippet} -->
+
+```bash
+chrome-devtools start --idleTimeout=30m
+```
+<!-- {: data-highlight="--idleTimeout"} -->
+
+**Stops idle daemons.** The browser and daemon exit after 30m without a tool call. See [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#timeouts).

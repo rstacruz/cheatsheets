@@ -35,15 +35,16 @@ links:
 ## Agent skills
 <!-- {: .-snippets} -->
 
-### Install a plugin
+### Install via VS Code
 <!-- {: .-snippet} -->
 
 ```text
+Command Palette:
 Chat: Install Plugin From Source
-ChromeDevTools/chrome-devtools-mcp
+Source: ChromeDevTools/chrome-devtools-mcp
 ```
 
-**Adds the server and skills.** Claude Code and Codex use `/plugin` commands; see the setup guide. See [Skills](https://github.com/ChromeDevTools/chrome-devtools-mcp#skills).
+**Adds the server and skills.** Claude Code and Codex use `/plugin` commands. See [Client configurations](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md).
 
 ### Copy one skill
 <!-- {: .-snippet} -->
@@ -63,16 +64,18 @@ cp -R "$SKILLS/chrome-devtools-cli" \
 <!-- {: .-snippet} -->
 
 ```bash
+SKILLS=$(npm root -g)/chrome-devtools-mcp/skills
 cp -R "$SKILLS/." ~/.claude/skills
 ```
 
-**Installs all seven skills.** They cover a11y, cookies, LCP, memory leaks, and troubleshooting. See [Skills](https://github.com/ChromeDevTools/chrome-devtools-mcp#skills).
+**Installs every bundled skill.** They cover a11y, cookies, LCP, memory leaks, and troubleshooting. See [Skills](https://github.com/ChromeDevTools/chrome-devtools-mcp#skills).
 
 ### Update the skills
 <!-- {: .-snippet} -->
 
 ```bash
 npm i chrome-devtools-mcp@latest -g
+SKILLS=$(npm root -g)/chrome-devtools-mcp/skills
 cp -R "$SKILLS/." ~/.claude/skills
 ```
 <!-- {: data-highlight="npm i chrome-devtools-mcp@latest -g"} -->

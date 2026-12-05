@@ -45,7 +45,7 @@ chrome-devtools navigate_page 1 \
 chrome-devtools performance_start_trace 1 \
   --reload --autoStop
 ```
-<!-- {: data-highlight="start_trace"} -->
+<!-- {: data-highlight="performance_start_trace"} -->
 
 **Records a fresh page load.** Add `--ignoreCache` for a cold load. See [Tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md#performance_start_trace).
 
@@ -56,7 +56,7 @@ chrome-devtools performance_start_trace 1 \
 chrome-devtools performance_analyze_insight 1 \
   NAVIGATION_0 LCPBreakdown
 ```
-<!-- {: data-highlight="analyze_insight"} -->
+<!-- {: data-highlight="performance_analyze_insight"} -->
 
 **Explains one insight.** Use the set ID and insight name printed by the trace. See [LCP breakdown](https://developer.chrome.com/docs/performance/insights/lcp-breakdown).
 
@@ -67,7 +67,7 @@ chrome-devtools performance_analyze_insight 1 \
 chrome-devtools performance_stop_trace 1 \
   --filePath trace.json.gz
 ```
-<!-- {: data-highlight="stop_trace"} -->
+<!-- {: data-highlight="performance_stop_trace"} -->
 
 **Saves trace data.** With `--autoStop` off, this also ends the recording. See [Tool reference](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/tool-reference.md#performance_stop_trace).
 

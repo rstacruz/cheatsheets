@@ -54,7 +54,7 @@ chrome-devtools start --autoConnect
 ```
 <!-- {: data-highlight="--autoConnect"} -->
 
-**Finds a local Chrome.** Requires Chrome 144+ with remote debugging enabled in `chrome://inspect/#remote-debugging`. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md#autoconnect-auto-connect).
+**Finds a local Chrome.** Requires Chrome 144+ with remote debugging enabled in `chrome://inspect/#remote-debugging`. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md).
 
 ### Connect by WebSocket
 <!-- {: .-snippet} -->
@@ -65,4 +65,4 @@ chrome-devtools start --wsEndpoint \
 ```
 <!-- {: data-highlight="--wsEndpoint"} -->
 
-**Uses a WebSocket endpoint.** Add `--wsHeaders` for authenticated endpoints. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md#wsendpoint-ws-endpoint--w).
+**Uses a WebSocket endpoint.** Add `--wsHeaders` for authenticated endpoints. See [Configuration](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/configuration.md).

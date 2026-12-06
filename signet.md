@@ -116,6 +116,29 @@ Adds `Authorization: Bearer` and `Cache-Control: no-store`; a 401 response raise
 
 See: [Protected resource](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#fetch_protected_resource-instance_method)
 
+### The authorization-code flow
+
+```mermaid
+flowchart LR
+  accTitle: Browser consents, app holds tokens
+  accDescr: App redirects browser, exchanges code, calls API.
+  B["`**Browser**<br>user signs in`"]
+  C["`**Signet client**<br>holds tokens`"]
+  A["`**Auth server**<br>issues code`"]
+  T["`**Token endpoint**<br>issues token`"]
+  R["`**Resource API**<br>accepts Bearer`"]
+  C -->|"redirect"| B
+  B -->|"authorize"| A
+  A -->|"code"| C
+  C -->|"exchange"| T
+  T -->|"access token"| C
+  C -->|"Bearer call"| R
+```
+
+The browser handles consent; Signet keeps the tokens and attaches them to API calls.
+
+See: [OAuth 2.0 authorization code flow](https://developers.google.com/identity/protocols/oauth2/web-server)
+
 ## Token lifetime
 
 <!-- {: .-three-column} -->

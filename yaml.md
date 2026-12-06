@@ -11,7 +11,7 @@ links:
   - title: Merge key type
     url: https://yaml.org/type/merge.html
 prism_languages: [yaml]
-tier: t3
+tier: t4
 last_verified_with: "YAML 1.2.2."
 created_at: 2014-02-25
 updated: 2026-11-26

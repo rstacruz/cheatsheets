@@ -5,7 +5,7 @@ logo: { src: /assets/logos/puppet.svg }
 category: Devops
 created_at: 2018-12-17
 updated: 2026-11-22
-tier: t3
+tier: t4
 last_verified_with: "Bolt 5.2.1."
 links:
   - title: Bolt documentation

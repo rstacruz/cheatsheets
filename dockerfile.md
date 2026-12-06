@@ -7,7 +7,7 @@ prism_languages: [docker]
 last_verified_with: "Docker Engine 29.10."
 created_at: 2015-06-21
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   A Dockerfile lists the instructions that build a container image; BuildKit, the default builder since Docker 23, runs them in parallel. This reference covers multi-stage builds, cache mounts, secrets, and the instructions you reach for most.
 links:

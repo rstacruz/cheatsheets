@@ -6,7 +6,7 @@ category: Rails
 last_verified_with: "Rails 8.1.4.1."
 created_at: 2012-11-16
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   Rails form builder fields, select helpers, nested attributes, date selects, and form label translations.
 links:

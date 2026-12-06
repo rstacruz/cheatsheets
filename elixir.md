@@ -7,7 +7,7 @@ tags: [New]
 last_verified_with: "Elixir 1.20."
 created_at: 2016-01-07
 updated: 2026-11-25
-tier: t3
+tier: t4
 weight: -10
 intro: |
   Learn Elixir syntax, pattern matching, collections, modules, and concurrency on the BEAM.

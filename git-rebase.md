@@ -4,7 +4,7 @@ subtitle: Replay and rewrite commits
 logo: { set: icon-park-outline, name: refresh }
 category: Git
 parent: /git
-tier: t2
+tier: t3
 fragments:
   - "git rebase"
   - "git rebase -i"

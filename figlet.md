@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: text }
 last_verified_with: "figlet 2.2.5."
 created_at: 2017-10-08
 updated: 2026-11-25
-tier: t3
+tier: t4
 introduction: |
   [Figlet] renders text as ASCII art. Here's a list of Figlet fonts for Figlet 2.2.5.
   [Figlet]: http://www.figlet.org/

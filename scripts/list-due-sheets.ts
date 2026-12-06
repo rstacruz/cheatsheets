@@ -13,7 +13,7 @@ import { DEFAULT_LABEL, openPrSheetPaths } from './lib/openPrFiles'
 
 const DAY_MS = 86_400_000
 const USAGE =
-  'Usage: sheets:due --tier <t1|t2> [--date YYYY-MM-DD] [--limit N] [--json] [--exclude-label <label>]'
+  'Usage: sheets:due --tier <t1|t2|t3> [--date YYYY-MM-DD] [--limit N] [--json] [--exclude-label <label>]'
 
 function isIsoDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
@@ -23,7 +23,7 @@ function isIsoDate(value: string): boolean {
     parsed.toISOString().slice(0, 10) === value
   )
 }
-export const AGE_DAYS = { t1: 14, t2: 28 } as const
+export const AGE_DAYS = { t1: 14, t2: 28, t3: 56 } as const
 export type Tier = keyof typeof AGE_DAYS
 export type DueSheet = {
   slug: string
@@ -68,8 +68,8 @@ export function parseOptions(args: string[]): Options {
     }
     if (arg === '--tier') {
       const value = args[++index]
-      if (value !== 't1' && value !== 't2') {
-        throw new Error('--tier must be t1 or t2')
+      if (value !== 't1' && value !== 't2' && value !== 't3') {
+        throw new Error('--tier must be t1, t2, or t3')
       }
       tier = value
       continue

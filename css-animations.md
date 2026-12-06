@@ -8,7 +8,7 @@ created_at: 2026-12-02
 updated: 2026-12-02
 last_verified_at: 2026-12-02
 last_verified_with: "CSS Animations Level 1, CSS Transitions Level 1, CSS Transforms Level 2."
-tier: t2
+tier: t3
 fragments:
   - "transition:"
   - "@keyframes"

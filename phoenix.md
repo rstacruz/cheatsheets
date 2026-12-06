@@ -14,7 +14,7 @@ links:
 created_at: 2016-06-02
 updated: 2026-11-22
 last_verified_with: "Phoenix 1.8.17, Phoenix LiveView 1.2.15, Elixir 1.19.7, Erlang/OTP 28."
-tier: t3
+tier: t4
 ---
 
 ## Getting started

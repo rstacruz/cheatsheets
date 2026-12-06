@@ -7,7 +7,7 @@ created_at: 2026-11-21
 updated: 2026-11-21
 last_verified_at: 2026-11-22
 last_verified_with: "pyenv 2.8.15."
-tier: t2
+tier: t3
 fragments:
   - "pyenv install"
   - "pyenv global"

@@ -8,7 +8,7 @@ category: Date libraries
 created_at: 2014-06-14
 updated: 2026-11-29
 last_verified_with: "Moment.js 2.31.0, Moment Timezone 0.6.6."
-tier: t3
+tier: t4
 intro: |
   [Moment.js](https://momentjs.com/docs/) parses, formats, and manipulates dates. It is a legacy project in maintenance mode: fine for existing code, discouraged for new projects.
 links:

@@ -13,7 +13,7 @@ links:
     url: https://vimhelp.org/diff.txt.html
   - title: Vim documentation
     url: https://vimhelp.org/
-tier: t3
+tier: t4
 last_verified_at: 2026-12-06
 last_verified_with: "Vim 9.2."
 ---

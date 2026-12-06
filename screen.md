@@ -15,7 +15,7 @@ intro: |
 links:
   - title: GNU's manual
     url: https://www.gnu.org/software/screen/manual/screen.html#Commands
-tier: t3
+tier: t4
 last_verified_with: "GNU Screen 5.0.3."
 created_at: 2021-01-07
 updated: 2026-11-26

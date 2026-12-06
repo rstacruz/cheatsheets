@@ -7,7 +7,7 @@ created_at: 2026-11-22
 updated: 2026-11-22
 last_verified_at: 2026-11-22
 last_verified_with: "ripgrep 15.2.0."
-tier: t2
+tier: t3
 fragments:
   - "rg TODO"
   - "-n"

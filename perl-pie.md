@@ -8,7 +8,7 @@ intro: |
 links:
   - title: perlrun
     url: https://perldoc.perl.org/perlrun
-tier: t3
+tier: t4
 last_verified_with: "Perl 5.44.0."
 created_at: 2015-12-20
 updated: 2026-11-25

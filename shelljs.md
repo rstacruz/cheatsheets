@@ -3,7 +3,7 @@ title: Shell.js
 subtitle: Unix commands for Node
 logo: { set: icon-park-outline, name: keyboard }
 category: Node.js
-tier: t3
+tier: t4
 last_verified_with: "ShellJS 0.10.0."
 created_at: 2013-08-29
 updated: 2026-11-26

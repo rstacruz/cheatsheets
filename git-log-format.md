@@ -6,7 +6,7 @@ category: Git
 parent: /git
 created_at: 2014-10-07
 updated: 2026-11-23
-tier: t3
+tier: t4
 last_verified_with: "Git 2.56.0."
 weight: -1
 keywords:

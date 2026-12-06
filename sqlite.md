@@ -3,7 +3,7 @@ title: SQLite
 subtitle: Embedded SQL database
 logo: { src: /assets/logos/sqlite.svg, mono: true }
 category: Databases
-tier: t2
+tier: t3
 created_at: 2026-11-27
 updated: 2026-11-27
 last_verified_at: 2026-11-27

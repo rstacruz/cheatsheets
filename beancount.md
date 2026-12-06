@@ -3,7 +3,7 @@ title: Beancount
 subtitle: Plain-text double-entry accounting
 logo: { set: icon-park-outline, name: book-open }
 category: Plain-text accounting
-tier: t2
+tier: t3
 last_verified_with: "Beancount 3.2.3, beanquery 0.2.0, Fava 1.31."
 fragments:
   - "bean-check"

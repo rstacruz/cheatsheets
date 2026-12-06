@@ -24,13 +24,13 @@ test('last_verified_with is optional on untiered sheets', () => {
   ).toBeUndefined()
 })
 
-it.each(['t1', 't2', 't3'] as const)('requires a note on %s', (tier) => {
+it.each(['t1', 't2', 't3', 't4'] as const)('requires a note on %s', (tier) => {
   expect(() => SheetFrontmatterSchema.parse({ ...TIERED, tier })).toThrow(
     /last_verified_with/
   )
 })
 
-it.each(['t1', 't2', 't3'] as const)('accepts a note on %s', (tier) => {
+it.each(['t1', 't2', 't3', 't4'] as const)('accepts a note on %s', (tier) => {
   const parsed = SheetFrontmatterSchema.parse({
     ...TIERED,
     tier,

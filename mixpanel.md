@@ -6,7 +6,7 @@ category: Apps
 created_at: 2017-10-29
 updated: 2026-11-24
 last_verified_with: "mixpanel-browser 2.86.0."
-tier: t3
+tier: t4
 intro: |
   Browser SDK setup for tracking events, super properties, and user profiles in Mixpanel.
 links:

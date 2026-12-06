@@ -3,7 +3,7 @@ title: Projectionist
 subtitle: Vim file projection plugin
 logo: { set: icon-park-outline, name: target }
 category: Vim
-tier: t3
+tier: t4
 last_verified_with: "vim-projectionist 1.3."
 created_at: 2015-11-13
 updated: 2026-11-25

@@ -9,7 +9,7 @@ created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29
 last_verified_with: "Moment.js 2.31.0, Moment Timezone 0.6.6, Node 26.13.1."
-tier: t3
+tier: t4
 keywords: [moment timezone, moment.tz, DST, UTC offset, IANA zones]
 intro: |
   [Moment Timezone](https://momentjs.com/timezone/) adds IANA time zones to Moment.js: parse wall-clock times in named zones, convert instants, and handle DST.

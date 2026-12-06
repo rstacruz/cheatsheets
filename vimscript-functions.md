@@ -6,7 +6,7 @@ category: Vim
 last_verified_with: "Vim 9.2."
 created_at: 2015-06-01
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   Reference for Vim's built-in functions: collections, buffers, files,
   strings, numbers, types, shell, and evaluation.

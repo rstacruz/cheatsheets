@@ -10,7 +10,7 @@ links:
     url: https://guides.rubyonrails.org/active_record_migrations.html
   - title: ActiveRecord::Migration API
     url: https://api.rubyonrails.org/classes/ActiveRecord/Migration.html
-tier: t3
+tier: t4
 last_verified_with: "Rails 8.1.4.1."
 created_at: 2012-03-16
 updated: 2026-11-26

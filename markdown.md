@@ -5,7 +5,7 @@ description: "Markdown syntax: headings, lists, tables, links, code and HTML. Co
 subtitle: Plain-text markup format
 logo: { src: /assets/logos/markdown.svg, mono: true }
 category: Markup
-tier: t2
+tier: t3
 last_verified_with: "CommonMark 0.31.2, GFM 0.29-gfm."
 fragments:
   - "# Heading"

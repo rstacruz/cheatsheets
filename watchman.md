@@ -11,7 +11,7 @@ keywords:
 - "watchman watch ~/src"
 - "watchman watch-list"
 - "watchman -- trigger ~/rsc remake '*.js' -- make "
-tier: t3
+tier: t4
 intro: |
   Watchman watches directories and runs commands when files change. This sheet covers watches, triggers, and their lifecycle.
 links:

@@ -324,6 +324,7 @@ Loofah.scrub_xml_fragment(
   '<root><b>bold</b></root>', :prune
 ).to_s # => ""
 ```
+<!-- {: data-highlight="scrub_xml_fragment"} -->
 
 Built-in scrubbers apply HTML5 safelist rules to XML, so `<root>` is pruned; use a custom scrubber for XML-aware rules. See: [Scrubbers](https://rubydoc.info/gems/loofah/Loofah/Scrubbers)
 

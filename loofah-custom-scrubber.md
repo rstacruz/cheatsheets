@@ -35,7 +35,7 @@ Loofah.scrub_html5_fragment(
 ).to_s
 # => "<strong>a</strong><p>b</p>"
 ```
-<!-- {: data-highlight="Loofah::Scrubber"} -->
+<!-- {: data-highlight="node.name"} -->
 
 **Runs on every node.** The block receives each node in top-down order by default. See [Scrubber](https://rubydoc.info/gems/loofah/Loofah/Scrubber).
 

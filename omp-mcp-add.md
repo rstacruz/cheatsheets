@@ -45,4 +45,4 @@ links:
 /mcp list
 ```
 
-**Lists configured servers.** Use `--scope user` to share one across projects. See [Slash commands](https://omp.sh/docs/slash).
+**Lists configured servers.** Check which servers this session can use. See [Slash commands](https://omp.sh/docs/slash).

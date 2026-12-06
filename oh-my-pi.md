@@ -421,7 +421,7 @@ See: [Plugins](https://omp.sh/docs/plugins)
 /hotkeys
 /extensions
 ```
-<!-- {: data-highlight="/settings; /hotkeys"} -->
+<!-- {: data-highlight="/settings; /hotkeys; /extensions"} -->
 
 See: [Settings](https://omp.sh/docs/settings)
 

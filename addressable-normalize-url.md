@@ -24,6 +24,8 @@ links:
 <!-- {: .-snippet} -->
 
 ```ruby
+require 'addressable/uri'
+
 uri = Addressable::URI.parse(
   'HTTP://Ex.Co:80/a/../b?q=a%7eb'
 )

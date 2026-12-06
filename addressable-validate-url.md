@@ -29,7 +29,8 @@ links:
 require 'addressable/uri'
 
 def valid_uri?(value)
-  return false if value.nil? || value.empty?
+  return false unless value.is_a?(String)
+  return false if value.strip.empty?
   Addressable::URI.parse(value)
   true
 rescue Addressable::URI::InvalidURIError
@@ -38,7 +39,7 @@ end
 ```
 <!-- {: data-highlight="InvalidURIError"} -->
 
-**Rescues parse errors.** It rejects nil, empty strings, and invalid ports or brackets; `parse` has no `valid?` predicate; see [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI).
+**Rescues parse errors.** It rejects non-strings, whitespace, invalid ports, and brackets; `parse` has no `valid?` predicate; see [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI).
 
 ### Check a URL
 <!-- {: .-snippet} -->
@@ -51,9 +52,11 @@ bad = 'http://ex.co:70000'
 valid_uri?(bad) # => false
 
 valid_uri?(nil) # => false
+
+valid_uri?(' ') # => false
 ```
 
-**Reports a verdict.** Nil and malformed URLs are rejected; see [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI).
+**Reports a verdict.** Nil, whitespace, and malformed URLs are rejected; see [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI).
 
 ### Bound untrusted input
 <!-- {: .-snippet} -->

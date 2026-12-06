@@ -24,6 +24,8 @@ links:
 <!-- {: .-snippet} -->
 
 ```ruby
+require 'addressable/uri'
+
 Addressable::URI.form_encode(
   'q' => 'hello world',
   'a' => 'b&c'

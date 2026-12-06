@@ -34,7 +34,7 @@ keywords:
   - Keybindings
   - MCP servers
 intro: |
-  [Oh My Pi](https://github.com/can1357/oh-my-pi) (`omp`) is a terminal coding agent that edits code, runs checks and keeps resumable sessions. This reference covers commands, keys, modes and configuration.
+  [Oh My Pi](https://github.com/can1357/oh-my-pi) (`omp`) is a terminal coding agent that edits code and keeps resumable sessions. This reference covers commands, keys, modes and configuration.
 links:
   - title: omp documentation
     url: https://omp.sh/docs
@@ -107,13 +107,13 @@ See: [Using omp](https://omp.sh/docs/using)
 ```
 <!-- {: data-highlight="/commit"} -->
 
-`/commit` only stages files this session and its subagents changed.
+`/commit` commits only the lines this session and its subagents changed.
 
 See: [Commits & git](https://omp.sh/docs/commit)
 
 ### Exit and resume
 
-![omp -c resumes the latest session, omp -r opens a picker of sessions across projects, and forking from the saved JSONL transcript starts a new session](/assets/illustrations/omp-session-tree.svg "Every route out of a session lands somewhere different.")
+![omp -c resumes the latest session, omp -r opens the resume picker with Tab for all projects, and forking from the saved JSONL transcript starts a new session](/assets/illustrations/omp-session-tree.svg "Every route out of a session lands somewhere different.")
 <!-- {: .-figure } -->
 
 #### Latest session
@@ -249,6 +249,7 @@ See: [Sessions](https://omp.sh/docs/sessions)
 /tree
 /branch
 ```
+<!-- {: data-highlight="/tree; /branch"} -->
 
 `/tree` switches between turns; `/branch` rewinds into a new session.
 
@@ -347,7 +348,7 @@ app.plan.toggle: f7
 app.message.followUp: [ctrl+q, f6]
 app.history.search: []
 ```
-<!-- {: data-highlight="app.plan.toggle"} -->
+<!-- {: data-highlight="app.plan.toggle; app.message.followUp; app.history.search"} -->
 
 Save this as `~/.omp/agent/keybindings.yml`. A remap replaces the defaults for that ID; restart omp, then run `/hotkeys`.
 
@@ -361,7 +362,7 @@ See: [Keybindings](https://omp.sh/docs/keybindings)
 /context
 /compact focus on the failing test
 ```
-<!-- {: data-highlight="/compact"} -->
+<!-- {: data-highlight="/context; /compact"} -->
 
 See: [Context & compaction](https://omp.sh/docs/context)
 
@@ -405,7 +406,7 @@ See: [MCP servers](https://omp.sh/docs/mcp)
 
 ```bash
 omp plugin install my-plugin
-omp skill install commit-skills
+omp skill install @alice/pdf-tools
 ```
 <!-- {: data-highlight="omp plugin install; omp skill install"} -->
 
@@ -470,7 +471,7 @@ omp --auto-approve
 ```
 <!-- {: data-highlight="--approval-mode; --auto-approve"} -->
 
-`write` asks before edits; `--auto-approve` accepts every tool call.
+`write` auto-approves edits and asks before shell commands; `--auto-approve` accepts every tool call.
 
 See: [Tool approvals](https://omp.sh/docs/approvals)
 

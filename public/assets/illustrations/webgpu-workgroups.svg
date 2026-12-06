@@ -1,0 +1,123 @@
+<svg class="ill-webgpu-wg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-webgpu-wg .ill-call {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .ill-webgpu-wg .ill-note {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 9.5px;
+    }
+    .ill-webgpu-wg .ill-group {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.2;
+    }
+    .ill-webgpu-wg .ill-group-live {
+      stroke: var(--primary);
+      stroke-opacity: .7;
+      stroke-width: 1.5;
+    }
+    .ill-webgpu-wg .ill-dots { fill: url(#webgpu-wg-dots); }
+    .ill-webgpu-wg .ill-void { fill: url(#webgpu-wg-hatch); }
+    .ill-webgpu-wg .ill-halo { fill: var(--primary); opacity: .16; }
+    .ill-webgpu-wg .ill-dot { fill: var(--primary); }
+    .ill-webgpu-wg .ill-arrow {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.25;
+    }
+    .ill-webgpu-wg .ill-head { fill: var(--primary); }
+    .ill-webgpu-wg .ill-cut {
+      fill: none;
+      stroke: var(--destructive);
+      stroke-width: 1.4;
+      stroke-dasharray: 4 3;
+      stroke-linecap: round;
+    }
+    .ill-webgpu-wg .ill-bail {
+      fill: var(--destructive);
+      font-family: var(--font-mono);
+      font-size: 8px;
+    }
+    .ill-webgpu-wg .ill-panel {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.2;
+    }
+    .ill-webgpu-wg .ill-rule { stroke: var(--border); stroke-width: 1; }
+    .ill-webgpu-wg .ill-code {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 9px;
+    }
+    .ill-webgpu-wg .ill-attr {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+    }
+    .ill-webgpu-wg .ill-value {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+    .ill-webgpu-wg .ill-return {
+      fill: var(--destructive);
+      font-family: var(--font-mono);
+      font-size: 9px;
+    }
+  </style>
+
+  <defs>
+    <pattern id="webgpu-wg-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.15" fill="var(--muted-foreground)" />
+    </pattern>
+    <pattern id="webgpu-wg-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0v6" fill="none" stroke="var(--muted-foreground)" stroke-opacity=".42" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <text class="ill-call" x="12" y="22">pass.dispatchWorkgroups(Math.ceil(count / 64))</text>
+  <text class="ill-note" x="12" y="37">count = 352 &#8594; 6 workgroups &#215; 64</text>
+
+  <!-- Two rows of three workgroups; each tile holds 64 invocations (8 x 8) -->
+  <g class="ill-group">
+    <rect x="12" y="48" width="58" height="58" rx="5" />
+    <rect x="78" y="48" width="58" height="58" rx="5" />
+    <rect x="12" y="114" width="58" height="58" rx="5" />
+    <rect x="78" y="114" width="58" height="58" rx="5" />
+  </g>
+  <rect class="ill-group ill-group-live" x="144" y="48" width="58" height="58" rx="5" />
+  <rect class="ill-group" x="144" y="114" width="58" height="58" rx="5" />
+
+  <g class="ill-dots">
+    <rect x="17" y="53" width="48" height="48" />
+    <rect x="83" y="53" width="48" height="48" />
+    <rect x="149" y="53" width="48" height="48" />
+    <rect x="17" y="119" width="48" height="48" />
+    <rect x="83" y="119" width="48" height="48" />
+  </g>
+
+  <!-- Last workgroup: only 32 of its 64 slots fall inside data -->
+  <rect class="ill-dots" x="149" y="119" width="48" height="24" />
+  <rect class="ill-void" x="149" y="143" width="48" height="26" rx="4" />
+  <line class="ill-cut" x1="140" y1="143" x2="206" y2="143" />
+  <text class="ill-bail" x="173" y="158" text-anchor="middle">return</text>
+
+  <!-- Invocation 159 = workgroup 2, local 31 -->
+  <circle class="ill-halo" cx="194" cy="74" r="4.2" />
+  <circle class="ill-dot" cx="194" cy="74" r="2" />
+  <path class="ill-arrow" d="M199 74h10" />
+  <path class="ill-head" d="m209 70.5 5 3.5-5 3.5z" />
+
+  <rect class="ill-panel" x="214" y="48" width="194" height="124" rx="6" />
+  <text class="ill-attr" x="224" y="68">@compute @workgroup_size(64)</text>
+  <text class="ill-code" x="224" y="82">@builtin(global_invocation_id)</text>
+  <text class="ill-value" x="224" y="103">id.x = 159</text>
+  <text class="ill-attr" x="224" y="116">= 2 &#215; 64 + 31</text>
+  <line class="ill-rule" x1="224" y1="124" x2="398" y2="124" />
+  <text class="ill-code" x="224" y="140">id.x &gt;= arrayLength(&amp;data)</text>
+  <text class="ill-return" x="224" y="155">&#8594; return</text>
+</svg>

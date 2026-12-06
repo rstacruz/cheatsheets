@@ -1,0 +1,139 @@
+<svg class="ill-webgpu-rows" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-webgpu-rows .ill-label {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .ill-webgpu-rows .ill-mono {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .ill-webgpu-rows .ill-call {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .ill-webgpu-rows .ill-pixel,
+    .ill-webgpu-rows .ill-data {
+      fill: var(--primary-surface);
+      stroke: var(--primary-muted);
+      stroke-width: 1;
+    }
+    .ill-webgpu-rows .ill-pad { fill: var(--accent); }
+    .ill-webgpu-rows .ill-hatch { fill: url(#webgpu-rows-hatch); }
+    .ill-webgpu-rows .ill-hatch-line {
+      fill: none;
+      stroke: var(--muted-foreground);
+      stroke-opacity: .4;
+      stroke-width: 1;
+    }
+    .ill-webgpu-rows .ill-pad-edge {
+      fill: none;
+      stroke: var(--border-strong);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .ill-webgpu-rows .ill-arrow {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .ill-webgpu-rows .ill-head { fill: var(--primary); }
+    .ill-webgpu-rows .ill-bracket {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.25;
+    }
+    .ill-webgpu-rows .ill-bracket-dim {
+      fill: none;
+      stroke: var(--primary);
+      stroke-opacity: .55;
+      stroke-width: 1;
+    }
+  </style>
+
+  <defs>
+    <pattern id="webgpu-rows-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path class="ill-hatch-line" d="M0 0v6" />
+    </pattern>
+  </defs>
+
+  <text class="ill-label" x="16" y="30">texture</text>
+  <text class="ill-label" x="176" y="30">buffer</text>
+  <text class="ill-call" x="300" y="30" text-anchor="middle">encoder.copyTextureToBuffer</text>
+
+  <!-- Three texture rows, four pixels each -->
+  <g class="ill-pixel">
+    <rect x="16" y="46" width="20" height="22" rx="2" />
+    <rect x="38" y="46" width="20" height="22" rx="2" />
+    <rect x="60" y="46" width="20" height="22" rx="2" />
+    <rect x="82" y="46" width="20" height="22" rx="2" />
+    <rect x="16" y="80" width="20" height="22" rx="2" />
+    <rect x="38" y="80" width="20" height="22" rx="2" />
+    <rect x="60" y="80" width="20" height="22" rx="2" />
+    <rect x="82" y="80" width="20" height="22" rx="2" />
+    <rect x="16" y="114" width="20" height="22" rx="2" />
+    <rect x="38" y="114" width="20" height="22" rx="2" />
+    <rect x="60" y="114" width="20" height="22" rx="2" />
+    <rect x="82" y="114" width="20" height="22" rx="2" />
+  </g>
+
+  <!-- One copy per row, head landing on the buffer row's edge -->
+  <g class="ill-arrow">
+    <path d="M110 57h58" />
+    <path d="M110 91h58" />
+    <path d="M110 125h58" />
+  </g>
+  <g class="ill-head">
+    <path d="m168 53 8 4-8 4z" />
+    <path d="m168 87 8 4-8 4z" />
+    <path d="m168 121 8 4-8 4z" />
+  </g>
+
+  <!-- Pixel data starts each 256-byte slot; the remainder is padding -->
+  <g class="ill-data">
+    <rect x="176" y="46" width="48" height="22" rx="2" />
+    <rect x="176" y="80" width="48" height="22" rx="2" />
+    <rect x="176" y="114" width="48" height="22" rx="2" />
+  </g>
+  <g class="ill-pixel">
+    <rect x="181" y="51" width="8" height="12" rx="1" />
+    <rect x="191" y="51" width="8" height="12" rx="1" />
+    <rect x="201" y="51" width="8" height="12" rx="1" />
+    <rect x="211" y="51" width="8" height="12" rx="1" />
+    <rect x="181" y="85" width="8" height="12" rx="1" />
+    <rect x="191" y="85" width="8" height="12" rx="1" />
+    <rect x="201" y="85" width="8" height="12" rx="1" />
+    <rect x="211" y="85" width="8" height="12" rx="1" />
+    <rect x="181" y="119" width="8" height="12" rx="1" />
+    <rect x="191" y="119" width="8" height="12" rx="1" />
+    <rect x="201" y="119" width="8" height="12" rx="1" />
+    <rect x="211" y="119" width="8" height="12" rx="1" />
+  </g>
+  <g class="ill-pad">
+    <rect x="225" y="46" width="179" height="22" rx="2" />
+    <rect x="225" y="80" width="179" height="22" rx="2" />
+    <rect x="225" y="114" width="179" height="22" rx="2" />
+  </g>
+  <g class="ill-hatch">
+    <rect x="225" y="46" width="179" height="22" rx="2" />
+    <rect x="225" y="80" width="179" height="22" rx="2" />
+    <rect x="225" y="114" width="179" height="22" rx="2" />
+  </g>
+  <g class="ill-pad-edge">
+    <rect x="225" y="46" width="179" height="22" rx="2" />
+    <rect x="225" y="80" width="179" height="22" rx="2" />
+    <rect x="225" y="114" width="179" height="22" rx="2" />
+  </g>
+  <text class="ill-label" x="314" y="94" text-anchor="middle">pad</text>
+
+  <!-- Stride: one 256-byte slot per row -->
+  <g class="ill-bracket-dim">
+    <path d="M176 74v-5h228v5" />
+    <path d="M176 108v-5h228v5" />
+  </g>
+  <path class="ill-bracket" d="M176 142v-5h228v5" />
+  <text class="ill-mono" x="290" y="160" text-anchor="middle">bytesPerRow: 256</text>
+</svg>

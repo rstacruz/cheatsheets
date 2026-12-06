@@ -24,6 +24,7 @@ export function getSEOPropsForHome() {
     },
     meta: {
       description: t.description,
+      keywords: site.keywords.join(', '),
       'app:pageurl': url,
       'twitter:card': 'summary_large_image',
       'twitter:title': t.title,

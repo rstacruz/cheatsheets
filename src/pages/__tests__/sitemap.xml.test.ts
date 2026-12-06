@@ -21,6 +21,12 @@ test('includes /latest', () => {
   expect(body).toContain(`<loc>${site.url}/latest</loc>`)
 })
 
+test('includes the trust pages', () => {
+  expect(body).toContain(`<loc>${site.url}/about</loc>`)
+  expect(body).toContain(`<loc>${site.url}/contact</loc>`)
+  expect(body).toContain(`<loc>${site.url}/privacy</loc>`)
+})
+
 test('adds lastmod from updated', async () => {
   const bash = (await getPages())['bash']
   const updated = bash.frontmatter.updated?.toISOString().slice(0, 10)

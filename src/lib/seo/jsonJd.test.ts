@@ -1,5 +1,6 @@
+import { site } from '~/config'
 import { getPages, type SheetPage } from '../page'
-import { getJSONLDsForPage, serializeJsonLd } from './jsonLd'
+import { getJSONLDsForHome, getJSONLDsForPage, serializeJsonLd } from './jsonLd'
 import { getPageURL } from './seo'
 
 const BASE_PAGE = {
@@ -44,13 +45,45 @@ it('emits a complete TechArticle', () => {
       '@id': 'https://devhints.io/#organization',
       name: 'Devhints',
       url: 'https://devhints.io',
+      description:
+        'A free collection of developer cheatsheets: concise references for commands, syntax, and APIs.',
+      email: 'hi@ricostacruz.com',
       logo: {
         '@type': 'ImageObject',
         url: 'https://devhints.io/assets/favicon.png',
         width: 256,
         height: 256
       },
-      sameAs: ['https://github.com/rstacruz/cheatsheets']
+      sameAs: [
+        'https://github.com/rstacruz/cheatsheets',
+        'https://ricostacruz.com'
+      ],
+      contactPoint: [
+        {
+          '@type': 'ContactPoint',
+          contactType: 'technical support',
+          email: 'hi@ricostacruz.com',
+          url: 'https://devhints.io/contact',
+          availableLanguage: ['English']
+        }
+      ],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Melbourne',
+        addressCountry: 'AU'
+      },
+      knowsAbout: [
+        'Web development',
+        'Programming languages',
+        'Command-line tools',
+        'Software documentation',
+        'Developer cheatsheets'
+      ],
+      keywords: [
+        'developer cheatsheets',
+        'programming reference',
+        'devhints.io'
+      ]
     },
     inLanguage: 'en',
     articleSection: 'JavaScript frameworks',
@@ -64,6 +97,35 @@ it('emits a complete TechArticle', () => {
   expect(JSON.stringify(getJSONLDsForPage(BASE_PAGE))).not.toContain(
     'google.com'
   )
+})
+
+it('homepage identifies the site and the organization', () => {
+  const [website, organization] = getJSONLDsForHome()
+
+  expect(website).toMatchObject({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://devhints.io/#website',
+    url: site.url,
+    name: site.name,
+    description: site.description,
+    keywords: site.keywords,
+    inLanguage: 'en'
+  })
+  expect(website.potentialAction.target.urlTemplate).toContain('/search?q=')
+  expect(organization['@context']).toBe('https://schema.org')
+  expect(organization['@type']).toBe('Organization')
+  expect(organization.contactPoint?.[0]).toMatchObject({
+    '@type': 'ContactPoint',
+    contactType: 'technical support',
+    email: site.email
+  })
+  expect(organization.address).toEqual({
+    '@type': 'PostalAddress',
+    addressLocality: 'Melbourne',
+    addressCountry: 'AU'
+  })
+  expect(organization.knowsAbout).toContain('Developer cheatsheets')
 })
 
 it('breadcrumbs go from Home to the sheet', () => {

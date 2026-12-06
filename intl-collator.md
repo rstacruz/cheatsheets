@@ -3,7 +3,7 @@ title: Intl.Collator
 subtitle: Locale-aware string comparison
 logo: { set: icon-park-outline, name: sort }
 category: Internationalization
-tier: t2
+tier: t3
 created_at: 2026-11-26
 updated: 2026-11-26
 last_verified_at: 2026-11-26

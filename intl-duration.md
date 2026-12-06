@@ -3,7 +3,7 @@ title: Intl.DurationFormat
 subtitle: Locale-aware duration formatter
 logo: { set: icon-park-outline, name: stopwatch }
 category: Internationalization
-tier: t2
+tier: t3
 created_at: 2026-11-18
 updated: 2026-11-18
 last_verified_at: 2026-11-18

@@ -283,7 +283,6 @@ See: [ActionMailbox::Base](https://api.rubyonrails.org/classes/ActionMailbox/Bas
 ## Lifecycle
 
 ### Status values
-<!-- {: .-full-width} -->
 
 | Status       | Meaning                     |
 | ------------ | --------------------------- |
@@ -380,16 +379,6 @@ Env vars use `RAILS_INBOUND_EMAIL_PASSWORD`, `MAILGUN_INGRESS_SIGNING_KEY`, and 
 
 See: [Postmark](https://guides.rubyonrails.org/action_mailbox_basics.html#postmark)
 
-### Inspect locally
-
-```bash
-bin/rails server
-```
-
-Open `/rails/conductor/action_mailbox/inbound_emails` to create a test email.
-
-See: [Local development and testing](https://guides.rubyonrails.org/action_mailbox_basics.html#local-development-and-testing)
-
 ## Testing
 <!-- {: .-three-column} -->
 
@@ -444,3 +433,13 @@ end
 Creates the record without routing it.
 
 See: [TestHelper#create_inbound_email_from_mail](https://api.rubyonrails.org/classes/ActionMailbox/TestHelper.html#method-i-create_inbound_email_from_mail)
+
+### Inspect locally
+
+```bash
+bin/rails server
+```
+
+Open `/rails/conductor/action_mailbox/inbound_emails` to create a test email.
+
+See: [Local development and testing](https://guides.rubyonrails.org/action_mailbox_basics.html#local-development-and-testing)

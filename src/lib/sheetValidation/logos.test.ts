@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { featured } from '~/data/featured'
 import { getPages } from '../page'
 import { isListed, isSnippet } from '../page/accessors'
 import { resolveLogo } from '../logo-render'
@@ -76,18 +77,18 @@ test('every file logo exists under public/', async () => {
 // Tiers are broad review cadences, not a logo shortlist. The homepage's
 // featured cards are the set that always renders a mark.
 test('every featured sheet has a logo', async () => {
-  const pages = Object.values(await getPages())
-  const featured = pages.filter(
-    (page) =>
-      isListed(page) && page.frontmatter.tags?.some((tag) => tag === 'Featured')
-  )
+  const pages = await getPages()
 
   expect(featured.length).toBeGreaterThan(0)
 
-  for (const page of featured) {
+  for (const { slug } of featured) {
+    const page = pages[slug]
+
+    if (!page) throw new Error(`Missing featured sheet: ${slug}`)
+
     expect(
       page.frontmatter.logo,
-      `${page.slug} is featured but has no logo`
+      `${slug} is featured but has no logo`
     ).toBeDefined()
   }
 })

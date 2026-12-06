@@ -5,16 +5,6 @@
 
 import type { SheetPage } from '../page'
 
-/**
- * Check if a page has a tag
- */
-
-export function hasTag(page: SheetPage, tagName: string): boolean {
-  return (
-    (page.frontmatter.tags && page.frontmatter.tags.includes(tagName)) || false
-  )
-}
-
 type FrontmatterOnly = Pick<SheetPage, 'frontmatter'>
 
 /**

@@ -31,9 +31,9 @@ links:
 ZZ
 ZQ
 ```
-<!-- {: data-highlight=":wq; :q!; ZZ; ZQ"} -->
+<!-- {: data-highlight=":wq; ZZ"} -->
 
-**Writes and quits.** `:w` saves, `:q` closes an unchanged window, `:wq` saves and quits, and `:q!` quits without saving; `ZZ` and `ZQ` are the normal-mode forms. See [writing and quitting](https://vimhelp.org/editing.txt.html#write-quit) and the [Vim cheatsheet](/vim).
+**Writes and quits.** `:w` saves, `:q` closes an unchanged window, `:wq` saves and quits, `:q!` quits without saving, `ZZ` writes only when changed and quits, and `ZQ` quits without saving. See [writing and quitting](https://vimhelp.org/editing.txt.html#write-quit).
 
 ### Every window
 <!-- {: .-snippet} -->
@@ -44,7 +44,7 @@ ZQ
 ```
 <!-- {: data-highlight=":qa; :qa!"} -->
 
-**Closes every window.** `:qa` fails when a buffer has unsaved changes; `:qa!` discards them all and exits. See [`:qa!`](https://vimhelp.org/editing.txt.html#%3Aqa%21).
+**Closes every window.** `:qa` fails when a buffer has unsaved changes; `:qa!` discards them all and exits. See [quitting all windows](https://vimhelp.org/editing.txt.html#%3Aqa).
 
 ### Save a copy
 <!-- {: .-snippet} -->

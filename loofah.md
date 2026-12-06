@@ -8,8 +8,8 @@ fragments:
   - "Loofah::Scrubber"
   - ".scrub!(:prune)"
   - "html5_fragment("
-  - "scrub_html5"
-  - "scrub_html5_doc"
+  - ":prune"
+  - ":strip"
   - ":whitewash"
   - ":nofollow"
   - "Scrubber::STOP"
@@ -62,6 +62,7 @@ This is the default choice for untrusted markup: allowed tags stay, unsafe tags 
 ### Parse, then scrub
 
 ```ruby
+html = '<b>bold</b><script>alert(1)</script>'
 fragment = Loofah.html5_fragment(html)
 fragment.scrub!(:prune).to_s
 # => "<b>bold</b>"
@@ -209,7 +210,7 @@ Loofah.scrub_html5_fragment(
   '<a href="https://example.com">link</a>',
   :nofollow
 ).to_s
-# => "<a href="https://example.com" rel="nofollow">link</a>"
+# => "<a href=\"https://example.com\" rel=\"nofollow\">link</a>"
 ```
 <!-- {: data-highlight=":nofollow"} -->
 
@@ -218,13 +219,16 @@ Relation scrubbers append to `rel`; `:targetblank` sets `target="_blank"`. See: 
 ### Chain scrubbers
 
 ```ruby
+rename = Loofah::Scrubber.new do |node|
+  node.name = 'div' if node.name == 'span'
+end
 html = '<span>hello</span> <script>alert(1)</script>'
 Loofah.html5_fragment(html)
       .scrub!(:prune)
-      .scrub!(span2div).to_s
+      .scrub!(rename).to_s
 # => "<div>hello</div> "
 ```
-<!-- {: data-highlight=".scrub!(span2div)"} -->
+<!-- {: data-highlight=".scrub!(rename)"} -->
 
 Each call mutates the same fragment, so order matters. See: [Chaining scrubbers](https://github.com/flavorjones/loofah#chaining-scrubbers)
 
@@ -253,7 +257,7 @@ Loofah.html5_document(
 ```
 <!-- {: data-highlight="html5_document"} -->
 
-Use a document only for a full page with one root element. See: [HTML5 documents](https://github.com/flavorjones/loofah#loofahhtml5document-and-loofahhtml5documentfragment)
+Use a document when parsing a whole page; fragments are for embedded markup. See: [HTML5 documents](https://github.com/flavorjones/loofah#loofahhtml5document-and-loofahhtml5documentfragment)
 
 ### XML fragments
 
@@ -276,7 +280,7 @@ Loofah.xml_document(
 ```
 <!-- {: data-highlight="xml_document"} -->
 
-XML documents have a single root and keep the XML declaration. See: [XML documents](https://github.com/flavorjones/loofah#loofahxmldocument-and-loofahxmldocumentfragment)
+XML documents serialize to one root and start with an XML declaration. See: [XML documents](https://github.com/flavorjones/loofah#loofahxmldocument-and-loofahxmldocumentfragment)
 
 ## Avoid unsafe input
 
@@ -291,7 +295,7 @@ Loofah.scrub_html5_fragment(
 
 `:strip` turns script contents into visible text; use `:prune` when removing the subtree matters. See: [Strip vs prune](https://rubydoc.info/gems/loofah/Loofah/Scrubbers)
 
-### Encoded schemes
+### Encoded JavaScript URLs
 
 ```ruby
 Loofah.scrub_html5_fragment(
@@ -317,7 +321,7 @@ Loofah.scrub_html5_fragment(
 
 Scripts inside SVG and MathML are pruned too. See: [HTML5 scrub](https://rubydoc.info/gems/loofah/Loofah/HTML5/Scrub)
 
-### XML uses the HTML safelist
+### XML uses the HTML5 safelist
 
 ```ruby
 Loofah.scrub_xml_fragment(

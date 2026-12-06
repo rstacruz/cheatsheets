@@ -34,10 +34,11 @@ Loofah.scrub_html5_fragment(html, :prune).text
 
 **Keeps the readable text.** `:prune` removes unsafe nodes before `.text` joins what remains. See [Scrubbers](https://rubydoc.info/gems/loofah/Loofah/Scrubbers).
 
-### Keep allowed formatting
+### Return safe HTML
 <!-- {: .-snippet} -->
 
 ```ruby
+html = '<p>Hello <b>world</b></p>'
 Loofah.scrub_html5_fragment(html, :prune).to_s
 # => "<p>Hello <b>world</b></p>"
 ```

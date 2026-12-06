@@ -39,6 +39,8 @@ Loofah.scrub_html5_fragment(html, :prune).to_s
 <!-- {: .-snippet} -->
 
 ```ruby
+html = '<p>Keep <script>alert(1)</script>' \
+       'this</p>'
 Loofah.scrub_html5_fragment(html, :strip).to_s
 # => "<p>Keep alert(1)this</p>"
 ```

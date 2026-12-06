@@ -34,10 +34,11 @@ Loofah.html5_fragment(html).to_s
 
 **Keeps the markup as given.** Fragments allow multiple roots and add no `html` or `body` tags. See [Fragments vs documents](https://github.com/flavorjones/loofah#side-note-fragments-vs-documents).
 
-### Parse a full page
+### Add the page structure
 <!-- {: .-snippet} -->
 
 ```ruby
+html = '<p>one</p><p>two</p>'
 doc = Loofah.html5_document(html)
 doc.at_css('body')&.to_html
 # => "<body><p>one</p><p>two</p></body>"

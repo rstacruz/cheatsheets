@@ -79,7 +79,7 @@ See: [Client](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client)
 ### Build the authorization URL
 
 ```ruby
-url = client.authorization_uri(prompt: "consent")
+url = client.authorization_uri
 redirect_to url.to_s
 ```
 <!-- {: data-highlight="authorization_uri"} -->
@@ -142,7 +142,7 @@ end
 ```
 <!-- {: data-highlight="refresh!"} -->
 
-`refresh!` is `fetch_access_token!` with the inferred refresh-token grant. Keep `refresh_token` set and clear `code` first.
+`refresh!` is `fetch_access_token!`; the refresh grant is inferred only when a refresh token is present and `code` is absent.
 
 See: [Refresh](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#refresh!-instance_method)
 
@@ -162,7 +162,7 @@ client.update_token!(JSON.parse(json))
 ```
 <!-- {: data-highlight="update_token!"} -->
 
-The JSON contains `client_secret` and every token, so store it as securely as a password.
+The JSON contains `client_secret` and every token, so store it securely. Restore into a client already configured with the same endpoints, client ID, and secret; `update_token!` restores token fields only.
 
 See: [to_json](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#to_json-instance_method), [update_token!](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#update_token!-instance_method)
 
@@ -281,7 +281,5 @@ end
 | `Signet::UnexpectedStatusError` | other non-200 |
 | `Signet::ParseError` | malformed body |
 <!-- {: .-headers} -->
-
-An HTTPS authorization endpoint avoids `Signet::UnsafeOperationError`.
 
 See: [Errors](https://github.com/googleapis/signet/blob/main/lib/signet/errors.rb)

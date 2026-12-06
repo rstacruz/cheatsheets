@@ -47,7 +47,7 @@ client.fetch_protected_resource(
 ```
 <!-- {: data-highlight="method: :post; body:"} -->
 
-**Supports any HTTP method.** Pass `headers:` for extra headers; only 401 raises, other statuses return normally. See [request options](https://github.com/googleapis/signet/blob/main/lib/signet/oauth_2/client.rb).
+**Supports any HTTP method.** Pass `headers:` for extra headers; only 401 raises, other statuses return normally. See [protected resource](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client#fetch_protected_resource-instance_method).
 
 ### Build a request
 <!-- {: .-snippet} -->

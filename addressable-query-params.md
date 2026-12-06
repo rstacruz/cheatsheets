@@ -1,7 +1,7 @@
 ---
 title: How to read and change query parameters in Ruby
 link_title: Query parameters
-subtitle: Read, merge, and preserve pairs
+subtitle: Read, replace, and preserve pairs
 logo: { set: icon-park-outline, name: link }
 category: Ruby libraries
 layout: snippet
@@ -32,7 +32,7 @@ uri.query_values
 ```
 <!-- {: data-highlight="query_values"} -->
 
-**Reads decoded values.** Every value is a string, and `+` becomes a space; see [query_values](https://www.rubydoc.info/gems/addressable/Addressable/URI#query_values-instance_method).
+**Reads decoded values.** Values are strings; a key with no value maps to `nil`, and for HTTP(S) URLs `+` becomes a space; see [query_values](https://www.rubydoc.info/gems/addressable/Addressable/URI#query_values-instance_method).
 
 ### Keep repeated keys
 <!-- {: .-snippet} -->

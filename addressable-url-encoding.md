@@ -1,7 +1,7 @@
 ---
 title: How to URL-encode a string in Ruby
-link_title: URL encoding
-subtitle: Encode values without double escaping
+link_title: URL-encode a string
+subtitle: Encode and decode URL values
 logo: { set: icon-park-outline, name: link }
 category: Ruby libraries
 layout: snippet

@@ -1,7 +1,7 @@
 ---
 title: How to normalize a URL in Ruby
 link_title: Normalize a URL
-subtitle: Canonical forms and sortable queries
+subtitle: Canonical forms and sorted queries
 logo: { set: icon-park-outline, name: link }
 category: Ruby libraries
 layout: snippet
@@ -53,11 +53,11 @@ uri.normalized_query(:sorted)
 
 ```ruby
 uri = Addressable::URI.parse(
-  'http://www.詹姆斯.com/'
+  'http://www.xn--8ws00zhy3a.com/'
 )
 uri.display_uri.to_s
 # => "http://www.詹姆斯.com/"
 ```
 <!-- {: data-highlight="display_uri"} -->
 
-**Keeps Unicode readable.** `normalize` yields the punycode host; `display_uri` decodes it again; see [display_uri](https://www.rubydoc.info/gems/addressable/Addressable/URI#display_uri-instance_method).
+**Keeps Unicode readable.** `display_uri` turns a punycode host back into Unicode; see [display_uri](https://www.rubydoc.info/gems/addressable/Addressable/URI#display_uri-instance_method).

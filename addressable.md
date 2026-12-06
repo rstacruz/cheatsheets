@@ -13,7 +13,7 @@ fragments:
   - "{/segments*}"
   - "to_ascii("
   - "xn--bcher-kva"
-  - "heuristic_parse"
+  - "normalized_query"
   - "inferred_port"
   - "join("
   - "route_from"
@@ -73,11 +73,15 @@ uri = Addressable::URI.parse(
 )
 uri.port          # => 8080
 uri.inferred_port # => 8080
-uri.authority     # => "user:pass@example.com:8080"
-uri.request_uri   # => "/a?q=1"
+
+uri.authority
+# => "user:pass@example.com:8080"
+
+uri.request_uri
+# => "/a?q=1"
 ```
 
-`inferred_port` uses the scheme's default when the URI omits a port.
+With an explicit port, `inferred_port` matches it; it falls back to the scheme default when the port is omitted.
 
 See: [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI)
 
@@ -105,6 +109,7 @@ uri = Addressable::URI.parse('http://example.com/?b=2&a=1&a=0')
 uri.normalized_query(:sorted)
 # => "a=0&a=1&b=2"
 ```
+<!-- {: data-highlight=":sorted"} -->
 
 #### Compacted
 
@@ -113,6 +118,7 @@ uri = Addressable::URI.parse('http://example.com/?b=2&a=1&a=1&&')
 uri.normalized_query(:compacted)
 # => "b=2&a=1"
 ```
+<!-- {: data-highlight=":compacted"} -->
 
 Flags can be combined: `normalized_query(:sorted, :compacted)`.
 
@@ -125,6 +131,7 @@ Addressable::URI.parse('http://example.com') ==
   Addressable::URI.parse('http://example.com:80')
 # => true
 ```
+<!-- {: data-highlight="=="} -->
 
 Comparison normalizes both sides, so a redundant default port does not matter.
 
@@ -168,7 +175,7 @@ See: [join](https://www.rubydoc.info/gems/addressable/Addressable/URI.join)
 base = 'http://example.com/a'
 Addressable::URI.parse(
   'http://example.com/a/b/c'
-).route_from(base)
+).route_from(base).to_s
 # => "a/b/c"
 ```
 <!-- {: data-highlight="route_from"} -->
@@ -188,7 +195,7 @@ uri.query_values
 ```
 <!-- {: data-highlight="query_values"} -->
 
-Values are form-decoded, so `+` becomes a space.
+Values are form-decoded for HTTP(S) URLs, so `+` becomes a space there.
 
 See: [query_values](https://www.rubydoc.info/gems/addressable/Addressable/URI#query_values-instance_method)
 
@@ -229,6 +236,8 @@ See: [form_encode](https://www.rubydoc.info/gems/addressable/Addressable/URI.for
 ### Expand a template
 
 ```ruby
+require 'addressable/template'
+
 template = Addressable::Template.new(
   'http://example.com{/segments*}{?q,page}{#frag}'
 )
@@ -255,6 +264,7 @@ See: [Addressable::Template](https://www.rubydoc.info/gems/addressable/Addressab
 | `{?var*}`  | `{"x" => 1}`  | `?x=1`        |
 | `{&var*}`  | `{"x" => 1}`  | `&x=1`        |
 | `{;var}`   | `a b`         | `;var=a%20b`  |
+<!-- {: .-headers} -->
 
 The operator before the variable name controls delimiters and encoding; `*` expands lists and maps.
 
@@ -369,7 +379,7 @@ Pass `Array` when every pair matters; the default keeps the last value.
 
 See: [query_values](https://www.rubydoc.info/gems/addressable/Addressable/URI#query_values-instance_method)
 
-### Plus and percent twenty
+### Plus in query values
 
 #### Read
 
@@ -385,7 +395,7 @@ Addressable::URI.form_encode('q' => 'a b')
 # => "q=a+b"
 ```
 
-Spaces decode alike, but the writers choose different encodings.
+Spaces decode alike, but `form_encode` writes `+` and `query_values=` writes `%20`.
 
 See: [query_values](https://www.rubydoc.info/gems/addressable/Addressable/URI#query_values-instance_method)
 
@@ -395,6 +405,7 @@ See: [query_values](https://www.rubydoc.info/gems/addressable/Addressable/URI#qu
 Addressable::URI.parse('http://example.com/%zz').to_s
 # => "http://example.com/%zz"
 ```
+<!-- {: data-highlight="%zz"} -->
 
 Parsing is not validation; reject bad input before passing it to the library.
 

@@ -1,6 +1,6 @@
 ---
 title: How to expand and match URI templates in Ruby
-link_title: URI templates
+link_title: Expand URI templates
 subtitle: RFC 6570 expansions and captures
 logo: { set: icon-park-outline, name: link }
 category: Ruby libraries
@@ -26,6 +26,8 @@ links:
 <!-- {: .-snippet} -->
 
 ```ruby
+require 'addressable/template'
+
 template = Addressable::Template.new(
   'https://ex.co/users{/id}{?q}'
 )
@@ -52,7 +54,7 @@ template.match(
 ```
 <!-- {: data-highlight="match"} -->
 
-**Returns captured values.** `match` gives a `Match` with `captures`; `extract` gives a Hash; see [match](https://www.rubydoc.info/gems/addressable/Addressable/Template#match-instance_method).
+**Returns captured values.** `match` gives a `MatchData` with `captures`; `extract` gives a Hash; see [match](https://www.rubydoc.info/gems/addressable/Addressable/Template#match-instance_method).
 
 ### Extract named values
 <!-- {: .-snippet} -->

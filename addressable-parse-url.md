@@ -31,13 +31,14 @@ uri = Addressable::URI.parse(
 )
 uri.scheme   # => "https"
 uri.host     # => "ex.co"
+uri.port     # => 8080
 uri.path     # => "/a/b"
 uri.query    # => "q=1"
 uri.fragment # => "top"
 ```
 <!-- {: data-highlight="Addressable::URI.parse"} -->
 
-**Splits the URL.** `port` is ready as `8080`; components stay as written until you call `normalize`; see [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI).
+**Splits the URL.** Components stay as written until you call `normalize`; see [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI).
 
 ### Infer a default port
 <!-- {: .-snippet} -->

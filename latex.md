@@ -6,7 +6,7 @@ created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29
 last_verified_with: "TeX Live 2025, biblatex 3.21, biber 2.21, beamer 3.77."
-tier: t2
+tier: t3
 logo: { set: simple-icons, name: latex }
 fragments:
   - '\documentclass'

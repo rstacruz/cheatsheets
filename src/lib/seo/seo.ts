@@ -96,7 +96,7 @@ export function getSEOTitle(page: {
     title?: string
     seo_title?: string
     layout?: string
-    tier?: 't1' | 't2' | 't3'
+    tier?: 't1' | 't2' | 't3' | 't4'
     updated?: Date
   }
 }) {

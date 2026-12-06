@@ -7,7 +7,7 @@ created_at: 2021-09-26
 updated: 2026-12-06
 last_verified_at: 2026-12-06
 last_verified_with: "GNU grep 3.12."
-tier: t3
+tier: t4
 intro: |
   [GNU grep](https://www.gnu.org/software/grep/) searches files with regular expressions. This sheet covers options, patterns, and common examples.
 links:

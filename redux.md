@@ -13,7 +13,7 @@ links:
     url: https://redux.js.org/toolkit/introduction/getting-started
   - title: GitHub repository
     url: https://github.com/reduxjs/redux-toolkit
-tier: t3
+tier: t4
 last_verified_with: "Redux Toolkit 2.15.0, React-Redux 9.3.1."
 ---
 

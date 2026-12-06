@@ -6,7 +6,7 @@ category: Node.js
 last_verified_with: "Node.js 26.13.1."
 created_at: 2014-10-23
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   Quick reference to the [Node.js path API](https://nodejs.org/api/path.html).
 links:

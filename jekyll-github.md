@@ -11,7 +11,7 @@ keywords:
   - site.github
   - jekyll-gist
   - jekyll-mentions
-tier: t3
+tier: t4
 intro: |
   GitHub Pages builds Jekyll sites from a branch or GitHub Actions. This reference covers local setup, metadata, and built-in plugins.
 links:

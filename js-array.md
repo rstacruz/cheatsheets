@@ -7,7 +7,7 @@ parent: /javascript
 created_at: 2013-10-14
 updated: 2026-11-25
 last_verified_with: "ECMAScript 2026."
-tier: t3
+tier: t4
 intro: |
   Common operations on JavaScript arrays: indexing, slicing, adding and removing
   items, and iterating.

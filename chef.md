@@ -6,7 +6,7 @@ category: Devops
 last_verified_with: "Chef Infra Client 19.4."
 created_at: 2013-08-24
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   Chef reference for installing Chef Infra, setting up cookbooks, using knife, and running chef-solo recipes.
 links:

@@ -9,7 +9,7 @@ intro: |
 last_verified_with: "git-extras 7.5."
 created_at: 2014-09-05
 updated: 2026-11-25
-tier: t3
+tier: t4
 links:
   - title: git-extras
     url: https://github.com/tj/git-extras

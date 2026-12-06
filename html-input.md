@@ -5,7 +5,7 @@ logo: { set: icon-park-outline, name: textarea }
 category: HTML
 created_at: 2014-07-30
 updated: 2026-11-23
-tier: t3
+tier: t4
 last_verified_with: "WHATWG HTML Living Standard."
 weight: -3
 intro: |

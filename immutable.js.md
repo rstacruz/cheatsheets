@@ -6,7 +6,7 @@ category: JavaScript libraries
 created_at: 2015-11-23
 updated: 2026-11-24
 last_verified_with: "Immutable 5.2.1, verified on Node 26.13.1."
-tier: t3
+tier: t4
 intro: |
   Persistent Map, List, and nested collection operations for immutable JavaScript data.
 links:

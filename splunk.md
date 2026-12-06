@@ -20,7 +20,7 @@ links:
     url: https://help.splunk.com/en/splunk-enterprise/search/search-tutorial/10.6
   - title: SPL for SQL users
     url: https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference/10.6/quick-reference/splunk-spl-for-sql-users
-tier: t3
+tier: t4
 last_verified_with: "Splunk Enterprise 10.6."
 ---
 

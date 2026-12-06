@@ -12,7 +12,7 @@ links:
     url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Regular_expressions
   - title: PCRE2 syntax reference
     url: https://www.pcre2.org/doc/pcre2syntax/
-tier: t3
+tier: t4
 weight: -1
 authors:
   - github: rizqyhi

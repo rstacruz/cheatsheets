@@ -6,7 +6,7 @@ category: Node.js libraries
 last_verified_with: "Parsimmon 1.18.1."
 created_at: 2016-12-12
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   Parsimmon builds parsers by composing small atoms and combinators. This sheet covers basic usage, atoms, combinators, formatting, and the API reference.
 links:

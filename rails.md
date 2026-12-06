@@ -6,7 +6,7 @@ category: Rails
 last_verified_with: "Rails 8.1.4.1."
 created_at: 2012-03-16
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   Rails request handling, view helpers, rendering, and layouts for controllers, views, and responses.
 links:

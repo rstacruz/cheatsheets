@@ -6,7 +6,7 @@ category: Browser APIs
 last_verified_with: "WHATWG HTML Standard, Canvas 2D Context."
 created_at: 2012-10-11
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   HTML canvas reference for drawing shapes, styles, gradients, images, transformations, and animation with the 2D context.
 links:

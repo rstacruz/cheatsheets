@@ -146,7 +146,7 @@ set diffopt+=iwhite
 | --- | --- |
 | `iwhite` | Ignore changes in amount of whitespace |
 | `context:3` | Show three unchanged lines around a change |
-| `algorithm:histogram` | Align moved blocks better |
+| `algorithm:histogram` | Use the histogram diff algorithm |
 | `vertical` | Use vertical splits for `:diffsplit` |
 
 See: [diffopt](https://vimhelp.org/options.txt.html#%27diffopt%27)

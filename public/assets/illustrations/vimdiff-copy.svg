@@ -50,10 +50,10 @@
   <text class="ill-ink mono" x="296" y="152">await save(user)</text>
 
   <text class="ill-key" x="210" y="95" text-anchor="middle">do</text>
-  <path class="ill-arrow" d="M260 100H163" stroke-width="2" />
+  <path class="ill-arrow" d="M262 100H163" stroke-width="2" />
   <path class="ill-head" d="m163 95-5 5 5 5z" />
 
   <text class="ill-key" x="210" y="127" text-anchor="middle">dp</text>
-  <path class="ill-arrow" d="M160 112H257" stroke-width="2" />
+  <path class="ill-arrow" d="M158 112H257" stroke-width="2" />
   <path class="ill-head" d="m257 107 5 5-5 5z" />
 </svg>

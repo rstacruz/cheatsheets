@@ -58,4 +58,4 @@ Loofah.scrub_html5_fragment(
 ```
 <!-- {: data-highlight="Scrubber::STOP"} -->
 
-**Skips removed subtrees.** `STOP` ends traversal below the current node. See [Scrubber](https://rubydoc.info/gems/loofah/Loofah/Scrubber).
+**Stops traversal.** `STOP` prevents the block from visiting descendants. See [Scrubber](https://rubydoc.info/gems/loofah/Loofah/Scrubber).

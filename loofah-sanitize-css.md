@@ -45,6 +45,5 @@ Loofah::Helpers.sanitize_css(
 )
 # => "display:block;color:red;"
 ```
-<!-- {: data-highlight="display:block"} -->
 
 **Normalizes the stylesheet.** Declarations are returned as a semicolon-terminated string. See [Helpers source](https://github.com/flavorjones/loofah/blob/main/lib/loofah/helpers.rb).

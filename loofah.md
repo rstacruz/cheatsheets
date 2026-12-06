@@ -69,7 +69,7 @@ fragment.scrub!(:prune).to_s
 ```
 <!-- {: data-highlight=".scrub!(:prune)"} -->
 
-Parse first when you need to inspect or modify nodes before sanitizing. See: [ScrubBehavior](https://rubydoc.info/gems/loofah/Loofah/ScrubBehavior)
+Use the two-step form when you need the fragment object before scrubbing. See: [ScrubBehavior](https://rubydoc.info/gems/loofah/Loofah/ScrubBehavior)
 
 ### Sanitize a document
 
@@ -105,7 +105,7 @@ Loofah.scrub_html5_fragment(
 ```
 <!-- {: data-highlight=":prune"} -->
 
-Drops unsafe tags with everything under them. See: [Prune](https://rubydoc.info/gems/loofah/Loofah/Scrubbers/Prune)
+Removes the element and its children; no text from that subtree survives. See: [Prune](https://rubydoc.info/gems/loofah/Loofah/Scrubbers/Prune)
 
 ### Escape markup
 
@@ -268,7 +268,7 @@ Loofah.xml_fragment(
 ```
 <!-- {: data-highlight="xml_fragment"} -->
 
-XML fragments can have several roots and no doctype. See: [XML fragments](https://github.com/flavorjones/loofah#loofahxmldocument-and-loofahxmldocumentfragment)
+XML preserves element and attribute case; several roots and no doctype are allowed. See: [XML fragments](https://github.com/flavorjones/loofah#loofahxmldocument-and-loofahxmldocumentfragment)
 
 ### XML documents
 
@@ -292,6 +292,7 @@ Loofah.scrub_html5_fragment(
   :strip
 ).to_s # => "<p>keep alert(1)</p>"
 ```
+<!-- {: data-highlight="alert(1)"} -->
 
 `:strip` turns script contents into visible text; use `:prune` when removing the subtree matters. See: [Strip vs prune](https://rubydoc.info/gems/loofah/Loofah/Scrubbers)
 

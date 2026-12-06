@@ -32,7 +32,7 @@ Loofah.html5_fragment(html).to_s
 ```
 <!-- {: data-highlight="html5_fragment"} -->
 
-**Keeps the markup as given.** Fragments allow multiple roots and add no `html` or `body` tags. See [Fragments vs documents](https://github.com/flavorjones/loofah#side-note-fragments-vs-documents).
+**Keeps roots unwrapped.** Fragments allow multiple roots and add no `html` or `body` tags. See [Fragments vs documents](https://github.com/flavorjones/loofah#side-note-fragments-vs-documents).
 
 ### Add the page structure
 <!-- {: .-snippet} -->
@@ -45,4 +45,4 @@ doc.at_css('body')&.to_html
 ```
 <!-- {: data-highlight="html5_document"} -->
 
-**Adds the page structure.** Documents wrap the input in `html`, `head` and `body`. See [HTML5 documents](https://github.com/flavorjones/loofah#loofahhtml5document-and-loofahhtml5documentfragment).
+**Adds wrappers.** Documents wrap the input in `html`, `head` and `body`. See [HTML5 documents](https://github.com/flavorjones/loofah#loofahhtml5document-and-loofahhtml5documentfragment).

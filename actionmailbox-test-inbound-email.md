@@ -33,7 +33,7 @@ receive_inbound_email_from_mail(
 
 **Creates and routes the mail.** Use it inside an `ActionMailbox::TestCase` test. See [TestHelper#receive_inbound_email_from_mail](https://api.rubyonrails.org/classes/ActionMailbox/TestHelper.html#method-i-receive_inbound_email_from_mail).
 
-### Use an eml fixture
+### Use an .eml fixture
 <!-- {: .-snippet} -->
 
 ```ruby
@@ -42,7 +42,7 @@ receive_inbound_email_from_fixture \
 ```
 <!-- {: data-highlight="receive_inbound_email_from_fixture"} -->
 
-**Loads a saved message.** Eml fixtures live in `test/fixtures/files/`. See [TestHelper#receive_inbound_email_from_fixture](https://api.rubyonrails.org/classes/ActionMailbox/TestHelper.html#method-i-receive_inbound_email_from_fixture).
+**Loads a saved message.** `.eml` fixtures live in `test/fixtures/files/`. See [TestHelper#receive_inbound_email_from_fixture](https://api.rubyonrails.org/classes/ActionMailbox/TestHelper.html#method-i-receive_inbound_email_from_fixture).
 
 ### Use raw MIME
 <!-- {: .-snippet} -->

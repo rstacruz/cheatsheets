@@ -1,5 +1,5 @@
 ---
-title: How to route an incoming email in Rails
+title: How to route an inbound email in Rails
 link_title: Route an inbound email
 subtitle: Rails routing for inbound email
 layout: snippet

@@ -31,7 +31,7 @@ mail.text_part&.decoded
 ```
 <!-- {: data-highlight="mail.decoded; mail.text_part&.decoded"} -->
 
-**Reads parsed headers.** `decoded` works for single-part mail; use `mail.text_part&.decoded` for multipart. See [InboundEmail#mail](https://api.rubyonrails.org/classes/ActionMailbox/InboundEmail.html#method-i-mail).
+**Reads headers and body.** `decoded` works for single-part mail; use `mail.text_part&.decoded` for multipart. See [InboundEmail#mail](https://api.rubyonrails.org/classes/ActionMailbox/InboundEmail.html#method-i-mail).
 
 ### Read attachments
 <!-- {: .-snippet} -->

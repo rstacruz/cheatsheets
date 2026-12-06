@@ -407,7 +407,7 @@ Creates and routes the email in one call.
 
 See: [TestHelper#receive_inbound_email_from_mail](https://api.rubyonrails.org/classes/ActionMailbox/TestHelper.html#method-i-receive_inbound_email_from_mail)
 
-### Use an eml fixture
+### Use an .eml fixture
 
 ```ruby
 receive_inbound_email_from_fixture \

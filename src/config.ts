@@ -4,6 +4,10 @@ export const site = {
   url: 'https://devhints.io',
   title: 'Devhints.io cheatsheets',
   name: 'Devhints',
+  description:
+    'A free collection of developer cheatsheets: concise references for commands, syntax, and APIs.',
+  email: 'hi@ricostacruz.com',
+  keywords: ['developer cheatsheets', 'programming reference', 'devhints.io'],
   author: {
     name: 'Rico Sta. Cruz',
     url: 'https://ricostacruz.com'

@@ -1,0 +1,87 @@
+---
+import ContentPage from '~/components/ContentPage.astro'
+---
+
+<ContentPage
+  title="Privacy"
+  description="What this site collects, and what it does not."
+  path="/privacy"
+>
+  <p>
+    <strong>Last updated: 7 December 2026.</strong> Devhints is a reference
+    site. It does not require an account, does not ask for personal details, and
+    does not sell data. This page describes the limited data that third-party
+    services receive when you use the site.
+  </p>
+
+  <h2>What is stored in your browser</h2>
+  <p>
+    Your light or dark theme choice is saved in your browser's
+    <code>localStorage</code> under the key <code>theme</code>. That value stays
+    on your device and is not sent to the site. No other first-party cookies or
+    local storage entries are set.
+  </p>
+
+  <h2>Analytics</h2>
+  <p>
+    In production the site uses Google Analytics 4 and Fullres page analytics to
+    count visits and understand which sheets are useful. These services may set
+    cookies or similar identifiers and receive your IP address, user agent, the
+    page you visited, and an approximate location. They are not loaded in local
+    development.
+  </p>
+  <ul>
+    <li>
+      <a href="https://policies.google.com/privacy">Google privacy policy</a>
+      and the
+      <a href="https://tools.google.com/dlpage/gaoptout">
+        Google Analytics opt-out
+      </a>
+    </li>
+    <li>
+      <a href="https://fullres.com/">Fullres</a>
+    </li>
+  </ul>
+
+  <h2>Advertising</h2>
+  <p>
+    Some pages show ads from Carbon, a third-party advertising network. The
+    Carbon script loads from a CDN and may use cookies or device identifiers to
+    select and measure ads. See the
+    <a href="https://www.carbonads.net/privacy">Carbon privacy policy</a> for
+    details and choices.
+  </p>
+
+  <h2>Comments</h2>
+  <p>
+    Sheet pages include comments hosted by Disqus. The Disqus scripts load only
+    when the comments section comes into view. Disqus may set cookies and
+    receive your IP address and the page you are reading. See the
+    <a href="https://help.disqus.com/en/articles/1717103-disqus-privacy-policy">
+      Disqus privacy policy
+    </a>
+    .
+  </p>
+
+  <h2>Hosting and logs</h2>
+  <p>
+    The site is served by Cloudflare Workers. Cloudflare processes request
+    metadata such as IP address, request path, and user agent to deliver pages,
+    cache content, and protect the service from abuse. See the
+    <a href="https://www.cloudflare.com/privacypolicy/">
+      Cloudflare privacy policy
+    </a>
+    . Server logs are retained only as long as needed for security and
+    operations.
+  </p>
+
+  <h2>External links and your choices</h2>
+  <p>
+    Sheets link to external documentation; those sites have their own privacy
+    practices. You can block analytics and advertising scripts with a content
+    blocker without affecting the pages themselves. To ask a question or request
+    deletion of data associated with a report, email
+    <a href="mailto:hi@ricostacruz.com">hi@ricostacruz.com</a>. See also
+    <a href="/about">about</a> and <a href="/contact">contact</a>.
+  </p>
+</ContentPage>

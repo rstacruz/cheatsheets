@@ -17,7 +17,9 @@ import FeaturedPages from '~/components/V2017Home/FeaturedPages.astro'
 import Announcements from '~/components/V2017Home/Announcements.astro'
 import SearchForm from '~/components/V2017Sheet/SearchForm.astro'
 import SEO from '~/components/SEO/SEO.astro'
+import JsonLd from '~/components/SEO/JsonLd.astro'
 import Icon from '~/components/Icon.astro'
+import { getJSONLDsForHome } from '~/lib/seo/jsonLd'
 import { sectionHeadingStyles, typeStyles } from '~/styles/CommonStyles'
 import { urls } from '~/config'
 
@@ -34,6 +36,7 @@ const recentPages = getRecentPages(pages, {
 const snippetPages = selectWeeklySnippets(getSnippetPages(pages), new Date())
 
 const seoProps = getSEOPropsForHome()
+const jsonLdSchemas = getJSONLDsForHome()
 const t = {
   title: "Rico's cheatsheets",
   tagline: `Hey! I'm <a href='https://ricostacruz.com'>@rstacruz</a> and this is a modest collection of cheatsheets I've written.`,
@@ -89,6 +92,8 @@ const headingStyles = {
 <BaseLayout>
   <Fragment slot="head">
     <SEO {...seoProps} />
+    <JsonLd schemas={jsonLdSchemas} />
+    <link rel="alternate" type="text/markdown" href="/index.md" />
     <script is:inline>
       var q = new URLSearchParams(location.search).get('q')?.trim()
       if (q) location.replace('/search?q=' + encodeURIComponent(q))
@@ -106,7 +111,7 @@ const headingStyles = {
       <div class="mt-16"></div>
     </div>
 
-    <div class={styles.pagesList} role="main">
+    <main class={styles.pagesList}>
       {/* Featured pages */}
       <FeaturedPages pages={featuredPages} />
 
@@ -174,7 +179,59 @@ const headingStyles = {
         </a>{' '}
         — older cheatsheets
       </p>
-    </div>
+
+      <section class="HomePage__about col-span-full mt-12 border-t border-t-border-strong pt-[24px]">
+        <h2 class={sectionHeadingStyles.root}>What is Devhints?</h2>
+        <div class="max-w-content text-base leading-[1.7] text-muted-foreground [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 [&_code]:font-mono [&_code]:text-sm [&_li]:my-2 [&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6">
+          <p>
+            Devhints is a free collection of developer cheatsheets: concise,
+            one-page references for command-line tools, programming languages,
+            frameworks, and APIs. Each sheet gathers the commands, flags,
+            syntax, and configuration that developers reach for most often, then
+            links to the official documentation for the full explanation.
+          </p>
+          <p>
+            The catalog covers more than 1,200 subjects, from Bash, Git, and Vim
+            to Docker, PostgreSQL, React, and AI coding agents. Use it when you
+            need to remember the shape of a command rather than read a tutorial:
+            how to pass a flag to <code>curl</code>, how a Git rebase works, or
+            which lifecycle methods a component has. The sheets assume you know
+            the basics and want an answer you can copy.
+          </p>
+          <p>
+            Browse by category below, search for a tool name, or start with one
+            of these entry points:
+          </p>
+          <ul>
+            <li>
+              <a href="/latest">Latest cheatsheets</a> — new and recently
+              updated sheets, with the date each one changed.
+            </li>
+            <li>
+              <a href="/snippets">Recipes</a> — short, single-task guides for
+              everyday developer work.
+            </li>
+            <li>
+              <a href="/llms.txt">Site index for agents</a> — when to use the
+              site, how to fetch sheets, and the crawl policy.
+            </li>
+            <li>
+              <a href="/sitemap.xml">Sitemap</a> — every published sheet URL.
+            </li>
+          </ul>
+          <p>
+            Corrections and new sheets come from the
+            <a href="https://github.com/rstacruz/cheatsheets">
+              open-source repository
+            </a>
+            . Sheets that no longer work are
+            <a href="/archive">archived</a> rather than deleted. Read more in
+            <a href="/about">about</a>, <a href="/contact">contact</a>, and
+            <a href="/privacy">privacy</a>.
+          </p>
+        </div>
+      </section>
+    </main>
   </div>
   <Announcements />
 </BaseLayout>

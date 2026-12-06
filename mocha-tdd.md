@@ -6,7 +6,7 @@ category: JavaScript testing
 last_verified_with: "Mocha 12.0.3."
 created_at: 2015-10-05
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   Mocha's TDD interface defines `suite`, `test`, `setup`, and `teardown` for
   JavaScript tests. This sheet covers async tests and Chai assertions.

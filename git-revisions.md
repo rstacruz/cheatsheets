@@ -7,7 +7,7 @@ parent: /git
 last_verified_with: "Git 2.56.0."
 created_at: 2015-09-10
 updated: 2026-11-22
-tier: t3
+tier: t4
 description: ""
 intro: |
   A list of revision specifications you can use with `git log` and many other Git commands. Summarized from `gitrevisions(7)` man page.

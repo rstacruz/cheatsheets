@@ -3,7 +3,7 @@ title: TOML
 subtitle: Minimal config file format
 logo: { src: /assets/logos/toml.svg, mono: true }
 category: Markup
-tier: t2
+tier: t3
 fragments:
   - 'key = "value"'
   - "[table]"

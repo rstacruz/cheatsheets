@@ -20,7 +20,7 @@ links:
     url: https://www.sketch.com/docs/interface-and-settings/the-mac-app-interface/the-command-bar/
   - title: The Canvas
     url: https://www.sketch.com/docs/interface-and-settings/the-mac-app-interface/the-canvas/
-tier: t3
+tier: t4
 last_verified_with: "Sketch 2026.4."
 ---
 

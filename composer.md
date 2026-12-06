@@ -8,7 +8,7 @@ authors:
   - github: benolot
 created_at: 2017-10-31
 updated: 2020-02-23
-tier: t3
+tier: t4
 last_verified_with: "Composer 2.11.2."
 description: |
   Basic guide on how to use Composer, the PHP Package manager.

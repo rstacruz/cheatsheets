@@ -16,7 +16,7 @@ const TIERED = {
   last_verified_at: UPDATED
 }
 
-it.each(['t1', 't2'] as const)('requires a stamp on %s', (tier) => {
+it.each(['t1', 't2', 't3'] as const)('requires a stamp on %s', (tier) => {
   expect(() =>
     SheetFrontmatterSchema.parse({
       ...TIERED,
@@ -26,7 +26,7 @@ it.each(['t1', 't2'] as const)('requires a stamp on %s', (tier) => {
   ).toThrow(/`last_verified_at` is required/)
 })
 
-it.each(['t3', undefined])('allows a missing stamp on %s', (tier) => {
+it.each(['t4', undefined])('allows a missing stamp on %s', (tier) => {
   const parsed = SheetFrontmatterSchema.parse({
     ...TIERED,
     tier,
@@ -62,9 +62,9 @@ test('a stamp does not require updated', () => {
   ).toEqual(UPDATED)
 })
 
-test('every t1 and t2 sheet has a current stamp', async () => {
+test('every t1, t2, and t3 sheet has a current stamp', async () => {
   const tiered = Object.values(await getPages()).filter((page) =>
-    ['t1', 't2'].includes(page.frontmatter.tier ?? '')
+    ['t1', 't2', 't3'].includes(page.frontmatter.tier ?? '')
   )
   expect(tiered.length).toBeGreaterThan(0)
 

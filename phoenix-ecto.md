@@ -14,7 +14,7 @@ links:
     url: https://hexdocs.pm/ecto
   - title: Basic CRUD guide
     url: https://hexdocs.pm/ecto/crud.html
-tier: t3
+tier: t4
 ---
 
 ## Create and read records

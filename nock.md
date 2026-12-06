@@ -6,7 +6,7 @@ category: JavaScript testing
 last_verified_with: "nock 15.0.6."
 created_at: 2014-02-25
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   HTTP mocking for Node.js tests: intercept requests, specify replies, and block real network calls.
 links:

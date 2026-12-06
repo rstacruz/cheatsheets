@@ -5,7 +5,7 @@ subtitle: Image conversion and editing suite
 logo: { src: /assets/logos/imagemagick.svg }
 created_at: 2013-01-25
 updated: 2026-11-25
-tier: t3
+tier: t4
 last_verified_with: "ImageMagick 7.1.2-36."
 intro: |
   A quick reference for common [Imagemagick](https://www.imagemagick.org) commands and switches.

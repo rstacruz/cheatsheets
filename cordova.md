@@ -8,7 +8,7 @@ intro: |
 last_verified_with: "Cordova CLI 13.0."
 created_at: 2014-09-05
 updated: 2026-11-25
-tier: t3
+tier: t4
 links:
   - title: Apache Cordova
     url: https://cordova.apache.org/

@@ -8,7 +8,7 @@ intro: |
 last_verified_with: "BrowserSync 3.0."
 created_at: 2015-04-04
 updated: 2026-11-25
-tier: t3
+tier: t4
 links:
   - title: browsersync.io
     url: https://browsersync.io

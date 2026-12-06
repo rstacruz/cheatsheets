@@ -6,7 +6,7 @@ category: Node.js libraries
 last_verified_with: "Commander.js 15.1."
 created_at: 2013-10-14
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   Commander.js reference for defining CLI options, commands, help output, and process exit handling.
 links:

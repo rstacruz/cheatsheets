@@ -9,7 +9,7 @@ created_at: 2012-03-16
 updated: 2026-11-30
 last_verified_at: 2026-11-30
 last_verified_with: "tmux 3.8."
-tier: t2
+tier: t3
 fragments:
   - "C-b"
   - "tmux new -s work"

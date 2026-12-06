@@ -28,8 +28,8 @@ links:
 - **Subtitle:** one line shown under the title, at most 5 words. It should read naturally after the title: *Python* is a **readable language for scripting**. Sentence case, no leading article, no trailing period. Prefer a concrete noun over a vague one ("CLI argument parser", not "command line tool"). `pnpm test` enforces presence and the word limit.
 - **Link title:** optional short title for homepage and other link lists. Falls back to `title`.
 - **Last verified with:** required for tiered sheets, optional elsewhere (max 160 chars). Records the versions the examples target. Use `<tool> <version>.`, with several versions separated by commas. No dates or PR numbers; `updated:` already records the edit date. ISO dates like `2026-11` and PR references like `#2383` are rejected.
-- **Last verified at:** `YYYY-MM-DD` date of the last upstream check. Required for `t1` and `t2`, optional elsewhere, and never before `updated`. Record a stamp-only edit when a clean check finds nothing new; see [review tiers](tiers.md).
-- **Tier:** `t1` for sheets that move often, `t2` for slower ones, `t3` for best-effort sheets that still get the tiered checks; see [review tiers](tiers.md). Omit it for sheets that need no checks.
+- **Last verified at:** `YYYY-MM-DD` date of the last upstream check. Required for `t1`, `t2`, and `t3`, optional elsewhere, and never before `updated`. Record a stamp-only edit when a clean check finds nothing new; see [review tiers](tiers.md).
+- **Tier:** `t1` for sheets that move weekly, `t2` for stable surfaces, `t3` for frozen specs and mature tools checked every two months, `t4` for best-effort sheets that still get the tiered checks; see [review tiers](tiers.md). Omit it for sheets that need no checks.
 - **Layout:** `snippet` uses the two-column snippet cards and drops "cheatsheet" from the H1. See [snippet layout](#snippet-layout).
 - **Parent:** names the member's index sheet, eg `parent: /javascript`. See [Cross-linking sheets](#cross-linking-sheets).
 - **Logo:** optional square mark for homepage cards. Use `{ src }` for an image under `assets/logos/`, `{ set, name }` for a glyph, and see [Icons](icons.md) for sourcing and validation. See also [Logos](#logos).
@@ -71,7 +71,7 @@ fragments:
 - Keep cards distinct; skip generic `--help`, `install`, `usage`.
 - Order for visual rhythm, not importance.
 
-Untiered and `t3` sheets may omit fragments. `pnpm test` enforces presence and length.
+`t3`, `t4`, and untiered sheets may omit fragments. `pnpm test` enforces presence and length.
 
 ### Logos
 
@@ -90,7 +90,7 @@ logo: { src: /assets/logos/herdr.svg, mono: true }
 - Prefer square marks; no wordmarks.
 - `mono: true` inverts fixed-dark artwork in dark mode.
 
-See [Icons](icons.md) for the full sourcing workflow, squareness rule, and validation command. `pnpm test` checks that marks resolve, files exist, are square, and that every t1/t2/t3 and featured sheet has one.
+See [Icons](icons.md) for the full sourcing workflow, squareness rule, and validation command. `pnpm test` checks that marks resolve, files exist, are square, and that every tiered (t1–t4) and featured sheet has one.
 
 ## Categories
 
@@ -136,7 +136,7 @@ git branch -m new-name
 Renames the checked-out branch; see the [git-branch manual](https://git-scm.com/docs/git-branch).
 ````
 
-`pnpm test` checks the layout marker, the classes, the code-first body, and the explanation link. Review snippet layouts on the T2 cadence.
+`pnpm test` checks the layout marker, the classes, the code-first body, and the explanation link. Review snippet layouts on their parent sheet's cadence.
 
 Snippet pages are left out of the normal homepage category, featured, and recent lists. They appear in a weekly rotating **Snippets** section on the homepage; `/snippets` lists all of them grouped by category.
 

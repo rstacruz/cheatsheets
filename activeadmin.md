@@ -6,7 +6,7 @@ category: Ruby
 last_verified_with: "ActiveAdmin 3.5."
 created_at: 2012-11-25
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   Reference for customizing ActiveAdmin resource listings with scopes, sidebar filters, custom actions, columns, and helpers.
 links:

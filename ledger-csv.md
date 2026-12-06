@@ -6,7 +6,7 @@ category: Plain-text accounting
 created_at: 2014-10-08
 updated: 2026-11-24
 last_verified_with: "Ledger 3.4.1."
-tier: t3
+tier: t4
 intro: |
   How Ledger's csv command exports postings: default columns, report
   query filters, and custom --csv-format output.

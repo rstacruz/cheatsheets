@@ -8,7 +8,7 @@ weight: -3
 created_at: 2015-01-16
 updated: 2026-11-25
 last_verified_with: "ECMAScript 2026."
-tier: t3
+tier: t4
 intro: |
   JavaScript [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date) represents a moment in time.
 links:

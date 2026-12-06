@@ -5,7 +5,7 @@ logo: { set: icon-park-outline, name: layout-one }
 category: CSS
 created_at: 2014-04-28
 updated: 2026-11-23
-tier: t3
+tier: t4
 last_verified_with: "CSS Flexible Box Layout Module Level 1."
 prism_languages: [css]
 weight: -3

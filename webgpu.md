@@ -65,7 +65,7 @@ const queue = device.queue
 ```
 <!-- {: data-highlight="requestDevice("} -->
 
-A successful `requestDevice()` consumes the adapter; request a new adapter for another device.
+An adapter represents a GPU; a device creates resources and owns the queue. `requestDevice()` consumes the adapter, so request a new one for another device.
 
 See: [GPUAdapter.requestDevice()](https://developer.mozilla.org/en-US/docs/Web/API/GPUAdapter/requestDevice)
 
@@ -86,9 +86,54 @@ context.configure({
 ```
 <!-- {: data-highlight="context.configure("} -->
 
-Each frame calls `getCurrentTexture()` for a fresh image to draw into.
+A `GPUCanvasContext` connects the canvas to the device. Each frame draws into a fresh `getCurrentTexture()`.
 
 See: [GPUCanvasContext.configure()](https://developer.mozilla.org/en-US/docs/Web/API/GPUCanvasContext/configure)
+
+### Vertex and fragment
+
+```wgsl
+@vertex
+fn vs(@builtin(vertex_index) i: u32)
+    -> @builtin(position) vec4f {
+  var pos = array<vec2f, 3>(
+    vec2f(0.0, 0.5),
+    vec2f(-0.5, -0.5),
+    vec2f(0.5, -0.5)
+  );
+  return vec4f(pos[i], 0.0, 1.0);
+}
+
+@fragment
+fn fs() -> @location(0) vec4f {
+  return vec4f(1.0, 0.4, 0.2, 1.0);
+}
+```
+<!-- {: data-highlight="@vertex; @fragment"} -->
+
+The vertex stage places corners; the fragment stage colors pixels between them. `vec2f` and `vec4f` are short WGSL aliases; `@location(0)` writes the first render target.
+
+See: [WGSL specification](https://www.w3.org/TR/WGSL/)
+
+### Render pipeline
+
+```js
+const pipeline = device.createRenderPipeline({
+  layout: 'auto',
+  vertex: { module, entryPoint: 'vs' },
+  fragment: {
+    module,
+    entryPoint: 'fs',
+    targets: [{ format }]
+  },
+  primitive: { topology: 'triangle-list' }
+})
+```
+<!-- {: data-highlight="createRenderPipeline("} -->
+
+A render pipeline packages the vertex and fragment shaders with the target format. `layout: 'auto'` infers bindings; `createRenderPipelineAsync()` avoids blocking.
+
+See: [GPUDevice.createRenderPipeline()](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createRenderPipeline)
 
 ### Submit a frame
 
@@ -110,7 +155,7 @@ device.queue.submit([encoder.finish()])
 ```
 <!-- {: data-highlight="queue.submit("} -->
 
-Passes record work into a command buffer. Build the pipeline in [Render pipeline](#render-pipeline) first; `submit()` then runs the frame once.
+Passes record draw commands into a command buffer; `submit()` runs them once and presents the canvas.
 
 See: [GPUCommandEncoder.beginRenderPass()](https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/beginRenderPass)
 
@@ -149,7 +194,7 @@ buffer.unmap()
 ```
 <!-- {: data-highlight="mappedAtCreation"} -->
 
-`mappedAtCreation` works without map usage flags. The size must be a multiple of four bytes.
+`mappedAtCreation` lets the CPU fill a buffer before the GPU uses it, without `MAP_READ` or `MAP_WRITE`. The size must be a multiple of four bytes.
 
 See: [GPUDevice.createBuffer()](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createBuffer)
 
@@ -176,7 +221,7 @@ staging.unmap()
 ```
 <!-- {: data-highlight="copyBufferToBuffer(; mapAsync("} -->
 
-Copy GPU data into a `MAP_READ` staging buffer, map it after submit, and unmap before reuse.
+Storage buffers stay on the GPU. Copy results into a `MAP_READ` staging buffer, map after submit, read them, then unmap before reuse.
 
 See: [GPUBuffer.mapAsync()](https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffer/mapAsync)
 
@@ -202,31 +247,6 @@ See: [GPUBuffer.usage](https://developer.mozilla.org/en-US/docs/Web/API/GPUBuffe
 
 ## Shaders
 
-### Vertex and fragment
-
-```wgsl
-@vertex
-fn vs(@builtin(vertex_index) i: u32)
-    -> @builtin(position) vec4f {
-  var pos = array<vec2f, 3>(
-    vec2f(0.0, 0.5),
-    vec2f(-0.5, -0.5),
-    vec2f(0.5, -0.5)
-  );
-  return vec4f(pos[i], 0.0, 1.0);
-}
-
-@fragment
-fn fs() -> @location(0) vec4f {
-  return vec4f(1.0, 0.4, 0.2, 1.0);
-}
-```
-<!-- {: data-highlight="@vertex; @fragment"} -->
-
-`vec2f` and `vec4f` are short WGSL aliases. `@location(0)` writes the first render target.
-
-See: [WGSL specification](https://www.w3.org/TR/WGSL/)
-
 ### Bindings
 
 ```wgsl
@@ -235,7 +255,7 @@ See: [WGSL specification](https://www.w3.org/TR/WGSL/)
 ```
 <!-- {: data-highlight="@binding(0)"} -->
 
-`@group` selects the bind group slot; `@binding` selects the entry inside that group.
+Bindings connect shader variables to buffers and textures. `@group` picks the bind group slot; `@binding` picks its entry.
 
 See: [GPUDevice.createBindGroupLayout()](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createBindGroupLayout)
 
@@ -302,26 +322,6 @@ See: [WGSL compute shaders](https://www.w3.org/TR/WGSL/#compute-shader-stage)
 
 ## Pipelines
 
-### Render pipeline
-
-```js
-const pipeline = device.createRenderPipeline({
-  layout: 'auto',
-  vertex: { module, entryPoint: 'vs' },
-  fragment: {
-    module,
-    entryPoint: 'fs',
-    targets: [{ format }]
-  },
-  primitive: { topology: 'triangle-list' }
-})
-```
-<!-- {: data-highlight="createRenderPipeline("} -->
-
-`layout: 'auto'` infers bind group layouts. The async variant, `createRenderPipelineAsync()`, avoids blocking.
-
-See: [GPUDevice.createRenderPipeline()](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createRenderPipeline)
-
 ### Compute pipeline
 
 ```js
@@ -332,7 +332,7 @@ const pipeline = device.createComputePipeline({
 ```
 <!-- {: data-highlight="createComputePipeline("} -->
 
-The compute stage needs a shader module and an entry point; buffers arrive through bind groups.
+A compute pipeline runs a shader without drawing. It needs a module and entry point; buffers arrive through bind groups.
 
 See: [GPUDevice.createComputePipeline()](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createComputePipeline)
 
@@ -349,7 +349,7 @@ const bindGroup = device.createBindGroup({
 ```
 <!-- {: data-highlight="getBindGroupLayout("} -->
 
-An inferred layout belongs to one pipeline only. Use an explicit layout to share bindings across pipelines.
+A bind group is the set of buffers and textures a shader uses. `layout: 'auto'` ties it to one pipeline; use an explicit layout to share bindings.
 
 See: [GPUDevice.createBindGroup()](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/createBindGroup)
 
@@ -443,7 +443,7 @@ fn fs(@location(0) uv: vec2f)
 ```
 <!-- {: data-highlight="textureSample("} -->
 
-Bind group entries hold `texture.createView()` and a sampler created with `createSampler()`.
+Sampling reads a color at texture coordinates. Bind group entries hold `texture.createView()` and a sampler created with `createSampler()`.
 
 See: [WGSL texture functions](https://www.w3.org/TR/WGSL/#texture-builtin-functions)
 
@@ -506,7 +506,7 @@ depthStencil: {
 ```
 <!-- {: data-highlight="depthCompare"} -->
 
-Pass `{ view: depth.createView(), depthLoadOp: 'clear', depthStoreOp: 'store' }` as `depthStencilAttachment` in the render pass.
+Depth testing keeps nearer fragments when triangles overlap. Pass `{ view: depth.createView(), depthLoadOp: 'clear', depthStoreOp: 'store' }` as `depthStencilAttachment` in the render pass.
 
 See: [GPUCommandEncoder.beginRenderPass()](https://developer.mozilla.org/en-US/docs/Web/API/GPUCommandEncoder/beginRenderPass)
 
@@ -525,7 +525,7 @@ console.log(error?.message)
 ```
 <!-- {: data-highlight="pushErrorScope(; popErrorScope("} -->
 
-Scopes capture errors from later commands; `popErrorScope()` resolves to `null` when nothing failed.
+GPU validation errors surface asynchronously. Scopes capture errors from later commands; `popErrorScope()` resolves to `null` when nothing failed.
 
 See: [GPUDevice.popErrorScope()](https://developer.mozilla.org/en-US/docs/Web/API/GPUDevice/popErrorScope)
 

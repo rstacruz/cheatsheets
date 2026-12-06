@@ -24,18 +24,18 @@ links:
 <!-- {: .-snippet} -->
 
 ```vim
+:wq
+ZZ
 :w
 :q
-:wq
 :q!
-ZZ
 ZQ
 ```
 <!-- {: data-highlight=":wq; ZZ"} -->
 
-**Writes and quits.** `:w` saves, `:q` closes an unchanged window, `:wq` saves and quits, `:q!` quits without saving, `ZZ` writes only when changed and quits, and `ZQ` quits without saving. See [writing and quitting](https://vimhelp.org/editing.txt.html#write-quit).
+**Saves and quits.** `:wq` writes and closes the window; `ZZ` does so only when changed. `:w` writes, `:q` closes an unchanged window, `:q!` discards changes, and `ZQ` quits without saving. See [writing and quitting](https://vimhelp.org/editing.txt.html#write-quit).
 
-### Every window
+### Quit all windows
 <!-- {: .-snippet} -->
 
 ```vim

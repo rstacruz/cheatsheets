@@ -1,0 +1,64 @@
+<svg class="ill-omp-sessions" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-omp-sessions .ill-node { fill: var(--card); stroke: var(--border); }
+    .ill-omp-sessions .ill-ink { fill: var(--foreground); }
+    .ill-omp-sessions .ill-mute { fill: var(--muted-foreground); }
+    .ill-omp-sessions .ill-accent { fill: var(--primary); }
+    .ill-omp-sessions .ill-arrow { stroke: var(--foreground); fill: none; stroke-width: 1.5; }
+    .ill-omp-sessions .ill-head { fill: var(--foreground); }
+    .ill-omp-sessions text {
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .ill-omp-sessions .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- New session -->
+  <rect class="ill-node" x="164" y="8" width="92" height="40" rx="6" />
+  <text class="ill-ink" x="210" y="26" text-anchor="middle" font-size="10.5">new session</text>
+  <text class="ill-mute" x="210" y="39" text-anchor="middle" font-size="9">own history</text>
+
+  <!-- Current session -->
+  <rect class="ill-node" x="12" y="80" width="112" height="52" rx="6" />
+  <text class="ill-ink" x="22" y="100" font-size="11">current</text>
+  <text class="ill-mute mono" x="22" y="116" font-size="9.5">session.jsonl</text>
+  <circle class="ill-accent" cx="110" cy="94" r="3" />
+
+  <!-- Latest session -->
+  <rect class="ill-node" x="164" y="80" width="92" height="52" rx="6" />
+  <text class="ill-ink" x="210" y="100" text-anchor="middle" font-size="11">latest</text>
+  <text class="ill-mute" x="210" y="116" text-anchor="middle" font-size="10">resumed</text>
+
+  <!-- omp -c: current to latest -->
+  <path class="ill-arrow" d="M124 106h34" />
+  <path class="ill-head" d="M158 101l6 5-6 5z" />
+  <text class="ill-mute mono" x="144" y="96" text-anchor="middle" font-size="9.5">omp -c</text>
+
+  <!-- fork: latest to a new session -->
+  <path class="ill-arrow" d="M210 80V54" />
+  <path class="ill-head" d="M205 54l5-6 5 6z" />
+  <text class="ill-mute mono" x="220" y="67" font-size="9.5">fork</text>
+
+  <!-- omp -r: picker -->
+  <path class="ill-arrow" d="M256 106h46" />
+  <path class="ill-head" d="M302 101l6 5-6 5z" />
+  <text class="ill-mute mono" x="282" y="96" text-anchor="middle" font-size="9.5">omp -r</text>
+
+  <rect class="ill-node" x="308" y="36" width="100" height="140" rx="6" />
+  <text class="ill-mute" x="318" y="54">resume</text>
+
+  <rect class="ill-node" x="314" y="60" width="88" height="30" rx="4" />
+  <rect class="ill-accent" x="314" y="60" width="3" height="30" rx="1.5" />
+  <text class="ill-ink mono" x="322" y="74" font-size="11">app</text>
+  <text class="ill-mute" x="322" y="85" font-size="9">2m ago</text>
+
+  <rect class="ill-node" x="314" y="96" width="88" height="30" rx="4" />
+  <text class="ill-ink mono" x="322" y="110" font-size="11">api</text>
+  <text class="ill-mute" x="322" y="121" font-size="9">yesterday</text>
+
+  <rect class="ill-node" x="314" y="132" width="88" height="30" rx="4" />
+  <text class="ill-ink mono" x="322" y="146" font-size="11">web</text>
+  <text class="ill-mute" x="322" y="157" font-size="9">3d ago</text>
+
+  <text class="ill-mute" x="358" y="173" text-anchor="middle" font-size="9">all projects</text>
+</svg>

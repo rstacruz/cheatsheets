@@ -1,0 +1,58 @@
+<svg class="ill-omp-tui" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-omp-tui .ill-frame { fill: var(--card); stroke: var(--border); }
+    .ill-omp-tui .ill-rule { stroke: var(--border); fill: none; }
+    .ill-omp-tui .ill-box { fill: var(--card); stroke: var(--border); }
+    .ill-omp-tui .ill-ink { fill: var(--foreground); }
+    .ill-omp-tui .ill-mute { fill: var(--muted-foreground); }
+    .ill-omp-tui .ill-accent { fill: var(--primary); }
+    .ill-omp-tui text {
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .ill-omp-tui .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Terminal surface -->
+  <rect class="ill-frame" x="8" y="8" width="404" height="184" rx="8" />
+  <path class="ill-rule" d="M8 34h404" />
+
+  <!-- Status line -->
+  <circle class="ill-accent" cx="22" cy="22" r="3" />
+  <text class="ill-ink" x="32" y="26">opus</text>
+  <text class="ill-mute" x="362" y="26" text-anchor="end" font-size="10">git</text>
+  <text class="ill-mute mono" x="398" y="26" text-anchor="end">main</text>
+
+  <!-- Transcript -->
+  <text class="ill-mute mono" x="20" y="50">&gt;</text>
+  <text class="ill-ink mono" x="32" y="50">check the retry timeout</text>
+
+  <rect class="ill-box" x="20" y="58" width="160" height="24" rx="4" />
+  <rect class="ill-accent" x="20" y="58" width="3" height="24" rx="1.5" />
+  <text class="ill-ink mono" x="30" y="74">read src/api.ts</text>
+
+  <text class="ill-mute mono" x="24" y="100" font-size="10.5">retry has no AbortSignal</text>
+  <text class="ill-ink mono" x="24" y="116" font-size="10.5">handleRequest() never cancels</text>
+  <rect class="ill-accent" x="213" y="105" width="7" height="12" rx="1" />
+
+  <!-- Composer -->
+  <rect class="ill-box" x="20" y="128" width="380" height="30" rx="6" />
+  <text class="ill-accent mono" x="30" y="147">&gt;</text>
+  <rect class="ill-accent" x="44" y="137" width="1.5" height="12" />
+  <text class="ill-mute" x="52" y="147">Ask a follow-up</text>
+
+  <!-- Key hints -->
+  <rect class="ill-box" x="20" y="164" width="42" height="18" rx="3" />
+  <text class="ill-ink mono" x="41" y="177" text-anchor="middle" font-size="9.5">Enter</text>
+  <text class="ill-mute" x="68" y="177" font-size="10.5">send</text>
+  <circle class="ill-mute" cx="118" cy="173" r="1.5" />
+
+  <rect class="ill-box" x="132" y="164" width="30" height="18" rx="3" />
+  <text class="ill-ink mono" x="147" y="177" text-anchor="middle" font-size="9.5">Esc</text>
+  <text class="ill-mute" x="168" y="177" font-size="10.5">interrupt</text>
+  <circle class="ill-mute" cx="236" cy="173" r="1.5" />
+
+  <rect class="ill-box" x="248" y="164" width="50" height="18" rx="3" />
+  <text class="ill-ink mono" x="273" y="177" text-anchor="middle" font-size="9.5">Ctrl+O</text>
+  <text class="ill-mute" x="304" y="177" font-size="10.5">output</text>
+</svg>

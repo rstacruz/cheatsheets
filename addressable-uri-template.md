@@ -73,7 +73,7 @@ result['query']['y'] # => "two words"
 ```
 <!-- {: data-highlight="extract"} -->
 
-**Names the captures.** The `*` modifier expands the query into a Hash of values; see [extract](https://www.rubydoc.info/gems/addressable/Addressable/Template#extract-instance_method).
+**Returns named values.** `extract` maps each variable to its value; `{?query*}` collects the query parameters into a Hash; see [extract](https://www.rubydoc.info/gems/addressable/Addressable/Template#extract-instance_method).
 
 ### Fill only some variables
 <!-- {: .-snippet} -->

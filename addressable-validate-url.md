@@ -39,9 +39,9 @@ end
 ```
 <!-- {: data-highlight="InvalidURIError"} -->
 
-**Rescues parse errors.** It rejects non-strings, whitespace, invalid ports, and brackets; `parse` has no `valid?` predicate; see [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI).
+**Rescues parse errors.** It rejects non-strings, blank strings, invalid ports, and host brackets that do not wrap an IP literal; `parse` has no `valid?` predicate; see [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI).
 
-### Check a URL
+### Try the validator
 <!-- {: .-snippet} -->
 
 ```ruby
@@ -56,7 +56,7 @@ valid_uri?(nil) # => false
 valid_uri?(' ') # => false
 ```
 
-**Reports a verdict.** Nil, whitespace, and malformed URLs are rejected; see [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI).
+**Uses the helper above.** These calls show accepted and rejected inputs; see [Addressable::URI](https://www.rubydoc.info/gems/addressable/Addressable/URI).
 
 ### Bound untrusted input
 <!-- {: .-snippet} -->

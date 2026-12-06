@@ -62,4 +62,4 @@ uri.display_uri.to_s
 ```
 <!-- {: data-highlight="display_uri"} -->
 
-**Keeps Unicode readable.** `display_uri` turns a punycode host back into Unicode; see [display_uri](https://www.rubydoc.info/gems/addressable/Addressable/URI#display_uri-instance_method).
+**Keeps Unicode readable.** `display_uri` normalizes the URL, then returns the host in Unicode; see [display_uri](https://www.rubydoc.info/gems/addressable/Addressable/URI#display_uri-instance_method).

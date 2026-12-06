@@ -18,7 +18,7 @@ fragments:
   - "join("
   - "route_from"
   - "%20"
-  - "a+b"
+  - "hello+world"
   - "InvalidURIError"
   - "RFC 6570"
 created_at: 2026-12-06
@@ -179,6 +179,8 @@ Addressable::URI.parse(
 # => "a/b/c"
 ```
 <!-- {: data-highlight="route_from"} -->
+
+The base is treated as a file; add a trailing `/` to route from its directory instead.
 
 See: [route_from](https://www.rubydoc.info/gems/addressable/Addressable/URI#route_from-instance_method)
 
@@ -376,26 +378,6 @@ Addressable::URI.parse(
 ```
 
 Pass `Array` when every pair matters; the default keeps the last value.
-
-See: [query_values](https://www.rubydoc.info/gems/addressable/Addressable/URI#query_values-instance_method)
-
-### Plus in query values
-
-#### Read
-
-```ruby
-Addressable::URI.parse('http://example.com/?q=a+b').query_values
-# => {"q" => "a b"}
-```
-
-#### Write
-
-```ruby
-Addressable::URI.form_encode('q' => 'a b')
-# => "q=a+b"
-```
-
-Spaces decode alike, but `form_encode` writes `+` and `query_values=` writes `%20`.
 
 See: [query_values](https://www.rubydoc.info/gems/addressable/Addressable/URI#query_values-instance_method)
 

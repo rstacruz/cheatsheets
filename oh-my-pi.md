@@ -15,7 +15,7 @@ fragments:
   - "omp -p"
   - "omp -c"
   - "omp -r"
-  - "omp --goal"
+  - "/goal"
   - "omp --model opus"
   - "omp --profile"
   - "/compact"

@@ -44,4 +44,4 @@ doc.at_css('body')&.to_html
 ```
 <!-- {: data-highlight="html5_document"} -->
 
-**Adds the page structure.** Documents wrap the input in `html`, `head` and `body`. See [HTML5 documents](https://github.com/flavorjones/loofah#the-loofahhtml5document-and-loofahhtml5documentfragment).
+**Adds the page structure.** Documents wrap the input in `html`, `head` and `body`. See [HTML5 documents](https://github.com/flavorjones/loofah#loofahhtml5document-and-loofahhtml5documentfragment).

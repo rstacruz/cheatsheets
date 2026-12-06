@@ -24,6 +24,7 @@ links:
 <!-- {: .-snippet} -->
 
 ```ruby
+require 'loofah'
 require 'loofah/helpers'
 
 css = 'background:url(javascript:alert(1));' \

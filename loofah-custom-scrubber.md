@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: code-brackets }
 category: Ruby libraries
 layout: snippet
 parent: /loofah
-description: 'Build a `Loofah::Scrubber` block and pass it to `scrub!` to rename nodes or remove subtrees in HTML and XML.'
+description: 'Build a `Loofah::Scrubber` block and pass it to `Loofah.scrub_html5_fragment` to rename nodes or remove subtrees in HTML and XML.'
 last_verified_with: "Loofah 2.25.3, Nokogiri 1.19.7, Ruby 3.4.13."
 created_at: 2026-12-07
 updated: 2026-12-07
@@ -32,7 +32,8 @@ end
 
 Loofah.scrub_html5_fragment(
   '<span>a</span><p>b</p>', rename
-).to_s # => "<strong>a</strong><p>b</p>"
+).to_s
+# => "<strong>a</strong><p>b</p>"
 ```
 <!-- {: data-highlight="Loofah::Scrubber"} -->
 

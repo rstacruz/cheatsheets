@@ -213,7 +213,7 @@ Loofah.scrub_html5_fragment(
 ```
 <!-- {: data-highlight=":nofollow"} -->
 
-Relation scrubbers append `rel` or `target` without overwriting existing values. See: [Scrubbers](https://rubydoc.info/gems/loofah/Loofah/Scrubbers)
+Relation scrubbers append to `rel`; `:targetblank` sets `target="_blank"`. See: [Scrubbers](https://rubydoc.info/gems/loofah/Loofah/Scrubbers)
 
 ### Chain scrubbers
 
@@ -253,7 +253,7 @@ Loofah.html5_document(
 ```
 <!-- {: data-highlight="html5_document"} -->
 
-Use a document only for a full page with one root element. See: [HTML5 documents](https://github.com/flavorjones/loofah#the-loofahhtml5document-and-loofahhtml5documentfragment)
+Use a document only for a full page with one root element. See: [HTML5 documents](https://github.com/flavorjones/loofah#loofahhtml5document-and-loofahhtml5documentfragment)
 
 ### XML fragments
 
@@ -264,7 +264,7 @@ Loofah.xml_fragment(
 ```
 <!-- {: data-highlight="xml_fragment"} -->
 
-XML fragments can have several roots and no doctype. See: [XML fragments](https://github.com/flavorjones/loofah#the-loofahxmldocument-and-loofahxmldocumentfragment)
+XML fragments can have several roots and no doctype. See: [XML fragments](https://github.com/flavorjones/loofah#loofahxmldocument-and-loofahxmldocumentfragment)
 
 ### XML documents
 
@@ -276,11 +276,11 @@ Loofah.xml_document(
 ```
 <!-- {: data-highlight="xml_document"} -->
 
-XML documents have a single root and keep the XML declaration. See: [XML documents](https://github.com/flavorjones/loofah#the-loofahxmldocument-and-loofahxmldocumentfragment)
+XML documents have a single root and keep the XML declaration. See: [XML documents](https://github.com/flavorjones/loofah#loofahxmldocument-and-loofahxmldocumentfragment)
 
 ## Avoid unsafe input
 
-### Strip leaves script text
+### `:strip` leaves script text
 
 ```ruby
 Loofah.scrub_html5_fragment(
@@ -310,13 +310,14 @@ Loofah.scrub_html5_fragment(
   '<svg><script>alert(1)</script>' \
   '<circle r="1"/></svg>',
   :prune
-).to_s # => "<svg><circle r=\"1\"></circle></svg>"
+).to_s
+# => "<svg><circle r=\"1\"></circle></svg>"
 ```
 <!-- {: data-highlight="<script>"} -->
 
 Scripts inside SVG and MathML are pruned too. See: [HTML5 scrub](https://rubydoc.info/gems/loofah/Loofah/HTML5/Scrub)
 
-### XML is not safelisted
+### XML uses the HTML safelist
 
 ```ruby
 Loofah.scrub_xml_fragment(
@@ -324,7 +325,7 @@ Loofah.scrub_xml_fragment(
 ).to_s # => ""
 ```
 
-Built-in HTML sanitizers do not apply to XML; use a custom scrubber for XML input. See: [Scrubbers](https://rubydoc.info/gems/loofah/Loofah/Scrubbers)
+Built-in scrubbers apply HTML5 safelist rules to XML, so `<root>` is pruned; use a custom scrubber for XML-aware rules. See: [Scrubbers](https://rubydoc.info/gems/loofah/Loofah/Scrubbers)
 
 ## Extract text
 
@@ -344,7 +345,8 @@ Loofah.html5_fragment(
 ```ruby
 Loofah.html5_fragment(
   '<h1>Title</h1><div>Content<br>Next line</div>'
-).to_text # => "\nTitle\n\nContent\nNext line\n"
+).to_text
+# => "\nTitle\n\nContent\nNext line\n"
 ```
 <!-- {: data-highlight=".to_text"} -->
 

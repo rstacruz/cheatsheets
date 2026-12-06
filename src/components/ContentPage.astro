@@ -1,0 +1,50 @@
+---
+import BaseLayout from './BaseLayout.astro'
+import TopNav from './TopNav.astro'
+import SEO from './SEO/SEO.astro'
+import { site } from '~/config'
+import { typeStyles } from '~/styles/CommonStyles'
+
+export type Props = {
+  title: string
+  description: string
+  path: string
+}
+
+const { title, description, path } = Astro.props as Props
+const url = `${site.url}${path}`
+
+const styles = {
+  body: 'V2017Sheet__body max-w-content p-6 md:px-8 mx-auto',
+  heading: 'SiteHeading__root my-12',
+  title: `SiteHeading__h1 ${typeStyles.manrope} text-5xl text-heading`,
+  tagline: 'SiteHeading__tagline mt-4 text-xl text-muted-foreground',
+  content:
+    'ContentPage__content max-w-content text-base text-muted-foreground ' +
+    '[&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-heading ' +
+    '[&_p]:my-4 [&_p]:leading-[1.7] ' +
+    '[&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:my-2 ' +
+    '[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 ' +
+    '[&_strong]:text-foreground'
+}
+---
+
+<BaseLayout>
+  <Fragment slot="head">
+    <SEO
+      title={`${title} — Devhints`}
+      links={{ canonical: url }}
+      meta={{ description }}
+    />
+  </Fragment>
+  <TopNav noEdit noShare />
+  <div class={styles.body}>
+    <div class={styles.heading}>
+      <h1 class={styles.title}>{title}</h1>
+      <p class={styles.tagline}>{description}</p>
+    </div>
+    <div class={styles.content}>
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

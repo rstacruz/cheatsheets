@@ -1,9 +1,25 @@
+export type JsonLdContactPoint = {
+  '@type': 'ContactPoint'
+  contactType: string
+  email?: string
+  url?: string
+  availableLanguage?: string[]
+}
+
+export type JsonLdPostalAddress = {
+  '@type': 'PostalAddress'
+  addressLocality?: string
+  addressCountry?: string
+}
+
 export type JsonLdOrganization = {
   '@context'?: 'https://schema.org'
   '@type': 'Organization'
   '@id': string
   name: string
   url: string
+  description?: string
+  email?: string
   logo: {
     '@type': 'ImageObject'
     url: string
@@ -11,6 +27,10 @@ export type JsonLdOrganization = {
     height: number
   }
   sameAs: string[]
+  contactPoint?: JsonLdContactPoint[]
+  address?: JsonLdPostalAddress
+  knowsAbout?: string[]
+  keywords?: string[]
 }
 
 export type JsonLdPerson = {
@@ -47,6 +67,8 @@ export type JsonLdWebSite = {
   '@id': string
   url: string
   name: string
+  description?: string
+  keywords?: string[]
   inLanguage: string
   publisher: JsonLdOrganization
   potentialAction: {

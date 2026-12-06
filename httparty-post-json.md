@@ -29,17 +29,20 @@ links:
 require 'httparty'
 require 'json'
 
-HTTParty.post(
+response = HTTParty.post(
   'https://httpbin.org/post',
   body: { name: 'Ada' }.to_json,
   headers: {
     'Content-Type' => 'application/json'
   }
 )
+
+response.parsed_response['json']
+# => {"name" => "Ada"}
 ```
 <!-- {: data-highlight="to_json"} -->
 
-**Serializes the hash.** A hash body is form-encoded; send a JSON string and set the content type yourself. See [Posting JSON](https://github.com/jnunemaker/httparty/tree/main/docs#posting-json).
+**Serializes the hash.** A hash body is form-encoded; send a JSON string and set the content type yourself. httpbin echoes it under `json`. See [Posting JSON](https://github.com/jnunemaker/httparty/tree/main/docs#posting-json).
 
 ### Build it with JSON.generate
 <!-- {: .-snippet} -->
@@ -60,22 +63,3 @@ HTTParty.post(
 
 **Uses the standard library.** `JSON.generate` and `to_json` both produce the string HTTParty needs. See [Posting JSON](https://github.com/jnunemaker/httparty/tree/main/docs#posting-json).
 
-### Check the echoed payload
-<!-- {: .-snippet} -->
-
-```ruby
-require 'json'
-
-response = HTTParty.post(
-  'https://httpbin.org/post',
-  body: { name: 'Ada' }.to_json,
-  headers: {
-    'Content-Type' => 'application/json'
-  }
-)
-response.parsed_response['json']
-# => {"name" => "Ada"}
-```
-<!-- {: data-highlight="parsed_response['json']"} -->
-
-**Reads the decoded body.** httpbin echoes the parsed object under `json`, confirming the server saw JSON. See [Posting JSON](https://github.com/jnunemaker/httparty/tree/main/docs#posting-json).

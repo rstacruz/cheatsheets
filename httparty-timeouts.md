@@ -1,5 +1,5 @@
 ---
-title: How to set open and read timeouts in HTTParty
+title: How to set open, read, and write timeouts in HTTParty
 link_title: HTTParty timeouts
 subtitle: Bound each request phase
 logo: { set: icon-park-outline, name: time }

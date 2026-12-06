@@ -28,7 +28,9 @@ links:
 ```ruby
 response = HTTParty.get(url)
 
-unless response.success?
+if response.success?
+  response.parsed_response
+else
   warn "failed: #{response.code}"
 end
 ```

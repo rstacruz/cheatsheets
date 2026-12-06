@@ -99,6 +99,20 @@ A hash body is form-encoded; JSON needs a string body and a content type.
 
 See: [Posting JSON](https://github.com/jnunemaker/httparty/tree/main/docs#posting-json)
 
+### Other verbs
+
+```ruby
+HTTParty.put(url, body: { name: 'Ada' })
+HTTParty.patch(url, body: { name: 'Ada' })
+HTTParty.delete(url)
+HTTParty.head(url)
+```
+<!-- {: data-highlight="HTTParty.put; HTTParty.patch; HTTParty.delete; HTTParty.head"} -->
+
+These verbs take the same option hash as `get` and `post`.
+
+See: [HTTParty](https://www.rubydoc.info/gems/httparty/HTTParty)
+
 ### Query parameters
 
 ```ruby
@@ -111,7 +125,7 @@ response.parsed_response.size  # => 2
 ```
 <!-- {: data-highlight="query:"} -->
 
-The query hash is encoded into the URL; arrays produce repeated keys.
+The query hash is encoded into the URL; arrays become `key[]=value` pairs.
 
 See: [HTTParty::Request](https://www.rubydoc.info/gems/httparty/HTTParty/Request)
 
@@ -183,23 +197,9 @@ end
 ```
 <!-- {: data-highlight="default_params"} -->
 
-`default_params` merge into every query; a per-call `query:` value wins.
+`headers` applies to every request; `default_params` merge into every query, and a per-call `query:` value wins.
 
 See: [default_params](https://www.rubydoc.info/gems/httparty/HTTParty/ClassMethods#default_params-instance_method)
-
-### Other verbs
-
-```ruby
-HTTParty.put(url, body: { name: 'Ada' })
-HTTParty.patch(url, body: { name: 'Ada' })
-HTTParty.delete(url)
-HTTParty.head(url)
-```
-<!-- {: data-highlight="HTTParty.put; HTTParty.patch; HTTParty.delete; HTTParty.head"} -->
-
-These verbs take the same option hash as `get` and `post`.
-
-See: [HTTParty](https://www.rubydoc.info/gems/httparty/HTTParty)
 
 ### Basic auth
 

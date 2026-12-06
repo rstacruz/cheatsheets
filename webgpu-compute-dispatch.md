@@ -25,6 +25,9 @@ links:
 <!-- {: .-snippet} -->
 
 ```js
+const encoder = device.createCommandEncoder()
+const pass = encoder.beginComputePass()
+
 pass.setPipeline(pipeline)
 pass.setBindGroup(0, bindGroup)
 pass.dispatchWorkgroups(Math.ceil(count / 64))

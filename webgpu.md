@@ -86,7 +86,7 @@ context.configure({
 ```
 <!-- {: data-highlight="context.configure("} -->
 
-Configure once. Each frame calls `getCurrentTexture()` for a fresh image to draw into.
+Each frame calls `getCurrentTexture()` for a fresh image to draw into.
 
 See: [GPUCanvasContext.configure()](https://developer.mozilla.org/en-US/docs/Web/API/GPUCanvasContext/configure)
 
@@ -373,9 +373,15 @@ See: [GPURenderPassEncoder.draw()](https://developer.mozilla.org/en-US/docs/Web/
 <!-- {: .-figure } -->
 
 ```js
+const encoder = device.createCommandEncoder()
+const pass = encoder.beginComputePass()
+
 pass.setPipeline(pipeline)
 pass.setBindGroup(0, bindGroup)
 pass.dispatchWorkgroups(Math.ceil(count / 64))
+pass.end()
+
+device.queue.submit([encoder.finish()])
 ```
 <!-- {: data-highlight="dispatchWorkgroups("} -->
 
@@ -437,7 +443,7 @@ fn fs(@location(0) uv: vec2f)
 ```
 <!-- {: data-highlight="textureSample("} -->
 
-Bind entries hold `texture.createView()` and a sampler created with `createSampler()`.
+Bind group entries hold `texture.createView()` and a sampler created with `createSampler()`.
 
 See: [WGSL texture functions](https://www.w3.org/TR/WGSL/#texture-builtin-functions)
 
@@ -570,8 +576,8 @@ See: [GPUAdapter.requestDevice()](https://developer.mozilla.org/en-US/docs/Web/A
 
 - [WebGPU read buffer](./webgpu-read-buffer)
 - [WebGPU compute dispatch](./webgpu-compute-dispatch)
-- [WebGPU copy texture to buffer](./webgpu-copy-texture-to-buffer)
-- [WebGPU catch errors](./webgpu-error-handling)
+- [WebGPU copy texture](./webgpu-copy-texture-to-buffer)
+- [WebGPU error handling](./webgpu-error-handling)
 - [WebGPU image to texture](./webgpu-image-to-texture)
 - [WebGPU uniform alignment](./webgpu-uniform-alignment)
 - [WebGPU texture sampling](./webgpu-texture-sampling)

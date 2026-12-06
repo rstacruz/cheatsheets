@@ -7,7 +7,7 @@ created_at: 2026-11-21
 updated: 2026-11-21
 last_verified_at: 2026-11-22
 last_verified_with: "GNU xargs 0.8.0."
-tier: t2
+tier: t3
 fragments:
   - "xargs -t -n 1"
   - "-print0"

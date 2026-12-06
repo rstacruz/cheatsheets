@@ -4,7 +4,7 @@ subtitle: Shelve work in progress
 logo: { set: icon-park-outline, name: inbox }
 category: Git
 parent: /git
-tier: t2
+tier: t3
 fragments:
   - "git stash"
   - "stash push -m"

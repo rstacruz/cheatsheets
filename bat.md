@@ -7,7 +7,7 @@ created_at: 2026-11-23
 updated: 2026-11-23
 last_verified_at: 2026-11-23
 last_verified_with: "bat 0.26.1."
-tier: t2
+tier: t3
 fragments:
   - "bat hello.py"
   - "bat -n"

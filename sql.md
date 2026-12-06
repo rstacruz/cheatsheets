@@ -7,7 +7,7 @@ weight: -10
 created_at: 2026-11-23
 updated: 2026-11-23
 last_verified_at: 2026-11-23
-tier: t2
+tier: t3
 last_verified_with: "SQLite 3.54.0, PostgreSQL 19."
 fragments:
   - "SELECT"

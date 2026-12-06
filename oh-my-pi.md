@@ -27,6 +27,9 @@ fragments:
   - "Shift+Tab"
   - "Ctrl+O"
   - "Esc"
+  - "/vibe"
+  - "/advisor"
+  - "/omfg"
 keywords:
   - AI coding agent
   - omp CLI
@@ -80,9 +83,24 @@ The first launch opens a setup wizard for sign-in, model, glyphs, layout and the
 
 See: [Quickstart](https://omp.sh/docs/quickstart)
 
+### Keys to remember
+
+| Key              | Action                         |
+| ---------------- | ------------------------------ |
+| `Enter`          | Send the prompt                |
+| `Esc`            | Interrupt the running turn     |
+| `Ctrl+P`         | Cycle role models              |
+| `Shift+Tab`      | Cycle thinking level           |
+| `Ctrl+Q`         | Queue a follow-up message      |
+| `Ctrl+D`         | Quit on an empty prompt        |
+
+<!-- {: .-shortcuts} -->
+
+See: [Keybindings](https://omp.sh/docs/keybindings)
+
 ### Run a task
 
-![The omp TUI shows the model and git branch on the status line, a compact read tool card, streamed output above the composer, and Enter, Esc and Ctrl+O hints along the bottom](/assets/illustrations/omp-tui-task.svg "Tool calls stay compact; the composer is always ready.")
+![The omp TUI shows the model and git branch on the status line, a compact read tool card, streamed output above the composer, and Enter, Esc and Ctrl+O hints along the bottom](/assets/illustrations/omp-tui-task.svg "Esc interrupts mid-turn; the composer stays ready.")
 <!-- {: .-figure } -->
 
 - `Enter` sends the prompt; tool cards show reads, edits and shell commands.
@@ -90,6 +108,17 @@ See: [Quickstart](https://omp.sh/docs/quickstart)
 - `Ctrl+O` expands tool output; `Ctrl+Shift+O` cycles detail level.
 
 See: [Using omp](https://omp.sh/docs/using)
+
+### One-shot prompt
+
+```bash
+omp -p "Summarize the last commit"
+```
+<!-- {: data-highlight="-p"} -->
+
+Print mode answers once, then exits without the interactive UI.
+
+See: [Headless & CI](https://omp.sh/docs/headless)
 
 ### Review changes
 
@@ -141,33 +170,7 @@ Press `Tab` in the picker to search sessions from every project.
 
 See: [Sessions](https://omp.sh/docs/sessions)
 
-### Keys to remember
-
-| Key              | Action                         |
-| ---------------- | ------------------------------ |
-| `Enter`          | Send the prompt                |
-| `Esc`            | Interrupt the running turn     |
-| `Ctrl+P`         | Cycle role models              |
-| `Shift+Tab`      | Cycle thinking level           |
-| `Ctrl+Q`         | Queue a follow-up message      |
-| `Ctrl+D`         | Quit on an empty prompt        |
-
-<!-- {: .-shortcuts} -->
-
-See: [Keybindings](https://omp.sh/docs/keybindings)
-
 ## Shell commands
-
-### One-shot prompt
-
-```bash
-omp -p "Summarize the last commit"
-```
-<!-- {: data-highlight="-p"} -->
-
-Print mode answers once, then exits without the interactive UI.
-
-See: [Headless & CI](https://omp.sh/docs/headless)
 
 ### Pipe input
 
@@ -379,7 +382,6 @@ See: [Context & compaction](https://omp.sh/docs/context)
 /plan
 /goal Ship the importer fix
 ```
-<!-- {: data-highlight="/plan; /goal"} -->
 
 Plan mode waits for approval before edits; goal mode keeps working toward an objective.
 
@@ -431,6 +433,79 @@ See: [Plugins](https://omp.sh/docs/plugins)
 <!-- {: data-highlight="/settings; /hotkeys; /extensions"} -->
 
 See: [Settings](https://omp.sh/docs/settings)
+
+## Distinctive workflows
+
+### Direct parallel workers
+
+```text
+/vibe
+```
+<!-- {: data-highlight="/vibe"} -->
+
+The session becomes a director; `fast` and `good` workers keep their own conversations. Give each worker separate files.
+
+See: [Vibe mode](https://omp.sh/docs/vibe)
+
+### Add an advisor
+
+```text
+/advisor on
+/advisor status
+```
+<!-- {: data-highlight="/advisor on"} -->
+
+A second model reviews each step and returns `nit`, `concern` or `blocker` notes. Put priorities in `WATCHDOG.md`.
+
+See: [Advisor](https://omp.sh/docs/advisor)
+
+### Catch mistakes mid-stream
+
+#### Rule file
+
+```md
+---
+description: Block force pushes
+condition: 'git push.*--force(?!-with-lease)'
+scope: tool:bash
+---
+Do not force-push; use --force-with-lease.
+```
+<!-- {: data-highlight="condition"} -->
+
+#### Test it
+
+```bash
+omp ttsr test 'git push origin main --force'
+```
+
+Time-traveling stream rules stop matching output and hand the model a correction before a tool call runs.
+
+See: [Stream rules](https://omp.sh/docs/ttsr)
+
+### Work toward a goal
+
+```text
+/goal Ship the importer fix
+/loop 3 Run the integration suite
+```
+<!-- {: data-highlight="/goal; /loop"} -->
+
+Goal mode keeps working toward an objective; loop mode repeats the next prompt until a count, duration or shell condition stops it.
+
+See: [Goals & loops](https://omp.sh/docs/goal)
+
+### Share a live session
+
+```text
+/collab start
+/join <link>
+```
+<!-- {: data-highlight="/collab start; /join"} -->
+
+A host shares screen and chat; guests can prompt and read the transcript. `/collab view` shares a read-only link.
+
+See: [Collab & streaming](https://omp.sh/docs/collab)
 
 ## Configuration
 

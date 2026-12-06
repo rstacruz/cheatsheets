@@ -61,6 +61,8 @@ end
 <!-- {: .-snippet} -->
 
 ```ruby
+client.authorization_uri =
+  "http://example.com/auth"
 client.authorization_uri
 # Signet::UnsafeOperationError on HTTP
 ```

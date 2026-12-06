@@ -22,7 +22,7 @@ links:
 ## Google OAuth
 <!-- {: .-snippets} -->
 
-### Endpoints
+### Configure the client
 <!-- {: .-snippet} -->
 
 ```ruby
@@ -30,15 +30,6 @@ google = "https://accounts.google.com"
 auth_uri = "#{google}/o/oauth2/v2/auth"
 token_uri = "https://oauth2.googleapis.com/token"
 redirect = "https://example.com/oauth/callback"
-```
-<!-- {: data-highlight="auth_uri; token_uri"} -->
-
-**Uses Google's OAuth endpoints.** Register `redirect` in Google Cloud and reuse the exact value in every request. See [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2/web-server).
-
-### Client
-<!-- {: .-snippet} -->
-
-```ruby
 client = Signet::OAuth2::Client.new(
   authorization_uri: auth_uri,
   token_credential_uri: token_uri,
@@ -50,7 +41,7 @@ client = Signet::OAuth2::Client.new(
 ```
 <!-- {: data-highlight="Signet::OAuth2::Client.new"} -->
 
-**Configures the authorization-code flow.** `redirect_uri` must be absolute and match the registered URI. See [client setup](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client).
+**Configures the authorization-code flow.** Uses Google's endpoints, and `redirect_uri` must match the registered URI exactly. See [client setup](https://rubydoc.info/gems/signet/0.22.2/Signet/OAuth2/Client).
 
 ### Consent URL
 <!-- {: .-snippet} -->

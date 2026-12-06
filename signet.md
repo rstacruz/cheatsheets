@@ -212,7 +212,8 @@ require "signet/oauth_1/credential"
 
 cred = Signet::OAuth1::Credential.new("token", "secret")
 cred.key          # => "token"
-cred.to_hash.keys # => ["oauth_token", "oauth_token_secret"]
+cred.to_hash.keys
+# => ["oauth_token", "oauth_token_secret"]
 ```
 <!-- {: data-highlight="Signet::OAuth1::Credential.new"} -->
 
@@ -262,7 +263,9 @@ See: [Authenticated request](https://rubydoc.info/gems/signet/0.22.2/Signet/OAut
 begin
   client.fetch_access_token!
 rescue Signet::AuthorizationError => e
-  e.response.body  # => '{"error":"invalid_grant"}'
+  e.response.body
+  # => '{"error":"invalid_grant"}'
+
 rescue Signet::RemoteServerError
   retry
 end

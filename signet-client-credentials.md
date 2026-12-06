@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: cooperative-handshake }
 category: Ruby libraries
 layout: snippet
 parent: /signet
-description: 'Set `client.grant_type = "client_credentials"` after construction, then call `fetch_access_token!(scope:)` to get a machine-to-machine token.'
+description: 'Set `client.grant_type = "client_credentials"` after `new`, then call `client.fetch_access_token!(scope: "api.read")` to get a machine token.'
 last_verified_with: "Signet 0.22.2."
 last_verified_at: 2026-12-06
 created_at: 2026-12-06

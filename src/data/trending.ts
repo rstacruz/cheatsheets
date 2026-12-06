@@ -37,3 +37,34 @@ export const trendingHistory: SheetList = [
   { slug: 'rsync', date: '2026-12-06' },
   { slug: 'semver', date: '2026-12-06' }
 ]
+
+/**
+ * One-time GSC 28d backfill for the month shelf while the four-week history is
+ * empty. The weekly list stays Fullres-only. Remove after four real snapshots.
+ */
+export const trendingMonthSeed: SheetList = [
+  { slug: 'herdr-keys', date: '2026-12-06' },
+  { slug: 'mise', date: '2026-12-06' },
+  { slug: 'resolutions', date: '2026-12-06' },
+  { slug: 'pm2', date: '2026-12-06' },
+  { slug: 'jinja', date: '2026-12-06' },
+  { slug: 'scp', date: '2026-12-06' },
+  { slug: 'intl-datetime', date: '2026-12-06' },
+  { slug: 'npm', date: '2026-12-06' },
+  { slug: 'yazi', date: '2026-12-06' },
+  { slug: 'zsh', date: '2026-12-06' },
+  { slug: 'strftime', date: '2026-12-06' },
+  { slug: 'adb', date: '2026-12-06' },
+  { slug: 'plantuml', date: '2026-12-06' },
+  { slug: 'rbenv', date: '2026-12-06' },
+  { slug: 'dockerfile', date: '2026-12-06' },
+  { slug: 'vue', date: '2026-12-06' },
+  { slug: 'find', date: '2026-12-06' },
+  { slug: 'figlet', date: '2026-12-06' },
+  { slug: 'rclone', date: '2026-12-06' },
+  { slug: 'paseo-cli', date: '2026-12-06' },
+  { slug: 'graphql', date: '2026-12-06' },
+  { slug: 'tig', date: '2026-12-06' },
+  { slug: 'ansi', date: '2026-12-06' },
+  { slug: 'fish-shell', date: '2026-12-06' }
+]

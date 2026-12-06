@@ -1,6 +1,6 @@
 import { featured as featuredList } from '../data/featured'
 import type { SheetList, SheetListEntry } from '../data/sheetList'
-import { trendingHistory } from '../data/trending'
+import { trendingHistory, trendingMonthSeed } from '../data/trending'
 import type { SheetPage } from './page'
 import { isListed, isSnippet, isTestFixture } from './page/accessors'
 
@@ -147,12 +147,14 @@ export function getTrendingMonthPages(
     history?: SheetList
     featured?: string[]
     maxCount?: number
+    seed?: SheetList
   } = {}
 ) {
   const {
     history = trendingHistory,
     featured = defaultFeaturedSlugs,
-    maxCount = 24
+    maxCount = 24,
+    seed = trendingMonthSeed
   } = options
   const currentSlugs = new Set(
     getTrendingPages(pages, { history, featured }).map((page) => page.slug)
@@ -215,5 +217,18 @@ export function getTrendingMonthPages(
     if (resolved.length >= maxCount) break
   }
 
-  return resolved
+  if (resolved.length > 0) return resolved
+
+  const seeded = resolveTrendingPages(
+    pages,
+    { since: seed[0]?.date ?? '', entries: seed },
+    { featured }
+  )
+    .filter((page) => !currentSlugs.has(page.slug))
+    .slice(0, maxCount)
+
+  return seeded.map((page, index) => ({
+    ...page,
+    trendingRank: index + 1
+  }))
 }

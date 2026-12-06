@@ -22,7 +22,7 @@ const newSlugs = new Set(
 )
 
 const styles = {
-  root: 'TrendingPages__root col-span-full m-0 grid list-none grid-cols-1 gap-x-[24px] p-0 min-[769px]:grid-cols-2 [&>li:last-child]:border-b-0 min-[769px]:[&>li:nth-last-child(2)]:border-b-0',
+  root: 'TrendingPages__root col-span-full m-0 grid list-none grid-cols-1 gap-x-[24px] p-0 min-[769px]:grid-cols-2 [&>li:last-child]:border-b-0 min-[769px]:[&>li:nth-last-child(2):nth-child(odd)]:border-b-0',
   item: 'TrendingPages__item border-b border-b-border',
   link: 'TrendingPages__link group flex items-center gap-[12px] py-[10px] no-underline',
   rank: 'TrendingPages__rank w-[24px] shrink-0 text-right font-mono text-sm text-muted-foreground-subtle tabular-nums',

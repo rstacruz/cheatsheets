@@ -76,7 +76,6 @@ const pages = mapGlobToPages({
     'created_at: 2020-01-01',
     ...LINKS,
     'layout: snippet',
-    'tags: [Featured]',
     'updated: 2024-01-01',
     '---',
     's'
@@ -149,11 +148,22 @@ test('homepage listings exclude snippets when asked', () => {
 
   expect(categorySlugs).not.toContain('snippet')
   expect(
-    getFeaturedPages(pages, { excludeSnippets: true }).map((page) => page.slug)
-  ).not.toContain('snippet')
-  expect(
     getRecentPages(pages, { excludeSnippets: true }).map((page) => page.slug)
   ).not.toContain('snippet')
+})
+
+test('featured pages follow the curated order and skip snippets', () => {
+  expect(
+    getFeaturedPages(pages, { slugs: ['delta', 'snippet', 'alpha'] }).map(
+      (page) => page.slug
+    )
+  ).toEqual(['delta', 'alpha'])
+})
+
+test('unknown featured slugs fail', () => {
+  expect(() => getFeaturedPages(pages, { slugs: ['missing'] })).toThrow(
+    'Unknown featured slug: missing'
+  )
 })
 
 test('snippet pages are collected separately', () => {

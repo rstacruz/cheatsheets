@@ -1,0 +1,66 @@
+---
+import Logo from '~/components/Logo.astro'
+import type { TrendingPage } from '~/lib/trending'
+
+export type Props = {
+  pages: TrendingPage[]
+  showNotes?: boolean
+}
+
+const props = Astro.props as Props
+const NEW_WINDOW_MS = 30 * 24 * 60 * 60 * 1000
+const now = Date.now()
+
+const newSlugs = new Set(
+  props.pages
+    .filter((page) => {
+      const created = page.frontmatter.created_at
+
+      return created ? now - new Date(created).getTime() < NEW_WINDOW_MS : false
+    })
+    .map((page) => page.slug)
+)
+
+const styles = {
+  root: 'TrendingPages__root col-span-full m-0 grid list-none grid-cols-1 gap-x-[24px] p-0 min-[769px]:grid-cols-2 [&>li:last-child]:border-b-0 min-[769px]:[&>li:nth-last-child(2)]:border-b-0',
+  item: 'TrendingPages__item border-b border-b-border',
+  link: 'TrendingPages__link group flex items-center gap-[12px] py-[10px] no-underline',
+  rank: 'TrendingPages__rank w-[24px] shrink-0 text-right font-mono text-sm text-muted-foreground-subtle tabular-nums',
+  logo: 'TrendingPages__logo flex size-[20px] shrink-0 items-center justify-center',
+  text: 'TrendingPages__text flex min-w-0 flex-1 flex-col gap-[2px]',
+  title:
+    'TrendingPages__title font-manrope font-semibold text-heading group-hover:text-primary group-focus-visible:text-primary',
+  subtitle:
+    'TrendingPages__subtitle truncate text-xs text-muted-foreground-subtle',
+  note: 'TrendingPages__note text-xs text-primary',
+  badge:
+    'TrendingPages__badge ml-auto shrink-0 rounded-full border border-border-strong px-[8px] py-[1px] text-xs text-primary'
+}
+---
+
+<ol class={styles.root}>
+  {props.pages.map((page) => (
+    <li class={styles.item}>
+      <a href={`/${page.slug}`} data-slug={page.slug} class={styles.link}>
+        <span class={styles.rank}>{page.trendingRank}</span>
+        <span class={styles.logo}>
+          {page.frontmatter.logo && (
+            <Logo logo={page.frontmatter.logo} size={20} />
+          )}
+        </span>
+        <span class={styles.text}>
+          <span class={styles.title}>
+            {page.frontmatter.link_title ?? page.frontmatter.title ?? page.slug}
+          </span>
+          {page.frontmatter.subtitle && (
+            <span class={styles.subtitle}>{page.frontmatter.subtitle}</span>
+          )}
+          {props.showNotes && page.trendingNote && (
+            <span class={styles.note}>{page.trendingNote}</span>
+          )}
+        </span>
+        {newSlugs.has(page.slug) && <span class={styles.badge}>New</span>}
+      </a>
+    </li>
+  ))}
+</ol>

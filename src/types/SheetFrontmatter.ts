@@ -95,7 +95,7 @@ export const SheetFrontmatterSchema = z
       .string()
       .array()
       .optional()
-      .describe('`Featured` puts the sheet on the home page.'),
+      .describe('Free-form labels for the sheet.'),
     created_at: z
       .date()
       .describe('Date the sheet was first added. Required on every sheet.'),

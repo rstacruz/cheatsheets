@@ -36,7 +36,7 @@ links:
 /mcp test github
 ```
 
-**Checks the server.** Omp reports whether the connection and tools load. See [MCP servers](https://omp.sh/docs/mcp).
+**Checks the server.** omp reports whether the connection and tools load. See [MCP servers](https://omp.sh/docs/mcp).
 
 ### List configured servers
 <!-- {: .-snippet} -->

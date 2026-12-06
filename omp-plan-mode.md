@@ -2,6 +2,7 @@
 title: How to plan changes before editing in omp
 link_title: Plan changes in omp
 subtitle: Plan before editing
+logo: { set: icon-park-outline, name: terminal }
 category: Agents
 layout: snippet
 parent: /oh-my-pi
@@ -26,7 +27,7 @@ links:
 /plan
 ```
 
-**Plans before editing.** Omp waits for approval before changing files. See [Plan mode](https://omp.sh/docs/plan).
+**Plans before editing.** omp waits for approval before changing files. See [Plan mode](https://omp.sh/docs/plan).
 
 ### Set the plan model
 <!-- {: .-snippet} -->
@@ -44,4 +45,4 @@ omp --plan opus
 omp --plan-yolo
 ```
 
-**Approves the first plan.** Omp then switches to the implementation model. See [CLI reference](https://omp.sh/docs/cli).
+**Approves the first plan.** omp then switches to the implementation model. See [CLI reference](https://omp.sh/docs/cli).

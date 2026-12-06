@@ -116,6 +116,13 @@ See: [Commits & git](https://omp.sh/docs/commit)
 ![omp -c resumes the latest session, omp -r opens the resume picker with Tab for all projects, and forking from the saved JSONL transcript starts a new session](/assets/illustrations/omp-session-tree.svg "Every route out of a session lands somewhere different.")
 <!-- {: .-figure } -->
 
+#### Exit
+
+```text
+/exit
+```
+<!-- {: data-highlight="/exit"} -->
+
 #### Latest session
 
 ```bash

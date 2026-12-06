@@ -3,7 +3,7 @@ title: Oh My Pi
 seo_title: Oh My Pi (omp) cheatsheet — commands, keys, sessions, MCP
 description: "omp commands, keybindings, slash commands and session flags for the Oh My Pi coding agent."
 subtitle: Terminal coding agent
-logo: { set: icon-park-outline, name: code-computer }
+logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
 category: Agents
 created_at: 2026-12-07
 updated: 2026-12-07
@@ -45,30 +45,7 @@ links:
     url: https://github.com/can1357/oh-my-pi
 ---
 
-## First session
-
-### Install
-
-#### macOS or Linux
-
-```bash
-curl -fsSL https://omp.sh/install | sh
-```
-
-#### Windows
-
-```powershell
-irm https://omp.sh/install.ps1 | iex
-```
-
-#### Verify
-
-```bash
-omp --version
-# omp/19.4.4
-```
-
-See: [Install](https://omp.sh/docs/install)
+## Commands
 
 ### Start a session
 
@@ -97,17 +74,6 @@ See: [Quickstart](https://omp.sh/docs/quickstart)
 <!-- {: .-shortcuts} -->
 
 See: [Keybindings](https://omp.sh/docs/keybindings)
-
-### Run a task
-
-![The omp TUI shows the model and git branch on the status line, a compact read tool card, streamed output above the composer, and Enter, Esc and Ctrl+O hints along the bottom](/assets/illustrations/omp-tui-task.svg "Esc interrupts mid-turn; the composer stays ready.")
-<!-- {: .-figure } -->
-
-- `Enter` sends the prompt; tool cards show reads, edits and shell commands.
-- `Esc` interrupts a turn; send a correction to steer it.
-- `Ctrl+O` expands tool output; `Ctrl+Shift+O` cycles detail level.
-
-See: [Using omp](https://omp.sh/docs/using)
 
 ### One-shot prompt
 
@@ -228,6 +194,48 @@ omp acp
 
 See: [Editors (ACP)](https://omp.sh/docs/acp)
 
+## Setup
+
+### Install
+
+#### macOS or Linux
+
+```bash
+curl -fsSL https://omp.sh/install | sh
+```
+
+#### Windows
+
+```powershell
+irm https://omp.sh/install.ps1 | iex
+```
+
+#### Verify
+
+```bash
+omp --version
+```
+
+#### Output
+
+```text
+omp/19.4.4
+```
+
+See: [Install](https://omp.sh/docs/install)
+
+### Sign in
+
+```bash
+omp login
+omp models
+```
+<!-- {: data-highlight="omp login"} -->
+
+The first launch runs a wizard for providers, model, glyphs and theme; `/setup` reopens it.
+
+See: [Quickstart](https://omp.sh/docs/quickstart)
+
 ## Sessions
 
 ### Continue and resume
@@ -330,6 +338,9 @@ See: [Keybindings](https://omp.sh/docs/keybindings)
 
 ### Tool output
 
+![Ctrl+O expands a compact tool card into the full tool result, and Ctrl+Shift+O cycles concise, detailed and hidden levels](/assets/illustrations/omp-tool-output.svg "Ctrl+O expands a tool call; Ctrl+Shift+O cycles detail.")
+<!-- {: .-figure } -->
+
 | Key            | Action                        |
 | -------------- | ----------------------------- |
 | `Ctrl+O`       | Expand or collapse tool output|
@@ -376,14 +387,14 @@ See: [Keybindings](https://omp.sh/docs/keybindings)
 
 See: [Context & compaction](https://omp.sh/docs/context)
 
-### Modes
+### Plan mode
 
 ```text
 /plan
-/goal Ship the importer fix
 ```
+<!-- {: data-highlight="/plan"} -->
 
-Plan mode waits for approval before edits; goal mode keeps working toward an objective.
+Plan mode waits for approval before edits. `Alt+Shift+P` toggles it; `omp --plan-yolo` auto-approves the first plan.
 
 See: [Plan mode](https://omp.sh/docs/plan)
 
@@ -476,7 +487,16 @@ Do not force-push; use --force-with-lease.
 #### Test it
 
 ```bash
-omp ttsr test 'git push origin main --force'
+omp ttsr test --source tool --tool bash 'git push origin main --force'
+```
+
+#### Output
+
+```text
+TTSR test — source=tool:bash agent=main snippet=28b
+  "git push origin main --force"
+
+No rules triggered. (evaluated 42)
 ```
 
 Time-traveling stream rules stop matching output and hand the model a correction before a tool call runs.
@@ -529,6 +549,12 @@ omp config set autoResume true
 omp config get autoResume
 ```
 <!-- {: data-highlight="omp config"} -->
+
+#### Output
+
+```text
+true
+```
 
 See: [Settings](https://omp.sh/docs/settings)
 

@@ -2,7 +2,7 @@
 title: How to plan changes before editing in omp
 link_title: Plan changes in omp
 subtitle: Plan before editing
-logo: { set: icon-park-outline, name: terminal }
+logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
 category: Agents
 layout: snippet
 parent: /oh-my-pi

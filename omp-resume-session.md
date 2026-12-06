@@ -2,7 +2,7 @@
 title: How to resume an omp session
 link_title: Resume an omp session
 subtitle: Continue or pick a session
-logo: { set: icon-park-outline, name: terminal }
+logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
 category: Agents
 layout: snippet
 parent: /oh-my-pi

@@ -2,7 +2,7 @@
 title: How to add a second reviewer in omp
 link_title: Add an advisor
 subtitle: Review notes and priorities
-logo: { set: icon-park-outline, name: terminal }
+logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
 category: Agents
 layout: snippet
 parent: /oh-my-pi

@@ -2,7 +2,7 @@
 title: How to stop repeated mistakes in omp
 link_title: Stop repeated mistakes
 subtitle: Time-traveling stream rules
-logo: { set: icon-park-outline, name: terminal }
+logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
 category: Agents
 layout: snippet
 parent: /oh-my-pi
@@ -49,7 +49,16 @@ Do not force-push; use --force-with-lease.
 <!-- {: .-snippet} -->
 
 ```bash
-omp ttsr test 'git push origin main --force'
+omp ttsr test --source tool --tool bash \
+  'git push origin main --force'
 ```
 
-**Checks the trigger.** Add `--verbose` to see why other rules did not match. See [Stream rules](https://omp.sh/docs/ttsr).
+#### Output
+
+```text
+  "git push origin main --force"
+
+No rules triggered. (evaluated 42)
+```
+
+**Checks rule matches.** Add `--verbose` to see why other rules did not match. See [Stream rules](https://omp.sh/docs/ttsr).

@@ -2,7 +2,7 @@
 title: How to direct parallel workers in omp
 link_title: Direct parallel workers
 subtitle: Vibe mode and worker briefs
-logo: { set: icon-park-outline, name: terminal }
+logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
 category: Agents
 layout: snippet
 parent: /oh-my-pi

@@ -2,7 +2,7 @@
 title: How to add an MCP server in omp
 link_title: Add an MCP server
 subtitle: Configure and test server connections
-logo: { set: icon-park-outline, name: terminal }
+logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
 category: Agents
 layout: snippet
 parent: /oh-my-pi

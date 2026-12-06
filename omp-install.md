@@ -2,7 +2,7 @@
 title: How to install the omp coding agent
 link_title: Install omp
 subtitle: macOS, Windows and version check
-logo: { set: icon-park-outline, name: terminal }
+logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
 category: Agents
 layout: snippet
 parent: /oh-my-pi

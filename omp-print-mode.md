@@ -2,7 +2,7 @@
 title: How to run omp once from the shell
 link_title: Run omp once
 subtitle: One-shot answers and piped input
-logo: { set: icon-park-outline, name: terminal }
+logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
 category: Agents
 layout: snippet
 parent: /oh-my-pi

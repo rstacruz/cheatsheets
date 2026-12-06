@@ -2,7 +2,7 @@
 title: How to switch models in omp
 link_title: Switch omp models
 subtitle: Launch flags and in-session commands
-logo: { set: icon-park-outline, name: terminal }
+logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
 category: Agents
 layout: snippet
 parent: /oh-my-pi

@@ -106,7 +106,7 @@ class NotesMailboxTest < \
   end
 end
 ```
-<!-- {: data-highlight="assert_difference"} -->
+<!-- {: data-highlight="receive_inbound_email_from_mail"} -->
 
 See: [Local development and testing](https://guides.rubyonrails.org/action_mailbox_basics.html#local-development-and-testing)
 
@@ -341,16 +341,23 @@ config.action_mailbox.ingress = :sendgrid
 
 See: [SendGrid](https://guides.rubyonrails.org/action_mailbox_basics.html#sendgrid)
 
-### Mailgun and Mandrill
+### Mailgun
 
 ```ruby
 config.action_mailbox.ingress = :mailgun
 ```
 <!-- {: data-highlight=":mailgun"} -->
 
-Mandrill uses `:mandrill` instead.
-
 See: [Mailgun](https://guides.rubyonrails.org/action_mailbox_basics.html#mailgun)
+
+### Mandrill
+
+```ruby
+config.action_mailbox.ingress = :mandrill
+```
+<!-- {: data-highlight=":mandrill"} -->
+
+See: [Mandrill](https://guides.rubyonrails.org/action_mailbox_basics.html#mandrill)
 
 ### Store credentials
 
@@ -360,9 +367,14 @@ action_mailbox:
   ingress_password: ...
 ```
 
-- Relay, Postmark, SendGrid: `ingress_password`
-- Mailgun: `mailgun_signing_key`
-- Mandrill: `mandrill_api_key`
+#### Credentials
+
+| Credential            | Ingresses                 |
+| --------------------- | ------------------------- |
+| `ingress_password`    | Relay, Postmark, SendGrid |
+| `mailgun_signing_key` | Mailgun                   |
+| `mandrill_api_key`    | Mandrill                  |
+<!-- {: .-headers} -->
 
 Env vars use `RAILS_INBOUND_EMAIL_PASSWORD`, `MAILGUN_INGRESS_SIGNING_KEY`, and `MANDRILL_INGRESS_API_KEY`.
 
@@ -390,7 +402,6 @@ receive_inbound_email_from_mail(
   body: "Hello"
 )
 ```
-<!-- {: data-highlight="receive_inbound_email_from_mail"} -->
 
 Creates and routes the email in one call.
 

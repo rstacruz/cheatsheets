@@ -7,7 +7,7 @@ created_at: 2026-11-28
 updated: 2026-11-28
 last_verified_at: 2026-11-28
 last_verified_with: "fzf 0.75.0."
-tier: t2
+tier: t3
 fragments:
   - "fzf"
   - "fzf -m"

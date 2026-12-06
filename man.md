@@ -6,7 +6,7 @@ category: CLI
 last_verified_with: "man-pages 6.20."
 created_at: 2012-12-15
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   [man](https://www.kernel.org/doc/man-pages/) displays system manual pages on
   Unix. This sheet lists the standard section numbers and their meanings.

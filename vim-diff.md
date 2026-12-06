@@ -11,7 +11,7 @@ intro: |
 links:
   - title: Vim
     url: https://www.vim.org/
-tier: t3
+tier: t4
 last_verified_with: "Vim 9.2."
 ---
 

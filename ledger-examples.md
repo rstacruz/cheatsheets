@@ -6,7 +6,7 @@ category: Plain-text accounting
 last_verified_with: "Ledger 3.4.1."
 created_at: 2014-10-08
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   [Ledger](https://ledger-cli.org/) is a command-line, plain-text double-entry accounting tool. This sheet collects practical reporting examples, from balances and graphs to currency conversions.
 links:

@@ -4,7 +4,7 @@ subtitle: Find the first bad commit
 logo: { set: icon-park-outline, name: bug }
 category: Git
 parent: /git
-tier: t2
+tier: t3
 created_at: 2026-11-21
 updated: 2026-11-30
 last_verified_at: 2026-11-30

@@ -8,7 +8,7 @@ updated: 2026-11-24
 last_verified_with: "CLI Pages syntax 2.7.0."
 keywords:
   - CLI
-tier: t3
+tier: t4
 intro: |
   CLI Pages format for documenting commands: page layout, summary tags, and placeholders.
 links:

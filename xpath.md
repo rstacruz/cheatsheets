@@ -5,7 +5,7 @@ description: "XPath syntax: contains(), text(), axes, predicates and browser con
 subtitle: Query language for XML
 logo: { set: icon-park-outline, name: tree }
 category: HTML
-tier: t2
+tier: t3
 fragments:
   - "//div"
   - "//a"

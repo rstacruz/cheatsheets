@@ -6,7 +6,7 @@ category: Git
 parent: /git
 created_at: 2015-11-23
 updated: 2026-11-23
-tier: t3
+tier: t4
 last_verified_with: "Git 2.56.0."
 intro: |
   Inspect commit history with git log using revision ranges, filters, searches, and formatting.

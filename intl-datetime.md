@@ -3,7 +3,7 @@ title: Intl.DateTimeFormat
 subtitle: Locale-aware date formatter
 logo: { set: icon-park-outline, name: globe }
 category: Internationalization
-tier: t2
+tier: t3
 created_at: 2018-05-10
 updated: 2026-11-26
 last_verified_at: 2026-11-26

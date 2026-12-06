@@ -6,7 +6,7 @@ category: Python
 last_verified_with: "Jinja 3.1.6."
 created_at: 2021-09-27
 updated: 2026-11-28
-tier: t3
+tier: t4
 intro: |
   Jinja templates: expressions, control structures, inheritance, macros, and rendering from Python.
 links:

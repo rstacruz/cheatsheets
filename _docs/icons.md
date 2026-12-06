@@ -89,8 +89,8 @@ pnpm vitest run src/lib/sheetValidation/logos.test.ts
 ```
 
 The check verifies that every declared mark resolves, every file exists and has
-a `viewBox`, every `viewBox` is between `0.8` and `1.25`, every t1/t2/t3 sheet
-has a mark, every featured sheet has one, and no mark appears on more than 3
+a `viewBox`, every `viewBox` is between `0.8` and `1.25`, every tiered (t1–t4)
+sheet has a mark, every featured sheet has one, and no mark appears on more than 3
 non-snippet cheatsheets. `pnpm build` also resolves every mark.
 
 ## Examples

@@ -8,7 +8,7 @@ category: Package managers
 created_at: 2024-02-14
 updated: 2026-11-24
 last_verified_with: "yum 3.4.3, dnf 4.24."
-tier: t3
+tier: t4
 intro: |
   yum installs, updates, and removes RPM packages and inspects repositories. This reference also maps the commands to dnf.
 links:

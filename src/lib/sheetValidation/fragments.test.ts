@@ -29,7 +29,7 @@ test('the schema requires fragments for t1 and t2 sheets', () => {
   ).toEqual(twelve)
 })
 
-test('the schema allows untiered and t3 sheets to omit fragments', () => {
+test('the schema allows untiered, t3, and t4 sheets to omit fragments', () => {
   expect(
     SheetFrontmatterSchema.parse({
       created_at: CREATED_AT,
@@ -38,6 +38,9 @@ test('the schema allows untiered and t3 sheets to omit fragments', () => {
   ).toBeUndefined()
   expect(
     SheetFrontmatterSchema.parse({ ...VERIFIED, tier: 't3' }).fragments
+  ).toBeUndefined()
+  expect(
+    SheetFrontmatterSchema.parse({ ...VERIFIED, tier: 't4' }).fragments
   ).toBeUndefined()
 })
 

@@ -8,7 +8,7 @@ intro: |
 last_verified_with: "C23, GCC 16.2."
 created_at: 2013-10-14
 updated: 2026-11-25
-tier: t3
+tier: t4
 links:
   - title: C macro preprocessor
     url: https://en.wikipedia.org/wiki/C_preprocessor

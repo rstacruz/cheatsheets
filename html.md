@@ -6,7 +6,7 @@ category: HTML
 last_verified_with: "WHATWG HTML Living Standard, MDN Web Docs."
 created_at: 2012-03-16
 updated: 2026-11-28
-tier: t3
+tier: t4
 intro: |
   How to write HTML documents: doctype, metadata, landmarks, media, forms, and tables.
 links:

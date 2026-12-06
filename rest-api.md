@@ -12,7 +12,7 @@ links:
     url: https://www.rfc-editor.org/rfc/rfc9110.html
   - title: HTTP API design guide
     url: https://github.com/interagent/http-api-design
-tier: t3
+tier: t4
 last_verified_with: "HTTP Semantics RFC 9110."
 ---
 

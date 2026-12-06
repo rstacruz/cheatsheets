@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: table }
 last_verified_with: "LibreOffice Calc 26.8.3, Google Sheets."
 created_at: 2013-10-14
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   Formula reference for Calc and Google Sheets: logic, math, rounding,
   summing, lookup, and date conversion.

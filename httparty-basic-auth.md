@@ -54,7 +54,7 @@ response.code  # => 200
 ```
 <!-- {: data-highlight="basic_auth 'user', 'pass'"} -->
 
-**Applies to every call.** The class method stores credentials for all requests made by that class. See [Basic auth example](https://github.com/jnunemaker/httparty/blob/main/examples/basic_auth.rb).
+**Applies to every call.** `basic_auth` sets a class-level default, so every request the class makes sends the `Authorization` header. See [Basic auth example](https://github.com/jnunemaker/httparty/blob/main/examples/basic_auth.rb).
 
 ### Use a Bearer token
 <!-- {: .-snippet} -->

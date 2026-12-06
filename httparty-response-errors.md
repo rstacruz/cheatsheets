@@ -43,7 +43,7 @@ end
 begin
   HTTParty.get(url, raise_on: 400..599)
 rescue HTTParty::ResponseError => e
-  e.response.code  # => 404
+  e.response.code.to_i  # => 404
 end
 ```
 <!-- {: data-highlight="raise_on:"} -->

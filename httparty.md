@@ -236,6 +236,8 @@ See: [HTTParty::Request](https://www.rubydoc.info/gems/httparty/HTTParty/Request
 ### JSON body
 
 ```ruby
+require 'json'
+
 HTTParty.post(
   'https://httpbin.org/post',
   body: { name: 'Ada' }.to_json,
@@ -286,12 +288,16 @@ See: [Parsing JSON](https://github.com/jnunemaker/httparty/tree/main/docs#parsin
 ### Plain body
 
 ```ruby
+require 'json'
+
 response = HTTParty.get(
   'https://jsonplaceholder.typicode.com/todos/1',
   format: :plain
 )
 
-JSON.parse(response.body, symbolize_names: true)[:id]  # => 1
+JSON.parse(response.parsed_response,
+  symbolize_names: true)[:id]
+# => 1
 ```
 <!-- {: data-highlight="format: :plain"} -->
 
@@ -341,6 +347,7 @@ See: [HTTParty::Response::Headers](https://www.rubydoc.info/gems/httparty/HTTPar
 ```ruby
 HTTParty.get(url, timeout: 5)
 ```
+<!-- {: data-highlight="timeout:"} -->
 
 #### Class defaults
 
@@ -352,7 +359,7 @@ class Api
   read_timeout 3
 end
 ```
-<!-- {: data-highlight="timeout:; default_timeout; open_timeout"} -->
+<!-- {: data-highlight="default_timeout; open_timeout; read_timeout"} -->
 
 `open_timeout` and `read_timeout` override `timeout`; `write_timeout` is also available.
 
@@ -363,11 +370,12 @@ See: [default_timeout](https://www.rubydoc.info/gems/httparty/HTTParty/ClassMeth
 ```ruby
 begin
   HTTParty.get('https://example.com/slow', timeout: 1)
-rescue Net::ReadTimeout, Net::OpenTimeout => e
+rescue Net::ReadTimeout, Net::OpenTimeout,
+       Net::WriteTimeout => e
   warn "gave up: #{e.class}"
 end
 ```
-<!-- {: data-highlight="Net::ReadTimeout"} -->
+<!-- {: data-highlight="Net::ReadTimeout; Net::OpenTimeout"} -->
 
 Timeouts raise `Net::HTTP` errors by default, not `HTTParty::Error`s.
 
@@ -381,7 +389,7 @@ See: [HTTParty::NetworkError](https://www.rubydoc.info/gems/httparty/HTTParty/Ne
 begin
   HTTParty.get(url, raise_on: 400..599)
 rescue HTTParty::ResponseError => e
-  e.response.code  # => 404
+  e.response.code.to_i  # => 404
 end
 ```
 <!-- {: data-highlight="raise_on:"} -->

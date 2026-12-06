@@ -27,6 +27,7 @@ links:
 
 ```ruby
 require 'httparty'
+require 'json'
 
 HTTParty.post(
   'https://httpbin.org/post',
@@ -44,6 +45,8 @@ HTTParty.post(
 <!-- {: .-snippet} -->
 
 ```ruby
+require 'json'
+
 payload = { name: 'Ada' }
 HTTParty.post(
   url,
@@ -61,6 +64,8 @@ HTTParty.post(
 <!-- {: .-snippet} -->
 
 ```ruby
+require 'json'
+
 response = HTTParty.post(
   'https://httpbin.org/post',
   body: { name: 'Ada' }.to_json,

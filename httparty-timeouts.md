@@ -57,10 +57,11 @@ end
 ```ruby
 begin
   HTTParty.get(url, read_timeout: 1)
-rescue Net::ReadTimeout, Net::OpenTimeout => e
+rescue Net::ReadTimeout, Net::OpenTimeout,
+       Net::WriteTimeout => e
   warn "gave up: #{e.class}"
 end
 ```
-<!-- {: data-highlight="Net::ReadTimeout"} -->
+<!-- {: data-highlight="Net::ReadTimeout; Net::OpenTimeout"} -->
 
 **Catches Net errors.** Timeouts raise `Net::HTTP` errors by default; `foul: true` wraps them in `HTTParty::NetworkError`. See [NetworkError](https://www.rubydoc.info/gems/httparty/HTTParty/NetworkError).

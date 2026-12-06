@@ -48,7 +48,7 @@ File.open('image.png', 'wb') do |file|
     url,
     stream_body: true
   ) do |fragment|
-    next if [301, 302].include?(fragment.code)
+    next unless fragment.code == 200
 
     file.write(fragment)
   end

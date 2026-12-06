@@ -1,0 +1,88 @@
+<svg class="ill-canvas-frame" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-canvas-frame .ill-win { fill: var(--card); stroke: var(--border-strong); }
+    .ill-canvas-frame .ill-chrome { fill: var(--muted); }
+    .ill-canvas-frame .ill-rule { stroke: var(--border); stroke-width: 1; }
+    .ill-canvas-frame .ill-outline { fill: none; stroke: var(--border-strong); }
+    .ill-canvas-frame .ill-dot { fill: var(--muted-foreground); fill-opacity: .45; }
+    .ill-canvas-frame .ill-url { fill: var(--card); stroke: var(--border); }
+    .ill-canvas-frame .ill-surface { fill: url(#ill-canvas-sky); }
+    .ill-canvas-frame .ill-art { fill: var(--primary); fill-opacity: .5; }
+    .ill-canvas-frame .ill-art-far { fill: var(--primary); fill-opacity: .16; }
+    .ill-canvas-frame .ill-mid { fill: var(--primary); fill-opacity: .3; }
+    .ill-canvas-frame .ill-sun { fill: var(--primary); fill-opacity: .35; }
+    .ill-canvas-frame .ill-card { fill: var(--card); stroke: var(--border); }
+    .ill-canvas-frame .ill-thumb { fill: var(--primary); fill-opacity: .1; stroke: var(--primary); stroke-opacity: .4; }
+    .ill-canvas-frame .ill-thumb-art { fill: var(--primary); fill-opacity: .5; }
+    .ill-canvas-frame .ill-badge { fill: none; stroke: var(--border); }
+    .ill-canvas-frame .ill-arrow { fill: none; stroke: var(--primary); stroke-width: 1.5; }
+    .ill-canvas-frame .ill-head { fill: var(--primary); }
+    .ill-canvas-frame .ill-mono { fill: var(--foreground); font-family: var(--font-mono); font-size: 8.5px; }
+    .ill-canvas-frame .ill-foot { fill: var(--muted-foreground); font-family: var(--font-mono); font-size: 8.5px; }
+    .ill-canvas-frame .ill-title { fill: var(--foreground); font-family: var(--font-body); font-size: 11px; }
+    .ill-canvas-frame .ill-label { fill: var(--muted-foreground); font-family: var(--font-body); font-size: 8.5px; }
+    .ill-canvas-frame .ill-badge-text { fill: var(--muted-foreground); font-family: var(--font-body); font-size: 8px; }
+    .ill-canvas-frame .ill-action { fill: var(--primary); font-family: var(--font-body); font-size: 8.5px; }
+  </style>
+
+  <!-- Setup runs once, when the canvas is configured -->
+  <text class="ill-mono" x="12" y="16">context.configure()</text>
+  <rect class="ill-badge" x="118" y="6" width="37" height="13" rx="6.5" />
+  <text class="ill-badge-text" x="136.5" y="15.5" text-anchor="middle">once</text>
+
+  <!-- Each frame asks the context for its own fresh texture -->
+  <text class="ill-mono" x="250" y="16">getCurrentTexture()</text>
+  <rect class="ill-badge" x="351" y="6" width="55" height="13" rx="6.5" />
+  <text class="ill-badge-text" x="378.5" y="15.5" text-anchor="middle">each frame</text>
+
+  <defs>
+    <linearGradient id="ill-canvas-sky" x1="0" y1="52" x2="0" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color: var(--primary); stop-opacity: .14" />
+      <stop offset="1" style="stop-color: var(--primary); stop-opacity: .03" />
+    </linearGradient>
+  </defs>
+
+  <!-- The browser window: a page whose viewport is the canvas surface -->
+  <rect class="ill-win" x="10" y="32" width="176" height="144" rx="8" />
+  <path class="ill-chrome" d="M10 40a8 8 0 0 1 8-8h160a8 8 0 0 1 8 8v12H10z" />
+  <line class="ill-rule" x1="10" y1="52" x2="186" y2="52" />
+  <circle class="ill-dot" cx="21" cy="41" r="2" />
+  <circle class="ill-dot" cx="29" cy="41" r="2" />
+  <circle class="ill-dot" cx="37" cy="41" r="2" />
+  <rect class="ill-url" x="48" y="35" width="130" height="12" rx="6" />
+  <text class="ill-foot" x="56" y="44" font-size="7.5">localhost:3000</text>
+
+  <path class="ill-surface" d="M10 52h176v116a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" />
+  <circle class="ill-sun" cx="146" cy="76" r="9" />
+  <path class="ill-art-far" d="M26 160 64 128 92 148 120 118 166 160z" />
+  <path class="ill-mid" d="M70 160 112 106 154 160z" />
+  <path class="ill-art" d="M30 160 68 118 110 160z" />
+  <rect class="ill-outline" x="10" y="32" width="176" height="144" rx="8" />
+  <line class="ill-rule" x1="10" y1="52" x2="186" y2="52" />
+
+  <!-- Frames: same surface, a new image each time -->
+  <rect class="ill-card" x="246" y="44" width="164" height="50" rx="6" />
+  <rect class="ill-thumb" x="258" y="55" width="28" height="28" rx="3" />
+  <circle class="ill-sun" cx="280" cy="62" r="2" />
+  <path class="ill-thumb-art" d="M263 79 271 62 281 79z" />
+  <text class="ill-title" x="296" y="68">frame N</text>
+  <text class="ill-label" x="296" y="81">fresh texture</text>
+
+  <rect class="ill-card" x="246" y="114" width="164" height="50" rx="6" />
+  <rect class="ill-thumb" x="258" y="125" width="28" height="28" rx="3" />
+  <circle class="ill-sun" cx="280" cy="132" r="2" />
+  <path class="ill-thumb-art" d="M263 149 271 132 281 149z" />
+  <text class="ill-title" x="296" y="138">frame N+1</text>
+  <text class="ill-label" x="296" y="151">fresh texture</text>
+
+  <!-- Present each frame's texture into the same canvas -->
+  <path class="ill-arrow" d="M246 69H194" />
+  <path class="ill-head" d="M194 65 186 69 194 73z" />
+  <text class="ill-action" x="216" y="63" text-anchor="middle">present</text>
+
+  <path class="ill-arrow" d="M246 139H194" />
+  <path class="ill-head" d="M194 135 186 139 194 143z" />
+  <text class="ill-action" x="216" y="133" text-anchor="middle">present</text>
+
+  <text class="ill-foot" x="10" y="192">&lt;canvas&gt;</text>
+</svg>

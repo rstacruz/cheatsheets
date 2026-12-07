@@ -62,8 +62,8 @@ end
 ```ruby
 get '/teapot'
 assert_equal 418, last_response.status
-allow = last_response.headers['Allow']
-assert_equal 'BREW', allow
+assert_equal 'BREW',
+  last_response.headers['Allow']
 ```
 <!-- {: data-highlight="last_response.status; last_response.headers"} -->
 

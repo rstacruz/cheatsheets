@@ -42,13 +42,13 @@ end
 require 'securerandom'
 
 secret = ENV.fetch('SESSION_SECRET') {
-  SecureRandom.hex(64)
+  SecureRandom.hex(64) # local only
 }
 set :session_secret, secret
 ```
 <!-- {: data-highlight="session_secret"} -->
 
-**Persists sessions across restarts.** Sinatra's generated secret changes on every boot. See [Session secret security](https://github.com/sinatra/sinatra#session-secret-security).
+**Persists sessions across restarts.** Set `SESSION_SECRET` in production; the random fallback changes on every boot. See [Session secret security](https://github.com/sinatra/sinatra#session-secret-security).
 
 ### Use a server-side store
 <!-- {: .-snippet} -->

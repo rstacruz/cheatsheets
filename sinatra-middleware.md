@@ -2,14 +2,14 @@
 title: How to add Rack middleware to Sinatra
 link_title: Add Sinatra Rack middleware
 subtitle: Rack layers around an app
-description: "Add a Rack layer with `use Rack::Auth::Basic, 'Restricted' do`; Sinatra's `use` follows the Rack::Builder rules for arguments and blocks."
+description: "Add a Rack layer with `use Rack::Auth::Basic`; Sinatra's `use` follows the Rack::Builder rules for arguments and blocks."
 layout: snippet
 parent: /sinatra
 category: Ruby libraries
 logo: { set: icon-park-outline, name: server }
 created_at: 2026-12-08
 updated: 2026-12-08
-last_verified_with: "Sinatra 4.2.2, rack-test 2.3.0."
+last_verified_with: "Sinatra 4.2.2."
 links:
   - title: Rack middleware in the Sinatra README
     url: https://github.com/sinatra/sinatra#rack-middleware

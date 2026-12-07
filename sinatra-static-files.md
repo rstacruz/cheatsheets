@@ -27,7 +27,7 @@ links:
 public/hello.txt    => /hello.txt
 public/css/app.css  => /css/app.css
 ```
-<!-- {: data-highlight="public/hello.txt"} -->
+<!-- {: data-highlight="public/hello.txt; public/css/app.css"} -->
 
 **Maps files to root paths.** The `public/` name never appears in the URL. See [Static files](https://github.com/sinatra/sinatra#static-files).
 

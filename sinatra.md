@@ -97,7 +97,7 @@ post '/items' do
   'create'
 end
 ```
-<!-- {: data-highlight="get '/items'"} -->
+<!-- {: data-highlight="get '/items'; post '/items'"} -->
 
 `get`, `post`, `put`, `patch`, `delete`, `options`, `link` and `unlink` pair a verb with a pattern.
 
@@ -275,7 +275,7 @@ end
 ```
 <!-- {: data-highlight="before; after"} -->
 
-`before` runs ahead of the route; `after` runs once the response is prepared. Instance variables are shared.
+`before` runs ahead of the route; `after` runs once the response is prepared. Instance variables set here reach routes and templates.
 
 See: [Filters](https://github.com/sinatra/sinatra#filters)
 
@@ -351,7 +351,7 @@ erb :greet, locals: { name: 'Grace' }
 ```
 <!-- {: data-highlight="locals:"} -->
 
-Locals are explicit variables, useful for partials. `set :views` changes the template directory.
+Locals are explicit variables, useful for partials.
 
 See: [Accessing variables in templates](https://github.com/sinatra/sinatra#accessing-variables-in-templates)
 
@@ -363,7 +363,7 @@ See: [Accessing variables in templates](https://github.com/sinatra/sinatra#acces
 public/hello.txt    => /hello.txt
 public/css/app.css  => /css/app.css
 ```
-<!-- {: data-highlight="public/hello.txt"} -->
+<!-- {: data-highlight="public/hello.txt; public/css/app.css"} -->
 
 The `public/` directory name is not part of the URL. Files there are served without hitting filters.
 
@@ -417,13 +417,13 @@ See: [Using sessions](https://github.com/sinatra/sinatra#using-sessions)
 require 'securerandom'
 
 secret = ENV.fetch('SESSION_SECRET') {
-  SecureRandom.hex(64)
+  SecureRandom.hex(64) # local development only
 }
 set :session_secret, secret
 ```
 <!-- {: data-highlight="session_secret"} -->
 
-Sinatra generates a new secret on each restart. Set one from the environment to keep sessions across restarts.
+Sinatra generates a new secret on each restart. Set `SESSION_SECRET` in production; the random fallback resets sessions on every boot.
 
 See: [Session secret security](https://github.com/sinatra/sinatra#session-secret-security)
 

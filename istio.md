@@ -105,6 +105,36 @@ istioctl uninstall --purge -y
 
 See: [Uninstall](https://istio.io/latest/docs/setup/install/istioctl/#uninstall-istio)
 
+## Concepts
+
+### Sidecar or ambient
+
+| Piece      | What runs where                |
+| ---------- | ------------------------------ |
+| `Sidecar`  | `istio-proxy` inside each pod  |
+| `Ambient`  | ztunnel on each node           |
+| `Waypoint` | optional Envoy for L7 policy   |
+
+Sidecar mode injects a proxy into every pod. Ambient keeps L4 policy in ztunnel and adds a waypoint only where HTTP rules are needed.
+
+See: [Ambient overview](https://istio.io/latest/docs/ambient/overview/)
+
+### What a waypoint does
+
+![A client pod's ztunnel sends HBONE traffic to a waypoint for HTTP policy, then to the destination ztunnel and workload; a dashed direct path bypasses the waypoint when none is enrolled](/assets/illustrations/istio-ambient-path.svg "Without a waypoint traffic goes direct with L4 only; with one, HTTP rules run at the waypoint.")
+<!-- {: .-figure } -->
+
+| Path     | Enforced at             |
+| -------- | ----------------------- |
+| `L4`     | destination ztunnel     |
+| `L7`     | waypoint, when enrolled |
+| `Bypass` | direct, no waypoint     |
+<!-- {: .-headers} -->
+
+Without a waypoint, traffic goes direct and only L4 policy applies. With one, HTTP methods and paths are enforced at the waypoint.
+
+See: [Waypoints](https://istio.io/latest/docs/ambient/usage/waypoint/)
+
 ## Authorization policy
 
 ### Deny all traffic
@@ -299,22 +329,9 @@ istioctl waypoint status -A
 ```
 <!-- {: data-highlight="istio.io/use-waypoint"} -->
 
-The label expresses intent: traffic goes direct if the waypoint is missing or does not handle that traffic type. An L4 ALLOW policy requiring the waypoint service account prevents bypass.
+The label expresses intent. An L4 ALLOW policy requiring the waypoint service account prevents bypass.
 
 See: [Waypoint usage](https://istio.io/latest/docs/ambient/usage/waypoint/)
-
-### Ambient traffic path
-
-![A client pod's ztunnel sends HBONE traffic to a waypoint for HTTP policy, then to the destination ztunnel and workload](/assets/illustrations/istio-ambient-path.svg "The tunnel starts in ztunnel; the destination enforces L4 and the waypoint applies HTTP rules.")
-<!-- {: .-figure } -->
-
-| Layer | Enforced at                 |
-| ----- | --------------------------- |
-| `L4`  | destination ztunnel         |
-| `L7`  | waypoint, for HTTP requests |
-<!-- {: .-headers} -->
-
-See: [Ambient overview](https://istio.io/latest/docs/ambient/overview/)
 
 ## Sidecar injection
 

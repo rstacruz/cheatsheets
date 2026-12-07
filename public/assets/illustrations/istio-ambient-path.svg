@@ -1,0 +1,47 @@
+<svg class="ill-ambient" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-ambient .node { fill: none; stroke: var(--border); stroke-dasharray: 4 3; }
+    .ill-ambient .box { fill: var(--card); stroke: var(--border); }
+    .ill-ambient .waypoint { fill: var(--card); stroke: var(--primary); }
+    .ill-ambient .ink { fill: var(--foreground); }
+    .ill-ambient .mute { fill: var(--muted-foreground); }
+    .ill-ambient .accent { fill: var(--primary); }
+    .ill-ambient .line { stroke: var(--muted-foreground); fill: none; }
+    .ill-ambient .tunnel { stroke: var(--primary); fill: none; }
+    .ill-ambient text { font-family: var(--font-body); font-size: 9px; }
+    .ill-ambient .mono { font-family: var(--font-mono); font-size: 8px; }
+  </style>
+
+  <!-- What runs where: a proxy on each node, one waypoint in between -->
+  <rect class="node" x="8" y="25" width="118" height="155" rx="8" />
+  <text class="mute" x="18" y="42" font-size="8">client node</text>
+  <rect class="node" x="294" y="25" width="118" height="155" rx="8" />
+  <text class="mute" x="304" y="42" font-size="8">destination node</text>
+
+  <rect class="box" x="22" y="58" width="90" height="32" rx="6" />
+  <text class="ink" x="67" y="78" text-anchor="middle">client pod</text>
+  <rect class="box" x="22" y="124" width="90" height="34" rx="6" />
+  <text class="ink" x="67" y="145" text-anchor="middle">ztunnel</text>
+  <text class="mute" x="67" y="172" text-anchor="middle" font-size="8">L4 tunnel</text>
+
+  <rect class="waypoint" x="160" y="124" width="100" height="34" rx="6" />
+  <text class="ink" x="210" y="145" text-anchor="middle">waypoint</text>
+  <text class="accent" x="210" y="172" text-anchor="middle" font-size="8">L7 HTTP policy</text>
+
+  <rect class="box" x="308" y="124" width="90" height="34" rx="6" />
+  <text class="ink" x="353" y="145" text-anchor="middle">ztunnel</text>
+  <text class="mute" x="353" y="172" text-anchor="middle" font-size="8">L4 policy</text>
+  <rect class="box" x="308" y="58" width="90" height="32" rx="6" />
+  <text class="ink" x="353" y="78" text-anchor="middle">workload</text>
+
+  <path class="line" d="M67 90v28" stroke-width="1.5" />
+  <path class="mute" d="m61 118 6 6 6-6z" />
+  <path class="tunnel" d="M112 141h42" stroke-width="2" />
+  <path class="accent" d="m154 136 6 5-6 5z" />
+  <text class="accent mono" x="136" y="134" text-anchor="middle">HBONE</text>
+  <path class="tunnel" d="M260 141h42" stroke-width="2" />
+  <path class="accent" d="m302 136 6 5-6 5z" />
+  <text class="accent mono" x="284" y="134" text-anchor="middle">HBONE</text>
+  <path class="line" d="M353 124v-32" stroke-width="1.5" />
+  <path class="mute" d="m347 92 6-6 6 6z" />
+</svg>

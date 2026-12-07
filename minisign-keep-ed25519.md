@@ -55,9 +55,15 @@ minisign -V -m file.txt \
 <!-- {: .-snippet} -->
 
 ```bash
+# SLH-DSA signature
 minisign -S -m file.txt
-minisign -E -S -m file.txt
 ```
 <!-- {: data-highlight="minisign -S"} -->
+
+```bash
+# Ed25519 signature
+minisign -E -S -m file.txt
+```
+<!-- {: data-highlight="minisign -E"} -->
 
 **Signs once per key type.** Official releases ship both `.minisig2` and `.minisig`; verify each with its own key. See [Release 2.0.0](https://github.com/jedisct1/minisign/releases/tag/2.0.0).

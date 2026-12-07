@@ -36,7 +36,7 @@ minisign -R -p minisign2.pub
 ```bash
 minisign -R -E -p minisign.pub
 ```
-<!-- {: data-highlight="-R -E"} -->
+<!-- {: data-highlight="-E"} -->
 
 **Recovers the older key.** With both secret keys installed, `-E` selects `minisign.key`. See [Usage](https://jedisct1.github.io/minisign/#usage).
 
@@ -59,4 +59,4 @@ tail -n1 minisign2.pub
 ```
 <!-- {: data-highlight="tail -n1"} -->
 
-**Copies the base64 line.** Pass that line to `-P` when no public key file is available. See [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file).
+**Copies the base64 line.** Pass that line to `-P` when the key must be passed as text. See [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file).

@@ -1,6 +1,6 @@
 ---
 title: How to verify a Minisign signature and print the file
-link_title: Verify and print a Minisign file
+link_title: Verify and print Minisign files
 subtitle: Verification and output
 description: 'Run `minisign -V -o -m file.txt -p minisign2.pub` to verify the signature and print exactly the verified content.'
 layout: snippet
@@ -32,12 +32,10 @@ minisign -V -o -m message.txt \
 #### Output
 
 ```text
-Signature and comment signature verified
-Trusted comment: v2.0.0
 hello minisign
 ```
 
-**Prints verified bytes.** Since 2.0.0, `-o` outputs exactly the verified content; piped input is not allowed. See [Usage](https://jedisct1.github.io/minisign/#usage).
+**Prints verified bytes.** Since 2.0.0, `-o` writes only the verified content to stdout; piped input is not allowed and the file must not be writable by untrusted users. See [Usage](https://jedisct1.github.io/minisign/#usage).
 
 ### Print the trusted comment
 <!-- {: .-snippet} -->
@@ -64,7 +62,7 @@ minisign -V -m file.txt \
 ```
 <!-- {: data-highlight="-P"} -->
 
-**Skips the key file.** `-P` takes the base64 key line directly; the key type still has to match the signature. See [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file).
+**Takes the key inline.** `-P` reads the base64 line from `minisign2.pub`; the key type still has to match the signature. See [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file).
 
 ### Choose a signature file
 <!-- {: .-snippet} -->
@@ -86,4 +84,4 @@ minisign -V -H -m file.txt \
 ```
 <!-- {: data-highlight="-H"} -->
 
-**Requires prehashing.** `-H` rejects older Ed25519 signatures that hash the file differently. See [Pre-hashing](https://jedisct1.github.io/minisign/#pre-hashing).
+**Requires prehashing.** `-H` rejects legacy Ed25519 signatures, which sign the raw file instead of a prehash. See [Pre-hashing](https://jedisct1.github.io/minisign/#pre-hashing).

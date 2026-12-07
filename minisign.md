@@ -44,6 +44,7 @@ links:
 ```bash
 minisign -G
 ```
+<!-- {: data-highlight="minisign -G"} -->
 
 Writes `minisign2.pub` and a password-protected `~/.minisign/minisign2.key`. Use `-W` only for unattended keys without a password.
 
@@ -54,6 +55,7 @@ See: [Creating a key pair](https://jedisct1.github.io/minisign/#creating-a-key-p
 ```bash
 minisign -S -m release.zip
 ```
+<!-- {: data-highlight="minisign -S"} -->
 
 Creates `release.zip.minisig2`; an Ed25519 key writes `.minisig`. Pass several files after `-m` to sign each one.
 
@@ -65,6 +67,7 @@ See: [Signing files](https://jedisct1.github.io/minisign/#signing-a-file)
 minisign -V -m release.zip \
   -p minisign2.pub
 ```
+<!-- {: data-highlight="minisign -V"} -->
 
 The signature file must sit beside the file unless `-x` names it. Verification succeeds only for the key type that signed it.
 
@@ -76,10 +79,11 @@ See: [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file)
 ### Public key inline
 
 ```bash
-file=minisign-2.0.0-linux.tar.gz
+file=release.zip
 minisign -V -m "$file" \
   -P "$(tail -n1 minisign2.pub)"
 ```
+<!-- {: data-highlight="-P"} -->
 
 `-P` takes the base64 key line directly; here it is read from `minisign2.pub` so no long key is typed.
 
@@ -90,6 +94,7 @@ See: [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file)
 ```bash
 minisign -VQ -m release.zip
 ```
+<!-- {: data-highlight="-VQ"} -->
 
 `-Q` suppresses the verification message and prints just the trusted comment.
 
@@ -101,8 +106,9 @@ See: [Trusted comments](https://jedisct1.github.io/minisign/#trusted-comments)
 minisign -V -o -m message.txt \
   -p minisign2.pub
 ```
+<!-- {: data-highlight="-o"} -->
 
-Since 2.0.0, `-o` prints exactly the verified bytes; it cannot be used with piped input.
+Since 2.0.0, `-o` prints exactly the verified bytes; it cannot be used with piped input. Do not let untrusted users write the file.
 
 See: [Usage](https://jedisct1.github.io/minisign/#usage)
 
@@ -112,8 +118,9 @@ See: [Usage](https://jedisct1.github.io/minisign/#usage)
 minisign -V -H -m message.txt \
   -x legacy.sig -p minisign.pub
 ```
+<!-- {: data-highlight="-H"} -->
 
-`-H` rejects legacy Ed25519 signatures, which are not prehashed.
+Prehashing hashes the file first, so signing and verification need little memory. `-H` rejects legacy Ed25519 signatures, which are not prehashed.
 
 See: [Pre-hashing](https://jedisct1.github.io/minisign/#pre-hashing)
 
@@ -126,8 +133,9 @@ See: [Pre-hashing](https://jedisct1.github.io/minisign/#pre-hashing)
 minisign -S -m release.zip \
   -t 'version 2.0.0'
 ```
+<!-- {: data-highlight="-t"} -->
 
-`-t` stores a comment covered by the signature. Editing it afterwards makes verification fail.
+`-t` stores a comment covered by the signature. Editing it afterwards makes verification fail. Since 2.0.0, trusted comments with control characters or invalid UTF-8 are rejected.
 
 See: [Trusted comments](https://jedisct1.github.io/minisign/#trusted-comments)
 
@@ -137,21 +145,11 @@ See: [Trusted comments](https://jedisct1.github.io/minisign/#trusted-comments)
 minisign -S -m release.zip \
   -c 'download from example.com'
 ```
+<!-- {: data-highlight="-c"} -->
 
 The first line of a signature is freely editable. Never use it for instructions or version data.
 
 See: [Signature format](https://jedisct1.github.io/minisign/#signature-format)
-
-### Printable comments only
-
-```bash
-minisign -S -m message.txt \
-  -t 'release v2.0.0'
-```
-
-Since 2.0.0, comments with control characters or invalid UTF-8 are rejected, as are duplicate options.
-
-See: [Release 2.0.0](https://github.com/jedisct1/minisign/releases/tag/2.0.0)
 
 ## Key management
 <!-- {: .-three-column} -->
@@ -161,6 +159,7 @@ See: [Release 2.0.0](https://github.com/jedisct1/minisign/releases/tag/2.0.0)
 ```bash
 minisign -G -E
 ```
+<!-- {: data-highlight="-G -E"} -->
 
 Writes `minisign.pub` and `~/.minisign/minisign.key`, which Minisign 0.12 can verify. Both key types can coexist.
 
@@ -171,6 +170,7 @@ See: [Creating a key pair](https://jedisct1.github.io/minisign/#creating-a-key-p
 ```bash
 minisign -E -S -m release.zip
 ```
+<!-- {: data-highlight="-E -S"} -->
 
 With both keys installed, `-E` signs with the default Ed25519 key and writes `.minisig`. It cannot be combined with `-s`.
 
@@ -181,6 +181,7 @@ See: [Signing files](https://jedisct1.github.io/minisign/#signing-a-file)
 ```bash
 minisign -R -p minisign2.pub
 ```
+<!-- {: data-highlight="-R"} -->
 
 Recreates the public key file from `~/.minisign/minisign2.key`; add `-E` to select the Ed25519 key.
 
@@ -208,13 +209,18 @@ See: [Release 2.0.0](https://github.com/jedisct1/minisign/releases/tag/2.0.0)
 ### Verify each signature
 
 ```bash
+# SLH-DSA signature
 minisign -V -m release.zip \
   -p minisign2.pub
+```
+
+```bash
+# Ed25519 signature
 minisign -V -m release.zip \
   -p minisign.pub
 ```
 
-Explicit `-p` chooses the signature file and key type. With no `-p`, `minisign2.pub` is used.
+`-p` selects the public key, whose type picks `.minisig2` or `.minisig`; use `-x` for another signature file. With no `-p`, `minisign2.pub` is used.
 
 See: [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file)
 
@@ -226,9 +232,9 @@ minisign -V -m "$file" \
   -P "$(tail -n1 minisign2.pub)"
 ```
 
-Save the published SLH-DSA key as `minisign2.pub` first. Official archives also carry a `.minisig` signed with the Ed25519 key `RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3`.
+Save the publisher's SLH-DSA key as `minisign2.pub` first. Official archives also carry a `.minisig` signed with an Ed25519 key.
 
-See: [Verification of official releases](https://jedisct1.github.io/minisign/#verification-of-official-releases)
+See: [Verification of official releases](https://github.com/jedisct1/minisign#verification-of-official-releases)
 
 ## Also see
 

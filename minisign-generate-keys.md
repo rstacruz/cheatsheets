@@ -37,7 +37,7 @@ minisign -G
 minisign -G -p release.pub \
   -s release.key
 ```
-<!-- {: data-highlight="-p release.pub"} -->
+<!-- {: data-highlight="-p release.pub; -s release.key"} -->
 
 **Names the key files.** `-p` sets the public key path and `-s` the secret key path. See [Usage](https://jedisct1.github.io/minisign/#usage).
 

@@ -3,7 +3,7 @@ title: SQLite
 subtitle: Embedded SQL database
 logo: { src: /assets/logos/sqlite.svg, mono: true }
 category: Databases
-tier: t2
+tier: t3
 created_at: 2026-11-27
 updated: 2026-11-27
 last_verified_at: 2026-11-27
@@ -49,10 +49,16 @@ links:
 ### Open a database
 
 ```sh
-sqlite3 app.db      # create or open a file
-sqlite3 :memory:    # temporary in-memory database
+# create or open a file
+sqlite3 app.db
 ```
-<!-- {: data-highlight="sqlite3 app.db; sqlite3 :memory:"} -->
+<!-- {: data-highlight="sqlite3 app.db"} -->
+
+```sh
+# temporary in-memory database
+sqlite3 :memory:
+```
+<!-- {: data-highlight="sqlite3 :memory:"} -->
 
 `:memory:` disappears when the process exits.
 

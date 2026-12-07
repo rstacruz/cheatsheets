@@ -3,7 +3,7 @@ title: Shell text utilities
 subtitle: Filter and transform text streams
 logo: { set: icon-park-outline, name: text }
 category: Shell
-tier: t2
+tier: t3
 created_at: 2026-11-23
 updated: 2026-11-23
 last_verified_at: 2026-11-23

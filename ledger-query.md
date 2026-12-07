@@ -6,7 +6,7 @@ category: Plain-text accounting
 last_verified_with: "Ledger 3.4.1."
 created_at: 2014-10-08
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   [Ledger](https://ledger-cli.org/) filters transactions with [complex expressions](https://ledger-cli.org/doc/ledger3.html#Complex-expressions). This sheet covers payee, tag, note, and code prefixes plus boolean operators and query examples.
 links:

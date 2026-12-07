@@ -3,7 +3,6 @@ title: Git
 subtitle: Everyday version control
 logo: { src: /assets/logos/git.svg }
 category: Git
-tags: [Featured]
 weight: -10
 tier: t2
 fragments:
@@ -73,8 +72,6 @@ git add .
 # stage hunks one at a time
 git add -p
 ```
-
-`-p` stages hunks one at a time.
 
 See: [git add](https://git-scm.com/docs/git-add)
 

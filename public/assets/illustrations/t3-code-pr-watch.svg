@@ -1,0 +1,54 @@
+<svg class="ill-t3-watch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-t3-watch .ill-zone { fill: none; stroke: var(--border); }
+    .ill-t3-watch .ill-node { fill: var(--card); stroke: var(--primary); }
+    .ill-t3-watch .ill-events { fill: var(--card); stroke: var(--border); }
+    .ill-t3-watch .ill-dot { fill: var(--primary); }
+    .ill-t3-watch .ill-ink { fill: var(--foreground); }
+    .ill-t3-watch .ill-mute { fill: var(--muted-foreground); }
+    .ill-t3-watch .ill-wire { fill: none; stroke: var(--primary); stroke-width: 1.5; }
+    .ill-t3-watch .ill-head { fill: var(--primary); }
+    .ill-t3-watch text { font-family: var(--font-body); font-size: 10px; }
+    .ill-t3-watch .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-zone" x="8" y="10" width="188" height="180" rx="10" />
+  <text class="ill-mute" x="20" y="28" font-size="9">host</text>
+  <rect class="ill-zone" x="224" y="10" width="188" height="180" rx="10" />
+  <text class="ill-mute" x="236" y="28" font-size="9">GitHub</text>
+
+  <rect class="ill-node" x="24" y="46" width="76" height="44" rx="6" />
+  <text class="ill-ink" x="62" y="64" text-anchor="middle">watcher</text>
+  <text class="ill-mute mono" x="62" y="79" text-anchor="middle" font-size="8">2 min</text>
+
+  <rect class="ill-node" x="240" y="46" width="156" height="44" rx="6" />
+  <text class="ill-ink" x="318" y="64" text-anchor="middle">watched PR</text>
+  <text class="ill-mute mono" x="318" y="79" text-anchor="middle" font-size="8">#128 · open</text>
+
+  <path class="ill-wire" d="M100 66h136" />
+  <path class="ill-head" d="m234 62 6 4-6 4z" />
+  <text class="ill-ink" x="170" y="58" text-anchor="middle" font-size="9">poll every 2 min</text>
+
+  <path class="ill-wire" d="M318 90v14" stroke-dasharray="4 4" />
+  <path class="ill-head" d="m312 104 6 6 6-6z" />
+
+  <rect class="ill-node" x="24" y="110" width="152" height="66" rx="6" />
+  <text class="ill-ink" x="100" y="134" text-anchor="middle">parent agent</text>
+  <text class="ill-mute mono" x="100" y="150" text-anchor="middle" font-size="9">thread</text>
+  <text class="ill-mute" x="100" y="166" text-anchor="middle" font-size="8">wakes on event</text>
+
+  <rect class="ill-events" x="240" y="110" width="156" height="66" rx="6" />
+  <circle class="ill-dot" cx="250" cy="126" r="2.5" />
+  <text class="ill-ink" x="258" y="129" font-size="9">failed checks</text>
+  <circle class="ill-dot" cx="250" cy="143" r="2.5" />
+  <text class="ill-ink" x="258" y="146" font-size="9">new comments / reviews</text>
+  <circle class="ill-dot" cx="250" cy="160" r="2.5" />
+  <text class="ill-ink" x="258" y="163" font-size="9">merge-queue drops</text>
+
+  <path class="ill-wire" d="M238 126h-56" />
+  <path class="ill-head" d="m182 122-6 4 6 4z" />
+  <path class="ill-wire" d="M238 143h-56" />
+  <path class="ill-head" d="m182 139-6 4 6 4z" />
+  <path class="ill-wire" d="M238 160h-56" />
+  <path class="ill-head" d="m182 156-6 4 6 4z" />
+</svg>

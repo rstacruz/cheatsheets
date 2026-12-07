@@ -6,7 +6,7 @@ category: Ansible
 last_verified_with: "ansible-core 2.22."
 created_at: 2014-02-25
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   Reference for Ansible role directory structure and reusable roles, including tasks, handlers, templates, vars, and defaults.
 links:

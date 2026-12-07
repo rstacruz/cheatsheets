@@ -3,7 +3,7 @@ title: SSH
 subtitle: Encrypted remote shell client
 logo: { set: icon-park-outline, name: link }
 category: Networking
-tier: t2
+tier: t3
 created_at: 2026-11-23
 updated: 2026-11-30
 last_verified_at: 2026-11-30

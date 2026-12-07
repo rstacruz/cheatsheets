@@ -6,7 +6,7 @@ category: Node.js libraries
 last_verified_with: "nopt 10.0.1."
 created_at: 2014-07-30
 updated: 2026-11-25
-tier: t3
+tier: t4
 links:
   - title: https://www.npmjs.org/package/nopt
     url: https://www.npmjs.org/package/nopt

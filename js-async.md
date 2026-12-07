@@ -8,7 +8,7 @@ weight: -3
 created_at: 2026-10-04
 updated: 2026-11-25
 last_verified_with: "ECMAScript 2026."
-tier: t3
+tier: t4
 intro: |
   `async`/`await` is syntax on top of promises for writing asynchronous code
   that reads like synchronous code.

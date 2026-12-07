@@ -22,7 +22,9 @@ const SHEETS = {
   'recent-t1': fixture('t1', '2026-11-15'),
   hidden: fixture('t1', '2026-11-01', 'Hidden'),
   'older-t2': fixture('t2', '2026-10-31'),
-  'recent-t2': fixture('t2', '2026-11-01')
+  'recent-t2': fixture('t2', '2026-11-01'),
+  'older-t3': fixture('t3', '2026-10-03'),
+  'recent-t3': fixture('t3', '2026-10-04')
 }
 
 let root: string
@@ -42,6 +44,12 @@ it.each([[], ['--json'], ['--date', DATE]])(
     expect(() => parseOptions(args)).toThrow(/--tier is required/)
   }
 )
+
+test('rejects tiers without a cadence', () => {
+  expect(() => parseOptions(['--tier', 't4'])).toThrow(
+    /--tier must be t1, t2, or t3/
+  )
+})
 it.each(['2026-02-30', '2026-13-01', '26-11-28'])(
   'rejects invalid --date: %s',
   (date) => {
@@ -58,7 +66,8 @@ test('parses --upcoming', () => {
 
 it.each([
   ['t1', '2026-11-14'],
-  ['t2', '2026-10-31']
+  ['t2', '2026-10-31'],
+  ['t3', '2026-10-03']
 ] as const)('treats the %s cadence as inclusive', (tier, stamp) => {
   const rows = findDueSheets(loadSheets(root), { tier, date: DATE })
   expect(rows.map((row) => row.verifiedAt)).toContain(stamp)
@@ -80,6 +89,10 @@ test('--upcoming includes sheets due next', () => {
     upcoming: true
   })
   expect(rows.map((row) => row.slug)).toEqual(['older-t2', 'recent-t2'])
+})
+
+test('t3 uses a 56-day cadence', () => {
+  expect(dueRows(['--tier', 't3']).map((row) => row.slug)).toEqual(['older-t3'])
 })
 
 test('limits the oldest-first result', () => {
@@ -107,6 +120,11 @@ it.each([
     't1',
     DATE,
     '3 t1 sheets are due for verification, oldest first; sheets in open sheet-refresh PRs are excluded.'
+  ],
+  [
+    't3',
+    DATE,
+    '1 t3 sheet is due for verification, oldest first; sheets in open sheet-refresh PRs are excluded.'
   ]
 ])('prints the %s summary on %s', (tier, date, expected) => {
   const rows = findDueSheets(loadSheets(root), { tier: tier as Tier, date })

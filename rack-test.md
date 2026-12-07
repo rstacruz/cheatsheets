@@ -6,7 +6,7 @@ category: Ruby libraries
 last_verified_with: "rack-test 2.3.0."
 created_at: 2015-10-15
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   Rack::Test request helpers for testing Rack apps with sessions, headers, cookies, and redirects.
 links:

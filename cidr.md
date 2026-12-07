@@ -6,7 +6,7 @@ category: Networking
 last_verified_with: "RFC 4632."
 created_at: 2017-02-20
 updated: 2018-05-14
-tier: t3
+tier: t4
 intro: |
   CIDR notation reference with IPv4 range examples, prefix sizes, and a calculator resource.
 links:

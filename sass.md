@@ -18,7 +18,7 @@ intro: |
 links:
   - title: Sass documentation
     url: https://sass-lang.com/documentation
-tier: t3
+tier: t4
 last_verified_with: "Dart Sass 1.108.2."
 ---
 
@@ -359,6 +359,7 @@ string.to-lower-case(hello)
 string.str-length(hello world)
 string.str-slice(hello, 2, 5)      // "ello" - 1-based, not 0-based
 string.str-insert("abcd", "X", 1)  // "Xabcd"
+string.index("Helvetica Neue", "Neue")  // 11
 ```
 <!-- {: data-highlight="string.str-length"} -->
 

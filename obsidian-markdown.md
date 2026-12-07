@@ -98,8 +98,6 @@ See: [Callouts](https://help.obsidian.md/callouts)
 ```
 <!-- {: data-highlight="> [!tip]-; > [!warning]+"} -->
 
-`+` starts expanded, `-` starts collapsed.
-
 See: [Callouts](https://help.obsidian.md/callouts)
 
 ### Nested callouts

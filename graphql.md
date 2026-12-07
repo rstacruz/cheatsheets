@@ -5,7 +5,7 @@ logo: { src: /assets/logos/graphql.svg }
 created_at: 2016-12-28
 updated: 2026-11-23
 last_verified_with: "GraphQL specification, graphql.org guides."
-tier: t3
+tier: t4
 category: API
 intro: |
   [GraphQL](https://graphql.org/) is a query language for APIs. This sheet covers queries, HTTP requests, mutations, and schema types.

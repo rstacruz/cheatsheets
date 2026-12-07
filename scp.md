@@ -8,7 +8,7 @@ updated: 2026-11-24
 last_verified_with: "OpenSSH 10.6."
 authors:
   - github: vastpeng
-tier: t3
+tier: t4
 intro: |
   scp copies files between hosts over SSH. This reference covers uploads, downloads, options, and the SFTP-backed protocol.
 links:

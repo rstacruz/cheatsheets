@@ -1,0 +1,50 @@
+<svg class="ill-omp-output" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-omp-output .ill-frame { fill: var(--card); stroke: var(--border); }
+    .ill-omp-output .ill-box { fill: var(--card); stroke: var(--border); }
+    .ill-omp-output .ill-rule { stroke: var(--border); fill: none; }
+    .ill-omp-output .ill-ink { fill: var(--foreground); }
+    .ill-omp-output .ill-mute { fill: var(--muted-foreground); }
+    .ill-omp-output .ill-accent { fill: var(--primary); }
+    .ill-omp-output .ill-arrow { stroke: var(--foreground); fill: none; stroke-width: 1.5; }
+    .ill-omp-output .ill-head { fill: var(--foreground); }
+    .ill-omp-output text {
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .ill-omp-output .mono { font-family: var(--font-mono); font-size: 10px; }
+  </style>
+
+  <!-- Compact tool card -->
+  <rect class="ill-frame" x="12" y="24" width="170" height="152" rx="8" />
+  <text class="ill-mute" x="24" y="44">compact</text>
+  <rect class="ill-box" x="24" y="58" width="146" height="30" rx="5" />
+  <rect class="ill-accent" x="24" y="58" width="3" height="30" rx="1.5" />
+  <text class="ill-ink mono" x="34" y="77">read src/api.ts</text>
+  <text class="ill-mute" x="24" y="110" font-size="9.5">one row per call</text>
+  <path class="ill-rule" d="M24 124h146" />
+  <text class="ill-mute" x="24" y="144" font-size="9.5">Ctrl+O to expand</text>
+
+  <!-- Expand to the full result -->
+  <path class="ill-arrow" d="M182 100h40" />
+  <text class="ill-ink mono" x="205" y="90" text-anchor="middle">Ctrl+O</text>
+
+  <!-- Expanded tool card -->
+  <rect class="ill-frame" x="232" y="24" width="176" height="152" rx="8" />
+  <text class="ill-mute" x="244" y="44">expanded</text>
+  <rect class="ill-box" x="244" y="56" width="152" height="90" rx="5" />
+  <rect class="ill-accent" x="244" y="56" width="3" height="90" rx="1.5" />
+  <text class="ill-ink mono" x="254" y="74">read src/api.ts</text>
+  <text class="ill-mute mono" x="254" y="92">src/api.ts:12</text>
+  <text class="ill-ink mono" x="254" y="110">  retry has no AbortSignal</text>
+  <text class="ill-accent mono" x="254" y="128">+ if (!signal) return</text>
+
+  <!-- Detail levels -->
+  <rect class="ill-box" x="244" y="150" width="48" height="18" rx="3" />
+  <text class="ill-mute" x="268" y="163" text-anchor="middle" font-size="9">concise</text>
+  <text class="ill-mute mono" x="400" y="44" text-anchor="end" font-size="9">Ctrl+Shift+O</text>
+  <rect class="ill-box" x="304" y="150" width="48" height="18" rx="3" />
+  <text class="ill-ink" x="328" y="163" text-anchor="middle" font-size="9">detailed</text>
+  <rect class="ill-box" x="364" y="150" width="44" height="18" rx="3" />
+  <text class="ill-mute" x="386" y="163" text-anchor="middle" font-size="9">hidden</text>
+</svg>

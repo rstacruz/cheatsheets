@@ -1,0 +1,59 @@
+<svg class="ill-vdiff-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-vdiff-copy .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-vdiff-copy .ill-rule { stroke: var(--border); }
+    .ill-vdiff-copy .ill-fold-rule { stroke: var(--border); stroke-dasharray: 2 2; }
+    .ill-vdiff-copy .ill-hunk { fill: var(--primary); fill-opacity: .12; }
+    .ill-vdiff-copy .ill-arrow { stroke: var(--primary); fill: none; }
+    .ill-vdiff-copy .ill-head { fill: var(--primary); }
+    .ill-vdiff-copy .ill-ink { fill: var(--foreground); }
+    .ill-vdiff-copy .ill-mute { fill: var(--muted-foreground); }
+    .ill-vdiff-copy .ill-key { fill: var(--primary); }
+    .ill-vdiff-copy text { font-family: var(--font-body); font-size: 9px; }
+    .ill-vdiff-copy .mono { font-family: var(--font-mono); font-size: 8px; }
+  </style>
+
+  <rect class="ill-frame" x="6" y="24" width="152" height="152" rx="8" />
+  <text class="ill-ink mono" x="18" y="42">a.txt</text>
+  <line class="ill-rule" x1="6" y1="50" x2="158" y2="50" />
+
+  <rect class="ill-frame" x="262" y="24" width="152" height="152" rx="8" />
+  <text class="ill-ink mono" x="274" y="42">b.txt</text>
+  <line class="ill-rule" x1="262" y1="50" x2="414" y2="50" />
+
+  <text class="ill-mute mono" x="18" y="68">1</text>
+  <text class="ill-ink mono" x="40" y="68">import { db }</text>
+  <text class="ill-mute mono" x="18" y="86">+-- 8 lines</text>
+  <line class="ill-fold-rule" x1="80" y1="83" x2="152" y2="83" />
+
+  <rect class="ill-hunk" x="12" y="90" width="140" height="30" />
+  <text class="ill-mute mono" x="18" y="108">10</text>
+  <text class="ill-ink mono" x="40" y="108">return user.token</text>
+
+  <text class="ill-mute mono" x="18" y="136">+-- 5 lines</text>
+  <line class="ill-fold-rule" x1="80" y1="133" x2="152" y2="133" />
+  <text class="ill-mute mono" x="18" y="152">16</text>
+  <text class="ill-ink mono" x="40" y="152">await save(user)</text>
+
+  <text class="ill-mute mono" x="274" y="68">1</text>
+  <text class="ill-ink mono" x="296" y="68">import { db }</text>
+  <text class="ill-mute mono" x="274" y="86">+-- 8 lines</text>
+  <line class="ill-fold-rule" x1="336" y1="83" x2="408" y2="83" />
+
+  <rect class="ill-hunk" x="268" y="90" width="140" height="30" />
+  <text class="ill-mute mono" x="274" y="108">10</text>
+  <text class="ill-ink mono" x="296" y="108">return user.session</text>
+
+  <text class="ill-mute mono" x="274" y="136">+-- 5 lines</text>
+  <line class="ill-fold-rule" x1="336" y1="133" x2="408" y2="133" />
+  <text class="ill-mute mono" x="274" y="152">16</text>
+  <text class="ill-ink mono" x="296" y="152">await save(user)</text>
+
+  <text class="ill-key" x="210" y="95" text-anchor="middle">do</text>
+  <path class="ill-arrow" d="M262 100H163" stroke-width="2" />
+  <path class="ill-head" d="m163 95-5 5 5 5z" />
+
+  <text class="ill-key" x="210" y="127" text-anchor="middle">dp</text>
+  <path class="ill-arrow" d="M158 112H257" stroke-width="2" />
+  <path class="ill-head" d="m257 107 5 5-5 5z" />
+</svg>

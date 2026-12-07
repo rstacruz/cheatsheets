@@ -3,7 +3,7 @@ title: Intl.PluralRules
 subtitle: Locale-aware plural rules
 logo: { set: icon-park-outline, name: translate }
 category: Internationalization
-tier: t2
+tier: t3
 created_at: 2026-11-26
 updated: 2026-11-26
 last_verified_at: 2026-11-26
@@ -181,8 +181,6 @@ pr.select(1.0) // → 'one'
 pr.select(1.5) // → 'other'
 ```
 <!-- {: data-highlight="select(1.5)"} -->
-
-For English, only 1 is `one`; `1.0` still counts as 1, and other decimals such as 1.5 are `other`.
 
 See: [select()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules/select)
 

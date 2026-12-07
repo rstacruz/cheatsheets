@@ -6,7 +6,7 @@ category: CLI
 created_at: 2014-06-14
 updated: 2026-11-24
 last_verified_with: "pass 1.7.4, pass-otp 1.2.0."
-tier: t3
+tier: t4
 intro: |
   pass stores passwords as GPG-encrypted files, optionally tracked in Git. This reference covers creating, reading, and syncing entries.
 links:

@@ -73,11 +73,20 @@ src/
 ### Dev and build
 
 ```sh
-npm run dev       # dev server on :5173
-npm run build     # production build
-npm run preview   # preview the build
+# dev server on :5173
+npm run dev
+```
+
+```sh
+# production build
+npm run build
 ```
 <!-- {: data-highlight="npm run build"} -->
+
+```sh
+# preview the build
+npm run preview
+```
 
 `preview` serves the built app locally; the adapter decides the production output. See: [Building your app](https://svelte.dev/docs/kit/building-your-app)
 

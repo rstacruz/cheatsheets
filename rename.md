@@ -10,7 +10,7 @@ links:
     url: http://plasmasturm.org/code/rename/
   - title: rename tutorial
     url: http://plasmasturm.org/code/rename/#TUTORIAL
-tier: t3
+tier: t4
 last_verified_with: "rename 1.601."
 created_at: 2013-01-08
 updated: 2026-11-26

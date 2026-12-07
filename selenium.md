@@ -66,8 +66,6 @@ print(driver.find_element(By.ID, "message").text)
 driver.quit()
 ```
 
-Launch, navigate, find, act, read, and close the session in one flow.
-
 See: [Getting started](https://www.selenium.dev/documentation/webdriver/getting_started/)
 
 ### Driver choice

@@ -9,6 +9,7 @@ description: "Set `NODE_ENV: test` under `env` to define a variable for every jo
 last_verified_with: "GitHub Actions workflow schema."
 created_at: 2026-11-27
 updated: 2026-11-28
+last_verified_at: 2026-12-05
 links:
   - title: env
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#env

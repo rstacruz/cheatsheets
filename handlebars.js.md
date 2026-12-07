@@ -7,7 +7,7 @@ weight: -1
 created_at: 2017-08-28
 updated: 2026-11-24
 last_verified_with: "Handlebars 4.7.10, verified on Node 26.13.1."
-tier: t3
+tier: t4
 intro: |
   Handlebars templating: compiling templates, escaping, partials, and helpers.
 links:

@@ -10,7 +10,7 @@ links:
     url: https://ruby.github.io/rake/doc/rakefile_rdoc.html
   - title: Rake repository
     url: https://github.com/ruby/rake
-tier: t3
+tier: t4
 last_verified_with: "Rake 13.4.2."
 created_at: 2014-09-29
 updated: 2026-11-26

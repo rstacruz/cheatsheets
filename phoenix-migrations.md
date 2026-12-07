@@ -8,7 +8,7 @@ weight: -1
 created_at: 2016-06-02
 updated: 2026-11-23
 last_verified_with: "Phoenix 1.8.17, Ecto 3.14.3, Ecto SQL 3.14.0."
-tier: t3
+tier: t4
 intro: |
   Ecto migrations change a Phoenix app's database schema over time. This sheet covers generators, table operations, indices, and raw SQL execution.
 links:

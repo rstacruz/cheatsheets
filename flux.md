@@ -4,6 +4,10 @@ created_at: 2015-02-26
 subtitle: Client-side application architecture
 category: Hidden
 # The Flux library was archived by Facebook in 2023; docs recommend migrating to Redux.
+tags: [Archived]
+archived: |
+  The Flux project was archived in March 2023 and recommends alternatives
+  such as [Redux](https://redux.js.org/) and [Zustand](https://github.com/pmndrs/zustand).
 intro: |
   Flux is an architecture for building client-side web applications.
 links:

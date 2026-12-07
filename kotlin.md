@@ -4,10 +4,10 @@ subtitle: JVM programming language
 logo: { src: /assets/logos/kotlin.svg }
 category: C-like
 created_at: 2018-12-06
-updated: 2026-11-11
-last_verified_at: 2026-11-12
-last_verified_with: "Kotlin 2.4.21."
-tier: t2
+updated: 2026-12-03
+last_verified_at: 2026-12-03
+last_verified_with: "Kotlin 2.5.0."
+tier: t3
 fragments:
   - "val"
   - "var"
@@ -131,9 +131,9 @@ val key = Person.NAME_KEY
 
 <!-- {: data-highlight="Person.NAME_KEY"} -->
 
-Members are accessed through the class name, like statics in Java. Use `const val` for compile-time constants.
+Members are accessed through the class name, like statics in Java. Use `const val` for compile-time constants; Kotlin 2.5.0 also allows `.trim()` and `.uppercase()` in initializers.
 
-See: [Companion objects](https://kotlinlang.org/docs/object-declarations.html#companion-objects)
+See: [Companion objects](https://kotlinlang.org/docs/object-declarations.html#companion-objects), [Compile-time constants](https://kotlinlang.org/docs/properties.html#compile-time-constants)
 
 ## Null safety
 
@@ -254,7 +254,7 @@ Reads return `null` for missing keys; `getValue()` throws instead.
 
 See: [Map operations](https://kotlinlang.org/docs/map-operations.html)
 
-### Mutability
+### Collection mutability
 
 ```kotlin
 val immutableList = listOf(1, 2, 3)
@@ -622,9 +622,11 @@ for ((key, value) in scores) {
 ```
 <!-- {: data-highlight="for ((key, value) in scores)"} -->
 
-Destructuring reads `componentN()` functions, so it works with data classes, pairs, arrays, and map entries.
+Position-based destructuring reads `componentN()` functions, so it works with data classes, pairs, arrays, and map entries.
 
-See: [Destructuring declarations](https://kotlinlang.org/docs/destructuring-declarations.html)
+Kotlin 2.5.0 supports `(val name, val age) = person`, which binds by property name; `val (name, age) = person` stays positional.
+
+See: [Destructuring declarations](https://kotlinlang.org/docs/destructuring-declarations.html), [Name-based destructuring](https://kotlinlang.org/docs/destructuring-declarations.html#name-based-destructuring)
 
 ### ComponentN functions
 

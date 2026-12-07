@@ -76,7 +76,6 @@ const pages = mapGlobToPages({
     'created_at: 2020-01-01',
     ...LINKS,
     'layout: snippet',
-    'tags: [Featured]',
     'updated: 2024-01-01',
     '---',
     's'
@@ -111,8 +110,20 @@ const pages = mapGlobToPages({
     'tier: t3',
     'last_verified_with: "Tool 1.0."',
     'updated: 2024-06-03',
+    'last_verified_at: 2024-06-03',
     '---',
     't3'
+  ].join('\n'),
+  tieredT4: [
+    '---',
+    'category: Test',
+    'created_at: 2020-01-01',
+    ...REQUIRED,
+    'tier: t4',
+    'last_verified_with: "Tool 1.0."',
+    'updated: 2024-06-04',
+    '---',
+    't4'
   ].join('\n')
 })
 
@@ -149,11 +160,22 @@ test('homepage listings exclude snippets when asked', () => {
 
   expect(categorySlugs).not.toContain('snippet')
   expect(
-    getFeaturedPages(pages, { excludeSnippets: true }).map((page) => page.slug)
-  ).not.toContain('snippet')
-  expect(
     getRecentPages(pages, { excludeSnippets: true }).map((page) => page.slug)
   ).not.toContain('snippet')
+})
+
+test('featured pages follow the curated order and skip snippets', () => {
+  expect(
+    getFeaturedPages(pages, { slugs: ['delta', 'snippet', 'alpha'] }).map(
+      (page) => page.slug
+    )
+  ).toEqual(['delta', 'alpha'])
+})
+
+test('unknown featured slugs fail', () => {
+  expect(() => getFeaturedPages(pages, { slugs: ['missing'] })).toThrow(
+    'Unknown featured slug: missing'
+  )
 })
 
 test('snippet pages are collected separately', () => {
@@ -210,13 +232,13 @@ test('snippets are grouped by category in nav order', () => {
   expect(grouped[1].pages.map((page) => page.slug)).toEqual(['beta', 'zeta'])
 })
 
-test('recent pages only include t1 and t2 sheets', () => {
+test('recent pages only include t1, t2, and t3 sheets', () => {
   const slugs = getRecentPages(pages, { excludeSnippets: true }).map(
     (page) => page.slug
   )
 
-  expect(slugs).toEqual(['tiered'])
-  expect(slugs).not.toContain('tieredT3')
+  expect(slugs).toEqual(['tieredT3', 'tiered'])
+  expect(slugs).not.toContain('tieredT4')
 })
 
 test('archived sheets are unlisted', () => {
@@ -293,8 +315,7 @@ const archivePages = mapGlobToPages({
 test('archive pages are hidden, deprecated, or archived sheets sorted by title, case-insensitively', () => {
   const slugs = getArchivedPages(archivePages).map((page) => page.slug)
 
-  // case-sensitive sort puts 'Legacy' and 'Zeta' first (uppercase < lowercase);
-  // the lowercased sort puts absinthe first.
+  // Case-sensitive sort puts uppercase first; then lowercase.
   expect(slugs).toEqual(['absinthe', 'legacy', 'old', 'Zeta'])
 })
 
@@ -306,7 +327,7 @@ test('archive pages skip listed sheets and test fixtures', () => {
 })
 
 test('listed count excludes hidden, deprecated, and archived sheets', () => {
-  expect(getListedSheetCount(pages)).toBe(6)
+  expect(getListedSheetCount(pages)).toBe(7)
   expect(getListedSheetCount(archivePages)).toBe(1)
 })
 

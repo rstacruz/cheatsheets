@@ -4,7 +4,7 @@ subtitle: Parallel checkouts from one repository
 logo: { set: icon-park-outline, name: folder }
 category: Git
 parent: /git-branch
-tier: t2
+tier: t3
 fragments:
   - "worktree add"
   - "worktree list"

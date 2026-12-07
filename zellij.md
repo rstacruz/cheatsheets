@@ -51,31 +51,88 @@ links:
 <!-- {: .-prime} -->
 
 ```bash
-zellij                      # Start a new session
-zellij -s work              # Name it
-zellij -l compact           # Load a layout
-zellij -s work -l compact   # Both
+# start a new session
+zellij
 ```
-<!-- {: data-highlight="-s work; -l compact"} -->
+<!-- {: data-highlight="zellij"} -->
+
+```bash
+# name it
+zellij -s work
+```
+<!-- {: data-highlight="-s work"} -->
+
+```bash
+# load a layout
+zellij -l compact
+```
+<!-- {: data-highlight="-l compact"} -->
+
+```bash
+# name it and load a layout
+zellij -s work -l compact
+```
+<!-- {: data-highlight="-s work -l compact"} -->
 
 `-s` names the session; `-l` loads a built-in or saved layout.
 
 See: [Documentation](https://zellij.dev/documentation/)
 
-### Attach, list, and kill
+### List sessions
 
 ```bash
-zellij ls                    # List sessions
-zellij ls -s                 # Names only
-zellij list-sessions -s      # Long form
-zellij a                     # Attach to last session
-zellij a work                # Attach by name
-zellij attach -c work        # Create if missing
-zellij k work                # Kill a session
+# show all sessions
+zellij ls
 ```
-<!-- {: data-highlight="zellij ls; zellij a; zellij k"} -->
+<!-- {: data-highlight="zellij ls"} -->
 
-`ls` aliases `list-sessions`; `a` aliases `attach`.
+```bash
+# list names only
+zellij ls -s
+```
+<!-- {: data-highlight="zellij ls -s"} -->
+
+```bash
+# long form
+zellij list-sessions -s
+```
+<!-- {: data-highlight="zellij list-sessions -s"} -->
+
+`ls` aliases `list-sessions`.
+
+See: [Documentation](https://zellij.dev/documentation/)
+
+### Attach to a session
+
+```bash
+# attach to the last session
+zellij a
+```
+<!-- {: data-highlight="zellij a"} -->
+
+```bash
+# attach by name
+zellij a work
+```
+<!-- {: data-highlight="zellij a work"} -->
+
+```bash
+# create if missing
+zellij attach -c work
+```
+<!-- {: data-highlight="zellij attach -c"} -->
+
+`a` aliases `attach`.
+
+See: [Documentation](https://zellij.dev/documentation/)
+
+### Kill a session
+
+```bash
+# kill by name
+zellij k work
+```
+<!-- {: data-highlight="zellij k"} -->
 
 See: [Documentation](https://zellij.dev/documentation/)
 
@@ -225,8 +282,6 @@ See: [Keybindings](https://zellij.dev/documentation/keybindings)
 | `M-o` | Move tab right |
 
 <!-- {: .-shortcuts} -->
-
-Break a pane into a tab, or cycle the tab's swap layout.
 
 See: [Keybindings](https://zellij.dev/documentation/keybindings)
 
@@ -379,11 +434,22 @@ See: [Keybindings](https://zellij.dev/documentation/keybindings)
 ### Session commands
 
 ```bash
-zellij a -c work       # Attach or create
-zellij a -c -b work    # Create detached
-zellij w work          # Watch read-only
+# attach or create
+zellij a -c work
 ```
-<!-- {: data-highlight="-c work; -b work; zellij w"} -->
+<!-- {: data-highlight="zellij a -c"} -->
+
+```bash
+# create detached
+zellij a -c -b work
+```
+<!-- {: data-highlight="-c -b"} -->
+
+```bash
+# watch read-only
+zellij w work
+```
+<!-- {: data-highlight="zellij w"} -->
 
 See: [Documentation](https://zellij.dev/documentation/)
 

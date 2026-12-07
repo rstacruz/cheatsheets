@@ -7,7 +7,7 @@ created_at: 2026-11-27
 updated: 2026-11-27
 last_verified_at: 2026-11-27
 last_verified_with: "Bash 5.3.0."
-tier: t2
+tier: t3
 fragments:
   - "for i in {1..10}"
   - "for f in *.txt"

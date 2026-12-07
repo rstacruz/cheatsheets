@@ -39,66 +39,6 @@ links:
     url: https://github.com/sxyazi/yazi/blob/shipped/yazi-config/preset/keymap-default.toml
 ---
 
-## Getting started
-
-### Install
-
-```bash
-# Arch Linux
-sudo pacman -S yazi ffmpeg 7zip jq poppler fd ripgrep fzf zoxide
-```
-
-```bash
-# macOS
-brew install yazi ffmpeg sevenzip jq poppler fd ripgrep fzf zoxide
-```
-
-```bash
-# Debian/Ubuntu: use the official APT repo
-curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg \
-  | sudo tee /usr/share/keyrings/yazi-keyring.gpg >/dev/null
-printf '%s %s\n' \
-  'deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg]' \
-  'https://yazi-rs.github.io/builds/ stable main' \
-  | sudo tee /etc/apt/sources.list.d/yazi.list
-sudo apt update && sudo apt install yazi
-```
-
-`file(1)` is required; `ffmpeg`, `7z`, `jq`, `poppler`, `fd`, `rg`, `fzf`, and `zoxide` unlock extra previews and searches. A Nerd Font is recommended.
-
-See: [Installation](https://yazi-rs.github.io/docs/installation)
-
-### Start
-
-```bash
-yazi                  # current directory
-yazi ~/Downloads      # start elsewhere
-yazi a.txt b.txt      # preset the selection
-yazi --version
-```
-
-`q` quits and `Q` quits without writing the cwd file. `~` or `F1` opens help.
-
-See: [Quick start](https://yazi-rs.github.io/docs/quick-start)
-
-### Shell wrapper
-
-```bash
-function y() {
-	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
-	command yazi "$@" --cwd-file="$tmp"
-	IFS= read -r -d '' cwd < "$tmp"
-	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
-	command rm -f -- "$tmp"
-}
-```
-
-<!-- {: data-highlight="--cwd-file"} -->
-
-Add it to your shell rc and run `y` instead of `yazi`; the parent shell then follows Yazi's last directory. Fish, Nushell, PowerShell, and other ports are in the docs.
-
-See: [Shell wrapper](https://yazi-rs.github.io/docs/quick-start#shell-wrapper)
-
 ## Navigation
 <!-- {: .-three-column} -->
 
@@ -111,6 +51,7 @@ See: [Shell wrapper](https://yazi-rs.github.io/docs/quick-start#shell-wrapper)
 | `<C-u>` / `<C-d>` | Half page up / down |
 | `<C-b>` / `<C-f>` | Full page up / down |
 | `K` / `J` | Seek preview up / down |
+<!-- {: .-shortcuts} -->
 
 Arrow keys work too. `J` and `K` scroll the preview without moving the cursor.
 
@@ -127,6 +68,7 @@ See: [cursor motion](https://yazi-rs.github.io/docs/configuration/keymap#mgr.arr
 | `gd` | `~/Downloads` |
 | `g<Space>` | Go to a typed path |
 | `z` / `Z` | Jump with fzf / zoxide |
+<!-- {: .-shortcuts} -->
 
 `z` needs fzf; `Z` needs fzf and zoxide.
 
@@ -141,6 +83,7 @@ See: [leave](https://yazi-rs.github.io/docs/configuration/keymap#mgr.leave)
 | `[` / `]` | Previous / next tab |
 | `{` / `}` | Swap tab left / right |
 | `<C-c>` | Close the current tab |
+<!-- {: .-shortcuts} -->
 
 Closing the last tab quits Yazi.
 
@@ -156,6 +99,7 @@ See: [tab_create](https://yazi-rs.github.io/docs/configuration/keymap#mgr.tab_cr
 | `O` / `<S-Enter>` | Choose an opener |
 | `;` | Run a shell command |
 | `:` | Run a shell command, blocking |
+<!-- {: .-shortcuts} -->
 
 `O` lists every opener the matching `[open]` rule allows. `;` and `:` run in the current directory.
 
@@ -170,6 +114,7 @@ See: [open](https://yazi-rs.github.io/docs/configuration/keymap#mgr.open)
 | `p` | Paste |
 | `P` | Paste, overwriting existing files |
 | `Y` / `X` | Cancel the yank |
+<!-- {: .-shortcuts} -->
 
 #### Selection
 
@@ -178,6 +123,7 @@ See: [open](https://yazi-rs.github.io/docs/configuration/keymap#mgr.open)
 | `<Space>` | Toggle selection |
 | `<C-a>` / `<C-r>` | Select all / invert selection |
 | `v` / `V` | Visual mode |
+<!-- {: .-shortcuts} -->
 
 `y` copies and `x` cuts; both act on the selection, or on the hovered file when nothing is selected.
 
@@ -190,6 +136,7 @@ See: [yank](https://yazi-rs.github.io/docs/configuration/keymap#mgr.yank)
 | `a` | Create a file (`/` suffix: directory) |
 | `A` | Bulk create, one path per line |
 | `r` | Rename, cursor before extension |
+<!-- {: .-shortcuts} -->
 
 A trailing `/` makes a directory. `A` opens a text buffer, then creates every path in it. `r` renames the selection together when several files are marked.
 
@@ -205,6 +152,7 @@ See: [create](https://yazi-rs.github.io/docs/configuration/keymap#mgr.create)
 | `cd` | Copy the directory path |
 | `cf` | Copy the filename |
 | `cn` | Copy the filename without extension |
+<!-- {: .-shortcuts} -->
 
 See: [remove](https://yazi-rs.github.io/docs/configuration/keymap#mgr.remove)
 
@@ -213,6 +161,7 @@ See: [remove](https://yazi-rs.github.io/docs/configuration/keymap#mgr.remove)
 | Key | Action |
 | --- | --- |
 | `.` | Toggle hidden files |
+<!-- {: .-shortcuts} -->
 
 #### Sorting
 
@@ -225,6 +174,7 @@ See: [remove](https://yazi-rs.github.io/docs/configuration/keymap#mgr.remove)
 | `,e` / `,E` | Sort by extension |
 | `,s` / `,S` | Sort by size |
 | `,r` | Sort randomly |
+<!-- {: .-shortcuts} -->
 
 Uppercase variants reverse the order. Defaults live under `[mgr]` in `yazi.toml`.
 
@@ -241,6 +191,7 @@ See: [sort](https://yazi-rs.github.io/docs/configuration/keymap#mgr.sort)
 | `?` | Find the previous match |
 | `n` / `N` | Next / previous found |
 | `<Esc>` | Cancel find |
+<!-- {: .-shortcuts} -->
 
 Find matches names in the current directory as you type.
 
@@ -252,6 +203,7 @@ See: [find](https://yazi-rs.github.io/docs/configuration/keymap#mgr.find)
 | --- | --- |
 | `f` | Filter the file list |
 | `<Esc>` | Clear the filter |
+<!-- {: .-shortcuts} -->
 
 The filter narrows the listing until you clear it.
 
@@ -264,6 +216,7 @@ See: [filter](https://yazi-rs.github.io/docs/configuration/keymap#mgr.filter)
 | `s` | Search names with fd |
 | `S` | Search contents with ripgrep |
 | `<C-s>` | Cancel the search |
+<!-- {: .-shortcuts} -->
 
 Search covers subdirectories and needs `fd` or `rg` on `PATH`.
 
@@ -318,6 +271,19 @@ Images render at the smaller of these limits and the terminal size. Run `ya cach
 See: [preview](https://yazi-rs.github.io/docs/configuration/yazi#preview)
 
 ## CLI and integration
+
+### Start
+
+```bash
+yazi                  # current directory
+yazi ~/Downloads      # start elsewhere
+yazi a.txt b.txt      # preset the selection
+yazi --version
+```
+
+`q` quits and `Q` quits without writing the cwd file. `~` or `F1` opens help.
+
+See: [Quick start](https://yazi-rs.github.io/docs/quick-start)
 
 ### Flags
 

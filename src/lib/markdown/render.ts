@@ -12,6 +12,7 @@ const PRISM_CONFIG = {
   // For a list of languages Prism supports:
   // https://github.com/PrismJS/prism/tree/master/components
   alias: {
+    glsl: ['wgsl'],
     bash: ['sh', 'fish'],
     ini: ['dosini'],
     pug: ['jade'],

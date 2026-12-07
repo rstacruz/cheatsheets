@@ -6,7 +6,7 @@ category: Linux
 created_at: 2018-07-07
 updated: 2026-11-25
 last_verified_with: "pacman 7.1.0."
-tier: t3
+tier: t4
 intro: |
   Pacman is the package manager for Arch Linux and its derivatives.
 links:

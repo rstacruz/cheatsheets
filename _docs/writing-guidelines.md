@@ -9,7 +9,6 @@ Fields and their meanings live in [`src/types/SheetFrontmatter.ts`](https://gith
 title: React
 subtitle: UI library
 category: JavaScript libraries
-tags: [Featured]
 created_at: 2024-01-01
 updated: 2024-01-01
 last_verified_at: 2024-01-01
@@ -26,10 +25,11 @@ links:
 - **Intro:** one Markdown paragraph under 25 words, shown as the first card. Required except on snippet and archived sheets; see [frontmatter/introduction](rules.md#frontmatterintroduction).
 - **Links:** one to four links shown in the Introduction card. Required except on archived sheets; snippet pages turn them into a Related links card.
 - **Subtitle:** one line shown under the title, at most 5 words. It should read naturally after the title: *Python* is a **readable language for scripting**. Sentence case, no leading article, no trailing period. Prefer a concrete noun over a vague one ("CLI argument parser", not "command line tool"). `pnpm test` enforces presence and the word limit.
+- **Tags:** optional free-form labels. The homepage Featured shelf is curated in `src/data/featured.ts`; membership and order are not a tag.
 - **Link title:** optional short title for homepage and other link lists. Falls back to `title`.
 - **Last verified with:** required for tiered sheets, optional elsewhere (max 160 chars). Records the versions the examples target. Use `<tool> <version>.`, with several versions separated by commas. No dates or PR numbers; `updated:` already records the edit date. ISO dates like `2026-11` and PR references like `#2383` are rejected.
-- **Last verified at:** `YYYY-MM-DD` date of the last upstream check. Required for `t1` and `t2`, optional elsewhere, and never before `updated`. Record a stamp-only edit when a clean check finds nothing new; see [review tiers](tiers.md).
-- **Tier:** `t1` for sheets that move often, `t2` for slower ones, `t3` for best-effort sheets that still get the tiered checks; see [review tiers](tiers.md). Omit it for sheets that need no checks.
+- **Last verified at:** `YYYY-MM-DD` date of the last upstream check. Required for `t1`, `t2`, and `t3`, optional elsewhere, and never before `updated`. Record a stamp-only edit when a clean check finds nothing new; see [review tiers](tiers.md).
+- **Tier:** `t1` for sheets that move weekly, `t2` for stable surfaces, `t3` for frozen specs and mature tools checked every two months, `t4` for best-effort sheets that still get the tiered checks; see [review tiers](tiers.md). Omit it for sheets that need no checks.
 - **Layout:** `snippet` uses the two-column snippet cards and drops "cheatsheet" from the H1. See [snippet layout](#snippet-layout).
 - **Parent:** names the member's index sheet, eg `parent: /javascript`. See [Cross-linking sheets](#cross-linking-sheets).
 - **Logo:** optional square mark for homepage cards. Use `{ src }` for an image under `assets/logos/`, `{ set, name }` for a glyph, and see [Icons](icons.md) for sourcing and validation. See also [Logos](#logos).
@@ -71,11 +71,11 @@ fragments:
 - Keep cards distinct; skip generic `--help`, `install`, `usage`.
 - Order for visual rhythm, not importance.
 
-Untiered and `t3` sheets may omit fragments. `pnpm test` enforces presence and length.
+`t3`, `t4`, and untiered sheets may omit fragments. `pnpm test` enforces presence and length.
 
 ### Logos
 
-Featured sheets need a `logo`; other sheets may add one. It renders under the card's subtitle, and sheets without one get a chevron.
+Entries in `src/data/featured.ts` need a `logo`; other sheets may add one. It renders under the card's subtitle, and sheets without one get a chevron.
 
 ```yaml
 logo: { set: logos, name: react }
@@ -90,7 +90,7 @@ logo: { src: /assets/logos/herdr.svg, mono: true }
 - Prefer square marks; no wordmarks.
 - `mono: true` inverts fixed-dark artwork in dark mode.
 
-See [Icons](icons.md) for the full sourcing workflow, squareness rule, and validation command. `pnpm test` checks that marks resolve, files exist, are square, and that every t1/t2/t3 and featured sheet has one.
+See [Icons](icons.md) for the full sourcing workflow, squareness rule, and validation command. `pnpm test` checks that marks resolve, files exist, are square, and that every tiered (t1–t4) and featured sheet has one.
 
 ## Categories
 
@@ -136,9 +136,13 @@ git branch -m new-name
 Renames the checked-out branch; see the [git-branch manual](https://git-scm.com/docs/git-branch).
 ````
 
-`pnpm test` checks the layout marker, the classes, the code-first body, and the explanation link. Review snippet layouts on the T2 cadence.
+`pnpm test` checks the layout marker, the classes, the code-first body, and the explanation link. Review snippet layouts on their parent sheet's cadence.
 
 Snippet pages are left out of the normal homepage category, featured, and recent lists. They appear in a weekly rotating **Snippets** section on the homepage; `/snippets` lists all of them grouped by category.
+
+## Skill pack sheets
+
+A sheet about an agent skill pack teaches the workflows the reader runs, not the pack's packaging. See [Skill pack sheets](skill-packs.md).
 
 ## Content organisation
 
@@ -147,7 +151,7 @@ Snippet pages are left out of the normal homepage category, featured, and recent
 - **H2 and H3:** Organise documents into H2 and H3 sections
 - **Every H2 needs at least two H3s:** one card renders as a stub; a footer that only lists links (`Also see`, `References`) is the exception.
 - **No H2 preamble:** start every H2 with an H3; intro text belongs in a card.
-- **Most-used first:** order H2s by how often a reader reaches for them; for an interactive tool, keyboard and everyday commands come before reference material.
+- **Muscle memory first:** name the five actions a returning reader should remember — default command, keys, modes, resume, review. Put those cards immediately after install, before setup detail, reference tables, configuration, and comparisons. For interactive tools, shortcuts and everyday commands belong here. See `content/muscle-memory-first`.
 - **Tables:** keep a card under 20 table rows total; split into more H3s when a reference table grows. See `tables/row-limit`.
 - **Unique headings:** no repeated H2/H3 titles in one sheet; anchors collide. See `headings/unique`.
 
@@ -235,6 +239,7 @@ shows the shape.
 - Table descriptions: keep them short — 8 words max. Prefer parentheticals over separate sentences
 - Sentence case headings, never Title Case
 - Omit explanations if they are obvious. See `prose/omit-redundant`.
+- Explain jargon in one plain sentence when the card teaches the term; see `prose/define-terms`. Skip it when the code already shows the idea.
 - Omit mechanics (stdout and JSON shapes, exit codes, internal tokens) unless the sheet is about them
 - Leave out third-party trivia (eg which desktop owns a key chord); link the upstream docs instead
 - Link install and upgrade instructions rather than restating them
@@ -265,7 +270,7 @@ Put a `.-figure` image directly under the H3, before the first example, so it op
 
 ## Content priorities
 
-1. **Essential first**: Most commonly used 20% of functionality
+1. **Essential first**: The top of the sheet is muscle memory — the 20% readers will copy without looking. Push everything else down, and cut cards that are merely interesting.
 2. **Progressive disclosure**: Basic → intermediate → advanced
 3. **Practical examples**: Real-world use cases over theoretical
 4. **Quick reference**: Dense information for experienced developers

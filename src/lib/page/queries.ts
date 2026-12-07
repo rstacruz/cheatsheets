@@ -1,6 +1,9 @@
 import { categories } from '../../config'
+import { featured as featuredList } from '../../data/featured'
 import type { SheetPage } from '../page'
-import { hasTag, isListed, isSnippet, isTestFixture } from './accessors'
+import { isListed, isSnippet, isTestFixture } from './accessors'
+
+const defaultFeaturedSlugs = featuredList.map((entry) => entry.slug)
 
 export type Category = {
   pages: SheetPage[]
@@ -98,12 +101,14 @@ export function getRecentPages(
 ): SheetPage[] {
   const { maxCount = 8, excludeSnippets = false } = options ?? {}
 
-  // The recent list follows the active t1/t2 rotation, not best-effort t3.
+  // The recent list follows the active t1–t3 rotation, not best-effort t4.
   return Object.values(pages)
     .filter(
       (page) =>
         isListed(page) &&
-        (page.frontmatter.tier === 't1' || page.frontmatter.tier === 't2') &&
+        (page.frontmatter.tier === 't1' ||
+          page.frontmatter.tier === 't2' ||
+          page.frontmatter.tier === 't3') &&
         page.frontmatter.updated &&
         (!excludeSnippets || !isSnippet(page))
     )
@@ -117,19 +122,25 @@ export function getRecentPages(
 
 export function getFeaturedPages(
   pages: Record<string, SheetPage>,
-  options?: { maxCount?: number; excludeSnippets?: boolean }
-): SheetPage[] {
-  const { maxCount = 8, excludeSnippets = false } = options ?? {}
+  options?: { maxCount?: number; slugs?: string[] }
+) {
+  const { maxCount = 8, slugs = defaultFeaturedSlugs } = options ?? {}
+  const seen = new Set<string>()
+  const featured: SheetPage[] = []
 
-  return Object.values(pages)
-    .filter(
-      (page) =>
-        isListed(page) &&
-        hasTag(page, 'Featured') &&
-        (!excludeSnippets || !isSnippet(page))
-    )
-    .sort(compare('asc', (page: SheetPage) => page.slug ?? ''))
-    .slice(0, maxCount)
+  for (const slug of slugs) {
+    if (seen.has(slug)) continue
+    seen.add(slug)
+
+    const page = pages[slug]
+
+    if (!page) throw new Error(`Unknown featured slug: ${slug}`)
+    if (!isListed(page) || isSnippet(page) || isTestFixture(page)) continue
+
+    featured.push(page)
+  }
+
+  return featured.slice(0, maxCount)
 }
 
 /** Snippet-layout sheets for the condensed homepage list */
@@ -207,10 +218,7 @@ export function getRelatedPages(
     .slice(0, maxCount)
 }
 
-/**
- * Returns archived sheets — hidden, deprecated, or archived — sorted by title.
- * Excludes test fixtures.
- */
+/** Returns archived sheets; excludes test fixtures. */
 
 export function getArchivedPages(
   pages: Record<string, SheetPage>
@@ -224,10 +232,7 @@ export function getArchivedPages(
     )
 }
 
-/**
- * Returns the index sheet a page points to via `parent`, or null when the
- * target is missing, unlisted, a snippet, a test fixture, or the page itself.
- */
+/** Returns a page's parent index, or null. */
 
 export function getParentPage(
   pages: Record<string, SheetPage>,
@@ -247,10 +252,7 @@ export function getParentPage(
   return target
 }
 
-/**
- * Returns the listed, non-fixture members of an index sheet, sorted by weight
- * then slug. The index sheet itself is excluded.
- */
+/** Listed members of an index, sorted by weight. */
 
 export function getFamilyMembers(
   pages: Record<string, SheetPage>,
@@ -265,10 +267,7 @@ export function getFamilyMembers(
     .sort(compare('asc', (page: SheetPage) => page.frontmatter.weight ?? 0))
 }
 
-/**
- * Returns the family around a page: its parent first, then other members, or
- * the members when the page is itself an index sheet.
- */
+/** Parent first, then the rest of the family. */
 
 export function getFamilyPages(
   pages: Record<string, SheetPage>,

@@ -8,12 +8,14 @@ import {
   getRecentPages,
   getSnippetPages
 } from '~/lib/page/queries'
+import { getTrendingPages } from '~/lib/trending'
 import { selectWeeklySnippets } from '~/lib/weeklySnippets'
 import TopNav from '~/components/TopNav.astro'
 import BaseLayout from '~/components/BaseLayout.astro'
 import PageListItem from '~/components/V2017Home/PageListItem.astro'
 import SnippetLink from '~/components/V2017Home/SnippetLink.astro'
 import FeaturedPages from '~/components/V2017Home/FeaturedPages.astro'
+import TrendingPages from '~/components/V2017Home/TrendingPages.astro'
 import Announcements from '~/components/V2017Home/Announcements.astro'
 import SearchForm from '~/components/V2017Sheet/SearchForm.astro'
 import SEO from '~/components/SEO/SEO.astro'
@@ -23,10 +25,8 @@ import { urls } from '~/config'
 
 const pages = await getPages()
 const pageCategories = getPagesByCategory(pages, { excludeSnippets: true })
-const featuredPages = getFeaturedPages(pages, {
-  maxCount: 10,
-  excludeSnippets: true
-})
+const featuredPages = getFeaturedPages(pages, { maxCount: 10 })
+const trendingPages = getTrendingPages(pages, { maxCount: 12 })
 const recentPages = getRecentPages(pages, {
   maxCount: 12,
   excludeSnippets: true
@@ -37,6 +37,8 @@ const seoProps = getSEOPropsForHome()
 const t = {
   title: "Rico's cheatsheets",
   tagline: `Hey! I'm <a href='https://ricostacruz.com'>@rstacruz</a> and this is a modest collection of cheatsheets I've written.`,
+  trending: 'Trending',
+  allTrending: 'See all',
   recentlyUpdated: 'Recently updated',
   seeLatest: 'See latest',
   snippets: 'Recipes',
@@ -109,6 +111,22 @@ const headingStyles = {
     <div class={styles.pagesList} role="main">
       {/* Featured pages */}
       <FeaturedPages pages={featuredPages} />
+
+      {/* Trending pages */}
+      {trendingPages.length > 0 && (
+        <>
+          <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
+            <span>{t.trending}</span>
+            <a class={sectionHeadingStyles.link} href="/trending">
+              {t.allTrending}
+              <span class={sectionHeadingStyles.icon}>
+                <Icon name="chevron-forward" size={16} />
+              </span>
+            </a>
+          </h2>
+          <TrendingPages pages={trendingPages} />
+        </>
+      )}
 
       {/* Recent pages */}
       <h2 class={sectionHeadingStyles.root} data-js-searchable-header>

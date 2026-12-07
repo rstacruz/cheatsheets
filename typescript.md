@@ -19,7 +19,6 @@ fragments:
   - "number"
   - "unknown"
   - "satisfies"
-tags: [Featured]
 created_at: 2017-02-20
 updated: 2026-12-03
 last_verified_at: 2026-12-03

@@ -9,7 +9,6 @@ Fields and their meanings live in [`src/types/SheetFrontmatter.ts`](https://gith
 title: React
 subtitle: UI library
 category: JavaScript libraries
-tags: [Featured]
 created_at: 2024-01-01
 updated: 2024-01-01
 last_verified_at: 2024-01-01
@@ -26,6 +25,7 @@ links:
 - **Intro:** one Markdown paragraph under 25 words, shown as the first card. Required except on snippet and archived sheets; see [frontmatter/introduction](rules.md#frontmatterintroduction).
 - **Links:** one to four links shown in the Introduction card. Required except on archived sheets; snippet pages turn them into a Related links card.
 - **Subtitle:** one line shown under the title, at most 5 words. It should read naturally after the title: *Python* is a **readable language for scripting**. Sentence case, no leading article, no trailing period. Prefer a concrete noun over a vague one ("CLI argument parser", not "command line tool"). `pnpm test` enforces presence and the word limit.
+- **Tags:** optional free-form labels. The homepage Featured shelf is curated in `src/data/featured.ts`; membership and order are not a tag.
 - **Link title:** optional short title for homepage and other link lists. Falls back to `title`.
 - **Last verified with:** required for tiered sheets, optional elsewhere (max 160 chars). Records the versions the examples target. Use `<tool> <version>.`, with several versions separated by commas. No dates or PR numbers; `updated:` already records the edit date. ISO dates like `2026-11` and PR references like `#2383` are rejected.
 - **Last verified at:** `YYYY-MM-DD` date of the last upstream check. Required for `t1`, `t2`, and `t3`, optional elsewhere, and never before `updated`. Record a stamp-only edit when a clean check finds nothing new; see [review tiers](tiers.md).
@@ -75,7 +75,7 @@ fragments:
 
 ### Logos
 
-Featured sheets need a `logo`; other sheets may add one. It renders under the card's subtitle, and sheets without one get a chevron.
+Entries in `src/data/featured.ts` need a `logo`; other sheets may add one. It renders under the card's subtitle, and sheets without one get a chevron.
 
 ```yaml
 logo: { set: logos, name: react }

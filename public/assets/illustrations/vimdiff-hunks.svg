@@ -1,0 +1,57 @@
+<svg class="ill-vdiff-hunks" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-vdiff-hunks .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-vdiff-hunks .ill-rule { stroke: var(--border); }
+    .ill-vdiff-hunks .ill-fold-rule { stroke: var(--border); stroke-dasharray: 2 2; }
+    .ill-vdiff-hunks .ill-hunk { fill: var(--primary); fill-opacity: .12; }
+    .ill-vdiff-hunks .ill-ink { fill: var(--foreground); }
+    .ill-vdiff-hunks .ill-mute { fill: var(--muted-foreground); }
+    .ill-vdiff-hunks text { font-family: var(--font-body); font-size: 9px; }
+    .ill-vdiff-hunks .mono { font-family: var(--font-mono); font-size: 8px; }
+  </style>
+
+  <rect class="ill-frame" x="6" y="12" width="198" height="176" rx="8" />
+  <text class="ill-ink mono" x="18" y="30">a.txt</text>
+  <line class="ill-rule" x1="6" y1="38" x2="204" y2="38" />
+
+  <rect class="ill-frame" x="216" y="12" width="198" height="176" rx="8" />
+  <text class="ill-ink mono" x="228" y="30">b.txt</text>
+  <line class="ill-rule" x1="216" y1="38" x2="414" y2="38" />
+
+  <rect class="ill-hunk" x="12" y="63" width="186" height="12" />
+  <rect class="ill-hunk" x="12" y="95" width="186" height="12" />
+  <rect class="ill-hunk" x="12" y="127" width="186" height="12" />
+  <rect class="ill-hunk" x="222" y="63" width="186" height="12" />
+  <rect class="ill-hunk" x="222" y="95" width="186" height="12" />
+  <rect class="ill-hunk" x="222" y="127" width="186" height="12" />
+
+  <text class="ill-mute mono" x="18" y="56">+-- 12 lines</text>
+  <line class="ill-fold-rule" x1="86" y1="53" x2="198" y2="53" />
+  <text class="ill-mute mono" x="18" y="72">15</text>
+  <text class="ill-ink mono" x="40" y="72">return user.session</text>
+  <text class="ill-mute mono" x="18" y="88">+-- 4 lines</text>
+  <line class="ill-fold-rule" x1="80" y1="85" x2="198" y2="85" />
+  <text class="ill-mute mono" x="18" y="104">20</text>
+  <text class="ill-ink mono" x="40" y="104">user = await load()</text>
+  <text class="ill-mute mono" x="18" y="120">+-- 6 lines</text>
+  <line class="ill-fold-rule" x1="80" y1="117" x2="198" y2="117" />
+  <text class="ill-mute mono" x="18" y="136">27</text>
+  <text class="ill-ink mono" x="40" y="136">return user.token</text>
+  <text class="ill-mute mono" x="18" y="150">28</text>
+  <text class="ill-mute mono" x="40" y="150">}</text>
+
+  <text class="ill-mute mono" x="228" y="56">+-- 12 lines</text>
+  <line class="ill-fold-rule" x1="296" y1="53" x2="408" y2="53" />
+  <text class="ill-mute mono" x="228" y="72">15</text>
+  <text class="ill-ink mono" x="250" y="72">return account.session</text>
+  <text class="ill-mute mono" x="228" y="88">+-- 4 lines</text>
+  <line class="ill-fold-rule" x1="290" y1="85" x2="408" y2="85" />
+  <text class="ill-mute mono" x="228" y="104">20</text>
+  <text class="ill-ink mono" x="250" y="104">user = await fetch()</text>
+  <text class="ill-mute mono" x="228" y="120">+-- 6 lines</text>
+  <line class="ill-fold-rule" x1="290" y1="117" x2="408" y2="117" />
+  <text class="ill-mute mono" x="228" y="136">27</text>
+  <text class="ill-ink mono" x="250" y="136">return account.token</text>
+  <text class="ill-mute mono" x="228" y="150">28</text>
+  <text class="ill-mute mono" x="250" y="150">}</text>
+</svg>

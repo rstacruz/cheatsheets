@@ -5,7 +5,6 @@ description: "Claude Code commands: flags, hooks, MCP and settings. CLI and conf
 subtitle: AI coding agent
 logo: { src: /assets/logos/claude.svg }
 category: Agents
-tags: [Featured]
 created_at: 2025-08-24
 updated: 2026-12-01
 last_verified_at: 2026-12-01

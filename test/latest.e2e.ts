@@ -67,7 +67,9 @@ test('homepage links to /latest', async ({ page }) => {
     'href',
     '/latest'
   )
-  await expect(page.getByRole('link', { name: 'See all' })).toHaveAttribute(
+  const recipes = page.locator('h2').filter({ hasText: 'Recipes' })
+
+  await expect(recipes.getByRole('link', { name: 'See all' })).toHaveAttribute(
     'href',
     '/snippets'
   )

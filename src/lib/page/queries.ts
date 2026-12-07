@@ -218,10 +218,7 @@ export function getRelatedPages(
     .slice(0, maxCount)
 }
 
-/**
- * Returns archived sheets — hidden, deprecated, or archived — sorted by title.
- * Excludes test fixtures.
- */
+/** Returns archived sheets; excludes test fixtures. */
 
 export function getArchivedPages(
   pages: Record<string, SheetPage>
@@ -235,10 +232,7 @@ export function getArchivedPages(
     )
 }
 
-/**
- * Returns the index sheet a page points to via `parent`, or null when the
- * target is missing, unlisted, a snippet, a test fixture, or the page itself.
- */
+/** Returns a page's parent index, or null. */
 
 export function getParentPage(
   pages: Record<string, SheetPage>,
@@ -258,10 +252,7 @@ export function getParentPage(
   return target
 }
 
-/**
- * Returns the listed, non-fixture members of an index sheet, sorted by weight
- * then slug. The index sheet itself is excluded.
- */
+/** Listed members of an index, sorted by weight. */
 
 export function getFamilyMembers(
   pages: Record<string, SheetPage>,
@@ -276,10 +267,7 @@ export function getFamilyMembers(
     .sort(compare('asc', (page: SheetPage) => page.frontmatter.weight ?? 0))
 }
 
-/**
- * Returns the family around a page: its parent first, then other members, or
- * the members when the page is itself an index sheet.
- */
+/** Parent first, then the rest of the family. */
 
 export function getFamilyPages(
   pages: Record<string, SheetPage>,

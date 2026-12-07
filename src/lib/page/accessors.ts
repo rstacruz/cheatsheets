@@ -1,17 +1,10 @@
-/*
- * Accessors: things that get stuff from a specific record. Usually in the form
- * of `get(page, ...) -> any`
- */
+/* Accessors: get stuff from a page record. */
 
 import type { SheetPage } from '../page'
 
 type FrontmatterOnly = Pick<SheetPage, 'frontmatter'>
 
-/**
- * Checks if something should appear in listings: the homepage, the sitemap,
- * and the related and top lists. Hidden, deprecated, and archived sheets are
- * not listed; the archive page carries them instead.
- */
+/** Listed in the homepage, sitemap, and related lists. */
 
 export function isListed(page: FrontmatterOnly): boolean {
   return (
@@ -21,10 +14,7 @@ export function isListed(page: FrontmatterOnly): boolean {
   )
 }
 
-/**
- * Checks if a sheet is deprecated: either explicitly via `deprecated: true`,
- * or by pointing to a newer sheet via `deprecated_by`
- */
+/** Deprecated via flag or newer-sheet pointer. */
 
 export function isDeprecated(page: FrontmatterOnly): boolean {
   return (
@@ -42,9 +32,7 @@ export function isSnippet(page: FrontmatterOnly): boolean {
   return page.frontmatter.layout === 'snippet'
 }
 
-/**
- * Checks if a sheet is a test fixture (lives under tests/)
- */
+/** Checks if a sheet is a test fixture (lives under tests/) */
 
 export function isTestFixture(page: SheetPage): boolean {
   return page.slug.startsWith('tests/')

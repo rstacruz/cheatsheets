@@ -71,10 +71,7 @@ export function getTrendingAppearances(history: SheetList, slug: string) {
   })
 }
 
-/**
- * Resolve a snapshot to pages in ranked order. Unknown slugs throw, so a bad
- * data edit fails the build instead of silently dropping a row.
- */
+/** Resolve ranked pages; unknown slugs throw. */
 export function resolveTrendingPages(
   pages: Record<string, SheetPage>,
   snapshot: TrendingSnapshot,
@@ -136,11 +133,7 @@ type MonthCandidate = {
   note?: string
 }
 
-/**
- * Pages that stayed in at least two of the last four weekly snapshots,
- * excluding the current week's list. This is the month shelf: it answers
- * "what kept trending" rather than "what is trending right now".
- */
+/** Pages in 2+ of the last 4 weeks, minus this week. */
 export function getTrendingMonthPages(
   pages: Record<string, SheetPage>,
   options: {

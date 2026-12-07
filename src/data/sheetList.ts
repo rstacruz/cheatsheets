@@ -1,9 +1,4 @@
-/**
- * Shared shape for curated lists of sheets.
- *
- * Each entry carries the date it was ranked or added, so Featured and Trending
- * use the same shape without a wrapper object.
- */
+/** Shared shape for curated sheet lists. */
 
 export type SheetListEntry = {
   slug: string

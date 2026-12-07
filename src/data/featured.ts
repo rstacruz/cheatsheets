@@ -1,11 +1,6 @@
 import type { SheetList } from './sheetList'
 
-/**
- * Ordered Featured shelf for the homepage.
- *
- * Edit this list to refresh Featured; the array order is the display order.
- * Unknown slugs fail the build. Full sheets only: snippets are always skipped.
- */
+/** Ordered Featured shelf; edit to refresh. */
 
 export const featured: SheetList = [
   { slug: 'bash', date: '2026-12-06' },

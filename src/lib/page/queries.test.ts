@@ -315,8 +315,7 @@ const archivePages = mapGlobToPages({
 test('archive pages are hidden, deprecated, or archived sheets sorted by title, case-insensitively', () => {
   const slugs = getArchivedPages(archivePages).map((page) => page.slug)
 
-  // case-sensitive sort puts 'Legacy' and 'Zeta' first (uppercase < lowercase);
-  // the lowercased sort puts absinthe first.
+  // Case-sensitive sort puts uppercase first; then lowercase.
   expect(slugs).toEqual(['absinthe', 'legacy', 'old', 'Zeta'])
 })
 

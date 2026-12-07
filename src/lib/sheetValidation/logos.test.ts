@@ -52,7 +52,7 @@ test('every logo resolves at build time', async () => {
   }
 })
 
-// A fixed px width/height leaves an inline mark short of its card slot
+// Fixed size can clip an inline mark.
 it.each([
   { set: 'icon-park-outline', name: 'layers' },
   { set: 'simple-icons', name: 'zod' }
@@ -74,8 +74,7 @@ test('every file logo exists under public/', async () => {
   }
 })
 
-// Tiers are broad review cadences, not a logo shortlist. The homepage's
-// featured cards are the set that always renders a mark.
+// Tiers mark review cadence, not logo coverage.
 test('every featured sheet has a logo', async () => {
   const pages = await getPages()
 

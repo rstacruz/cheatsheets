@@ -37,9 +37,7 @@ test('search', async ({ page }) => {
 
   const input = page.getByPlaceholder('Search...')
 
-  // The search widget attaches asynchronously (after an IntersectionObserver
-  // and a dynamic import), and marks the input as a combobox when ready.
-  // If the dev server is slow to serve the module, navigate afresh and retry.
+  // Search widget attaches asynchronously; retry navigation.
   await expect(async () => {
     await page.goto('/')
     await expect(input).toHaveAttribute('role', 'combobox', { timeout: 10_000 })

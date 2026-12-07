@@ -1,15 +1,6 @@
 import type { SheetList } from './sheetList'
 
-/**
- * Manually curated "Trending" shelf.
- *
- * Append a new week's entries with that week's date; never edit or delete an
- * old entry. The latest date is the current week. Older dates power the month
- * shelf and the "trending over time" view.
- *
- * The list is data-driven: the Fullres top 24 after dropping Featured sheets.
- * Editorial picks belong in src/data/featured.ts, not here.
- */
+/** Append-only weeks; latest date is current. */
 
 export const trendingHistory: SheetList = [
   { slug: 'orca-bots', date: '2026-12-06' },
@@ -38,10 +29,7 @@ export const trendingHistory: SheetList = [
   { slug: 'semver', date: '2026-12-06' }
 ]
 
-/**
- * One-time GSC 28d backfill for the month shelf while the four-week history is
- * empty. The weekly list stays Fullres-only. Remove after four real snapshots.
- */
+/** One-time backfill for the month shelf; remove after four weeks. */
 export const trendingMonthSeed: SheetList = [
   { slug: 'herdr-keys', date: '2026-12-06' },
   { slug: 'mise', date: '2026-12-06' },

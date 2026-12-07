@@ -206,6 +206,17 @@ Chained assignment like `df["score"][mask] = 100` no longer works in pandas 3.
 
 See: [Copy-on-Write](https://pandas.pydata.org/docs/user_guide/migration.html#copy-on-write)
 
+### Sort by a column
+
+```python
+df.sort_values("score", ascending=False)
+```
+<!-- {: data-highlight="sort_values"} -->
+
+Use a list of columns to break ties; `ignore_index=True` renumbers rows.
+
+See: [sort_values](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)
+
 ## Data structures
 <!-- {: .-three-column} -->
 
@@ -326,17 +337,6 @@ df["city"].value_counts()
 Add `normalize=True` for relative frequencies.
 
 See: [value_counts](https://pandas.pydata.org/docs/reference/api/pandas.Series.value_counts.html)
-
-### Sort by a column
-
-```python
-df.sort_values("score", ascending=False)
-```
-<!-- {: data-highlight="sort_values"} -->
-
-Use a list of columns to break ties; `ignore_index=True` renumbers rows.
-
-See: [sort_values](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sort_values.html)
 
 ## Reshaping
 <!-- {: .-three-column} -->

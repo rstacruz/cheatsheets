@@ -43,10 +43,12 @@ links:
 
 ```bash
 minisign -G
+# creates minisign2.pub
+# and ~/.minisign/minisign2.key
 ```
 <!-- {: data-highlight="minisign -G"} -->
 
-Writes `minisign2.pub` and a password-protected `~/.minisign/minisign2.key`. Use `-W` only for unattended keys without a password.
+The secret key is password-protected; use `-W` only for unattended keys without a password.
 
 See: [Creating a key pair](https://jedisct1.github.io/minisign/#creating-a-key-pair)
 
@@ -54,10 +56,11 @@ See: [Creating a key pair](https://jedisct1.github.io/minisign/#creating-a-key-p
 
 ```bash
 minisign -S -m release.zip
+# creates release.zip.minisig2
 ```
 <!-- {: data-highlight="minisign -S"} -->
 
-Creates `release.zip.minisig2`; an Ed25519 key writes `.minisig`. Pass several files after `-m` to sign each one.
+An Ed25519 key writes `.minisig`. Pass several files after `-m` to sign each one.
 
 See: [Signing files](https://jedisct1.github.io/minisign/#signing-a-file)
 

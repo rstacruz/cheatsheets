@@ -629,6 +629,23 @@ Float.parse("34.1")      # → {34.1, ""}
 ```
 ````
 
+### code/output-file-comments
+
+When a command creates a predictable file, put the filename in a `#` comment inside the code block instead of naming it in the prose. Keep the prose for behaviour the filename does not show.
+
+````md
+### Sign a file
+
+```bash
+minisign -S -m release.zip
+# creates release.zip.minisig2
+```
+
+Ed25519 keys write `.minisig`; pass several files after `-m` to sign each one.
+````
+
+A created file is not command output: don't add an `#### Output` block for it, and don't turn the comment into a second command.
+
 ### frontmatter/created-at
 
 🤖 Check: `frontmatter/created-at`.

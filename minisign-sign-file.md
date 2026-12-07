@@ -25,10 +25,11 @@ links:
 
 ```bash
 minisign -S -m file.txt
+# creates file.txt.minisig2
 ```
 <!-- {: data-highlight="minisign -S"} -->
 
-**Writes a signature.** `file.txt.minisig2` sits beside the file; Ed25519 keys write `file.txt.minisig`. See [Signing files](https://jedisct1.github.io/minisign/#signing-a-file).
+**Writes a signature.** Ed25519 keys write `file.txt.minisig`. See [Signing files](https://jedisct1.github.io/minisign/#signing-a-file).
 
 ### Add a trusted comment
 <!-- {: .-snippet} -->

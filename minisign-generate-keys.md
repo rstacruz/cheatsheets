@@ -25,10 +25,12 @@ links:
 
 ```bash
 minisign -G
+# creates minisign2.pub
+# and ~/.minisign/minisign2.key
 ```
 <!-- {: data-highlight="minisign -G"} -->
 
-**Creates SLH-DSA keys.** The public key lands in `minisign2.pub` and the encrypted secret key in `~/.minisign/minisign2.key`. See [Creating a key pair](https://jedisct1.github.io/minisign/#creating-a-key-pair).
+**Creates SLH-DSA keys.** The secret key is password-protected. See [Creating a key pair](https://jedisct1.github.io/minisign/#creating-a-key-pair).
 
 ### Choose file paths
 <!-- {: .-snippet} -->

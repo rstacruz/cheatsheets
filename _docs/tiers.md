@@ -36,8 +36,10 @@ Run `pnpm sheets:due --tier t1`, `--tier t2`, or `--tier t3` after pulling
 under the `slug`, `last_verified_at`, `age` header; `--json` prints a pure array
 instead. Both full sheets and snippets appear, with snippets on their parent's
 cadence. A sheet is due when its stamp is 14 days (t1), 28 days (t2), or
-56 days (t3) old or older, oldest first. Sheets in open PRs labelled
-`sheet-refresh` are excluded by default. Create the label once:
+56 days (t3) old or older, oldest first. Pass `--upcoming` to include sheets
+that are not due yet, soonest first; the report gains a `due` column with each
+sheet's next verification date. Sheets in open PRs labelled `sheet-refresh`
+are excluded by default. Create the label once:
 
 ```sh
 gh label create sheet-refresh --color 0E8A16 --description "Sheet refresh in progress"

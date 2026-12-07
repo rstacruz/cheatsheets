@@ -1,0 +1,57 @@
+<svg class="uil-render" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .uil-render .uilr-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .uil-render .uilr-band { fill: var(--muted-foreground); fill-opacity: .07; }
+    .uil-render .uilr-rule { stroke: var(--border); fill: none; }
+    .uil-render .uilr-tile { fill: var(--card); stroke: var(--border); }
+    .uil-render .uilr-ink { fill: var(--foreground); }
+    .uil-render .uilr-mute { fill: var(--muted-foreground); }
+    .uil-render .uilr-bar { fill: var(--muted-foreground); fill-opacity: .3; }
+    .uil-render .uilr-accent { fill: var(--primary); }
+    .uil-render .uilr-button-text { fill: var(--card); }
+    .uil-render text { font-family: var(--font-body); font-size: 10px; }
+    .uil-render .uilr-title { font-size: 12px; font-weight: 600; }
+    .uil-render .uilr-head { font-size: 11px; font-weight: 600; }
+    .uil-render .uilr-num { font-size: 14px; font-weight: 600; }
+    .uil-render .uilr-code { font-family: var(--font-mono); font-size: 10px; fill: var(--muted-foreground); }
+  </style>
+
+  <!-- Rendered app window -->
+  <rect class="uilr-frame" x="8" y="10" width="404" height="180" rx="8" />
+  <path class="uilr-band" d="M8 18a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v24H8z" />
+  <path class="uilr-rule" d="M8 42h404" />
+  <circle class="uilr-mute" cx="20" cy="26" r="2" fill-opacity=".35" />
+  <circle class="uilr-mute" cx="29" cy="26" r="2" fill-opacity=".35" />
+  <circle class="uilr-mute" cx="38" cy="26" r="2" fill-opacity=".35" />
+  <text class="uilr-ink uilr-title" x="52" y="30">Orders</text>
+  <text class="uilr-code" x="112" y="30">TextContent</text>
+
+  <!-- Stack of stat cards -->
+  <text class="uilr-code" x="22" y="54">Stack</text>
+  <rect class="uilr-tile" x="22" y="60" width="112" height="44" rx="6" />
+  <text class="uilr-mute" x="32" y="76">Open</text>
+  <text class="uilr-code" x="126" y="76" text-anchor="end">Card</text>
+  <text class="uilr-ink uilr-num" x="32" y="96">24</text>
+  <rect class="uilr-tile" x="146" y="60" width="112" height="44" rx="6" />
+  <text class="uilr-mute" x="156" y="76">Waiting</text>
+  <text class="uilr-ink uilr-num" x="156" y="96">06</text>
+  <rect class="uilr-tile" x="270" y="60" width="112" height="44" rx="6" />
+  <text class="uilr-mute" x="280" y="76">Done</text>
+  <text class="uilr-ink uilr-num" x="280" y="96">118</text>
+
+  <!-- Chart card and Ask button -->
+  <rect class="uilr-tile" x="22" y="116" width="270" height="62" rx="6" />
+  <text class="uilr-ink uilr-head" x="32" y="134">Orders by day</text>
+  <text class="uilr-code" x="282" y="134" text-anchor="end">Card</text>
+  <path class="uilr-rule" d="M32 170h250" />
+  <rect class="uilr-bar" x="36" y="160" width="18" height="10" rx="2" />
+  <rect class="uilr-bar" x="70" y="150" width="18" height="20" rx="2" />
+  <rect class="uilr-bar" x="104" y="155" width="18" height="15" rx="2" />
+  <rect class="uilr-bar" x="138" y="141" width="18" height="29" rx="2" />
+  <rect class="uilr-bar" x="172" y="147" width="18" height="23" rx="2" />
+  <rect class="uilr-accent" x="206" y="132" width="18" height="38" rx="2" />
+  <rect class="uilr-bar" x="240" y="146" width="18" height="24" rx="2" />
+  <rect class="uilr-accent" x="304" y="132" width="96" height="30" rx="6" />
+  <text class="uilr-button-text uilr-head" x="352" y="151" text-anchor="middle">Ask</text>
+  <text class="uilr-code" x="352" y="176" text-anchor="middle">Button</text>
+</svg>

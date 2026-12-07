@@ -11,7 +11,7 @@ tier: t2
 fragments:
   - "action_text:ins"
   - "db:migrate"
-  - "has_rich_text("
+  - "has_rich_text"
   - "rich_textarea"
   - "params.expect("
   - "@article.content"
@@ -152,7 +152,7 @@ See: [Avoiding N+1 queries](https://guides.rubyonrails.org/action_text_overview.
 ### List embedded files
 
 ```ruby
-@article.content.embeds.each do |blob|
+@article.content.embeds.blobs.each do |blob|
   blob.filename
   blob.byte_size
 end
@@ -167,6 +167,8 @@ See: [RichText#embeds](https://api.rubyonrails.org/v8.1.4.1/classes/ActionText/R
 @article.content.body.attachables
 ```
 <!-- {: data-highlight=".attachables"} -->
+
+An attachable is any record an `<action-text-attachment>`'s `sgid` resolves to, including blobs.
 
 See: [Content#attachables](https://api.rubyonrails.org/v8.1.4.1/classes/ActionText/Content.html#method-i-attachables)
 
@@ -275,16 +277,16 @@ See: [Trix styles](https://guides.rubyonrails.org/action_text_overview.html#remo
 
 See: [Editor container](https://guides.rubyonrails.org/action_text_overview.html#customizing-the-editor-container)
 
-### Configure Trix
+### Remove the toolbar
 
 ```js
 document.addEventListener("trix-before-initialize", () => {
   Trix.config.toolbar.getDefaultHTML = () => ""
 })
 ```
-<!-- {: data-highlight="trix-before-initialize"} -->
+<!-- {: data-highlight="getDefaultHTML"} -->
 
-See: [Trix getting started](https://github.com/basecamp/trix#getting-started)
+See: [Creating a toolbar](https://github.com/basecamp/trix#creating-a-toolbar)
 
 ### React to edits
 
@@ -359,8 +361,8 @@ See: [SystemTestHelper](https://api.rubyonrails.org/v8.1.4.1/classes/ActionText/
 ### Assert rendered content
 
 ```ruby
-assert_equal "<h1>Hello</h1>", article.content.to_s
+assert_includes article.content.to_s, "<h1>Hello</h1>"
 ```
-<!-- {: data-highlight="assert_equal"} -->
+<!-- {: data-highlight="assert_includes"} -->
 
 See: [RichText#to_s](https://api.rubyonrails.org/v8.1.4.1/classes/ActionText/RichText.html#method-i-to_s)

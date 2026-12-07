@@ -1,6 +1,6 @@
 ---
-title: How to add a button to the Trix toolbar
-link_title: Add a Trix toolbar button
+title: How to customize the Trix toolbar
+link_title: Customize Trix toolbar
 subtitle: Trix editor buttons
 layout: snippet
 parent: /actiontext
@@ -8,7 +8,7 @@ category: Rails
 created_at: 2026-12-08
 updated: 2026-12-08
 last_verified_with: "Trix 2.1.19, Rails 8.1.4.1."
-description: 'Append a `data-trix-action` button to the Trix toolbar, then handle `trix-action-invoke` to run your custom action.'
+description: 'Add a `data-trix-action` button with `trix-initialize`, handle `trix-action-invoke`, and remove unwanted buttons from the Trix toolbar.'
 links:
   - title: Trix custom actions
     url: https://github.com/basecamp/trix#invoking-external-custom-actions
@@ -72,5 +72,6 @@ document.addEventListener(
   }
 )
 ```
+<!-- {: data-highlight="attachFiles"} -->
 
 **Hides file uploads.** Also prevent `trix-file-accept` to stop drops and pastes. See [attachments](https://github.com/basecamp/trix#storing-attached-files).

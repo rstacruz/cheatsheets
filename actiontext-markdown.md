@@ -49,10 +49,10 @@ ActionText::Content
 def attachable_markdown_representation(
   caption, attachment_links: false
 )
+  url = Rails.application.routes.url_helpers
+    .person_url(self)
   ActionText::MarkdownConversion
-    .markdown_link(
-      caption.to_s, person_url(self)
-    )
+    .markdown_link(caption.to_s, url)
 end
 ```
 <!-- {: data-highlight="attachable_markdown_representation"} -->

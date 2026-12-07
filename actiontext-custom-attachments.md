@@ -8,7 +8,7 @@ category: Rails
 created_at: 2026-12-08
 updated: 2026-12-08
 last_verified_with: "Rails 8.1.4.1."
-description: 'Make a model attachable, embed `user.attachable_sgid` in `<action-text-attachment>`, and define `to_attachable_partial_path` for the mention.'
+description: 'Make a model attachable, embed `user.attachable_sgid` in `<action-text-attachment>`, and render a `users/_user.html.erb` partial.'
 links:
   - title: Signed GlobalID attachments
     url: https://guides.rubyonrails.org/action_text_overview.html#signed-globalid

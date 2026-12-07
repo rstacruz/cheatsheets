@@ -168,7 +168,7 @@ See: [RichText#embeds](https://api.rubyonrails.org/v8.1.4.1/classes/ActionText/R
 ```
 <!-- {: data-highlight=".attachables"} -->
 
-An attachable is any record an `<action-text-attachment>`'s `sgid` resolves to, including blobs.
+An attachable is any record an `<action-text-attachment>` sgid resolves to, including blobs.
 
 See: [Content#attachables](https://api.rubyonrails.org/v8.1.4.1/classes/ActionText/Content.html#method-i-attachables)
 
@@ -199,14 +199,14 @@ See: [Signed GlobalID](https://guides.rubyonrails.org/action_text_overview.html#
 ### Add an attachment via API
 
 ```ruby
-body = article.content.body
-article.content.body = body.append_attachables([blob])
+body = @article.content.body
+@article.content.body = body.append_attachables([blob])
 ```
 <!-- {: data-highlight=".append_attachables"} -->
 
 See: [Content#append_attachables](https://api.rubyonrails.org/v8.1.4.1/classes/ActionText/Content.html#method-i-append_attachables)
 
-## Attachment rendering
+## Attachment partials
 
 ### Render a custom partial
 

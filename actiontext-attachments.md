@@ -8,7 +8,7 @@ category: Rails
 created_at: 2026-12-08
 updated: 2026-12-08
 last_verified_with: "Rails 8.1.4.1."
-description: 'Run `bin/rails action_text:install`, import `@rails/actiontext`, and install `libvips` when Trix images preview but never save.'
+description: 'Import `@rails/actiontext`, run `bin/rails action_text:install`, and install `libvips` when Trix images preview but never save.'
 links:
   - title: Action Text installation
     url: https://guides.rubyonrails.org/action_text_overview.html#installation
@@ -18,16 +18,6 @@ links:
 
 ## Fix uploads
 <!-- {: .-snippets} -->
-
-### Re-run the installer
-<!-- {: .-snippet} -->
-
-```bash
-bin/rails action_text:install
-bin/rails db:migrate
-```
-
-**Creates storage tables.** Uploads need both Action Text and Active Storage tables. See [installation](https://guides.rubyonrails.org/action_text_overview.html#installation).
 
 ### Load the JavaScript
 <!-- {: .-snippet} -->
@@ -41,6 +31,16 @@ import "@rails/actiontext"
 <!-- {: data-highlight="@rails/actiontext"} -->
 
 **Wires direct uploads.** Without it, Trix previews files but never attaches them. See [Active Storage](https://guides.rubyonrails.org/action_text_overview.html#active-storage).
+
+### Re-run the installer
+<!-- {: .-snippet} -->
+
+```bash
+bin/rails action_text:install
+bin/rails db:migrate
+```
+
+**Creates storage tables.** Uploads need both Action Text and Active Storage tables. See [installation](https://guides.rubyonrails.org/action_text_overview.html#installation).
 
 ### Add an image processor
 <!-- {: .-snippet} -->

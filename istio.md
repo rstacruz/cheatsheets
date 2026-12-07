@@ -131,7 +131,7 @@ See: [Ambient overview](https://istio.io/latest/docs/ambient/overview/)
 | `Bypass` | direct, no waypoint     |
 <!-- {: .-headers} -->
 
-Without a waypoint, traffic goes direct and only L4 policy applies. With one, HTTP methods and paths are enforced at the waypoint.
+L4 rules apply in ztunnel; HTTP methods and paths apply only when traffic reaches the waypoint.
 
 See: [Waypoints](https://istio.io/latest/docs/ambient/usage/waypoint/)
 

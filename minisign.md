@@ -125,7 +125,6 @@ Prehashing hashes the file first, so signing and verification need little memory
 See: [Pre-hashing](https://jedisct1.github.io/minisign/#pre-hashing)
 
 ## Comments
-<!-- {: .-three-column} -->
 
 ### Trusted comment
 

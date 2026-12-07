@@ -6,9 +6,9 @@ category: Markup
 layout: snippet
 parent: /pandoc
 description: 'Run `pandoc notes.md -o notes.docx` to write a Word document with native headings, lists, and tables.'
-last_verified_with: "Pandoc 3.13, Weavon 0.2.0."
+last_verified_with: "Pandoc 3.14, Weavon 0.3.0."
 created_at: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 links:
   - title: Pandoc User's Guide
     url: https://pandoc.org/MANUAL.html

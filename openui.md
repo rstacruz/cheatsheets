@@ -107,6 +107,8 @@ Keep the API key on the server; never expose it to browser code.
 See: [End-to-end integration](https://www.openui.com/docs/getting-started#end-to-end-integration)
 
 ### Render the stream
+![The renderer turns Lang statements into one app surface with a header, stat cards, a bar chart, and an Ask button](/assets/illustrations/openui-rendered-ui.svg "Lang statements become the rendered app surface.")
+<!-- {: .-figure } -->
 
 ```tsx
 import { Renderer } from "@openuidev/react-lang"
@@ -153,6 +155,8 @@ Strings, numbers, booleans, `null`, arrays, objects, references, member access, 
 See: [v0.5 specification](https://www.openui.com/docs/openui-lang/specification/v0.5)
 
 ### Reactive variables
+![Selecting 30 days instead of 7 days rewrites the heading and the chart along with the control](/assets/illustrations/openui-reactive-state.svg "One variable rewrites the whole view.")
+<!-- {: .-figure } -->
 
 ```text
 $days = "7"

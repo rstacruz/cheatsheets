@@ -66,4 +66,4 @@ brakeman -w1
 Security Warnings: 3
 ```
 
-**Shows all confidence levels.** This is also Brakeman's default when no `-w` flag is given. See [Options reference](https://github.com/presidentbeef/brakeman/blob/main/OPTIONS.md).
+**Shows all confidence levels.** The sample has no Weak warnings, so the count matches `-w2`; this is also Brakeman's default. See [Options reference](https://github.com/presidentbeef/brakeman/blob/main/OPTIONS.md).

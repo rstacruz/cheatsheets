@@ -28,7 +28,7 @@ brakeman -I
 ```
 <!-- {: data-highlight="-I"} -->
 
-**Steps through every warning.** Press `i` to ignore one, `n` to add a note, then save to `config/brakeman.ignore`. See [Ignoring false positives](https://brakemanscanner.org/docs/ignoring_false_positives/).
+**Steps through every warning.** Press `i` to ignore a warning, or `n` to ignore it with a note; saving writes `config/brakeman.ignore`. See [Ignoring false positives](https://brakemanscanner.org/docs/ignoring_false_positives/).
 
 ### Ignore by fingerprint
 <!-- {: .-snippet} -->
@@ -51,9 +51,9 @@ brakeman -I
 <!-- {: .-snippet} -->
 
 ```bash
-brakeman -i config/brakeman.ignore
+brakeman -i config/ci.ignore
 ```
-<!-- {: data-highlight="-i config/brakeman.ignore"} -->
+<!-- {: data-highlight="-i config/ci.ignore"} -->
 
 **Loads a specific file.** Brakeman reads `config/brakeman.ignore` by default; `-i` overrides that path. See [Ignoring false positives](https://brakemanscanner.org/docs/ignoring_false_positives/).
 

@@ -26,7 +26,7 @@ links:
 ```bash
 brakeman -o report.json
 ```
-<!-- {: data-highlight="brakeman -o"} -->
+<!-- {: data-highlight="-o report.json"} -->
 
 **Writes a stable report.** The extension selects JSON; `-f json -o report` is equivalent. See [Automation](https://brakemanscanner.org/docs/automation/).
 
@@ -35,7 +35,7 @@ brakeman -o report.json
 
 ```bash
 jq -r '.warnings[] | [.confidence,
-  .warning_type] | @tsv' report.json
+  .warning_type] | join(" ")' report.json
 ```
 <!-- {: data-highlight=".warnings[]"} -->
 
@@ -66,6 +66,6 @@ brakeman --compare old_report.json \
 ```bash
 brakeman -o report.json -o report.html
 ```
-<!-- {: data-highlight="-o report.json; -o report.html"} -->
+<!-- {: data-highlight="-o report.json -o report.html"} -->
 
 **Writes two reports at once.** Each `-o` picks its format from the file extension. See [Output options](https://brakemanscanner.org/docs/options/#output-options).

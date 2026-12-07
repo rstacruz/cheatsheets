@@ -70,7 +70,7 @@ brakeman -p path/to/app -q
 ```
 <!-- {: data-highlight="brakeman"} -->
 
-Brakeman scans the current directory by default. `-q` suppresses progress notes; the report still goes to stdout.
+Brakeman scans the current directory by default. `-p` sets the app path; `-q` suppresses progress notes, but the report still goes to stdout.
 
 See: [Quickstart](https://brakemanscanner.org/docs/quickstart/#run-brakeman)
 
@@ -135,7 +135,7 @@ brakeman -o report.html
 | `sarif`    | Code scanning           |
 | `github`   | Actions annotations     |
 
-`-o` infers the format from the file extension. Repeat `-o` to write several reports in one scan.
+`-o` infers the format from the file extension; `-f` sets it explicitly. Repeat `-o` to write several reports in one scan.
 
 
 See: [Output options](https://brakemanscanner.org/docs/options/#output-options)
@@ -171,9 +171,9 @@ See: [Scanning options](https://brakemanscanner.org/docs/options/#scanning-optio
 
 ```bash
 brakeman -I
-brakeman -i config/brakeman.ignore
+brakeman -i config/ci.ignore
 ```
-<!-- {: data-highlight="-I; -i config/brakeman.ignore"} -->
+<!-- {: data-highlight="-I; -i config/ci.ignore"} -->
 
 `-I` steps through warnings and saves the default `config/brakeman.ignore`. `-i` loads a different file.
 
@@ -197,7 +197,7 @@ Copy the 64-character fingerprint from a JSON report into the entry; the note re
 
 See: [Ignoring false positives](https://brakemanscanner.org/docs/ignoring_false_positives/)
 
-### Keep ignore entries clean
+### Validate ignore entries
 
 ```bash
 brakeman --ensure-ignore-notes
@@ -205,7 +205,7 @@ brakeman --ensure-no-obsolete-ignore-entries
 ```
 <!-- {: data-highlight="--ensure-ignore-notes; --ensure-no-obsolete-ignore-entries"} -->
 
-These flags fail a scan when an ignore entry has no note or no longer matches a warning.
+`--ensure-ignore-notes` fails on a missing note; `--ensure-no-obsolete-ignore-entries` fails on an entry that no longer matches.
 
 See: [Options source](https://github.com/presidentbeef/brakeman/blob/main/lib/brakeman/options.rb)
 
@@ -229,37 +229,34 @@ brakeman --no-exit-on-error
 | `3`   | Warnings reported             |
 | `4`   | Path is not a Rails app       |
 | --- | ----------------------------- |
-| `5`   | Newer Brakeman available      |
-| `6`   | Non-existent checks specified |
-| `7`   | Recoverable scan errors       |
+| `5`   | Newer Brakeman with `--ensure-latest`           |
+| `6`   | Non-existent checks specified                   |
+| `7`   | Recoverable scan errors                         |
+| `8`   | Empty note with `--ensure-ignore-notes`         |
+| `9`   | Obsolete entry with `--ensure-no-obsolete-ignore-entries` |
+| --- | ----------------------------- |
 | `255` | Non-recoverable failure       |
 
 Warnings and scan errors fail a scan by default; an exit code 3 means warnings were found.
 
 See: [Automation](https://brakemanscanner.org/docs/automation/)
 
-### Annotate GitHub Actions
+### Annotate pull requests
 
-```yaml
-- uses: actions/checkout@v4
-- uses: ruby/setup-ruby@v1
-  with:
-    bundler-cache: true
-- run: >-
-    bundle exec brakeman
-    --format github --no-pager
+```bash
+bundle exec brakeman --format github --no-pager
 ```
 <!-- {: data-highlight="--format github"} -->
 
 The `github` format prints `::warning file=...,line=...::` workflow commands that become pull-request annotations. Warnings still produce exit code 3.
 
-See: [GitHub Actions format](https://github.com/presidentbeef/brakeman/pull/1580), [workflow commands](https://docs.github.com/en/actions/reference/workflow-commands-for-github-actions#setting-a-warning-message)
+See: [Run Brakeman in GitHub Actions](./brakeman-github-actions), [workflow commands](https://docs.github.com/en/actions/reference/workflow-commands-for-github-actions#setting-a-warning-message)
 
-### Export machine-readable reports
+### Export and compare JSON
 
 ```bash
 brakeman -o report.json
-brakeman --compare old_report.json
+brakeman --compare old_report.json -o diff.json
 ```
 <!-- {: data-highlight="report.json"} -->
 

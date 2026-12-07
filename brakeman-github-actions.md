@@ -53,7 +53,9 @@ links:
 <!-- {: .-snippet} -->
 
 ```yaml
-- run: brakeman -f sarif -o results.sarif
+- run: >-
+    bundle exec brakeman
+    -f sarif -o results.sarif
 - if: always()
   uses: github/codeql-action/upload-sarif@v4
   with:

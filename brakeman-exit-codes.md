@@ -24,20 +24,19 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-brakeman -q || test $? -eq 3
+brakeman || test $? -eq 3
 ```
 <!-- {: data-highlight="test $? -eq 3"} -->
 
-**Ignores the warning exit code.** Codes 1 and 4 still fail the step because they signal a scan problem. See [Automation](https://brakemanscanner.org/docs/automation/).
+**Ignores the warning exit code.** Only code 3 is swallowed; every other failure still fails the step. See [Automation](https://brakemanscanner.org/docs/automation/).
 
-### Let warnings and errors pass
+### Let warnings and scan errors pass
 <!-- {: .-snippet} -->
 
 ```bash
-brakeman --no-exit-on-warn \
-  --no-exit-on-error
+brakeman --no-exit-on-warn --no-exit-on-error
 ```
 <!-- {: data-highlight="--no-exit-on-warn; --no-exit-on-error"} -->
 
-**Keeps warnings and errors non-blocking.** Warnings and scan errors stop failing the command; fatal exits such as 4 still do. See [Options reference](https://github.com/presidentbeef/brakeman/blob/main/OPTIONS.md).
+**Keeps warnings and errors non-blocking.** Warnings and scan errors no longer fail; fatal exits such as 4 still do. See [Options reference](https://github.com/presidentbeef/brakeman/blob/main/OPTIONS.md).
 

@@ -363,6 +363,7 @@ See: [Accessing variables in templates](https://github.com/sinatra/sinatra#acces
 public/hello.txt    => /hello.txt
 public/css/app.css  => /css/app.css
 ```
+<!-- {: data-highlight="public/hello.txt"} -->
 
 The `public/` directory name is not part of the URL. Files there are served without hitting filters.
 
@@ -537,7 +538,7 @@ get '/teapot'
 assert_equal 418, last_response.status
 assert_equal 'BREW', last_response.headers['Allow']
 ```
-<!-- {: data-highlight="last_response.status"} -->
+<!-- {: data-highlight="last_response.status; last_response.headers"} -->
 
 Request helpers take params and Rack env entries, which enables query and header assertions.
 

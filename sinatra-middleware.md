@@ -24,7 +24,7 @@ links:
 <!-- {: .-snippet} -->
 
 ```ruby
-require 'sinatra/base'
+require 'sinatra'
 
 use Rack::Lint
 ```

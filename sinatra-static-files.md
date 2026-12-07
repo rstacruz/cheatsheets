@@ -51,4 +51,4 @@ set :static_headers, {
 ```
 <!-- {: data-highlight="static_headers"} -->
 
-**Adds headers to assets.** Static files skip middleware and filters unless headers are set here. See [Static files](https://github.com/sinatra/sinatra#static-files).
+**Adds headers to assets.** Static files skip filters; add headers here because response helpers do not apply. See [Static files](https://github.com/sinatra/sinatra#static-files).

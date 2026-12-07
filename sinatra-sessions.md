@@ -59,4 +59,4 @@ set :session_store, Rack::Session::Pool
 ```
 <!-- {: data-highlight="session_store"} -->
 
-**Stores data off the cookie.** Custom session middleware needs its own attack protection. See [Choosing your own session middleware](https://github.com/sinatra/sinatra#choosing-your-own-session-middleware).
+**Stores data off the cookie.** `enable :sessions` keeps protection on; hand-wired session middleware needs Rack::Protection. See [Choosing your own session middleware](https://github.com/sinatra/sinatra#choosing-your-own-session-middleware).

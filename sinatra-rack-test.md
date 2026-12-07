@@ -28,6 +28,7 @@ links:
 ```ruby
 require 'minitest/autorun'
 require 'rack/test'
+ENV['APP_ENV'] = 'test'
 require './app'
 
 class AppTest < Minitest::Test
@@ -40,7 +41,7 @@ end
 ```
 <!-- {: data-highlight="Rack::Test::Methods"} -->
 
-**Exposes request helpers.** Modular apps return the app class instead of `Sinatra::Application`. See [Testing](https://github.com/sinatra/sinatra#testing).
+**Exposes request helpers.** Set `APP_ENV=test` before requiring the app so the development host check accepts `example.org`. See [Testing](https://github.com/sinatra/sinatra#testing).
 
 ### Assert the body
 <!-- {: .-snippet} -->
@@ -64,6 +65,6 @@ assert_equal 418, last_response.status
 allow = last_response.headers['Allow']
 assert_equal 'BREW', allow
 ```
-<!-- {: data-highlight="last_response.status"} -->
+<!-- {: data-highlight="last_response.status; last_response.headers"} -->
 
 **Checks the whole response.** Rack::Test keeps cookies between requests, so sessions can be tested too. See [Testing](https://github.com/sinatra/sinatra#testing).

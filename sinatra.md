@@ -217,7 +217,7 @@ get '/teapot' do
   body "I'm a teapot!"
 end
 ```
-<!-- {: data-highlight="status 418"} -->
+<!-- {: data-highlight="status 418; headers 'Allow' => 'BREW'"} -->
 
 `status`, `headers` and `body` set values and read them when called without arguments.
 
@@ -232,7 +232,7 @@ end
 ```
 <!-- {: data-highlight="redirect"} -->
 
-`redirect` sets the `Location` header and stops the route. The status defaults to 302.
+`redirect` sets the `Location` header and stops the route. GET defaults to 302; other methods use 303 over HTTP/1.1.
 
 See: [Browser redirect](https://github.com/sinatra/sinatra#browser-redirect)
 
@@ -325,7 +325,9 @@ See: [Helpers](https://github.com/sinatra/sinatra#helpers)
 get '/view' do
   @name = 'Ada'
   erb :index
+end
 ```
+<!-- {: data-highlight="erb :index"} -->
 
 `erb :index` renders `views/index.erb`. Instance variables set in the route are visible to the template.
 
@@ -386,7 +388,7 @@ set :static_headers, {
 ```
 <!-- {: data-highlight="static_headers"} -->
 
-Static files skip the middleware stack by default; `static_headers` adds headers to their responses.
+Static files skip filters by default; `static_headers` adds headers to their responses.
 
 See: [Static files](https://github.com/sinatra/sinatra#static-files)
 
@@ -432,7 +434,7 @@ set :session_store, Rack::Session::Pool
 ```
 <!-- {: data-highlight="session_store"} -->
 
-The default store is a cookie. A custom Rack session middleware needs its own attack protection.
+The default store is a cookie. Wiring `use Rack::Session::*` without `enable :sessions` also requires adding Rack::Protection yourself.
 
 See: [Choosing your own session middleware](https://github.com/sinatra/sinatra#choosing-your-own-session-middleware)
 
@@ -497,6 +499,7 @@ See: [Serving a modular application](https://github.com/sinatra/sinatra#serving-
 ```ruby
 require 'minitest/autorun'
 require 'rack/test'
+ENV['APP_ENV'] = 'test'
 require './app'
 
 class AppTest < Minitest::Test
@@ -509,7 +512,7 @@ end
 ```
 <!-- {: data-highlight="Rack::Test::Methods"} -->
 
-Return the app class from `app`; for modular apps use `MyApp` instead of `Sinatra::Application`.
+Set `APP_ENV=test` before requiring the app: in development, Sinatra rejects Rack::Test's default `example.org` host.
 
 See: [Testing](https://github.com/sinatra/sinatra#testing)
 

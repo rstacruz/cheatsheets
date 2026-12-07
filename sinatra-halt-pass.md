@@ -53,4 +53,4 @@ redirect '/hello/Ada', 302
 ```
 <!-- {: data-highlight="redirect"} -->
 
-**Sends a new location.** The status defaults to 302 when omitted. See [Browser redirect](https://github.com/sinatra/sinatra#browser-redirect).
+**Sends a new location.** GET defaults to 302; non-GET requests use 303 over HTTP/1.1. See [Browser redirect](https://github.com/sinatra/sinatra#browser-redirect).

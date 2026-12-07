@@ -161,7 +161,7 @@ minisign -G -E
 ```
 <!-- {: data-highlight="-G -E"} -->
 
-Writes `minisign.pub` and `~/.minisign/minisign.key`, which Minisign 0.12 can verify. Both key types can coexist.
+Writes `minisign.pub` and `~/.minisign/minisign.key`; Minisign 0.12 can verify their signatures. Both key types can coexist.
 
 See: [Creating a key pair](https://jedisct1.github.io/minisign/#creating-a-key-pair)
 
@@ -220,7 +220,7 @@ minisign -V -m release.zip \
   -p minisign.pub
 ```
 
-`-p` selects the public key, whose type picks `.minisig2` or `.minisig`; use `-x` for another signature file. With no `-p`, `minisign2.pub` is used.
+`-p` selects the public key, whose type picks `.minisig2` or `.minisig`; use `-x` for another signature file. With no `-p`, `minisign2.pub` is used, or `minisign.pub` if it is absent.
 
 See: [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file)
 

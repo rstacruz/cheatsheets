@@ -62,7 +62,7 @@ minisign -V -m file.txt \
 ```
 <!-- {: data-highlight="-P"} -->
 
-**Takes the key inline.** `-P` reads the base64 line from `minisign2.pub`; the key type still has to match the signature. See [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file).
+**Takes the key inline.** `-P` takes the base64 text; `tail` pulls it from `minisign2.pub`. See [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file).
 
 ### Choose a signature file
 <!-- {: .-snippet} -->

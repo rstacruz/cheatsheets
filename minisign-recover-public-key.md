@@ -50,13 +50,3 @@ minisign -R -s release.key \
 <!-- {: data-highlight="-s release.key"} -->
 
 **Reads a key elsewhere.** `-s` names the secret key file directly instead of the default path. See [Usage](https://jedisct1.github.io/minisign/#usage).
-
-### Print the inline key
-<!-- {: .-snippet} -->
-
-```bash
-tail -n1 minisign2.pub
-```
-<!-- {: data-highlight="tail -n1"} -->
-
-**Copies the base64 line.** Pass that line to `-P` when the key must be passed as text. See [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file).

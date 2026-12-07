@@ -28,7 +28,7 @@ minisign -G -E
 ```
 <!-- {: data-highlight="-G -E"} -->
 
-**Uses the older algorithm.** The files are `minisign.pub` and `~/.minisign/minisign.key`, which Minisign 0.12 can verify. See [Creating a key pair](https://jedisct1.github.io/minisign/#creating-a-key-pair).
+**Uses the older algorithm.** The files are `minisign.pub` and `~/.minisign/minisign.key`; Minisign 0.12 can verify their signatures. See [Creating a key pair](https://jedisct1.github.io/minisign/#creating-a-key-pair).
 
 ### Sign with Ed25519
 <!-- {: .-snippet} -->

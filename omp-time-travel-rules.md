@@ -2,7 +2,7 @@
 title: How to stop repeated mistakes in omp
 link_title: Stop repeated mistakes
 subtitle: Time-traveling stream rules
-logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
+logo: { src: /assets/logos/oh-my-pi-v2.svg }
 category: Agents
 layout: snippet
 parent: /oh-my-pi

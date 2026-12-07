@@ -3,7 +3,7 @@ title: Oh My Pi
 seo_title: Oh My Pi (omp) cheatsheet — commands, keys, sessions, MCP
 description: "omp commands, keybindings, slash commands and session flags for the Oh My Pi coding agent."
 subtitle: Terminal coding agent
-logo: { src: /assets/logos/oh-my-pi.svg, mono: true }
+logo: { src: /assets/logos/oh-my-pi-v2.svg }
 category: Agents
 created_at: 2026-12-07
 updated: 2026-12-07

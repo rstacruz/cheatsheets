@@ -82,7 +82,7 @@ await client.process({
 ```
 <!-- {: data-highlight="createSurface"} -->
 
-**Allocates a surface.** `catalogId` is a capability check; its schema and the rendered library must match. See [Protocol flow](https://www.openui.com/docs/api-reference/a2ui#protocol-flow).
+**Allocates a surface.** `catalogId` is a capability check; the schema and the rendered library must describe the same components. See [Protocol flow](https://www.openui.com/docs/api-reference/a2ui#protocol-flow).
 
 ### Patch components
 

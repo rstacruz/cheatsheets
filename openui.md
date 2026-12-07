@@ -20,13 +20,13 @@ links:
     url: https://github.com/thesysdev/openui
 fragments:
   - "@openuidev/cli"
-  - "openui create"
-  - "openui generate"
+  - "create --name"
+  - "generate src/"
   - "--spec"
   - "--out"
   - 'root = Stack('
   - '= TextContent('
-  - '$title = ""'
+  - '$rows = 3'
   - "@Count("
   - "@Filter("
   - "Action(["
@@ -118,7 +118,7 @@ import { Renderer } from "@openuidev/react-lang"
   onAction={(event) => console.log(event.type)}
 />
 ```
-<!-- {: data-highlight="Renderer"} -->
+<!-- {: data-highlight="<Renderer"} -->
 
 The renderer shows each statement as its line arrives.
 
@@ -156,12 +156,13 @@ See: [v0.5 specification](https://www.openui.com/docs/openui-lang/specification/
 
 ```text
 $days = "7"
-filter = Select("Range", $days, ["7", "30"])
+items = [SelectItem("7", "7 days"), SelectItem("30", "30 days")]
+filter = Select("days", items, null, null, $days)
 label = TextContent("Last " + $days + " days")
 ```
 <!-- {: data-highlight="$days"} -->
 
-Bindings update every expression that reads the variable when a user edits an input.
+Passing `$days` to `Select`'s `value` slot keeps input and variable in sync; every expression that reads it re-evaluates.
 
 See: [Reactive state](https://www.openui.com/docs/openui-lang/reactive-state)
 
@@ -172,7 +173,7 @@ tickets = Query("list_tickets", { status: "open" }, { rows: [] }, 30)
 create = Mutation("create_ticket", { title: $title })
 save = Button("Save", Action([@Run(create), @Run(tickets)]))
 ```
-<!-- {: data-highlight="Query("} -->
+<!-- {: data-highlight="Query(; Mutation("} -->
 
 `Query` runs on load and refetches with `$variables`; `Mutation` runs only from `@Run`. A failed mutation stops later actions.
 
@@ -294,9 +295,9 @@ See: [Extending a library](https://www.openui.com/docs/openui-lang/defining-comp
 | Package | Use |
 | --- | --- |
 | `@openuidev/lang-core` | Parser and prompts, no UI framework |
-| --- | --- |
 | `@openuidev/react-lang` | React libraries and `Renderer` |
 | `@openuidev/react-ui` | Prebuilt chat and component libraries |
+| --- | --- |
 | `@openuidev/vue-lang` | Vue 3 bindings |
 | `@openuidev/svelte-lang` | Svelte 5 bindings |
 | `@openuidev/angular-lang` | Angular bindings |
@@ -348,7 +349,7 @@ See: [Backend integration](https://www.openui.com/docs/openui-lang/system-prompt
 | `bindings` | `$variables`, `@Set`, `@Reset` | true with toolCalls |
 | `editMode` | Patch-only responses | false |
 | `inlineMode` | Text plus fenced code | false |
-| `builtinFunctions` | `@Count`, `@Filter`, and the rest | true with tools |
+| `builtinFunctions` | `@Count`, `@Filter`, and the rest | true with toolCalls or bindings |
 <!-- {: .-headers} -->
 
 Gateway accepts only `preamble`, `examples`, and `additionalRules` from `promptOptions`.
@@ -379,7 +380,7 @@ See: [Gateway and Autofix](https://www.openui.com/docs/openui-lang/system-prompt
 | `library` | A `createLibrary(...)` result |
 | `isStreaming` | Hold back errors while tokens arrive |
 | `onAction` | Handle click events |
-| `onError` | Receive structured parse errors |
+| `onError` | Receive parser, tool, and runtime errors |
 | `toolProvider` | Tool map or MCP client |
 | `initialState` | Hydrate saved form state |
 <!-- {: .-headers} -->
@@ -451,7 +452,8 @@ const raw = buildMessage({
   context: { note: "rush" },
   end: true,
 })
-parseMessage(raw).context // { note: "rush" }
+parseMessage(raw).context
+// { note: "rush" }
 ```
 <!-- {: data-highlight="buildMessage("} -->
 

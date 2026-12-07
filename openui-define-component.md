@@ -75,7 +75,7 @@ export const library = createLibrary({
   components: [Stack, Stat],
 })
 ```
-<!-- {: data-highlight="createLibrary("} -->
+<!-- {: data-highlight="root:"} -->
 
 **Names the entry component.** The generated prompt tells the model to start with `root = Stack(...)`. See [The root field](https://www.openui.com/docs/openui-lang/defining-components#the-root-field).
 

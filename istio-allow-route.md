@@ -37,8 +37,7 @@ spec:
   rules:
     - from:
         - source:
-            serviceAccounts:
-              - "default/sa/frontend"
+            serviceAccounts: ["default/frontend"]
       to:
         - operation:
             methods: ["GET"]

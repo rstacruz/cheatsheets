@@ -54,7 +54,7 @@ spec:
 
 **Applies the policy mesh-wide.** A namespace-level policy overrides this default. See [Mutual TLS migration](https://istio.io/latest/docs/tasks/security/authentication/mtls-migration/).
 
-### Check ambient traffic
+### List ambient workloads
 <!-- {: .-snippet} -->
 
 ```bash

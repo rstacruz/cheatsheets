@@ -20,16 +20,6 @@ links:
 ## Proxy config
 <!-- {: .-snippets} -->
 
-### Check sync status
-<!-- {: .-snippet} -->
-
-```bash
-istioctl proxy-status
-```
-<!-- {: data-highlight="istioctl proxy-status"} -->
-
-**Lists proxy sync state.** `STALE` proxies missed an update. A missing proxy is not currently connected to istiod. See [Proxy debugging](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/).
-
 ### Dump clusters and listeners
 <!-- {: .-snippet} -->
 
@@ -40,6 +30,16 @@ istioctl proxy-config listener web-0.default
 <!-- {: data-highlight="cluster; listener"} -->
 
 **Shows clusters and listeners.** The dump reflects what the proxy sees. Use `pod.namespace` or `deployment/name.namespace`. See [Proxy debugging](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/).
+
+### Check sync status
+<!-- {: .-snippet} -->
+
+```bash
+istioctl proxy-status
+```
+<!-- {: data-highlight="istioctl proxy-status"} -->
+
+**Lists proxy sync state.** `STALE` proxies missed an update. A missing proxy is not currently connected to istiod. See [Proxy debugging](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/).
 
 ### Dump routes and endpoints
 <!-- {: .-snippet} -->

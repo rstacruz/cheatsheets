@@ -86,10 +86,11 @@ See: [Proxy debugging](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-c
 ```bash
 istioctl analyze -A
 istioctl analyze -n default --failure-threshold Warning
+istioctl analyze --use-kube=false ./manifests/
 ```
 <!-- {: data-highlight="istioctl analyze"} -->
 
-Read-only checks report bad selectors, unenrolled namespaces and other mesh mistakes. `-A` covers every namespace; `--use-kube=false` checks local manifests.
+Read-only checks report bad selectors, unenrolled namespaces and other mesh mistakes. `-A` covers every namespace; the threshold exits non-zero on warnings. `--use-kube=false` checks local manifests.
 
 See: [istioctl analyze](https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/)
 
@@ -238,7 +239,7 @@ See: [Mutual TLS migration](https://istio.io/latest/docs/tasks/security/authenti
 
 <!-- {: .-headers} -->
 
-HBONE traffic is encrypted even in PERMISSIVE; only STRICT refuses plaintext peers. `portLevelMtls` needs a workload selector and uses workload ports.
+HBONE is Istio's mTLS tunnel protocol between ztunnels and waypoints. Traffic is encrypted even in PERMISSIVE; only STRICT refuses plaintext peers. `portLevelMtls` needs a workload selector and uses workload ports.
 
 See: [Verify mTLS in ambient](https://istio.io/latest/docs/ambient/usage/verify-mtls-enabled/)
 
@@ -253,11 +254,21 @@ istioctl ztunnel-config workloads
 ```
 <!-- {: data-highlight="istio.io/dataplane-mode=ambient"} -->
 
-Workloads join through ztunnel without a sidecar or pod restart. `PROTOCOL=HBONE` confirms the workload is tunneled.
+These steps need the ambient profile (`istioctl install --set profile=ambient -y`). Workloads join through ztunnel without a sidecar or pod restart. `PROTOCOL=HBONE` confirms the workload is tunneled.
 
 See: [Add workloads](https://istio.io/latest/docs/ambient/usage/add-workloads/)
 
 ### Deploy a waypoint
+
+#### Create
+
+```bash
+istioctl waypoint apply -n default \
+  --enroll-namespace
+```
+<!-- {: data-highlight="istioctl waypoint apply"} -->
+
+#### Manifest
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -274,7 +285,7 @@ spec:
 ```
 <!-- {: data-highlight="istio-waypoint"} -->
 
-`istioctl waypoint apply -n default --enroll-namespace` creates the Gateway and labels the namespace. The waypoint's service account is named after the Gateway.
+A waypoint is an optional Envoy proxy that enforces L7 policy. The command creates this Gateway and labels the namespace; its service account is named after the Gateway.
 
 See: [Waypoints](https://istio.io/latest/docs/ambient/usage/waypoint/)
 
@@ -327,7 +338,7 @@ kubectl describe pod web-0 | grep istio-proxy
 kubectl get pod web-0 \
   -o jsonpath='{.metadata.annotations.sidecar\.istio\.io/status}'
 ```
-<!-- {: data-highlight="sidecar"} -->
+<!-- {: data-highlight="istio-proxy"} -->
 
 Native sidecars put `istio-proxy` in `initContainers`; older installs use `containers`. The `sidecar.istio.io/status` annotation marks injected pods. Ambient pods have neither.
 

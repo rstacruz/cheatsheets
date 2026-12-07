@@ -258,8 +258,8 @@ See: [Run Brakeman in GitHub Actions](./brakeman-github-actions), [workflow comm
 brakeman -o report.json
 brakeman --compare old_report.json -o diff.json
 ```
-<!-- {: data-highlight="report.json"} -->
+<!-- {: data-highlight="--compare"} -->
 
-JSON is the stable format for automation. `--compare` takes an earlier JSON report and emits `fixed`, `new`, and `obsolete` lists.
+JSON is the stable format for automation. `--compare` takes an earlier JSON report and emits `fixed` and `new` warnings plus an `obsolete` list of ignore fingerprints.
 
 See: [Automation](https://brakemanscanner.org/docs/automation/)

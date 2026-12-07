@@ -58,7 +58,7 @@ brakeman --compare old_report.json \
 ```
 <!-- {: data-highlight="--compare"} -->
 
-**Diffs scans by fingerprint.** The JSON output contains `fixed`, `new`, and `obsolete` warning lists. See [Output options](https://brakemanscanner.org/docs/options/#output-options).
+**Diffs scans by fingerprint.** The JSON output has `fixed` and `new` warning lists plus an `obsolete` list of ignore fingerprints. See [Output options](https://brakemanscanner.org/docs/options/#output-options).
 
 ### Write several formats
 <!-- {: .-snippet} -->

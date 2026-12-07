@@ -11,6 +11,10 @@ import SEO from '~/components/SEO/SEO.astro'
 const pages = await getPages()
 const trendingPages = getTrendingPages(pages)
 const monthPages = getTrendingMonthPages(pages)
+const monthLabel = new Date().toLocaleDateString('en-US', {
+  month: 'short',
+  year: 'numeric'
+})
 
 const t = {
   title: 'Trending',
@@ -47,7 +51,7 @@ const headingStyles = {
 
       {monthPages.length > 0 && (
         <>
-          <h2 class={sectionHeadingStyles.root}>Trending this month</h2>
+          <h2 class={sectionHeadingStyles.root}>Trending {monthLabel}</h2>
           <TrendingPages pages={monthPages} showNotes />
         </>
       )}

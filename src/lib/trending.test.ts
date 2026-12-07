@@ -1,4 +1,4 @@
-import { trendingHistory } from '../data/trending'
+import { trendingHistory, trendingMonthSeed } from '../data/trending'
 import { mapGlobToPages } from './page'
 import {
   getCurrentTrendingSnapshot,
@@ -108,7 +108,8 @@ test('month list keeps stayers and drops the current week', () => {
   expect(
     getTrendingMonthPages(monthPages, {
       history: monthHistory,
-      featured: []
+      featured: [],
+      seed: []
     }).map((page) => page.slug)
   ).toEqual(['three', 'two', 'four'])
 })
@@ -117,9 +118,33 @@ test('month list is empty until a page appears in two snapshots', () => {
   expect(
     getTrendingMonthPages(monthPages, {
       history: entries('2026-12-06', ['one', 'six']),
-      featured: []
+      featured: [],
+      seed: []
     })
   ).toEqual([])
+})
+
+test('month list falls back to the seed while history is empty', () => {
+  expect(
+    getTrendingMonthPages(monthPages, {
+      history: entries('2026-12-06', ['one', 'six']),
+      featured: [],
+      seed: entries('2026-12-06', ['one', 'two', 'three'])
+    }).map((page) => page.slug)
+  ).toEqual(['two', 'three'])
+})
+
+test('month seed is a valid dated list', () => {
+  expect(trendingMonthSeed.length).toBeGreaterThan(0)
+  expect(trendingMonthSeed.length).toBeLessThanOrEqual(24)
+
+  for (const entry of trendingMonthSeed) {
+    expect(entry.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  }
+
+  const slugs = trendingMonthSeed.map((entry) => entry.slug)
+
+  expect(new Set(slugs).size).toBe(slugs.length)
 })
 
 test('resolved pages skip snippets, featured, unlisted, and fixtures', () => {

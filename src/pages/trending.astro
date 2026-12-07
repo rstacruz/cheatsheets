@@ -5,6 +5,7 @@ import { getTrendingMonthPages, getTrendingPages } from '~/lib/trending'
 import { sectionHeadingStyles, typeStyles } from '~/styles/CommonStyles'
 import BaseLayout from '~/components/BaseLayout.astro'
 import TopNav from '~/components/TopNav.astro'
+import FeaturedPages from '~/components/V2017Home/FeaturedPages.astro'
 import TrendingPages from '~/components/V2017Home/TrendingPages.astro'
 import SEO from '~/components/SEO/SEO.astro'
 
@@ -46,6 +47,7 @@ const headingStyles = {
       <h1 class={headingStyles.h1}>{t.title}</h1>
     </div>
     <div role="main">
+      <FeaturedPages pages={trendingPages.slice(0, 2)} />
       <h2 class={sectionHeadingStyles.root}>Trending this week</h2>
       <TrendingPages pages={trendingPages} showNotes />
 

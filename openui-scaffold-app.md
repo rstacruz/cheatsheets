@@ -12,8 +12,8 @@ updated: 2026-12-07
 last_verified_at: 2026-12-07
 fragments:
   - "@openuidev/cli"
-  - "openui create"
-  - "--name"
+  - "create --name"
+  - "my-app"
   - "--backend-"
   - "vercel-ai-sdk"
   - "langgraph"

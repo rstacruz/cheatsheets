@@ -64,7 +64,7 @@ const client = createA2UIClient({
 ```
 <!-- {: data-highlight="createA2UIClient("} -->
 
-**Owns protocol state.** Your app carries messages over SSE, WebSocket, or another transport; the client does not. See [Create a client](https://www.openui.com/docs/api-reference/a2ui#create-a-client).
+**Owns protocol state.** Your app carries messages over SSE, WebSocket, or another transport. See [Create a client](https://www.openui.com/docs/api-reference/a2ui#create-a-client).
 
 ### Create a surface
 

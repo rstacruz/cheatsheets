@@ -5,13 +5,13 @@ subtitle: Build prompts from a library
 category: Agents
 layout: snippet
 parent: /openui
-description: 'Run `openui generate ./src/library.ts --out system-prompt.txt` to write a system prompt and its `.spec.json` library spec for `generateSystemPrompt`.'
+description: 'Run `npx @openuidev/cli@latest generate ./src/library.ts --out system-prompt.txt` to write a prompt and its `.spec.json` spec for `generateSystemPrompt`.'
 last_verified_with: "@openuidev/cli 0.6.3, @openuidev/lang-core 1.2.1."
 created_at: 2026-12-07
 updated: 2026-12-07
 last_verified_at: 2026-12-07
 fragments:
-  - "openui generate"
+  - "system-prompt"
   - "--out"
   - "--spec"
   - "system-prompt"
@@ -32,7 +32,7 @@ links:
     url: https://www.openui.com/docs/api-reference/cli
 ---
 
-## Prompt
+## Prompting
 
 <!-- {: .-snippets} -->
 

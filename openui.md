@@ -135,7 +135,7 @@ $rows = 3
 ```
 <!-- {: data-highlight="root ="} -->
 
-One `identifier = Expression` per line. `root` is the entry; forward references and positional arguments follow the component's Zod key order. The last definition of a name wins.
+One `identifier = Expression` per line. `root` is the entry; positional arguments follow the component's Zod key order, and forward references are allowed. The last definition of a name wins.
 
 See: [Specification](https://www.openui.com/docs/openui-lang/specification)
 
@@ -275,6 +275,8 @@ See: [Action props](https://www.openui.com/docs/openui-lang/defining-components#
 ### Extend a library
 
 ```tsx
+import { openuiChatLibrary } from "@openuidev/react-ui"
+
 export const shop = openuiChatLibrary.extend({
   components: {
     add: [{ component: ProductCard, slots: ["Card.children"] }],
@@ -421,7 +423,7 @@ See: [lang-core README](https://github.com/thesysdev/openui/blob/main/packages/l
 ```
 <!-- {: data-highlight="onError"} -->
 
-`unknown-component`, `type-mismatch`, `no-root`, and `runtime-error` are among the codes sent. Skip warnings such as the `no-root` fallback when reprompting.
+`onError` receives codes such as `unknown-component`, `type-mismatch`, and `runtime-error`; skip warnings such as the `no-root` fallback when reprompting.
 
 See: [Error handling](https://www.openui.com/docs/openui-lang/renderer#error-handling)
 
@@ -561,11 +563,13 @@ See: [CLI reference](https://www.openui.com/docs/api-reference/cli#create)
 # write a Gateway key to .env
 npx @openuidev/cli@latest generate-api-key
 ```
+<!-- {: data-highlight="generate-api-key"} -->
 
 ```bash
 # deploy the project to Vercel
 npx @openuidev/cli@latest deploy --yes
 ```
+<!-- {: data-highlight="deploy --yes"} -->
 
 Run `generate-api-key` inside the project; `deploy` links unlinked projects first.
 

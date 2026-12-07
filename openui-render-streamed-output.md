@@ -32,7 +32,7 @@ links:
     url: https://github.com/thesysdev/openui/blob/main/packages/lang-core/README.md
 ---
 
-## Render
+## Rendering
 
 <!-- {: .-snippets} -->
 

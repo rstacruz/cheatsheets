@@ -16,21 +16,21 @@ const routes = [
     name: '/rss.xml',
     get: getPrimary,
     title: NEW_SHEETS_META.title,
-    includes: ['supabase', 'pnpm'],
+    includes: ['pandas', 'pnpm'],
     excludes: ['adb-connect-wireless', ...EXCLUDED]
   },
   {
     name: '/rss/new-sheets.xml',
     get: getAlias,
     title: NEW_SHEETS_META.title,
-    includes: ['supabase', 'pnpm'],
+    includes: ['pandas', 'pnpm'],
     excludes: ['adb-connect-wireless', ...EXCLUDED]
   },
   {
     name: '/rss/updated-sheets.xml',
     get: getUpdated,
     title: UPDATED_SHEETS_META.title,
-    includes: ['supabase', 'pnpm'],
+    includes: ['pandas'],
     excludes: ['adb-connect-wireless', ...EXCLUDED]
   },
   {

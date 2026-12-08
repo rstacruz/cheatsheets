@@ -86,17 +86,20 @@ See: [Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribut
 
 ### Define with def
 
-#### A value
-
-```text
-def answer : Nat := 42
-```
-<!-- {: data-highlight="def"} -->
+![Syntax breakdown of a definition, numbering the name, input, result type, and body](/assets/illustrations/lean-def-anatomy.svg "Each number marks one part of the definition line.")
+<!-- {: .-figure } -->
 
 #### A function
 
 ```text
 def twice (n : Nat) : Nat := n + n
+```
+<!-- {: data-highlight="def"} -->
+
+#### A value
+
+```text
+def answer : Nat := 42
 ```
 <!-- {: data-highlight="def"} -->
 
@@ -121,6 +124,9 @@ See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Pr
 
 ### Proofs are values
 
+![Syntax breakdown of the proof line, numbering p as a proposition, hp as a proof, and hp as the returned proof](/assets/illustrations/lean-proofs-are-values.svg "Each number marks one part of the proof line.")
+<!-- {: .-figure } -->
+
 #### A proof is a value
 
 ```text
@@ -144,10 +150,17 @@ See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Pr
 
 ### Check a type
 
+#### A function
+
 ```text
 #check Nat.add
 -- Nat.add : Nat → Nat → Nat
+```
+<!-- {: data-highlight="#check"} -->
 
+#### A proposition
+
+```text
 #check (1 = 1)
 -- 1 = 1 : Prop
 ```
@@ -159,10 +172,17 @@ See: [Interacting with Lean](https://lean-lang.org/doc/reference/latest/Interact
 
 ### Evaluate an expression
 
+#### Arithmetic
+
 ```text
 #eval 2 + 2
 -- 4
+```
+<!-- {: data-highlight="#eval"} -->
 
+#### A list
+
+```text
 #eval (List.range 5).sum
 -- 10
 ```
@@ -174,9 +194,15 @@ See: [Interacting with Lean](https://lean-lang.org/doc/reference/latest/Interact
 
 ### Print a definition
 
+#### A function
+
 ```text
 def twice (n : Nat) : Nat := n + n
+```
 
+#### Its definition
+
+```text
 #print twice
 -- def twice : Nat → Nat :=
 -- fun n => n + n
@@ -205,16 +231,22 @@ See: [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean
 
 ### Define a structure
 
+#### The type
+
 ```text
 structure Point where
   x : Int
   y : Int
 deriving Repr
+```
+<!-- {: data-highlight="structure"} -->
 
+#### A value
+
+```text
 #eval ({ x := 1, y := 2 } : Point)
 -- { x := 1, y := 2 }
 ```
-<!-- {: data-highlight="structure"} -->
 
 A structure groups named fields. `deriving Repr` lets `#eval` print the value while you learn.
 
@@ -222,17 +254,23 @@ See: [Structures and Records](https://lean-lang.org/theorem_proving_in_lean4/Str
 
 ### Define an inductive type
 
+#### The type
+
 ```text
 inductive Color where
   | red
   | green
   | blue
 deriving Repr
+```
+<!-- {: data-highlight="inductive"} -->
 
+#### A value
+
+```text
 #eval Color.red
 -- Color.red
 ```
-<!-- {: data-highlight="inductive"} -->
 
 An inductive type lists its constructors; each constructor is a value of the type. `deriving Repr` prints them.
 
@@ -241,6 +279,9 @@ See: [Inductive Types](https://lean-lang.org/theorem_proving_in_lean4/Inductive-
 ## Proofs
 
 ### Rewrite a goal
+
+![A goal a + 1 = b + 1 with h : a = b becomes b + 1 = b + 1 after rw [h]](/assets/illustrations/lean-rewrite.svg "rw replaces a with b in the goal.")
+<!-- {: .-figure } -->
 
 ```text
 example (a b : Nat) (h : a = b) :
@@ -254,6 +295,9 @@ example (a b : Nat) (h : a = b) :
 See: [Quantifiers and Equality](https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/)
 
 ### Simplify a goal
+
+![The goal n + 0 = n becomes no goals after simp](/assets/illustrations/lean-simp.svg "simp rewrites until the goal closes.")
+<!-- {: .-figure } -->
 
 ```text
 theorem add_zero (n : Nat) : n + 0 = n := by
@@ -299,6 +343,9 @@ See: [Tactic reference](https://lean-lang.org/doc/reference/latest/Tactic-Proofs
 
 ### Prove an implication
 
+![The goal p → r gains hp : p after intro hp, and the goal becomes r](/assets/illustrations/lean-intro.svg "intro moves the left side of an arrow into the context.")
+<!-- {: .-figure } -->
+
 ```text
 example (p q r : Prop) (h1 : p → q)
     (h2 : q → r) : p → r := by
@@ -308,21 +355,6 @@ example (p q r : Prop) (h1 : p → q)
 <!-- {: data-highlight="intro"} -->
 
 `intro` moves the left side of an implication into a hypothesis; `exact` applies the chain of implications to it.
-
-See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
-
-### Prove a conjunction
-
-```text
-example (p q : Prop) (hp : p) (hq : q) :
-    p ∧ q := by
-  constructor
-  · exact hp
-  · exact hq
-```
-<!-- {: data-highlight="constructor"} -->
-
-`constructor` splits the goal into its parts; `exact` closes each part with a hypothesis. The `·` bullets keep each subgoal separate.
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 
@@ -336,6 +368,24 @@ example (p q : Prop) (h : p ∧ q) : q := by
 <!-- {: data-highlight="cases h with"} -->
 
 `cases` splits a hypothesis into the parts it contains, and `exact` closes the goal with the part you need.
+
+See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
+
+### Prove a conjunction
+
+![The goal p ∧ q splits into two goals p and q after constructor](/assets/illustrations/lean-conjunction.svg "constructor splits a conjunction into one goal per side.")
+<!-- {: .-figure } -->
+
+```text
+example (p q : Prop) (hp : p) (hq : q) :
+    p ∧ q := by
+  constructor
+  · exact hp
+  · exact hq
+```
+<!-- {: data-highlight="constructor"} -->
+
+`constructor` splits the goal into its parts; `exact` closes each part with a hypothesis. The `·` bullets keep each subgoal separate.
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 
@@ -355,7 +405,6 @@ example (a b c : Nat) (h1 : a = b)
 See: [Quantifiers and Equality](https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/)
 
 ## Mathlib
-<!-- {: .-one-column} -->
 
 ### Create a Mathlib project
 
@@ -366,19 +415,6 @@ lake +leanprover-community/mathlib4:lean-toolchain \
 <!-- {: data-highlight="math"} -->
 
 The trailing `math` adds Mathlib as a dependency. The toolchain follows Mathlib's own `lean-toolchain`, so the versions match.
-
-See: [Lean projects](https://leanprover-community.github.io/install/project.html)
-
-### Download the cache
-
-```bash
-cd my-proof
-lake update
-lake exe cache get
-```
-<!-- {: data-highlight="cache get"} -->
-
-`lake update` resolves dependencies. `lake exe cache get` downloads precompiled Mathlib proofs, so the first build takes minutes instead of hours.
 
 See: [Lean projects](https://leanprover-community.github.io/install/project.html)
 
@@ -395,6 +431,19 @@ example : 2 + 2 = 4 := by
 `import Mathlib` loads the whole library. `norm_num` proves numeric goals; real projects import narrower modules so builds stay fast.
 
 See: [Mathlib documentation](https://leanprover-community.github.io/mathlib4_docs/)
+
+### Download the cache
+
+```bash
+cd my-proof
+lake update
+lake exe cache get
+```
+<!-- {: data-highlight="cache get"} -->
+
+`lake update` resolves dependencies. `lake exe cache get` downloads precompiled Mathlib proofs, so the first build takes minutes instead of hours.
+
+See: [Lean projects](https://leanprover-community.github.io/install/project.html)
 
 ### Update Mathlib
 

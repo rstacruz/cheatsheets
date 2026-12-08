@@ -1,0 +1,32 @@
+<svg class="lean-rewrite" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" role="img" aria-label="A goal a + 1 = b + 1 with hypothesis h : a = b becomes b + 1 = b + 1 after rw [h].">
+  <style>
+    .lean-rewrite .panel { fill: var(--card); stroke: var(--border); }
+    .lean-rewrite .rule { stroke: var(--border); }
+    .lean-rewrite .header { font-family: var(--font-body); font-size: 8px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .lean-rewrite .ctx { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .lean-rewrite .goal { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .lean-rewrite .tactic { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .lean-rewrite .arrow { stroke: var(--primary); fill: none; }
+    .lean-rewrite .head { fill: var(--primary); }
+    .lean-rewrite .hit { fill: var(--primary); font-weight: 600; }
+  </style>
+
+  <!-- Before -->
+  <rect class="panel" x="12" y="16" width="396" height="82" rx="6" />
+  <text class="header" x="26" y="34">BEFORE</text>
+  <text class="ctx" x="26" y="54">h : a = b</text>
+  <line class="rule" x1="26" y1="62" x2="394" y2="62" />
+  <text class="goal" x="26" y="82">⊢ <tspan class="hit">a</tspan> + 1 = b + 1</text>
+
+  <!-- Tactic -->
+  <line class="arrow" x1="210" y1="104" x2="210" y2="126" />
+  <path class="head" d="M210 128 l-4 -7 h8 z" />
+  <text class="tactic" x="220" y="118">rw [h]</text>
+
+  <!-- After -->
+  <rect class="panel" x="12" y="132" width="396" height="82" rx="6" />
+  <text class="header" x="26" y="150">AFTER</text>
+  <text class="ctx" x="26" y="170">h : a = b</text>
+  <line class="rule" x1="26" y1="178" x2="394" y2="178" />
+  <text class="goal" x="26" y="198">⊢ <tspan class="hit">b</tspan> + 1 = b + 1</text>
+</svg>

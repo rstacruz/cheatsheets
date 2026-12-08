@@ -1,7 +1,7 @@
 ---
 title: Grok Build CLI
 subtitle: Terminal coding agent
-logo: { src: /assets/logos/grok-build.svg }
+logo: { src: /assets/logos/grok-build-v2.svg, mono: true }
 category: Agents
 created_at: 2026-11-15
 updated: 2026-12-08
@@ -41,7 +41,7 @@ links:
     url: https://grok.com/product/build/changelog
 ---
 
-## Get started
+## Getting started
 
 ### Install
 
@@ -92,7 +92,7 @@ grok update --channel unified        # legacy Grok CLI
 ```
 <!-- {: data-highlight="cursor-agent update --channel grok"} -->
 
-Formerly Cursor CLI: existing `agent` commands and API automations keep working; switch mentions of `@Cursor` to `@Build` from December 7.
+Formerly Cursor CLI: `agent` (also `cursor-agent`) and its API automations keep working; `grok agent stdio` is only the ACP adapter. Switch `@Cursor` mentions to `@Build` from December 7.
 
 See: [Grok Build 2.0 guide](https://docs.grok.com/build/whats-new)
 
@@ -117,35 +117,31 @@ See: [Changelog](https://grok.com/product/build/changelog)
 grok
 grok "find the failing test"
 grok -c                # continue the latest session here
-grok -r <session-id>   # resume a specific session
+grok -p "list the failing tests"
 ```
-<!-- {: data-highlight="grok -c; grok -r"} -->
+<!-- {: data-highlight="grok -c; grok -p"} -->
 
-Sessions are saved automatically under `~/.grok/sessions/`.
+Interactive and headless runs are saved as sessions under `~/.grok/sessions/`.
 
 See: [Sessions](https://docs.grok.com/build/features/sessions)
 
-### Run headlessly
-
-```bash
-grok -p "list the failing tests"
-grok -p --model <model-id> "review this diff"
-grok --no-auto-update -p "run the checks"
-```
-<!-- {: data-highlight="grok -p"} -->
-
-Use `-p` for scripts and CI; results are saved as sessions too.
-
-See: [Headless & scripting](https://docs.grok.com/build/cli/headless-scripting)
-
 ### Switch modes
 
-```text
-Shift+Tab       Cycle Agent, Plan, Ask, Auto, Always-approve
-/plan           Plan first; only Markdown edits until approval
-/auto-review    Auto-approve safe tool calls
-```
-<!-- {: data-highlight="/plan; /auto-review"} -->
+#### Keys
+
+| Shortcut | Action |
+| --- | --- |
+| `Shift+Tab` | Cycle Agent, Plan, Ask, Auto, Always-approve |
+
+<!-- {: .-shortcuts} -->
+
+#### Commands
+
+| Command | Effect |
+| --- | --- |
+| `/plan [description]` | Plan first; Markdown edits until approval |
+| `/auto-review` | Auto-approve safe tool calls |
+| `/always-approve` | Skip tool prompts |
 
 Auto appears only when the feature is enabled; Plan mode is independent of permissions.
 
@@ -209,7 +205,7 @@ See: [CLI reference](https://docs.grok.com/build/cli/reference)
 
 ## Headless mode
 
-### Automations
+### Run headlessly
 
 ```bash
 grok -p "summarize the open pull request"
@@ -218,7 +214,7 @@ grok --no-auto-update -p "run the checks"
 ```
 <!-- {: data-highlight="--no-auto-update"} -->
 
-Headless runs follow permission rules and cannot ask for approval.
+Headless runs follow permission rules, cannot ask for approval, and are saved as sessions.
 
 See: [Headless & scripting](https://docs.grok.com/build/cli/headless-scripting)
 
@@ -269,33 +265,18 @@ A fork starts from a copy of the conversation; `--worktree` isolates the files t
 
 See: [Sessions](https://docs.grok.com/build/features/sessions#forking)
 
-### Rewind and compact
+### Rewind
 
 ```bash
 /rewind
-/compact [context]
-/context
 ```
-<!-- {: data-highlight="/rewind; /compact"} -->
+<!-- {: data-highlight="/rewind"} -->
 
 Rewind truncates the conversation but leaves files on disk; revert those with Git.
 
 See: [Sessions](https://docs.grok.com/build/features/sessions#rewinding)
 
-### Housekeeping
-
-| Command | What it does |
-| --- | --- |
-| `/sessions` | Switch, rename, or close active sessions |
-| `/rename <title>` | Rename the current session |
-| `grok sessions list` | List recent sessions for this directory |
-| `grok sessions search <query>` | Search titles and prompts |
-| `grok sessions delete <id>` | Delete a session permanently |
-| `grok export <id> [file]` | Export a transcript as Markdown |
-
-See: [Sessions](https://docs.grok.com/build/features/sessions#housekeeping)
-
-## Modes and commands
+## Slash commands
 
 ### Session commands
 
@@ -303,6 +284,8 @@ See: [Sessions](https://docs.grok.com/build/features/sessions#housekeeping)
 | --- | --- |
 | `/new` | Start a new session (alias `/clear`) |
 | `/resume` | Pick a recent session |
+| `/sessions` | Switch, rename, or close sessions |
+| `/rename <title>` | Rename the current session |
 | `/fork` | Branch the current session |
 | `/model <name>` | Switch models (alias `/m`) |
 | `/effort` | Set reasoning effort |
@@ -414,12 +397,11 @@ See: [Remote Control](https://docs.grok.com/build/features/remote-control)
 
 ### Config files
 
-```bash
-~/.grok/config.toml      # user settings, all sections
-.grok/config.toml        # project MCP, plugins, permissions
-~/.grok/sandbox.toml     # custom sandbox profiles
-```
-<!-- {: data-highlight="~/.grok/config.toml; .grok/config.toml"} -->
+| File | Scope |
+| --- | --- |
+| `~/.grok/config.toml` | User settings, all sections |
+| `.grok/config.toml` | Project MCP, plugins, permissions |
+| `~/.grok/sandbox.toml` | Custom sandbox profiles |
 
 Project config contributes only MCP servers, plugins, and permissions.
 

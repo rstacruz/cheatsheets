@@ -29,6 +29,7 @@ logo: { src: /assets/logos/codex-v2.svg, mono: true }
   hyphenated: `nextjs.svg`, `csharp.svg`, `s3.svg`.
 - Keep the `viewBox`, remove scripts and external references, and strip any
   wordmark framing.
+- Prefer a `viewBox` with no fixed `width` or `height`. If dimensions are needed, use absolute units; relative units like `1em` shrink inside the card's image slot.
 - Add `mono: true` when the artwork is fixed dark; it is inverted in dark mode.
 - Reuse one file across a family: `git.svg` for `git`, `git-stash`,
   `git-rebase`, and the other `git-*` sheets.

@@ -79,7 +79,7 @@ theorem one_eq_one : 1 = 1 := by
 ```
 <!-- {: data-highlight="theorem"} -->
 
-`theorem` takes a name and a claim. `by` starts a tactic proof, and `rfl` proves any goal shaped like `a = a`. With the cursor inside the proof, the Infoview shows `⊢ 1 = 1`.
+`theorem` names a claim; `by` starts the proof. `rfl` closes goals shaped like `a = a`, and the Infoview shows `⊢ 1 = 1`. Use `example` for a throwaway claim.
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 
@@ -178,7 +178,7 @@ def isZero : Nat → Bool
 ```
 <!-- {: data-highlight="| 0 => true; | _ + 1 => false"} -->
 
-Each `|` line is an equation. Lean tries the equations from top to bottom, so put the specific case first.
+Each `|` line is an equation. Lean tries them from top to bottom; `_ + 1` matches any `Nat` above zero, so `0` must come first.
 
 See: [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/)
 
@@ -321,6 +321,6 @@ lake update
 ```
 <!-- {: data-highlight="lake update"} -->
 
-After you copy Mathlib's `lean-toolchain` into your project, `lake update` fetches the matching Lean, Mathlib, and cache.
+After you change `lean-toolchain`, `lake update` re-resolves Lean and Mathlib to the matching versions.
 
 See: [Lean projects](https://leanprover-community.github.io/install/project.html)

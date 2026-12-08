@@ -66,4 +66,4 @@ lake update
 ```
 <!-- {: data-highlight="lake update"} -->
 
-**Refreshes dependencies.** After you copy Mathlib's `lean-toolchain` into the project, `lake update` fetches the matching Lean and Mathlib. See [Lean projects](https://leanprover-community.github.io/install/project.html).
+**Refreshes dependencies.** After you change `lean-toolchain`, `lake update` re-resolves Lean and Mathlib to the matching versions. See [Lean projects](https://leanprover-community.github.io/install/project.html).

@@ -40,7 +40,7 @@ example : 1 = 1 := by
 ```
 <!-- {: data-highlight="decide"} -->
 
-**Computes the answer.** `decide` evaluates a decidable proposition and closes it when true. See [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/).
+**Computes the answer.** `decide` evaluates a computable goal and closes it when the answer is true. See [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/).
 
 ### Simplify the goal
 <!-- {: .-snippet} -->

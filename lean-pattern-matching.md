@@ -30,7 +30,7 @@ def isZero : Nat → Bool
 ```
 <!-- {: data-highlight="| 0 => true; | _ + 1 => false"} -->
 
-**Tries equations in order.** Put the specific case before the successor pattern so `0` matches first. See [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/).
+**Tries equations in order.** `_ + 1` matches any `Nat` above zero, so put `0` first. See [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/).
 
 ### Match a list
 <!-- {: .-snippet} -->

@@ -10,7 +10,7 @@ export const featured: SheetList = [
   { slug: 'docker', date: '2026-12-06' },
   { slug: 'typescript', date: '2026-12-06' },
   { slug: 'claude-code', date: '2026-12-06' },
-  { slug: 'curl', date: '2026-12-06' },
+  { slug: 'grok-build', date: '2026-12-08' },
   { slug: 'xpath', date: '2026-12-06' },
   { slug: 'http-status', date: '2026-12-06' }
 ]

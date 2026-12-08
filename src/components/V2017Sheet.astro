@@ -3,6 +3,7 @@ import cx from 'clsx'
 import snarkdown from 'snarkdown'
 import { render } from '../lib/markdown/render'
 import { getPages, type SheetPage } from '../lib/page'
+import { getParentPage } from '../lib/page/queries'
 import BaseLayout from './BaseLayout.astro'
 import TopNav from './TopNav.astro'
 import CommentsArea from './V2017Sheet/CommentsArea.astro'
@@ -37,7 +38,8 @@ const mkdn = await render(page.markdown, {
   linksTitle: snippetLayout ? 'Related links' : undefined
 })
 const seoProps = getSEOPropsForPage(page)
-const jsonLdSchemas = getJSONLDsForPage(page)
+const parentPage = getParentPage(pages, page)
+const jsonLdSchemas = getJSONLDsForPage(page, { parentPage })
 const tags = page.frontmatter.tags ?? []
 const deprecated = isDeprecated(page)
 const deprecatedBy = page.frontmatter.deprecated_by
@@ -92,6 +94,9 @@ const headingStyles = {
     'text-center md:text-left'
   ),
   title: cx('MainHeading__title'),
+  breadcrumb: 'mb-4 text-sm text-muted-foreground text-center md:text-left',
+  breadcrumbList:
+    'm-0 flex flex-wrap list-none items-center justify-center gap-2 p-0 md:justify-start',
   suffix: 'font-mono font-normal text-muted-foreground-subtle',
   pubbox: cx('MainHeading__pubbox')
 }
@@ -107,6 +112,21 @@ const headingStyles = {
   <div class={styles.body}>
     <header class={headingStyles.root} role="banner">
       <div class={headingStyles.titleBlock}>
+        {parentPage ? (
+          <nav class={headingStyles.breadcrumb} aria-label="Breadcrumb">
+            <ol class={headingStyles.breadcrumbList}>
+              <li>
+                <a href="/">Home</a>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <a href={`/${parentPage.slug}`}>
+                  {parentPage.frontmatter.title ?? parentPage.slug}
+                </a>
+              </li>
+            </ol>
+          </nav>
+        ) : null}
         {logo && (
           <div class={headingStyles.logo}>
             <Logo logo={logo} size={48} alt={title} />

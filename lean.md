@@ -86,7 +86,7 @@ See: [Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribut
 
 ### Define with def
 
-![Syntax breakdown of a definition, numbering the name, input, result type, and body](/assets/illustrations/lean-def-anatomy.svg "Each number marks one part of the definition line.")
+![Syntax breakdown of a definition, numbering the name, input, result type, and body](/assets/illustrations/lean-def-anatomy.svg)
 <!-- {: .-figure } -->
 
 #### A function
@@ -257,7 +257,7 @@ See: [Inductive Types](https://lean-lang.org/theorem_proving_in_lean4/Inductive-
 
 ### Proofs are values
 
-![Syntax breakdown of the proof line, numbering p as a proposition, hp as a proof, and hp as the returned proof](/assets/illustrations/lean-proofs-are-values.svg "Each number marks one part of the proof line.")
+![Syntax breakdown of the proof line, numbering p as a proposition, hp as a proof, and hp as the returned proof](/assets/illustrations/lean-proofs-are-values.svg)
 <!-- {: .-figure } -->
 
 #### A proof is a value

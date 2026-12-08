@@ -14,33 +14,18 @@ links:
 
 ## What it is
 
-A visual narrative sheet reads like a short deck: each card teaches one idea, and a figure does the explaining that prose would otherwise need a paragraph for. The cards still form a reference — headings are scan targets, and code is copyable — but the first read is a guided sequence, not an alphabetical dump.
+A visual narrative sheet reads like a short deck: each card teaches one idea, a figure carries the explanation, and a sentence closes it. It is still a cheatsheet — headings scan, code copies — but the first read is a sequence.
 
-The rhythm is consistent:
+### The rhythm
 
 1. A figure opens the idea.
-2. One short code block gives the action.
+2. One code block gives the action.
 3. One sentence closes the loop.
-
-Use it when the reader is learning a mental model, not only looking up a flag.
 
 ### Still a cheatsheet
 
-- Keep commands and outputs exact; this is not a tutorial with filler.
-- Keep every card independently useful to a reader who jumps straight to it.
-- Keep the reference layer: headings, `See:` links, and a commands table where it helps.
-- Do not hide the answer in the story. The first code block on a card must be the thing to copy.
-
-### The reader's question
-
-Each card should answer one question the reader actually has:
-
-- What is this thing?
-- What does this line mean?
-- What happens when I run this?
-- What changes in the state?
-
-If a card answers two questions, split it. If it answers none, cut it.
+- Keep commands, outputs, and `See:` links exact.
+- The first code block on a card is the thing to copy; never hide it behind story.
 
 ## When to use it
 
@@ -70,21 +55,17 @@ Install, then the shortest command that does something visible. A reader should 
 
 Put a concept card before the commands that depend on it. In the Lean sheet, `def`, `theorem`, and “proofs are values” come before `#check` and `#eval`, because those commands are opaque until the reader knows what a definition and a proof are.
 
-Do not push all concepts into a front-loaded theory block. Define a term on the card that first needs it, then move on.
+Define a term on the card that first needs it; do not front-load a theory block.
 
-### Group cards into acts
+### Check the rendered order
 
-Use H2s as chapters: getting started, essentials, inspect, definitions, proofs, patterns, reference. Keep each act to the usual 2–7 cards.
+Cards should read in the order a person acts: install, do the smallest thing, name the parts, change the state, repeat, look up the rest.
 
-Within an act:
+Two-column masonry can move a card up or down. Reorder the source until the rendered page agrees with that sequence; the Markdown order alone is not enough.
 
-- The first card is the common case.
-- Later cards add variants, not repeats.
-- The last card can be a reference or a summary, but only if it is still useful.
+### Keep acts short
 
-### Close each card
-
-End with a sentence, a `See:` link, or both. Do not end with a second unexplained example. The reader should know what the card taught and where to go next.
+Use H2s as chapters and keep the usual 2–7 cards. The first card is the common case; later cards add variants, not repeats.
 
 ## Figures
 
@@ -96,94 +77,119 @@ Use numbered callouts when a line has parts a newcomer cannot name.
 
 - Put each number directly over the segment it names.
 - Put the legend below, in reading order; one row per number.
-- Use mono for the syntax and sans for the explanation.
-- Do not draw crossing leader lines; either place the label under its segment or stack the legend.
+- Do not draw crossing leader lines; place the label under its segment or stack the legend.
 - Keep one line per figure. If the syntax needs two lines, make two figures.
-
-The Lean `def` and “proofs are values” cards are the worked examples.
 
 ### State changes
 
-Show a before and an after, not a paragraph about rewrites.
+Show before and after, not a paragraph about rewrites.
 
 - Draw one panel per state, labelled `BEFORE` and `AFTER`.
-- Put the tactic or action between the panels, on the arrow.
-- Show only the lines that change; leave unchanged context visible but quiet.
+- Put the tactic between the panels, on the arrow.
+- Show only the lines that change; leave unchanged context quiet.
 - Tint the token that moves or is replaced.
-- When a tactic closes the goal, say `No goals` instead of drawing an empty panel.
+- When a tactic closes the goal, say `No goals`.
 - When a tactic splits a goal, number the resulting goals.
-
-The Lean `rw`, `simp`, `intro`, and `constructor` figures follow this pattern.
 
 ### UI and flow
 
-- Model the real surface: the editor, Infoview, terminal, or output panel. Do not draw a generic box labelled “editor”.
-- Use a flow only when the relationship is genuinely topological: what runs where, what depends on what, what must happen first.
+- Model the real surface: editor, Infoview, terminal, output panel. Not a generic box labelled “editor”.
+- Use a flow only when the relationship is genuinely topological: what runs where, what depends on what.
 - Do not draw a line of nouns or a config schema in boxes; see [Figures](figures.md).
 
 ### Figure limits
 
 - Aim for one figure per key concept, not one per card.
-- A sheet usually needs 3–7 figures. More than that and the page becomes a slide deck with no reference value.
-- Skip a figure when a table, list, or code block is shorter.
+- A sheet usually needs 3–7 figures. Past that, it becomes a slide deck with no reference value.
+- Skip the figure when a table, list, or code block is shorter.
 - Check every figure at card width and in both themes.
 
-## Prose and code
-
-### Prose budget
-
-Visual narrative cards should be lighter than ordinary cards.
+## Prose budget
 
 - Aim for 20–30 words after the last block; the hard cap is 40.
-- One paragraph per card. If you need a second, you probably need a second card.
+- One paragraph per card. If you need a second, split the card.
 - Do not restate the figure. Name the takeaway, then stop.
-- Define jargon once, on first use, in plain language. The figure carries the rest.
+- Define jargon once, on first use, in plain language.
 - Cut “as you can see”, “simply”, “just”, and history.
 
-### Code blocks
+Code follows [Rules](rules.md): one verified example per block, setup and use split with H4s, and the teaching token highlighted. Use `text` when the language has no Prism grammar; the figure carries the vocabulary.
 
-- One example per block; verify it against the runtime.
-- Split setup and use with H4 labels, especially when the second block depends on the first.
-- Keep output comments on their own line and paste real output.
-- Highlight the one token the card teaches.
-- Use `text` when the language has no Prism grammar; the figure carries the vocabulary.
-- Keep the shortest working version first; variants come after.
+## Good and bad
 
-### Reading order
+### A card
 
-Cards should read in the order a person acts:
+#### Good
 
-1. Install or open.
-2. Do the smallest thing.
-3. Name the parts.
-4. Change the state.
-5. Repeat the pattern.
-6. Look up the rest.
+````md
+### Rewrite a goal
 
-If the visual order on the page disagrees with that sequence, reorder the source until it does. Two-column masonry can move a card up or down; check the rendered page, not only the Markdown.
+[figure: before/after goal panels]
+
+```lean
+example (a b : Nat) (h : a = b) :
+    a + 1 = b + 1 := by
+  rw [h]
+```
+
+`rw [h]` replaces `a` with `b` in the goal.
+````
+
+#### Bad
+
+````md
+### Rewrite a goal
+
+The rewrite tactic is one of the most important tactics in Lean.
+It takes an equality hypothesis and replaces one side with the other.
+[another paragraph explaining the same idea]
+
+```lean
+example (a b : Nat) (h : a = b) :
+    a + 1 = b + 1 := by
+  rw [h]
+```
+
+[paragraph repeating what the code does]
+````
+
+The bad card has no figure, two competing explanations, and spends its words on what the code already shows.
+
+### A figure
+
+#### Good
+
+- Two panels, `BEFORE` and `AFTER`.
+- Only the changed goal line is prominent; `a` is tinted before, `b` after.
+- `rw [h]` sits on the arrow.
+
+#### Bad
+
+- One box labelled “Rewrite” between boxes “Hypothesis” and “Goal”.
+- Arrows that cross, or labels that need a legend.
+- No before/after state, so the reader still has to imagine the change.
+
+### A sentence
+
+#### Good
+
+> `rw [h]` replaces `a` with `b` in the goal.
+
+#### Bad
+
+> The rewrite tactic is a fundamental part of Lean’s tactic language that allows you to replace equal terms in the goal, which is essential for many proofs, and it can use several hypotheses.
+
+The good sentence names the takeaway the figure just showed. The bad sentence repeats the figure, the code, and the title.
 
 ## Checklist
 
-### Before publishing
-
-- [ ] Every card answers one question.
 - [ ] The first card in each act is the common case.
-- [ ] Every new term is defined before it is used.
+- [ ] Every term is defined before it is used.
 - [ ] Each figure carries an idea a table or paragraph could not.
-- [ ] Every code block is copyable, complete, and verified.
 - [ ] Prose after the last block is under 40 words; most cards are under 30.
-- [ ] The sheet still works as a reference: headings scan, `See:` links resolve.
 - [ ] The rendered page reads in source order; no card is stranded by column flow.
-
-### Figure check
-
-- [ ] The figure sits directly under its H3, before the first code block.
-- [ ] `alt` is the takeaway; `title` is the caption.
-- [ ] Labels are legible at card width.
-- [ ] The figure reads in light and dark themes.
-- [ ] Arrows touch their targets and do not cross labels.
-- [ ] The figure uses semantic tokens, not fixed colours.
-- [ ] Cover the labels: does the shape still carry the idea?
+- [ ] Every code block is copyable, complete, and verified.
+- [ ] Figures are legible at card width and in both themes.
+- [ ] The sheet still scans as a reference: headings and `See:` links.
 
 ## Worked example
 
@@ -193,12 +199,12 @@ The [Lean](/lean) sheet is the reference implementation:
 
 - `def` and “proofs are values” use numbered syntax anatomy.
 - `theorem` uses the real Infoview surface.
-- `rw`, `simp`, `intro`, and `constructor` use before/after goal panels.
-- `#check`, `#eval`, and `#print` split each command into its own labelled block.
+- `rw`, `simp`, `intro`, `constructor`, `cases`, and `induction` use before/after goal panels.
+- `calc` shows the chain, not a paragraph about transitivity.
 - Mathlib uses a two-column setup sequence.
 
 ### Companion snippets
 
-Snippets stay task pages. A visual narrative sheet can link to them, but the narrative belongs on the sheet; do not turn every snippet into a slide.
+Snippets stay task pages. The narrative belongs on the sheet; do not turn every snippet into a slide.
 
 See: [Snippets](snippets.md)

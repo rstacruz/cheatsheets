@@ -5,15 +5,15 @@ subtitle: Continue or branch a chat
 logo: { src: /assets/logos/grok-build-v2.svg, mono: true }
 category: Agents
 layout: snippet
-parent: /grok-build-cli
+parent: /grok-build
 description: 'Run `grok -c` to continue the latest session in this directory; use `grok -r <id>` for a specific one and `grok --fork-session` to branch it.'
 last_verified_with: "Grok Build CLI 2.0.13."
 created_at: 2026-12-08
 updated: 2026-12-08
 last_verified_at: 2026-12-08
 links:
-  - title: Grok Build CLI cheatsheet
-    url: /grok-build-cli
+  - title: Grok Build cheatsheet
+    url: /grok-build
   - title: Sessions
     url: https://docs.grok.com/build/features/sessions
   - title: CLI reference

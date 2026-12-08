@@ -5,15 +5,15 @@ subtitle: Connect external tools
 logo: { src: /assets/logos/grok-build-v2.svg, mono: true }
 category: Agents
 layout: snippet
-parent: /grok-build-cli
+parent: /grok-build
 description: 'Add a stdio server with `grok mcp add <name> -- <command>`; use `--transport http` for remote ones and `--scope project` to ship config with the repo.'
 last_verified_with: "Grok Build CLI 2.0.13."
 created_at: 2026-12-08
 updated: 2026-12-08
 last_verified_at: 2026-12-08
 links:
-  - title: Grok Build CLI cheatsheet
-    url: /grok-build-cli
+  - title: Grok Build cheatsheet
+    url: /grok-build
   - title: MCP servers
     url: https://docs.grok.com/build/features/mcp-servers
   - title: CLI reference

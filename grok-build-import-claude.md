@@ -5,15 +5,15 @@ subtitle: Move settings and sessions
 logo: { src: /assets/logos/grok-build-v2.svg, mono: true }
 category: Agents
 layout: snippet
-parent: /grok-build-cli
+parent: /grok-build
 description: 'Run `/import-claude` in the TUI to bring over permissions, MCP servers, and hooks; use `/resume-claude` to continue an old Claude Code session.'
 last_verified_with: "Grok Build CLI 2.0.13."
 created_at: 2026-12-08
 updated: 2026-12-08
 last_verified_at: 2026-12-08
 links:
-  - title: Grok Build CLI cheatsheet
-    url: /grok-build-cli
+  - title: Grok Build cheatsheet
+    url: /grok-build
   - title: Modes and commands
     url: https://docs.grok.com/build/modes-and-commands
   - title: Announcement

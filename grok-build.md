@@ -1,5 +1,5 @@
 ---
-title: Grok Build CLI
+title: Grok Build
 subtitle: Terminal coding agent
 logo: { src: /assets/logos/grok-build-v2.svg, mono: true }
 category: Agents

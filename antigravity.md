@@ -367,6 +367,6 @@ Edit `~/.gemini/antigravity-cli/settings.json` or run `/config`. See: [CLI comma
 
 - [Gemini CLI cheatsheet](./gemini-cli)
 - [Claude Code cheatsheet](./claude-code)
-- [Grok Build CLI cheatsheet](./grok-build-cli)
+- [Grok Build cheatsheet](./grok-build)
 - [VS Code cheatsheet](./vscode)
 - [Antigravity overview](https://antigravity.google/docs/overview/)

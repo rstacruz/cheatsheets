@@ -5,15 +5,15 @@ subtitle: Isolate parallel sessions
 logo: { src: /assets/logos/grok-build-v2.svg, mono: true }
 category: Agents
 layout: snippet
-parent: /grok-build-cli
+parent: /grok-build
 description: 'Run `grok -w` for an isolated session; name it with `grok --worktree=name` and clean up with `grok worktree list` and `rm`.'
 last_verified_with: "Grok Build CLI 2.0.13."
 created_at: 2026-12-08
 updated: 2026-12-08
 last_verified_at: 2026-12-08
 links:
-  - title: Grok Build CLI cheatsheet
-    url: /grok-build-cli
+  - title: Grok Build cheatsheet
+    url: /grok-build
   - title: Worktrees
     url: https://docs.grok.com/build/features/worktrees
   - title: CLI reference

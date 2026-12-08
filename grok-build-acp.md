@@ -5,15 +5,15 @@ subtitle: Serve editors over stdio
 logo: { src: /assets/logos/grok-build-v2.svg, mono: true }
 category: Agents
 layout: snippet
-parent: /grok-build-cli
+parent: /grok-build
 description: 'Run `grok agent stdio` to speak JSON-RPC over stdin/stdout; authenticate first with `grok login` or the `XAI_API_KEY` environment variable.'
 last_verified_with: "Grok Build CLI 2.0.13."
 created_at: 2026-12-08
 updated: 2026-12-08
 last_verified_at: 2026-12-08
 links:
-  - title: Grok Build CLI cheatsheet
-    url: /grok-build-cli
+  - title: Grok Build cheatsheet
+    url: /grok-build
   - title: Headless & scripting
     url: https://docs.grok.com/build/cli/headless-scripting
   - title: CLI reference

@@ -36,8 +36,8 @@
   <text class="code ink" x="40" y="100"><tspan class="accent">theorem</tspan> one_eq_one : 1 = 1 := <tspan class="accent">by</tspan></text>
 
   <rect class="current-line" x="9" y="111" width="241" height="18" />
-  <text class="code ink" x="40" y="122"><tspan class="accent">  rfl</tspan></text>
-  <rect class="accent" x="67" y="113" width="1.6" height="12" rx="0.8" />
+  <text class="code ink" x="51" y="122"><tspan class="accent">rfl</tspan></text>
+  <rect class="accent" x="51" y="113" width="1.6" height="12" rx="0.8" />
 
   <!-- Divider -->
   <line class="rule" x1="250" y1="38" x2="250" y2="190" />

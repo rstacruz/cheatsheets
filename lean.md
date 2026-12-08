@@ -57,6 +57,7 @@ See: [Install Lean](https://lean-lang.org/install/)
 ```bash
 lake new my-proof
 # creates lakefile.toml, lean-toolchain, Main.lean
+
 cd my-proof
 lake build
 ```
@@ -76,7 +77,7 @@ See: [Installing Lean](https://lean-lang.org/install/manual)
 theorem one_eq_one : 1 = 1 := by
   rfl
 ```
-<!-- {: data-highlight="rfl"} -->
+<!-- {: data-highlight="theorem"} -->
 
 `theorem` takes a name and a claim. `by` starts a tactic proof, and `rfl` proves any goal shaped like `a = a`. With the cursor inside the proof, the Infoview shows `⊢ 1 = 1`.
 

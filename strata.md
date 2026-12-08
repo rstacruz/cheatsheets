@@ -279,4 +279,4 @@ See: [Terminal commands](https://github.com/Niko1221/Strata/blob/main/docs/TERMI
 
 - [OpenAI Codex cheatsheet](./codex)
 - [Magnitude](https://github.com/magnitudedev/magnitude) — local inference engine
-- [Unsloth](https://github.com/unslothai/unsloth) — model quantizations
+- [Unsloth cheatsheet](./unsloth)

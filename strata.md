@@ -2,7 +2,7 @@
 title: Strata
 subtitle: Local AI model runner
 category: Apps
-logo: { set: icon-park-outline, name: chip }
+logo: { src: /assets/logos/strata.svg }
 created_at: 2026-12-09
 updated: 2026-12-09
 last_verified_at: 2026-12-09
@@ -40,35 +40,7 @@ links:
     url: https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md
 ---
 
-## Getting started
-
-### Install the desktop app
-
-- [Download the installer](https://github.com/Niko1221/Strata/releases/latest) for Windows, Linux, or macOS.
-- Windows and Linux fetch the engine on first start; the Mac build ships its Metal engine.
-
-See: [Install guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md#the-app)
-
-### Install the terminal
-
-#### Linux / macOS
-
-```bash
-url=https://github.com/Niko1221/Strata/releases/latest/download
-curl -fsSL --connect-timeout 15 --max-time 120 \
-  "$url/install.sh" -o install.sh && sh install.sh
-```
-
-#### Windows PowerShell
-
-```powershell
-$url = 'https://github.com/Niko1221/Strata/releases/latest/download'
-irm -TimeoutSec 120 "$url/install.ps1" | iex
-```
-
-Open a new terminal on Windows; elsewhere `~/.local/bin/strata` may need to be on PATH.
-
-See: [Terminal install](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md#the-terminal)
+## Serve a model
 
 ### Launch a model
 
@@ -79,7 +51,7 @@ strata launch
 
 The screens pick a model, context, and who can reach the server, then start serving and open the monitor.
 
-See: [Terminal launch](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_LAUNCH.md)
+See: [Terminal launch](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_LAUNCH.md), [Install guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md#the-terminal)
 
 ### Launch without screens
 

@@ -8,6 +8,7 @@ layout: snippet
 parent: /strata
 description: 'Run `strata update --check` to preview engine changes, then `strata update` to install them; scripts add `--stop-model --start-again`.'
 last_verified_with: "Strata 0.2.29."
+last_verified_at: 2026-12-09
 created_at: 2026-12-09
 updated: 2026-12-09
 links:
@@ -40,7 +41,7 @@ strata update
 ```
 <!-- {: data-highlight="strata update"} -->
 
-**Switches after a test start.** With a model loaded, Strata asks before stopping it and offers to start it again. See [Update guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md#updating).
+**Installs the new engine.** With a model loaded, Strata asks before stopping it and offers to start it again. See [Update guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md#updating).
 
 ### Script an update
 <!-- {: .-snippet} -->
@@ -61,4 +62,4 @@ strata components rollback
 ```
 <!-- {: data-highlight="strata components rollback"} -->
 
-**Returns to the previous engine.** The old engine stays in use when an update fails its test start. See [Update guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md#updating).
+**Returns to the previous engine.** It switches back to the version the last update kept. See [Update guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md#updating).

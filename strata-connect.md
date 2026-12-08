@@ -35,11 +35,11 @@ strata connect claude-code --write
 <!-- {: .-snippet} -->
 
 ```bash
-strata connect codex --write
+strata connect codex --write --show-key
 ```
 <!-- {: data-highlight="codex"} -->
 
-**Writes the Codex config.** It fills in `~/.codex/config.toml` with the server address and model; export the `STRATA_API_KEY` the command prints, because the file only names the variable. See [Connection guide](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_LAUNCH.md#connect-your-apps-strata-connect).
+**Writes the Codex config.** It fills in `~/.codex/config.toml` with the server address and model; export the real `STRATA_API_KEY` the command prints, because the file only names the variable. See [Connection guide](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_LAUNCH.md#connect-your-apps-strata-connect).
 
 ### Check a connection
 <!-- {: .-snippet} -->

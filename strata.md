@@ -175,15 +175,15 @@ See: [Connection guide](https://github.com/Niko1221/Strata/blob/main/docs/TERMIN
 ### Connect Codex CLI
 
 ```bash
-strata connect codex --write
+strata connect codex --write --show-key
 ```
 <!-- {: data-highlight="codex"} -->
 
-The command writes `~/.codex/config.toml` for the running server; export the printed `STRATA_API_KEY`, which the file only names. Codex may print a harmless model metadata warning.
+The command writes `~/.codex/config.toml` for the running server; export the real `STRATA_API_KEY` it prints, because the file only names the variable. Codex may print a harmless model metadata warning.
 
 See: [Connection guide](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_LAUNCH.md#connect-your-apps-strata-connect)
 
-### Inspect check results
+### Check a connection
 
 ```bash
 strata connect codex --check --output json
@@ -297,16 +297,16 @@ The engine is downloaded on first launch; Intel Arc model preparation has extra 
 
 See: [Hardware guides](https://github.com/Niko1221/Strata/tree/main/docs#hardware)
 
-### Find a model's files
+### Check installed components
 
 ```bash
-strata models explain IQ3_S
+strata doctor --components --output json
 ```
-<!-- {: data-highlight="strata models explain"} -->
+<!-- {: data-highlight="--components"} -->
 
-Shows where `strata launch` looks for the model's files and what is missing.
+Reports required engine, tokenizer, and model files without starting an engine.
 
-See: [Local models](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_LAUNCH.md#models-you-already-have)
+See: [Terminal commands](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL.md)
 
 ## Also see
 

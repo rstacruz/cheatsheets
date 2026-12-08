@@ -186,9 +186,18 @@ See: [CLI reference](https://docs.magnitude.dev/reference)
 ### Search Hugging Face
 
 ```sh
-magnitude models search "QUERY" --limit 10
+magnitude models search gemma --limit 3 --json \
+  | jq -r '.results[] | "\(.displayName) — \(.recommended.label)"'
 ```
 <!-- {: data-highlight="models search"} -->
+
+#### Output
+
+```text
+gemma 4 26B A4B it — UD-IQ2_M
+gemma 4 E2B it Artemis — Q3_K_L
+gemma 4 12b it — Q4_K_S
+```
 
 Results are limited to families Magnitude runs, with the recommended quant for this machine.
 
@@ -197,11 +206,26 @@ See: [CLI reference](https://docs.magnitude.dev/reference)
 ### Model families
 
 ```sh
-magnitude models families
+magnitude models families --json \
+  | jq -r '.families[] | "\(.name): \(.architectures | join(", "))"'
 ```
 <!-- {: data-highlight="magnitude models families"} -->
 
-Lists the families Magnitude runs; quants and fine-tunes of them run too.
+#### Output
+
+```text
+Qwen 3.5–4: qwen35, qwen35moe, qwen4exp
+Gemma 4: gemma4
+LFM 2.5 and 3: lfm2, lfm2moe, lfm3
+Nemotron 3 and 3.5: nemotron_h_moe
+Muse Glimmer: muse-glimmer
+Inkling 2: inkling2, inkling2_loop
+DeepSeek V4.1: deepseek41
+GLM-5.3 Flash: glm5-next
+Amazon Ergo: ergo
+```
+
+Plain `magnitude models families` prints the full table; quants and fine-tunes run too.
 
 See: [Models](https://docs.magnitude.dev/models)
 

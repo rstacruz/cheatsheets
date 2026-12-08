@@ -27,7 +27,7 @@ links:
 opencli web read --url https://example.com \
   --stdout true
 ```
-<!-- {: data-highlight="opencli web read"} -->
+<!-- {: data-highlight="--stdout true"} -->
 
 **Prints Markdown.** `--stdout true` streams the page instead of saving a file. See [web read](https://opencli.info/docs/adapters/browser/web.html).
 
@@ -48,7 +48,7 @@ opencli web read --url https://example.com \
 ```bash
 opencli web read --url https://example.com \
   --wait-for '.article-body' \
-  --wait-until networkidle -f md
+  --wait-until networkidle
 ```
 <!-- {: data-highlight="--wait-for"} -->
 

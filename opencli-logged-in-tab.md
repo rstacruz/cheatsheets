@@ -28,9 +28,9 @@ opencli browser bind --session work
 ```
 <!-- {: data-highlight="browser bind"} -->
 
-**Binds the current tab.** Use the same session name in later commands; bound tabs are not idle-closed. See [Browser Bridge setup](https://opencli.info/docs/guide/browser-bridge.html).
+**Binds the current tab.** Use the same session name later; bound tabs stay attached until you `unbind` them. See [Browser Bridge setup](https://opencli.info/docs/guide/browser-bridge.html).
 
-### Read and interact
+### Target and inspect a tab
 <!-- {: .-snippet} -->
 
 ```bash
@@ -42,7 +42,7 @@ opencli browser screenshot shot.png \
 ```
 <!-- {: data-highlight="--tab"} -->
 
-**Targets one tab.** `--tab` uses a target ID from `tab list`; omit it to use the session default. See [Tab targeting](https://opencli.info/docs/guide/browser-bridge.html#tab-targeting).
+**Targets one tab.** `--tab` uses an ID from `tab list`; `eval` reads the page, and `screenshot` saves an image. See [Tab targeting](https://opencli.info/docs/guide/browser-bridge.html#tab-targeting).
 
 ### Detach the tab
 <!-- {: .-snippet} -->
@@ -52,4 +52,4 @@ opencli browser unbind --session work
 ```
 <!-- {: data-highlight="browser unbind"} -->
 
-**Detaches without closing.** `unbind` keeps the user tab; `browser close --session work` releases an owned session instead. See [Session lifecycle](https://opencli.info/docs/guide/browser-bridge.html#session-lifecycle).
+**Detaches without closing.** `unbind` keeps the tab open; `browser close --session work` releases an owned session instead. See [Session lifecycle](https://opencli.info/docs/guide/browser-bridge.html#session-lifecycle).

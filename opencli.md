@@ -60,7 +60,7 @@ opencli doctor
 ```
 <!-- {: data-highlight="opencli doctor"} -->
 
-The local daemon starts on the first browser command. See [Browser Bridge setup](https://opencli.info/docs/guide/browser-bridge.html).
+`doctor` checks the extension, daemon, and Chrome connection; the daemon starts on the first browser command. See [Browser Bridge setup](https://opencli.info/docs/guide/browser-bridge.html).
 
 ## Everyday commands
 <!-- {: .-three-column} -->
@@ -106,6 +106,7 @@ opencli hackernews top --help -f json
 Structured help gives argument types, defaults, and columns. See [AI workflow](https://opencli.info/docs/developer/ai-workflow.html).
 
 ## Browser sessions
+<!-- {: .-three-column} -->
 
 ### Open a session
 
@@ -113,13 +114,14 @@ Structured help gives argument types, defaults, and columns. See [AI workflow](h
 <!-- {: .-figure } -->
 
 ```bash
-opencli browser open https://example.com --session work
+opencli browser open https://example.com \
+  --session work
 opencli browser state --session work
 opencli browser extract --session work
 opencli browser close --session work
 ```
 
-Owned sessions expire after 10 minutes idle; `close` releases the tab lease. See [Browser Bridge setup](https://opencli.info/docs/guide/browser-bridge.html).
+`open` starts an owned tab; `state` lists interactive elements and `extract` returns Markdown. Owned tabs expire after 10 minutes idle; `close` releases the lease. See [Browser Bridge setup](https://opencli.info/docs/guide/browser-bridge.html).
 
 ### Bind an existing tab
 
@@ -130,14 +132,16 @@ opencli browser unbind --session work
 ```
 <!-- {: data-highlight="browser bind"} -->
 
-Bound tabs stay attached until `unbind`, tab or window close, or daemon restart. See [Session lifecycle](https://opencli.info/docs/guide/browser-bridge.html#session-lifecycle).
+Bound tabs are existing Chrome tabs; they stay attached until `unbind`, tab or window close, or daemon restart. See [Session lifecycle](https://opencli.info/docs/guide/browser-bridge.html#session-lifecycle).
 
 ### Target a tab
 
 ```bash
 opencli browser tab list --session work
-opencli browser tab new https://example.com --session work
-opencli browser tab select <targetId> --session work
+opencli browser tab new \
+  https://example.com --session work
+opencli browser tab select <targetId> \
+  --session work
 opencli browser eval --tab <targetId> \
   'document.title' --session work
 ```
@@ -152,16 +156,18 @@ opencli browser click --role button \
   --name "Log in" --session work
 opencli browser fill "#email" \
   "me@example.com" --session work
-opencli browser screenshot shot.png --session work
+opencli browser screenshot shot.png \
+  --session work
 ```
 <!-- {: data-highlight="browser click; browser fill"} -->
 
-Native input needs a visible tab; hidden pages return `COMMAND_EXEC`. See [Native input](https://opencli.info/docs/guide/browser-bridge.html#native-input-and-hidden-pages).
+Native input needs a visible tab; hidden pages fail with an error. See [Native input](https://opencli.info/docs/guide/browser-bridge.html#native-input-and-hidden-pages).
 
 ### Read a page
 
 ```bash
-opencli web read --url https://example.com \
+opencli web read \
+  --url https://example.com \
   --stdout true
 ```
 <!-- {: data-highlight="opencli web read"} -->
@@ -171,7 +177,7 @@ opencli web read --url https://example.com \
 ## Adapters
 <!-- {: .-three-column} -->
 
-### Initialize an adapter
+### Scaffold a local adapter
 
 ```bash
 opencli adapter init hn/top
@@ -179,7 +185,7 @@ opencli adapter init hn/top
 ```
 <!-- {: data-highlight="opencli adapter init"} -->
 
-Edit the generated file, then check it. See [Extending OpenCLI](https://opencli.info/docs/guide/extending-opencli.html).
+Edit the generated file, then check `hn/top`; `hackernews` is the packaged adapter. See [Extending OpenCLI](https://opencli.info/docs/guide/extending-opencli.html).
 
 ### Check an adapter
 
@@ -198,9 +204,9 @@ opencli adapter test hackernews/top \
 ```
 <!-- {: data-highlight="opencli adapter test"} -->
 
-`test` runs the real command; `--write-fixture` seeds an expected result. Write commands have real effects. See [AI workflow](https://opencli.info/docs/developer/ai-workflow.html).
+`test` runs the real command; `--write-fixture` writes a fixture file for the next run. Write commands have real effects. See [AI workflow](https://opencli.info/docs/developer/ai-workflow.html).
 
-### Share with plugins
+### Create and install a plugin
 
 ```bash
 opencli plugin create my-cnn
@@ -208,7 +214,7 @@ cd my-cnn
 opencli plugin install file://$(pwd)
 opencli plugin update --all
 ```
-<!-- {: data-highlight="opencli plugin install"} -->
+<!-- {: data-highlight="opencli plugin create"} -->
 
 Plugins install into `~/.opencli/plugins/` and join the same command tree. See [Plugins](https://opencli.info/docs/guide/plugins.html).
 
@@ -228,17 +234,23 @@ Local files shadow packaged adapters until `reset` removes them. See [Extending 
 ### Environment variables
 <!-- {: .-full-width} -->
 
+#### Browser
+
 | Variable | Meaning |
 | --- | --- |
 | `OPENCLI_PROFILE` | Chrome profile alias for bridge commands |
 | `OPENCLI_WINDOW` | `foreground` or `background` |
-| `OPENCLI_SITE_SESSION` | `ephemeral` or `persistent` |
-| `OPENCLI_SITE_SLOTS` | `site:poolSize[:minMs[-maxMs]]` slot pools |
-| --- | --- |
-| `OPENCLI_BROWSER_CONNECT_TIMEOUT` | Seconds to wait for the bridge |
-| `OPENCLI_BROWSER_COMMAND_TIMEOUT` | Seconds per browser command |
 | `OPENCLI_CDP_ENDPOINT` | Remote Chrome CDP endpoint |
 | `OPENCLI_VERBOSE` | Verbose logging |
+
+#### Sessions
+
+| Variable | Meaning |
+| --- | --- |
+| `OPENCLI_SITE_SESSION` | `ephemeral` or `persistent` |
+| `OPENCLI_SITE_SLOTS` | `site:poolSize[:minMs[-maxMs]]` slot pools |
+| `OPENCLI_BROWSER_CONNECT_TIMEOUT` | Seconds to wait for the bridge |
+| `OPENCLI_BROWSER_COMMAND_TIMEOUT` | Seconds per browser command |
 
 Flags take precedence over environment variables. See [Configuration](https://github.com/jackwener/OpenCLI#configuration).
 
@@ -260,7 +272,7 @@ export OPENCLI_SITE_SLOTS='xiaohongshu:1:1500-3000'
 ```
 <!-- {: data-highlight="OPENCLI_SITE_SESSION; OPENCLI_SITE_SLOTS"} -->
 
-Keep pool size at 1 for pages that lazy-load in the active tab. See [TypeScript adapters](https://opencli.info/docs/developer/ts-adapter.html).
+The range spaces runs with a random delay; keep pool size at 1 for pages that lazy-load in the active tab. See [TypeScript adapters](https://opencli.info/docs/developer/ts-adapter.html).
 
 ## Also see
 

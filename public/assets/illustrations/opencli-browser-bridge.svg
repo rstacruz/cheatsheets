@@ -29,7 +29,7 @@
 
   <rect class="ill-node" x="140" y="70" width="92" height="60" rx="7" />
   <text class="ill-ink mono" x="148" y="92" font-size="8.5">localhost:19825</text>
-  <text class="ill-ink" x="148" y="110" font-size="9.5">micro-daemon</text>
+  <text class="ill-ink" x="148" y="110" font-size="9.5">local daemon</text>
   <text class="ill-mute" x="148" y="123" font-size="8">auto-start</text>
 
   <rect class="ill-bridge" x="276" y="78" width="124" height="44" rx="6" />

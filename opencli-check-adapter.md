@@ -49,7 +49,7 @@ opencli adapter check hackernews/top | jq .
 }
 ```
 
-**Checks without running.** No requests are made; `errors` and `warnings` count definition problems. See [AI workflow](https://opencli.info/docs/developer/ai-workflow.html).
+**Checks without running.** The output is prettified with `jq`; no requests are made and `errors` and `warnings` count definition problems. See [AI workflow](https://opencli.info/docs/developer/ai-workflow.html).
 
 ### Scaffold a local adapter
 <!-- {: .-snippet} -->
@@ -60,7 +60,7 @@ opencli adapter init hn/top
 ```
 <!-- {: data-highlight="opencli adapter init"} -->
 
-**Scaffolds a local file.** Edit the generated adapter, then check `hn/top`. See [Extending OpenCLI](https://opencli.info/docs/guide/extending-opencli.html).
+**Scaffolds a local file.** Edit the generated adapter, then check `hn/top` (a local alias for `hackernews`). See [Extending OpenCLI](https://opencli.info/docs/guide/extending-opencli.html).
 
 ### Run the adapter
 <!-- {: .-snippet} -->
@@ -71,4 +71,4 @@ opencli adapter test hackernews/top \
 ```
 <!-- {: data-highlight="opencli adapter test"} -->
 
-**Runs the real command.** `--write-fixture` seeds an expected result; write adapters have real effects. See [AI workflow](https://opencli.info/docs/developer/ai-workflow.html).
+**Runs the real command.** `--write-fixture` seeds an expected result; write commands have real effects. See [AI workflow](https://opencli.info/docs/developer/ai-workflow.html).

@@ -1,68 +1,16 @@
-<svg class="lean-def" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 210" role="img" aria-label="Syntax breakdown of a Lean definition: def twice names a function, n is an input of type Nat, the result type is Nat, and the body is n + n.">
+<svg class="lean-def" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 105" role="img" aria-label="Syntax breakdown of a definition, labelling the name, input type, result type, and body.">
   <style>
     .lean-def .panel { fill: var(--card); stroke: var(--border); }
-    .lean-def .rule { stroke: var(--border); }
     .lean-def .code { font-family: var(--font-mono); font-size: 13px; fill: var(--foreground); }
     .lean-def .kw { fill: var(--primary); }
-    .lean-def .label { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
-    .lean-def .snippet { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
-    .lean-def .num { fill: var(--primary); }
-    .lean-def .num-text { font-family: var(--font-body); font-size: 9px; font-weight: 600; fill: var(--background); }
-    .lean-def .note { font-family: var(--font-body); font-size: 9.5px; fill: var(--muted-foreground); }
+    .lean-def .label { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
   </style>
 
-  <!-- Code line -->
-  <rect class="panel" x="12" y="30" width="396" height="38" rx="6" />
-  <text class="code" x="32" y="55"><tspan class="kw">def</tspan> twice (n : <tspan class="kw">Nat</tspan>) : <tspan class="kw">Nat</tspan> := n + n</text>
+  <rect class="panel" x="12" y="16" width="396" height="48" rx="6" />
+  <text class="code" x="32" y="46"><tspan class="kw">def</tspan> twice (n : <tspan class="kw">Nat</tspan>) : <tspan class="kw">Nat</tspan> := n + n</text>
 
-  <!-- Callout numbers, centred over their segment -->
-  <g>
-    <circle class="num" cx="63" cy="21" r="8.5" />
-    <text class="num-text" x="63" y="24" text-anchor="middle">1</text>
-    <line class="rule" x1="63" y1="29.5" x2="63" y2="34" />
-  </g>
-  <g>
-    <circle class="num" cx="137" cy="21" r="8.5" />
-    <text class="num-text" x="137" y="24" text-anchor="middle">2</text>
-    <line class="rule" x1="137" y1="29.5" x2="137" y2="34" />
-  </g>
-  <g>
-    <circle class="num" cx="204" cy="21" r="8.5" />
-    <text class="num-text" x="204" y="24" text-anchor="middle">3</text>
-    <line class="rule" x1="204" y1="29.5" x2="204" y2="34" />
-  </g>
-  <g>
-    <circle class="num" cx="262" cy="21" r="8.5" />
-    <text class="num-text" x="262" y="24" text-anchor="middle">4</text>
-    <line class="rule" x1="262" y1="29.5" x2="262" y2="34" />
-  </g>
-
-  <!-- Legend -->
-  <g>
-    <circle class="num" cx="24" cy="90" r="8.5" />
-    <text class="num-text" x="24" y="93" text-anchor="middle">1</text>
-    <text x="40" y="94" class="snippet">def twice</text>
-    <text x="102" y="94" class="label">names the function.</text>
-  </g>
-  <g>
-    <circle class="num" cx="24" cy="118" r="8.5" />
-    <text class="num-text" x="24" y="121" text-anchor="middle">2</text>
-    <text x="40" y="122" class="snippet">(n : Nat)</text>
-    <text x="102" y="122" class="label">the input n has type Nat.</text>
-  </g>
-  <g>
-    <circle class="num" cx="24" cy="146" r="8.5" />
-    <text class="num-text" x="24" y="149" text-anchor="middle">3</text>
-    <text x="40" y="150" class="snippet">: Nat</text>
-    <text x="78" y="150" class="label">the result type is Nat.</text>
-  </g>
-  <g>
-    <circle class="num" cx="24" cy="174" r="8.5" />
-    <text class="num-text" x="24" y="177" text-anchor="middle">4</text>
-    <text x="40" y="178" class="snippet">:= n + n</text>
-    <text x="104" y="178" class="label">the body computes n + n.</text>
-  </g>
-
-  <line class="rule" x1="24" y1="190" x2="396" y2="190" />
-  <text class="note" x="24" y="203">A definition names a value, its inputs, its result type, and its body.</text>
+  <text class="label" x="63" y="86" text-anchor="middle">Name</text>
+  <text class="label" x="137" y="86" text-anchor="middle">Input type</text>
+  <text class="label" x="204" y="86" text-anchor="middle">Result type</text>
+  <text class="label" x="262" y="86" text-anchor="middle">Body</text>
 </svg>

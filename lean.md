@@ -86,7 +86,7 @@ See: [Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribut
 
 ### Define with def
 
-![Syntax breakdown of a definition, numbering the name, input, result type, and body](/assets/illustrations/lean-def-anatomy.svg)
+![Syntax breakdown of a definition, labelling the name, input type, result type, and body](/assets/illustrations/lean-def-anatomy.svg)
 <!-- {: .-figure } -->
 
 #### A function
@@ -112,13 +112,23 @@ See: [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean
 ![The Lean Infoview beside a theorem, showing one goal: 1 = 1](/assets/illustrations/lean-infoview.svg "The Infoview shows what is left to prove at the cursor.")
 <!-- {: .-figure } -->
 
+#### A named theorem
+
 ```text
 theorem one_eq_one : 1 = 1 := by
   rfl
 ```
 <!-- {: data-highlight="theorem"} -->
 
-A theorem is a named claim plus a proof. `by` enters tactic mode; each step works on the goal, the claim left to prove. `rfl` closes goals of the form `a = a`. Use `example` for a throwaway claim.
+#### An anonymous example
+
+```text
+example : 1 = 1 := by
+  rfl
+```
+<!-- {: data-highlight="example"} -->
+
+`theorem` names a claim; `example` proves one without a name. `by` enters tactic mode, where each step works on the goal. `rfl` closes goals of the form `a = a`.
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 
@@ -257,7 +267,7 @@ See: [Inductive Types](https://lean-lang.org/theorem_proving_in_lean4/Inductive-
 
 ### Proofs are values
 
-![Syntax breakdown of the proof line, numbering p as a proposition, hp as a proof, and hp as the returned proof](/assets/illustrations/lean-proofs-are-values.svg)
+![Syntax breakdown of the proof line, labelling p as a proposition, hp as a proof, and hp as the returned proof](/assets/illustrations/lean-proofs-are-values.svg)
 <!-- {: .-figure } -->
 
 #### A proof is a value

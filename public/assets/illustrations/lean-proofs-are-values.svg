@@ -1,57 +1,19 @@
-<svg class="lean-proofs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="Syntax breakdown of a Lean proof: p is a proposition, hp is a proof of p, and hp is returned as the proof.">
+<svg class="lean-proofs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" role="img" aria-label="Syntax breakdown of a Lean proof: p is a proposition, hp is a proof of p, and hp is returned as the proof.">
   <style>
     .lean-proofs .panel { fill: var(--card); stroke: var(--border); }
-    .lean-proofs .rule { stroke: var(--border); }
     .lean-proofs .code { font-family: var(--font-mono); font-size: 13px; fill: var(--foreground); }
     .lean-proofs .kw { fill: var(--primary); }
-    .lean-proofs .label { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
-    .lean-proofs .snippet { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
-    .lean-proofs .num { fill: var(--primary); }
-    .lean-proofs .num-text { font-family: var(--font-body); font-size: 9px; font-weight: 600; fill: var(--background); }
-    .lean-proofs .note { font-family: var(--font-body); font-size: 9.5px; fill: var(--muted-foreground); }
+    .lean-proofs .label { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+    .lean-proofs .note { font-family: var(--font-body); font-size: 8px; fill: var(--muted-foreground); }
   </style>
 
-  <!-- Code line -->
-  <rect class="panel" x="12" y="30" width="396" height="38" rx="6" />
-  <text class="code" x="32" y="55"><tspan class="kw">example</tspan> (p : <tspan class="kw">Prop</tspan>) (hp : p) : p := hp</text>
+  <rect class="panel" x="12" y="16" width="396" height="48" rx="6" />
+  <text class="code" x="32" y="46"><tspan class="kw">example</tspan> (p : <tspan class="kw">Prop</tspan>) (hp : p) : p := hp</text>
 
-  <!-- Callout numbers, centred over their segment -->
-  <g>
-    <circle class="num" cx="133" cy="21" r="8.5" />
-    <text class="num-text" x="133" y="24" text-anchor="middle">1</text>
-    <line class="rule" x1="133" y1="29.5" x2="133" y2="34" />
-  </g>
-  <g>
-    <circle class="num" cx="211" cy="21" r="8.5" />
-    <text class="num-text" x="211" y="24" text-anchor="middle">2</text>
-    <line class="rule" x1="211" y1="29.5" x2="211" y2="34" />
-  </g>
-  <g>
-    <circle class="num" cx="286" cy="21" r="8.5" />
-    <text class="num-text" x="286" y="24" text-anchor="middle">3</text>
-    <line class="rule" x1="286" y1="29.5" x2="286" y2="34" />
-  </g>
-
-  <!-- Legend -->
-  <g>
-    <circle class="num" cx="24" cy="94" r="8.5" />
-    <text class="num-text" x="24" y="97" text-anchor="middle">1</text>
-    <text x="40" y="98" class="snippet">p : Prop</text>
-    <text x="99" y="98" class="label">p is a proposition, a type.</text>
-  </g>
-  <g>
-    <circle class="num" cx="24" cy="126" r="8.5" />
-    <text class="num-text" x="24" y="129" text-anchor="middle">2</text>
-    <text x="40" y="130" class="snippet">hp : p</text>
-    <text x="92" y="130" class="label">hp is a proof of p, a value.</text>
-  </g>
-  <g>
-    <circle class="num" cx="24" cy="158" r="8.5" />
-    <text class="num-text" x="24" y="161" text-anchor="middle">3</text>
-    <text x="40" y="162" class="snippet">: p := hp</text>
-    <text x="104" y="162" class="label">the body returns hp as the proof.</text>
-  </g>
-
-  <line class="rule" x1="24" y1="178" x2="396" y2="178" />
-  <text class="note" x="24" y="193">A proposition is a type. A proof is a value of that type.</text>
+  <text class="label" x="129" y="86" text-anchor="middle">Proposition</text>
+  <text class="note" x="129" y="99" text-anchor="middle">a type</text>
+  <text class="label" x="207" y="86" text-anchor="middle">Proof</text>
+  <text class="note" x="207" y="99" text-anchor="middle">a value</text>
+  <text class="label" x="281" y="86" text-anchor="middle">Returned proof</text>
+  <text class="note" x="281" y="99" text-anchor="middle">the body</text>
 </svg>

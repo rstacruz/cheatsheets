@@ -2,7 +2,7 @@
 title: Lean
 subtitle: Interactive theorem prover
 category: Others
-logo: { set: icon-park-outline, name: check-one }
+logo: { src: /assets/logos/lean.svg }
 created_at: 2026-12-08
 updated: 2026-12-08
 last_verified_at: 2026-12-08
@@ -21,13 +21,17 @@ fragments:
   - "induction"
   - "cases"
   - "exact"
+  - "Prop"
+  - "Eq.refl"
+  - "inductive"
+  - "intro"
+  - "calc"
   - "lake new"
   - "lake build"
-  - "cache get"
   - "import Mathlib"
-keywords: [Lean 4, Lean theorem prover, Lean tactics, lake new, Mathlib]
+keywords: [Lean 4, Lean theorem prover, Lean tactics, Prop, lake new, Mathlib]
 intro: |
-  [Lean](https://lean-lang.org/) is a functional programming language and interactive theorem prover. This reference covers installation, everyday commands, proofs, and Mathlib projects.
+  [Lean](https://lean-lang.org/) is a functional programming language and interactive theorem prover. This reference covers installation, definitions, proofs, inspection commands, and Mathlib projects.
 links:
   - title: Lean documentation
     url: https://lean-lang.org/documentation/
@@ -66,7 +70,38 @@ Open the project folder in VS Code, not a single file, so the editor can find th
 
 See: [Installing Lean](https://lean-lang.org/install/manual)
 
+### Build and run
+
+```bash
+lake build
+lake exe my-proof
+```
+<!-- {: data-highlight="lake build; lake exe"} -->
+
+`lake build` builds the default target and everything it imports. `lake exe my-proof` runs that executable, which prints `Hello, world!` in a new project.
+
+See: [Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/)
+
 ## Essentials
+
+### Define with def
+
+#### A value
+
+```text
+def answer : Nat := 42
+```
+<!-- {: data-highlight="def"} -->
+
+#### A function
+
+```text
+def twice (n : Nat) : Nat := n + n
+```
+
+`def` binds a name to a value or a function. The part before `:=` is the type; `n : Nat` reads "`n` has type `Nat`".
+
+See: [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/)
 
 ### State a theorem
 
@@ -79,9 +114,32 @@ theorem one_eq_one : 1 = 1 := by
 ```
 <!-- {: data-highlight="theorem"} -->
 
-`theorem` names a claim; `by` starts the proof. `rfl` closes goals shaped like `a = a`, and the Infoview shows `⊢ 1 = 1`. Use `example` for a throwaway claim.
+A theorem is a named claim with a proof. `by` starts tactic mode, and `rfl` closes goals shaped like `a = a`. Use `example` for a throwaway claim.
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
+
+### Proofs are values
+
+#### A proof is a value
+
+```text
+example (p : Prop) (hp : p) : p := hp
+```
+<!-- {: data-highlight="Prop"} -->
+
+#### A proof term
+
+```text
+theorem one_eq_one' : 1 = 1 := Eq.refl 1
+```
+<!-- {: data-highlight="Eq.refl"} -->
+
+A proposition is a type; a proof is a value of that type. `Eq.refl 1` is the term that `rfl` builds.
+
+See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
+
+## Inspect code
+<!-- {: .-three-column} -->
 
 ### Check a type
 
@@ -89,8 +147,8 @@ See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Pr
 #check Nat.add
 -- Nat.add : Nat → Nat → Nat
 
-#check (2 + 2)
--- 2 + 2 : Nat
+#check (1 = 1)
+-- 1 = 1 : Prop
 ```
 <!-- {: data-highlight="#check"} -->
 
@@ -128,46 +186,8 @@ def twice (n : Nat) : Nat := n + n
 
 See: [Interacting with Lean](https://lean-lang.org/doc/reference/latest/Interacting-with-Lean/)
 
-### Simplify a goal
-
-```text
-theorem add_zero (n : Nat) : n + 0 = n := by
-  simp
-```
-<!-- {: data-highlight="simp"} -->
-
-`simp` rewrites the goal with the standard simp lemmas and closes it when no goals remain. `simp?` reports which lemmas it used.
-
-See: [The Simplifier](https://lean-lang.org/doc/reference/latest/The-Simplifier/)
-
-### Build and run
-
-```bash
-lake build
-lake exe my-proof
-```
-<!-- {: data-highlight="lake build; lake exe"} -->
-
-`lake build` builds the default target and everything it imports. `lake exe my-proof` runs that executable, which prints `Hello, world!` in a new project.
-
-See: [Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/)
-
 ## Definitions
 <!-- {: .-three-column} -->
-
-### Define a function
-
-```text
-def twice (n : Nat) : Nat := n + n
-
-#eval twice 3
--- 6
-```
-<!-- {: data-highlight="def"} -->
-
-`def` introduces a function. Read `n : Nat` as "`n` has type `Nat`"; the expression after `:=` is the result.
-
-See: [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/)
 
 ### Pattern match
 
@@ -199,6 +219,24 @@ A structure groups named fields. `deriving Repr` lets `#eval` print the value wh
 
 See: [Structures and Records](https://lean-lang.org/theorem_proving_in_lean4/Structures-and-Records/)
 
+### Define an inductive type
+
+```text
+inductive Color where
+  | red
+  | green
+  | blue
+deriving Repr
+
+#eval Color.red
+-- Color.red
+```
+<!-- {: data-highlight="inductive"} -->
+
+An inductive type lists its constructors; each constructor is a value of the type. `deriving Repr` prints them.
+
+See: [Inductive Types](https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/)
+
 ## Proofs
 
 ### Rewrite a goal
@@ -213,6 +251,18 @@ example (a b : Nat) (h : a = b) :
 `rw [h]` replaces every `a` with `b` using the hypothesis `h`, then closes the goal when both sides match.
 
 See: [Quantifiers and Equality](https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/)
+
+### Simplify a goal
+
+```text
+theorem add_zero (n : Nat) : n + 0 = n := by
+  simp
+```
+<!-- {: data-highlight="simp"} -->
+
+`simp` rewrites the goal with the standard simp lemmas and closes it when no goals remain. `simp?` reports which lemmas it used.
+
+See: [The Simplifier](https://lean-lang.org/doc/reference/latest/The-Simplifier/)
 
 ### Prove by induction
 
@@ -244,6 +294,22 @@ example (n : Nat) : n + 2 = 2 + n := by
 
 See: [Tactic reference](https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/#omega)
 
+## Proof patterns
+
+### Prove an implication
+
+```text
+example (p q : Prop) (h : p → q) :
+    p → q := by
+  intro hp
+  exact h hp
+```
+<!-- {: data-highlight="intro"} -->
+
+`intro` moves the left side of an implication into a hypothesis; `exact` applies the implication to it.
+
+See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
+
 ### Prove a conjunction
 
 ```text
@@ -271,6 +337,21 @@ example (p q : Prop) (h : p ∧ q) : q := by
 `cases` splits a hypothesis into the parts it contains, and `exact` closes the goal with the part you need.
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
+
+### Calculate steps
+
+```text
+example (a b c : Nat) (h1 : a = b)
+    (h2 : b = c) : a = c := by
+  calc
+    a = b := h1
+    _ = c := h2
+```
+<!-- {: data-highlight="calc"} -->
+
+`calc` chains equalities, each step justified by its own proof. The `_` continues from the previous left-hand side.
+
+See: [Quantifiers and Equality](https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/)
 
 ## Mathlib
 <!-- {: .-one-column} -->

@@ -7,7 +7,7 @@ created_at: 2026-12-09
 updated: 2026-12-09
 last_verified_at: 2026-12-09
 last_verified_with: "Magnitude CLI 0.3.20."
-logo: { set: icon-park-outline, name: cpu }
+logo: { src: /assets/logos/magnitude.svg, mono: true }
 fragments:
   - "magnitude serve"
   - "magnitude status"
@@ -272,11 +272,17 @@ See: [Codex integration](https://docs.magnitude.dev/integrations/codex)
 
 ### Base URLs
 
-| Base URL | Client |
-| --- | --- |
-| `http://127.0.0.1:10100/inference/v1` | **OpenAI-compatible** |
-| `http://127.0.0.1:10100/inference/anthropic` | **Anthropic-compatible** |
-<!-- {: .-headers} -->
+```sh
+# OpenAI-compatible
+http://127.0.0.1:10100/inference/v1
+```
+<!-- {: data-highlight="http://127.0.0.1:10100/inference/v1"} -->
+
+```sh
+# Anthropic-compatible
+http://127.0.0.1:10100/inference/anthropic
+```
+<!-- {: data-highlight="http://127.0.0.1:10100/inference/anthropic"} -->
 
 Clients append paths such as `/chat/completions`; check with `curl 127.0.0.1:10100/inference/v1/models` and use an exact `id` from the response.
 

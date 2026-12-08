@@ -20,6 +20,7 @@ import { getEditLink } from '~/lib/links'
 import { formatShortDate } from '~/lib/dates'
 import { isDeprecated } from '~/lib/page/accessors'
 import { typeStyles } from '~/styles/CommonStyles'
+import SheetBuilder from './SheetBuilder.astro'
 
 export type Props = {
   page: SheetPage
@@ -154,6 +155,8 @@ const headingStyles = {
     ) : null}
 
     <div class={headingStyles.spacer}></div>
+
+    <SheetBuilder name={page.frontmatter.builder} />
 
     <main
       class="post-content MarkdownBody"

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro'
+import SEO from '~/components/SEO/SEO.astro'
+import TopNav from '~/components/TopNav.astro'
+
+export type Props = {
+  title: string
+  description: string
+  canonical: string
+  robots?: string
+}
+
+const { title, description, canonical, robots = 'index, follow' } = Astro.props
+---
+
+<BaseLayout title={title}>
+  <Fragment slot="head">
+    <SEO meta={{ description, robots }} links={{ canonical }} />
+    <slot name="head" />
+  </Fragment>
+  <TopNav noEdit noShare />
+  <main class="mx-auto max-w-4xl px-4 py-8 md:px-8">
+    <slot />
+  </main>
+</BaseLayout>

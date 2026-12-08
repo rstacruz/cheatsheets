@@ -1,0 +1,216 @@
+---
+import CommandBuilder from '~/components/commands/CommandBuilder.astro'
+import CommandPage from '~/components/commands/CommandPage.astro'
+import JsonLd from '~/components/SEO/JsonLd.astro'
+import { github, site } from '~/config'
+import { getTools } from '~/lib/commands/registry'
+import { tokenize } from '~/lib/commands/tokenizer'
+import type { FlagDef } from '~/lib/commands/types'
+import type { JsonLdTechArticle } from '~/types/JsonLdDocument'
+
+type Tool = ReturnType<typeof getTools>[number]
+type TaskData = Tool['tasks'][number]
+
+export type Props = {
+  tool: Tool
+  task: TaskData
+}
+
+export function getStaticPaths() {
+  return getTools().flatMap((tool) =>
+    tool.tasks.map((task) => ({
+      params: { tool: tool.id, task: task.slug },
+      props: { tool, task }
+    }))
+  )
+}
+
+const { tool, task } = Astro.props as Props
+const url = `${site.url}${tool.sheet}/${task.slug}`
+
+function spellings(flag: FlagDef) {
+  return [flag.flag, ...(flag.aliases ?? [])]
+}
+
+function flagsInExample(example: string) {
+  const shortFlags = new Map(
+    tool.flags.flatMap((flag) =>
+      spellings(flag)
+        .filter((spelling) => /^-[^-]/.test(spelling))
+        .map((spelling) => [spelling, flag] as const)
+    )
+  )
+  const found: FlagDef[] = []
+
+  for (const token of tokenize(example)) {
+    const [spelling] = token.value.split('=', 2)
+    if (!spelling?.startsWith('-')) continue
+
+    const exact = tool.flags.find((flag) => spellings(flag).includes(spelling))
+    if (exact) {
+      if (!found.includes(exact)) found.push(exact)
+      continue
+    }
+    if (spelling.startsWith('--') || spelling.length <= 2) continue
+
+    for (const letter of spelling.slice(1)) {
+      const flag = shortFlags.get(`-${letter}`)
+      if (flag && !found.includes(flag)) found.push(flag)
+    }
+  }
+
+  return found
+}
+
+const flags = flagsInExample(task.example)
+const published = '2026-12-02'
+const article: JsonLdTechArticle = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  headline: task.h1,
+  description: task.description,
+  image: [`${site.url}/assets/favicon.png`],
+  url,
+  datePublished: published,
+  dateModified: published,
+  author: { '@type': 'Person', name: site.author.name, url: site.author.url },
+  publisher: {
+    '@type': 'Organization',
+    '@id': `${site.url}/#organization`,
+    name: site.name,
+    url: site.url,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.url}/assets/favicon.png`,
+      width: 256,
+      height: 256
+    },
+    sameAs: [github.repositoryUrl]
+  },
+  inLanguage: 'en',
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    name: site.name,
+    url: site.url
+  }
+}
+---
+
+<CommandPage
+  title={`${task.title} — Devhints.io cheatsheets`}
+  description={task.description}
+  canonical={url}
+>
+  <JsonLd slot="head" schemas={[article]} />
+  <article>
+    <nav aria-label="Breadcrumb" class="mb-6 text-sm">
+      <a href={tool.sheet}>{tool.name}</a>
+      <span aria-hidden="true" class="mx-2">
+        /
+      </span>
+      <span aria-current="page">{task.title}</span>
+    </nav>
+
+    <h1 class="text-3xl font-bold text-heading md:text-4xl">{task.h1}</h1>
+    <p class="mt-4 max-w-2xl text-lg text-muted-foreground">{task.intro}</p>
+
+    <figure class="mt-8">
+      <figcaption id="example-caption" class="mb-2 text-sm font-medium">
+        Command
+      </figcaption>
+      <pre
+        role="region"
+        aria-labelledby="example-caption"
+        tabindex="0"
+        class="overflow-x-auto rounded-lg border border-border bg-muted p-4 text-sm"
+      ><code class="language-bash">{task.example}</code></pre>
+    </figure>
+
+    <div class="mt-8">
+      <CommandBuilder
+        tool={tool.id}
+        initialCommand={task.example}
+        heading="Try this command"
+      />
+    </div>
+
+    <section aria-labelledby="flags-heading" class="mt-10">
+      <h2 id="flags-heading" class="text-xl font-semibold">
+        Flags in this example
+      </h2>
+      <div
+        role="region"
+        aria-labelledby="flags-heading"
+        tabindex="0"
+        class="mt-3 overflow-x-auto"
+      >
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-border">
+              <th scope="col" class="py-2 pr-4">
+                Flag
+              </th>
+              <th scope="col" class="py-2 pr-4">
+                What it does
+              </th>
+              <th scope="col" class="py-2">
+                Reference
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {flags.map((flag) => (
+              <tr class="border-b border-border/60">
+                <th scope="row" class="py-2 pr-4 font-mono font-normal">
+                  <code>{flag.flag}</code>
+                </th>
+                <td class="py-2 pr-4">{flag.description}</td>
+                <td class="py-2">
+                  <a href={flag.href}>
+                    {flag.href.split('#')[1] ?? 'reference'}
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {task.faq?.length ? (
+      <section aria-labelledby="faq-heading" class="mt-10">
+        <h2 id="faq-heading" class="text-xl font-semibold">
+          FAQ
+        </h2>
+        <div class="mt-3 space-y-2">
+          {task.faq.map((item) => (
+            <details class="rounded-lg border border-border p-4">
+              <summary class="cursor-pointer font-medium">{item.q}</summary>
+              <p class="mt-2 text-sm text-muted-foreground">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    ) : null}
+
+    <nav aria-label="Other tasks" class="mt-10 border-t border-border pt-6">
+      <h2 class="text-lg font-semibold">More {tool.name} tasks</h2>
+      <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {tool.tasks.map((sibling) => (
+          <li>
+            {sibling.slug === task.slug ? (
+              <span aria-current="page">{sibling.title}</span>
+            ) : (
+              <a href={`${tool.sheet}/${sibling.slug}`}>{sibling.title}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 text-sm">
+        <a href={tool.sheet}>Back to the {tool.name} cheatsheet</a>
+      </p>
+    </nav>
+  </article>
+</CommandPage>

@@ -122,29 +122,6 @@ A theorem is a named claim plus a proof. `by` enters tactic mode; each step work
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 
-### Proofs are values
-
-![Syntax breakdown of the proof line, numbering p as a proposition, hp as a proof, and hp as the returned proof](/assets/illustrations/lean-proofs-are-values.svg "Each number marks one part of the proof line.")
-<!-- {: .-figure } -->
-
-#### A proof is a value
-
-```text
-example (p : Prop) (hp : p) : p := hp
-```
-<!-- {: data-highlight="Prop"} -->
-
-#### A proof term
-
-```text
-theorem one_eq_one' : 1 = 1 := Eq.refl 1
-```
-<!-- {: data-highlight="Eq.refl"} -->
-
-A proposition is a type; a proof is a value of that type. Here `hp : p` is a proof of `p`, and returning it proves `p`. `Eq.refl 1` is the term that `rfl` builds.
-
-See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
-
 ## Inspect code
 <!-- {: .-three-column} -->
 
@@ -277,6 +254,29 @@ An inductive type lists its constructors; each constructor is a value of the typ
 See: [Inductive Types](https://lean-lang.org/theorem_proving_in_lean4/Inductive-Types/)
 
 ## Proofs
+
+### Proofs are values
+
+![Syntax breakdown of the proof line, numbering p as a proposition, hp as a proof, and hp as the returned proof](/assets/illustrations/lean-proofs-are-values.svg "Each number marks one part of the proof line.")
+<!-- {: .-figure } -->
+
+#### A proof is a value
+
+```text
+example (p : Prop) (hp : p) : p := hp
+```
+<!-- {: data-highlight="Prop"} -->
+
+#### A proof term
+
+```text
+theorem one_eq_one' : 1 = 1 := Eq.refl 1
+```
+<!-- {: data-highlight="Eq.refl"} -->
+
+A proposition is a type; a proof is a value of that type. Here `hp : p` is a proof of `p`, and returning it proves `p`. `Eq.refl 1` is the term that `rfl` builds.
+
+See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 
 ### Rewrite a goal
 

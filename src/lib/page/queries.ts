@@ -48,6 +48,15 @@ export function getListedSheetCount(pages: Record<string, SheetPage>): number {
   return Object.values(pages).filter(isListed).length
 }
 
+/**
+ * Counts full cheatsheets: listed minus snippets.
+ */
+export function getCheatsheetCount(pages: Record<string, SheetPage>) {
+  return Object.values(pages).filter(
+    (page) => isListed(page) && !isSnippet(page)
+  ).length
+}
+
 type DateKey = 'created_at' | 'updated'
 type LatestOptions = { maxCount?: number }
 

@@ -98,8 +98,9 @@ def answer : Nat := 42
 ```text
 def twice (n : Nat) : Nat := n + n
 ```
+<!-- {: data-highlight="def"} -->
 
-`def` binds a name to a value or a function. The part before `:=` is the type; `n : Nat` reads "`n` has type `Nat`".
+`def` binds a name to a value or a function. The part before `:=` is the type; `:=` introduces the body. `n : Nat` reads "`n` has type `Nat`".
 
 See: [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/)
 
@@ -114,7 +115,7 @@ theorem one_eq_one : 1 = 1 := by
 ```
 <!-- {: data-highlight="theorem"} -->
 
-A theorem is a named claim with a proof. `by` starts tactic mode, and `rfl` closes goals shaped like `a = a`. Use `example` for a throwaway claim.
+A theorem is a named claim plus a proof. `by` enters tactic mode; each step works on the goal, the claim left to prove. `rfl` closes goals of the form `a = a`. Use `example` for a throwaway claim.
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 
@@ -134,7 +135,7 @@ theorem one_eq_one' : 1 = 1 := Eq.refl 1
 ```
 <!-- {: data-highlight="Eq.refl"} -->
 
-A proposition is a type; a proof is a value of that type. `Eq.refl 1` is the term that `rfl` builds.
+A proposition is a type; a proof is a value of that type. Here `hp : p` is a proof of `p`, and returning it proves `p`. `Eq.refl 1` is the term that `rfl` builds.
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 
@@ -299,14 +300,14 @@ See: [Tactic reference](https://lean-lang.org/doc/reference/latest/Tactic-Proofs
 ### Prove an implication
 
 ```text
-example (p q : Prop) (h : p → q) :
-    p → q := by
+example (p q r : Prop) (h1 : p → q)
+    (h2 : q → r) : p → r := by
   intro hp
-  exact h hp
+  exact h2 (h1 hp)
 ```
 <!-- {: data-highlight="intro"} -->
 
-`intro` moves the left side of an implication into a hypothesis; `exact` applies the implication to it.
+`intro` moves the left side of an implication into a hypothesis; `exact` applies the chain of implications to it.
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 

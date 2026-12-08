@@ -7,7 +7,7 @@ import {
   getShareCardPath,
   type ShareCardInput
 } from '../og/shareCard'
-import { formatMonthYear } from '../dates'
+import { formatMonthYear, isWithinLastDays } from '../dates'
 
 export function getSEOPropsForHome() {
   const t = {
@@ -87,29 +87,42 @@ export function getPageTitle(page: {
 }
 
 /**
- * Title for `<title>` and social cards. t1 sheets end with the month and
- * year of their `updated` date, eg "Bash scripting cheatsheet (Nov 2026)".
+ * Title for `<title>` and social cards. T1–t3 sheets updated in the last six
+ * weeks end with the month and year of their `updated` date, eg
+ * "Bash scripting cheatsheet (Nov 2026)".
  */
+const TITLE_STAMP_DAYS = 42
 
-export function getSEOTitle(page: {
-  frontmatter: {
-    title?: string
-    seo_title?: string
-    layout?: string
-    tier?: 't1' | 't2' | 't3' | 't4'
-    updated?: Date
-  }
-}) {
+export function getSEOTitle(
+  page: {
+    frontmatter: {
+      title?: string
+      seo_title?: string
+      layout?: string
+      tier?: 't1' | 't2' | 't3' | 't4'
+      updated?: Date
+    }
+  },
+  now: Date = new Date()
+) {
   const title = getPageTitle(page)
   const { tier, updated } = page.frontmatter
-  if (tier !== 't1' || !updated) return title
+  const tiered = tier === 't1' || tier === 't2' || tier === 't3'
+  if (
+    !tiered ||
+    !updated ||
+    !isWithinLastDays(updated, TITLE_STAMP_DAYS, now)
+  ) {
+    return title
+  }
   return `${title} (${formatMonthYear(updated)})`
 }
 
 export function getSEOPropsForPage(
-  page: Pick<SheetPage, 'slug' | 'frontmatter'>
+  page: Pick<SheetPage, 'slug' | 'frontmatter'>,
+  now: Date = new Date()
 ) {
-  const title = getSEOTitle(page)
+  const title = getSEOTitle(page, now)
   const description = getDescription(page)
   const image = getPageImage(page)
   const url = getPageURL(page)

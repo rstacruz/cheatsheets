@@ -21,7 +21,7 @@ links:
 ## Launch
 <!-- {: .-snippets} -->
 
-### Launch the terminal app
+### Launch a model
 <!-- {: .-snippet} -->
 
 ```bash

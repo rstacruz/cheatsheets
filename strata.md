@@ -50,7 +50,7 @@ links:
 ### Install the desktop app
 
 - [Download the installer](https://github.com/Niko1221/Strata/releases/latest) for Windows, Linux, or macOS.
-- On first start the app fetches the engine for your graphics card.
+- Windows and Linux fetch the engine on first start; the Mac build ships its Metal engine.
 
 See: [Install guide](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md#the-app)
 
@@ -157,7 +157,7 @@ strata connect
 ```
 <!-- {: data-highlight="strata connect"} -->
 
-The list includes OpenCode, Codex CLI, Claude Code, omp, pi, Hermes, OpenClaw, and the built-in DeepSeek Harness.
+The list includes OpenCode, Codex CLI, Claude Code, Cline, omp, pi, Hermes, OpenClaw, and the built-in DeepSeek Harness.
 
 See: [Connection guide](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_LAUNCH.md#connect-your-apps-strata-connect)
 
@@ -179,7 +179,7 @@ strata connect codex --write
 ```
 <!-- {: data-highlight="codex"} -->
 
-The command writes `~/.codex/config.toml` for the running server. Codex may print a harmless model metadata warning.
+The command writes `~/.codex/config.toml` for the running server; export the printed `STRATA_API_KEY`, which the file only names. Codex may print a harmless model metadata warning.
 
 See: [Connection guide](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_LAUNCH.md#connect-your-apps-strata-connect)
 
@@ -243,7 +243,7 @@ strata components rollback
 ```
 <!-- {: data-highlight="strata components rollback"} -->
 
-App, Control, and engine versions are separate; rollback restores the previous engine when an update fails.
+App, Control, and engine versions are separate; `strata components rollback` returns to the previous engine version the last update kept.
 
 See: [Updating](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md#updating)
 
@@ -256,7 +256,7 @@ See: [Updating](https://github.com/Niko1221/Strata/blob/main/docs/INSTALL.md#upd
 | `--family gyro`   | agentionai, model Gyro-S                   |
 | `--family qwen36` | Unsloth Qwen3.6, model UD-Q4_K_XL          |
 
-The recommended provider order is ISTA-DASLab, then Unsloth, then Gyro. Read the launch plan before downloading a pack.
+The recommended provider order is ISTA-DASLab, then Unsloth, then Gyro. Memory needs depend on the pack, context, and picture reader; unified memory counts once. Read the launch plan before downloading a pack.
 
 See: [Model guide](https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md#quick-start)
 
@@ -290,22 +290,23 @@ See: [Local models](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_L
 | **AMD Radeon / AI PRO**  | [AMD / HIP](https://github.com/Niko1221/Strata/blob/main/docs/AMD_HIP.md)                     |
 | **Intel Arc (Linux)**    | [Intel Arc](https://github.com/Niko1221/Strata/blob/main/docs/INTEL_ARC.md)                   |
 | **Apple Silicon**        | [Mac](https://github.com/Niko1221/Strata/blob/main/docs/MAC.md)                               |
-| **Strix Halo / DGX Spark** | [Hardware guides](https://github.com/Niko1221/Strata/tree/main/docs#hardware)               |
+| **Strix Halo** | [Strix Halo](https://github.com/Niko1221/Strata/blob/main/docs/STRIX_HALO.md) |
+| **DGX Spark** | [DGX Spark](https://github.com/Niko1221/Strata/blob/main/docs/DGX_SPARK_LINUX.md) |
 
 The engine is downloaded on first launch; Intel Arc model preparation has extra requirements.
 
 See: [Hardware guides](https://github.com/Niko1221/Strata/tree/main/docs#hardware)
 
-### Check memory before downloading
+### Find a model's files
 
 ```bash
 strata models explain IQ3_S
 ```
 <!-- {: data-highlight="strata models explain"} -->
 
-Memory needs depend on the pack, context, and picture reader; unified memory counts once.
+Shows where `strata launch` looks for the model's files and what is missing.
 
-See: [Pick by memory](https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md#pick-by-memory)
+See: [Local models](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_LAUNCH.md#models-you-already-have)
 
 ## Also see
 

@@ -74,6 +74,20 @@ test('every file logo exists under public/', async () => {
   }
 })
 
+// Relative dimensions shrink inside the fixed-size image slot.
+test('file logos use absolute dimensions or viewBox only', async () => {
+  for (const page of await pagesWithLogos()) {
+    const logo = page.frontmatter.logo!
+    if (!('src' in logo)) continue
+    const path = join(process.cwd(), 'public', logo.src.replace(/^\//, ''))
+    const root = readFileSync(path, 'utf8').match(/<svg\b[^>]*>/i)?.[0] ?? ''
+
+    expect(root, `${page.slug} uses a relative width or height`).not.toMatch(
+      /\b(?:width|height)\s*=\s*["'][^"']*(?:em|rem|ex|ch|%)[^"']*["']/i
+    )
+  }
+})
+
 // Tiers mark review cadence, not logo coverage.
 test('every featured sheet has a logo', async () => {
   const pages = await getPages()

@@ -1,4 +1,9 @@
-import { formatMonthYear, formatRelativeDate, formatShortDate } from './dates'
+import {
+  formatMonthYear,
+  formatRelativeDate,
+  formatShortDate,
+  isWithinLastDays
+} from './dates'
 
 test.each([
   ['2026-11-25', 'Nov 25, 2026'],
@@ -24,4 +29,14 @@ test.each([
   ['2026-12-01', '2026-11-28', 'today']
 ])('formats %s relative to %s as %s', (date, now, expected) => {
   expect(formatRelativeDate(new Date(date), new Date(now))).toEqual(expected)
+})
+
+test.each([
+  ['2026-12-09', '2026-12-09', 42, true],
+  ['2026-11-27', '2026-12-09', 42, true],
+  ['2026-10-28', '2026-12-09', 42, true],
+  ['2026-10-27', '2026-12-09', 42, false],
+  ['2026-12-10', '2026-12-09', 42, true]
+])('isWithinLastDays(%s, %s, %s) is %s', (date, now, days, expected) => {
+  expect(isWithinLastDays(new Date(date), days, new Date(now))).toBe(expected)
 })

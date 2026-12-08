@@ -311,6 +311,9 @@ See: [The Simplifier](https://lean-lang.org/doc/reference/latest/The-Simplifier/
 
 ### Prove by induction
 
+![The goal splits into a nil case and a cons case with ih, the claim for xs](/assets/illustrations/lean-induction.svg "One goal becomes a base case and a step with an induction hypothesis.")
+<!-- {: .-figure } -->
+
 ```text
 theorem len_append (xs ys : List Nat) :
     (xs ++ ys).length =
@@ -360,6 +363,9 @@ See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Pr
 
 ### Unpack a hypothesis
 
+![The hypothesis h : p ∧ q becomes hp : p and hq : q after cases h with](/assets/illustrations/lean-unpack.svg "cases h with splits a hypothesis into its parts.")
+<!-- {: .-figure } -->
+
 ```text
 example (p q : Prop) (h : p ∧ q) : q := by
   cases h with
@@ -390,6 +396,9 @@ example (p q : Prop) (hp : p) (hq : q) :
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 
 ### Calculate steps
+
+![A chain a = b, then b = c, therefore a = c](/assets/illustrations/lean-calc.svg "Each step is justified by its own proof.")
+<!-- {: .-figure } -->
 
 ```text
 example (a b c : Nat) (h1 : a = b)

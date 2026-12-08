@@ -29,7 +29,7 @@ docker run -d --name magnitude \
   -p 10100:10100 -v magnitude:/data \
   magnitudedev/magnitude
 ```
-<!-- {: data-highlight="magnitudedev/magnitude"} -->
+<!-- {: data-highlight="docker run"} -->
 
 **Starts the server.** The named volume keeps models, settings, and the network key. See [Docker installation](https://docs.magnitude.dev/installation/docker).
 
@@ -53,7 +53,7 @@ docker exec magnitude magnitude \
 ```
 <!-- {: data-highlight="models pull"} -->
 
-**Downloads one model.** Use an ID from `magnitude models recommend`. See [Docker installation](https://docs.magnitude.dev/installation/docker).
+**Downloads one model.** Get the ID with `docker exec magnitude magnitude models recommend`. See [Docker installation](https://docs.magnitude.dev/installation/docker).
 
 ### Call the API from the host
 <!-- {: .-snippet} -->

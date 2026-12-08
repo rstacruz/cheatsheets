@@ -29,7 +29,7 @@ links:
 magnitude connections connect codex \
   --set-model MODEL_ID
 ```
-<!-- {: data-highlight="--set-model MODEL_ID"} -->
+<!-- {: data-highlight="magnitude connections connect"} -->
 
 **Configures Codex locally.** Install the harness and download a model first. See [Codex integration](https://docs.magnitude.dev/integrations/codex).
 

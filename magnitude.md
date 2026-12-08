@@ -79,7 +79,7 @@ magnitude serve
 ```
 <!-- {: data-highlight="magnitude serve"} -->
 
-Runs in the foreground until Ctrl+C; model and connection commands need it.
+Runs in the foreground until Ctrl+C; hardware, model, and connection commands need it.
 
 See: [Run Magnitude](https://docs.magnitude.dev/reference#run-magnitude)
 
@@ -112,7 +112,7 @@ curl localhost:10100/inference/v1/models
 ```
 <!-- {: data-highlight="/inference/v1/models"} -->
 
-A model list means the API is up: `{"object":"list","data":[]}` before any download.
+On a native install, `{"object":"list","data":[]}` means the API is up; Docker needs the network key.
 
 See: [API overview](https://docs.magnitude.dev/api/overview)
 
@@ -136,7 +136,7 @@ magnitude hardware
 ```
 <!-- {: data-highlight="magnitude hardware"} -->
 
-Shows detected CPU, memory, and GPU availability before choosing a quant.
+Requires a running service; shows CPU, memory, and GPU availability before choosing a quant.
 
 See: [Hardware](https://docs.magnitude.dev/hardware)
 
@@ -233,6 +233,7 @@ Results are limited to families Magnitude runs, with the recommended quant for t
 See: [CLI reference](https://docs.magnitude.dev/reference)
 
 ## Agent connections
+<!-- {: .-three-column} -->
 
 ### Harness IDs
 
@@ -338,6 +339,7 @@ See: [Endpoints](https://docs.magnitude.dev/api/endpoints)
   }
 }
 ```
+<!-- {: data-highlight="network"} -->
 
 Set these in `~/.magnitude/config.json` and restart Magnitude; omit `bind` to serve every interface.
 
@@ -351,7 +353,7 @@ curl -H "Authorization: Bearer KEY" \
 ```
 <!-- {: data-highlight="Authorization: Bearer KEY"} -->
 
-On this computer no key is needed; `x-api-key: KEY` also works from other devices.
+Native installs need no key on this computer; Docker's published port always requires one. Use a Bearer token or `x-api-key: KEY` remotely.
 
 See: [Remote access](https://docs.magnitude.dev/api/network-access)
 
@@ -422,6 +424,6 @@ See: [CLI-only install](https://docs.magnitude.dev/installation/cli-only#pinning
 
 ## Also see
 
-- [Strata cheatsheet](./strata)
+- [Strata](https://github.com/Niko1221/Strata) — local model server
 - [Unsloth](https://docs.unsloth.ai/) — model fine-tuning
 - [Codex cheatsheet](./codex)

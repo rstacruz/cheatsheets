@@ -14,9 +14,6 @@ fragments:
   - "strata update"
   - "--plan"
   - "--yes --no-tui"
-  - "--context 128k"
-  - "--vision off"
-  - "--parallel 4"
   - "claude-code"
   - "codex --check"
   - "--stop-model"
@@ -26,8 +23,6 @@ fragments:
   - "--family unsloth"
   - "UD-Q4_K_XL"
   - "Gyro-S"
-  - "127.0.0.1:8080"
-  - "--data-dir"
   - "--version"
 keywords:
   - Strata cheatsheet

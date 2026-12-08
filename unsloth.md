@@ -18,16 +18,16 @@ fragments:
   - "start codex"
   - "--lean"
   - "--model"
-  - ":UD-IQ4_XL"
+  - ":UD-IQ4_XS"
   - "-H 0.0.0.0"
   - "-p 8888"
   - "--no-launch"
   - "--context-length"
   - "--persist"
   - "--format gguf"
-  - "-q q4_k_m"
+  - "q4_k_m"
   - "q8_0"
-  - "lora-q8_0.gguf"
+  - "gguf_packed=True"
 keywords: [Unsloth, fine-tuning, LoRA, GGUF, local LLM]
 intro: |
   [Unsloth](https://unsloth.ai/) runs and fine-tunes LLMs locally. This reference covers Desktop, coding agents, GGUF training and export, API and LAN serving.
@@ -45,6 +45,8 @@ links:
 ## Get started
 
 ### Install
+
+#### macOS, Linux, WSL
 
 ```sh
 curl -fsSL https://unsloth.ai/install.sh | sh
@@ -122,11 +124,12 @@ unsloth start claude \
 ```
 <!-- {: data-highlight="--model"} -->
 
-The `:UD-IQ4_XS` suffix selects the quant. With `--model`, Unsloth can start a temporary server if Studio is not already running.
+A quant is a precision level: smaller quants use less memory but can lose accuracy. The `:UD-IQ4_XS` suffix selects one; `--model` can start a local server if Studio is not running.
 
 See: [Load a model](https://unsloth.ai/docs/integrations/unsloth-start)
 
 ## Sessions
+<!-- {: .-three-column} -->
 
 ### Resume Claude Code
 
@@ -141,9 +144,18 @@ See: [Sessions and persist](https://unsloth.ai/docs/integrations/unsloth-start)
 
 ### Resume Codex
 
+#### First launch
+
 ```sh
 unsloth start codex --persist
-unsloth start codex --persist resume --last
+```
+<!-- {: data-highlight="--persist"} -->
+
+#### Resume
+
+```sh
+unsloth start codex --persist \
+  resume --last
 ```
 <!-- {: data-highlight="--persist"} -->
 
@@ -161,39 +173,6 @@ unsloth start claude --no-launch
 Prints the generated environment and command instead of running the agent. The output contains credentials, so keep it out of logs.
 
 See: [Command options](https://unsloth.ai/docs/integrations/unsloth-start)
-
-## Agent reference
-
-### Supported agents
-
-| Command                    | Agent           |
-| -------------------------- | --------------- |
-| `unsloth start claude`     | Claude Code     |
-| `unsloth start codex`      | OpenAI Codex    |
-| `unsloth start vscode`     | VS Code Copilot |
-| `unsloth start dsh`        | DeepSeek Harness |
-| --- | --- |
-| `unsloth start opencode`   | OpenCode        |
-| `unsloth start hermes`     | Hermes Agent    |
-| `unsloth start openclaw`   | OpenClaw        |
-| `unsloth start pi`         | Pi              |
-<!-- {: .-headers} -->
-
-See: [Agent list](https://unsloth.ai/docs/integrations/unsloth-start)
-
-### Start flags
-
-| Flag                    | Meaning                     |
-| ----------------------- | --------------------------- |
-| `--context-length N`    | Requested context length    |
-| `--gguf-variant NAME`   | Quantization variant        |
-| `--api-key KEY`         | Key for a remote server     |
-| `--serve` / `--no-serve` | Allow or prevent auto start |
-| `--yolo`                | Agent trust mode            |
-| `--lean`                | Shorter prompts and tools   |
-<!-- {: .-headers} -->
-
-See: [Flags and options](https://unsloth.ai/docs/integrations/unsloth-start)
 
 ## Serve models
 
@@ -252,7 +231,7 @@ See: [Remote access](https://unsloth.ai/docs/basics/how-to-serve-local-llms-anyw
 | `--api-only`         | Serve the API without the UI |
 | `--disable-tools`    | Turn off server-side tools   |
 | `--secure`           | Cloudflare HTTPS, loopback   |
-| `--cloudflare`       | Public URL plus raw bind     |
+| `--cloudflare`       | Public URL with non-loopback bind |
 <!-- {: .-headers} -->
 
 See: [API options](https://unsloth.ai/docs/basics/api)
@@ -297,6 +276,7 @@ See: [GGUF training](https://github.com/unslothai/unsloth/pull/20872)
 ```sh
 unsloth list-checkpoints --outputs-dir ./outputs
 ```
+<!-- {: data-highlight="list-checkpoints"} -->
 
 #### Export
 
@@ -306,7 +286,7 @@ unsloth export ./outputs/checkpoint-100 ./export-gguf \
 ```
 <!-- {: data-highlight="--format gguf"} -->
 
-`q4_k_m` is the default; `q5_k_m`, `q8_0`, and `f16` are also available.
+Use a checkpoint path printed by `list-checkpoints`. `q4_k_m` is the default; `q5_k_m`, `q8_0`, and `f16` are also available.
 
 See: [Saving to GGUF](https://unsloth.ai/docs/basics/inference-and-deployment/saving-to-gguf)
 
@@ -323,6 +303,39 @@ model.save_pretrained_gguf(
 Use the same chat template and EOS token as training, or exports may produce gibberish.
 
 See: [Saving to GGUF](https://unsloth.ai/docs/basics/inference-and-deployment/saving-to-gguf)
+
+## Agent reference
+
+### Supported agents
+
+| Command                    | Agent           |
+| -------------------------- | --------------- |
+| `unsloth start claude`     | Claude Code     |
+| `unsloth start codex`      | OpenAI Codex    |
+| `unsloth start vscode`     | VS Code Copilot |
+| `unsloth start dsh`        | DeepSeek Harness |
+| --- | --- |
+| `unsloth start opencode`   | OpenCode        |
+| `unsloth start hermes`     | Hermes Agent    |
+| `unsloth start openclaw`   | OpenClaw        |
+| `unsloth start pi`         | Pi              |
+<!-- {: .-headers} -->
+
+See: [Agent list](https://unsloth.ai/docs/integrations/unsloth-start)
+
+### Start flags
+
+| Flag                    | Meaning                     |
+| ----------------------- | --------------------------- |
+| `--context-length N`    | Requested context length    |
+| `--gguf-variant NAME`   | Quantization variant        |
+| `--api-key KEY`         | Key for a remote server     |
+| `--serve` / `--no-serve` | Allow or prevent auto start |
+| `--yolo`                | Agent trust mode            |
+| `--lean`                | Shorter prompts and tools   |
+<!-- {: .-headers} -->
+
+See: [Flags and options](https://unsloth.ai/docs/integrations/unsloth-start)
 
 ## Also see
 

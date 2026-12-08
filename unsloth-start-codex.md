@@ -44,9 +44,18 @@ unsloth start codex --lean
 ### Resume a session
 <!-- {: .-snippet} -->
 
+#### First launch
+
 ```sh
 unsloth start codex --persist
-unsloth start codex --persist resume --last
+```
+<!-- {: data-highlight="--persist"} -->
+
+#### Resume
+
+```sh
+unsloth start codex --persist \
+  resume --last
 ```
 <!-- {: data-highlight="--persist"} -->
 

@@ -21,16 +21,6 @@ links:
 ## Export to GGUF
 <!-- {: .-snippets} -->
 
-### List checkpoints
-<!-- {: .-snippet} -->
-
-```sh
-unsloth list-checkpoints --outputs-dir ./outputs
-```
-<!-- {: data-highlight="list-checkpoints"} -->
-
-**Finds checkpoint paths.** Pass one of these directories to `unsloth export`. See [export models](https://unsloth.ai/docs/new/studio/export).
-
 ### Export a checkpoint
 <!-- {: .-snippet} -->
 
@@ -42,6 +32,17 @@ unsloth export ./outputs/checkpoint-100 \
 <!-- {: data-highlight="--format gguf"} -->
 
 **Writes a GGUF model.** `q4_k_m` is the default; `q5_k_m`, `q8_0`, and `f16` also work. See [saving to GGUF](https://unsloth.ai/docs/basics/inference-and-deployment/saving-to-gguf).
+
+### List checkpoints
+<!-- {: .-snippet} -->
+
+```sh
+unsloth list-checkpoints --outputs-dir ./outputs
+```
+<!-- {: data-highlight="list-checkpoints"} -->
+
+**Finds checkpoint paths.** Pass a printed checkpoint directory to `unsloth export`. See [export models](https://unsloth.ai/docs/new/studio/export).
+
 
 ### Export from Python
 <!-- {: .-snippet} -->

@@ -48,9 +48,9 @@ unsloth start claude --lean
 unsloth start claude \
   --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS
 ```
-<!-- {: data-highlight="--model"} -->
+<!-- {: data-highlight=":UD-IQ4_XS"} -->
 
-**Selects a GGUF quant.** The suffix after `:` picks the variant; Unsloth can start a temporary server when none is running. See [model options](https://unsloth.ai/docs/integrations/unsloth-start).
+**Selects a GGUF quant.** The suffix after `:` picks the variant; Unsloth can start a local server when none is running. See [model options](https://unsloth.ai/docs/integrations/unsloth-start).
 
 ### Resume a session
 <!-- {: .-snippet} -->

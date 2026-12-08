@@ -1,0 +1,54 @@
+<svg class="ill-opencli-bridge" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-opencli-bridge .ill-shell { fill: var(--card); stroke: var(--border); }
+    .ill-opencli-bridge .ill-node { fill: var(--card); stroke: var(--border); }
+    .ill-opencli-bridge .ill-bridge { fill: var(--card); stroke: var(--primary); }
+    .ill-opencli-bridge .ill-rule { fill: none; stroke: var(--border); }
+    .ill-opencli-bridge .ill-ink { fill: var(--foreground); }
+    .ill-opencli-bridge .ill-mute { fill: var(--muted-foreground); }
+    .ill-opencli-bridge .ill-accent { fill: var(--primary); }
+    .ill-opencli-bridge .ill-flow { fill: none; stroke: var(--primary); stroke-width: 1.5; }
+    .ill-opencli-bridge text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-opencli-bridge .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Chrome holds the extension and the logged-in page -->
+  <rect class="ill-shell" x="264" y="22" width="148" height="156" rx="8" />
+  <path class="ill-rule" d="M264 48h148" />
+  <circle class="ill-mute" cx="276" cy="35" r="2.5" />
+  <circle class="ill-mute" cx="285" cy="35" r="2.5" />
+  <circle class="ill-mute" cx="294" cy="35" r="2.5" />
+  <text class="ill-mute" x="306" y="39" font-size="8">Chrome</text>
+
+  <rect class="ill-node" x="8" y="70" width="92" height="60" rx="7" />
+  <text class="ill-ink mono" x="19" y="96" font-size="12">opencli</text>
+  <text class="ill-mute" x="19" y="114" font-size="8.5">Node.js CLI</text>
+
+  <rect class="ill-node" x="140" y="70" width="92" height="60" rx="7" />
+  <text class="ill-ink mono" x="148" y="92" font-size="8.5">localhost:19825</text>
+  <text class="ill-ink" x="148" y="110" font-size="9.5">micro-daemon</text>
+  <text class="ill-mute" x="148" y="123" font-size="8">auto-start</text>
+
+  <rect class="ill-bridge" x="276" y="78" width="124" height="44" rx="6" />
+  <text class="ill-ink" x="288" y="96" font-size="10">Browser Bridge</text>
+  <text class="ill-mute" x="288" y="110" font-size="8.5">extension</text>
+
+  <rect class="ill-node" x="276" y="144" width="124" height="26" rx="6" />
+  <text class="ill-ink" x="288" y="157" font-size="9.5">logged-in page</text>
+  <text class="ill-mute" x="288" y="167" font-size="8">login stays in Chrome</text>
+
+  <path class="ill-flow" d="M100 100h34" />
+  <path class="ill-accent" d="m134 95 6 5-6 5z" />
+  <text class="ill-mute" x="120" y="64" text-anchor="middle" font-size="8">WebSocket</text>
+
+  <path class="ill-flow" d="M232 100h38" />
+  <path class="ill-accent" d="m270 95 6 5-6 5z" />
+  <text class="ill-mute" x="252" y="64" text-anchor="middle" font-size="8">relay</text>
+
+  <path class="ill-flow" d="M338 122v16" />
+  <path class="ill-accent" d="m333 138 5 5 5-5z" />
+  <text class="ill-mute" x="348" y="136" font-size="8">runs in page</text>
+</svg>

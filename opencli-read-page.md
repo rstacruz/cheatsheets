@@ -2,7 +2,7 @@
 title: How to read a web page with OpenCLI
 link_title: Read a page with OpenCLI
 subtitle: Export a rendered page
-description: 'Run `opencli web read --url https://example.com --stdout true -f md` to export a rendered page as Markdown without saving a file.'
+description: 'Run `opencli web read --url https://example.com --stdout true` to export a rendered page as Markdown without saving a file.'
 category: Terminal
 layout: snippet
 parent: /opencli
@@ -25,11 +25,11 @@ links:
 
 ```bash
 opencli web read --url https://example.com \
-  --stdout true -f md
+  --stdout true
 ```
 <!-- {: data-highlight="opencli web read"} -->
 
-**Prints Markdown.** `--stdout true` skips the output file; `-f md` selects Markdown. See [web read](https://opencli.info/docs/adapters/browser/web.html).
+**Prints Markdown.** `--stdout true` streams the page instead of saving a file. See [web read](https://opencli.info/docs/adapters/browser/web.html).
 
 ### Save to a directory
 <!-- {: .-snippet} -->

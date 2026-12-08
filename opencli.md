@@ -57,7 +57,6 @@ Install the [Browser Bridge extension](https://chromewebstore.google.com/detail/
 
 ```bash
 opencli doctor
-opencli profile list
 ```
 <!-- {: data-highlight="opencli doctor"} -->
 
@@ -71,10 +70,11 @@ The local daemon starts on the first browser command. See [Browser Bridge setup]
 ```bash
 opencli list
 opencli list --site hackernews --limit 3
+opencli list --limit 100 --offset 100
 ```
 <!-- {: data-highlight="opencli list"} -->
 
-`list` returns `commands`, `total`, and `nextOffset`. See [Getting started](https://opencli.info/docs/guide/getting-started.html).
+Find commands by site name. See [Getting started](https://opencli.info/docs/guide/getting-started.html).
 
 ### Run a site command
 
@@ -82,7 +82,6 @@ opencli list --site hackernews --limit 3
 opencli hackernews top --limit 5
 opencli bilibili hot --limit 5
 ```
-<!-- {: data-highlight="opencli hackernews top"} -->
 
 Public adapters fetch directly; browser adapters reuse Chrome's login. See [All adapters](https://opencli.info/docs/adapters/).
 
@@ -110,7 +109,7 @@ Structured help gives argument types, defaults, and columns. See [AI workflow](h
 
 ### Open a session
 
-![OpenCLI commands reach logged-in Chrome through a local daemon and extension](/assets/illustrations/opencli-browser-bridge.svg "Commands pass through the local daemon and Chrome extension.")
+![OpenCLI reaches Chrome through a daemon and extension](/assets/illustrations/opencli-browser-bridge.svg "Three hops connect a command to the logged-in page.")
 <!-- {: .-figure } -->
 
 ```bash
@@ -119,7 +118,6 @@ opencli browser state --session work
 opencli browser extract --session work
 opencli browser close --session work
 ```
-<!-- {: data-highlight="browser open"} -->
 
 Owned sessions expire after 10 minutes idle; `close` releases the tab lease. See [Browser Bridge setup](https://opencli.info/docs/guide/browser-bridge.html).
 
@@ -132,7 +130,7 @@ opencli browser unbind --session work
 ```
 <!-- {: data-highlight="browser bind"} -->
 
-Bound tabs keep the user's login and stay attached until `unbind` or tab close. See [Tab targeting](https://opencli.info/docs/guide/browser-bridge.html#tab-targeting).
+Bound tabs stay attached until `unbind`, tab or window close, or daemon restart. See [Session lifecycle](https://opencli.info/docs/guide/browser-bridge.html#session-lifecycle).
 
 ### Target a tab
 
@@ -164,23 +162,14 @@ Native input needs a visible tab; hidden pages return `COMMAND_EXEC`. See [Nativ
 
 ```bash
 opencli web read --url https://example.com \
-  --stdout true -f md
+  --stdout true
 ```
 <!-- {: data-highlight="opencli web read"} -->
 
-`web read` renders in Chrome and exports Markdown; `--wait-for` waits for dynamic content. See [web adapter](https://opencli.info/docs/adapters/browser/web.html).
+`web read` renders in Chrome; `--stdout true` prints Markdown instead of saving a file. See [web adapter](https://opencli.info/docs/adapters/browser/web.html).
 
 ## Adapters
-
-### Discover commands
-
-```bash
-opencli list --site github-trending
-opencli list --limit 100 --offset 100
-```
-<!-- {: data-highlight="opencli list --site"} -->
-
-Version 2.0.3 registers 171 adapters and 1,291 commands. See [All adapters](https://opencli.info/docs/adapters/).
+<!-- {: .-three-column} -->
 
 ### Initialize an adapter
 
@@ -190,7 +179,7 @@ opencli adapter init hn/top
 ```
 <!-- {: data-highlight="opencli adapter init"} -->
 
-Private adapters live under `~/.opencli/clis/<site>/<command>.js`. See [Extending OpenCLI](https://opencli.info/docs/guide/extending-opencli.html).
+Edit the generated file, then check it. See [Extending OpenCLI](https://opencli.info/docs/guide/extending-opencli.html).
 
 ### Check an adapter
 
@@ -215,6 +204,7 @@ opencli adapter test hackernews/top \
 
 ```bash
 opencli plugin create my-cnn
+cd my-cnn
 opencli plugin install file://$(pwd)
 opencli plugin update --all
 ```
@@ -243,7 +233,7 @@ Local files shadow packaged adapters until `reset` removes them. See [Extending 
 | `OPENCLI_PROFILE` | Chrome profile alias for bridge commands |
 | `OPENCLI_WINDOW` | `foreground` or `background` |
 | `OPENCLI_SITE_SESSION` | `ephemeral` or `persistent` |
-| `OPENCLI_SITE_SLOTS` | `site:size[:minMs[-maxMs]]` slot pools |
+| `OPENCLI_SITE_SLOTS` | `site:poolSize[:minMs[-maxMs]]` slot pools |
 | --- | --- |
 | `OPENCLI_BROWSER_CONNECT_TIMEOUT` | Seconds to wait for the bridge |
 | `OPENCLI_BROWSER_COMMAND_TIMEOUT` | Seconds per browser command |

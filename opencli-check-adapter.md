@@ -24,7 +24,7 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-opencli adapter check hackernews/top
+opencli adapter check hackernews/top | jq .
 ```
 <!-- {: data-highlight="opencli adapter check"} -->
 
@@ -32,20 +32,20 @@ opencli adapter check hackernews/top
 
 ```json
 {
+  "ok": true,
   "data": {
-    "commands": 1,
-    "errors": 0,
     "ok": true,
     "results": [
       {
-        "errors": [],
         "label": "hackernews/top",
+        "errors": [],
         "warnings": []
       }
     ],
-    "warnings": 0
-  },
-  "ok": true
+    "errors": 0,
+    "warnings": 0,
+    "commands": 1
+  }
 }
 ```
 
@@ -60,7 +60,7 @@ opencli adapter init hn/top
 ```
 <!-- {: data-highlight="opencli adapter init"} -->
 
-**Scaffolds a local file.** Edit the generated adapter, then check and test it. See [Extending OpenCLI](https://opencli.info/docs/guide/extending-opencli.html).
+**Scaffolds a local file.** Edit the generated adapter, then check `hn/top`. See [Extending OpenCLI](https://opencli.info/docs/guide/extending-opencli.html).
 
 ### Run the adapter
 <!-- {: .-snippet} -->

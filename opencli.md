@@ -114,10 +114,24 @@ Structured help gives argument types, defaults, and columns. See [AI workflow](h
 <!-- {: .-figure } -->
 
 ```bash
+# open an owned tab
 opencli browser open https://example.com \
   --session work
+```
+<!-- {: data-highlight="browser open"} -->
+
+```bash
+# list interactive elements
 opencli browser state --session work
+```
+
+```bash
+# extract page markdown
 opencli browser extract --session work
+```
+
+```bash
+# release the tab lease
 opencli browser close --session work
 ```
 
@@ -126,22 +140,44 @@ opencli browser close --session work
 ### Bind an existing tab
 
 ```bash
+# attach the current Chrome tab
 opencli browser bind --session work
-opencli browser tab list --session work
-opencli browser unbind --session work
 ```
 <!-- {: data-highlight="browser bind"} -->
+
+```bash
+# list target IDs
+opencli browser tab list --session work
+```
+
+```bash
+# detach without closing
+opencli browser unbind --session work
+```
 
 Bound tabs are existing Chrome tabs; they stay attached until `unbind`, tab or window close, or daemon restart. See [Session lifecycle](https://opencli.info/docs/guide/browser-bridge.html#session-lifecycle).
 
 ### Target a tab
 
 ```bash
+# list target IDs
 opencli browser tab list --session work
+```
+
+```bash
+# create a separate tab
 opencli browser tab new \
   https://example.com --session work
+```
+
+```bash
+# make it the default target
 opencli browser tab select <targetId> \
   --session work
+```
+
+```bash
+# target one tab for a command
 opencli browser eval --tab <targetId> \
   'document.title' --session work
 ```
@@ -152,14 +188,24 @@ opencli browser eval --tab <targetId> \
 ### Interact with a page
 
 ```bash
+# click a button by role and name
 opencli browser click --role button \
   --name "Log in" --session work
+```
+<!-- {: data-highlight="browser click"} -->
+
+```bash
+# fill an input exactly
 opencli browser fill "#email" \
   "me@example.com" --session work
+```
+<!-- {: data-highlight="browser fill"} -->
+
+```bash
+# save the viewport
 opencli browser screenshot shot.png \
   --session work
 ```
-<!-- {: data-highlight="browser click; browser fill"} -->
 
 Native input needs a visible tab; hidden pages fail with an error. See [Native input](https://opencli.info/docs/guide/browser-bridge.html#native-input-and-hidden-pages).
 
@@ -209,23 +255,45 @@ opencli adapter test hackernews/top \
 ### Create and install a plugin
 
 ```bash
+# create a plugin directory
 opencli plugin create my-cnn
-cd my-cnn
-opencli plugin install file://$(pwd)
-opencli plugin update --all
 ```
 <!-- {: data-highlight="opencli plugin create"} -->
+
+```bash
+# enter the directory
+cd my-cnn
+```
+
+```bash
+# install from the local path
+opencli plugin install file://$(pwd)
+```
+
+```bash
+# update installed plugins
+opencli plugin update --all
+```
 
 Plugins install into `~/.opencli/plugins/` and join the same command tree. See [Plugins](https://opencli.info/docs/guide/plugins.html).
 
 ### Override an official adapter
 
 ```bash
+# copy an official adapter locally
 opencli adapter eject twitter
-opencli adapter status
-opencli adapter reset twitter
 ```
 <!-- {: data-highlight="opencli adapter eject"} -->
+
+```bash
+# show local overrides
+opencli adapter status
+```
+
+```bash
+# restore the packaged adapter
+opencli adapter reset twitter
+```
 
 Local files shadow packaged adapters until `reset` removes them. See [Extending OpenCLI](https://opencli.info/docs/guide/extending-opencli.html).
 
@@ -257,7 +325,12 @@ Flags take precedence over environment variables. See [Configuration](https://gi
 ### Shell completion
 
 ```bash
+# zsh
 echo 'eval "$(opencli completion zsh)"' >> ~/.zshrc
+```
+
+```bash
+# bash
 opencli completion bash
 ```
 <!-- {: data-highlight="opencli completion"} -->
@@ -267,10 +340,16 @@ Completion covers site names and their commands. See [Tab completion](https://op
 ### Persistent site sessions
 
 ```bash
+# reuse a site's tab
 export OPENCLI_SITE_SESSION=persistent
+```
+<!-- {: data-highlight="OPENCLI_SITE_SESSION"} -->
+
+```bash
+# pool slots for one site
 export OPENCLI_SITE_SLOTS='xiaohongshu:1:1500-3000'
 ```
-<!-- {: data-highlight="OPENCLI_SITE_SESSION; OPENCLI_SITE_SLOTS"} -->
+<!-- {: data-highlight="OPENCLI_SITE_SLOTS"} -->
 
 The range spaces runs with a random delay; keep pool size at 1 for pages that lazy-load in the active tab. See [TypeScript adapters](https://opencli.info/docs/developer/ts-adapter.html).
 

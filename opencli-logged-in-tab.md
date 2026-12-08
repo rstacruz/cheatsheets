@@ -34,13 +34,22 @@ opencli browser bind --session work
 <!-- {: .-snippet} -->
 
 ```bash
+# list target IDs
 opencli browser tab list --session work
+```
+
+```bash
+# read the selected tab
 opencli browser eval --tab <targetId> \
   'document.title' --session work
+```
+<!-- {: data-highlight="--tab"} -->
+
+```bash
+# save the selected tab
 opencli browser screenshot shot.png \
   --session work
 ```
-<!-- {: data-highlight="--tab"} -->
 
 **Targets one tab.** `--tab` uses an ID from `tab list`; `eval` reads the page, and `screenshot` saves an image. See [Tab targeting](https://opencli.info/docs/guide/browser-bridge.html#tab-targeting).
 

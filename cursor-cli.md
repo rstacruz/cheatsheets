@@ -656,3 +656,6 @@ See: [Cloud Agent](https://cursor.com/docs/cloud-agent)
 
 [OpenCode cheatsheet](./opencode)
 <!-- {: .-crosslink} -->
+
+[Grok Build CLI cheatsheet](./grok-build-cli)
+<!-- {: .-crosslink} -->

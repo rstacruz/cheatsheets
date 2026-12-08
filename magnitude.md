@@ -90,7 +90,7 @@ magnitude status
 ```
 <!-- {: data-highlight="magnitude status"} -->
 
-Reports the service, version, address, and active model without starting one.
+Reports the service, version, address, and active model without launching Magnitude.
 
 See: [Run Magnitude](https://docs.magnitude.dev/reference#run-magnitude)
 
@@ -108,11 +108,11 @@ See: [CLI-only install](https://docs.magnitude.dev/installation/cli-only)
 ### Check the API
 
 ```sh
-curl localhost:10100/inference/v1/models
+curl 127.0.0.1:10100/inference/v1/models
 ```
 <!-- {: data-highlight="/inference/v1/models"} -->
 
-On a native install, `{"object":"list","data":[]}` means the API is up; Docker needs the network key.
+On a native install, an empty model list means the API is up; Docker needs the network key.
 
 See: [API overview](https://docs.magnitude.dev/api/overview)
 
@@ -183,7 +183,7 @@ magnitude models pull "MODEL_ID"
 ```
 <!-- {: data-highlight="models pull"} -->
 
-Recommendations pick a quant for your hardware; `pull` also takes Hugging Face links.
+A quant is a compressed copy of a model, chosen to fit your hardware; `pull` also takes Hugging Face links.
 
 See: [Models](https://docs.magnitude.dev/models)
 
@@ -210,7 +210,7 @@ magnitude models stop
 ```
 <!-- {: data-highlight="models stop"} -->
 
-#### Remove
+#### Remove a download
 
 ```sh
 magnitude models rm "MODEL_ID"
@@ -275,7 +275,7 @@ magnitude connections sync codex
 ```
 <!-- {: data-highlight="connections sync"} -->
 
-#### Remove
+#### Disconnect an agent
 
 ```sh
 magnitude connections remove codex
@@ -397,7 +397,7 @@ See: [Configuration file](https://docs.magnitude.dev/reference/configuration-fil
 | `magnitude update install 0.3.16` | Switch to and pin a version |
 <!-- {: .-headers} -->
 
-Every `hardware`, `models`, and `hf` command also accepts `--json`.
+Every `hardware` and `models` command also accepts `--json`.
 
 See: [CLI reference](https://docs.magnitude.dev/reference)
 

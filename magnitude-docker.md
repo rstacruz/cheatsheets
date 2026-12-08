@@ -60,7 +60,7 @@ docker exec magnitude magnitude \
 
 ```sh
 curl -H "Authorization: Bearer KEY" \
-  http://localhost:10100/inference/v1/models
+  http://127.0.0.1:10100/inference/v1/models
 ```
 <!-- {: data-highlight="Authorization: Bearer KEY"} -->
 

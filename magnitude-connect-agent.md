@@ -72,4 +72,4 @@ curl http://127.0.0.1:10100/inference/v1/models
 ```
 <!-- {: data-highlight="/inference/v1/models"} -->
 
-**Lists available models.** Use an exact `id` from this response in agent settings. See [API overview](https://docs.magnitude.dev/api/overview).
+**Lists available models.** Use the exact `id` from this response with `--set-model`. See [API overview](https://docs.magnitude.dev/api/overview).

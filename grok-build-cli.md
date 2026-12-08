@@ -75,6 +75,9 @@ See: [Authentication](https://docs.grok.com/build/enterprise#authentication)
 
 ### First session
 
+![The prompt box sits below the scrollback; an @path appears as a chip inside it](/assets/illustrations/grok-first-session.svg "Type below; @ paths attach files.")
+<!-- {: .-figure} -->
+
 ```bash
 cd your-project
 grok
@@ -278,7 +281,7 @@ See: [Sessions](https://docs.grok.com/build/features/sessions#rewinding)
 
 ## Slash commands
 
-### Session commands
+### Chat sessions
 
 | Command | What it does |
 | --- | --- |
@@ -287,20 +290,33 @@ See: [Sessions](https://docs.grok.com/build/features/sessions#rewinding)
 | `/sessions` | Switch, rename, or close sessions |
 | `/rename <title>` | Rename the current session |
 | `/fork` | Branch the current session |
+| `/quit` | Exit (alias `/exit`) |
+
+See: [Modes and commands](https://docs.grok.com/build/modes-and-commands#core-tui-commands)
+
+### Context and model
+
+| Command | What it does |
+| --- | --- |
 | `/model <name>` | Switch models (alias `/m`) |
 | `/effort` | Set reasoning effort |
 | `/context` | Show context usage |
 | `/compact [context]` | Compact conversation history |
 | `/rewind` | Return to an earlier turn |
+
+See: [Modes and commands](https://docs.grok.com/build/modes-and-commands#core-tui-commands)
+
+### Tools and settings
+
+| Command | What it does |
 | --- | --- |
 | `/usage` | View credits and billing |
 | `/settings` | Open settings (alias `/config`) |
 | `/vim-mode` | Toggle Vim scrollback keys |
-| `/terminal-setup` | Check terminal and clipboard setup |
+| `/terminal-setup` | Check terminal setup |
 | `/import-claude` | Import Claude Code settings |
 | `/resume-claude [session]` | Continue a Claude Code session |
 | `/resume-codex [session]` | Continue a Codex session |
-| `/quit` | Exit (alias `/exit`) |
 
 See: [Modes and commands](https://docs.grok.com/build/modes-and-commands#core-tui-commands)
 
@@ -333,7 +349,7 @@ See: [Workflows](https://docs.grok.com/build/modes-and-commands#workflows)
 
 ## Interactive mode
 
-### Keyboard shortcuts
+### Essentials
 
 | Shortcut | Action |
 | --- | --- |
@@ -342,18 +358,26 @@ See: [Workflows](https://docs.grok.com/build/modes-and-commands#workflows)
 | `Ctrl+P` | Open the command palette |
 | `?` | Open the command palette outside the prompt |
 | `Ctrl+.` | Show keyboard shortcuts |
-| `Ctrl+T` | Toggle the todo pane |
+| `Ctrl+Q` | Quit (press twice) |
+
+<!-- {: .-shortcuts} -->
+
+See: [Keyboard shortcuts](https://docs.grok.com/build/keyboard-shortcuts#essentials)
+
+### Panels and session
+
+| Shortcut | Action |
 | --- | --- |
+| `Ctrl+T` | Toggle the todo pane |
 | `Ctrl+R` | Open the session picker |
 | `Ctrl+L` | Open extensions |
 | `Ctrl+N` | New session (press twice) |
-| `Ctrl+Q` | Quit (press twice) |
 | `Esc Esc` | Clear the prompt, or rewind when empty |
 | `Tab` | Switch between prompt and scrollback |
 
 <!-- {: .-shortcuts} -->
 
-See: [Keyboard shortcuts](https://docs.grok.com/build/keyboard-shortcuts)
+See: [Keyboard shortcuts](https://docs.grok.com/build/keyboard-shortcuts#panels-and-session)
 
 ### Input and shell
 

@@ -51,10 +51,13 @@ if err != nil {
 
 **Redirects on failure.** Failed forms keep their old input and errors. See [Handling the request](https://laravel.com/go/docs/validation#handling-the-request).
 
-### Show errors
+### Test errors
 <!-- {: .-snippet} -->
 
 ```go
+client := tests.New(t)
+form := url.Values{"title": {""}}
+
 client.From("/posts/create").
     Post("/posts", form).
     AssertRedirectBackWithErrors("title")

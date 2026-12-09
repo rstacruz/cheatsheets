@@ -37,8 +37,10 @@ route.Middleware(auth.Authenticate{}).
 <!-- {: .-snippet} -->
 
 ```go
-err := auth.Attempt(r,
-    form.Email, form.Password, false)
+if err := auth.Attempt(r, form.Email,
+    form.Password, false); err != nil {
+    return web.Fail(err)
+}
 ```
 <!-- {: data-highlight="auth.Attempt("} -->
 
@@ -58,7 +60,9 @@ user := models.CurrentUser(r)
 <!-- {: .-snippet} -->
 
 ```go
-auth.Logout(r)
+if err := auth.Logout(r); err != nil {
+    return web.Fail(err)
+}
 return web.Redirect("/")
 ```
 <!-- {: data-highlight="auth.Logout("} -->

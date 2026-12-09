@@ -26,6 +26,9 @@ links:
 ```go
 post, err := model.FromRoute[models.Post](
     r, "post")
+if err != nil {
+    return web.Fail(err)
+}
 ```
 <!-- {: data-highlight="model.FromRoute["} -->
 

@@ -1,7 +1,7 @@
 ---
 title: Laravel Go
 subtitle: Full-stack Go application framework
-logo: { set: icon-park-outline, name: application }
+logo: { set: icon-park-outline, name: code-one }
 category: C-like
 created_at: 2026-12-10
 updated: 2026-12-10
@@ -61,7 +61,7 @@ laravel dev
 ```
 <!-- {: data-highlight="laravel new"} -->
 
-`laravel dev` starts the app, queue worker, and Vite at `http://127.0.0.1:8000`.
+`laravel dev` starts the app, queue worker, and Vite Plus; the app listens on `http://127.0.0.1:8000`.
 
 See: [Creating an application](https://laravel.com/go/docs/installation#creating-your-application)
 
@@ -245,7 +245,7 @@ Copy only allowed fields into the model, so a client cannot set hidden columns.
 
 See: [Handling the request](https://laravel.com/go/docs/validation#handling-the-request)
 
-### Partial fields
+### Optional fields
 
 ```go
 type EditProfile struct {
@@ -259,7 +259,7 @@ Missing fields are skipped; a pointer can hold `null` to clear a value.
 
 See: [Fields a request may leave out](https://laravel.com/go/docs/validation#fields-a-request-may-leave-out)
 
-## Models and migrations
+## Models
 
 ### Declare a model
 
@@ -272,42 +272,10 @@ type Post struct {
     UpdatedAt time.Time `json:"updated_at"`
 }
 ```
-<!-- {: data-highlight=",default"} -->
 
 Tables and columns follow naming conventions; use `TableName()` or `db` tags to override.
 
 See: [Declaring models](https://laravel.com/go/docs/models#declaring-models)
-
-### Generate a migration
-
-```sh
-laravel make:migration create_posts_table
-laravel migrate
-```
-<!-- {: data-highlight="make:migration"} -->
-
-The generator registers the migration in `database/migrations/migrations.go`.
-
-See: [Generating migrations](https://laravel.com/go/docs/migrations#generating-migrations)
-
-### Define a schema
-
-#### database/migrations/..._create_posts_table.go
-
-```go
-func createPostsTable(ctx context.Context) error {
-    return schema.Create(ctx, "posts", func(table *schema.Blueprint) {
-        table.ID()
-        table.String("title")
-        table.Timestamps()
-    })
-}
-```
-<!-- {: data-highlight="schema.Create("} -->
-
-Use `laravel migrate:fresh --seed` to rebuild a local database from scratch.
-
-See: [Migration structure](https://laravel.com/go/docs/migrations#migration-structure)
 
 ### Query models
 
@@ -342,12 +310,44 @@ if err := model.Create(r, &post); err != nil {
 err := model.Update(r, &post,
     db.Values{"title": "Updated"})
 ```
-<!-- {: data-highlight="db.Values{"} -->
+<!-- {: data-highlight="model.Update("} -->
 
-`Create` fills generated keys and timestamps; `Update` writes only the columns you list.
+`Create` fills keys and timestamps; `Update` writes listed columns plus `updated_at`.
 
 See: [Creating models](https://laravel.com/go/docs/models#creating-models), [Updating models](https://laravel.com/go/docs/models#updating-models)
 
+## Migrations
+
+### Generate a migration
+
+```sh
+laravel make:migration create_posts_table
+laravel migrate
+```
+<!-- {: data-highlight="make:migration"} -->
+
+The generator registers the migration in `database/migrations/migrations.go`.
+
+See: [Generating migrations](https://laravel.com/go/docs/migrations#generating-migrations)
+
+### Define a schema
+
+#### database/migrations/..._create_posts_table.go
+
+```go
+func createPostsTable(ctx context.Context) error {
+    return schema.Create(ctx, "posts", func(table *schema.Blueprint) {
+        table.ID()
+        table.String("title")
+        table.Timestamps()
+    })
+}
+```
+<!-- {: data-highlight="schema.Create("} -->
+
+Use `laravel migrate:fresh --seed` to rebuild a local database from scratch.
+
+See: [Migration structure](https://laravel.com/go/docs/migrations#migration-structure)
 ## Inertia
 
 ### Render with props
@@ -448,6 +448,7 @@ See: [Running work concurrently](https://laravel.com/go/docs/tasks#running-work-
 ```go
 r.Background(func(ctx context.Context) error {
     _, err := httpclient.JSON(map[string]int{"id": id}).
+        EnsureSuccessful().
         Post(ctx, "https://example.com/webhook")
     return err
 })
@@ -549,7 +550,7 @@ id, err := workflow.Start(r,
 ```
 <!-- {: data-highlight="workflow.Start("} -->
 
-Register the workflow in `workflows.All`; runs need a worker on a delaying connection.
+Register the workflow in `workflows.All`; sleeps need a queue connection that can delay jobs.
 
 See: [Starting runs](https://laravel.com/go/docs/workflows#starting-runs)
 
@@ -562,7 +563,7 @@ if err := run.Sleep(24 * time.Hour); err != nil {
 token := workflow.Token[Decision]("expenses.42.decision")
 decision, err := run.WaitFor(token)
 ```
-<!-- {: data-highlight="run.WaitFor("} -->
+<!-- {: data-highlight="run.Sleep; run.WaitFor"} -->
 
 Sleeps pause a run; waits resume when another part of the app supplies the token.
 
@@ -571,11 +572,18 @@ See: [Sleeping](https://laravel.com/go/docs/workflows#sleeping), [Waiting and re
 ### Resume a run
 
 ```go
-resumed, err := workflow.Resume(r, token, workflows.Approved)
+resumed, err := workflow.Resume(r,
+    token, workflows.Approved)
+if err != nil {
+    return web.Fail(err)
+}
+if resumed == workflow.ResumeNotFound {
+    return web.Redirect("/expenses")
+}
 ```
 <!-- {: data-highlight="workflow.Resume("} -->
 
-`ResumeDelivered` wakes the waiting run; an unclaimed token returns `ResumeNotFound`.
+`Resume` returns `ResumeDelivered` when an unfinished run takes the value; an unclaimed token returns `ResumeNotFound`.
 
 See: [Waiting and resuming](https://laravel.com/go/docs/workflows#waiting-and-resuming)
 
@@ -586,7 +594,6 @@ laravel workflow:list
 laravel workflow:show ID
 laravel workflow:retry ID
 ```
-<!-- {: data-highlight="workflow:list"} -->
 
 Commands list, show, retry, cancel, and prune runs; `workflow.Find` returns the same data in Go.
 
@@ -633,7 +640,7 @@ if user == nil {
 ```
 <!-- {: data-highlight="CurrentUser("} -->
 
-`CurrentUser` wraps `r.User`; it returns `nil` for guests on public pages.
+`CurrentUser` wraps `auth.User`; it returns `nil` for guests on public pages.
 
 See: [Retrieving the logged-in user](https://laravel.com/go/docs/authentication#retrieving-the-logged-in-user)
 
@@ -641,13 +648,17 @@ See: [Retrieving the logged-in user](https://laravel.com/go/docs/authentication#
 
 ```go
 func Destroy(r *web.Request) *web.Response {
-    auth.Logout(r)
+    if err := auth.Logout(r); err != nil {
+        return web.Fail(err)
+    }
+    inertia.ClearHistory(r)
+
     return web.Redirect("/")
 }
 ```
 <!-- {: data-highlight="auth.Logout("} -->
 
-Logout clears the session and the remember-me cookies.
+Logout clears the session; `inertia.ClearHistory` clears page history when `EncryptHistory` is on.
 
 See: [Logging out](https://laravel.com/go/docs/authentication#logging-out)
 
@@ -691,7 +702,6 @@ client.Get("/posts/1").
 
 client.Get("/missing").AssertNotFound()
 ```
-<!-- {: data-highlight="AssertOK()"} -->
 
 Assertions chain; `AssertInertia` and `AssertProp` check page components.
 

@@ -24,7 +24,8 @@ links:
 <!-- {: .-snippet} -->
 
 ```go
-route.Get("/posts", posts.Index)
+route.Get("/posts/{post}", posts.Show).
+    Name("posts.show")
 ```
 <!-- {: data-highlight="route.Get("} -->
 
@@ -45,9 +46,9 @@ route.Get("/posts/{post}", posts.Show).
 <!-- {: .-snippet} -->
 
 ```go
-return web.RedirectRoute(
-    "posts.show", "post", post.ID)
+link, err := urls.Route(r, "posts.show",
+    "post", post.ID)
 ```
-<!-- {: data-highlight="RedirectRoute("} -->
+<!-- {: data-highlight="urls.Route("} -->
 
 **Uses the route name.** Links keep working when the path changes. See [Named routes](https://laravel.com/go/docs/routing#named-routes).

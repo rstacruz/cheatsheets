@@ -29,7 +29,7 @@ jupyter nbconvert --to html report.ipynb
 ```
 <!-- {: data-highlight="--to html"} -->
 
-**Writes one self-contained file.** Cell images and attachments are embedded as base64. See [nbconvert usage](https://nbconvert.readthedocs.io/en/latest/usage.html)
+**Writes one file.** Cell images and attachments are embedded as base64. See [nbconvert usage](https://nbconvert.readthedocs.io/en/latest/usage.html)
 
 ### Pick a template
 <!-- {: .-snippet} -->

@@ -61,7 +61,7 @@ links:
 
 **Skips reloading.** `%aimport` marks modules to include or exclude. See [autoreload](https://ipython.readthedocs.io/en/stable/config/extensions/autoreload.html)
 
-### Check the limits
+### Turn it off
 <!-- {: .-snippet} -->
 
 ```python
@@ -69,4 +69,4 @@ links:
 ```
 <!-- {: data-highlight="%autoreload 0"} -->
 
-**Turns reloading off.** C extensions cannot reload and changed enums may not compare equal; use `%autoreload 0` before a restart. See [autoreload](https://ipython.readthedocs.io/en/stable/config/extensions/autoreload.html)
+**Turns reloading off.** C extensions cannot reload and changed enums may not compare equal; restart the kernel when needed. See [autoreload](https://ipython.readthedocs.io/en/stable/config/extensions/autoreload.html)

@@ -97,8 +97,8 @@ Reopen a listed URL to reconnect with its token. See: [Server security](https://
 
 | Key | Mode |
 | --- | --- |
-| `Esc` | Command mode: acts on cells |
-| `Enter` | Edit mode: types in cell |
+| `Esc` | Command mode: keys act on cells |
+| `Enter` | Edit mode: typing edits the cell |
 <!-- {: .-shortcuts} -->
 
 In Lab 4, a selected cell has a gray border in command mode and a blue one in edit mode.
@@ -373,9 +373,16 @@ jupyter nbconvert --to notebook --execute report.ipynb
 ```sh
 jupyter nbconvert --to html --execute --allow-errors report.ipynb
 ```
-<!-- {: data-highlight="--allow-errors"} -->
+<!-- {: data-highlight="--execute"} -->
 
-Execution stops at a cell error unless `--allow-errors` is set; `--to notebook --inplace` overwrites the input.
+#### Overwrite in place
+
+```sh
+jupyter nbconvert --to notebook --execute --inplace report.ipynb
+```
+<!-- {: data-highlight="--inplace"} -->
+
+Execution stops at a cell error unless `--allow-errors` is set.
 
 See: [nbconvert usage](https://nbconvert.readthedocs.io/en/latest/usage.html)
 
@@ -386,7 +393,7 @@ jupyter nbconvert --to html --no-input report.ipynb
 ```
 <!-- {: data-highlight="--no-input"} -->
 
-`--no-input` hides code input and prompts but keeps outputs. `--template` picks `lab`, `classic`, or `basic`.
+`--no-input` hides code input and prompts but keeps outputs.
 
 See: [Configuration options](https://nbconvert.readthedocs.io/en/stable/config_options.html)
 

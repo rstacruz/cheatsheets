@@ -129,7 +129,7 @@ export const SheetFrontmatterSchema = z
       .enum(['t1', 't2', 't3', 't4'])
       .optional()
       .describe(
-        'Review tier: t1 every 14 days, t2 every 28 days, t3 every 56 days, t4 best effort; see `_docs/tiers.md`. Snippets inherit it from `parent` and must not set it. A t1 <title> ends with the `updated` month and year.'
+        'Review tier: t1 every 14 days, t2 every 28 days, t3 every 56 days, t4 best effort; see `_docs/tiers.md`. Snippets inherit it from `parent` and must not set it. A t1, t2, or t3 title updated in the last six weeks ends with the `updated` month and year.'
       ),
     layout: z
       .enum(['snippet'])

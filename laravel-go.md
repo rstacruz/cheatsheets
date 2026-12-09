@@ -348,6 +348,7 @@ func createPostsTable(ctx context.Context) error {
 Use `laravel migrate:fresh --seed` to rebuild a local database from scratch.
 
 See: [Migration structure](https://laravel.com/go/docs/migrations#migration-structure)
+
 ## Inertia
 
 ### Render with props

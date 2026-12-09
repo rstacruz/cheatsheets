@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: router }
 category: C-like
 layout: snippet
 parent: /laravel-go
-description: 'Register handlers with `route.Get("/posts", posts.Index)` in `routes/web.go`; API paths live in `routes/api.go` under `/api`.'
+description: 'Register handlers with `route.Get("/posts/{post}", posts.Show).Name("posts.show")` in `routes/web.go`; API paths live in `routes/api.go`.'
 created_at: 2026-12-10
 updated: 2026-12-10
 last_verified_with: "Laravel Go 0.3.0 (go.laravel.com), CLI 0.5.2."

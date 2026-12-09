@@ -5,7 +5,7 @@ subtitle: Manage Worker secrets
 category: Devops
 layout: snippet
 parent: /cloudflare-cli
-description: 'Run `cf workers secrets update API_KEY --worker my-worker` to add a secret and deploy a new Worker Version with the Cloudflare CLI.'
+description: 'Run `cf workers secrets update API_KEY --worker my-worker` to add a secret and create a new Worker Version with the Cloudflare CLI.'
 logo: { set: icon-park-outline, name: key }
 last_verified_with: "Cloudflare CLI (cf) 1.0.0."
 created_at: 2026-12-10

@@ -184,12 +184,12 @@ See: [Deploy](https://developers.cloudflare.com/cf/projects/#deploy)
 ### Deploy prebuilt output
 
 ```sh
-cf build --mode staging
-cf deploy --prebuilt --mode staging
+cf build
+cf deploy --prebuilt
 ```
 <!-- {: data-highlight="--prebuilt"} -->
 
-Build once, then upload the same output from another job or machine.
+Build once, then upload the same output from another job or machine. With `--mode`, both commands must use the same mode.
 
 See: [Deploy a prebuilt build](https://developers.cloudflare.com/cf/projects/#deploy-a-prebuilt-build)
 
@@ -224,9 +224,9 @@ See: [Upload a version](https://developers.cloudflare.com/cf/projects/#upload-a-
 ```sh
 cf previews deploy --preview-name my-feature
 ```
-<!-- {: data-highlight="--preview-name"} -->
+<!-- {: data-highlight="cf previews deploy"} -->
 
-Builds with `isPreview` set; the name defaults to the current Git branch.
+Builds with `isPreview` set; the name defaults to the current CI or Git branch, so pass `--preview-name` when none is available.
 
 See: [Deploy a preview](https://developers.cloudflare.com/cf/projects/#deploy-a-preview)
 
@@ -246,7 +246,7 @@ See: [Wrangler to cf reference](https://developers.cloudflare.com/cf/wrangler/re
 ```sh
 cf workers secrets update API_KEY --worker my-worker
 ```
-<!-- {: data-highlight="cf workers secrets"} -->
+<!-- {: data-highlight="cf workers secrets update"} -->
 
 Creates a new Worker Version with the secret; `put` in Wrangler is `update` here.
 
@@ -256,10 +256,11 @@ See: [Secrets](https://developers.cloudflare.com/cf/wrangler/reference/#secrets)
 
 ```sh
 cf workers types
+# creates .cloudflare/types/index.d.ts
 ```
 <!-- {: data-highlight="cf workers types"} -->
 
-Writes `.cloudflare/types/index.d.ts` from `cloudflare.config.ts`.
+Generated from `cloudflare.config.ts`.
 
 See: [Generate types](https://developers.cloudflare.com/cf/projects/#generate-types)
 
@@ -288,10 +289,12 @@ See: [Programmatic configuration](https://developers.cloudflare.com/cf/projects/
 ### Declare bindings
 
 ```ts
-env: {
-  API_ORIGIN: bindings.text('https://api.example.com'),
-  DB: bindings.d1({ name: 'application-db' }),
-  API_KEY: bindings.secret(),
+worker: {
+  env: {
+    API_ORIGIN: bindings.text('https://api.example.com'),
+    DB: bindings.d1({ name: 'application-db' }),
+    API_KEY: bindings.secret(),
+  },
 },
 ```
 <!-- {: data-highlight="bindings.d1; bindings.secret"} -->
@@ -303,13 +306,15 @@ See: [Declare bindings](https://developers.cloudflare.com/cf/projects/cloudflare
 ### Declare triggers
 
 ```ts
-triggers: [
-  triggers.fetch({
-    pattern: 'api.example.com/*',
-    zone: 'example.com',
-  }),
-  triggers.scheduled({ schedule: '0 * * * *' }),
-],
+worker: {
+  triggers: [
+    triggers.fetch({
+      pattern: 'api.example.com/*',
+      zone: 'example.com',
+    }),
+    triggers.scheduled({ schedule: '0 * * * *' }),
+  ],
+},
 ```
 <!-- {: data-highlight="triggers.fetch; triggers.scheduled"} -->
 
@@ -415,11 +420,11 @@ cf --profile work zones list
 ```
 <!-- {: data-highlight="cf auth activate"} -->
 
-A profile bound to a directory applies to it and its subdirectories.
+Running `cf auth activate` here binds the profile to the current directory and its subdirectories.
 
 See: [Use named profiles](https://developers.cloudflare.com/cf/get-started/#use-named-profiles)
 
-### Authenticate CI
+### Authenticate in CI
 
 ```sh
 export CLOUDFLARE_API_TOKEN=TOKEN
@@ -435,11 +440,10 @@ See: [Use cf in CI](https://developers.cloudflare.com/cf/ci/)
 
 ```sh
 export CLOUDFLARE_ZONE_ID=ZONE_ID
-cf dns records list -z example.com
 ```
-<!-- {: data-highlight="CLOUDFLARE_ZONE_ID; -z example.com"} -->
+<!-- {: data-highlight="CLOUDFLARE_ZONE_ID"} -->
 
-Set the variable for scripts, or pass `-z` to override it.
+Pass `-z example.com` to override it for one command.
 
 See: [Select a zone](https://developers.cloudflare.com/cf/get-started/#select-a-zone)
 
@@ -476,7 +480,7 @@ See: [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/
 | `wrangler types`          | `cf workers types`            |
 | `wrangler tail NAME`      | `cf observability tail --worker NAME` |
 | `wrangler secret put KEY` | `cf workers secrets update KEY` |
-| `wrangler --env staging`  | `cf --mode staging`           |
+| `wrangler deploy --env staging` | `cf deploy --mode staging`    |
 <!-- {: .-headers } -->
 
 Environments become branches on `mode`; configs are not merged.

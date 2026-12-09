@@ -23,7 +23,7 @@ links:
 ### Build the body
 <!-- {: .-snippet} -->
 
-```sh
+```bash
 BODY='{"type":"A","name":"test",'
 BODY+='"content":"192.0.2.1"}'
 ```

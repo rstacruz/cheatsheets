@@ -38,11 +38,14 @@ inertia::render("Users/Show", props! {
 <!-- {: .-snippet} -->
 
 ```rust
-posts => inertia::defer(async move || {
-    Post::query().get().await
+inertia::render("Users/Show", props! {
+    user,
+    posts => inertia::defer(async move || {
+        Post::query().get().await
+    })
+    .group("posts")
+    .rescue(),
 })
-.group("posts")
-.rescue(),
 ```
 <!-- {: data-highlight=".group("} -->
 
@@ -53,6 +56,8 @@ posts => inertia::defer(async move || {
 
 ```tsx
 import { Deferred } from "@inertiajs/react";
+
+type Post = { id: number; title: string };
 
 export default function Show(
     { posts }: { posts?: Post[] },
@@ -71,6 +76,6 @@ export default function Show(
     );
 }
 ```
-<!-- {: data-highlight="<Deferred"} -->
+<!-- {: data-highlight="fallback={"} -->
 
 **Renders a placeholder while loading.** Inertia requests the prop once the page mounts. See [Deferred props](https://laravel.com/rust/docs/0.x/inertia#deferred-props).

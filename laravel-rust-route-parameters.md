@@ -39,6 +39,10 @@ pub async fn show(
 <!-- {: .-snippet} -->
 
 ```rust
+route.get("/posts/{post}/comments/{comment}",
+    comments::show_comment,
+);
+
 pub async fn show_comment(
     Params((post, comment)): Params<(u64, u64)>,
 ) -> String {
@@ -60,6 +64,7 @@ route.get(
     archive::show,
 );
 ```
+<!-- {: data-highlight="{month?}"} -->
 
 #### Handler
 
@@ -76,7 +81,6 @@ pub async fn show(
     format!("Archive {}", params.year)
 }
 ```
-<!-- {: data-highlight="Params<ArchiveParams>"} -->
 
 **Makes trailing segments optional.** A missing month arrives as `None`. See [Optional parameters](https://laravel.com/rust/docs/0.x/routing#optional-parameters).
 

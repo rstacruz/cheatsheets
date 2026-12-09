@@ -87,7 +87,6 @@ See: [Running the application](https://laravel.com/rust/docs/0.x/installation#ru
 
 ```sh
 laravel route:list
-laravel list
 ```
 <!-- {: data-highlight="route:list"} -->
 
@@ -157,7 +156,7 @@ See: [Route parameters](https://laravel.com/rust/docs/0.x/routing#route-paramete
 route.redirect("/here", "/there");
 route.permanent_redirect("/posts/{post}", "/articles/{post}");
 ```
-<!-- {: data-highlight="permanent_redirect"} -->
+<!-- {: data-highlight="route.redirect(; route.permanent_redirect("} -->
 
 Inertia pages render directly with `route.inertia("/pricing", "Pricing")`.
 
@@ -208,7 +207,6 @@ quantity: u32,
 #[validate(required, one_of("draft", "published"))]
 status: String,
 ```
-<!-- {: data-highlight="one_of("} -->
 
 Every input must declare `anyone`, `authenticated`, or an authorize hook.
 
@@ -217,6 +215,7 @@ See: [Available rules](https://laravel.com/rust/docs/0.x/validation#rules)
 ### Partial updates
 
 ```rust
+#[laravel::input]
 #[validate(authenticated)]
 pub struct EditProfile {
     pub name: Sometimes<String>,
@@ -242,6 +241,7 @@ pub struct Post {
     pub body: Option<String>,
     #[default]
     pub votes: i64,
+    pub published_at: Option<Timestamp>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 }
@@ -298,7 +298,7 @@ See: [Creating models](https://laravel.com/rust/docs/0.x/models#creating-models)
 laravel make:migration create_posts_table
 laravel migrate
 ```
-<!-- {: data-highlight="make:migration"} -->
+<!-- {: data-highlight="make:migration; laravel migrate"} -->
 
 Each file defines one `migrate` function.
 
@@ -314,12 +314,13 @@ pub async fn migrate(
         table.id();
         table.foreign_id("user_id").constrained();
         table.string("title");
+        table.timestamp("published_at").nullable();
         table.timestamps();
         table.index(["user_id", "title"]);
     }).await
 }
 ```
-<!-- {: data-highlight="table.timestamps()"} -->
+<!-- {: data-highlight="tx.schema().create("} -->
 
 The schema builder generates SQL for each supported database.
 
@@ -345,7 +346,7 @@ pub async fn show(post: Post) -> Page {
     inertia::render("Posts/Show", props! { post })
 }
 ```
-<!-- {: data-highlight="props!"} -->
+<!-- {: data-highlight="inertia::render("} -->
 
 `Posts/Show` maps to `resources/js/pages/Posts/Show.tsx`.
 
@@ -575,7 +576,7 @@ pub async fn show(user: Authenticated<User>) -> Page {
 ```
 <!-- {: data-highlight="Authenticated<"} -->
 
-`Auth<User>` returns `Option<User>` for guests and users alike.
+`Authenticated<User>` requires a signed-in user. On routes open to guests, extract `Auth<User>` and call `auth.user().await?` for an `Option<User>`.
 
 See: [Retrieving the logged-in user](https://laravel.com/rust/docs/0.x/authentication#retrieving-the-logged-in-user)
 
@@ -602,7 +603,7 @@ async fn posts_are_listed(app: Application) {
     app.get("/posts").await.assert_ok().assert_see("Posts");
 }
 ```
-<!-- {: data-highlight="assert_ok"} -->
+<!-- {: data-highlight="app.get("} -->
 
 Requests run through the full middleware stack.
 
@@ -650,8 +651,5 @@ See: [Running tests](https://laravel.com/rust/docs/0.x/testing#running-tests)
 
 ## Also see
 
-[Laravel cheatsheet](./laravel)
-<!-- {: .-crosslink} -->
-
-[Laravel Go cheatsheet](./laravel-go)
-<!-- {: .-crosslink} -->
+- [Laravel cheatsheet](./laravel) — PHP implementation of Laravel.
+- [Laravel Go cheatsheet](./laravel-go) — Go implementation of Laravel.

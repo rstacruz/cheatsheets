@@ -28,7 +28,7 @@ async fn posts_are_listed(app: Application) {
     app.get("/posts").await.assert_ok();
 }
 ```
-<!-- {: data-highlight="assert_ok"} -->
+<!-- {: data-highlight="app.get("} -->
 
 **Runs the full middleware stack.** No network port is bound. See [Making requests](https://laravel.com/rust/docs/0.x/testing#making-requests).
 

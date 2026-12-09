@@ -8,7 +8,7 @@ parent: /laravel-rust
 created_at: 2026-12-10
 updated: 2026-12-10
 last_verified_with: "Laravel Rust 0.x (beta)."
-description: 'Call `ProcessPodcast { podcast }.dispatch().await?` to queue a Laravel Rust job; add `.on_queue()` or `.delay()` before awaiting.'
+description: 'Call `ProcessPodcast { podcast_id }.dispatch().await?` to queue a Laravel Rust job; add `.on_queue()` or `.delay()` before awaiting.'
 links:
   - title: Queues
     url: https://laravel.com/rust/docs/0.x/queues
@@ -18,6 +18,18 @@ links:
 
 ## Dispatch a queue job
 <!-- {: .-snippets} -->
+
+### Dispatch the job
+<!-- {: .-snippet} -->
+
+```rust
+ProcessPodcast { podcast_id }
+    .dispatch()
+    .await?;
+```
+<!-- {: data-highlight=".dispatch()"} -->
+
+**Queues the job.** The handler responds without waiting for `handle`. See [Dispatching jobs](https://laravel.com/rust/docs/0.x/queues#dispatching-jobs).
 
 ### Define a job
 <!-- {: .-snippet} -->
@@ -41,18 +53,6 @@ impl ProcessPodcast {
 
 **Defines the queued work.** Put each job in `src/jobs`, one struct per file. See [Creating jobs](https://laravel.com/rust/docs/0.x/queues#creating-jobs).
 
-### Dispatch the job
-<!-- {: .-snippet} -->
-
-```rust
-ProcessPodcast { podcast_id }
-    .dispatch()
-    .await?;
-```
-<!-- {: data-highlight=".dispatch()"} -->
-
-**Queues the job.** The handler responds without waiting for `handle`. See [Dispatching jobs](https://laravel.com/rust/docs/0.x/queues#dispatching-jobs).
-
 ### Choose a queue and delay
 <!-- {: .-snippet} -->
 
@@ -63,7 +63,7 @@ ProcessPodcast { podcast_id }
     .delay(10.minutes())
     .await?;
 ```
-<!-- {: data-highlight="on_queue("} -->
+<!-- {: data-highlight="on_queue(; delay("} -->
 
 **Routes and schedules the job.** Awaiting `dispatch` returns the `JobId`. See [Connections, queues, and delays](https://laravel.com/rust/docs/0.x/queues#connections-queues-and-delays).
 

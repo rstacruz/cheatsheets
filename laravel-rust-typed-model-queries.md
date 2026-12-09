@@ -19,24 +19,6 @@ links:
 ## Query typed models
 <!-- {: .-snippets} -->
 
-### Declare a model
-<!-- {: .-snippet} -->
-
-```rust
-#[model]
-pub struct Post {
-    pub id: i64,
-    pub title: String,
-    #[default]
-    pub votes: i64,
-    pub created_at: Timestamp,
-    pub updated_at: Timestamp,
-}
-```
-<!-- {: data-highlight="#[model]"} -->
-
-**Maps fields to columns.** `Option<T>` marks nullable columns and `#[default]` marks database defaults. See [Declaring models](https://laravel.com/rust/docs/0.x/models#declaring-models).
-
 ### Filter and sort
 <!-- {: .-snippet} -->
 
@@ -48,9 +30,28 @@ let posts = Post::query()
     .get()
     .await?;
 ```
-<!-- {: data-highlight="Post::votes.gt("} -->
+<!-- {: data-highlight="Post::votes.gt(; .order_by("} -->
 
 **Checks columns at compile time.** Comparing a typed column against the wrong type fails to build. See [Filtering with typed columns](https://laravel.com/rust/docs/0.x/models#filtering-with-typed-columns).
+
+### Declare a model
+<!-- {: .-snippet} -->
+
+```rust
+#[model]
+pub struct Post {
+    pub id: i64,
+    pub title: String,
+    #[default]
+    pub votes: i64,
+    pub published_at: Option<Timestamp>,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+}
+```
+<!-- {: data-highlight="#[model]"} -->
+
+**Maps fields to columns.** `Option<T>` marks nullable columns and `#[default]` marks database defaults. See [Declaring models](https://laravel.com/rust/docs/0.x/models#declaring-models).
 
 ### Find one row
 <!-- {: .-snippet} -->
@@ -60,7 +61,7 @@ let post = Post::find_or_fail(id).await?;
 ```
 <!-- {: data-highlight="find_or_fail("} -->
 
-**Returns an error when missing.** Handlers can convert it to a `404` response. See [Retrieving models](https://laravel.com/rust/docs/0.x/models#retrieving-models).
+**Returns a 404 when missing.** Laravel renders `ModelNotFound` as a `404` response automatically. See [Retrieving models](https://laravel.com/rust/docs/0.x/models#retrieving-models).
 
 ### Create and update
 <!-- {: .-snippet} -->
@@ -68,7 +69,7 @@ let post = Post::find_or_fail(id).await?;
 #### Create
 
 ```rust
-let post = create!(Post {
+let mut post = create!(Post {
     title: "Hello",
 }).await?;
 ```

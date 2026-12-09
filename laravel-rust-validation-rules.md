@@ -63,7 +63,6 @@ rating: Option<f64>,
 #[validate(required, one_of("draft", "live"))]
 status: String,
 ```
-<!-- {: data-highlight="one_of("} -->
 
 **Validates text, numbers, and choices.** Most rules skip blank fields; add `required` to reject them. See [Available rules](https://laravel.com/rust/docs/0.x/validation#rules).
 
@@ -71,6 +70,7 @@ status: String,
 <!-- {: .-snippet} -->
 
 ```rust
+#[laravel::input]
 #[validate(authenticated)]
 pub struct EditProfile {
     pub name: Sometimes<String>,
@@ -79,4 +79,4 @@ pub struct EditProfile {
 ```
 <!-- {: data-highlight="Sometimes<"} -->
 
-**Distinguishes missing from blank.** Missing `Sometimes` fields keep their current values. See [Fields a request may leave out](https://laravel.com/rust/docs/0.x/validation#fields-a-request-may-leave-out).
+**Distinguishes missing from blank.** Missing `Sometimes` fields keep their current values when filling a model. See [Fields a request may leave out](https://laravel.com/rust/docs/0.x/validation#fields-a-request-may-leave-out).

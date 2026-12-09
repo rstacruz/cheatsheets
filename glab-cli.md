@@ -6,9 +6,9 @@ subtitle: GitLab from the terminal
 logo: { src: /assets/logos/gitlab.svg }
 category: Git
 created_at: 2026-11-25
-updated: 2026-11-25
-last_verified_at: 2026-11-25
-last_verified_with: "glab 1.130.0."
+updated: 2026-12-09
+last_verified_at: 2026-12-09
+last_verified_with: "glab 1.136.0."
 tier: t1
 fragments:
   - "glab auth login"
@@ -310,7 +310,7 @@ glab mr note create 123 -m "Rename this" \
 ```
 <!-- {: data-highlight="--file src/app.ts"} -->
 
-`--sha` refuses unless the merge request's HEAD matches; `--file` and `--line` leave a comment on the diff. The `note` subcommands are experimental in glab 1.130.
+`--sha` refuses unless the merge request's HEAD matches; `--file` and `--line` leave a comment on the diff. The `note` subcommands are experimental.
 
 See: [glab mr approve](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/mr/approve.md), [glab mr note](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/mr/note/_index.md)
 
@@ -413,7 +413,7 @@ glab issue note 123 -m "Rotating now" \
 
 `--internal` keeps the note visible to project members only.
 
-See: [glab issue view](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/issue/view.md), [glab issue note](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/issue/note.md)
+See: [glab issue view](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/issue/view.md), [glab issue note](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/issue/note/_index.md)
 
 ### Close and reopen
 
@@ -462,10 +462,12 @@ See: [glab ci list](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci
 glab ci status
 glab ci status --live
 glab ci status --wait --compact
+glab ci status --wait \
+  --fail-on-manual blocking
 ```
-<!-- {: data-highlight="--live; --wait"} -->
+<!-- {: data-highlight="--live; --wait; --fail-on-manual"} -->
 
-Reports the current branch's pipeline. `--live` redraws until it ends; `--wait` returns when it does, without redrawing.
+Reports the current branch's pipeline. `--live` redraws until it ends; `--wait` returns when it does, without redrawing. `--fail-on-manual blocking` exits 1 when a blocking manual job did not run.
 
 See: [glab ci status](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/status.md)
 

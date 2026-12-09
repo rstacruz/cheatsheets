@@ -3,6 +3,7 @@ import cx from 'clsx'
 import { getPages } from '~/lib/page'
 import { getSEOPropsForHome } from '~/lib/seo/seo'
 import {
+  getCheatsheetCount,
   getPagesByCategory,
   getFeaturedPages,
   getRecentPages,
@@ -34,9 +35,11 @@ const recentPages = getRecentPages(pages, {
 const snippetPages = selectWeeklySnippets(getSnippetPages(pages), new Date())
 
 const seoProps = getSEOPropsForHome()
+const cheatsheetCount = getCheatsheetCount(pages)
+const roundedCheatsheetCount = Math.floor(cheatsheetCount / 10) * 10
 const t = {
   title: "Rico's cheatsheets",
-  tagline: `Hey! I'm <a href='https://ricostacruz.com'>@rstacruz</a> and this is a modest collection of cheatsheets I've written.`,
+  tagline: `<strong class="text-heading">${roundedCheatsheetCount}+ cheatsheets</strong>. Hey! I'm <a href='https://ricostacruz.com'>@rstacruz</a> and this is a modest collection of references I'm updating weekly.`,
   trending: 'Trending',
   allTrending: 'See all',
   recentlyUpdated: 'Recently updated',
@@ -82,9 +85,19 @@ const styles = {
 }
 
 const headingStyles = {
-  root: cx('SiteHeading__root', 'my-12 text-center'),
-  h1: cx('SiteHeading__h1', typeStyles.manrope, 'text-5xl text-heading'),
-  tagline: cx('SiteHeading__tagline', 'text-xl', 'mt-4')
+  root: cx('SiteHeading__root', 'my-12 text-left'),
+  h1: cx(
+    'SiteHeading__h1',
+    typeStyles.manrope,
+    'flex justify-start',
+    'text-5xl leading-none text-heading'
+  ),
+  tagline: cx(
+    'SiteHeading__tagline',
+    'text-xl leading-relaxed',
+    'mt-4',
+    'min-[769px]:pr-[50%] min-[769px]:text-balance'
+  )
 }
 ---
 
@@ -99,7 +112,10 @@ const headingStyles = {
   <TopNav noEdit />
   <div class={styles.body}>
     <div class={headingStyles.root}>
-      <h1 class={headingStyles.h1}>{t.title}</h1>
+      <h1 class={headingStyles.h1}>
+        <span class="sr-only">{t.title}</span>
+        <Icon name="attach" size={72} />
+      </h1>
       <p class={headingStyles.tagline} set:html={t.tagline} />
     </div>
     <div role="banner">

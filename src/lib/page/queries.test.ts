@@ -4,6 +4,7 @@ import {
   getFamilyMembers,
   getFamilyPages,
   getFeaturedPages,
+  getCheatsheetCount,
   getListedSheetCount,
   getNewRecipes,
   getNewPages,
@@ -329,6 +330,11 @@ test('archive pages skip listed sheets and test fixtures', () => {
 test('listed count excludes hidden, deprecated, and archived sheets', () => {
   expect(getListedSheetCount(pages)).toBe(7)
   expect(getListedSheetCount(archivePages)).toBe(1)
+})
+
+test('cheatsheet count also excludes snippets', () => {
+  expect(getCheatsheetCount(pages)).toBe(6)
+  expect(getCheatsheetCount(archivePages)).toBe(1)
 })
 
 const latestPages = mapGlobToPages({

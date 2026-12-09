@@ -172,9 +172,10 @@ route.Get("/posts/{post}", posts.Show).Name("posts.show")
 #### Generate
 
 ```go
-return web.RedirectRoute("posts.show", "post", post.ID)
+link, err := urls.Route(r,
+    "posts.show", "post", post.ID)
 ```
-<!-- {: data-highlight="RedirectRoute("} -->
+<!-- {: data-highlight="urls.Route("} -->
 
 Links use names, so paths can change without touching callers.
 
@@ -265,11 +266,12 @@ See: [Fields a request may leave out](https://laravel.com/go/docs/validation#fie
 
 ```go
 type Post struct {
-    ID        int64     `json:"id"`
-    Title     string    `json:"title"`
-    Published bool      `json:"published" db:",default"`
-    CreatedAt time.Time `json:"created_at"`
-    UpdatedAt time.Time `json:"updated_at"`
+    ID          int64      `json:"id"`
+    Title       string     `json:"title"`
+    Published   bool       `json:"published" db:",default"`
+    PublishedAt *time.Time `json:"published_at"`
+    CreatedAt   time.Time  `json:"created_at"`
+    UpdatedAt   time.Time  `json:"updated_at"`
 }
 ```
 
@@ -339,6 +341,7 @@ func createPostsTable(ctx context.Context) error {
     return schema.Create(ctx, "posts", func(table *schema.Blueprint) {
         table.ID()
         table.String("title")
+        table.Timestamp("published_at").Nullable()
         table.Timestamps()
     })
 }
@@ -507,7 +510,7 @@ func (ProcessPodcast) JobOptions() queue.Options {
 
 A failed attempt retries after the backoff; `Timeout` caps one attempt.
 
-See: [Retries and timeouts](https://laravel.com/go/docs/queues#retries-and-timeouts)
+See: [Retries and timeouts](https://laravel.com/go/docs/queues#job-options)
 
 ### Run the worker
 

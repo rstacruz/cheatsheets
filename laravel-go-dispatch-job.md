@@ -61,7 +61,7 @@ func (ProcessPodcast) JobOptions() (
 ```
 <!-- {: data-highlight="JobOptions("} -->
 
-**Retries failed attempts.** Add `Backoff` to wait between tries. See [Retries and timeouts](https://laravel.com/go/docs/queues#retries-and-timeouts).
+**Retries failed attempts.** Add `Backoff` to wait between tries. See [Retries and timeouts](https://laravel.com/go/docs/queues#job-options).
 
 ### Run a worker
 <!-- {: .-snippet} -->

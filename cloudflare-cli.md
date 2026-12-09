@@ -14,8 +14,8 @@ fragments:
   - "cf deploy"
   - "--dry-run"
   - "--prebuilt"
-  - "--mode staging"
   - "cf init"
+  - "--mode staging"
   - "cf migrate"
   - "cf zones list"
   - "records list -z"
@@ -57,6 +57,7 @@ See: [Get started](https://developers.cloudflare.com/cf/get-started/)
 cf --version
 # 1.0.0
 ```
+<!-- {: data-highlight="cf --version"} -->
 
 A project-local `cf` dependency takes priority over the global command.
 
@@ -67,6 +68,7 @@ See: [Pin the cf version](https://developers.cloudflare.com/cf/ci/#pin-the-cf-ve
 ```sh
 cf complete zsh --install
 ```
+<!-- {: data-highlight="cf complete"} -->
 
 Supports `bash`, `zsh`, `fish`, and `powershell`; reload your shell afterwards.
 
@@ -90,7 +92,7 @@ See: [Find commands](https://developers.cloudflare.com/cf/get-started/#find-comm
 ### Inspect a request
 
 ```sh
-cf schema dns records create
+cf schema zones create
 ```
 <!-- {: data-highlight="cf schema"} -->
 
@@ -302,13 +304,16 @@ See: [Declare bindings](https://developers.cloudflare.com/cf/projects/cloudflare
 
 ```ts
 triggers: [
-  triggers.fetch({ pattern: 'api.example.com', zone: 'example.com' }),
+  triggers.fetch({
+    pattern: 'api.example.com/*',
+    zone: 'example.com',
+  }),
   triggers.scheduled({ schedule: '0 * * * *' }),
 ],
 ```
 <!-- {: data-highlight="triggers.fetch; triggers.scheduled"} -->
 
-Triggers invoke the Worker from routes, cron schedules, queues, and more.
+Add these values to `worker.triggers`; they invoke the Worker from routes, cron schedules, queues, and more.
 
 See: [Declare triggers](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-triggers)
 
@@ -346,7 +351,7 @@ See: [Run your first command](https://developers.cloudflare.com/cf/get-started/#
 ```sh
 cf dns records list -z example.com --type A
 ```
-<!-- {: data-highlight="--type A"} -->
+<!-- {: data-highlight="cf dns records list"} -->
 
 `-z` overrides `CLOUDFLARE_ZONE_ID`; one page is returned per call.
 
@@ -358,7 +363,7 @@ See: [List DNS records](https://developers.cloudflare.com/cf/get-started/resourc
 cf dns records create -z example.com \
   --body '{"type":"A","name":"test","content":"192.0.2.1"}'
 ```
-<!-- {: data-highlight="--body"} -->
+<!-- {: data-highlight="cf dns records create"} -->
 
 Generated commands take request bodies through `--body` as JSON.
 
@@ -369,16 +374,16 @@ See: [Create the record](https://developers.cloudflare.com/cf/get-started/resour
 ```sh
 cf dns records delete RECORD_ID -z example.com --force
 ```
-<!-- {: data-highlight="--force"} -->
+<!-- {: data-highlight="cf dns records delete"} -->
 
-Deletion prompts by default; `--force` also changes other flags on some commands.
+Deletion prompts by default; on some commands `--force` skips more than the prompt.
 
 See: [Delete the record](https://developers.cloudflare.com/cf/get-started/resources/#6-delete-the-record)
 
 ### Read local data
 
 ```sh
-cf kv keys list --local
+cf kv keys list --namespace-id KV_ID --local
 cf d1 raw DB_ID --sql 'SELECT 1' --local
 ```
 <!-- {: data-highlight="--local"} -->
@@ -429,12 +434,12 @@ See: [Use cf in CI](https://developers.cloudflare.com/cf/ci/)
 ### Select a zone in scripts
 
 ```sh
-cf dns records list -z example.com
 export CLOUDFLARE_ZONE_ID=ZONE_ID
+cf dns records list -z example.com
 ```
-<!-- {: data-highlight="CLOUDFLARE_ZONE_ID"} -->
+<!-- {: data-highlight="CLOUDFLARE_ZONE_ID; -z example.com"} -->
 
-`--zone` (or `-z`) wins over the environment variable.
+Set the variable for scripts, or pass `-z` to override it.
 
 See: [Select a zone](https://developers.cloudflare.com/cf/get-started/#select-a-zone)
 

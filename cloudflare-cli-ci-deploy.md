@@ -1,6 +1,6 @@
 ---
 title: How to deploy a Worker from CI with the Cloudflare CLI
-link_title: Deploy a Worker from CI with cf
+link_title: Deploy a Worker from CI
 subtitle: Build once, deploy that output
 category: Devops
 layout: snippet

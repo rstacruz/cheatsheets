@@ -1,6 +1,6 @@
 ---
-title: How to use multiple Cloudflare accounts with the cf CLI
-link_title: Use multiple Cloudflare accounts with cf
+title: How to use multiple Cloudflare accounts with the Cloudflare CLI
+link_title: Multiple Cloudflare accounts
 subtitle: Switch between auth profiles
 category: Devops
 layout: snippet

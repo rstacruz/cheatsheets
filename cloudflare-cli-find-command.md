@@ -56,7 +56,7 @@ cf d1 create --name my-db --dry-run
 ```sh
 cf dns --help
 ```
-<!-- {: data-highlight="cf dns"} -->
+<!-- {: data-highlight="cf dns --help"} -->
 
 **Lists a product's commands.** Use group help after a search narrows the product. See [Get started](https://developers.cloudflare.com/cf/get-started/#find-commands).
 

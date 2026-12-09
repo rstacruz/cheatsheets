@@ -28,7 +28,7 @@ cf migrate --dry-run
 ```
 <!-- {: data-highlight="cf migrate --dry-run"} -->
 
-**Shows planned edits.** The dry run writes no files and needs a clean worktree. See [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
+**Shows planned edits.** The dry run writes no files; the real migration stops on a dirty worktree unless you pass `--force`. See [Migrate a Wrangler project](https://developers.cloudflare.com/cf/wrangler/migrate/).
 
 ### Convert the project
 <!-- {: .-snippet} -->
@@ -58,7 +58,7 @@ cf deploy --mode staging
 ```
 <!-- {: data-highlight="--mode staging"} -->
 
-**Uses modes, not envs.** `--env NAME` becomes `--mode NAME` on project commands. See [Convert environments to modes](https://developers.cloudflare.com/cf/wrangler/reference/#convert-environments-to-modes).
+**Uses modes, not envs.** `--env NAME` becomes `--mode NAME` on project commands. See [Convert environments to modes](https://developers.cloudflare.com/cf/wrangler/reference/#environments-to-modes).
 
 ### Generate types
 <!-- {: .-snippet} -->

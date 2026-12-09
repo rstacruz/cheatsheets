@@ -1,6 +1,6 @@
 ---
-title: How to create a DNS record with Cloudflare CLI
-link_title: Create a DNS record with cf
+title: How to create a DNS record with the Cloudflare CLI
+link_title: Create a DNS record
 subtitle: Manage DNS from the terminal
 category: Devops
 layout: snippet
@@ -35,12 +35,12 @@ BODY+='"content":"192.0.2.1"}'
 <!-- {: .-snippet} -->
 
 ```sh
-cf dns records create -z example.com \
+cf dns records create -z ZONE_ID \
   --body "$BODY" --dry-run
 ```
 <!-- {: data-highlight="--dry-run"} -->
 
-**Previews the API call.** Dry runs need no credentials and show the zone URL. See [Preview a change](https://developers.cloudflare.com/cf/get-started/resources/#3-preview-a-change).
+**Previews the API call.** Dry runs need no credentials; use a zone ID because domain names are not resolved. See [Preview a change](https://developers.cloudflare.com/cf/get-started/resources/#3-preview-a-change).
 
 ### Create the record
 <!-- {: .-snippet} -->

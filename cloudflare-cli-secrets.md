@@ -1,6 +1,6 @@
 ---
 title: How to set a Worker secret with the Cloudflare CLI
-link_title: Set a Worker secret with cf
+link_title: Set a Worker secret
 subtitle: Manage Worker secrets
 category: Devops
 layout: snippet

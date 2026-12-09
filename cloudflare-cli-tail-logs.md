@@ -49,4 +49,4 @@ cf observability tail --worker my-worker \
 ```
 <!-- {: data-highlight="--dry-run"} -->
 
-**Checks the request.** The dry run shows the live-tail call without opening it. See [Get started](https://developers.cloudflare.com/cf/get-started/).
+**Checks the request.** The dry run shows the live-tail call without opening it. See [Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/).

@@ -11,14 +11,14 @@
   <rect class="panel" x="12" y="16" width="396" height="48" rx="6" />
   <text class="code" x="32" y="46"><tspan class="kw">example</tspan> (p : <tspan class="kw">Prop</tspan>) (hp : p) : p := hp</text>
 
-  <line class="underline" x1="106" y1="76" x2="160" y2="76" />
-  <line class="underline" x1="192" y1="76" x2="231" y2="76" />
-  <line class="underline" x1="254" y1="76" x2="316" y2="76" />
+  <line class="underline" x1="102.2" y1="76" x2="164.6" y2="76" />
+  <line class="underline" x1="188" y1="76" x2="234.8" y2="76" />
+  <line class="underline" x1="305" y1="76" x2="320.6" y2="76" />
 
-  <text class="label" x="133" y="88" text-anchor="middle">Proposition</text>
-  <text class="note" x="133" y="101" text-anchor="middle">a type</text>
-  <text class="label" x="211" y="88" text-anchor="middle">Proof</text>
-  <text class="note" x="211" y="101" text-anchor="middle">a value</text>
-  <text class="label" x="285" y="88" text-anchor="middle">Returned proof</text>
-  <text class="note" x="285" y="101" text-anchor="middle">the body</text>
+  <text class="label" x="133.4" y="88" text-anchor="middle">Proposition</text>
+  <text class="note" x="133.4" y="101" text-anchor="middle">a type</text>
+  <text class="label" x="211.4" y="88" text-anchor="middle">Proof</text>
+  <text class="note" x="211.4" y="101" text-anchor="middle">a value</text>
+  <text class="label" x="312.8" y="88" text-anchor="middle">Returned proof</text>
+  <text class="note" x="312.8" y="101" text-anchor="middle">the body</text>
 </svg>

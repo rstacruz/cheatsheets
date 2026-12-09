@@ -109,28 +109,41 @@ See: [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean
 
 ### State a theorem
 
-![The Lean Infoview beside a theorem, showing one goal: 1 = 1](/assets/illustrations/lean-infoview.svg "The Infoview shows what is left to prove at the cursor.")
+![Syntax breakdown of a theorem: theorem is the keyword, one_eq_one is the name, 1 = 1 is the claim, and by rfl is the proof](/assets/illustrations/lean-theorem-anatomy.svg)
 <!-- {: .-figure } -->
 
 #### A named theorem
 
 ```text
-theorem one_eq_one : 1 = 1 := by
-  rfl
+theorem one_eq_one : 1 = 1 := by rfl
 ```
 <!-- {: data-highlight="theorem"} -->
 
 #### An anonymous example
 
 ```text
-example : 1 = 1 := by
-  rfl
+example : 1 = 1 := by rfl
 ```
 <!-- {: data-highlight="example"} -->
 
-`theorem` names a claim; `example` proves one without a name. `by` enters tactic mode, where each step works on the goal. `rfl` closes goals of the form `a = a`.
+`theorem` names a claim; `example` proves one without a name. `by` starts a proof, and each step works on the goal. `rfl` closes goals of the form `a = a`.
 
 See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
+
+### Read the Infoview
+
+![The Lean Infoview beside a theorem, showing one goal: 1 = 1](/assets/illustrations/lean-infoview.svg)
+<!-- {: .-figure } -->
+
+```text
+1 goal
+⊢ 1 = 1
+```
+<!-- {: data-highlight="⊢"} -->
+
+The Infoview is the panel beside the file. It shows what you know and what you still need to prove at the cursor. The sideways T (`⊢`) marks the goal: everything after it is what is left to prove.
+
+See: [Interacting with Lean](https://lean-lang.org/doc/reference/latest/Interacting-with-Lean/)
 
 ## Inspect code
 <!-- {: .-three-column} -->
@@ -312,6 +325,23 @@ example (a b : Nat) (h : a = b) :
 <!-- {: data-highlight="rw [← h]"} -->
 
 `h : a = b` says `a` and `b` are the same number. `rw [h]` rewrites left to right, replacing `a` with `b`; `rw [← h]` rewrites right to left. Both give identical sides, so `rfl` closes it.
+
+See: [Quantifiers and Equality](https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/)
+
+### Rewrite a hypothesis
+
+![The hypothesis h2 : x + 1 = 4 becomes h2 : y + 1 = 4 after rw [h] at h2, while the goal y + 1 = 4 stays the same](/assets/illustrations/lean-rewrite-at.svg)
+<!-- {: .-figure } -->
+
+```text
+example (x y : Nat) (h : x = y) (h2 : x + 1 = 4) :
+    y + 1 = 4 := by
+  rw [h] at h2
+  exact h2
+```
+<!-- {: data-highlight="rw [h] at h2"} -->
+
+`rw [h] at h2` rewrites inside `h2` instead of the goal: `x + 1 = 4` becomes `y + 1 = 4`, which matches the goal. `exact h2` then closes it.
 
 See: [Quantifiers and Equality](https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/)
 

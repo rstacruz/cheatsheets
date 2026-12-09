@@ -1,7 +1,7 @@
 ---
 title: Jupyter
 subtitle: Interactive notebook platform
-logo: { set: devicon, name: jupyter }
+logo: { src: /assets/logos/jupyter.svg }
 category: Python
 created_at: 2026-12-10
 updated: 2026-12-10
@@ -48,9 +48,10 @@ links:
 
 ```sh
 pip install jupyterlab
+pip install notebook
 ```
 
-Installs Lab, Notebook 7, and Jupyter Server. See: [Installation](https://docs.jupyter.org/en/latest/install.html)
+Installs Lab and Jupyter Server; the second package adds the Notebook 7 UI. See: [Installation](https://docs.jupyter.org/en/latest/install.html)
 
 ### Launch JupyterLab
 
@@ -90,13 +91,14 @@ jupyter server list
 Reopen a listed URL to reconnect with its token. See: [Server security](https://jupyter-server.readthedocs.io/en/stable/operators/security.html)
 
 ## Everyday keys
+<!-- {: .-three-column} -->
 
 ### Switch modes
 
 | Key | Mode |
 | --- | --- |
-| `Esc` | Command mode; keys act on cells |
-| `Enter` | Edit mode; typing goes into the cell |
+| `Esc` | Command mode: acts on cells |
+| `Enter` | Edit mode: types in cell |
 <!-- {: .-shortcuts} -->
 
 In Lab 4, a selected cell has a gray border in command mode and a blue one in edit mode.
@@ -107,9 +109,9 @@ See: [Notebooks](https://jupyterlab.readthedocs.io/en/stable/user/notebook.html)
 
 | Shortcut | Action |
 | --- | --- |
-| `Shift+Enter` | Run the cell and select the next |
-| `Ctrl+Enter` | Run the cell and stay on it |
-| `Alt+Enter` | Run the cell and insert one below |
+| `Shift+Enter` | Run and select next |
+| `Ctrl+Enter` | Run and stay put |
+| `Alt+Enter` | Run, insert below |
 <!-- {: .-shortcuts} -->
 
 Use `Cmd` for `Ctrl` on macOS.
@@ -152,7 +154,7 @@ See: [Commands](https://jupyterlab.readthedocs.io/en/stable/user/commands_list.h
 | `Tab` | Complete names in a cell |
 | `Shift+Tab` | Show the object tooltip |
 | `Ctrl+S` | Save the notebook |
-| `Alt+ArrowUp` | Recall the previous kernel input |
+| `Alt+ArrowUp` | Recall previous input |
 <!-- {: .-shortcuts} -->
 
 Kernel history needs "Kernel history access" enabled in notebook settings.
@@ -253,7 +255,7 @@ See: [Installing the IPython kernel](https://ipython.readthedocs.io/en/stable/in
 ![JupyterLab window with a file browser, notebook tabs, and a property inspector](/assets/illustrations/jupyterlab-interface.svg "Drag tabs to split the main work area.")
 <!-- {: .-figure} -->
 
-- Left sidebar: file browser, running kernels, command palette
+- Left sidebar: file browser, running kernels and terminals, table of contents
 - Main work area: tabbed notebooks, terminals, and consoles
 - Right sidebar: property inspector and debugger
 
@@ -338,7 +340,7 @@ jupyter nbconvert --to html report.ipynb
 jupyter nbconvert --to pdf report.ipynb
 jupyter nbconvert --to script report.ipynb
 ```
-<!-- {: data-highlight="--to html"} -->
+<!-- {: data-highlight="--to html; --to pdf; --to script"} -->
 
 #### Targets
 
@@ -358,13 +360,22 @@ See: [nbconvert usage](https://nbconvert.readthedocs.io/en/latest/usage.html)
 
 ### Execute on export
 
+#### Save the executed notebook
+
 ```sh
 jupyter nbconvert --to notebook --execute report.ipynb
+# creates report.nbconvert.ipynb
+```
+<!-- {: data-highlight="--to notebook"} -->
+
+#### Export after execution
+
+```sh
 jupyter nbconvert --to html --execute --allow-errors report.ipynb
 ```
-<!-- {: data-highlight="--execute; --allow-errors"} -->
+<!-- {: data-highlight="--allow-errors"} -->
 
-Execution stops at a cell error unless `--allow-errors` is set. `--to notebook --inplace` overwrites the input; without it, nbconvert writes `report.nbconvert.ipynb`.
+Execution stops at a cell error unless `--allow-errors` is set; `--to notebook --inplace` overwrites the input.
 
 See: [nbconvert usage](https://nbconvert.readthedocs.io/en/latest/usage.html)
 
@@ -372,12 +383,10 @@ See: [nbconvert usage](https://nbconvert.readthedocs.io/en/latest/usage.html)
 
 ```sh
 jupyter nbconvert --to html --no-input report.ipynb
-jupyter nbconvert --to html --template classic report.ipynb
-jupyter nbconvert --to html --embed-images report.ipynb
 ```
 <!-- {: data-highlight="--no-input"} -->
 
-`--no-input` drops code cells and prompts but keeps outputs; `--embed-images` inlines images in HTML.
+`--no-input` hides code input and prompts but keeps outputs. `--template` picks `lab`, `classic`, or `basic`.
 
 See: [Configuration options](https://nbconvert.readthedocs.io/en/stable/config_options.html)
 
@@ -394,15 +403,14 @@ See: [Configuration options](https://nbconvert.readthedocs.io/en/stable/config_o
 
 ## Servers
 
-### Start and find
+### Start on a port
 
 ```sh
 jupyter lab --no-browser --port 8888
-jupyter server list
 ```
 <!-- {: data-highlight="--port 8888"} -->
 
-The listed URL carries the token and the server's working directory.
+Lab prints a token URL in the terminal.
 
 See: [Server security](https://jupyter-server.readthedocs.io/en/stable/operators/security.html)
 
@@ -423,7 +431,7 @@ See: [jupyter server CLI](https://jupyter-server.readthedocs.io/en/stable/api/ju
 jupyter server password
 jupyter lab --IdentityProvider.token=mytoken
 ```
-<!-- {: data-highlight="--IdentityProvider.token=mytoken"} -->
+<!-- {: data-highlight="jupyter server password; --IdentityProvider.token=mytoken"} -->
 
 Token authentication is on by default; setting a password disables it. A server can run arbitrary code, so keep its token private.
 

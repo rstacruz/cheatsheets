@@ -2,7 +2,7 @@
 title: How to auto-reload changed modules in Jupyter
 link_title: Auto-reload modules
 subtitle: Pick up edits without restarting
-logo: { set: devicon, name: jupyter }
+logo: { src: /assets/logos/jupyter.svg }
 category: Python
 layout: snippet
 parent: /jupyter
@@ -69,4 +69,4 @@ links:
 ```
 <!-- {: data-highlight="%autoreload 0"} -->
 
-**Knows the caveats.** C extensions cannot reload and changed enums may not compare equal; turn reloading off before a restart. See [autoreload](https://ipython.readthedocs.io/en/stable/config/extensions/autoreload.html)
+**Turns reloading off.** C extensions cannot reload and changed enums may not compare equal; use `%autoreload 0` before a restart. See [autoreload](https://ipython.readthedocs.io/en/stable/config/extensions/autoreload.html)

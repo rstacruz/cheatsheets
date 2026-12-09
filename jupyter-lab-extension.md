@@ -2,7 +2,7 @@
 title: How to install a JupyterLab extension
 link_title: Install JupyterLab extension
 subtitle: Add a Lab plugin
-logo: { set: devicon, name: jupyter }
+logo: { src: /assets/logos/jupyter.svg }
 category: Python
 layout: snippet
 parent: /jupyter
@@ -58,4 +58,4 @@ jupyter lab --LabApp.extension_manager=readonly
 ```
 <!-- {: data-highlight="--LabApp.extension_manager=readonly"} -->
 
-**Limits the sidebar.** The manager searches PyPI by default; `readonly` only shows installed extensions. See [Extension manager](https://jupyterlab.readthedocs.io/en/stable/user/extensions.html)
+**Makes the manager read-only.** The manager searches PyPI by default; `readonly` only shows installed extensions. See [Extension manager](https://jupyterlab.readthedocs.io/en/stable/user/extensions.html)

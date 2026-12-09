@@ -2,7 +2,7 @@
 title: How to export a Jupyter notebook to HTML
 link_title: Export notebook to HTML
 subtitle: Static HTML from a notebook
-logo: { set: devicon, name: jupyter }
+logo: { src: /assets/logos/jupyter.svg }
 category: Python
 layout: snippet
 parent: /jupyter
@@ -25,10 +25,11 @@ links:
 
 ```sh
 jupyter nbconvert --to html report.ipynb
+# creates report.html
 ```
 <!-- {: data-highlight="--to html"} -->
 
-**Writes an HTML file.** `report.html` lands beside the notebook, with images in a `report_files/` folder. See [nbconvert usage](https://nbconvert.readthedocs.io/en/latest/usage.html)
+**Writes one self-contained file.** Cell images and attachments are embedded as base64. See [nbconvert usage](https://nbconvert.readthedocs.io/en/latest/usage.html)
 
 ### Pick a template
 <!-- {: .-snippet} -->
@@ -50,7 +51,7 @@ jupyter nbconvert --to html \
 ```
 <!-- {: data-highlight="--no-input"} -->
 
-**Keeps outputs only.** `--no-input` drops code cells and input prompts from the report. See [CLI flags](https://nbconvert.readthedocs.io/en/stable/config_options.html)
+**Keeps outputs only.** `--no-input` hides code input and prompts from the report. See [CLI flags](https://nbconvert.readthedocs.io/en/stable/config_options.html)
 
 ### Embed images
 <!-- {: .-snippet} -->
@@ -61,4 +62,4 @@ jupyter nbconvert --to html \
 ```
 <!-- {: data-highlight="--embed-images"} -->
 
-**Makes one file.** Images become base64 data URLs in the HTML. See [CLI flags](https://nbconvert.readthedocs.io/en/stable/config_options.html)
+**Inlines linked images.** `--embed-images` also embeds images referenced by path in Markdown cells. See [CLI flags](https://nbconvert.readthedocs.io/en/stable/config_options.html)

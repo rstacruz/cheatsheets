@@ -2,7 +2,7 @@
 title: How to add a virtualenv to Jupyter as a kernel
 link_title: Add virtualenv kernel
 subtitle: Register a Python environment
-logo: { set: devicon, name: jupyter }
+logo: { src: /assets/logos/jupyter.svg }
 category: Python
 layout: snippet
 parent: /jupyter
@@ -30,7 +30,7 @@ python -m ipykernel install --user \
 ```
 <!-- {: data-highlight="-m ipykernel install"} -->
 
-**Creates a kernel spec.** Run this inside the environment you want notebooks to use. See [Installing the IPython kernel](https://ipython.readthedocs.io/en/stable/install/kernel_install.html)
+**Creates a kernel spec.** Run this inside the environment you want notebooks to use. `--name` is the internal ID; `--display-name` is the menu label. See [Installing the IPython kernel](https://ipython.readthedocs.io/en/stable/install/kernel_install.html)
 
 ### Check the names
 <!-- {: .-snippet} -->
@@ -40,7 +40,7 @@ jupyter kernelspec list
 ```
 <!-- {: data-highlight="jupyter kernelspec list"} -->
 
-**Shows every spec.** `--name` is the internal ID and overwrites a spec with the same name; `--display-name` is the menu label. See [Kernel specs](https://jupyter-client.readthedocs.io/en/latest/kernels.html)
+**Shows every spec.** Each line names a kernel and its spec directory. See [Kernel specs](https://jupyter-client.readthedocs.io/en/latest/kernels.html)
 
 ### Remove a spec
 <!-- {: .-snippet} -->

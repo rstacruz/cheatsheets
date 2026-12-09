@@ -2,11 +2,11 @@
 title: How to export a Jupyter notebook to PDF
 link_title: Export notebook to PDF
 subtitle: PDF from a notebook
-logo: { set: devicon, name: jupyter }
+logo: { src: /assets/logos/jupyter.svg }
 category: Python
 layout: snippet
 parent: /jupyter
-description: 'Run `jupyter nbconvert --to pdf report.ipynb` for a LaTeX-based PDF, or `--to webpdf` for one rendered by headless Chromium.'
+description: 'Run `jupyter nbconvert --to pdf report.ipynb` for a LaTeX PDF, or `jupyter nbconvert --to webpdf report.ipynb` for Chromium.'
 created_at: 2026-12-10
 updated: 2026-12-10
 last_verified_with: "nbconvert 7.17.2."

@@ -2,7 +2,7 @@
 title: How to clear all output in a Jupyter notebook
 link_title: Clear notebook output
 subtitle: Strip saved cell outputs
-logo: { set: devicon, name: jupyter }
+logo: { src: /assets/logos/jupyter.svg }
 category: Python
 layout: snippet
 parent: /jupyter

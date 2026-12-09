@@ -290,7 +290,7 @@ See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Pr
 
 ### Rewrite a goal
 
-![A goal a + 1 = b + 1 with h : a = b becomes b + 1 = b + 1 after rw [h]](/assets/illustrations/lean-rewrite.svg "rw replaces a with b in the goal.")
+![The hypothesis h : a = b says a and b are two names for the same number; rw [h] rewrites the goal a + 1 = b + 1 to b + 1 = b + 1, whose two sides are identical](/assets/illustrations/lean-rewrite.svg)
 <!-- {: .-figure } -->
 
 ```text
@@ -300,7 +300,7 @@ example (a b : Nat) (h : a = b) :
 ```
 <!-- {: data-highlight="rw [h]"} -->
 
-`rw [h]` replaces every `a` with `b` using the hypothesis `h`, then closes the goal when both sides match.
+`h : a = b` says `a` and `b` are two names for the same number. `rw [h]` replaces `a` with `b`, giving `b + 1 = b + 1`. That is an `rfl` goal, so `rw` closes it.
 
 See: [Quantifiers and Equality](https://lean-lang.org/theorem_proving_in_lean4/Quantifiers-and-Equality/)
 

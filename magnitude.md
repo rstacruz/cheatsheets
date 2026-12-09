@@ -1,0 +1,418 @@
+---
+title: Magnitude
+subtitle: Local model runner
+category: Apps
+tier: t1
+created_at: 2026-12-09
+updated: 2026-12-09
+last_verified_at: 2026-12-09
+last_verified_with: "Magnitude CLI 0.3.20."
+logo: { src: /assets/logos/magnitude.svg, mono: true }
+fragments:
+  - "magnitude serve"
+  - "magnitude status"
+  - "app open"
+  - "models list"
+  - "models pull"
+  - "models families"
+  - "models recommend"
+  - "models load"
+  - "hardware"
+  - "connect codex"
+  - "connections sync"
+  - "--set-model"
+  - "--install-skill"
+  - "/inference/v1"
+  - "--json"
+  - "--limit"
+intro: |
+  [Magnitude](https://magnitude.dev/) runs open models on your own hardware and exposes a local OpenAI-compatible API for agents.
+keywords: [Magnitude, local inference, GGUF, agent, OpenAI-compatible API]
+links:
+  - title: Magnitude documentation
+    url: https://docs.magnitude.dev/
+  - title: CLI reference
+    url: https://docs.magnitude.dev/reference
+  - title: Docker installation
+    url: https://docs.magnitude.dev/installation/docker
+---
+
+## Install
+
+### CLI only
+
+#### macOS and Linux
+
+```bash
+curl -fsSL https://magnitude.dev/install.sh | sh
+```
+
+#### Windows
+
+```powershell
+irm https://magnitude.dev/install.ps1 | iex
+```
+
+Installs to `~/.magnitude/cli` with no administrator rights; open a new shell to use `magnitude`.
+
+See: [CLI-only install](https://docs.magnitude.dev/installation/cli-only)
+
+### Docker
+
+```sh
+docker run -d --name magnitude --restart unless-stopped \
+  -p 10100:10100 -v magnitude:/data \
+  magnitudedev/magnitude
+```
+
+Keep `-v magnitude:/data`; it holds models, settings, and the network key.
+
+See: [Docker](https://docs.magnitude.dev/installation/docker)
+
+## Everyday use
+<!-- {: .-three-column} -->
+
+### Serve
+
+```sh
+magnitude serve
+```
+<!-- {: data-highlight="magnitude serve"} -->
+
+Runs in the foreground until Ctrl+C; hardware, model, and connection commands need it.
+
+See: [Run Magnitude](https://docs.magnitude.dev/reference#run-magnitude)
+
+### Check status
+
+```sh
+magnitude status
+```
+<!-- {: data-highlight="magnitude status"} -->
+
+Reports the service, version, address, and active model without launching Magnitude.
+
+See: [Run Magnitude](https://docs.magnitude.dev/reference#run-magnitude)
+
+### Open the app
+
+```sh
+magnitude app open
+```
+<!-- {: data-highlight="magnitude app open"} -->
+
+Opens `http://127.0.0.1:10100` in a browser while the service runs.
+
+See: [CLI-only install](https://docs.magnitude.dev/installation/cli-only)
+
+### Connect an agent
+
+```sh
+magnitude connections connect codex
+```
+<!-- {: data-highlight="magnitude connections connect"} -->
+
+Configures a supported agent to use Magnitude; download a model first.
+
+See: [Integrations](https://docs.magnitude.dev/integrations/overview)
+
+## Models
+
+### Inspect hardware
+
+```sh
+magnitude hardware
+```
+<!-- {: data-highlight="magnitude hardware"} -->
+
+Requires a running service; shows CPU, memory, and GPU availability before choosing a quant.
+
+See: [Hardware](https://docs.magnitude.dev/hardware)
+
+### Recommend and pull
+
+#### Recommend
+
+```sh
+magnitude models recommend
+```
+<!-- {: data-highlight="models recommend"} -->
+
+#### Download
+
+```sh
+magnitude models pull "MODEL_ID"
+```
+<!-- {: data-highlight="models pull"} -->
+
+A quant is a compressed copy of a model, chosen to fit your hardware; `pull` also takes Hugging Face links.
+
+See: [Models](https://docs.magnitude.dev/models)
+
+### Manage downloaded models
+
+#### List
+
+```sh
+magnitude models list
+```
+<!-- {: data-highlight="models list"} -->
+
+#### Load
+
+```sh
+magnitude models load "MODEL_ID"
+```
+<!-- {: data-highlight="models load"} -->
+
+#### Stop
+
+```sh
+magnitude models stop
+```
+<!-- {: data-highlight="models stop"} -->
+
+#### Remove a download
+
+```sh
+magnitude models rm "MODEL_ID"
+```
+<!-- {: data-highlight="models rm"} -->
+
+`stop` unloads the active model without deleting it; `rm` removes a download.
+
+See: [CLI reference](https://docs.magnitude.dev/reference)
+
+### Search Hugging Face
+
+```sh
+magnitude models search gemma --limit 3 --json \
+  | jq -r '.results[] | "\(.displayName) — \(.recommended.label)"'
+```
+<!-- {: data-highlight="models search"} -->
+
+#### Output
+
+```text
+gemma 4 26B A4B it — UD-IQ2_M
+gemma 4 E2B it Artemis — Q3_K_L
+gemma 4 12b it — Q4_K_S
+```
+
+Results are limited to families Magnitude runs, with the recommended quant for this machine.
+
+See: [CLI reference](https://docs.magnitude.dev/reference)
+
+### Model families
+
+```sh
+magnitude models families --json \
+  | jq -r '.families[] | "\(.name): \(.architectures | join(", "))"'
+```
+<!-- {: data-highlight="magnitude models families"} -->
+
+#### Output
+
+```text
+Qwen 3.5–4: qwen35, qwen35moe, qwen4exp
+Gemma 4: gemma4
+LFM 2.5 and 3: lfm2, lfm2moe, lfm3
+Nemotron 3 and 3.5: nemotron_h_moe
+Muse Glimmer: muse-glimmer
+Inkling 2: inkling2, inkling2_loop
+DeepSeek V4.1: deepseek41
+GLM-5.3 Flash: glm5-next
+Amazon Ergo: ergo
+```
+
+Plain `magnitude models families` prints the full table; quants and fine-tunes run too.
+
+See: [Models](https://docs.magnitude.dev/models)
+
+## Agent connections
+<!-- {: .-three-column} -->
+
+### Harness IDs
+
+- `pi`
+- `opencode`
+- `hermes`
+- `openclaw`
+- `codex`
+- `claude-code`
+- `oh-my-pi`
+- `cline`
+<!-- {: .-enum} -->
+
+Pass one of these IDs to `connections connect`, `sync`, or `remove`.
+
+See: [Integrations](https://docs.magnitude.dev/integrations/overview)
+
+### Set model and skill
+
+```sh
+magnitude connections connect codex \
+  --set-model MODEL_ID --install-skill
+```
+<!-- {: data-highlight="--set-model; --install-skill"} -->
+
+`--set-model` selects a download; `--install-skill` installs or refreshes the agent's Magnitude skill.
+
+See: [CLI reference](https://docs.magnitude.dev/reference)
+
+### Sync and remove
+
+#### Sync
+
+```sh
+magnitude connections sync codex
+```
+<!-- {: data-highlight="connections sync"} -->
+
+#### Disconnect an agent
+
+```sh
+magnitude connections remove codex
+```
+<!-- {: data-highlight="connections remove"} -->
+
+Sync refreshes one or all integrations; remove disconnects the agent.
+
+See: [CLI reference](https://docs.magnitude.dev/reference)
+
+### Run Codex
+
+```sh
+codex -c model_provider=magnitude \
+  --model magnitude-local/MODEL_ID
+```
+<!-- {: data-highlight="model_provider=magnitude"} -->
+
+Connecting configures Codex without launching it. Use the exact model ID and keep Magnitude running.
+
+See: [Codex integration](https://docs.magnitude.dev/integrations/codex)
+
+## Inference API
+
+### Base URLs
+
+```sh
+# OpenAI-compatible
+http://127.0.0.1:10100/inference/v1
+```
+<!-- {: data-highlight="http://127.0.0.1:10100/inference/v1"} -->
+
+```sh
+# Anthropic-compatible
+http://127.0.0.1:10100/inference/anthropic
+```
+<!-- {: data-highlight="http://127.0.0.1:10100/inference/anthropic"} -->
+
+Clients append paths such as `/chat/completions`; check with `curl 127.0.0.1:10100/inference/v1/models` and use an exact `id` from the response.
+
+See: [API overview](https://docs.magnitude.dev/api/overview)
+
+### Chat completions
+
+```sh
+curl http://127.0.0.1:10100/inference/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "MODEL_ID",
+    "messages": [{"role": "user", "content": "Hi"}]
+  }'
+```
+<!-- {: data-highlight="/inference/v1/chat/completions"} -->
+
+The reply is in `choices[0].message.content`; add `"stream": true` for server-sent events.
+
+See: [Endpoints](https://docs.magnitude.dev/api/endpoints)
+
+### Enable network access
+
+```json
+{
+  "network": {
+    "enabled": true,
+    "bind": "100.64.1.5",
+    "apiKey": "A_LONG_RANDOM_KEY"
+  }
+}
+```
+<!-- {: data-highlight="network"} -->
+
+Set these in `~/.magnitude/config.json` and restart Magnitude; omit `bind` to serve every interface.
+
+See: [Remote access](https://docs.magnitude.dev/api/network-access)
+
+### Call a remote server
+
+```sh
+curl -H "Authorization: Bearer KEY" \
+  http://ADDRESS:10100/inference/v1/models
+```
+<!-- {: data-highlight="Authorization: Bearer KEY"} -->
+
+Native installs need no key on this computer; Docker's published port always requires one. Use a Bearer token or `x-api-key: KEY` remotely.
+
+See: [Remote access](https://docs.magnitude.dev/api/network-access)
+
+## Configuration
+
+### Settings file
+
+| Key | Meaning |
+| --- | --- |
+| `appearance` | `system`, `light`, or `dark` |
+| `autoDownloadUpdates` | Download updates while serving |
+| `modelsDirectory` | Absolute model folder; defaults to `~/.magnitude/models` |
+| `contextLimits.softCapRatio` | Context compaction threshold |
+| `contextLimits.softCapMaxTokens` | Absolute context cap |
+| `providers` | Additional OpenAI-compatible endpoints |
+<!-- {: .-headers} -->
+
+Invalid values are ignored and logged; settings live in `~/.magnitude/config.json`.
+
+See: [Configuration file](https://docs.magnitude.dev/reference/configuration-file)
+
+### Command options
+
+| Command | Purpose |
+| --- | --- |
+| `magnitude models list --all` | Include hidden models |
+| `magnitude models recommend --country US` | Filter by developer country |
+| `magnitude models search --more CURSOR` | Next results page |
+| `magnitude models pull --drafter auto` | Choose a drafter |
+| `magnitude models pull --force` | Allow an oversized quant |
+<!-- {: .-headers} -->
+
+Every `hardware` and `models` command also accepts `--json`.
+
+See: [CLI reference](https://docs.magnitude.dev/reference)
+
+### Pin a version
+
+#### Installer
+
+```sh
+curl -fsSL https://magnitude.dev/install.sh | sh \
+  -s -- --version 0.3.20
+```
+<!-- {: data-highlight="--version 0.3.20"} -->
+
+#### CLI
+
+```sh
+magnitude update pin
+```
+<!-- {: data-highlight="update pin"} -->
+
+`magnitude update install 0.3.20` switches to and pins a version; `magnitude update unpin` resumes normal updates.
+
+See: [CLI-only install](https://docs.magnitude.dev/installation/cli-only#pinning-a-specific-version)
+
+## Also see
+
+- [Strata](https://github.com/Niko1221/Strata) — local model server
+- [Unsloth](https://docs.unsloth.ai/) — model fine-tuning
+- [Codex cheatsheet](./codex)

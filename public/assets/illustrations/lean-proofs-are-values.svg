@@ -3,6 +3,7 @@
     .lean-proofs .panel { fill: var(--card); stroke: var(--border); }
     .lean-proofs .code { font-family: var(--font-mono); font-size: 13px; fill: var(--foreground); }
     .lean-proofs .kw { fill: var(--primary); }
+    .lean-proofs .underline { stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-opacity: .55; }
     .lean-proofs .label { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
     .lean-proofs .note { font-family: var(--font-body); font-size: 8px; fill: var(--muted-foreground); }
   </style>
@@ -10,10 +11,14 @@
   <rect class="panel" x="12" y="16" width="396" height="48" rx="6" />
   <text class="code" x="32" y="46"><tspan class="kw">example</tspan> (p : <tspan class="kw">Prop</tspan>) (hp : p) : p := hp</text>
 
-  <text class="label" x="129" y="86" text-anchor="middle">Proposition</text>
-  <text class="note" x="129" y="99" text-anchor="middle">a type</text>
-  <text class="label" x="207" y="86" text-anchor="middle">Proof</text>
-  <text class="note" x="207" y="99" text-anchor="middle">a value</text>
-  <text class="label" x="281" y="86" text-anchor="middle">Returned proof</text>
-  <text class="note" x="281" y="99" text-anchor="middle">the body</text>
+  <line class="underline" x1="106" y1="76" x2="160" y2="76" />
+  <line class="underline" x1="192" y1="76" x2="231" y2="76" />
+  <line class="underline" x1="254" y1="76" x2="316" y2="76" />
+
+  <text class="label" x="133" y="88" text-anchor="middle">Proposition</text>
+  <text class="note" x="133" y="101" text-anchor="middle">a type</text>
+  <text class="label" x="211" y="88" text-anchor="middle">Proof</text>
+  <text class="note" x="211" y="101" text-anchor="middle">a value</text>
+  <text class="label" x="285" y="88" text-anchor="middle">Returned proof</text>
+  <text class="note" x="285" y="101" text-anchor="middle">the body</text>
 </svg>

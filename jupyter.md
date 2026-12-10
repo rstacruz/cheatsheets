@@ -251,8 +251,9 @@ See: [Installing the IPython kernel](https://ipython.readthedocs.io/en/stable/in
 ## JupyterLab
 
 ### Interface
+<!-- {: .-full-width} -->
 
-![JupyterLab window with a file browser, notebook tabs, and a property inspector](/assets/illustrations/jupyterlab-interface.svg "Drag tabs to split the main work area.")
+![JupyterLab window with a file browser, notebook, and split document panes](/assets/illustrations/jupyterlab-interface.png "JupyterLab docs screenshot · © Project Jupyter contributors · BSD-3-Clause.")
 <!-- {: .-figure} -->
 
 - Left sidebar: file browser, running kernels and terminals, table of contents

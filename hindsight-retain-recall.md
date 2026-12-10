@@ -46,20 +46,29 @@ hindsight memory recall my-bank \
 ### From Python
 <!-- {: .-snippet} -->
 
+#### Client
+
+```python
+from hindsight_client import Hindsight
+
+hs = Hindsight(base_url="http://localhost:8888")
+```
+<!-- {: data-highlight="Hindsight("} -->
+
 #### Retain
 
 ```python
-client.retain(bank_id="my-bank",
-              content="Alice works at Google")
+hs.retain(bank_id="my-bank",
+          content="Alice works at Google")
 ```
-<!-- {: data-highlight="client.retain"} -->
+<!-- {: data-highlight="hs.retain"} -->
 
 #### Recall
 
 ```python
-client.recall(bank_id="my-bank",
-              query="What does Alice do?")
+hs.recall(bank_id="my-bank",
+          query="What does Alice do?")
 ```
-<!-- {: data-highlight="client.recall"} -->
+<!-- {: data-highlight="hs.recall"} -->
 
-**Uses the same API.** Create `client = Hindsight(base_url="http://localhost:8888")` from `hindsight_client` first. See [Quick start](https://hindsight.ai/oss/developer/api/quickstart).
+**Uses the same API.** Both calls target the same bank as the CLI commands above. See [Quick start](https://hindsight.ai/oss/developer/api/quickstart).

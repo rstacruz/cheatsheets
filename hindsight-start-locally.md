@@ -59,4 +59,4 @@ docker run -it --pull always --name hindsight \
 ```
 <!-- {: data-highlight="docker run"} -->
 
-**Adds the web UI.** The API serves port 8888 and the control plane port 9999. See [Installation](https://hindsight.ai/oss/developer/installation#docker).
+**Adds the web UI.** The API serves port 8888 and the control plane (web UI) port 9999. See [Installation](https://hindsight.ai/oss/developer/installation#docker).

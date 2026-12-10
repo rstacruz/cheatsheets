@@ -72,7 +72,7 @@ docker run -it --pull always --name hindsight \
   images.hindsight.ai/hindsight:latest
 ```
 
-The API serves port 8888 and the web UI port 9999; the named volume keeps pg0 data across restarts.
+The API serves port 8888 and the control plane (web UI) port 9999; the named volume keeps pg0 data across restarts.
 
 See: [Installation](https://hindsight.ai/oss/developer/installation#docker)
 
@@ -205,7 +205,7 @@ A first write creates the bank; reads of an unknown bank return `404`, so a typo
 
 See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks)
 
-### Create explicitly
+### Create and inspect
 
 ```sh
 # Create an empty bank
@@ -223,7 +223,7 @@ Explicit creation catches a typo before any write; `bank stats` reports the bank
 
 See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks)
 
-### Configure identity
+### Set mission and disposition
 
 ```python
 hs.update_bank_config(
@@ -234,11 +234,13 @@ hs.update_bank_config(
 ```
 <!-- {: data-highlight="reflect_mission; disposition_skepticism"} -->
 
-Mission, directives and disposition steer `reflect`; `recall` returns the same facts to every caller.
+Mission, directives and disposition steer `reflect`; `recall` ignores this configuration.
 
 See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks#bank-configuration)
 
 ### Scope with tags
+
+#### Retain
 
 ```python
 hs.retain(
@@ -249,9 +251,21 @@ hs.retain(
 ```
 <!-- {: data-highlight="tags="} -->
 
-Tags control which memories recall can see; use `tags_match="any_strict"` to exclude untagged facts.
+#### Filter recall
 
-See: [Retain API](https://hindsight.ai/oss/developer/api/retain#tags-and-document_tags)
+```python
+hs.recall(
+  bank_id="my-bank",
+  query="What does Alice prefer?",
+  tags=["user:alice"],
+  tags_match="any_strict"
+)
+```
+<!-- {: data-highlight="tags_match="} -->
+
+Tags narrow which memories `recall` can see; `any_strict` drops untagged facts.
+
+See: [Retain API](https://hindsight.ai/oss/developer/api/retain#tags-and-document_tags), [Recall API](https://hindsight.ai/oss/developer/api/recall#tags)
 
 ## MCP
 
@@ -263,6 +277,8 @@ http://localhost:8888/mcp/
 ```
 
 The path form pins every tool to one bank; `/mcp/` adds `list_banks`, `create_bank` and `get_bank_stats` and takes an explicit `bank_id` argument.
+
+For a zero-setup local server, see [Start Hindsight locally](./hindsight-start-locally).
 
 See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server)
 
@@ -280,11 +296,11 @@ See: [Local MCP server](https://hindsight.ai/oss/sdks/integrations/local-mcp)
 
 ### Select a bank
 
-| Setting | Selects bank |
+| Setting | Selects by |
 | --- | --- |
 | `/mcp/my-bank/` | URL path |
 | `X-Bank-Id: my-bank` | Header |
-| `HINDSIGHT_MCP_BANK_ID` | Env var |
+| `HINDSIGHT_MCP_BANK_ID=my-bank` | Env var |
 <!-- {: .-headers} -->
 
 The first match wins; set `HINDSIGHT_API_MCP_ENABLED=false` to disable MCP.

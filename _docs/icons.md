@@ -14,6 +14,16 @@ Prefer, in order:
 2. **A generic glyph** — an `icon-park-outline` icon for a topic with no brand.
 3. **An Iconify set icon** — last resort. No t1/t2 sheet currently uses one.
 
+### Fetch the brand mark first
+
+Before reaching for a glyph, look for the real mark: the project homepage's logo or icon assets, the GitHub organisation avatar, the repository's public logo or app icon files, then Simple Icons.
+
+- If only a wide horizontal logo exists, crop the square mark out of it: keep the defs and gradients, drop the wordmark paths, and set a square `viewBox` around the mark.
+- A raster favicon alone is not enough — the mark must be an SVG with a `viewBox`, so find or derive the vector version.
+- Save the result as a new file under `public/assets/logos/` and record the source URL in the pull request description.
+
+Use a glyph only when no brand mark can be found; say so in the pull request when that happens.
+
 ### Images
 
 ```yaml

@@ -130,8 +130,8 @@ See: [Quick start](https://agent.minimax.io/docs/cli/quick-start)
 | `Alt+Enter` | Queue a follow-up |
 | `Shift+Enter` | Insert a newline |
 | `@` | Reference a file or directory |
-| --- | --- |
 | `Ctrl+V` | Paste an image or video |
+| --- | --- |
 | `Shift+Tab` | Switch Plan Mode |
 | `Alt+M` | Switch Ask, Auto, Full access |
 | `Esc` | Close a panel or interrupt |
@@ -150,7 +150,7 @@ See: [Quick start](https://agent.minimax.io/docs/cli/quick-start)
 ```
 <!-- {: data-highlight="/plan on"} -->
 
-Plan Mode controls planning; `Shift+Tab` switches it in the TUI.
+Plan Mode makes the agent plan before execution; `Shift+Tab` switches it in the TUI.
 
 See: [Features and configuration](https://agent.minimax.io/docs/cli/features)
 
@@ -185,7 +185,7 @@ See: [Workflows](https://agent.minimax.io/docs/cli/workflows)
 ```
 <!-- {: data-highlight="/btw"} -->
 
-A temporary side conversation reads the latest committed boundary while the main task continues.
+A temporary side conversation inherits the main conversation's context at the latest committed boundary (the last completed turn) while the main task continues.
 
 See: [Features and configuration](https://agent.minimax.io/docs/cli/features)
 
@@ -199,7 +199,7 @@ See: [Features and configuration](https://agent.minimax.io/docs/cli/features)
 ```
 <!-- {: data-highlight="/goal"} -->
 
-A goal stays active across turns; `/goal clear` removes it.
+A goal stays active across turns; `budget=50K` sets a token budget, and `/goal clear` removes the goal.
 
 See: [Workflows](https://agent.minimax.io/docs/cli/workflows)
 
@@ -215,39 +215,6 @@ See: [Workflows](https://agent.minimax.io/docs/cli/workflows)
 Check context sources, inspect the conversation, and export the session.
 
 See: [Workflows](https://agent.minimax.io/docs/cli/workflows)
-
-## Workspace and status
-
-### Generate project rules
-
-```sh
-mcode init .
-```
-<!-- {: data-highlight="mcode init ."} -->
-
-`init` writes or updates `AGENTS.md` from the repository's files and scripts.
-
-See: [Workflows](https://agent.minimax.io/docs/cli/workflows)
-
-### Check runtime state
-#### CLI
-
-```sh
-mcode --version
-mcode --help
-```
-
-#### In the TUI
-
-```text
-/status
-/doctor
-```
-<!-- {: data-highlight="/status; /doctor"} -->
-
-`/status` shows account, model, and quota; `/doctor` checks configuration.
-
-See: [Features and configuration](https://agent.minimax.io/docs/cli/features)
 
 ## Sessions
 <!-- {: .-three-column} -->
@@ -281,7 +248,7 @@ mcode --session <session-id>
 ```
 <!-- {: data-highlight="mcode --session <session-id>"} -->
 
-`--resume <id>` aliases `--session <id>`; the three startup flags cannot be combined.
+`--resume <id>` aliases `--session <id>`; `--continue`, `--session`, and `--resume` cannot be combined.
 
 See: [Command reference](https://agent.minimax.io/docs/cli/reference)
 
@@ -293,9 +260,42 @@ mcode exec --cwd ./repo \
 ```
 <!-- {: data-highlight="--continue"} -->
 
-A pending question or permission request returns an interaction error.
+A pending question or permission request returns an interaction error; resolve it in the TUI or ACP first.
 
 See: [Headless and CI](https://agent.minimax.io/docs/cli/automation)
+
+## Workspace and status
+
+### Generate project rules
+
+```sh
+mcode init .
+```
+<!-- {: data-highlight="mcode init ."} -->
+
+`init` writes or updates `AGENTS.md` from the repository's files and scripts.
+
+See: [Workflows](https://agent.minimax.io/docs/cli/workflows)
+
+### Check runtime state
+#### CLI
+
+```sh
+mcode --version
+mcode --help
+```
+
+#### In the TUI
+
+```text
+/status
+/doctor
+```
+<!-- {: data-highlight="/status; /doctor"} -->
+
+`/status` shows account, model, and quota; `/doctor` checks configuration.
+
+See: [Features and configuration](https://agent.minimax.io/docs/cli/features)
 
 ## Headless runs
 
@@ -475,7 +475,7 @@ mcode provider remove <provider-id> --yes
 ```
 <!-- {: data-highlight="mcode provider test; mcode provider remove"} -->
 
-Manage MiniMax OAuth with `mcode login`, not `provider test`.
+`provider test` checks custom providers; manage MiniMax OAuth with `mcode login`.
 
 See: [Features and configuration](https://agent.minimax.io/docs/cli/features)
 

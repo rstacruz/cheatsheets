@@ -49,7 +49,7 @@ mcode --session <session-id>
 ```
 <!-- {: data-highlight="mcode --session <session-id>"} -->
 
-**Resumes by ID.** `--resume <id>` aliases `--session <id>`; the three startup flags cannot be combined. See [command reference](https://agent.minimax.io/docs/cli/reference).
+**Resumes by ID.** `--resume <id>` aliases `--session <id>`; `--continue`, `--session`, and `--resume` cannot be combined. See [command reference](https://agent.minimax.io/docs/cli/reference).
 
 ### Resume in a script
 <!-- {: .-snippet} -->

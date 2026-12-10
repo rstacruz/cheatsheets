@@ -58,7 +58,7 @@ mcode provider test <provider-id> \
 ```
 <!-- {: data-highlight="mcode provider test"} -->
 
-**Checks a configured model.** `mcode provider list --json` shows the IDs. See [provider commands](https://agent.minimax.io/docs/cli/reference#provider-commands).
+**Checks a configured model.** `mcode provider list --json` shows the IDs; `provider test` covers custom providers. See [provider commands](https://agent.minimax.io/docs/cli/reference#provider-commands).
 
 ### Remove a provider
 <!-- {: .-snippet} -->
@@ -68,4 +68,4 @@ mcode provider remove <provider-id> --yes
 ```
 <!-- {: data-highlight="mcode provider remove"} -->
 
-**Deletes a custom provider.** `mcode login` manages the MiniMax OAuth provider instead. See [provider commands](https://agent.minimax.io/docs/cli/reference#provider-commands).
+**Deletes a custom provider.** The `--yes` flag skips confirmation. See [provider commands](https://agent.minimax.io/docs/cli/reference#provider-commands).

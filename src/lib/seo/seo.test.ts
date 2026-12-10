@@ -13,6 +13,7 @@ const markdownDescription =
   'A [React](https://react.dev) cheatsheet (*Markdown text*)'
 const keywords = ['hooks', 'components', 'props']
 
+const now = new Date('2026-12-09')
 describe('getSEOPropsForPage()', () => {
   runTest({
     title: 'title only',
@@ -54,9 +55,11 @@ describe('getSEOPropsForPage()', () => {
     ['t1' | 't2' | 't3' | 't4' | undefined, string, string]
   > = [
     ['t1', '2026-11-11', 'React cheatsheet (Nov 2026)'],
-    ['t1', '2026-01-05', 'React cheatsheet (Jan 2026)'],
-    ['t2', '2026-11-11', 'React cheatsheet'],
-    ['t3', '2026-11-11', 'React cheatsheet'],
+    ['t1', '2026-01-05', 'React cheatsheet'],
+    ['t2', '2026-11-11', 'React cheatsheet (Nov 2026)'],
+    ['t3', '2026-11-11', 'React cheatsheet (Nov 2026)'],
+    ['t3', '2026-10-28', 'React cheatsheet (Oct 2026)'],
+    ['t3', '2026-10-27', 'React cheatsheet'],
     ['t4', '2026-11-11', 'React cheatsheet'],
     [undefined, '2026-11-11', 'React cheatsheet']
   ]
@@ -64,24 +67,30 @@ describe('getSEOPropsForPage()', () => {
   test.each(tierCases)(
     '%s sheet updated %s has title %s',
     (tier, updated, expected) => {
-      const output = getSEOPropsForPage({
-        slug,
-        frontmatter: { title, tier, updated: new Date(updated) }
-      })
+      const output = getSEOPropsForPage(
+        {
+          slug,
+          frontmatter: { title, tier, updated: new Date(updated) }
+        },
+        now
+      )
       expect(output.title).toEqual(expected)
     }
   )
 
   test('stamps the updated month after a seo_title', () => {
-    const output = getSEOPropsForPage({
-      slug,
-      frontmatter: {
-        title,
-        seo_title: 'React cheatsheet — hooks',
-        tier: 't1',
-        updated: new Date('2026-11-11')
-      }
-    })
+    const output = getSEOPropsForPage(
+      {
+        slug,
+        frontmatter: {
+          title,
+          seo_title: 'React cheatsheet — hooks',
+          tier: 't1',
+          updated: new Date('2026-11-11')
+        }
+      },
+      now
+    )
     expect(output.title).toEqual('React cheatsheet — hooks (Nov 2026)')
     expect(output.metaProperties['og:title']).toEqual(
       'React cheatsheet — hooks (Nov 2026)'
@@ -108,7 +117,7 @@ describe('getSEOPropsForPage()', () => {
     expect(output.meta.description).toContain('How to undo a Git commit')
   })
 
-  test('snippets never get a t1 date suffix', () => {
+  test('snippets never get a tiered date suffix', () => {
     const page = {
       slug: 'claude-code-code-review',
       markdown: '',

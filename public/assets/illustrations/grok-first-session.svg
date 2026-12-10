@@ -1,0 +1,48 @@
+<svg class="grok-first-session" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .grok-first-session .frame { fill: var(--card); stroke: var(--border); stroke-width: 1.2; }
+    .grok-first-session .rule { stroke: var(--border); stroke-width: 1; }
+    .grok-first-session .chip { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .grok-first-session .chip-on { fill: var(--card); stroke: var(--primary); stroke-width: 1.3; }
+    .grok-first-session .ink { fill: var(--foreground); }
+    .grok-first-session .mute { fill: var(--muted-foreground); }
+    .grok-first-session .accent { fill: var(--primary); }
+    .grok-first-session .caret { stroke: var(--primary); stroke-width: 1.5; }
+    .grok-first-session text { font-family: var(--font-body); font-size: 10px; }
+    .grok-first-session .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Terminal window -->
+  <rect class="frame" x="8" y="10" width="404" height="180" rx="8" />
+  <line class="rule" x1="8" y1="38" x2="412" y2="38" />
+  <text class="ink mono" x="20" y="27" font-size="11">grok</text>
+  <text class="mute mono" x="52" y="27">your-project</text>
+
+  <!-- Mode selector: Agent is active -->
+  <rect class="chip-on" x="20" y="46" width="54" height="20" rx="5" />
+  <circle class="accent" cx="29" cy="56" r="2.5" />
+  <text class="ink" x="48" y="60" text-anchor="middle">Agent</text>
+  <rect class="chip" x="80" y="46" width="46" height="20" rx="5" />
+  <text class="mute" x="103" y="60" text-anchor="middle">Plan</text>
+  <rect class="chip" x="132" y="46" width="42" height="20" rx="5" />
+  <text class="mute" x="153" y="60" text-anchor="middle">Ask</text>
+  <circle class="accent" cx="360" cy="56" r="3" />
+  <text class="mute" x="369" y="60">ready</text>
+
+  <!-- Scrollback: the agent's reply, not the prompt line -->
+  <line class="rule" x1="20" y1="73" x2="400" y2="73" />
+  <text class="mute" x="398" y="88" text-anchor="end" font-size="9">scrollback</text>
+  <rect class="accent" x="20" y="92" width="2" height="42" rx="1" />
+  <text class="accent" x="32" y="104" font-weight="600">grok</text>
+  <text class="ink" x="32" y="122" font-size="11">I'll map the repo, then explain the pieces.</text>
+  <text class="mute mono" x="32" y="137" font-size="9">Reading README.md + src/main.rs</text>
+
+  <!-- Prompt line: type here; @path becomes a chip -->
+  <line class="rule" x1="20" y1="144" x2="400" y2="144" />
+  <rect class="chip-on" x="16" y="150" width="388" height="32" rx="6" />
+  <text class="accent mono" x="28" y="171" font-size="14">›</text>
+  <text class="ink mono" x="42" y="170" font-size="11">Explain this repo.</text>
+  <line class="caret" x1="165" y1="158" x2="165" y2="175" />
+  <rect class="chip" x="240" y="154" width="120" height="24" rx="5" />
+  <text class="ink mono" x="249" y="170">@src/main.rs</text>
+</svg>

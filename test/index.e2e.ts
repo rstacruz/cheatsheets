@@ -131,8 +131,16 @@ test('logo tiles expose sheet titles as accessible names', async ({ page }) => {
       .getByRole('img', { name: 'Bash scripting' })
   ).toHaveAccessibleName('Bash scripting')
   await expect(
-    featured.locator('[data-slug="curl"]').getByRole('img', { name: 'Curl' })
-  ).toHaveAccessibleName('Curl')
+    featured
+      .locator('[data-slug="grok-build"]')
+      .getByRole('img', { name: 'Grok Build' })
+  ).toHaveAccessibleName('Grok Build')
+
+  for (const logo of await featured.locator('img').all()) {
+    const box = await logo.boundingBox()
+    expect(box?.width).toBeGreaterThanOrEqual(24)
+    expect(box?.height).toBeGreaterThanOrEqual(24)
+  }
 
   await page.goto('/bash')
   await expect(

@@ -1,0 +1,43 @@
+<svg class="grok-remote" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .grok-remote .ill-frame { fill: var(--card); stroke: var(--border); }
+    .grok-remote .ill-local { fill: none; stroke: var(--border); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .grok-remote .ill-line { fill: none; stroke: var(--border); stroke-width: 1.5; }
+    .grok-remote .ill-action { fill: var(--card); stroke: var(--primary); }
+    .grok-remote .ill-ink { fill: var(--foreground); }
+    .grok-remote .ill-mute { fill: var(--muted-foreground); }
+    .grok-remote .ill-accent { fill: var(--primary); }
+    .grok-remote .ill-wire { fill: none; stroke: var(--primary); stroke-width: 1.5; }
+    .grok-remote .ill-head { fill: var(--primary); }
+    .grok-remote text { font-family: var(--font-body); font-size: 10px; }
+    .grok-remote .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Phone runs Grok Build iOS: it only steers and approves -->
+  <rect class="ill-frame" x="18" y="29" width="94" height="152" rx="14" />
+  <rect class="ill-frame" x="26" y="47" width="78" height="122" rx="7" />
+  <text class="ill-ink" x="65" y="67" text-anchor="middle">Grok Build</text>
+  <text class="ill-mute" x="65" y="81" font-size="9" text-anchor="middle">iOS</text>
+  <rect class="ill-frame" x="36" y="93" width="58" height="22" rx="6" />
+  <text class="ill-mute" x="65" y="108" font-size="9" text-anchor="middle">prompt</text>
+  <rect class="ill-action" x="41" y="125" width="48" height="20" rx="5" />
+  <text class="ill-ink" x="65" y="139" font-size="9" text-anchor="middle">Approve</text>
+  <text class="ill-mute" x="65" y="161" font-size="9" text-anchor="middle">connected</text>
+
+  <!-- Arrow lands on the laptop border; the label names the gesture -->
+  <path class="ill-wire" d="M112 105h126" />
+  <path class="ill-head" d="m238 101 6 4-6 4z" />
+  <text class="ill-mute" x="178" y="95" text-anchor="middle">steer + approve</text>
+
+  <!-- Dashed boundary: the session and the files stay on this machine -->
+  <rect class="ill-local" x="232" y="20" width="180" height="170" rx="10" />
+  <text class="ill-mute" x="322" y="34" text-anchor="middle">commands · files · tests here</text>
+  <rect class="ill-frame" x="244" y="42" width="156" height="126" rx="7" />
+  <text class="ill-ink mono" x="256" y="64" font-size="10">$ grok</text>
+  <text class="ill-accent mono" x="256" y="82" font-size="10">/remote</text>
+  <rect class="ill-frame" x="256" y="94" width="62" height="30" rx="5" />
+  <text class="ill-ink mono" x="287" y="113" font-size="9" text-anchor="middle">src/</text>
+  <rect class="ill-frame" x="326" y="94" width="62" height="30" rx="5" />
+  <text class="ill-ink mono" x="357" y="113" font-size="9" text-anchor="middle">tests</text>
+  <text class="ill-mute" x="256" y="150">session + code stay here</text>
+</svg>

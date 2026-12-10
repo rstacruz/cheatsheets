@@ -20,9 +20,9 @@ fragments:
   - "--cli"
   - "--usage-file"
 created_at: 2026-11-05
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "Hermes Agent 0.23.4."
+updated: 2026-12-09
+last_verified_at: 2026-12-09
+last_verified_with: "Hermes Agent 1.0.0."
 keywords:
   - AI assistant
   - CLI
@@ -30,10 +30,10 @@ keywords:
   - Gateway
   - Sessions
 intro: |
-  [Hermes Agent](https://hermes-agent.nousresearch.com/docs/) is Nous Research's AI agent for the terminal. This reference covers the most commonly used commands, flags, and settings.
+  [Hermes Agent](https://hermesagent.com/docs/) is Nous Research's AI agent for the terminal. This reference covers the most commonly used commands, flags, and settings.
 links:
   - title: Hermes documentation
-    url: https://hermes-agent.nousresearch.com/docs/
+    url: https://hermesagent.com/docs/
   - title: GitHub repository
     url: https://github.com/nousresearch/hermes-agent
 ---
@@ -45,12 +45,12 @@ links:
 ### Install
 
 ```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
-On Windows, run `iex (irm https://hermes-agent.nousresearch.com/install.ps1)` in PowerShell. macOS and Windows also ship a desktop package; `hermes desktop` builds it from a CLI install.
+On Windows, run `iex (irm https://hermesagent.com/install.ps1)` in PowerShell. macOS and Windows also ship a desktop package; `hermes desktop` builds it from a CLI install.
 
-See: [Installation](https://hermes-agent.nousresearch.com/docs/getting-started/installation)
+See: [Installation](https://hermesagent.com/docs/getting-started/installation)
 
 ### Setup
 
@@ -74,7 +74,7 @@ hermes setup model
 
 Sections are `model`, `tts`, `terminal`, `gateway`, `tools`, and `agent`. Returning users get the wizard with current values as defaults.
 
-See: [`hermes setup`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-setup)
+See: [`hermes setup`](https://hermesagent.com/docs/reference/cli-commands#hermes-setup)
 
 ### First chat and resume
 
@@ -110,7 +110,7 @@ hermes --resume latest --in ./my-project
 
 On a real TTY, `-q` submits the prompt literally and stays interactive. `--oneshot` answers and exits.
 
-See: [Running the CLI](https://hermes-agent.nousresearch.com/docs/user-guide/cli#running-the-cli)
+See: [Running the CLI](https://hermesagent.com/docs/user-guide/cli#running-the-cli)
 
 ## CLI reference
 
@@ -137,7 +137,7 @@ See: [Running the CLI](https://hermes-agent.nousresearch.com/docs/user-guide/cli
 
 `--tui` opens the newer TUI; `--cli` forces the classic prompt_toolkit REPL.
 
-See: [`hermes chat`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-chat)
+See: [`hermes chat`](https://hermesagent.com/docs/reference/cli-commands#hermes-chat)
 
 ### One-shot and scripting
 
@@ -172,7 +172,7 @@ hermes -z "review this diff" --usage-file usage.json
 
 `-z` prints only the final answer. Use `chat --oneshot -q` when tool output should reach stdout too.
 
-See: [Scripted one-shot](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes--z-prompt--scripted-one-shot)
+See: [Scripted one-shot](https://hermesagent.com/docs/reference/cli-commands#hermes--z-prompt--scripted-one-shot)
 
 ### Models
 
@@ -196,7 +196,7 @@ hermes chat --model anthropic/claude-sonnet-4.6
 
 `hermes model` adds providers; `/model` can only switch the ones already set up. Override per run with `--model` or `--provider`.
 
-See: [`hermes model`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-model)
+See: [`hermes model`](https://hermesagent.com/docs/reference/cli-commands#hermes-model)
 
 ### Credentials
 
@@ -232,7 +232,7 @@ hermes auth reset openrouter
 
 Subcommands: `add`, `list`, `remove`, `reset`, `priority`, `refresh`, `status`, and `logout`.
 
-See: [`hermes auth`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-auth)
+See: [`hermes auth`](https://hermesagent.com/docs/reference/cli-commands#hermes-auth)
 
 ### Gateway
 
@@ -252,7 +252,7 @@ See: [`hermes auth`](https://hermes-agent.nousresearch.com/docs/reference/cli-co
 
 <!-- {: .-shortcuts} -->
 
-See: [`hermes gateway`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-gateway)
+See: [`hermes gateway`](https://hermesagent.com/docs/reference/cli-commands#hermes-gateway)
 
 ### WSL
 
@@ -263,7 +263,7 @@ tmux new -s hermes 'hermes gateway run'
 
 On WSL, prefer `gateway run` inside tmux; systemd support is unreliable there.
 
-See: [`hermes gateway`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-gateway)
+See: [`hermes gateway`](https://hermesagent.com/docs/reference/cli-commands#hermes-gateway)
 
 ### Sessions
 
@@ -291,7 +291,7 @@ hermes sessions export sessions.jsonl
 
 `prune` defaults to sessions older than 90 days; run it with `--dry-run` first.
 
-See: [`hermes sessions`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-sessions)
+See: [`hermes sessions`](https://hermesagent.com/docs/reference/cli-commands#hermes-sessions)
 
 ## Slash commands
 
@@ -304,7 +304,6 @@ See: [`hermes sessions`](https://hermes-agent.nousresearch.com/docs/reference/cl
 | `/new [name]`       | Start a fresh session                    |
 | `/clear`            | Clear the screen and start fresh         |
 | `/resume [name]`    | Reopen a named session                   |
-| `/sessions`         | Browse and switch sessions               |
 | `/compress [focus]` | Summarize to free up context             |
 | `/history`          | Show conversation history             |
 | `/retry`            | Retry the last message                |
@@ -314,7 +313,7 @@ See: [`hermes sessions`](https://hermes-agent.nousresearch.com/docs/reference/cl
 | `/branch [name]`    | Copy the session to a new branch         |
 | `/save <format>`    | Export as JSON, Markdown, or HTML        |
 
-See: [Session commands](https://hermes-agent.nousresearch.com/docs/reference/slash-commands#session)
+See: [Session commands](https://hermesagent.com/docs/reference/slash-commands#session)
 
 ### Model, context, and status
 
@@ -328,7 +327,7 @@ See: [Session commands](https://hermes-agent.nousresearch.com/docs/reference/sla
 | `/fast`     | Toggle the fast service tier           |
 | `/reasoning` | Set or show reasoning effort          |
 
-See: [CLI slash commands](https://hermes-agent.nousresearch.com/docs/reference/slash-commands#interactive-cli-slash-commands)
+See: [CLI slash commands](https://hermesagent.com/docs/reference/slash-commands#interactive-cli-slash-commands)
 
 ### Prompts and automation
 
@@ -343,9 +342,10 @@ See: [CLI slash commands](https://hermes-agent.nousresearch.com/docs/reference/s
 | `/loop [interval] <prompt>`           | Re-run a prompt on a schedule        |
 | `/plan [task]`             | Write a plan to `.hermes/plans/` |
 | `/review [instructions]`   | Run an independent reviewer subagent |
-| `/heartbeat every <interval> <prompt>` | Repeat a prompt while the session is idle |
 
-See: [Session commands](https://hermes-agent.nousresearch.com/docs/reference/slash-commands#session)
+`/heartbeat` is now `/loop 10m <prompt> --later --forever`.
+
+See: [Session commands](https://hermesagent.com/docs/reference/slash-commands#session)
 
 ### Tools and skills
 
@@ -355,9 +355,11 @@ See: [Session commands](https://hermes-agent.nousresearch.com/docs/reference/sla
 | `/toolsets`    | List available toolsets                |
 | `/skills`      | Search, install, and manage skills     |
 | `/memory`      | Review pending memory writes           |
-| `/reload-mcp`  | Reload MCP servers and their tools     |
+| `/reload mcp`  | Reload MCP servers and their tools     |
 
-See: [Tools and skills](https://hermes-agent.nousresearch.com/docs/reference/slash-commands#tools--skills)
+`/reload` reloads `.env`; `/reload skills` rescans installed skills.
+
+See: [Tools and skills](https://hermesagent.com/docs/reference/slash-commands#tools--skills)
 
 ### Quick commands
 
@@ -377,7 +379,7 @@ quick_commands:
 
 `exec` runs a shell command; `alias` points at another slash command.
 
-See: [Quick commands](https://hermes-agent.nousresearch.com/docs/reference/slash-commands#quick-commands)
+See: [Quick commands](https://hermesagent.com/docs/reference/slash-commands#quick-commands)
 
 ## Interactive mode
 
@@ -390,6 +392,7 @@ See: [Quick commands](https://hermes-agent.nousresearch.com/docs/reference/slash
 | `Enter`                   | Send the message                  |
 | `Alt+Enter` / `Ctrl+J`    | Insert a newline                  |
 | `Ctrl+G`                  | Edit the prompt in `$EDITOR`      |
+| `Esc Esc`                 | Edit an earlier prompt            |
 | ------------------------- | --------------------------------- |
 | `Ctrl+S`                  | Stash the draft; press again to restore |
 | `Ctrl+C`                  | Clear the draft, then interrupt   |
@@ -400,7 +403,7 @@ See: [Quick commands](https://hermes-agent.nousresearch.com/docs/reference/slash
 
 <!-- {: .-shortcuts} -->
 
-See: [Keybindings](https://hermes-agent.nousresearch.com/docs/user-guide/cli#keybindings)
+See: [Keybindings](https://hermesagent.com/docs/user-guide/cli#keybindings)
 
 ### Shell mode and multiline input
 
@@ -412,7 +415,7 @@ See: [Keybindings](https://hermes-agent.nousresearch.com/docs/user-guide/cli#key
 
 `!` runs on your own machine and skips the model. A pasted block shows a one-line preview.
 
-See: [Shell mode](https://hermes-agent.nousresearch.com/docs/user-guide/cli#-shell-mode)
+See: [Shell mode](https://hermesagent.com/docs/user-guide/cli#-shell-mode)
 
 ## Configuration
 
@@ -430,7 +433,7 @@ hermes config migrate
 
 Dotted keys edit `config.yaml`; `UPPER_SNAKE` names are written to `.env`. `hermes config path` and `env-path` print each file.
 
-See: [`hermes config`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-config)
+See: [`hermes config`](https://hermesagent.com/docs/reference/cli-commands#hermes-config)
 
 ### Profiles
 
@@ -444,7 +447,7 @@ hermes -p work chat -q "Hello from work"
 
 Each profile has its own config, sessions, skills, and home. `-p` overrides the sticky default for one command.
 
-See: [`hermes profile`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-profile)
+See: [`hermes profile`](https://hermesagent.com/docs/reference/cli-commands#hermes-profile)
 
 ### Environment
 
@@ -459,7 +462,7 @@ See: [`hermes profile`](https://hermes-agent.nousresearch.com/docs/reference/cli
 
 <!-- {: .-shortcuts} -->
 
-See: [Configuration](https://hermes-agent.nousresearch.com/docs/user-guide/configuration)
+See: [Configuration](https://hermesagent.com/docs/user-guide/configuration)
 
 ## Common workflows
 
@@ -477,7 +480,7 @@ hermes chat --safe-mode --model gpt-4.1 -q "Config bug?"
 
 `stream-json` emits one JSON event per line. `--safe-mode` ignores your setup, so a broken config cannot block the run.
 
-See: [Scripted one-shot](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes--z-prompt--scripted-one-shot)
+See: [Scripted one-shot](https://hermesagent.com/docs/reference/cli-commands#hermes--z-prompt--scripted-one-shot)
 
 ### Parallel agents
 
@@ -501,7 +504,7 @@ hermes -w -z "Fix issue #123"
 
 Exiting an interactive session asks whether to keep or archive a dirty tree. One-shot runs keep it for the stale sweep; `hermes worktree restore` brings an archive back.
 
-See: [Git worktrees](https://hermes-agent.nousresearch.com/docs/user-guide/git-worktrees)
+See: [Git worktrees](https://hermesagent.com/docs/user-guide/git-worktrees)
 
 ### Messaging
 
@@ -514,7 +517,7 @@ echo "RAM 92%" | hermes send --to telegram:-1001234567890
 
 `/handoff telegram` moves a live session into a chat thread; `hermes send` posts without an agent turn.
 
-See: [`hermes send`](https://hermes-agent.nousresearch.com/docs/reference/cli-commands#hermes-send)
+See: [`hermes send`](https://hermesagent.com/docs/reference/cli-commands#hermes-send)
 
 ### Status and updates
 
@@ -528,7 +531,7 @@ hermes --version
 
 `doctor` diagnoses config and dependency problems; `update --check` previews a release without installing it.
 
-See: [CLI commands](https://hermes-agent.nousresearch.com/docs/reference/cli-commands)
+See: [CLI commands](https://hermesagent.com/docs/reference/cli-commands)
 
 ## Also see
 

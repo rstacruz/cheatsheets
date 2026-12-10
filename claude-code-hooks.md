@@ -2,7 +2,7 @@
 title: Claude Code hooks
 subtitle: Lifecycle automation
 logo: { src: /assets/logos/claude.svg }
-category: Agents
+category: Agent add-ons
 created_at: 2026-11-22
 updated: 2026-11-28
 last_verified_at: 2026-11-28

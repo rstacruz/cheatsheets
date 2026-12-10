@@ -2,7 +2,7 @@
 title: Paseo Hub
 subtitle: Event-driven agent automation
 logo: { src: /assets/logos/paseo.svg, mono: true }
-category: Agents
+category: Devops
 created_at: 2026-11-28
 updated: 2026-11-28
 last_verified_at: 2026-12-05

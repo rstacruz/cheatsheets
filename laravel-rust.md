@@ -1,7 +1,7 @@
 ---
 title: Laravel Rust
 subtitle: Full-stack Rust application framework
-logo: { src: /assets/logos/laravel-rust-teal.svg }
+logo: { src: /assets/logos/laravel-rust.svg, mono: true }
 category: C-like
 created_at: 2026-12-10
 updated: 2026-12-10

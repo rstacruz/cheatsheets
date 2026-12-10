@@ -51,7 +51,7 @@
   <rect class="ill-bar" x="288" y="134" width="48" height="5" rx="2.5" />
   <rect class="ill-bar" x="288" y="144" width="32" height="5" rx="2.5" />
   <text class="ill-mute mono" x="372" y="142" text-anchor="end">{ id }</text>
-  <path class="ill-accent" d="M356 106a10 10 0 1 1-10 10" stroke-width="1.4" />
+  <path class="ill-accent" d="M356 106a10 10 0 1 0-10 10" stroke-width="1.4" />
   <path class="ill-primary" d="m342 112 4 4 4-4z" />
 
   <!-- One boot arrow for the document, one data arrow into the slot -->

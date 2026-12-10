@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: brain }
 category: API
 layout: snippet
 parent: /hindsight
-description: 'Add `claude mcp add --transport http hindsight http://localhost:8888/mcp/my-bank/` to give Claude Code Hindsight memory tools.'
+description: 'Run `claude mcp add --transport http hindsight http://localhost:8888/mcp/my-bank/` to give Claude Code Hindsight memory tools.'
 created_at: 2026-12-11
 updated: 2026-12-11
 last_verified_at: 2026-12-11
@@ -30,7 +30,7 @@ claude mcp add --transport http hindsight \
 ```
 <!-- {: data-highlight="claude mcp add"} -->
 
-**Pins tools to one bank.** Use `/mcp/` instead when the agent needs bank management tools. See [Local MCP server](https://hindsight.ai/oss/sdks/integrations/local-mcp#bank-modes).
+**Pins tools to one bank.** Use `/mcp/` only for `list_banks`, `create_bank`, or `get_bank_stats`. See [Local MCP server](https://hindsight.ai/oss/sdks/integrations/local-mcp#bank-modes).
 
 ### Remember a fact
 <!-- {: .-snippet} -->
@@ -59,4 +59,4 @@ npx @vectorize-io/hindsight-coding-agents \
 ```
 <!-- {: data-highlight="install claude-code"} -->
 
-**Adds hooks and pages.** The installer creates a per-repo bank and injects memory at session start. See [Coding agents](https://hindsight.ai/oss/sdks/integrations/coding-agents).
+**Adds hooks and MCP.** The plugin's repo bank is minted by its first retain, and memory is injected at session start. See [Coding agents](https://hindsight.ai/oss/sdks/integrations/coding-agents).

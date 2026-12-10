@@ -53,6 +53,7 @@ HINDSIGHT_API_LLM_PROVIDER=ollama \
 export HINDSIGHT_API_LLM_API_KEY=sk-xxx
 docker run -it --pull always --name hindsight \
   --shm-size=1g -p 8888:8888 -p 9999:9999 \
+  -e HINDSIGHT_API_LLM_API_KEY \
   -v hindsight-data:/home/hindsight/.pg0 \
   images.hindsight.ai/hindsight:latest
 ```

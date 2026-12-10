@@ -104,6 +104,7 @@ hs.retain(
   context="career"
 )
 ```
+<!-- {: data-highlight="hs.retain("} -->
 
 Extracts typed facts and links entities; source text is not stored verbatim. Pass `document_id` to replace a document instead of duplicating it. See: [Retain API](https://hindsight.ai/oss/developer/api/retain)
 
@@ -116,6 +117,7 @@ hs.recall(
   budget="high"
 )
 ```
+<!-- {: data-highlight="hs.recall("} -->
 
 Fuses semantic, keyword, graph and temporal search, then reranks into a token budget set by `max_tokens`. See: [Recall API](https://hindsight.ai/oss/developer/api/recall)
 
@@ -128,6 +130,7 @@ hs.reflect(
   budget="mid"
 )
 ```
+<!-- {: data-highlight="hs.reflect("} -->
 
 Returns an answer grounded in retrieved memories; the bank's mission and disposition shape its reasoning. See: [Reflect API](https://hindsight.ai/oss/developer/api/reflect)
 
@@ -188,13 +191,15 @@ A first write creates the bank; reads of an unknown bank return `404`, so a typo
 # Create an empty bank
 hindsight bank create my-bank
 ```
+<!-- {: data-highlight="bank create"} -->
 
 ```sh
 # Check its memory counts
 hindsight bank stats my-bank
 ```
+<!-- {: data-highlight="bank stats"} -->
 
-Banks isolate memories, documents, entities and directives from each other. See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks)
+Explicit creation catches a typo before any write; `bank stats` reports the bank's memory counts. See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks)
 
 ### Configure identity
 
@@ -205,6 +210,7 @@ hs.update_bank_config(
   disposition_skepticism=4
 )
 ```
+<!-- {: data-highlight="reflect_mission; disposition_skepticism"} -->
 
 Mission, directives and disposition steer `reflect`; `recall` returns the same facts to every caller. See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks#bank-configuration)
 
@@ -217,6 +223,7 @@ hs.retain(
   tags=["user:alice"]
 )
 ```
+<!-- {: data-highlight="tags="} -->
 
 Tags control which memories recall can see; use `tags_match="any_strict"` to exclude untagged facts. See: [Retain API](https://hindsight.ai/oss/developer/api/retain#tags-and-document_tags)
 
@@ -229,7 +236,7 @@ http://localhost:8888/mcp/my-bank/
 http://localhost:8888/mcp/
 ```
 
-The path form pins every tool to one bank; `/mcp/` exposes bank management tools and a `bank_id` argument on each call. See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server)
+The path form pins every tool to one bank; `/mcp/` adds `list_banks`, `create_bank` and `get_bank_stats` and takes an explicit `bank_id` argument. See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server)
 
 ### Connect Claude Code
 
@@ -237,8 +244,11 @@ The path form pins every tool to one bank; `/mcp/` exposes bank management tools
 claude mcp add --transport http hindsight \
   http://localhost:8888/mcp/my-bank/
 ```
+<!-- {: data-highlight="claude mcp add"} -->
 
-Ask Claude to remember a fact or search its memory; the bank's `retain`, `recall` and `reflect` tools become available. Orca bots use a different, file-based memory; see [Fix Orca bot memory](./orca-bot-memory). See: [Local MCP server](https://hindsight.ai/oss/sdks/integrations/local-mcp)
+Ask Claude to remember facts or search memory. Orca bots use a different, file-based memory; see [Fix Orca bot memory](./orca-bot-memory).
+
+See: [Local MCP server](https://hindsight.ai/oss/sdks/integrations/local-mcp)
 
 ### Select a bank
 
@@ -260,4 +270,4 @@ The first match wins; set `HINDSIGHT_API_MCP_ENABLED=false` to disable MCP. See:
 | `recall` | Search the bank |
 | `reflect` | Synthesize an answer |
 
-Single-bank mode exposes 27 tools; multi-bank mode adds `list_banks` and `create_bank`. See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server#available-tools)
+Single-bank mode exposes 27 tools; multi-bank mode adds `list_banks`, `create_bank` and `get_bank_stats`. See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server#available-tools)

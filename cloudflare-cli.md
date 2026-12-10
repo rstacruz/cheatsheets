@@ -322,6 +322,32 @@ Add these values to `worker.triggers`; they invoke the Worker from routes, cron 
 
 See: [Declare triggers](https://developers.cloudflare.com/cf/projects/cloudflare-config/#declare-triggers)
 
+### Publish to a domain
+
+```ts
+worker: {
+  domains: ['api.example.com'],
+},
+```
+<!-- {: data-highlight="domains: ['api.example.com']"} -->
+
+Use `worker.domains` for custom domains; use `triggers.fetch()` for routes.
+
+See: [Configure the Worker](https://developers.cloudflare.com/cf/projects/cloudflare-config/#configure-the-worker)
+
+### Enable logs
+
+```ts
+worker: {
+  observability: { enabled: true },
+},
+```
+<!-- {: data-highlight="observability: { enabled: true }"} -->
+
+Workers Logs must be enabled before `cf observability tail` streams events.
+
+See: [Enable Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#enable-workers-logs)
+
 ### Use modes in config
 
 ```ts

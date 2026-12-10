@@ -1,7 +1,7 @@
 ---
 title: Hindsight
 subtitle: Long-term memory for AI agents
-logo: { set: icon-park-outline, name: brain }
+logo: { src: /assets/logos/hindsight.svg }
 category: API
 created_at: 2026-12-11
 updated: 2026-12-11
@@ -25,9 +25,9 @@ fragments:
   - "--max-tokens"
   - "X-Bank-Id"
   - "claude mcp add"
-keywords: [agent memory, memory banks, MCP server, retain, recall, reflect]
+keywords: [agent memory, memory banks, Vectorize, MCP server, retain, recall, reflect]
 intro: |
-  Hindsight gives AI agents long-term memory in isolated banks, with retain, recall and reflect APIs and a built-in MCP server.
+  Hindsight (formerly Vectorize) gives AI agents long-term memory in isolated banks, with retain, recall and reflect APIs and an MCP server.
 links:
   - title: Hindsight OSS documentation
     url: https://hindsight.ai/oss/

@@ -2,7 +2,7 @@
 title: How to add memory to Claude Code
 link_title: Add memory to Claude Code
 subtitle: Connect a memory bank
-logo: { set: icon-park-outline, name: brain }
+logo: { src: /assets/logos/hindsight.svg }
 category: API
 layout: snippet
 parent: /hindsight

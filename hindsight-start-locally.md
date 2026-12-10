@@ -2,7 +2,7 @@
 title: How to start Hindsight locally
 link_title: Start Hindsight locally
 subtitle: Run the memory server
-logo: { set: icon-park-outline, name: brain }
+logo: { src: /assets/logos/hindsight.svg }
 category: API
 layout: snippet
 parent: /hindsight

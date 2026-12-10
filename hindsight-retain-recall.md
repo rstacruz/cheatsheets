@@ -2,7 +2,7 @@
 title: How to retain and recall a memory
 link_title: Retain and recall a memory
 subtitle: Store and search facts
-logo: { set: icon-park-outline, name: brain }
+logo: { src: /assets/logos/hindsight.svg }
 category: API
 layout: snippet
 parent: /hindsight

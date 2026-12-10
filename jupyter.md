@@ -42,7 +42,6 @@ links:
 ---
 
 ## Start
-<!-- {: .-three-column} -->
 
 ### Install
 
@@ -52,6 +51,17 @@ pip install notebook
 ```
 
 Installs Lab and Jupyter Server; the second package adds the Notebook 7 UI. See: [Installation](https://docs.jupyter.org/en/latest/install.html)
+
+### Interface
+
+![JupyterLab window with a file browser, notebook, and split document panes](/assets/illustrations/jupyterlab-interface.png "JupyterLab docs screenshot · © Project Jupyter contributors · BSD-3-Clause.")
+<!-- {: .-figure} -->
+
+- Left sidebar: file browser, running kernels and terminals, table of contents
+- Main work area: tabbed notebooks, terminals, and consoles
+- Right sidebar: property inspector and debugger
+
+See: [Interface](https://jupyterlab.readthedocs.io/en/stable/user/interface.html)
 
 ### Launch JupyterLab
 
@@ -250,19 +260,10 @@ See: [Installing the IPython kernel](https://ipython.readthedocs.io/en/stable/in
 
 ## JupyterLab
 
-### Interface
-<!-- {: .-full-width} -->
-
-![JupyterLab window with a file browser, notebook, and split document panes](/assets/illustrations/jupyterlab-interface.png "JupyterLab docs screenshot · © Project Jupyter contributors · BSD-3-Clause.")
-<!-- {: .-figure} -->
-
-- Left sidebar: file browser, running kernels and terminals, table of contents
-- Main work area: tabbed notebooks, terminals, and consoles
-- Right sidebar: property inspector and debugger
-
-See: [Interface](https://jupyterlab.readthedocs.io/en/stable/user/interface.html)
-
 ### Palette and panels
+
+![JupyterLab file browser and activity bar](/assets/illustrations/jupyterlab-file-browser.png "Cropped from JupyterLab docs · BSD-3-Clause.")
+<!-- {: .-figure} -->
 
 | Shortcut | Opens |
 | --- | --- |
@@ -276,9 +277,22 @@ See: [Interface](https://jupyterlab.readthedocs.io/en/stable/user/interface.html
 
 ### Split the work area
 
+![JupyterLab tabs list](/assets/illustrations/jupyterlab-tabs.png "JupyterLab docs screenshot · BSD-3-Clause.")
+<!-- {: .-figure} -->
+
 1. Drag a tab to a pane edge to subdivide the work area.
 2. Drag it to the centre of another pane to move it.
 3. View → Simple Interface hides the other tabs.
+
+See: [Interface](https://jupyterlab.readthedocs.io/en/stable/user/interface.html)
+
+### Property inspector
+
+![JupyterLab property inspector](/assets/illustrations/jupyterlab-inspector.png "Cropped from JupyterLab docs · BSD-3-Clause.")
+<!-- {: .-figure} -->
+
+- Common tools: layout options for the selection
+- Advanced tools: JSON metadata editor
 
 See: [Interface](https://jupyterlab.readthedocs.io/en/stable/user/interface.html)
 

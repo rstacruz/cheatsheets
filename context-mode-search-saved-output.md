@@ -40,9 +40,9 @@ ctx_search({
 ```
 <!-- {: data-highlight='scope: "project"'} -->
 
-**Searches all worktrees.** `project` widens the default `worktree` scope; `sort: "timeline"` reads oldest first. See [Search](https://contextmode.ai/docs/engine/search).
+**Searches all worktrees.** `project` widens the default `worktree` scope. See [Search](https://contextmode.ai/docs/engine/search).
 
-### Index a source first
+### Index a source
 <!-- {: .-snippet} -->
 
 ```js

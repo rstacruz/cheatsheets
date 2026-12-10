@@ -27,7 +27,7 @@ context-mode doctor
 ```
 <!-- {: data-highlight="context-mode doctor"} -->
 
-**Checks every installed agent.** The terminal command ships with npm, so plugin users need `npm i -g context-mode` once. Each check from D1 to D11 shows PASS or the fix command. See [Doctor](https://contextmode.ai/docs/engine/doctor).
+**Checks every installed agent.** The terminal command ships in the npm package, so plugin users need `npm i -g context-mode` once. Each check from D1 to D11 shows PASS or the fix command. See [Doctor](https://contextmode.ai/docs/engine/doctor).
 
 ### Run inside the agent
 <!-- {: .-snippet} -->
@@ -47,4 +47,4 @@ context-mode setup --agents codex
 ```
 <!-- {: data-highlight="context-mode setup"} -->
 
-**Rewrites the agent's entries.** Setup backs up every file it touches under `~/.context-mode/backups`. See [Doctor](https://contextmode.ai/docs/engine/doctor).
+**Rewrites the agent's entries.** Codex is shown; pass your agent id. Setup backs up every file it touches under `~/.context-mode/backups`. See [Doctor](https://contextmode.ai/docs/engine/doctor).

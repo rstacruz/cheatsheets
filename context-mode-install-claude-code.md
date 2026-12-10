@@ -1,6 +1,6 @@
 ---
 title: How to install Context Mode for Claude Code
-link_title: Install Context Mode
+link_title: Install for Claude Code
 subtitle: Plugin install in two commands
 description: 'Run `claude plugin marketplace add mksglu/context-mode`, then `claude plugin install context-mode@context-mode` to add the free local Engine.'
 layout: snippet

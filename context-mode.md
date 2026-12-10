@@ -40,16 +40,16 @@ links:
 
 ## Install and check
 
-### Install
+### Install in Claude Code
 
 ```bash
 claude plugin marketplace add mksglu/context-mode
 claude plugin install context-mode@context-mode
 ```
 
-Needs Node 24.15.0 or later. Restart the agent after installing; on Windows, install Git for Windows too. The terminal command ships with npm, so plugin users need `npm i -g context-mode` once.
+Needs Node 24.15.0 or later. Restart the agent after installing; on Windows, install Git for Windows too. The terminal command ships in the npm package, so plugin users need `npm i -g context-mode` once.
 
-See: [Install](https://contextmode.ai/docs/engine/install)
+See: [Install](https://contextmode.ai/docs/engine/install), [install per agent](#install-per-agent)
 
 ### Check
 
@@ -65,7 +65,7 @@ See: [Install](https://contextmode.ai/docs/engine/install)
 context-mode doctor
 ```
 
-Doctor prints PASS for each ready check, or the command that fixes it.
+Doctor prints PASS for each ready check, or the command that fixes it. Pi and OMP use `pi list` and `omp plugin list` instead.
 
 See: [Doctor](https://contextmode.ai/docs/engine/doctor)
 
@@ -144,7 +144,7 @@ See: [Search and indexing](https://contextmode.ai/docs/engine/search)
 
 ### Plugin stores
 
-| Command | Agent |
+| Command | Purpose |
 | --- | --- |
 | `claude plugin marketplace add mksglu/context-mode` | Claude Code marketplace |
 | `claude plugin install context-mode@context-mode` | Install in Claude Code |
@@ -162,7 +162,7 @@ See: [Install](https://contextmode.ai/docs/engine/install)
 
 ### Plugins inside the agent
 
-| Command | Agent |
+| Command | Purpose |
 | --- | --- |
 | `pi install npm:context-mode` | Install in Pi |
 | `pi update --extensions` | Update Pi |
@@ -178,7 +178,7 @@ See: [Agents](https://contextmode.ai/docs/engine/agents)
 
 ### npm and setup
 
-| Command | Agent |
+| Command | Purpose |
 | --- | --- |
 | `npm i -g context-mode` | Copilot CLI, Kiro, VS Code, ZCode |
 | `context-mode setup --agents codex` | Trust Codex hooks |
@@ -192,7 +192,7 @@ See: [Install](https://contextmode.ai/docs/engine/install)
 
 ### Remove
 
-| Command | Agent |
+| Command | Purpose |
 | --- | --- |
 | `context-mode setup --remove --agents claude-code` | Claude Code |
 | `context-mode setup --remove --agents codex` | Codex |
@@ -209,6 +209,8 @@ See: [Install](https://contextmode.ai/docs/engine/install)
 | `context-mode setup --remove --agents kiro` | Kiro |
 | `context-mode setup --remove --agents vscode` | VS Code |
 | `context-mode setup --remove --agents zcode` | ZCode |
+
+Gemini, Qwen and OpenCode need both rows, in the order shown.
 
 See: [Install](https://contextmode.ai/docs/engine/install)
 
@@ -242,7 +244,7 @@ context-mode setup --dry-run
 context-mode setup --agents codex
 ```
 
-Setup backs up every file it touches under `~/.context-mode/backups` and rolls back an agent that fails its check.
+Codex is shown; pass your agent id. Setup backs up every file it touches under `~/.context-mode/backups` and rolls back an agent that fails its check.
 
 See: [Doctor](https://contextmode.ai/docs/engine/doctor)
 
@@ -280,7 +282,7 @@ See: [Doctor](https://contextmode.ai/docs/engine/doctor)
 | `python` | `python3`, then `python` |
 | Any other | A runtime on `PATH` |
 
-Code runs as you, in your project, with your agent's permissions in front. The default and maximum timeout is 600,000 ms; set `background` for servers and watchers.
+Code runs as you, in your project, with your agent's permission prompts still in place. The timeout defaults to 10 minutes (600,000 ms); set `background` for servers and watchers.
 
 See: [Sandbox](https://contextmode.ai/docs/engine/sandbox)
 

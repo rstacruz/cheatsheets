@@ -49,6 +49,7 @@ export const carbon = {
 export const categories = [
   'Agents',
   'Agent skills',
+  'Local LLMs',
   'Shell',
   'Vim',
   'Networking',

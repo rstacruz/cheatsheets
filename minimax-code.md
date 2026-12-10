@@ -156,16 +156,25 @@ See: [Features and configuration](https://agent.minimax.io/docs/cli/features)
 
 ### Permission modes
 
-```text
-/permission ask
-/permission auto
-/permission full
-```
-<!-- {: data-highlight="/permission ask; /permission auto; /permission full"} -->
+#### Keys
 
-Ask, Auto, and Full access control tool approval; `Alt+M` cycles them.
+| Shortcut | Action |
+| --- | --- |
+| `Alt+M` | Cycle Ask, Auto, Full access |
+<!-- {: .-shortcuts} -->
 
-See: [Features and configuration](https://agent.minimax.io/docs/cli/features)
+#### Commands
+
+| Command | Description |
+| --- | --- |
+| `/permission ask` | Ask before tool actions |
+| `/permission auto` | Approve routine actions; ask on high risk |
+| `/permission full` | Skip permission checks |
+| `/permission status` | Show current mode |
+
+Permission mode controls tool approval, independently of Plan Mode.
+
+See: [Security and permissions](https://agent.minimax.io/docs/cli/security)
 
 ### Steer a running task
 

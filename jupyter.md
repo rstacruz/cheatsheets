@@ -222,7 +222,7 @@ jupyter kernelspec list
 ```
 <!-- {: data-highlight="jupyter kernelspec list"} -->
 
-Each spec maps a name such as `python3` to the interpreter that runs cells.
+Each spec maps a name such as `python3` to the interpreter that runs cells. Switch with Kernel → Change Kernel…; restarting clears variables and state.
 
 See: [Kernel specs](https://jupyter-client.readthedocs.io/en/latest/kernels.html)
 
@@ -238,14 +238,6 @@ See: [Kernel specs](https://jupyter-client.readthedocs.io/en/latest/kernels.html
 `--name` is the internal ID and overwrites a spec with the same name; `--display-name` is the menu label.
 
 See: [Installing the IPython kernel](https://ipython.readthedocs.io/en/stable/install/kernel_install.html)
-
-### Switch or restart
-
-1. Kernel → Change Kernel… selects a spec.
-2. Kernel → Restart Kernel clears variables and state.
-3. Kernel → Interrupt Kernel stops a busy cell.
-
-See: [Kernel menu](https://jupyterlab.readthedocs.io/en/stable/user/interface.html)
 
 ### Remove a spec
 

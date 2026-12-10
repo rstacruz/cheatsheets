@@ -1,0 +1,34 @@
+<svg class="lean-conjunction" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" role="img" aria-label="A goal p ∧ q splits into two goals p and q after constructor.">
+  <style>
+    .lean-conjunction .panel { fill: var(--card); stroke: var(--border); }
+    .lean-conjunction .rule { stroke: var(--border); }
+    .lean-conjunction .header { font-family: var(--font-body); font-size: 8px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .lean-conjunction .ctx { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .lean-conjunction .goal { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .lean-conjunction .tactic { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .lean-conjunction .arrow { stroke: var(--primary); fill: none; }
+    .lean-conjunction .head { fill: var(--primary); }
+    .lean-conjunction .num { font-family: var(--font-body); font-size: 8px; font-weight: 600; fill: var(--primary); }
+  </style>
+
+  <!-- Before -->
+  <rect class="panel" x="12" y="16" width="396" height="92" rx="6" />
+  <text class="header" x="26" y="34">BEFORE</text>
+  <text class="ctx" x="26" y="54">hp : p</text>
+  <text class="ctx" x="26" y="68">hq : q</text>
+  <line class="rule" x1="26" y1="76" x2="394" y2="76" />
+  <text class="goal" x="26" y="96">⊢ p ∧ q</text>
+
+  <!-- Tactic -->
+  <line class="arrow" x1="210" y1="114" x2="210" y2="136" />
+  <path class="head" d="M210 138 l-4 -7 h8 z" />
+  <text class="tactic" x="220" y="128">constructor</text>
+
+  <!-- After -->
+  <rect class="panel" x="12" y="142" width="396" height="68" rx="6" />
+  <text class="header" x="26" y="160">AFTER · 2 GOALS</text>
+  <text class="num" x="26" y="182">1</text>
+  <text class="goal" x="40" y="182">⊢ p</text>
+  <text class="num" x="26" y="200">2</text>
+  <text class="goal" x="40" y="200">⊢ q</text>
+</svg>

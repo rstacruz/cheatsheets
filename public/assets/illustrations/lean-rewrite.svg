@@ -1,0 +1,39 @@
+<svg class="lean-rewrite" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 258" role="img" aria-label="The hypothesis h : a = b says a and b are two names for the same number. Rewriting the goal a + 1 = b + 1 with rw [h] gives b + 1 = b + 1, whose two sides are identical, so the goal closes.">
+  <style>
+    .lean-rewrite .panel { fill: var(--card); stroke: var(--border); }
+    .lean-rewrite .rule { stroke: var(--border); }
+    .lean-rewrite .header { font-family: var(--font-body); font-size: 8px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .lean-rewrite .ctx { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .lean-rewrite .note { font-family: var(--font-body); font-size: 8px; fill: var(--muted-foreground); }
+    .lean-rewrite .goal { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .lean-rewrite .tactic { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .lean-rewrite .arrow { stroke: var(--primary); fill: none; }
+    .lean-rewrite .head { fill: var(--primary); }
+    .lean-rewrite .hit { fill: var(--primary); font-weight: 600; }
+    .lean-rewrite .underline { stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-opacity: .55; }
+  </style>
+
+  <!-- Before -->
+  <rect class="panel" x="12" y="16" width="396" height="92" rx="6" />
+  <text class="header" x="26" y="34">BEFORE</text>
+  <text class="ctx" x="26" y="54">h : a = b</text>
+  <text class="note" x="98" y="54">same number, two names</text>
+  <line class="rule" x1="26" y1="64" x2="394" y2="64" />
+  <text class="goal" x="26" y="86">⊢ <tspan class="hit">a</tspan> + 1 = b + 1</text>
+
+  <!-- Tactic -->
+  <line class="arrow" x1="210" y1="112" x2="210" y2="136" />
+  <path class="head" d="M210 138 l-4 -7 h8 z" />
+  <text class="tactic" x="220" y="128">rw [h]</text>
+  <text class="note" x="264" y="128">replace a with b</text>
+
+  <!-- After -->
+  <rect class="panel" x="12" y="146" width="396" height="100" rx="6" />
+  <text class="header" x="26" y="164">AFTER</text>
+  <text class="ctx" x="26" y="184">h : a = b</text>
+  <line class="rule" x1="26" y1="194" x2="394" y2="194" />
+  <text class="goal" x="26" y="216">⊢ b + 1 = b + 1</text>
+  <line class="underline" x1="39" y1="226" x2="72" y2="226" />
+  <line class="underline" x1="92" y1="226" x2="125" y2="226" />
+  <text class="note" x="82" y="239" text-anchor="middle">both sides identical</text>
+</svg>

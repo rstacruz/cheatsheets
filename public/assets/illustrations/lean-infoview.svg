@@ -1,0 +1,54 @@
+<svg class="lean-infoview" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="The Lean Infoview beside a theorem, showing one goal: 1 = 1">
+  <style>
+    .lean-infoview .frame { fill: var(--card); stroke: var(--border); }
+    .lean-infoview .surface { fill: var(--background); }
+    .lean-infoview .tab { fill: var(--background); stroke: var(--border); }
+    .lean-infoview .rule { stroke: var(--border); }
+    .lean-infoview .ink { fill: var(--foreground); }
+    .lean-infoview .mute { fill: var(--muted-foreground); }
+    .lean-infoview .accent { fill: var(--primary); }
+    .lean-infoview .accent-line { stroke: var(--primary); fill: none; }
+    .lean-infoview .card { fill: var(--card); stroke: var(--border); }
+    .lean-infoview .goal-card { fill: var(--card); stroke: var(--primary); }
+    .lean-infoview .goal-band { fill: var(--primary); fill-opacity: .08; }
+    .lean-infoview .current-line { fill: var(--primary); fill-opacity: .06; }
+    .lean-infoview text { font-family: var(--font-body); font-size: 9px; }
+    .lean-infoview .mono { font-family: var(--font-mono); }
+    .lean-infoview .ui { font-family: var(--font-body); font-size: 8.5px; letter-spacing: .02em; }
+    .lean-infoview .code { font-family: var(--font-mono); font-size: 9px; }
+    .lean-infoview .goal { font-family: var(--font-mono); font-size: 12px; }
+  </style>
+
+  <!-- Window -->
+  <rect class="frame" x="8" y="10" width="404" height="180" rx="8" />
+  <path class="surface" d="M9 38h402v144a8 8 0 0 1-8 8H17a8 8 0 0 1-8-8z" />
+
+  <!-- Tab bar -->
+  <rect class="tab" x="18" y="15" width="80" height="21" rx="4" />
+  <rect class="accent" x="18" y="15" width="80" height="2" rx="1" />
+  <text class="mono ink" x="58" y="30" text-anchor="middle">Main.lean</text>
+  <line class="rule" x1="8" y1="38" x2="412" y2="38" />
+
+  <!-- Editor -->
+  <text class="mute mono" x="24" y="100" text-anchor="end" font-size="8">1</text>
+  <text class="mute mono" x="24" y="122" text-anchor="end" font-size="8">2</text>
+
+  <text class="code ink" x="40" y="100"><tspan class="accent">theorem</tspan> one_eq_one : 1 = 1 := <tspan class="accent">by</tspan></text>
+
+  <rect class="current-line" x="9" y="111" width="241" height="18" />
+  <text class="code ink" x="51" y="122"><tspan class="accent">rfl</tspan></text>
+  <rect class="accent" x="51" y="113" width="1.6" height="12" rx="0.8" />
+
+  <!-- Divider -->
+  <line class="rule" x1="250" y1="38" x2="250" y2="190" />
+
+  <!-- Infoview -->
+  <text class="ui ink" x="262" y="56">Lean Infoview</text>
+  <line class="rule" x1="250" y1="64" x2="412" y2="64" />
+
+  <rect class="goal-card" x="258" y="76" width="144" height="70" rx="6" />
+  <text class="ui mute" x="270" y="92">1 goal</text>
+
+  <rect class="goal-band" x="258" y="98" width="144" height="30" rx="2" />
+  <text class="goal ink" x="270" y="118"><tspan class="accent">⊢</tspan> 1 = 1</text>
+</svg>

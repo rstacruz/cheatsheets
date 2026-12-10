@@ -52,7 +52,9 @@ export HINDSIGHT_API_LLM_API_KEY=sk-xxx
 hindsight-api
 ```
 
-The API listens on `http://localhost:8888`, with docs at `/docs`; pg0 stores data under `~/.hindsight/data/`. Set `HINDSIGHT_API_DATABASE_URL` for external PostgreSQL. See: [Installation](https://hindsight.ai/oss/developer/installation)
+The API listens on `http://localhost:8888`, with docs at `/docs`; pg0 stores data under `~/.hindsight/data/`. Set `HINDSIGHT_API_DATABASE_URL` for external PostgreSQL.
+
+See: [Installation](https://hindsight.ai/oss/developer/installation)
 
 ### With Docker
 
@@ -70,7 +72,9 @@ docker run -it --pull always --name hindsight \
   images.hindsight.ai/hindsight:latest
 ```
 
-The API serves port 8888 and the web UI port 9999; the named volume keeps pg0 data across restarts. See: [Installation](https://hindsight.ai/oss/developer/installation#docker)
+The API serves port 8888 and the web UI port 9999; the named volume keeps pg0 data across restarts.
+
+See: [Installation](https://hindsight.ai/oss/developer/installation#docker)
 
 ### Connect the client
 
@@ -90,7 +94,9 @@ hs = Hindsight(
 )
 ```
 
-The Python client talks to a running server; the CLI, Node.js and Go clients use the same API. See: [Quick start](https://hindsight.ai/oss/developer/api/quickstart)
+The Python client talks to a running server; the CLI, Node.js and Go clients use the same API.
+
+See: [Quick start](https://hindsight.ai/oss/developer/api/quickstart)
 
 ## Memory
 <!-- {: .-three-column} -->
@@ -106,7 +112,9 @@ hs.retain(
 ```
 <!-- {: data-highlight="hs.retain("} -->
 
-Extracts typed facts and links entities; source text is not stored verbatim. Pass `document_id` to replace a document instead of duplicating it. See: [Retain API](https://hindsight.ai/oss/developer/api/retain)
+Extracts typed facts and links entities; source text is not stored verbatim. Pass `document_id` to replace a document instead of duplicating it.
+
+See: [Retain API](https://hindsight.ai/oss/developer/api/retain)
 
 ### Recall
 
@@ -119,7 +127,9 @@ hs.recall(
 ```
 <!-- {: data-highlight="hs.recall("} -->
 
-Fuses semantic, keyword, graph and temporal search, then reranks into a token budget set by `max_tokens`. See: [Recall API](https://hindsight.ai/oss/developer/api/recall)
+Fuses semantic, keyword, graph and temporal search, then reranks into a token budget set by `max_tokens`.
+
+See: [Recall API](https://hindsight.ai/oss/developer/api/recall)
 
 ### Reflect
 
@@ -132,7 +142,9 @@ hs.reflect(
 ```
 <!-- {: data-highlight="hs.reflect("} -->
 
-Returns an answer grounded in retrieved memories; the bank's mission and disposition shape its reasoning. See: [Reflect API](https://hindsight.ai/oss/developer/api/reflect)
+Returns an answer grounded in retrieved memories; the bank's mission and disposition shape its reasoning.
+
+See: [Reflect API](https://hindsight.ai/oss/developer/api/reflect)
 
 ## CLI
 
@@ -152,7 +164,9 @@ hindsight configure --api-url http://localhost:8888
 export HINDSIGHT_API_URL=http://localhost:8888
 ```
 
-Environment variables outrank named profiles, which outrank `~/.hindsight/config`. See: [CLI reference](https://hindsight.ai/oss/sdks/cli)
+Environment variables outrank named profiles, which outrank `~/.hindsight/config`.
+
+See: [CLI reference](https://hindsight.ai/oss/sdks/cli)
 
 ### Core commands
 
@@ -162,7 +176,9 @@ Environment variables outrank named profiles, which outrank `~/.hindsight/config
 | `hindsight memory recall my-bank "query"` | Search memories |
 | `hindsight memory reflect my-bank "query"` | Synthesize an answer |
 
-`retain-files` bulk-imports a file or directory under stable document IDs. See: [CLI reference](https://hindsight.ai/oss/sdks/cli#core-commands)
+`retain-files` bulk-imports a file or directory under stable document IDs.
+
+See: [CLI reference](https://hindsight.ai/oss/sdks/cli#core-commands)
 
 ### Useful flags
 
@@ -173,7 +189,9 @@ Environment variables outrank named profiles, which outrank `~/.hindsight/config
 | `--max-tokens 8192` | Cap returned text |
 | `--tags user:alice` | Scope memories by tag |
 
-Run `hindsight memory <command> --help` for the full option list. See: [CLI reference](https://hindsight.ai/oss/sdks/cli)
+Run `hindsight memory <command> --help` for the full option list.
+
+See: [CLI reference](https://hindsight.ai/oss/sdks/cli)
 
 ## Banks
 
@@ -183,7 +201,9 @@ Run `hindsight memory <command> --help` for the full option list. See: [CLI refe
 hs.retain(bank_id="new-bank", content="Alice works at Google")
 ```
 
-A first write creates the bank; reads of an unknown bank return `404`, so a typo fails loudly. See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks)
+A first write creates the bank; reads of an unknown bank return `404`, so a typo fails loudly.
+
+See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks)
 
 ### Create explicitly
 
@@ -199,7 +219,9 @@ hindsight bank stats my-bank
 ```
 <!-- {: data-highlight="bank stats"} -->
 
-Explicit creation catches a typo before any write; `bank stats` reports the bank's memory counts. See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks)
+Explicit creation catches a typo before any write; `bank stats` reports the bank's memory counts.
+
+See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks)
 
 ### Configure identity
 
@@ -212,7 +234,9 @@ hs.update_bank_config(
 ```
 <!-- {: data-highlight="reflect_mission; disposition_skepticism"} -->
 
-Mission, directives and disposition steer `reflect`; `recall` returns the same facts to every caller. See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks#bank-configuration)
+Mission, directives and disposition steer `reflect`; `recall` returns the same facts to every caller.
+
+See: [Memory Banks](https://hindsight.ai/oss/developer/api/memory-banks#bank-configuration)
 
 ### Scope with tags
 
@@ -225,7 +249,9 @@ hs.retain(
 ```
 <!-- {: data-highlight="tags="} -->
 
-Tags control which memories recall can see; use `tags_match="any_strict"` to exclude untagged facts. See: [Retain API](https://hindsight.ai/oss/developer/api/retain#tags-and-document_tags)
+Tags control which memories recall can see; use `tags_match="any_strict"` to exclude untagged facts.
+
+See: [Retain API](https://hindsight.ai/oss/developer/api/retain#tags-and-document_tags)
 
 ## MCP
 
@@ -236,7 +262,9 @@ http://localhost:8888/mcp/my-bank/
 http://localhost:8888/mcp/
 ```
 
-The path form pins every tool to one bank; `/mcp/` adds `list_banks`, `create_bank` and `get_bank_stats` and takes an explicit `bank_id` argument. See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server)
+The path form pins every tool to one bank; `/mcp/` adds `list_banks`, `create_bank` and `get_bank_stats` and takes an explicit `bank_id` argument.
+
+See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server)
 
 ### Connect Claude Code
 
@@ -259,7 +287,9 @@ See: [Local MCP server](https://hindsight.ai/oss/sdks/integrations/local-mcp)
 | `HINDSIGHT_MCP_BANK_ID` | Env var |
 <!-- {: .-headers} -->
 
-The first match wins; set `HINDSIGHT_API_MCP_ENABLED=false` to disable MCP. See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server#bank-selection)
+The first match wins; set `HINDSIGHT_API_MCP_ENABLED=false` to disable MCP.
+
+See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server#bank-selection)
 
 ### Core tools
 
@@ -270,4 +300,6 @@ The first match wins; set `HINDSIGHT_API_MCP_ENABLED=false` to disable MCP. See:
 | `recall` | Search the bank |
 | `reflect` | Synthesize an answer |
 
-Single-bank mode exposes 27 tools; multi-bank mode adds `list_banks`, `create_bank` and `get_bank_stats`. See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server#available-tools)
+Single-bank mode exposes 27 tools; multi-bank mode adds `list_banks`, `create_bank` and `get_bank_stats`.
+
+See: [MCP Server](https://hindsight.ai/oss/developer/mcp-server#available-tools)

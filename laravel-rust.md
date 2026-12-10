@@ -1,13 +1,13 @@
 ---
 title: Laravel Rust
 subtitle: Full-stack Rust application framework
-logo: { set: icon-park-outline, name: application }
+logo: { src: /assets/logos/laravel-rust-teal.svg }
 category: C-like
 created_at: 2026-12-10
 updated: 2026-12-10
 last_verified_at: 2026-12-10
 last_verified_with: "Laravel Rust 0.3.0, Laravel CLI 0.5.2."
-tier: t1
+tier: t2
 fragments:
   - "laravel new"
   - "laravel dev"
@@ -80,46 +80,10 @@ laravel dev
 
 See: [Running the application](https://laravel.com/rust/docs/0.x/installation#running-the-application)
 
-## Daily commands
-<!-- {: .-three-column} -->
-
-### Inspect routes
-
-```sh
-laravel route:list
-```
-<!-- {: data-highlight="route:list"} -->
-
-Add `-v` for middleware or `--json` for scripts.
-
-See: [Listing your routes](https://laravel.com/rust/docs/0.x/routing#listing-your-routes)
-
-### Check migrations
-
-```sh
-laravel migrate:status
-```
-<!-- {: data-highlight="migrate:status"} -->
-
-Shows each migration's batch and status.
-
-See: [Checking migrations](https://laravel.com/rust/docs/0.x/migrations#checking-which-migrations-have-run)
-
-### Review workflows
-
-```sh
-laravel workflow:list
-laravel workflow:show <id>
-```
-<!-- {: data-highlight="workflow:show"} -->
-
-Inspect a run's steps, output, and error.
-
-See: [Workflow commands](https://laravel.com/rust/docs/0.x/workflows#commands)
-
 ## Routing
 
 ### Define routes
+#### src/routes/web.rs
 
 ```rust
 use laravel::prelude::*;
@@ -137,9 +101,15 @@ See: [Basic routing](https://laravel.com/rust/docs/0.x/routing#basic-routing)
 
 ### Read parameters
 
+#### src/routes/web.rs
+
 ```rust
 route.get("/users/{user}", users::show);
+```
 
+#### src/http/handlers/users.rs
+
+```rust
 pub async fn show(Params(id): Params<u64>) -> String {
     format!("User {id}")
 }
@@ -166,7 +136,7 @@ See: [Redirect routes](https://laravel.com/rust/docs/0.x/routing#redirect-routes
 
 ### Validate input
 
-#### Input
+#### Input — src/http/handlers/posts.rs
 
 ```rust
 #[laravel::input(fills = Post)]
@@ -178,9 +148,9 @@ pub struct StorePost {
     body: String,
 }
 ```
-<!-- {: data-highlight="laravel::input"} -->
+<!-- {: data-highlight="#[validate("} -->
 
-#### Handler
+#### Handler — src/http/handlers/posts.rs
 
 ```rust
 pub async fn store(Valid(form): Valid<StorePost>)
@@ -231,6 +201,7 @@ See: [Fields a request may leave out](https://laravel.com/rust/docs/0.x/validati
 ## Typed models
 
 ### Declare a model
+#### src/models/post.rs
 
 ```rust
 #[model]
@@ -305,6 +276,7 @@ Each file defines one `migrate` function.
 See: [Generating migrations](https://laravel.com/rust/docs/0.x/migrations#generating-migrations)
 
 ### Define a table
+#### database/migrations/2026_12_10_create_posts_table.rs
 
 ```rust
 pub async fn migrate(
@@ -339,7 +311,19 @@ See: [Rebuilding the database](https://laravel.com/rust/docs/0.x/migrations#rebu
 
 ## Inertia pages
 
+### How Inertia works
+![The first visit boots the whole frontend from a full HTML root view; later visits fetch only JSON page data and replace the component in the same slot](/assets/illustrations/laravel-rust-inertia-pages.svg "One HTML document boots the app; later visits swap just the page component's data.")
+<!-- {: .-figure } -->
+
+Inertia renders a React, Vue, or Svelte page component from a Rust handler, so routes return page props instead of a separate JSON API.
+
+- First visit: an HTML root view boots the frontend.
+- Later visits: JSON page data swaps the component in place.
+
+See: [Inertia](https://laravel.com/rust/docs/0.x/inertia#introduction)
+
 ### Render a page
+#### src/http/handlers/posts.rs
 
 ```rust
 pub async fn show(post: Post) -> Page {
@@ -353,6 +337,7 @@ pub async fn show(post: Post) -> Page {
 See: [Rendering pages](https://laravel.com/rust/docs/0.x/inertia#rendering-pages)
 
 ### Defer slow props
+#### src/http/handlers/users.rs
 
 ```rust
 inertia::render("Users/Show", props! {
@@ -369,6 +354,7 @@ Inertia fetches deferred props after the page mounts.
 See: [Deferred props](https://laravel.com/rust/docs/0.x/inertia#deferred-props)
 
 ### Flash a message
+#### src/http/handlers/posts.rs
 
 ```rust
 inertia::flash("toast", "User created!")?;
@@ -431,6 +417,7 @@ See: [Background work](https://laravel.com/rust/docs/0.x/tasks#managed-backgroun
 ## Queues
 
 ### Define a job
+#### src/jobs/process_podcast.rs
 
 ```rust
 #[derive(Queueable)]
@@ -454,6 +441,7 @@ Place jobs in `src/jobs`, one struct per file.
 See: [Creating jobs](https://laravel.com/rust/docs/0.x/queues#creating-jobs)
 
 ### Dispatch a job
+#### src/http/handlers/podcasts.rs
 
 ```rust
 ProcessPodcast { podcast_id }
@@ -482,6 +470,7 @@ See: [Running the worker](https://laravel.com/rust/docs/0.x/queues#running-the-w
 ## Workflows
 
 ### Define a workflow
+#### src/workflows/onboard_user.rs
 
 ```rust
 #[derive(Queueable)]
@@ -505,6 +494,7 @@ Steps run once and persist their results across sleeps.
 See: [Defining workflows](https://laravel.com/rust/docs/0.x/workflows#defining-workflows)
 
 ### Start a run
+#### src/http/handlers/users.rs
 
 ```rust
 OnboardUser { user_id: user.id }
@@ -521,14 +511,14 @@ See: [Starting runs](https://laravel.com/rust/docs/0.x/workflows#starting-runs)
 
 ### Wait and resume
 
-#### In the workflow
+#### src/workflows/approve_expense.rs
 
 ```rust
 let approved = run.wait_for::<bool>("expense.7").await?;
 ```
 <!-- {: data-highlight="wait_for::<bool>"} -->
 
-#### In a handler
+#### src/http/handlers/expenses.rs
 
 ```rust
 workflow::resume("expense.7", true).await?;
@@ -542,6 +532,7 @@ See: [Waiting and resuming](https://laravel.com/rust/docs/0.x/workflows#waiting-
 ## Authentication
 
 ### Protect routes
+#### src/routes/web.rs
 
 ```rust
 route.middleware(Authenticate).group(|route| {
@@ -555,6 +546,7 @@ Guests are redirected to the login page.
 See: [Protecting routes](https://laravel.com/rust/docs/0.x/authentication#protecting-routes)
 
 ### Log in
+#### src/http/handlers/auth.rs
 
 ```rust
 auth.attempt(&form.email, &form.password)
@@ -568,6 +560,7 @@ A failed attempt returns a validation error.
 See: [Attempting a login](https://laravel.com/rust/docs/0.x/authentication#attempting-a-login)
 
 ### Read the user
+#### src/http/handlers/dashboard.rs
 
 ```rust
 pub async fn show(user: Authenticated<User>) -> Page {
@@ -581,6 +574,7 @@ pub async fn show(user: Authenticated<User>) -> Page {
 See: [Retrieving the logged-in user](https://laravel.com/rust/docs/0.x/authentication#retrieving-the-logged-in-user)
 
 ### Log out
+#### src/http/handlers/auth.rs
 
 ```rust
 auth.logout().await?;
@@ -596,6 +590,7 @@ See: [Logging out](https://laravel.com/rust/docs/0.x/authentication#logging-out)
 ## Testing
 
 ### Send requests
+#### tests/posts.rs
 
 ```rust
 #[laravel::test]
@@ -648,6 +643,43 @@ cargo test invitations
 `refresh_database` gives each test an isolated database copy.
 
 See: [Running tests](https://laravel.com/rust/docs/0.x/testing#running-tests)
+
+## Daily commands
+<!-- {: .-three-column} -->
+
+### Inspect routes
+
+```sh
+laravel route:list
+```
+<!-- {: data-highlight="route:list"} -->
+
+Add `-v` for middleware or `--json` for scripts.
+
+See: [Listing your routes](https://laravel.com/rust/docs/0.x/routing#listing-your-routes)
+
+### Check migrations
+
+```sh
+laravel migrate:status
+```
+<!-- {: data-highlight="migrate:status"} -->
+
+Shows each migration's batch and status.
+
+See: [Checking migrations](https://laravel.com/rust/docs/0.x/migrations#checking-which-migrations-have-run)
+
+### Review workflows
+
+```sh
+laravel workflow:list
+laravel workflow:show <id>
+```
+<!-- {: data-highlight="workflow:show"} -->
+
+Inspect a run's steps, output, and error.
+
+See: [Workflow commands](https://laravel.com/rust/docs/0.x/workflows#commands)
 
 ## Also see
 

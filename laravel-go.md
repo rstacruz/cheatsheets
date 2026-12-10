@@ -7,7 +7,7 @@ created_at: 2026-12-10
 updated: 2026-12-10
 last_verified_at: 2026-12-10
 last_verified_with: "Laravel Go 0.3.0 (go.laravel.com), CLI 0.5.2."
-tier: t1
+tier: t2
 fragments:
   - "laravel new"
   - "laravel dev"
@@ -211,6 +211,7 @@ See: [Resource routes](https://laravel.com/go/docs/routing#resource-routes)
 ## Validation
 
 ### Define a form
+#### handlers/posts/posts.go
 
 ```go
 type StorePost struct {
@@ -232,6 +233,7 @@ Fields bind by `json` tag; Go types are checked before the rules run.
 See: [Defining the input](https://laravel.com/go/docs/validation#defining-the-input)
 
 ### Validate the request
+#### handlers/posts/posts.go
 
 ```go
 form, err := r.Validate[StorePost]()
@@ -247,6 +249,7 @@ Copy only allowed fields into the model, so a client cannot set hidden columns.
 See: [Handling the request](https://laravel.com/go/docs/validation#handling-the-request)
 
 ### Optional fields
+#### handlers/profile/profile.go
 
 ```go
 type EditProfile struct {
@@ -263,6 +266,7 @@ See: [Fields a request may leave out](https://laravel.com/go/docs/validation#fie
 ## Models
 
 ### Declare a model
+#### models/post.go
 
 ```go
 type Post struct {
@@ -280,6 +284,7 @@ Tables and columns follow naming conventions; use `TableName()` or `db` tags to 
 See: [Declaring models](https://laravel.com/go/docs/models#declaring-models)
 
 ### Query models
+#### handlers/posts/posts.go
 
 ```go
 posts, err := model.Query[models.Post]().
@@ -296,7 +301,7 @@ See: [Retrieving models](https://laravel.com/go/docs/models#retrieving-models)
 
 ### Create and update
 
-#### Create
+#### Create — handlers/posts/posts.go
 
 ```go
 post := models.Post{Title: "Hello"}
@@ -306,7 +311,7 @@ if err := model.Create(r, &post); err != nil {
 ```
 <!-- {: data-highlight="model.Create("} -->
 
-#### Update
+#### Update — handlers/posts/posts.go
 
 ```go
 err := model.Update(r, &post,
@@ -354,7 +359,19 @@ See: [Migration structure](https://laravel.com/go/docs/migrations#migration-stru
 
 ## Inertia
 
+### How Inertia works
+![First visit boots the HTML root view; later visits send JSON props that swap the page component in place](/assets/illustrations/laravel-go-inertia-pages.svg "Inertia keeps the root view mounted while page components change.")
+<!-- {: .-figure } -->
+
+Inertia renders a React, Vue, or Svelte component from a Go handler, so routes return page props instead of a separate JSON API.
+
+- First visit: HTML root view boots the frontend.
+- Later visits: JSON props swap the component in place.
+
+See: [Inertia](https://laravel.com/go/docs/inertia#introduction)
+
 ### Render with props
+#### handlers/users/users.go
 
 ```go
 return inertia.Render("Users/Show", inertia.Props{
@@ -370,7 +387,7 @@ See: [Props](https://laravel.com/go/docs/inertia#props)
 
 ### Typed pages
 
-#### Page struct
+#### Page struct — handlers/users/users.go
 
 ```go
 type ShowUserPage struct {
@@ -382,7 +399,7 @@ func (ShowUserPage) Component() string { return "Users/Show" }
 ```
 <!-- {: data-highlight="Component() string"} -->
 
-#### Handler
+#### Handler — handlers/users/users.go
 
 ```go
 return inertia.RenderPage(ShowUserPage{
@@ -397,6 +414,7 @@ A `Page` struct type-checks props; `inertia.Defer` loads slow props after first 
 See: [Rendering pages](https://laravel.com/go/docs/inertia#rendering-pages)
 
 ### Forms
+#### resources/js/pages/Posts/Form.tsx
 
 ```tsx
 const { data, setData, post, errors } = useForm({
@@ -413,6 +431,7 @@ Validation errors arrive in `errors` after `web.Fail` redirects the submission b
 See: [Forms](https://laravel.com/go/docs/inertia#forms)
 
 ### Shared props
+#### bootstrap/app.go
 
 ```go
 func share(r *web.Request) (inertia.Props, error) {
@@ -430,6 +449,7 @@ See: [Shared data](https://laravel.com/go/docs/inertia#shared-data)
 ## Tasks and queues
 
 ### Run work concurrently
+#### handlers/dashboard/dashboard.go
 
 ```go
 users, orders, err := task.Both(r,
@@ -448,6 +468,7 @@ Each function gets a request-bound context; `task.Run` and `task.First` cover ot
 See: [Running work concurrently](https://laravel.com/go/docs/tasks#running-work-concurrently)
 
 ### Background work
+#### handlers/orders/orders.go
 
 ```go
 r.Background(func(ctx context.Context) error {
@@ -464,6 +485,7 @@ Work survives the response, but nothing retries it; dispatch a job for work that
 See: [Background work](https://laravel.com/go/docs/tasks#background-work)
 
 ### Create a job
+#### jobs/process_podcast.go
 
 ```go
 type ProcessPodcast struct {
@@ -485,6 +507,7 @@ func (j ProcessPodcast) Handle(ctx context.Context) error {
 See: [Creating jobs](https://laravel.com/go/docs/queues#creating-jobs)
 
 ### Dispatch a job
+#### handlers/podcasts/podcasts.go
 
 ```go
 _, err := queue.Dispatch(r,
@@ -497,6 +520,7 @@ Chain `OnQueue` and `Delay` before `Dispatch` to choose where and when it runs.
 See: [Dispatching jobs](https://laravel.com/go/docs/queues#dispatching-jobs)
 
 ### Retry a job
+#### jobs/process_podcast.go
 
 ```go
 func (ProcessPodcast) JobOptions() queue.Options {
@@ -526,6 +550,7 @@ See: [Running the worker](https://laravel.com/go/docs/queues#running-the-worker)
 ## Workflows
 
 ### Define a workflow
+#### workflows/checkout.go
 
 ```go
 type Checkout struct {
@@ -547,6 +572,7 @@ Steps are saved by name and skipped on later advances; `Handle` must be determin
 See: [Defining workflows](https://laravel.com/go/docs/workflows#defining-workflows)
 
 ### Start a run
+#### handlers/registration/registration.go
 
 ```go
 id, err := workflow.Start(r,
@@ -559,6 +585,7 @@ Register the workflow in `workflows.All`; sleeps need a queue connection that ca
 See: [Starting runs](https://laravel.com/go/docs/workflows#starting-runs)
 
 ### Sleep and wait
+#### workflows/approve_expense.go
 
 ```go
 if err := run.Sleep(24 * time.Hour); err != nil {
@@ -574,6 +601,7 @@ Sleeps pause a run; waits resume when another part of the app supplies the token
 See: [Sleeping](https://laravel.com/go/docs/workflows#sleeping), [Waiting and resuming](https://laravel.com/go/docs/workflows#waiting-and-resuming)
 
 ### Resume a run
+#### handlers/expenses/expenses.go
 
 ```go
 resumed, err := workflow.Resume(r,
@@ -606,6 +634,7 @@ See: [Inspecting and cancelling runs](https://laravel.com/go/docs/workflows#insp
 ## Authentication
 
 ### Log in
+#### handlers/sessions/sessions.go
 
 ```go
 if err := auth.Attempt(r,
@@ -621,6 +650,7 @@ Bad credentials fail on the email field; `RedirectIntendedRoute` honors the page
 See: [Attempting a login](https://laravel.com/go/docs/authentication#attempting-a-login)
 
 ### Protect routes
+#### routes/web.go
 
 ```go
 route.Middleware(auth.Authenticate{}).
@@ -635,6 +665,7 @@ Guests go to the `login` route; JSON requests get a `401`.
 See: [Protecting routes](https://laravel.com/go/docs/authentication#protecting-routes)
 
 ### Read the user
+#### handlers/dashboard/dashboard.go
 
 ```go
 user := models.CurrentUser(r)
@@ -649,6 +680,7 @@ if user == nil {
 See: [Retrieving the logged-in user](https://laravel.com/go/docs/authentication#retrieving-the-logged-in-user)
 
 ### Log out
+#### handlers/sessions/sessions.go
 
 ```go
 func Destroy(r *web.Request) *web.Response {
@@ -669,6 +701,7 @@ See: [Logging out](https://laravel.com/go/docs/authentication#logging-out)
 ## Testing
 
 ### Write a test
+#### tests/feature/posts_test.go
 
 ```go
 func TestPostsAreListed(t *testing.T) {
@@ -685,6 +718,7 @@ func TestPostsAreListed(t *testing.T) {
 See: [Writing tests](https://laravel.com/go/docs/testing#writing-tests)
 
 ### Send input
+#### tests/feature/posts_test.go
 
 ```go
 client.Post("/posts", url.Values{
@@ -698,6 +732,7 @@ Use `PostJSON` for API bodies; the client sends same-origin CSRF headers.
 See: [Sending input](https://laravel.com/go/docs/testing#sending-input)
 
 ### Assert responses
+#### tests/feature/posts_test.go
 
 ```go
 client.Get("/posts/1").
@@ -712,6 +747,7 @@ Assertions chain; `AssertInertia` and `AssertProp` check page components.
 See: [Available assertions](https://laravel.com/go/docs/testing#available-assertions)
 
 ### Check the database
+#### tests/feature/posts_test.go
 
 ```go
 client.AssertDatabaseHas("posts",
@@ -724,6 +760,7 @@ Factories create rows inside the test transaction, with no cleanup needed.
 See: [Database assertions](https://laravel.com/go/docs/testing#database-assertions)
 
 ### Fake queues
+#### tests/feature/podcasts_test.go
 
 ```go
 queued := queuetest.New(client)

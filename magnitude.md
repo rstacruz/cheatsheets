@@ -1,7 +1,7 @@
 ---
 title: Magnitude
 subtitle: Local model runner
-category: Apps
+category: Local LLMs
 tier: t1
 created_at: 2026-12-09
 updated: 2026-12-09

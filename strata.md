@@ -1,7 +1,7 @@
 ---
 title: Strata
 subtitle: Local AI model runner
-category: Apps
+category: Local LLMs
 logo: { src: /assets/logos/strata.svg }
 created_at: 2026-12-09
 updated: 2026-12-09

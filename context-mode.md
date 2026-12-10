@@ -103,7 +103,7 @@ ctx_search({queries: ["timeout"]})
 ```
 <!-- {: data-highlight="ctx_search"} -->
 
-Returns five matching chunks by default, from this worktree. Add a `More:` offset to page through the rest.
+Returns five matching chunks by default, from this worktree. Pass the `offset` from the `More:` line to page through the rest.
 
 See: [Search and indexing](https://contextmode.ai/docs/engine/search)
 

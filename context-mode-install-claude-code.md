@@ -11,19 +11,6 @@ created_at: 2026-12-11
 updated: 2026-12-11
 last_verified_at: 2026-12-11
 last_verified_with: "Context Mode Engine 2.2.12."
-fragments:
-  - "claude"
-  - "claude plugin"
-  - "plugin"
-  - "marketplace"
-  - "marketplace add"
-  - "add"
-  - "mksglu/"
-  - "context-mode"
-  - "context-mode@"
-  - "context-mode@c"
-  - "plugin install"
-  - "install"
 links:
   - title: Install Context Mode Engine
     url: https://contextmode.ai/docs/engine/install

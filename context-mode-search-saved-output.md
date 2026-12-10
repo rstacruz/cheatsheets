@@ -11,19 +11,6 @@ created_at: 2026-12-11
 updated: 2026-12-11
 last_verified_at: 2026-12-11
 last_verified_with: "Context Mode Engine 2.2.12."
-fragments:
-  - "ctx_search"
-  - "queries:"
-  - "timeout"
-  - "scope:"
-  - "project"
-  - "worktree"
-  - "sort:"
-  - "timeline"
-  - "ctx_index"
-  - "path:"
-  - "docs/api.md"
-  - "ctx_search({"
 links:
   - title: Search and indexing
     url: https://contextmode.ai/docs/engine/search

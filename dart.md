@@ -78,7 +78,7 @@ void main() {
 ```
 <!-- {: data-highlight="print("} -->
 
-Every Dart program starts at `main()`. Top-level code runs top to bottom.
+Every Dart program starts at `main()`. Statements inside it run top to bottom.
 
 See: [A tour of the Dart language](https://dart.dev/language)
 
@@ -758,7 +758,7 @@ final results = await Future.wait([
 ```
 <!-- {: data-highlight="Future.wait("} -->
 
-`Future.wait` starts all futures, then awaits them together; results keep input order. One failure fails the whole wait.
+`Future.wait` awaits all futures together; results keep input order. One failure fails the whole wait.
 
 See: [Future.wait](https://api.dart.dev/stable/dart-async/Future/wait.html), [Async](https://dart.dev/language/async)
 
@@ -798,7 +798,7 @@ await sub.cancel();
 ```
 <!-- {: data-highlight="StreamController<int>; listen("} -->
 
-Push values with `add` after listening; `close()` completes once delivered. Cancel the subscription when done.
+Push values with `add` after listening; `close()` completes once delivered. Cancel the subscription when done. Needs the `dart:async` import.
 
 See: [StreamController](https://api.dart.dev/stable/dart-async/StreamController-class.html), [Stream.listen](https://api.dart.dev/stable/dart-async/Stream/listen.html)
 

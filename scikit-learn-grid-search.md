@@ -31,9 +31,7 @@ from sklearn.datasets import load_iris
 from sklearn.ensemble import (
     RandomForestClassifier,
 )
-from sklearn.model_selection import (
-    GridSearchCV,
-)
+from sklearn.model_selection import GridSearchCV
 
 X, y = load_iris(return_X_y=True)
 
@@ -85,12 +83,8 @@ search.score(X, y)
 <!-- {: .-snippet} -->
 
 ```python
-from sklearn.pipeline import (
-    make_pipeline,
-)
-from sklearn.preprocessing import (
-    StandardScaler,
-)
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import (
     LogisticRegression,
 )

@@ -29,9 +29,7 @@ links:
 ```python
 import numpy as np
 
-from sklearn.preprocessing import (
-    StandardScaler,
-)
+from sklearn.preprocessing import StandardScaler
 
 train = np.array(
     [[1., 10.], [2., 20.], [3., 30.]]
@@ -45,7 +43,7 @@ scaler.mean_
 ```
 <!-- {: data-highlight=".fit("} -->
 
-**Learns training statistics.** `fit()` stores each column's mean and scale from training rows only. See [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html).
+**Learns training statistics.** `fit()` stores each column's mean and scale from training rows only, so test rows never influence the scaling. See [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html).
 
 ### Transform held-out data
 
@@ -68,9 +66,7 @@ from sklearn.datasets import load_iris
 from sklearn.model_selection import (
     train_test_split,
 )
-from sklearn.pipeline import (
-    make_pipeline,
-)
+from sklearn.pipeline import make_pipeline
 from sklearn.linear_model import (
     LogisticRegression,
 )

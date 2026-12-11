@@ -1,6 +1,6 @@
 ---
 title: How to save and load a scikit-learn model
-link_title: Save and load model
+link_title: Save and load a model
 subtitle: Persist fitted pipelines
 description: '`joblib.dump(pipe, "model.joblib")` saves a fitted pipeline; `joblib.load("model.joblib")` restores it for `predict()` in a new process.'
 layout: snippet
@@ -30,12 +30,8 @@ links:
 import joblib
 
 from sklearn.datasets import load_iris
-from sklearn.pipeline import (
-    make_pipeline,
-)
-from sklearn.preprocessing import (
-    StandardScaler,
-)
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import (
     LogisticRegression,
 )
@@ -78,7 +74,6 @@ loaded.predict(X[:3])
 ```python
 joblib.dump(pipe, "model.joblib",
             compress=3)
-# ['model.joblib']
 ```
 <!-- {: data-highlight="compress=3"} -->
 
@@ -96,4 +91,4 @@ sklearn.__version__
 ```
 <!-- {: data-highlight="__version__"} -->
 
-**Pins the environment.** Load artifacts with the same scikit-learn version that saved them where possible. See [Model persistence](https://scikit-learn.org/stable/modules/model_persistence.html).
+**Check the library version.** Load artifacts with the same scikit-learn version that saved them where possible. See [Model persistence](https://scikit-learn.org/stable/modules/model_persistence.html).

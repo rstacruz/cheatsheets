@@ -57,7 +57,7 @@ prep.fit_transform(frame).round(3)
 ```
 <!-- {: data-highlight="ColumnTransformer("} -->
 
-**Sends columns apart.** Numeric columns go to the scaler and text columns to the encoder in one fitted transformer. See [ColumnTransformer](https://scikit-learn.org/stable/modules/generated/sklearn.compose.ColumnTransformer.html).
+**Routes columns by type.** Numeric columns go to the scaler and text columns to the encoder in one fitted transformer. See [ColumnTransformer](https://scikit-learn.org/stable/modules/generated/sklearn.compose.ColumnTransformer.html).
 
 ### Read output column names
 

@@ -29,9 +29,7 @@ links:
 ```python
 import numpy as np
 
-from sklearn.metrics import (
-    confusion_matrix,
-)
+from sklearn.metrics import confusion_matrix
 
 y_true = np.array([0, 0, 1, 1, 2, 2])
 y_pred = np.array([0, 1, 1, 1, 2, 0])

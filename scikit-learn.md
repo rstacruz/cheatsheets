@@ -57,9 +57,7 @@ See: [Installing scikit-learn](https://scikit-learn.org/stable/install.html)
 ```python
 from sklearn.datasets import load_iris
 
-X, y = load_iris(
-    return_X_y=True,
-)
+X, y = load_iris(return_X_y=True)
 
 X.shape
 # (150, 4)
@@ -103,9 +101,7 @@ from sklearn.linear_model import (
     LogisticRegression,
 )
 
-model = LogisticRegression(
-    max_iter=1000,
-)
+model = LogisticRegression(max_iter=1000)
 model.fit(X_train, y_train)
 
 model.score(X_test, y_test)
@@ -123,8 +119,7 @@ See: [LogisticRegression](https://scikit-learn.org/stable/modules/generated/skle
 model.predict(X_test[:3])
 # array([1, 0, 2])
 
-model.predict_proba(
-    X_test[:2]).round(3)
+model.predict_proba(X_test[:2]).round(3)
 # array([[0.004, 0.828, 0.168],
 #        [0.947, 0.053, 0.   ]])
 ```
@@ -376,6 +371,7 @@ pipe.named_steps["model"]
 See: [Pipeline](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html)
 
 ## Evaluation
+<!-- {: .-three-column} -->
 
 ### Cross-validate a model
 
@@ -388,7 +384,8 @@ scores = cross_val_score(
     model, X, y, cv=5,
 )
 scores.round(3)
-# array([0.967, 1.   , 0.933, 0.967, 1.   ])
+# array([0.967, 1.   , 0.933,
+#        0.967, 1.   ])
 
 scores.mean().round(3)
 # 0.973
@@ -419,7 +416,11 @@ round(f1_score(
 ```
 <!-- {: data-highlight="accuracy_score(; f1_score("} -->
 
-#### Metrics
+`accuracy_score` and `f1_score` both take true labels first, then predictions.
+
+See: [accuracy_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.accuracy_score.html), [f1_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html)
+
+### Classification metrics
 
 | Function | Use for |
 | --- | --- |
@@ -432,7 +433,7 @@ Add `average="weighted"` for multiclass precision, recall, and F1.
 
 See: [Metrics](https://scikit-learn.org/stable/modules/model_evaluation.html), [classification_report](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html)
 
-### Confusion matrix
+### Read a confusion matrix
 
 ```python
 import numpy as np

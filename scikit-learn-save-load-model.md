@@ -67,7 +67,7 @@ loaded = joblib.load(
 loaded.predict(X[:3])
 # array([0, 0, 0])
 ```
-<!-- {: data-highlight="joblib.load"} -->
+<!-- {: data-highlight="joblib.load; .predict("} -->
 
 **Restores a ready model.** `load()` returns the fitted pipeline, which can predict without any refitting. See [Model persistence](https://scikit-learn.org/stable/modules/model_persistence.html).
 

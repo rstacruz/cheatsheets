@@ -428,7 +428,7 @@ round(f1_score(
 | `recall_score` | Found positives among actual positives |
 | `f1_score` | Harmonic mean of precision and recall |
 
-Accuracy is the fraction correct; weighted F1 balances precision and recall. Add `average="weighted"` for multiclass precision, recall, and F1.
+Add `average="weighted"` for multiclass precision, recall, and F1.
 
 See: [Metrics](https://scikit-learn.org/stable/modules/model_evaluation.html), [classification_report](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html)
 
@@ -480,9 +480,9 @@ round(r2_score(y_true, y_pred), 3)
 ```
 <!-- {: data-highlight="root_mean_squared_error(; mean_absolute_error("} -->
 
-RMSE penalizes large errors most; MAE reports the typical error size in target units.
+RMSE penalizes large errors most; MAE reports the typical error size in target units. R² is the share of variance explained; 1.0 is a perfect fit.
 
-See: [root_mean_squared_error](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.root_mean_squared_error.html), [mean_absolute_error](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html)
+See: [root_mean_squared_error](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.root_mean_squared_error.html), [mean_absolute_error](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html), [r2_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html)
 
 ### Inspect feature importances
 

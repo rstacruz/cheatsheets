@@ -6,9 +6,9 @@ subtitle: GitHub from the terminal
 logo: { src: /assets/logos/github.svg, mono: true }
 category: Git
 created_at: 2026-11-24
-updated: 2026-11-24
-last_verified_at: 2026-11-24
-last_verified_with: "gh 2.104.0."
+updated: 2026-12-09
+last_verified_at: 2026-12-09
+last_verified_with: "gh 2.106.0."
 tier: t1
 fragments:
   - "gh auth login"
@@ -900,3 +900,45 @@ export GH_CONFIG_DIR=~/.config/gh
 `GH_TOKEN` takes precedence over stored credentials; `GH_REPO` and `GH_HOST` set defaults, and `GH_CONFIG_DIR` overrides the config directory.
 
 See: [gh help environment](https://cli.github.com/manual/gh_help_environment)
+
+## Events
+
+### Wait for a change
+
+#### Review submitted
+
+```bash
+gh event listen \
+  --resource https://github.com/cli/cli/pull/123 \
+  --event com.github.pull_request.review.submitted.v1
+```
+<!-- {: data-highlight="gh event listen"} -->
+
+#### Check suite finished
+
+```bash
+gh event listen \
+  --resource https://github.com/cli/cli/pull/123 \
+  --event com.github.pull_request.check_suite.status.changed.v1 \
+  --jq .data.conclusion
+```
+<!-- {: data-highlight="--jq .data.conclusion"} -->
+
+`gh event listen` exits after the first event; `--follow` keeps listening, and `--timeout 30m` gives up. It is a preview on github.com for accounts enabled for event subscriptions.
+
+See: [gh event listen](https://cli.github.com/manual/gh_event_listen)
+
+### Subscriptions
+
+```bash
+gh event subscription list
+gh event subscription create \
+  --resource https://github.com/cli/cli/pull/123 \
+  --event com.github.pull_request.review.submitted.v1
+gh event listen --subscription <id>
+```
+<!-- {: data-highlight="gh event subscription list; gh event subscription create"} -->
+
+`gh event listen` creates or reuses a subscription, and one expires after 24 hours. `subscription create` makes one without listening.
+
+See: [gh event subscription](https://cli.github.com/manual/gh_event_subscription)

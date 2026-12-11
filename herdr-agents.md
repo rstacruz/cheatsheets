@@ -4,8 +4,8 @@ subtitle: Coding agent state detection
 logo: { src: /assets/logos/herdr.svg, mono: true }
 category: Agent IDEs
 created_at: 2026-10-31
-updated: 2026-11-28
-last_verified_at: 2026-11-28
+updated: 2026-12-12
+last_verified_at: 2026-12-12
 last_verified_with: "herdr 0.9.5."
 tier: t1
 fragments:
@@ -59,9 +59,11 @@ herdr agent start reviewer --kind claude --pane w1:p2 \
 ```
 <!-- {: data-highlight="herdr agent start"} -->
 
-`--kind` takes a kind from Supported agents. Names match `[a-z][a-z0-9_-]{0,31}` and must be unique among live agents; a name clears on exit, release, or replacement.
+`--kind` takes a kind from Supported agents; names match `[a-z][a-z0-9_-]{0,31}`, unique among live agents.
 
-Targets take a live agent name or pane ID; bare kinds are rejected.
+If startup is `blocked`, start returns `agent_not_ready`; the name still reads via `agent read`.
+
+Targets take a live agent name or pane ID.
 
 See: [Agent automation](https://herdr.dev/tui/docs/agent-automation/#agent-identity-and-launch)
 
@@ -75,11 +77,9 @@ herdr agent wait reviewer --until blocked --timeout 120000
 ```
 <!-- {: data-highlight="--wait; --until"} -->
 
-`--wait` settles on the first `idle`, `done`, or `blocked` state; `--until`
-narrows it and requires `--wait`. Repeat `--until` for several states.
-Submitting to a blocked agent returns `agent_blocked` before any input.
+`--wait` settles on `idle`/`done`/`blocked`; `--until` narrows it (requires `--wait`, repeatable). Blocked agents return `agent_blocked` before input.
 
-Standalone `agent wait` waits indefinitely without `--timeout`.
+Standalone `agent wait` defaults to the same states; `--until unknown` must be explicit. No `--timeout` means indefinitely.
 
 See: [Agent automation](https://herdr.dev/tui/docs/agent-automation/#choose-the-control-surface)
 
@@ -91,7 +91,7 @@ See: [Agent automation](https://herdr.dev/tui/docs/agent-automation/#choose-the-
 | That 5 s window passes | `agent_prompt_stalled` |
 | A caller `--timeout` expires first | `timeout` |
 
-The wait tracks lifecycle state, not one turn: an already-working agent's current turn may satisfy it.
+The wait tracks lifecycle state, not one turn: an already-working agent's current turn may satisfy it. A `timeout` or stall does not prove no input was sent — `agent read` before retrying.
 
 See: [Agent automation](https://herdr.dev/tui/docs/agent-automation/#choose-the-control-surface)
 
@@ -133,7 +133,7 @@ herdr agent explain --file screen.txt --agent codex --json
 | `recent-unwrapped` | Recent output, soft wraps joined |
 | `detection` | Bottom-buffer snapshot used for detection |
 
-`agent get` shows the resolved state. `agent explain` shows the final state, manifest source, matched rule, and idle fallback; add `--verbose` for full evidence or `--json` for machine output. Use `--ansi` when styling is evidence.
+`agent get` shows the resolved state; `agent explain` shows the final state, source, and matched rule. `--verbose`/`--json` add evidence; `--ansi`/`--format ansi` when styling matters (`detection` stays plain).
 
 See: [CLI reference](https://herdr.dev/tui/docs/cli-reference/#agents)
 
@@ -160,7 +160,7 @@ herdr agent attach reviewer --takeover   # another client owns input
 ```
 <!-- {: data-highlight="send-keys; focus; rename; attach"} -->
 
-Herdr validates keys before writing bytes. Inspect a blocked agent with `agent get` and `agent read`. `attach` takes over the terminal; detach with `ctrl+b q`, and send a literal `ctrl+b` as `ctrl+b ctrl+b`.
+Herdr validates keys before writing bytes (`escape` works for `esc`). Inspect blocked agents with `agent get`/`agent read`; `attach` takes over — detach with `ctrl+b q`.
 
 [Herdr keys cheatsheet](./herdr-keys)
 <!-- {: .-crosslink} -->

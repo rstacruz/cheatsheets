@@ -61,7 +61,7 @@ flutter run
 ```
 <!-- {: data-highlight="flutter create; flutter run"} -->
 
-Creates a starter app with a counter example; `flutter run` launches it on the selected device. See: [Create an app](https://docs.flutter.dev/learn/pathway/tutorial/create-an-app)
+Creates a starter counter app you can replace; `flutter run` launches it on the selected device. See: [Create an app](https://docs.flutter.dev/learn/pathway/tutorial/create-an-app)
 
 ### Hot reload keys
 
@@ -92,7 +92,7 @@ class Greeting extends StatelessWidget {
 ```
 <!-- {: data-highlight="StatelessWidget"} -->
 
-A widget with no mutable state; `build` describes its UI from other widgets. See: [Introduction to widgets](https://docs.flutter.dev/ui/widgets-intro)
+A widget with no mutable state; `build` describes its UI from other widgets. Use it when the UI depends only on constructor values. See: [Introduction to widgets](https://docs.flutter.dev/ui/widgets-intro)
 
 ### Stateful widget
 
@@ -113,7 +113,7 @@ class _CounterState extends State<Counter> {
 ```
 <!-- {: data-highlight="StatefulWidget"} -->
 
-Split into an immutable widget and a mutable `State`; `createState()` links the two. See: [Stateful widgets](https://docs.flutter.dev/ui/interactivity)
+Split into an immutable widget and a mutable `State`, linked by `createState()`. Use it when the widget owns state it must rebuild with. See: [Stateful widgets](https://docs.flutter.dev/ui/interactivity)
 
 ### Mount the app
 
@@ -133,7 +133,7 @@ class MyApp extends StatelessWidget {
   }
 }
 ```
-<!-- {: data-highlight="MaterialApp("} -->
+<!-- {: data-highlight="main(); runApp("} -->
 
 `runApp` inflates the root widget; `MaterialApp` supplies navigation, theme, and localization. See: [Widget basics](https://docs.flutter.dev/ui/widgets/basics)
 
@@ -186,7 +186,7 @@ Row(
 ```
 <!-- {: data-highlight="Row"} -->
 
-`Column` stacks vertically and `Row` horizontally; alignment properties distribute free space. See: [Layout](https://docs.flutter.dev/ui/layout)
+`Column` stacks vertically and `Row` horizontally. Alignment distributes free space; `Expanded` makes a child share it. See: [Layout](https://docs.flutter.dev/ui/layout)
 
 ### Constraints
 
@@ -213,7 +213,7 @@ Center(
 ```
 <!-- {: data-highlight="Padding; SizedBox"} -->
 
-`Padding`, `SizedBox`, and `Center` are the everyday sizing primitives. See: [Layout](https://docs.flutter.dev/ui/layout)
+Reach for `SizedBox` to fix a size, `Padding` for insets, and `Center` to center a child. See: [Layout](https://docs.flutter.dev/ui/layout)
 
 ### Scrolling lists
 
@@ -314,7 +314,7 @@ Navigator.pop(context)
 ```
 <!-- {: data-highlight="Navigator.pop("} -->
 
-Pushing adds a route to the stack; the new page's back button pops it. See: [Navigation basics](https://docs.flutter.dev/cookbook/navigation/navigation-basics)
+Push for detail pages the user returns from; the back button pops the route. See: [Navigation basics](https://docs.flutter.dev/cookbook/navigation/navigation-basics)
 
 ### Pass data to a page
 
@@ -343,7 +343,7 @@ MaterialApp(
 ```
 <!-- {: data-highlight="routes:"} -->
 
-Register paths on `MaterialApp`, then open them with `Navigator.pushNamed(context, '/details')`. See: [Named routes](https://docs.flutter.dev/cookbook/navigation/named-routes)
+Use named routes when several places open the same pages. Register paths on `MaterialApp`, then open them with `Navigator.pushNamed(context, '/details')`. See: [Named routes](https://docs.flutter.dev/cookbook/navigation/named-routes)
 
 ## Themes
 
@@ -425,7 +425,7 @@ testWidgets('shows counter', (tester) async {
 ```
 <!-- {: data-highlight="testWidgets("} -->
 
-`testWidgets` hands the callback a `WidgetTester`; pump and tap, then assert on the finder results. See: [Testing overview](https://docs.flutter.dev/testing/overview)
+`testWidgets` hands the callback a `WidgetTester`. Pump again after taps, because finders only see the last pumped frame. See: [Testing overview](https://docs.flutter.dev/testing/overview)
 
 ### Run tests
 
@@ -468,7 +468,7 @@ flutter build web
 ```
 <!-- {: data-highlight="flutter build"} -->
 
-Each target writes its platform artifact (APK, AAB, IPA, or web output) in release mode. See: [Build and release an Android app](https://docs.flutter.dev/deployment/android)
+Release mode by default. Ship the appbundle to Google Play; use the APK for sideloading and testing. See: [Build and release an Android app](https://docs.flutter.dev/deployment/android)
 
 ### Clean and upgrade
 

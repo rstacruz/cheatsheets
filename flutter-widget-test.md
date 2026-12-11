@@ -42,4 +42,4 @@ expect(find.text('1'), findsOneWidget);
 ```
 <!-- {: data-highlight="tester.tap("} -->
 
-**Drives interaction.** Tap dispatches the event, `pump` rebuilds a frame, then finders assert the result. See [Testing overview](https://docs.flutter.dev/testing/overview).
+**Drives interaction.** Tap dispatches the event and `pump` rebuilds a frame, so finders see the new tree. See [Testing overview](https://docs.flutter.dev/testing/overview).

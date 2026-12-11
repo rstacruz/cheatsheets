@@ -154,12 +154,16 @@ Scaffold(
 `Scaffold` slots widgets into app bar, body, drawer, and floating button regions. See: [Scaffold](https://api.flutter.dev/flutter/material/Scaffold-class.html)
 
 ## Layout
+<!-- {: .-three-column} -->
 
 ### Row and column
 
+#### Column
+
 ```dart
 Column(
-  mainAxisAlignment: MainAxisAlignment.center,
+  mainAxisAlignment:
+      MainAxisAlignment.center,
   children: [
     const Text('One'),
     const SizedBox(height: 8),
@@ -167,31 +171,47 @@ Column(
   ],
 )
 ```
-<!-- {: data-highlight="mainAxisAlignment"} -->
+<!-- {: data-highlight="Column"} -->
+
+#### Row
+
+```dart
+Row(
+  children: [
+    const Text('One'),
+    const SizedBox(width: 8),
+    const Text('Two'),
+  ],
+)
+```
+<!-- {: data-highlight="Row"} -->
 
 `Column` stacks vertically and `Row` horizontally; alignment properties distribute free space. See: [Layout](https://docs.flutter.dev/ui/layout)
 
 ### Constraints
 
-- **Constraints go down** — a parent passes min/max width and height to each child
-- **Sizes go up** — each child chooses a size within those constraints
-- **Parent sets position** — alignment is decided by the parent, not the child
+- **Constraints go down** A parent passes min/max width and height to each child
+- **Sizes go up** Each child chooses a size within those constraints
+- **Parent sets position** Alignment is decided by the parent, not the child
+<!-- {: .-term-tiles} -->
 
 A widget can only be as large as its parent allows, which is why unbounded children (a `ListView` in a `Column`) need `Expanded`. See: [Constraints](https://docs.flutter.dev/ui/layout/constraints)
 
 ### Spacing and sizing
 
 ```dart
-Padding(
-  padding: const EdgeInsets.all(16),
-  child: SizedBox(
-    width: 120,
-    height: 48,
-    child: const Text('Save'),
+Center(
+  child: Padding(
+    padding: const EdgeInsets.all(16),
+    child: SizedBox(
+      width: 120,
+      height: 48,
+      child: const Text('Save'),
+    ),
   ),
 )
 ```
-<!-- {: data-highlight="EdgeInsets.all"} -->
+<!-- {: data-highlight="Padding; SizedBox"} -->
 
 `Padding`, `SizedBox`, and `Center` are the everyday sizing primitives. See: [Layout](https://docs.flutter.dev/ui/layout)
 
@@ -201,7 +221,9 @@ Padding(
 ListView.builder(
   itemCount: items.length,
   itemBuilder: (context, index) {
-    return ListTile(title: Text(items[index]));
+    return ListTile(
+      title: Text(items[index]),
+    );
   },
 )
 ```
@@ -231,9 +253,7 @@ class _CounterState extends State<Counter> {
 
 Call `setState` to mutate state and schedule a rebuild; the widget must be a `StatefulWidget`. See: [Ephemeral state](https://docs.flutter.dev/data-and-backend/state-mgmt/simple)
 
-### Share state upward
-
-#### Lift state to a parent
+### Lift state to a parent
 
 ```dart
 class Parent extends StatefulWidget {
@@ -257,15 +277,17 @@ class _ParentState extends State<Parent> {
 
 Pass callbacks down and values up, so one widget owns each piece of state. See: [Ephemeral vs app state](https://docs.flutter.dev/data-and-backend/state-mgmt/ephemeral-vs-app)
 
-#### For app-wide state
+### App-wide state
 
-- **InheritedWidget** — the framework primitive for propagating data down the tree
-- **Provider** — the commonly used package built on it (`flutter pub add provider`)
-- **ValueNotifier** — a listenable value for small, local shared state
+- **InheritedWidget** The framework primitive for propagating data down the tree
+- **Provider** The commonly used package built on it (`flutter pub add provider`)
+- **ValueNotifier** A listenable value for small, local shared state
+<!-- {: .-term-tiles} -->
 
 See: [State management options](https://docs.flutter.dev/data-and-backend/state-mgmt/options)
 
 ## Navigation
+<!-- {: .-three-column} -->
 
 ### Push and pop a page
 
@@ -275,7 +297,8 @@ ElevatedButton(
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => const DetailsPage(),
+        builder: (context) =>
+            const DetailsPage(),
       ),
     );
   },
@@ -283,6 +306,13 @@ ElevatedButton(
 )
 ```
 <!-- {: data-highlight="Navigator.push("} -->
+
+#### Pop back
+
+```dart
+Navigator.pop(context)
+```
+<!-- {: data-highlight="Navigator.pop("} -->
 
 Pushing adds a route to the stack; the new page's back button pops it. See: [Navigation basics](https://docs.flutter.dev/cookbook/navigation/navigation-basics)
 
@@ -292,7 +322,8 @@ Pushing adds a route to the stack; the new page's back button pops it. See: [Nav
 Navigator.push(
   context,
   MaterialPageRoute(
-    builder: (context) => DetailsPage(id: item.id),
+    builder: (context) =>
+        DetailsPage(id: item.id),
   ),
 )
 ```
@@ -305,7 +336,8 @@ Constructor arguments are the simplest way to hand data to the pushed widget. Se
 ```dart
 MaterialApp(
   routes: {
-    '/details': (context) => const DetailsPage(),
+    '/details': (context) =>
+        const DetailsPage(),
   },
 )
 ```
@@ -431,7 +463,7 @@ See: [Flutter CLI reference](https://docs.flutter.dev/reference/flutter-cli)
 ```bash
 flutter build apk
 flutter build appbundle
-flutter build ios
+flutter build ipa
 flutter build web
 ```
 <!-- {: data-highlight="flutter build"} -->

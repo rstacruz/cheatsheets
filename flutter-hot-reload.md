@@ -31,10 +31,8 @@ flutter run
 <!-- {: .-snippet} -->
 
 ```text
-r  hot reload (keeps state)
-R  hot restart (resets state)
-h  show terminal help
-q  quit the app
+r Hot reload.
+R Hot restart.
 ```
 
 **Keeps your place.** Hot reload preserves state for UI tweaks; hot restart suits changes to initial state. See [Hot reload](https://docs.flutter.dev/tools/hot-reload).

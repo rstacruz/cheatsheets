@@ -26,6 +26,7 @@ flutter:
     - assets/logo.png
     - assets/icons/
 ```
+<!-- {: data-highlight="assets:"} -->
 
 **Bundles files at build.** List individual files or whole folders, then run `flutter pub get`. See [Assets and images](https://docs.flutter.dev/ui/assets/assets-and-images).
 

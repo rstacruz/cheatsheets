@@ -27,7 +27,7 @@ testWidgets('shows counter', (tester) async {
   expect(find.text('0'), findsOneWidget);
 });
 ```
-<!-- {: data-highlight="testWidgets("} -->
+<!-- {: data-highlight="pumpWidget("} -->
 
 **Builds the widget.** `pumpWidget` renders it in a test binding with no device needed. See [Testing overview](https://docs.flutter.dev/testing/overview).
 

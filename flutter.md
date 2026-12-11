@@ -139,6 +139,9 @@ class MyApp extends StatelessWidget {
 
 ### Scaffold layout
 
+![Scaffold slots an AppBar across the top of a phone screen, a body filling the rest, and a floatingActionButton at the bottom right](/assets/illustrations/flutter-scaffold.svg "Scaffold slots widgets into named screen regions.")
+<!-- {: .-figure } -->
+
 ```dart
 Scaffold(
   appBar: AppBar(title: const Text('Home')),
@@ -189,6 +192,9 @@ Row(
 `Column` stacks vertically and `Row` horizontally. Alignment distributes free space; `Expanded` makes a child share it. See: [Layout](https://docs.flutter.dev/ui/layout)
 
 ### Constraints
+
+![A parent passes constraints down to a child; the child returns its chosen size up](/assets/illustrations/flutter-constraints.svg "Constraints travel down; sizes come back up.")
+<!-- {: .-figure } -->
 
 - **Constraints go down** A parent passes min/max width and height to each child
 - **Sizes go up** Each child chooses a size within those constraints
@@ -290,6 +296,9 @@ See: [State management options](https://docs.flutter.dev/data-and-backend/state-
 <!-- {: .-three-column} -->
 
 ### Push and pop a page
+
+![DetailsPage pushed over HomePage in a navigation stack, with push and pop arrows](/assets/illustrations/flutter-navigation-stack.svg "Push covers the current page; pop reveals the one beneath.")
+<!-- {: .-figure } -->
 
 ```dart
 ElevatedButton(

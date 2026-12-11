@@ -9,6 +9,7 @@ description: 'Run `pandoc notes.md -o notes.pdf` to write a PDF; choose an engin
 last_verified_with: "Pandoc 3.14, Weavon 0.3.0."
 created_at: 2026-12-06
 updated: 2026-12-07
+last_verified_at: 2026-12-07
 links:
   - title: PDF output in the Pandoc manual
     url: https://pandoc.org/MANUAL.html#option--pdf-engine

@@ -9,6 +9,7 @@ description: 'Run `pandoc notes.md -s -V author=Ada -o notes.html` to set a temp
 last_verified_with: "Pandoc 3.14, Weavon 0.3.0."
 created_at: 2026-12-06
 updated: 2026-12-07
+last_verified_at: 2026-12-07
 links:
   - title: Pandoc templates
     url: https://pandoc.org/MANUAL.html#templates

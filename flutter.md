@@ -251,7 +251,7 @@ class _CounterState extends State<Counter> {
 ```
 <!-- {: data-highlight="setState("} -->
 
-Call `setState` to mutate state and schedule a rebuild; the widget must be a `StatefulWidget`. See: [Ephemeral state](https://docs.flutter.dev/data-and-backend/state-mgmt/simple)
+Ephemeral state belongs to one widget and is lost when it leaves the tree. Call `setState` to mutate it and schedule a rebuild. See: [Ephemeral state](https://docs.flutter.dev/data-and-backend/state-mgmt/simple)
 
 ### Lift state to a parent
 

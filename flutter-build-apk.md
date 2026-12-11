@@ -1,7 +1,7 @@
 ---
 title: How to build a release APK in Flutter
 link_title: Build a Flutter APK
-subtitle: Debug and release builds
+subtitle: Release APK and bundle
 layout: snippet
 parent: /flutter
 category: C-like

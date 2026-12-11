@@ -58,9 +58,9 @@ try {
 }
 ```
 
-**Fails fast optionally.** Default waits for every future before erroring; `eagerError: true` completes at the first failure. See [Future.wait](https://api.dart.dev/stable/dart-async/Future/wait.html).
+**Fails at first error.** Default waits for every future before erroring; `eagerError: true` completes at the first failure. See [Future.wait](https://api.dart.dev/stable/dart-async/Future/wait.html).
 
-### Avoid the sequential await loop
+### Don't await in a loop
 <!-- {: .-snippet} -->
 
 ```dart

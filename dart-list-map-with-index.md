@@ -48,7 +48,7 @@ final withIndex = nums.indexed
 // ['0=10', '1=20', '2=30']
 ```
 
-**Reads fields positionally.** Record fields are `$1` (index) and `$2` (value) when unnamed. See [Iterable.indexed](https://api.dart.dev/stable/dart-collection/IterableExtensions/indexed.html).
+**Access fields by position.** Record fields are `$1` (index) and `$2` (value) when unnamed. See [Iterable.indexed](https://api.dart.dev/stable/dart-collection/IterableExtensions/indexed.html).
 
 ### Convert a list to a map
 <!-- {: .-snippet} -->

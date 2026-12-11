@@ -20,7 +20,7 @@ links:
     url: ./dart
 ---
 
-## JSON decoding
+## JSON round trip
 <!-- {: .-snippets} -->
 
 ### Decode into a typed class
@@ -33,8 +33,10 @@ class Item {
   final String name;
   final int price;
 
-  Item({required this.name,
-    required this.price});
+  Item({
+    required this.name,
+    required this.price,
+  });
 
   factory Item.fromJson(
     Map<String, dynamic> json,
@@ -48,8 +50,7 @@ class Item {
 final decoded = jsonDecode(
   '{"name":"pen","price":3}',
 );
-final item =
-    Item.fromJson(decoded);
+final item = Item.fromJson(decoded);
 ```
 
 **Casts fields explicitly.** `jsonDecode` returns `dynamic` maps; a `fromJson` factory turns them into typed objects. See [JSON support](https://dart.dev/guides/json).
@@ -57,15 +58,11 @@ final item =
 ### Encode back to JSON
 <!-- {: .-snippet} -->
 
-#### In the class
+#### In Item
 
 ```dart
 class Item {
-  final String name;
-  final int price;
-
-  Item({required this.name,
-    required this.price});
+  // fields and fromJson from above
 
   Map<String, dynamic> toJson() => {
         'name': name,
@@ -74,14 +71,12 @@ class Item {
 }
 ```
 
-#### Encode it
+#### Encode the item
 
 ```dart
-final item =
-    Item(name: 'pen', price: 3);
+final item = Item(name: 'pen', price: 3);
 
-final text =
-    jsonEncode(item.toJson());
+final text = jsonEncode(item.toJson());
 // {"name":"pen","price":3}
 ```
 
@@ -93,14 +88,15 @@ final text =
 ```dart
 factory Item.fromJson(
   Map<String, dynamic> json,
-) =>
-    Item(
-      name: json['name'] as String? ??
-          'unknown',
-      price:
-          (json['price'] as num?)?.toInt() ??
-              0,
-    );
+) {
+  final price =
+      (json['price'] as num?)?.toInt();
+  return Item(
+    name: json['name'] as String? ??
+        'unknown',
+    price: price ?? 0,
+  );
+}
 ```
 
 **Defaults absent fields.** JSON numbers arrive as `int` or `double`, so cast through `num` and use `??` for missing keys. See [JSON support](https://dart.dev/guides/json).

@@ -35,7 +35,7 @@ named.x; // 1
 named.y; // 2
 ```
 
-**Groups values anonymously.** Positional fields destructure in order; named fields read like properties. See [Records](https://dart.dev/language/records).
+**Groups values without a class.** Positional fields destructure in order; named fields read like properties. See [Records](https://dart.dev/language/records).
 
 ### Match shapes in a switch
 <!-- {: .-snippet} -->

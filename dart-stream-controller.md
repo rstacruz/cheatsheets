@@ -29,8 +29,7 @@ links:
 ```dart
 import 'dart:async';
 
-final controller =
-    StreamController<int>();
+final controller = StreamController<int>();
 
 controller.stream.listen(print);
 
@@ -39,7 +38,7 @@ controller.add(2);
 await controller.close();
 ```
 
-**Pushes events manually.** Listen first: `close()` never completes with no listener on a single-subscription stream. See [StreamController](https://api.dart.dev/stable/dart-async/StreamController-class.html).
+**Pushes events manually.** Listen first: `close()` never completes if nobody listens on a single-subscription stream. See [StreamController](https://api.dart.dev/stable/dart-async/StreamController-class.html).
 
 ### Listen and cancel
 <!-- {: .-snippet} -->
@@ -47,8 +46,7 @@ await controller.close();
 ```dart
 import 'dart:async';
 
-final controller =
-    StreamController<int>();
+final controller = StreamController<int>();
 
 final sub = controller.stream.listen(
   (value) => print(value),
@@ -61,12 +59,11 @@ await sub.cancel();
 
 **Subscribes to events.** `listen` handles data, errors, and completion; cancel the subscription to stop delivery. See [Stream.listen](https://api.dart.dev/stable/dart-async/Stream/listen.html).
 
-### Generate with async-star
+### Generate values with yield
 <!-- {: .-snippet} -->
 
 ```dart
-Stream<int> countDown(int from)
-    async* {
+Stream<int> countDown(int from) async* {
   for (var i = from; i >= 1; i--) {
     yield i;
   }

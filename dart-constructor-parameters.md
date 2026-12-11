@@ -44,7 +44,7 @@ User(id: '1', name: 'Ada');
 
 **Requires named fields explicitly.** `this.field` assigns the parameter; `required` forces a value, a default makes it optional. See [Constructors](https://dart.dev/language/constructors).
 
-### Initialize before the body
+### Set fields with an initializer list
 <!-- {: .-snippet} -->
 
 ```dart
@@ -60,7 +60,7 @@ class Point {
 
 **Sets fields up front.** The initializer list runs before the body, so `final` fields can be computed there. See [Initializer lists](https://dart.dev/language/constructors#use-an-initializer-list).
 
-### Return custom instances with factory
+### Return custom instances with a factory
 <!-- {: .-snippet} -->
 
 ```dart
@@ -70,8 +70,9 @@ class Circle {
 
   factory Circle.fromDiameter(
     double d,
-  ) =>
-      Circle(d / 2);
+  ) {
+    return Circle(d / 2);
+  }
 }
 
 Circle.fromDiameter(10).radius;

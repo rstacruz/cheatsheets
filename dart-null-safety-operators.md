@@ -47,13 +47,13 @@ greeting ??= 'hi'; // assigns only when null
 
 **Provides a fallback.** `??` picks the right side when the left is null; `??=` mutates only a null variable. See [Assignment operators](https://dart.dev/language/operators#assignment-operators).
 
-### Assert or promote, don't guess
+### Null assertion and promotion
 <!-- {: .-snippet} -->
 
 ```dart
 String? name = 'Ada';
 
-name!.length; // 3, throws if null
+name!.length; // 3 (throws if null)
 
 int len(String? s) {
   if (s != null) return s.length;

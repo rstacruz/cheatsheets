@@ -121,8 +121,7 @@ See: [Built-in types](https://dart.dev/language/built-in-types)
 ### Numbers
 
 ```dart
-int count = 3;
-double ratio = 0.5;
+double.parse('1.5');   // 1.5
 
 int.parse('42');      // 42
 int.tryParse('nope'); // null
@@ -173,7 +172,7 @@ count >= 3;         // true
 ```
 <!-- {: data-highlight="&&; !isBusy"} -->
 
-`&&` and `||` short-circuit. `!` negates a boolean, so keep it off nulls (see null assertion below).
+`&&` and `||` short-circuit. `!` negates a boolean; on nullable values use `?.` instead.
 
 See: [Operators](https://dart.dev/language/operators)
 
@@ -452,6 +451,21 @@ for (final (i, n) in nums.indexed) {
 
 See: [Iterable](https://api.dart.dev/stable/dart-core/Iterable-class.html), [Collections](https://dart.dev/language/collections)
 
+### Records
+
+```dart
+final point = (3, 4);
+final (x, y) = point;
+
+final named = (x: 1, y: 2);
+named.x + named.y; // 3
+```
+<!-- {: data-highlight="(x: 1, y: 2)"} -->
+
+Records group values without a class; fields are positional (`.$1`) or named. Returning several values requires no wrapper type.
+
+See: [Records](https://dart.dev/language/records)
+
 ## Control flow and patterns
 
 ### Loops
@@ -516,21 +530,6 @@ var description = switch (shape) {
 Patterns destructure records, lists, and objects positionally; `var` binds, `_` discards.
 
 See: [Patterns](https://dart.dev/language/patterns)
-
-### Records
-
-```dart
-final point = (3, 4);
-final (x, y) = point;
-
-final named = (x: 1, y: 2);
-named.x + named.y; // 3
-```
-<!-- {: data-highlight="(x: 1, y: 2)"} -->
-
-Records group values without a class; fields are positional (`.$1`) or named. Returning several values needs no wrapper type.
-
-See: [Records](https://dart.dev/language/records)
 
 ### Enums
 
@@ -762,7 +761,7 @@ final results = await Future.wait([
 
 See: [Future.wait](https://api.dart.dev/stable/dart-async/Future/wait.html), [Async](https://dart.dev/language/async)
 
-### Streams with async-star
+### Stream generators
 
 ```dart
 Stream<int> countDown(int from) async* {

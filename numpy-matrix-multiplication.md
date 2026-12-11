@@ -2,7 +2,7 @@
 title: How to multiply matrices in NumPy
 link_title: Multiply matrices
 subtitle: Matrix product with @
-description: 'Use `C = A @ B` to multiply matrices in NumPy; it is the modern spelling of `np.dot(A, B)`.'
+description: 'Use `C = A @ B` to multiply matrices in NumPy; for 2-D operands it replaces `np.dot(A, B)`.'
 layout: snippet
 parent: /numpy
 category: Python

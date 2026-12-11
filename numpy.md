@@ -17,7 +17,7 @@ fragments:
   - "a @ b"
   - "a.sum(axis=0)"
   - "np.mean(a)"
-  - "np.linspace(0,1)"
+  - "x.astype(int)"
   - "np.sort(a)"
   - "a.T"
   - ".astype(float)"
@@ -38,13 +38,13 @@ links:
 
 ## Install
 
-### Install NumPy
+### Install with pip
 
 ```bash
 pip install numpy
 ```
 
-Installs the `numpy` package; see the [installation guide](https://numpy.org/install/) for wheels and platform notes.
+Installs the `numpy` package with prebuilt wheels for most platforms.
 
 See: [installing](https://numpy.org/install/)
 
@@ -76,7 +76,7 @@ b = np.arange(6).reshape(2, 3)
 ```
 <!-- {: data-highlight="np.array; np.arange"} -->
 
-`array()` wraps Python lists; `arange()` counts like `range`, then `reshape` gives rows.
+`array()` wraps Python lists; `arange()` counts like `range()`; `.reshape(2, 3)` regroups six values into two rows of three.
 
 See: [array creation](https://numpy.org/doc/stable/reference/routines.array-creation.html)
 
@@ -89,8 +89,11 @@ a = np.array([[1, 2, 3],
 a[0]          # array([1, 2, 3])
 a[:, 1]       # array([2, 5])
 a[1:, :2]     # array([[4, 5]])
+a[::-1]
+# array([[4, 5, 6],
+#        [1, 2, 3]])
 ```
-<!-- {: data-highlight="a["} -->
+<!-- {: data-highlight="a[0]; a[:, 1]; a[1:, :2]"} -->
 
 Index per axis, slice with `:`, step with `a[::-1]` to reverse a whole axis.
 
@@ -127,9 +130,9 @@ x ** 2     # array([1., 4., 9.])
 np.sqrt(np.array([1.0, 4.0]))
 # array([1., 2.])
 ```
-<!-- {: data-highlight="np.sqrt("} -->
+<!-- {: data-highlight="x * 2; x + x; x ** 2; np.sqrt("} -->
 
-Operators and ufuncs apply per element; no Python loop is needed.
+Operators and ufuncs apply per element; no Python loop is needed. A *ufunc* is a built-in function applied element-wise to arrays.
 
 See: [ufuncs](https://numpy.org/doc/stable/reference/ufuncs.html)
 
@@ -152,6 +155,9 @@ See: [math operations](https://numpy.org/doc/stable/reference/routines.math.html
 
 ### Broadcast against a column
 
+![A (3,1) column and a (1,4) row stretch into a (3,4) grid where each cell is the column value plus the row value](/assets/illustrations/numpy-broadcasting.svg "Each result cell adds its column value to its row value")
+<!-- {: .-figure } -->
+
 ```python
 a = np.arange(3)[:, None]
 b = np.arange(4)[None, :]
@@ -161,13 +167,14 @@ a + b
 #        [1, 2, 3, 4],
 #        [2, 3, 4, 5]])
 ```
-<!-- {: data-highlight="[:, None]"} -->
+<!-- {: data-highlight="[:, None]; [None, :]"} -->
 
 `None` adds a length-1 axis, so a column and a row broadcast to a grid.
 
 See: [broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html)
 
 ## Indexing in depth
+<!-- {: .-three-column} -->
 
 ### Filter with a boolean mask
 
@@ -182,7 +189,7 @@ m[m > 3]
 
 The mask keeps elements where the condition holds; assign through it to mutate in place.
 
-See: [boolean indexing](https://numpy.org/doc/stable/user/basics.indexing.html#boolean-or-mask-index-array)
+See: [boolean indexing](https://numpy.org/doc/stable/user/basics.indexing.html#boolean-array-indexing)
 
 ### Index with lists of positions
 
@@ -198,13 +205,18 @@ Fancy indexing reads and repeats elements; the result is always a copy.
 
 See: [fancy indexing](https://numpy.org/doc/stable/user/basics.indexing.html#advanced-indexing)
 
-### Views and copies
+### Copy to detach a view
 
 ```python
 x = np.arange(6)
 v = x.reshape(2, 3)
-v[0, 0] = 99
+c = v.copy()
 
+c[0, 0] = 99
+x
+# array([0, 1, 2, 3, 4, 5])
+
+v[0, 0] = 99
 x
 # array([99, 1, 2, 3, 4, 5])
 ```
@@ -212,7 +224,7 @@ x
 
 Reshapes and slices are views onto the same buffer; use `.copy()` to detach.
 
-See: [views and copies](https://numpy.org/doc/stable/user/basics.indexing.html#using-basic-slicing)
+See: [views and copies](https://numpy.org/doc/stable/user/basics.indexing.html#slicing-and-striding)
 
 ## Dtypes and conversion
 
@@ -247,7 +259,7 @@ x.astype(np.float32).dtype
 
 See: [astype](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.astype.html)
 
-### Check dtype limits
+### Check limits and promotion
 
 ```python
 np.iinfo(np.int8).max
@@ -264,7 +276,7 @@ See: [types and promotion](https://numpy.org/doc/stable/user/basics.types.html)
 
 ## Broadcasting and ufuncs
 
-### Broadcasting rules
+### Align trailing axes
 
 ```python
 np.ones((3,)) + np.ones((3, 1))
@@ -272,13 +284,13 @@ np.ones((3,)) + np.ones((3, 1))
 #        [2., 2., 2.],
 #        [2., 2., 2.]])
 ```
-<!-- {: data-highlight="np.ones((3, 1))"} -->
+<!-- {: data-highlight="np.ones((3,)); np.ones((3, 1))"} -->
 
 Align trailing axes; a missing or length-1 axis stretches. `(3,)` with `(2,)` raises `ValueError`.
 
-See: [broadcasting rules](https://numpy.org/doc/stable/user/basics.broadcasting.html#broadcasting-rules)
+See: [broadcasting rules](https://numpy.org/doc/stable/user/basics.broadcasting.html#general-broadcasting-rules)
 
-### Common ufuncs
+### Apply common ufuncs
 
 | Ufunc | Applies to |
 | --- | --- |
@@ -304,7 +316,7 @@ np.multiply.accumulate(np.array([1, 2, 3, 4]))
 ```
 <!-- {: data-highlight="np.add.reduce; np.multiply.accumulate"} -->
 
-Every ufunc exposes `reduce` and `accumulate`; `reduce` folds, `accumulate` keeps partials.
+Binary ufuncs expose `reduce` and `accumulate`; `reduce` folds to one value, `accumulate` returns every running total.
 
 See: [ufunc methods](https://numpy.org/doc/stable/reference/generated/numpy.ufunc.html)
 
@@ -344,6 +356,7 @@ Split evenly by count or at given indices; `hsplit`/`vsplit` target an axis.
 See: [splitting arrays](https://numpy.org/doc/stable/reference/routines.array-manipulation.html#splitting-arrays)
 
 ## Linear algebra
+<!-- {: .-three-column} -->
 
 ### Multiply matrices
 
@@ -373,7 +386,9 @@ See: [matrix product](https://numpy.org/doc/stable/reference/generated/numpy.mat
 A = np.array([[1.0, 2.0],
               [3.0, 4.0]])
 
-np.linalg.solve(A, np.array([5.0, 11.0]))
+b = np.array([5.0, 11.0])
+
+np.linalg.solve(A, b)
 # array([1., 2.])
 
 np.linalg.inv(A)
@@ -386,7 +401,7 @@ np.linalg.inv(A)
 
 See: [solve](https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html)
 
-### Norms and decompositions
+### Compute norms and determinant
 
 ```python
 A = np.array([[2.0, 0.0],
@@ -397,30 +412,29 @@ np.linalg.norm(np.array([3.0, 4.0]))
 
 np.linalg.det(A)
 # 6.0
-
-u, s, vt = np.linalg.svd(A)
 ```
-<!-- {: data-highlight="np.linalg.norm(; np.linalg.det(; np.linalg.svd("} -->
+<!-- {: data-highlight="np.linalg.norm(; np.linalg.det("} -->
 
-`norm` defaults to the Euclidean length; `svd` returns `A = U · diag(s) · Vᵀ`.
+`norm` defaults to the Euclidean length.
 
 See: [linalg routines](https://numpy.org/doc/stable/reference/routines.linalg.html)
 
 ## Random numbers
+<!-- {: .-three-column} -->
 
 ### Seed a generator
 
 ```python
 rng = np.random.default_rng(42)
 
-rng.random(3)
-# array([0.77395605, 0.43887844, 0.85859792])
+rng.random(2)
+# array([0.77395605, 0.43887844])
 ```
 <!-- {: data-highlight="default_rng("} -->
 
 `default_rng(seed)` gives reproducible streams; the legacy global functions still work.
 
-See: [random](https://numpy.org/doc/stable/reference/random/index.html), [Generator](https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.html)
+See: [random](https://numpy.org/doc/stable/reference/random/index.html), [Generator](https://numpy.org/doc/stable/reference/random/generator.html)
 
 ### Draw values
 
@@ -428,21 +442,21 @@ See: [random](https://numpy.org/doc/stable/reference/random/index.html), [Genera
 rng = np.random.default_rng(42)
 
 rng.integers(0, 10, size=3)
-# array([0, 6, 2])
+# array([0, 7, 6])
 
 rng.normal(size=2)
-# array([-1.30217951,  0.1278404 ])
+# array([ 0.7504512 , 0.94056472])
 
 rng.choice([10, 20, 30], size=2)
-# array([10, 30])
+# array([20, 10])
 ```
 <!-- {: data-highlight="rng.integers(; rng.normal(; rng.choice("} -->
 
 `random` is `[0, 1)` uniform; `integers` excludes the high bound; `choice` samples with replacement.
 
-See: [Generator methods](https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.html)
+See: [Generator methods](https://numpy.org/doc/stable/reference/random/generator.html)
 
-### Shuffle and sample
+### Shuffle in place
 
 ```python
 rng = np.random.default_rng(0)
@@ -477,7 +491,7 @@ np.argsort(x)
 
 See: [sorting routines](https://numpy.org/doc/stable/reference/routines.sort.html)
 
-### Find matches
+### Select and deduplicate
 
 ```python
 m = np.array([[1, 2, 3],
@@ -494,4 +508,4 @@ np.unique(np.array([1, 1, 2, 3, 3]))
 
 `where` picks element-wise from two arrays; `unique` returns sorted distinct values.
 
-See: [searching](https://numpy.org/doc/stable/reference/routines.sort.html#searching-and-sorting)
+See: [searching](https://numpy.org/doc/stable/reference/routines.sort.html#searching)

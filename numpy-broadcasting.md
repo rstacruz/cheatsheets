@@ -34,7 +34,7 @@ a + b
 #        [2, 3, 4, 5]])
 ```
 
-**Aligns trailing axes.** `None` adds a length-1 axis, so `(3, 1)` and `(1, 4)` stretch to `(3, 4)` without copying. See [broadcasting rules](https://numpy.org/doc/stable/user/basics.broadcasting.html#broadcasting-rules).
+**Aligns trailing axes.** `None` adds a length-1 axis, so `(3, 1)` and `(1, 4)` stretch to `(3, 4)` without copying the operands. See [broadcasting rules](https://numpy.org/doc/stable/user/basics.broadcasting.html#general-broadcasting-rules).
 
 ### Broadcast a vector across rows
 

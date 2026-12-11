@@ -2,7 +2,7 @@
 title: How to stack arrays in NumPy
 link_title: Stack arrays
 subtitle: Join arrays along an axis
-description: 'Use `np.concatenate([a, b])` to join arrays along an axis; `np.vstack` and `np.column_stack` promote 1-d inputs to rows.'
+description: 'Use `np.concatenate([a, b])` to join arrays along an axis; `np.vstack` and `np.column_stack` promote 1-d inputs to rows or columns.'
 layout: snippet
 parent: /numpy
 category: Python
@@ -49,6 +49,10 @@ np.vstack([p, q])
 np.column_stack([p, q])
 # array([[1, 3],
 #        [2, 4]])
+
+np.stack([p, q])
+# array([[1, 2],
+#        [3, 4]])
 ```
 
-**Promotes 1-d inputs.** `vstack` makes each input a row; `column_stack` makes each a column; `stack` adds a new leading axis. See [joining arrays](https://numpy.org/doc/stable/reference/routines.array-manipulation.html#joining-arrays).
+**Promotes 1-d inputs.** `vstack` makes each input a row; `column_stack` makes each a column; `stack` adds a new axis (`axis=0` by default). See [joining arrays](https://numpy.org/doc/stable/reference/routines.array-manipulation.html#joining-arrays).

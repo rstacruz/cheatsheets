@@ -11,8 +11,8 @@ created_at: 2026-12-12
 updated: 2026-12-12
 last_verified_with: "NumPy 2.5.5, Python 3.14."
 links:
-  - title: Sorting guide
-    url: https://numpy.org/doc/stable/user/numpy.lib.recfunctions.html
+  - title: Sorting routines
+    url: https://numpy.org/doc/stable/reference/routines.sort.html
   - title: NumPy cheatsheet
     url: /numpy
 ---

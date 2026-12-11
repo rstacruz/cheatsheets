@@ -11,8 +11,8 @@ created_at: 2026-12-12
 updated: 2026-12-12
 last_verified_with: "NumPy 2.5.5, Python 3.14."
 links:
-  - title: Random user guide
-    url: https://numpy.org/doc/stable/user/random.html
+  - title: Random reference
+    url: https://numpy.org/doc/stable/reference/random/index.html
   - title: NumPy cheatsheet
     url: /numpy
 ---
@@ -31,7 +31,7 @@ rng.random(3)
 # array([0.77395605, 0.43887844, 0.85859792])
 ```
 
-**Seeds one stream.** Passing the same seed to `default_rng` replays the same sequence; omit it for fresh entropy. See [random guide](https://numpy.org/doc/stable/user/random.html).
+**Seeds one stream.** Passing the same seed to `default_rng` replays the same sequence; omit it for fresh entropy. See [random reference](https://numpy.org/doc/stable/reference/random/index.html).
 
 ### Draw integers and normals
 
@@ -41,10 +41,10 @@ rng.random(3)
 rng = np.random.default_rng(42)
 
 rng.integers(0, 10, size=3)
-# array([0, 6, 2])
+# array([0, 7, 6])
 
 rng.normal(size=2)
-# array([-1.30217951,  0.1278404 ])
+# array([ 0.7504512 , 0.94056472])
 ```
 
-**Draws from distributions.** `integers` excludes the high bound; `normal` defaults to mean 0 and standard deviation 1. See [Generator](https://numpy.org/doc/stable/reference/random/generated/numpy.random.Generator.html).
+**Draws from distributions.** `integers` excludes the high bound; `normal` defaults to mean 0 and standard deviation 1. See [Generator](https://numpy.org/doc/stable/reference/random/generator.html).

@@ -44,7 +44,7 @@ matrix
 #        [0, 2, 0],
 #        [1, 0, 1]])
 ```
-<!-- {: data-highlight="confusion_matrix"} -->
+<!-- {: data-highlight="confusion_matrix("} -->
 
 **Rows true, columns predicted.** The diagonal counts correct predictions; off-diagonal cells count each mix-up. See [confusion_matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html).
 
@@ -92,6 +92,6 @@ normalized.round(2)
 #        [0. , 1. , 0. ],
 #        [0.5, 0. , 0.5]])
 ```
-<!-- {: data-highlight="normalize"} -->
+<!-- {: data-highlight='normalize="true"'} -->
 
-**Shows per-class recall.** `normalize="true"` divides each row by its true-label count, so rows sum to 1. See [ConfusionMatrixDisplay](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ConfusionMatrixDisplay.html).
+**Shows per-class recall.** `normalize="true"` divides each row by its true-label count, so rows sum to 1. See [confusion_matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html).

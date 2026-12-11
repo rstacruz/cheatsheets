@@ -46,7 +46,7 @@ X_train, X_test, y_train, y_test = (
 X_test.shape
 # (30, 4)
 ```
-<!-- {: data-highlight="train_test_split"} -->
+<!-- {: data-highlight="train_test_split("} -->
 
 **Holds out test rows.** `test_size=0.2` sends 20% to test; `random_state` makes the split repeatable. See [train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html).
 
@@ -84,7 +84,7 @@ train_test_split(
 )[0].shape
 # (120, 4)
 ```
-<!-- {: data-highlight="test_size=0.2"} -->
+<!-- {: data-highlight="as_frame=True"} -->
 
 **Keeps column names.** Splitting a DataFrame returns DataFrames, so downstream code can use column names. See [train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html).
 

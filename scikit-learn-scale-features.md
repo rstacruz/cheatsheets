@@ -92,7 +92,7 @@ pipe.fit(X_train, y_train)
 pipe.score(X_test, y_test)
 # 1.0
 ```
-<!-- {: data-highlight="make_pipeline"} -->
+<!-- {: data-highlight="make_pipeline("} -->
 
 **Fits as one estimator.** A pipeline refits the scaler inside each training fold, preventing leakage during validation. See [Pipeline](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html).
 

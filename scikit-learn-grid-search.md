@@ -14,7 +14,7 @@ links:
   - title: GridSearchCV API
     url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html
   - title: Tuning guide
-    url: https://scikit-learn.org/stable/modules/model_selection.html#grid-search
+    url: https://scikit-learn.org/stable/modules/grid_search.html#grid-search
   - title: scikit-learn cheatsheet
     url: /scikit-learn
 ---
@@ -46,7 +46,7 @@ search = GridSearchCV(
 )
 search.fit(X, y)
 ```
-<!-- {: data-highlight="GridSearchCV"} -->
+<!-- {: data-highlight="GridSearchCV("} -->
 
 **Tries every combination.** Each parameter set is scored under cross-validation on the training data. See [GridSearchCV](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html).
 
@@ -76,7 +76,7 @@ search.predict(X[:3])
 search.score(X, y)
 # 1.0
 ```
-<!-- {: data-highlight="search.predict"} -->
+<!-- {: data-highlight="search.score"} -->
 
 **Predicts like a model.** The search object delegates to `best_estimator_`, refit on all training rows. See [GridSearchCV](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html).
 

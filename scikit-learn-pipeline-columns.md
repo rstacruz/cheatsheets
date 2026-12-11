@@ -55,7 +55,7 @@ prep.fit_transform(frame).round(3)
 #        [ 0.447, -0.447, 0., 1.],
 #        [ 1.342, -1.342, 1., 0.]])
 ```
-<!-- {: data-highlight="ColumnTransformer"} -->
+<!-- {: data-highlight="ColumnTransformer("} -->
 
 **Sends columns apart.** Numeric columns go to the scaler and text columns to the encoder in one fitted transformer. See [ColumnTransformer](https://scikit-learn.org/stable/modules/generated/sklearn.compose.ColumnTransformer.html).
 

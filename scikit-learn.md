@@ -18,7 +18,7 @@ fragments:
   - "OneHotEncoder"
   - "SimpleImputer"
   - "Pipeline("
-  - "make_pipeline("
+  - "fit_predict("
   - "cross_val_score"
   - "confusion_matrix"
   - "GridSearchCV"
@@ -67,7 +67,7 @@ X.shape
 y[:3]
 # array([0, 0, 0])
 ```
-<!-- {: data-highlight="load_iris"} -->
+<!-- {: data-highlight="load_iris("} -->
 
 `X` holds features, one row per sample; `y` holds the target for each row.
 
@@ -90,7 +90,7 @@ X_train, X_test, y_train, y_test = (
 X_test.shape
 # (30, 4)
 ```
-<!-- {: data-highlight="train_test_split"} -->
+<!-- {: data-highlight="train_test_split("} -->
 
 `test_size=0.2` holds out 20% for scoring; `random_state` makes the split repeatable.
 
@@ -128,7 +128,7 @@ model.predict_proba(
 # array([[0.004, 0.828, 0.168],
 #        [0.947, 0.053, 0.   ]])
 ```
-<!-- {: data-highlight="predict_proba"} -->
+<!-- {: data-highlight="predict(; predict_proba"} -->
 
 `predict()` returns labels; `predict_proba()` returns one probability per class in `model.classes_`.
 
@@ -155,7 +155,7 @@ reg.fit(x, y_reg)
 reg.predict([[4.]])
 # array([9.])
 ```
-<!-- {: data-highlight="LinearRegression"} -->
+<!-- {: data-highlight="LinearRegression("} -->
 
 A regressor predicts a number; `fit()` stores `coef_` and `intercept_` after training.
 
@@ -235,10 +235,10 @@ data = np.array(
 scaler = StandardScaler()
 scaler.fit(data)
 
-scaler.transform([[4., 40.]])
+scaler.transform([[4., 40.]]).round(3)
 # array([[2.449, 2.449]])
 ```
-<!-- {: data-highlight="StandardScaler"} -->
+<!-- {: data-highlight="StandardScaler("} -->
 
 Scaling subtracts the training mean and divides by the training spread; fit on train rows only.
 
@@ -261,7 +261,7 @@ encoder.fit_transform(
 #        [1., 0.],
 #        [0., 1.]])
 ```
-<!-- {: data-highlight="OneHotEncoder"} -->
+<!-- {: data-highlight="OneHotEncoder("} -->
 
 Each category becomes its own 0/1 column; `sparse_output=False` returns a plain array.
 
@@ -289,7 +289,7 @@ SimpleImputer(
 #        [2., 4.],
 #        [3., 4.]])
 ```
-<!-- {: data-highlight="SimpleImputer"} -->
+<!-- {: data-highlight="SimpleImputer("} -->
 
 `strategy="mean"` fills gaps with each column's training mean; `"most_frequent"` suits categories.
 
@@ -354,7 +354,7 @@ prep.get_feature_names_out()
 # array(['num__age', 'cat__city_LA',
 #        'cat__city_NY'], dtype=object)
 ```
-<!-- {: data-highlight="ColumnTransformer"} -->
+<!-- {: data-highlight="ColumnTransformer("} -->
 
 `ColumnTransformer` sends named columns to different preprocessors, then combines the outputs.
 
@@ -393,7 +393,7 @@ scores.round(3)
 scores.mean().round(3)
 # 0.973
 ```
-<!-- {: data-highlight="cross_val_score"} -->
+<!-- {: data-highlight="cross_val_score("} -->
 
 `cv=5` trains five times on four folds and scores on the held-out fifth; the mean is the headline estimate.
 
@@ -417,7 +417,7 @@ round(f1_score(
 ), 3)
 # 0.656
 ```
-<!-- {: data-highlight="accuracy_score; f1_score"} -->
+<!-- {: data-highlight="accuracy_score(; f1_score("} -->
 
 #### Metrics
 
@@ -430,7 +430,7 @@ round(f1_score(
 
 Accuracy is the fraction correct; weighted F1 balances precision and recall. Add `average="weighted"` for multiclass precision, recall, and F1.
 
-See: [Metrics](https://scikit-learn.org/stable/modules/model_evaluation.html#scoring), [classification_report](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html)
+See: [Metrics](https://scikit-learn.org/stable/modules/model_evaluation.html), [classification_report](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html)
 
 ### Confusion matrix
 
@@ -449,7 +449,7 @@ confusion_matrix(y_true, y_pred)
 #        [0, 2, 0],
 #        [1, 0, 1]])
 ```
-<!-- {: data-highlight="confusion_matrix"} -->
+<!-- {: data-highlight="confusion_matrix("} -->
 
 Rows are true labels, columns are predicted labels; the diagonal counts correct predictions.
 
@@ -478,11 +478,32 @@ round(mean_absolute_error(
 round(r2_score(y_true, y_pred), 3)
 # 0.949
 ```
-<!-- {: data-highlight="root_mean_squared_error"} -->
+<!-- {: data-highlight="root_mean_squared_error(; mean_absolute_error("} -->
 
 RMSE penalizes large errors most; MAE reports the typical error size in target units.
 
 See: [root_mean_squared_error](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.root_mean_squared_error.html), [mean_absolute_error](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html)
+
+### Inspect feature importances
+
+```python
+from sklearn.ensemble import (
+    RandomForestClassifier,
+)
+
+forest = RandomForestClassifier(
+    n_estimators=100, random_state=42,
+)
+forest.fit(X, y)
+
+forest.feature_importances_.round(3)
+# array([0.106, 0.022, 0.436, 0.436])
+```
+<!-- {: data-highlight="feature_importances_"} -->
+
+Importances sum to 1 across features; they rank `X` columns for this fitted forest only.
+
+See: [RandomForestClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html)
 
 ## Tuning
 <!-- {: .-three-column} -->
@@ -512,7 +533,7 @@ search.best_params_
 round(search.best_score_, 3)
 # 0.967
 ```
-<!-- {: data-highlight="GridSearchCV"} -->
+<!-- {: data-highlight="GridSearchCV("} -->
 
 `GridSearchCV` tries every combination under cross-validation; `best_estimator_` is refit on all rows.
 
@@ -542,7 +563,7 @@ search.fit(X, y)
 search.best_params_
 # {'max_depth': 5, 'n_estimators': 142}
 ```
-<!-- {: data-highlight="RandomizedSearchCV"} -->
+<!-- {: data-highlight="RandomizedSearchCV("} -->
 
 `RandomizedSearchCV` samples `n_iter` combinations from distributions, which suits large search spaces.
 
@@ -551,19 +572,13 @@ See: [RandomizedSearchCV](https://scikit-learn.org/stable/modules/generated/skle
 ## Persistence
 <!-- {: .-three-column} -->
 
-### Save and load a model
+### Save a fitted pipeline
 
 ```python
 import joblib
 
-joblib.dump(model, "model.joblib")
+joblib.dump(pipe, "model.joblib")
 # ['model.joblib']
-
-loaded = joblib.load(
-    "model.joblib",
-)
-loaded.predict(X_test[:3])
-# array([1, 0, 2])
 ```
 <!-- {: data-highlight="joblib.dump"} -->
 
@@ -571,23 +586,17 @@ Save the whole pipeline, not just the estimator, so preprocessing travels with t
 
 See: [Model persistence](https://scikit-learn.org/stable/modules/model_persistence.html)
 
-### Inspect feature importances
+### Load a saved model
 
 ```python
-from sklearn.ensemble import (
-    RandomForestClassifier,
+loaded = joblib.load(
+    "model.joblib",
 )
-
-forest = RandomForestClassifier(
-    n_estimators=100, random_state=42,
-)
-forest.fit(X, y)
-
-forest.feature_importances_.round(3)
-# array([0.106, 0.022, 0.436, 0.436])
+loaded.predict(X_test[:3])
+# array([1, 0, 2])
 ```
-<!-- {: data-highlight="feature_importances_"} -->
+<!-- {: data-highlight="joblib.load"} -->
 
-Importances sum to 1 across features; they rank `X` columns for this fitted forest only.
+`load()` restores the fitted pipeline; it can predict on new rows without refitting.
 
-See: [RandomForestClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html)
+See: [Model persistence](https://scikit-learn.org/stable/modules/model_persistence.html)

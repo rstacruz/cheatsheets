@@ -1,0 +1,20 @@
+<svg class="lean-theorem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 105" role="img" aria-label="Syntax breakdown of a theorem: theorem is the keyword, one_eq_one is the name, 1 = 1 is the claim, and by rfl is the proof.">
+  <style>
+    .lean-theorem .panel { fill: var(--card); stroke: var(--border); }
+    .lean-theorem .code { font-family: var(--font-mono); font-size: 13px; fill: var(--foreground); }
+    .lean-theorem .kw { fill: var(--primary); }
+    .lean-theorem .underline { stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-opacity: .55; }
+    .lean-theorem .label { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+  </style>
+
+  <rect class="panel" x="12" y="16" width="396" height="48" rx="6" />
+  <text class="code" x="32" y="46"><tspan class="kw">theorem</tspan> one_eq_one : 1 = 1 := by rfl</text>
+
+  <line class="underline" x1="94.4" y1="76" x2="172.4" y2="76" />
+  <line class="underline" x1="195.8" y1="76" x2="234.8" y2="76" />
+  <line class="underline" x1="266" y1="76" x2="312.8" y2="76" />
+
+  <text class="label" x="133.4" y="90" text-anchor="middle">Name</text>
+  <text class="label" x="215.3" y="90" text-anchor="middle">Claim</text>
+  <text class="label" x="289.4" y="90" text-anchor="middle">Proof</text>
+</svg>

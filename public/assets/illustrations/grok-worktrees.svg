@@ -1,0 +1,56 @@
+<svg class="grok-worktrees" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .grok-worktrees .ill-frame,
+    .grok-worktrees .ill-box { fill: var(--card); stroke: var(--border); }
+    .grok-worktrees .ill-root { fill: none; stroke: var(--border); stroke-width: 1.5; }
+    .grok-worktrees .ill-ink { fill: var(--foreground); }
+    .grok-worktrees .ill-mute { fill: var(--muted-foreground); }
+    .grok-worktrees .ill-file { fill: var(--muted-foreground); opacity: 0.45; }
+    .grok-worktrees .ill-wire { fill: none; stroke: var(--primary); stroke-width: 1.5; }
+    .grok-worktrees .ill-head { fill: var(--primary); }
+    .grok-worktrees text { font-family: var(--font-body); font-size: 10px; }
+    .grok-worktrees .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- One repository, with its main checkout -->
+  <rect class="ill-frame" x="8" y="8" width="404" height="184" rx="10" />
+  <text class="ill-ink mono" x="20" y="28" font-size="12">app</text>
+  <text class="ill-mute" x="52" y="28">main checkout</text>
+  <text class="ill-mute mono" x="400" y="28" font-size="9" text-anchor="end">main</text>
+
+  <!-- Worktree root, with gaps where the command arrows enter -->
+  <path class="ill-root" d="M152 48H396Q404 48 404 56V176Q404 184 396 184H152Q144 184 144 176V160M144 146V104M144 90V56Q144 48 152 48" />
+  <text class="ill-mute mono" x="156" y="64" font-size="9">~/.grok/worktrees/&lt;repo&gt;/</text>
+  <text class="ill-mute" x="396" y="64" font-size="10" text-anchor="end">no shared files</text>
+
+  <!-- Each command opens a session in its own folder -->
+  <rect class="ill-box" x="20" y="74" width="110" height="46" rx="6" />
+  <text class="ill-ink mono" x="28" y="100" font-size="9">grok -w</text>
+  <text class="ill-mute" x="28" y="113">new session</text>
+  <path class="ill-wire" d="M130 97h20" />
+  <path class="ill-head" d="m150 93 6 4-6 4z" />
+
+  <rect class="ill-box" x="20" y="130" width="110" height="46" rx="6" />
+  <text class="ill-ink mono" x="28" y="156" font-size="9">grok -w</text>
+  <text class="ill-mute" x="28" y="169">new session</text>
+  <path class="ill-wire" d="M130 153h20" />
+  <path class="ill-head" d="m150 149 6 4-6 4z" />
+
+  <!-- First isolated worktree -->
+  <rect class="ill-box" x="156" y="74" width="240" height="46" rx="6" />
+  <text class="ill-ink mono" x="168" y="94" font-size="11">feat/</text>
+  <rect class="ill-file" x="168" y="101" width="104" height="4" rx="2" />
+  <rect class="ill-file" x="168" y="110" width="76" height="4" rx="2" />
+  <rect class="ill-box" x="316" y="82" width="68" height="30" rx="5" />
+  <text class="ill-ink mono" x="350" y="94" font-size="10" text-anchor="middle">grok</text>
+  <text class="ill-mute" x="350" y="107" font-size="9" text-anchor="middle">session</text>
+
+  <!-- Second isolated worktree -->
+  <rect class="ill-box" x="156" y="130" width="240" height="46" rx="6" />
+  <text class="ill-ink mono" x="168" y="150" font-size="11">auth-fix/</text>
+  <rect class="ill-file" x="168" y="157" width="88" height="4" rx="2" />
+  <rect class="ill-file" x="168" y="166" width="64" height="4" rx="2" />
+  <rect class="ill-box" x="316" y="138" width="68" height="30" rx="5" />
+  <text class="ill-ink mono" x="350" y="150" font-size="10" text-anchor="middle">grok</text>
+  <text class="ill-mute" x="350" y="163" font-size="9" text-anchor="middle">session</text>
+</svg>

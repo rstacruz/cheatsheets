@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" role="img" aria-label="Strata">
+  <title>Strata</title>
+  <style>
+    .strata-mark { fill: #221e1f; }
+    .strata-accent { fill: #10b981; }
+    @media (prefers-color-scheme: dark) {
+      .strata-mark { fill: #eef1f3; }
+      .strata-accent { fill: #34d399; }
+    }
+  </style>
+  <rect class="strata-mark" x="11" y="9" width="26" height="7" rx="3.5" />
+  <rect class="strata-accent" x="5" y="20.5" width="38" height="7" rx="3.5" />
+  <rect class="strata-mark" x="11" y="32" width="26" height="7" rx="3.5" />
+</svg>

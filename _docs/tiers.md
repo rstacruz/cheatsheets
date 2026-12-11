@@ -17,9 +17,10 @@ Tiers do not appear in the sheet body, but they change the authoring rules that
 apply. Every tier (`t1`–`t4`) needs `last_verified_with`, plus the tiered-sheet
 section rules (see [content organisation](writing-guidelines.md#content-organisation) and [frontmatter/h3-links](rules.md#frontmatterh3-links)).
 Only `t1` and `t2` need `fragments`; `t3` and `t4` skip them.
-A `t1` cheatsheet's `<title>` ends with the month and year of its `updated`
-date, eg `Bash scripting cheatsheet (Nov 2026)`; snippet pages keep their plain
-title. Keep `updated` current so the stamp does not go stale.
+A `t1`, `t2`, or `t3` cheatsheet updated within the last six weeks gets a
+`<title>` suffix with the month and year of its `updated` date, eg
+`Bash scripting cheatsheet (Nov 2026)`; snippet pages keep their plain title.
+Keep `updated` current so the stamp stays accurate.
 
 ## Verification stamps
 

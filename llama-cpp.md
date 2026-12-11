@@ -3,7 +3,7 @@ title: llama.cpp
 seo_title: llama.cpp cheatsheet — CLI, server, quantize, Python
 subtitle: Local LLM inference engine
 logo: { set: icon-park-outline, name: brain }
-category: Agents
+category: Local LLMs
 created_at: 2026-12-05
 updated: 2026-12-05
 last_verified_at: 2026-12-05

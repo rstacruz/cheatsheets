@@ -76,7 +76,7 @@ void main() {
   print('Hello, Dart!');
 }
 ```
-<!-- {: data-highlight="print("} -->
+<!-- {: data-highlight="main()"} -->
 
 Every Dart program starts at `main()`. Statements inside it run top to bottom.
 
@@ -170,7 +170,6 @@ count == 3;         // true
 count != 4;         // true
 count >= 3;         // true
 ```
-<!-- {: data-highlight="&&; !isBusy"} -->
 
 `&&` and `||` short-circuit. `!` negates a boolean; on nullable values use `?.` instead.
 
@@ -211,7 +210,7 @@ add(2, 3); // 5
 ```
 <!-- {: data-highlight="add("} -->
 
-Annotate return and parameter types, or let the analyzer infer them.
+The first type is the return type (`void` returns nothing); the types after it annotate each parameter. Omit them and the analyzer infers what it can.
 
 See: [Functions](https://dart.dev/language/functions)
 
@@ -223,7 +222,7 @@ bool isEven(int n) => n % 2 == 0;
 ```
 <!-- {: data-highlight="=>"} -->
 
-Use `=>` when the body is a single expression; it returns implicitly.
+`=>` replaces braces and `return` for a single expression. It cannot hold statements, so keep multi-step bodies in `{...}`.
 
 See: [Functions](https://dart.dev/language/functions)
 
@@ -251,7 +250,7 @@ log('hi', source: 'main');
 ```
 <!-- {: data-highlight="required String"} -->
 
-`[...]` makes parameters optional positional; `{...}` makes them named. `required` named parameters must be passed at the call site.
+`[...]` makes trailing parameters optional (they default to `null`); `{...}` makes them named, so call sites read `log('hi', source: 'main')`. Give each named parameter a default or `required`.
 
 See: [Optional parameters](https://dart.dev/language/functions#optional-positional-parameters)
 
@@ -266,7 +265,7 @@ doubler(21); // 42
 ```
 <!-- {: data-highlight="Function(int)"} -->
 
-Functions are values: `typedef` names a function type so signatures stay readable.
+Anonymous functions are values: store one in a variable, pass it around, or return it. `typedef` names that function type, such as `int Function(int)`, so signatures stay readable.
 
 See: [Functions as values](https://dart.dev/language/functions#functions-as-first-class-objects), [Typedefs](https://dart.dev/language/typedefs)
 
@@ -282,7 +281,7 @@ firstOf(['a', 'b']);   // 'a'
 ```
 <!-- {: data-highlight="firstOf<"} -->
 
-`<T>` declares a type parameter, inferred from the argument.
+`<T>` declares a type parameter: `T` stands for the element type the caller passes, inferred at the call site. One body serves every `List<T>` without falling back to `dynamic`.
 
 See: [Generic functions](https://dart.dev/language/generics#using-generic-methods)
 

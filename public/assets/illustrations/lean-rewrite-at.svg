@@ -1,0 +1,34 @@
+<svg class="lean-rewrite-at" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 274" role="img" aria-label="The hypothesis h2 : x + 1 = 4 becomes h2 : y + 1 = 4 after rw [h] at h2, while the goal y + 1 = 4 stays the same.">
+  <style>
+    .lean-rewrite-at .panel { fill: var(--card); stroke: var(--border); }
+    .lean-rewrite-at .rule { stroke: var(--border); }
+    .lean-rewrite-at .header { font-family: var(--font-body); font-size: 8px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .lean-rewrite-at .ctx { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .lean-rewrite-at .goal { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .lean-rewrite-at .tactic { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .lean-rewrite-at .arrow { stroke: var(--primary); fill: none; }
+    .lean-rewrite-at .head { fill: var(--primary); }
+    .lean-rewrite-at .hit { fill: var(--primary); font-weight: 600; }
+  </style>
+
+  <!-- Before -->
+  <rect class="panel" x="12" y="16" width="396" height="104" rx="6" />
+  <text class="header" x="26" y="34">BEFORE</text>
+  <text class="ctx" x="26" y="54">h : x = y</text>
+  <text class="ctx" x="26" y="69">h2 : x + 1 = 4</text>
+  <line class="rule" x1="26" y1="79" x2="394" y2="79" />
+  <text class="goal" x="26" y="99">⊢ y + 1 = 4</text>
+
+  <!-- Tactic -->
+  <line class="arrow" x1="210" y1="124" x2="210" y2="148" />
+  <path class="head" d="M210 150 l-4 -7 h8 z" />
+  <text class="tactic" x="220" y="140">rw [h] at h2</text>
+
+  <!-- After -->
+  <rect class="panel" x="12" y="158" width="396" height="104" rx="6" />
+  <text class="header" x="26" y="176">AFTER</text>
+  <text class="ctx" x="26" y="196">h : x = y</text>
+  <text class="ctx" x="26" y="211">h2 : <tspan class="hit">y</tspan> + 1 = 4</text>
+  <line class="rule" x1="26" y1="221" x2="394" y2="221" />
+  <text class="goal" x="26" y="241">⊢ y + 1 = 4</text>
+</svg>

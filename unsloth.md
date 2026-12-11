@@ -3,7 +3,7 @@ title: Unsloth
 subtitle: LLM fine-tuning and local serving
 logo: { set: icon-park-outline, name: flask }
 category: Python
-tier: t1
+tier: t2
 created_at: 2026-12-09
 updated: 2026-12-09
 last_verified_at: 2026-12-09

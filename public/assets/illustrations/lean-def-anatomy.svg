@@ -1,0 +1,22 @@
+<svg class="lean-def" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 105" role="img" aria-label="Syntax breakdown of a definition, underlining the name, input type, result type, and body.">
+  <style>
+    .lean-def .panel { fill: var(--card); stroke: var(--border); }
+    .lean-def .code { font-family: var(--font-mono); font-size: 13px; fill: var(--foreground); }
+    .lean-def .kw { fill: var(--primary); }
+    .lean-def .underline { stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-opacity: .55; }
+    .lean-def .label { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+  </style>
+
+  <rect class="panel" x="12" y="16" width="396" height="48" rx="6" />
+  <text class="code" x="32" y="46"><tspan class="kw">def</tspan> twice (n : <tspan class="kw">Nat</tspan>) : <tspan class="kw">Nat</tspan> := n + n</text>
+
+  <line class="underline" x1="63.2" y1="76" x2="102.2" y2="76" />
+  <line class="underline" x1="110" y1="76" x2="180.2" y2="76" />
+  <line class="underline" x1="203.6" y1="76" x2="227" y2="76" />
+  <line class="underline" x1="258.2" y1="76" x2="297.2" y2="76" />
+
+  <text class="label" x="82.7" y="90" text-anchor="middle">Name</text>
+  <text class="label" x="145.1" y="90" text-anchor="middle">Input type</text>
+  <text class="label" x="215.3" y="90" text-anchor="middle">Result type</text>
+  <text class="label" x="277.7" y="90" text-anchor="middle">Body</text>
+</svg>

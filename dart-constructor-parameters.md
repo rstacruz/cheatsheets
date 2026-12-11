@@ -13,9 +13,9 @@ updated: 2026-12-12
 last_verified_at: 2026-12-12
 links:
   - title: Constructors
-    url: https://dart.dev/language/classes#constructors
+    url: https://dart.dev/language/constructors
   - title: Factory constructors
-    url: https://dart.dev/language/classes#factory-constructors
+    url: https://dart.dev/language/constructors#factory-constructors
   - title: Dart cheatsheet
     url: ./dart
 ---
@@ -42,7 +42,7 @@ class User {
 User(id: '1', name: 'Ada');
 ```
 
-**Requires named fields explicitly.** `this.field` assigns the parameter; `required` forces a value, a default makes it optional. See [Constructors](https://dart.dev/language/classes#constructors).
+**Requires named fields explicitly.** `this.field` assigns the parameter; `required` forces a value, a default makes it optional. See [Constructors](https://dart.dev/language/constructors).
 
 ### Initialize before the body
 <!-- {: .-snippet} -->
@@ -58,7 +58,7 @@ class Point {
 }
 ```
 
-**Sets fields up front.** The initializer list runs before the body, so `final` fields can be computed there. See [Initializer lists](https://dart.dev/language/classes#initializer-lists).
+**Sets fields up front.** The initializer list runs before the body, so `final` fields can be computed there. See [Initializer lists](https://dart.dev/language/constructors#use-an-initializer-list).
 
 ### Return custom instances with factory
 <!-- {: .-snippet} -->
@@ -78,4 +78,4 @@ Circle.fromDiameter(10).radius;
 // 5.0
 ```
 
-**Returns instead of allocating.** A `factory` can compute, cache, or return a subtype instance. See [Factory constructors](https://dart.dev/language/classes#factory-constructors).
+**Returns instead of allocating.** A `factory` can compute, cache, or return a subtype instance. See [Factory constructors](https://dart.dev/language/constructors#factory-constructors).

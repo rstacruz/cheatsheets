@@ -6,7 +6,7 @@ logo: { src: /assets/logos/dart.svg }
 category: C-like
 layout: snippet
 parent: /dart
-description: 'Use `?.` for safe access, `??` for defaults, and `??=` to assign only when null; add `?` to a type to allow null.'
+description: 'Use `name?.length` for safe access, `name ?? ''anonymous''` for defaults, and `??=` to assign only when null.'
 last_verified_with: "Dart 3.14.3."
 created_at: 2026-12-12
 updated: 2026-12-12
@@ -45,7 +45,7 @@ String? greeting;
 greeting ??= 'hi'; // assigns only when null
 ```
 
-**Provides a fallback.** `??` picks the right side when the left is null; `??=` mutates only a null variable. See [Null-aware operators](https://dart.dev/language/operators#null-aware-operators).
+**Provides a fallback.** `??` picks the right side when the left is null; `??=` mutates only a null variable. See [Assignment operators](https://dart.dev/language/operators#assignment-operators).
 
 ### Assert or promote, don't guess
 <!-- {: .-snippet} -->
@@ -61,4 +61,4 @@ int len(String? s) {
 }
 ```
 
-**Asserts only when sure.** `!` throws on null; a null check promotes the type so no assertion is needed. See [Type promotion](https://dart.dev/language/type-system#type-promotion).
+**Asserts only when sure.** `!` throws on null; a null check promotes the type so no assertion is needed. See [Non-promotion reasons](https://dart.dev/tools/non-promotion-reasons).

@@ -61,10 +61,11 @@ See: [Get Dart](https://dart.dev/get-dart)
 
 ```bash
 dart create my_app
-dart run my_app
+cd my_app
+dart run
 ```
 
-`dart create` scaffolds a project; `dart run` executes it. Run a single file with `dart run hello.dart`.
+`dart create` scaffolds a project; `dart run` executes the package in the current directory. Run a single file with `dart run hello.dart`.
 
 See: [Create a Dart package](https://dart.dev/tools/dart-create), [Dart CLI](https://dart.dev/tools/dart-run)
 
@@ -163,6 +164,7 @@ See: [Strings](https://dart.dev/language/built-in-types#strings)
 ```dart
 bool isReady = true;
 bool isBusy = false;
+int count = 3;
 
 isReady && !isBusy; // true
 count == 3;         // true
@@ -190,7 +192,7 @@ class Config {
 
 `late` defers initialization until first access; reading it early throws. Use it when a non-nullable field is set after construction.
 
-See: [Late variables](https://dart.dev/language/variables#late)
+See: [Late variables](https://dart.dev/language/variables#late-variables)
 
 ## Functions
 <!-- {: .-three-column} -->
@@ -224,7 +226,7 @@ bool isEven(int n) => n % 2 == 0;
 
 Use `=>` when the body is a single expression; it returns implicitly.
 
-See: [Functions](https://dart.dev/language/functions#arrow-functions)
+See: [Functions](https://dart.dev/language/functions)
 
 ### Optional and named parameters
 
@@ -252,7 +254,7 @@ log('hi', source: 'main');
 
 `[...]` makes parameters optional positional; `{...}` makes them named. `required` named parameters must be passed at the call site.
 
-See: [Optional parameters](https://dart.dev/language/functions#optional-parameters)
+See: [Optional parameters](https://dart.dev/language/functions#optional-positional-parameters)
 
 ### Closures and typedefs
 
@@ -263,11 +265,11 @@ Transform doubler = (x) => x * 2;
 
 doubler(21); // 42
 ```
-<!-- {: data-highlight="Function(int"} -->
+<!-- {: data-highlight="Function(int)"} -->
 
 Functions are values: `typedef` names a function type so signatures stay readable.
 
-See: [Functions as values](https://dart.dev/language/functions#functions-as-values), [Typedefs](https://dart.dev/language/typedefs)
+See: [Functions as values](https://dart.dev/language/functions#functions-as-first-class-objects), [Typedefs](https://dart.dev/language/typedefs)
 
 ### Generic functions
 
@@ -283,7 +285,7 @@ firstOf(['a', 'b']);   // 'a'
 
 `<T>` declares a type parameter, inferred from the argument.
 
-See: [Generic functions](https://dart.dev/language/generics#generic-functions)
+See: [Generic functions](https://dart.dev/language/generics#using-generic-methods)
 
 ## Null safety
 <!-- {: .-three-column} -->
@@ -314,7 +316,7 @@ name?.toUpperCase();
 
 `?.` short-circuits to `null` instead of throwing when the receiver is null. Use `?[]` for nullable index access too.
 
-See: [Null-aware operators](https://dart.dev/language/operators#null-aware-operators)
+See: [Null-aware operators](https://dart.dev/language/operators#other-operators)
 
 ### Default values
 
@@ -330,7 +332,7 @@ greeting ??= 'hi';   // 'hi'
 
 `??` falls back when the left side is null; `??=` assigns only when null.
 
-See: [Null safety](https://dart.dev/language/null-safety), [Operators](https://dart.dev/language/operators#null-aware-operators)
+See: [Null safety](https://dart.dev/language/null-safety), [Operators](https://dart.dev/language/operators#assignment-operators)
 
 ### Null assertion
 
@@ -359,7 +361,7 @@ int lengthOf(String? input) {
 
 After a null check, the analyzer promotes `input` to non-nullable within that branch.
 
-See: [Type promotion](https://dart.dev/language/type-system#type-promotion)
+See: [Non-promotion reasons](https://dart.dev/tools/non-promotion-reasons)
 
 ## Collections
 <!-- {: .-three-column} -->
@@ -425,7 +427,7 @@ final evens = [
 
 `for` and `if` inside a literal build elements; `...` spreads another collection.
 
-See: [Collection literals](https://dart.dev/language/collections#collection-literals)
+See: [Collection literals](https://dart.dev/language/collections#control-flow-operators)
 
 ### Transforming
 
@@ -468,10 +470,14 @@ while (n > 0) {
   print(n);
   n--;
 }
+
+do {
+  print(n);
+} while (n < 0);
 ```
 <!-- {: data-highlight="for ("} -->
 
-`for-in` iterates any `Iterable`; there is no do-while difference from other C-like languages beyond `while`.
+`for-in` iterates any `Iterable`. `do`-`while` runs the body once before testing its condition.
 
 See: [Control flow](https://dart.dev/language/control-flow)
 
@@ -492,7 +498,7 @@ var label = switch (status) {
 
 A switch expression returns a value and must be exhaustive — the compiler checks every case.
 
-See: [Switch expressions](https://dart.dev/language/patterns#switch-expressions), [Enums](https://dart.dev/language/enums)
+See: [Switch expressions](https://dart.dev/language/branches#switch-expressions), [Enums](https://dart.dev/language/enums)
 
 ### Pattern matching
 
@@ -566,7 +572,7 @@ Point.origin();
 
 `this.x` is an initializing formal; `Point.origin()` uses an initializer list to set fields before the body.
 
-See: [Constructors](https://dart.dev/language/classes#constructors)
+See: [Constructors](https://dart.dev/language/constructors)
 
 ### Factory constructors
 
@@ -586,7 +592,7 @@ Circle.fromDiameter(10).radius; // 5.0
 
 A `factory` constructor returns an instance (or a cached/subclass one) instead of always allocating with `new`.
 
-See: [Factory constructors](https://dart.dev/language/classes#factory-constructors)
+See: [Factory constructors](https://dart.dev/language/constructors#factory-constructors)
 
 ### Getters, setters, and privacy
 
@@ -603,11 +609,11 @@ var user = User('Ada');
 user.name = 'Grace';
 user.name; // 'Grace'
 ```
-<!-- {: data-highlight="set name("} -->
+<!-- {: data-highlight="_name; get name; set name("} -->
 
 A leading `_` makes a member library-private. Getters and setters intercept access to it.
 
-See: [Getters and setters](https://dart.dev/language/classes#getters-and-setters), [Privacy](https://dart.dev/language/classes#privacy)
+See: [Getters and setters](https://dart.dev/language/methods#getters-and-setters), [Libraries](https://dart.dev/language/libraries)
 
 ### Inheritance
 
@@ -632,7 +638,7 @@ Dog('Rex').speak(); // 'Rex barks'
 
 `super.name` forwards to the superclass constructor; `@override` marks the replaced method.
 
-See: [Inheritance](https://dart.dev/language/classes#inheritance), [Super parameters](https://dart.dev/language/classes#super-parameters)
+See: [Inheritance](https://dart.dev/language/extend), [Super parameters](https://dart.dev/language/constructors#super-parameters)
 
 ### Mixins and interfaces
 
@@ -658,7 +664,7 @@ class Person extends Animal with Walker {
 
 `with` mixes in behavior; `implements` satisfies an interface (often an `abstract class`) without inheriting its code.
 
-See: [Mixins](https://dart.dev/language/mixins), [Interfaces](https://dart.dev/language/classes#interfaces)
+See: [Mixins](https://dart.dev/language/mixins), [Interfaces](https://dart.dev/language/classes#implicit-interfaces)
 
 ### Extension methods
 
@@ -696,7 +702,7 @@ ints.get('a'); // 1
 
 Type parameters apply to fields and methods; call sites infer them from assignments.
 
-See: [Generic classes](https://dart.dev/language/generics#generic-classes)
+See: [Generic classes](https://dart.dev/language/generics)
 
 ## Async and streams
 
@@ -736,11 +742,11 @@ Future<void> load() async {
   }
 }
 ```
-<!-- {: data-highlight="} finally"} -->
+<!-- {: data-highlight="finally"} -->
 
 `on <Type> catch` filters by error type; `finally` always runs. Uncaught async errors surface as zone errors.
 
-See: [Async](https://dart.dev/language/async), [Exceptions](https://dart.dev/language/exceptions)
+See: [Async](https://dart.dev/language/async), [Error handling](https://dart.dev/language/error-handling)
 
 ### Running futures in parallel
 
@@ -775,7 +781,7 @@ Future<void> main() async {
 
 `async*` turns a function into a stream generator; `yield` emits each value, `await for` consumes them.
 
-See: [Streams](https://dart.dev/language/async#streams), [Stream](https://api.dart.dev/stable/dart-async/Stream-class.html)
+See: [Streams](https://dart.dev/language/async#handling-streams), [Stream](https://api.dart.dev/stable/dart-async/Stream-class.html)
 
 ### StreamController and listen
 
@@ -787,12 +793,12 @@ final sub = controller.stream.listen(
 );
 
 controller.add(42);
-await sub.cancel();
 await controller.close();
+await sub.cancel();
 ```
 <!-- {: data-highlight="StreamController<int>; listen("} -->
 
-Push values with `add`; `listen` returns a subscription to cancel. Close the controller when done producing.
+Push values with `add` after listening; `close()` completes once delivered. Cancel the subscription when done.
 
 See: [StreamController](https://api.dart.dev/stable/dart-async/StreamController-class.html), [Stream.listen](https://api.dart.dev/stable/dart-async/Stream/listen.html)
 

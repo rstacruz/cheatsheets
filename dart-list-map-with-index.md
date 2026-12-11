@@ -13,7 +13,7 @@ updated: 2026-12-12
 last_verified_at: 2026-12-12
 links:
   - title: Iterable.indexed
-    url: https://api.dart.dev/stable/dart-core/Iterable/indexed.html
+    url: https://api.dart.dev/stable/dart-collection/IterableExtensions/indexed.html
   - title: Collections
     url: https://dart.dev/language/collections
   - title: Dart cheatsheet
@@ -36,7 +36,7 @@ final labeled = [
 // ['0: 10', '1: 20', '2: 30']
 ```
 
-**Pairs index and value.** `indexed` yields `(index, value)` records; destructure them in loops and comprehensions. See [Iterable.indexed](https://api.dart.dev/stable/dart-core/Iterable/indexed.html).
+**Pairs index and value.** `indexed` yields `(index, value)` records; destructure them in loops and comprehensions. See [Iterable.indexed](https://api.dart.dev/stable/dart-collection/IterableExtensions/indexed.html).
 
 ### Map with the index
 <!-- {: .-snippet} -->
@@ -48,7 +48,7 @@ final withIndex = nums.indexed
 // ['0=10', '1=20', '2=30']
 ```
 
-**Reads fields positionally.** Record fields are `$1` (index) and `$2` (value) when unnamed. See [Iterable.indexed](https://api.dart.dev/stable/dart-core/Iterable/indexed.html).
+**Reads fields positionally.** Record fields are `$1` (index) and `$2` (value) when unnamed. See [Iterable.indexed](https://api.dart.dev/stable/dart-collection/IterableExtensions/indexed.html).
 
 ### Convert a list to a map
 <!-- {: .-snippet} -->
@@ -64,4 +64,4 @@ final byName = Map.fromIterable(
 );
 ```
 
-**Keys the entries yourself.** `asMap()` keys by position; `Map.fromIterable` derives keys and values from each element. See [Map.fromIterable](https://api.dart.dev/stable/dart-core/Map/fromIterable.html).
+**Keys the entries yourself.** `asMap()` keys by position; `Map.fromIterable` derives keys and values from each element. See [Map.fromIterable](https://api.dart.dev/stable/dart-core/Map/Map.fromIterable.html).

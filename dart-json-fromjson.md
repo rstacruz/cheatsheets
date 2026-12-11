@@ -57,18 +57,32 @@ final item =
 ### Encode back to JSON
 <!-- {: .-snippet} -->
 
-```dart
-Map<String, dynamic> toJson() => {
-      'name': name,
-      'price': price,
-    };
+#### In the class
 
+```dart
+class Item {
+  final String name;
+  final int price;
+
+  Item({required this.name,
+    required this.price});
+
+  Map<String, dynamic> toJson() => {
+        'name': name,
+        'price': price,
+      };
+}
+```
+
+#### Encode it
+
+```dart
 final text =
     jsonEncode(item.toJson());
 // {"name":"pen","price":3}
 ```
 
-**Serializes with toJson.** Pair `toJson()` with `fromJson()` for a symmetric round trip through `jsonEncode`. See [jsonEncode](https://api.dart.dev/stable/dart-convert/jsonEncode.html).
+**Serializes with toJson.** The method lives on `Item`; `jsonEncode` turns its map into the JSON string. See [jsonEncode](https://api.dart.dev/stable/dart-convert/jsonEncode.html).
 
 ### Tolerate missing or loose values
 <!-- {: .-snippet} -->

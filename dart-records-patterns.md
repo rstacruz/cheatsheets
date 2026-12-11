@@ -63,4 +63,4 @@ if (point case (0, var y)) {
 }
 ```
 
-**Binds only on match.** `if-case` destructures when the pattern fits and skips the body otherwise. See [Pattern matching](https://dart.dev/language/patterns#pattern-matching).
+**Binds only on match.** `if-case` destructures when the pattern fits and skips the body otherwise. See [If-case](https://dart.dev/language/branches#if-case).

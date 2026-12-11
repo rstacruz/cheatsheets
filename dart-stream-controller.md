@@ -15,7 +15,7 @@ links:
   - title: StreamController
     url: https://api.dart.dev/stable/dart-async/StreamController-class.html
   - title: Streams
-    url: https://dart.dev/language/async#streams
+    url: https://dart.dev/language/async#handling-streams
   - title: Dart cheatsheet
     url: ./dart
 ---
@@ -30,12 +30,14 @@ links:
 final controller =
     StreamController<int>();
 
+controller.stream.listen(print);
+
 controller.add(1);
 controller.add(2);
 await controller.close();
 ```
 
-**Pushes events manually.** `add()` emits into the stream; `close()` signals done. Single-subscription streams buffer until listened to. See [StreamController](https://api.dart.dev/stable/dart-async/StreamController-class.html).
+**Pushes events manually.** Listen first: `close()` never completes with no listener on a single-subscription stream. See [StreamController](https://api.dart.dev/stable/dart-async/StreamController-class.html).
 
 ### Listen and cancel
 <!-- {: .-snippet} -->
@@ -67,4 +69,4 @@ await for (final n in countDown(3)) {
 }
 ```
 
-**Generates values lazily.** `async*` plus `yield` builds a stream from a loop; `await for` consumes it in order. See [Streams](https://dart.dev/language/async#streams).
+**Generates values lazily.** `async*` plus `yield` builds a stream from a loop; `await for` consumes it in order. See [Streams](https://dart.dev/language/async#handling-streams).

@@ -77,6 +77,9 @@ class Item {
 #### Encode it
 
 ```dart
+final item =
+    Item(name: 'pen', price: 3);
+
 final text =
     jsonEncode(item.toJson());
 // {"name":"pen","price":3}

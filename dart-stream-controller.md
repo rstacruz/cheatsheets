@@ -27,6 +27,8 @@ links:
 <!-- {: .-snippet} -->
 
 ```dart
+import 'dart:async';
+
 final controller =
     StreamController<int>();
 
@@ -43,11 +45,17 @@ await controller.close();
 <!-- {: .-snippet} -->
 
 ```dart
+import 'dart:async';
+
+final controller =
+    StreamController<int>();
+
 final sub = controller.stream.listen(
   (value) => print(value),
   onDone: () => print('done'),
 );
 
+await controller.close();
 await sub.cancel();
 ```
 

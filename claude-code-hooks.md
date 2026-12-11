@@ -4,9 +4,9 @@ subtitle: Lifecycle automation
 logo: { src: /assets/logos/claude.svg }
 category: Agents
 created_at: 2026-11-22
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "Claude Code 2.1.332."
+updated: 2026-12-12
+last_verified_at: 2026-12-12
+last_verified_with: "Claude Code 2.1.345."
 tier: t1
 fragments:
   - "hooks:"
@@ -244,6 +244,8 @@ See: [Hook lifecycle](https://code.claude.com/docs/en/hooks#hook-lifecycle)
 | `UserPromptExpansion` | A command expands into a prompt |
 | `Stop` | Claude finishes responding |
 | `StopFailure` | Turn ends on an API error |
+| --- | --- |
+| `Interrupt` | An interrupt (e.g. `Esc`) ends the turn; output ignored except `terminalSequence`; v2.1.335+ |
 | `Notification` | A notification is sent |
 | `PreSkillShellCommand` | Skill shell command; v2.1.332+ |
 | `MessageDisplay` | While assistant text is displayed |
@@ -257,7 +259,7 @@ See: [Hook events](https://code.claude.com/docs/en/hooks#hook-events)
 | --- | --- |
 | `PreToolUse` | Before a tool call; can block |
 | `PermissionRequest` | A tool needs a decision |
-| `PermissionDenied` | Auto mode denies; `retry: true` tells the model it may retry |
+| `PermissionDenied` | Auto mode denies; `retry: true` tells the model it may retry (ignored without a classifier verdict) |
 | `PostToolUse` | Tool call succeeds |
 | --- | --- |
 | `PostToolUseFailure` | Tool call fails |
@@ -277,7 +279,7 @@ See: [Hook events](https://code.claude.com/docs/en/hooks#hook-events)
 | `FileChanged` | A watched file changes |
 | `CwdChanged` | The working directory changes |
 | `DirectoryAdded` | `/add-dir` adds a directory |
-| `InstructionsLoaded` | CLAUDE.md is loaded |
+| `InstructionsLoaded` | CLAUDE.md, `.claude/rules/*.md`, or a directly-read `AGENTS.md` (v2.1.345+) is loaded |
 | `SubagentStart` | A subagent is spawned |
 | `SubagentStop` | A subagent finishes |
 | `TeammateIdle` | An agent team teammate goes idle |
@@ -366,7 +368,7 @@ See: [Hook handler fields](https://code.claude.com/docs/en/hooks#hook-handler-fi
 ```
 <!-- {: data-highlight="Bash(git *)"} -->
 
-`if` holds one rule and filters six events (five before v2.1.332); on other events the hook never runs. Defaults: 600s for commands, HTTP, and MCP; 30s for prompts; 60s for agents.
+`if` holds one rule and filters six events (five before v2.1.332); elsewhere the hook never runs. Defaults: 600s command/HTTP/MCP, 30s prompt, 60s agent; 30s on `UserPromptSubmit`/`Interrupt`/`PreModelSwitch`/`PostModelSwitch`, 10s on `MessageDisplay`, shared 1.5s on `SessionEnd`.
 
 See: [Common fields](https://code.claude.com/docs/en/hooks#common-fields)
 

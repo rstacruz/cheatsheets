@@ -4,9 +4,9 @@ subtitle: Terminal coding agent
 logo: { src: /assets/logos/codex-v2.svg, mono: true }
 category: Agents
 created_at: 2026-10-03
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "codex-cli 0.172.0."
+updated: 2026-12-12
+last_verified_at: 2026-12-12
+last_verified_with: "codex-cli 0.177.1."
 tier: t1
 fragments:
   - "codex"
@@ -19,8 +19,8 @@ fragments:
   - "--model"
   - "--sandbox"
   - "--search"
-  - "codex cloud"
-  - "codex apply"
+  - "--cloud"
+  - "--output-schema"
   - "codex doctor"
   - "--worktree"
 keywords:
@@ -115,7 +115,7 @@ codex queue --thread <id> --message "Run checks"
 ```
 <!-- {: data-highlight="codex queue"} -->
 
-`codex resume` scopes `--last` to the current directory; add `--all` to search every session. See: [CLI reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
+`codex resume` scopes `--last` to the current directory; add `--all` to search every session. Add `--resume` to `codex queue` to also reopen the session, and `codex delete <uuid> --force` to skip the delete prompt. See: [CLI reference](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
 
 ## CLI reference
 
@@ -144,8 +144,8 @@ codex queue --thread <id> --message "Run checks"
 | `codex update`         | Update to the latest version |
 | `codex doctor`         | Diagnose install and config  |
 | ---                    | ---                          |
-| `codex completion zsh` | Generate shell completions   |
 | `codex features list`  | List feature flags           |
+| `codex features enable\|disable <name>` | Persist a feature flag |
 | `codex mcp`            | Manage MCP servers           |
 | `codex plugin`         | Install and remove plugins   |
 
@@ -155,8 +155,8 @@ codex queue --thread <id> --message "Run checks"
 | -------------------- | -------------------------------- |
 | `codex exec "task"`  | Run non-interactively            |
 | `codex review`       | Review changes non-interactively |
-| `codex cloud`        | Browse and run cloud chats       |
-| `codex apply <task>` | Apply a cloud diff locally       |
+| `codex --cloud`      | Open the session on Codex Cloud    |
+| `codex exec --cloud` | Run a cloud task non-interactively |
 
 See: [Developer commands](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
 
@@ -194,6 +194,10 @@ See: [Developer commands](https://learn.chatgpt.com/docs/developer-commands?surf
 | `--strict-config`                            | Reject unknown config keys                    |
 | `--trust`                                    | Trust this project for future chats, even with `--ephemeral` |
 | `--skip-git-repo-check`                      | Allow runs outside a Git repository                         |
+| `--cloud`                                | Open the session on Codex Cloud                            |
+| `--env <id>`                             | Saved Cloud environment; requires `--cloud`                |
+| `--output-schema <file>`                 | `exec`: shape the final message with a JSON Schema         |
+| `--ignore-user-config`                   | `exec`: skip loading the user config                       |
 | `--dangerously-bypass-approvals-and-sandbox` | Skip approvals and sandboxing                 |
 
 See: [Developer commands](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
@@ -308,7 +312,11 @@ Pass exactly one target, or give custom instructions as a prompt. `--title` only
 | `/fork`          | Branch the current chat            |
 | `/side`          | Start an ephemeral side chat       |
 | `/compact`       | Summarize to free up context       |
+| --- | --- |
 | `/rename <name>` | Rename the current chat            |
+| `/archive`       | Archive the current chat         |
+| `/delete`        | Delete the current chat          |
+| `/agents`        | Browse and switch sessions       |
 
 #### Control
 
@@ -319,9 +327,14 @@ Pass exactly one target, or give custom instructions as a prompt. `--title` only
 | `/permissions`      | Change what Codex may do     |
 | `/approve`          | Retry an auto-denied action  |
 | `/model`            | Choose the active model      |
+| --- | --- |
 | `/fast`             | Toggle the Fast service tier |
+| `/cloud`            | Run the chat in the cloud          |
+| `/local`            | Run the chat in the local workspace |
 
-#### Inspect
+See: [Slash commands](https://learn.chatgpt.com/docs/developer-commands#built-in-slash-commands)
+
+### Inspect the chat
 
 | Command   | Description                    |
 | --------- | ------------------------------ |
@@ -520,28 +533,23 @@ Inside a session, `/review` reviews the working tree and `/diff` shows the chang
 
 See: [Code review](https://learn.chatgpt.com/docs/code-review?surface=cli)
 
-### Cloud tasks
+### Cloud sessions
 
-#### List chats
-
-```bash
-codex cloud list
-```
-
-#### Run a task
+#### Interactive
 
 ```bash
-codex cloud exec --env <id> "fix the flaky test"
+codex --cloud "fix the flaky test"
 ```
-<!-- {: data-highlight="codex cloud exec"} -->
+<!-- {: data-highlight="--cloud"} -->
 
-#### Apply a diff
+#### Non-interactive
 
 ```bash
-codex apply <task-id>
+codex exec --cloud --env <id> "fix the flaky test"
 ```
+<!-- {: data-highlight="exec --cloud"} -->
 
-`codex cloud exec` needs `--env`; add `--attempts 2` for best-of-N. See: [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
+`--cloud` opens the session on Codex Cloud instead of locally; `--env` picks a saved environment. It works with interactive, `agents`, `resume`, and `exec`, but not `fork`. The old `codex cloud` and `codex apply` commands are gone. See: [Codex Cloud](https://learn.chatgpt.com/docs/cloud)
 
 ## MCP servers
 

@@ -560,17 +560,33 @@ class Point {
   final double y;
 
   const Point(this.x, this.y);
-  Point.origin() : x = 0, y = 0;
 }
 
 Point(3, 4);
+```
+<!-- {: data-highlight="this.x; this.y"} -->
+
+`this.x` is an initializing formal: the parameter assigns the field directly, so no constructor body is needed. This unnamed form is the one `Point(3, 4)` calls.
+
+See: [Constructors](https://dart.dev/language/constructors)
+
+### Named constructors
+
+```dart
+class Point {
+  final double x;
+  final double y;
+
+  Point.origin() : x = 0, y = 0;
+}
+
 Point.origin();
 ```
 <!-- {: data-highlight="Point.origin()"} -->
 
-`this.x` is an initializing formal; `Point.origin()` uses an initializer list to set fields before the body.
+Dart has no constructor overloading, so extra creation forms get names. `Point.origin()` sets fields in an initializer list, which runs before the body — where `final` fields must be set.
 
-See: [Constructors](https://dart.dev/language/constructors)
+See: [Constructors](https://dart.dev/language/constructors#named-constructors)
 
 ### Factory constructors
 

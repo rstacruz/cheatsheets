@@ -63,7 +63,7 @@ flutter run
 
 Creates a starter app with a counter example; `flutter run` launches it on the selected device. See: [Create an app](https://docs.flutter.dev/learn/pathway/tutorial/create-an-app)
 
-### Run and hot reload
+### Hot reload keys
 
 | Key | Action |
 | --- | --- |
@@ -74,7 +74,7 @@ Creates a starter app with a counter example; `flutter run` launches it on the s
 
 <!-- {: .-shortcuts .-headers} -->
 
-While `flutter run` is in the terminal, `r` applies code changes without losing state; `R` rebuilds state from scratch. See: [Hot reload](https://docs.flutter.dev/tools/hot-reload)
+Only debug builds hot reload; changes to `main()`, globals, or the pubspec need `R`. See: [Hot reload](https://docs.flutter.dev/tools/hot-reload)
 
 ## Widgets
 
@@ -115,7 +115,7 @@ class _CounterState extends State<Counter> {
 
 Split into an immutable widget and a mutable `State`; `createState()` links the two. See: [Stateful widgets](https://docs.flutter.dev/ui/interactivity)
 
-### App structure
+### Mount the app
 
 ```dart
 void main() {
@@ -156,7 +156,7 @@ Scaffold(
 ## Layout
 <!-- {: .-three-column} -->
 
-### Row and column
+### Column and row
 
 #### Column
 
@@ -195,7 +195,7 @@ Row(
 - **Parent sets position** Alignment is decided by the parent, not the child
 <!-- {: .-term-tiles} -->
 
-A widget can only be as large as its parent allows, which is why unbounded children (a `ListView` in a `Column`) need `Expanded`. See: [Constraints](https://docs.flutter.dev/ui/layout/constraints)
+A parent can also pass unbounded height, which is why a `ListView` in a `Column` errors until you wrap it in `Expanded`. See: [Constraints](https://docs.flutter.dev/ui/layout/constraints)
 
 ### Spacing and sizing
 
@@ -381,7 +381,7 @@ Text(
 
 ### Add an asset
 
-#### pubspec.yaml
+#### Declare in pubspec
 
 ```yaml
 flutter:
@@ -397,7 +397,7 @@ Image.asset('assets/logo.png')
 ```
 <!-- {: data-highlight="Image.asset("} -->
 
-Declare files or folders under `flutter: assets:`, then load the path as written. See: [Assets and images](https://docs.flutter.dev/ui/assets/assets-and-images)
+Declare files or folders under `assets:` in `pubspec.yaml`, run `flutter pub get`, then load the file's full path. See: [Assets and images](https://docs.flutter.dev/ui/assets/assets-and-images)
 
 ### Add a package
 
@@ -425,7 +425,7 @@ testWidgets('shows counter', (tester) async {
 ```
 <!-- {: data-highlight="testWidgets("} -->
 
-`testWidgets` runs the widget on a `WidgetTester`; tap and pump, then assert on the finder results. See: [Testing overview](https://docs.flutter.dev/testing/overview)
+`testWidgets` hands the callback a `WidgetTester`; pump and tap, then assert on the finder results. See: [Testing overview](https://docs.flutter.dev/testing/overview)
 
 ### Run tests
 
@@ -448,7 +448,7 @@ flutter test test/widget_test.dart
 | `flutter run -d <device>` | Launch on a specific device |
 | `flutter devices` | List connected devices |
 | --- | --- |
-| `flutter analyze` | Static analysis via the analyzer |
+| `flutter analyze` | Static analysis |
 | `flutter test` | Run unit and widget tests |
 | `flutter pub get` | Fetch packages from pubspec.yaml |
 | `flutter pub outdated` | Show outdated dependencies |

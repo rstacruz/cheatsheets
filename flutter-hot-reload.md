@@ -8,7 +8,7 @@ category: C-like
 created_at: 2026-12-12
 updated: 2026-12-12
 last_verified_with: "Flutter 3.50.3, Dart 3.14."
-description: 'Press `r` in the `flutter run` terminal to hot reload code changes with state kept, or `R` to hot restart and rebuild state.'
+description: 'Press `r` in the `flutter run` terminal to hot reload code changes with state kept, or `R` to hot restart and reset state.'
 links:
   - title: Hot reload
     url: https://docs.flutter.dev/tools/hot-reload

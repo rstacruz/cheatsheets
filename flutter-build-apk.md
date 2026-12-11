@@ -14,10 +14,10 @@ links:
     url: https://docs.flutter.dev/deployment/android
 ---
 
-## Building an APK
+## Building
 <!-- {: .-snippets} -->
 
-### Build an APK
+### Release APK
 <!-- {: .-snippet} -->
 
 ```bash
@@ -26,9 +26,9 @@ flutter build apk
 ```
 <!-- {: data-highlight="flutter build apk"} -->
 
-**Builds a release APK.** It is debug-signed until you configure a keystore; add `--debug` for a debug build. See [Android deployment](https://docs.flutter.dev/deployment/android).
+**Builds a release APK.** Flutter signs it with the debug key until you configure a keystore; add `--debug` for a debug build. See [Android deployment](https://docs.flutter.dev/deployment/android).
 
-### Build an app bundle
+### App bundle
 <!-- {: .-snippet} -->
 
 ```bash

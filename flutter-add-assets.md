@@ -38,4 +38,4 @@ Image.asset('assets/logo.png')
 ```
 <!-- {: data-highlight="Image.asset("} -->
 
-**Loads by path.** The string matches the pubspec entry exactly, including the folder. See [Assets and images](https://docs.flutter.dev/ui/assets/assets-and-images).
+**Loads by path.** Folder entries still need the whole file path, eg `assets/icons/add.png`. See [Assets and images](https://docs.flutter.dev/ui/assets/assets-and-images).

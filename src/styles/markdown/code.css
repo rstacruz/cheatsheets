@@ -21,7 +21,8 @@
   }
 
   /*
-   * Undo prism theme styles
+   * Undo shiki theme styles (the inline `style` Shiki puts on `<pre>` is
+   * stripped in `render.ts`; only the token spans keep inline colours)
    */
 
   .MarkdownBody {
@@ -75,54 +76,8 @@
   }
 
   /*
-   * Syntax highlight
+   * Syntax colours come from `theme.ts`: Shiki writes them as inline
+   * `color: var(--token)` styles on token spans, so there are no
+   * `.token.*` rules any more.
    */
-
-  .token {
-    &.tag,
-    &.keyword {
-      color: var(--link);
-    }
-
-    &.tag {
-      color: var(--link-strong);
-    }
-
-    &.value,
-    &.string,
-    &.number,
-    &.attr-value,
-    &.boolean,
-    &.regex {
-      color: var(--highlight-text);
-    }
-
-    &.function,
-    &.attr-name {
-      color: var(--link-bright);
-    }
-
-    &.punctuation,
-    &.operator {
-      color: var(--syntax-punctuation);
-    }
-
-    &.comment {
-      color: var(--syntax-comment);
-    }
-  }
-}
-
-/*
- * TOML section headers (`[keys]`) tokenize as `.table`, and Tailwind derives a
- * `.table { display: table }` utility from the `table` tag name in
- * `src/lib/markdown/tables.ts` even though no markup uses it. That utility
- * would break the headers onto their own lines, so the counter-rule has to sit
- * in the utilities layer: a components-layer rule loses to a utility whatever
- * its specificity.
- */
-@layer utilities {
-  .token.table {
-    display: inline;
-  }
 }

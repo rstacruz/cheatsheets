@@ -1,28 +1,93 @@
-import rehypePrism from '@mapbox/rehype-prism'
+import rehypeShiki from '@shikijs/rehype'
 import rehypeParse from 'rehype-parse'
 import rehypeStringify from 'rehype-stringify'
+import type { Element, Properties, Root } from 'hast'
 import { unified } from 'unified'
+import { visit } from 'unist-util-visit'
 import { rehypeFigures } from './figures'
 import { rehypeInlineHighlight } from './inlineHighlight'
 import { renderMarkdown } from './index'
 import { insertIntroCard, type IntroOptions } from './intro'
+import { devhintsTheme } from './theme'
 import { plugin as rehypeSectionize } from '@rstacruz/rehype-sectionize'
 
-const PRISM_CONFIG = {
-  // For a list of languages Prism supports:
-  // https://github.com/PrismJS/prism/tree/master/components
-  alias: {
-    glsl: ['wgsl'],
-    bash: ['sh', 'fish'],
-    ini: ['dosini'],
-    pug: ['jade'],
-    // "ignore" actually is for gitignore files, but it's closest to a
-    // neutral highlighting that I can find
-    ignore: [
-      // "nohighlight" was a Jekyll thing to prevent syntax highlighting
-      'nohighlight',
-      'org'
-    ]
+const SHIKI_CONFIG = {
+  theme: devhintsTheme,
+  // Fence tag → bundled grammar, for tags Shiki does not bundle under
+  // that name. (Prism's alias map ran the other way: canonical → tags.)
+  langAlias: {
+    dosini: 'ini',
+    jinja2: 'jinja',
+    'splunk-spl': 'splunk'
+  },
+  // `textile`, `gitignore`, `nohighlight`, … have no grammar and render
+  // plain instead of failing the build.
+  fallbackLanguage: 'text',
+  addLanguageClass: true
+}
+
+/** Splices the children of any nested `root` nodes into their parent. */
+function unwrapRootChildren(node: Element | Root): void {
+  node.children = node.children.flatMap((child) => {
+    if (child.type === 'root') {
+      unwrapRootChildren(child)
+      return child.children
+    }
+    if (child.type === 'element') unwrapRootChildren(child)
+    return [child]
+  })
+}
+
+/**
+ * Shiki replaces every `<pre>` wholesale, dropping the attributes
+ * `ial.ts` hoisted onto it (`-setup`, `data-highlight`, …) and adding
+ * its own inline `style`/`tabIndex`, and wraps the replacement in a
+ * `root` node (which downstream plugins like sectionize reject as a
+ * section child). Stash the original properties before Shiki runs,
+ * unwrap its replacements, and put the properties back afterwards, so
+ * downstream plugins and `code.css` see the same `<pre>` as before.
+ */
+function createPrePropsPreserver() {
+  const stash: Properties[] = []
+
+  const classList = (value: Properties['className']) =>
+    Array.isArray(value)
+      ? value.map(String)
+      : String(value ?? '')
+          .split(/\s+/)
+          .filter(Boolean)
+
+  return {
+    before: () => (tree: Root) => {
+      visit(tree, 'element', (node: Element) => {
+        if (node.tagName === 'pre') stash.push(node.properties ?? {})
+      })
+    },
+    after: () => (tree: Root) => {
+      unwrapRootChildren(tree)
+      let index = 0
+      visit(tree, 'element', (node: Element) => {
+        if (node.tagName !== 'pre') return
+        const original = stash[index++]
+        if (!original) return
+        const properties: Properties = { ...node.properties }
+        // Shiki writes raw `class`/`tabindex` keys instead of hast's
+        // `className`/`tabIndex`; normalize before merging our own.
+        const shikiClasses = classList(properties.className ?? properties.class)
+        delete properties.class
+        delete properties.style
+        delete properties.tabIndex
+        delete properties.tabindex
+        const merged = [
+          ...new Set([...shikiClasses, ...classList(original.className)])
+        ]
+        if (merged.length) properties.className = merged
+        for (const [key, value] of Object.entries(original)) {
+          if (key !== 'className') properties[key] = value
+        }
+        node.properties = properties
+      })
+    }
   }
 }
 
@@ -112,10 +177,12 @@ function removeBlankHeadings(html: string): string {
  */
 
 async function processRehype(inputHtml: string): Promise<string> {
+  const preservePreProps = createPrePropsPreserver()
   const processResult = await unified()
     .use(rehypeParse)
-    // @ts-expect-error dunno how to fix this
-    .use(rehypePrism, PRISM_CONFIG)
+    .use(preservePreProps.before)
+    .use(rehypeShiki, SHIKI_CONFIG)
+    .use(preservePreProps.after)
     .use(rehypeInlineHighlight)
     .use(rehypeStringify)
     // @ts-expect-error dunno how to fix this

@@ -30,7 +30,6 @@ keywords:
   - Functions
   - Classes
   - Lambdas
-prism_languages: [kotlin]
 intro: |
   [Kotlin](https://kotlinlang.org/) is a statically typed language targeting the JVM, Android, and multiplatform projects. This reference covers the essentials.
 links:

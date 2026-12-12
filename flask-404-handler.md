@@ -9,7 +9,7 @@ parent: /flask
 description: "Handle Flask 404s with `@app.errorhandler(404)` and return a custom body plus the 404 status code."
 last_verified_with: "Flask 3.1.3."
 created_at: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-13
 links:
   - title: Handling application errors
     url: https://flask.palletsprojects.com/en/stable/errorhandling/
@@ -34,7 +34,7 @@ def not_found(error):
 
 #### Output
 
-```text
+```json
 {"error":"Not found"}
 ```
 

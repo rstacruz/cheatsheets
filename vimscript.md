@@ -10,7 +10,6 @@ links:
     url: https://vimhelp.org/usr_41.txt.html
   - title: Vim evaluation and functions
     url: https://vimhelp.org/eval.txt.html
-prism_languages: [vim]
 tier: t4
 last_verified_with: "Vim 9.2."
 created_at: 2015-01-16

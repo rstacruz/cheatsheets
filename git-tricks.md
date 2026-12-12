@@ -8,7 +8,7 @@ tags: [Archived]
 archived: |
   This catch-all of niche Git recipes duplicates the maintained Git cheatsheet and ages poorly between releases; verified against Git 2.56.0 on 2026-11-23. Use the [Git cheatsheet](./git) and [Git's documentation](https://git-scm.com/docs) instead.
 created_at: 2013-01-08
-updated: 2026-11-23
+updated: 2026-12-13
 last_verified_with: "Git 2.56.0."
 ---
 
@@ -22,46 +22,46 @@ HEAD~5      # 5 commits before head
 
 ### Branches
 
-```
+```bash
 # create a new branch
   git checkout -b $branchname
   git push origin $branchname --set-upstream
 ```
 
-```
+```bash
 # get a remote branch
   git fetch origin
   git checkout --track origin/$branchname
 ```
 
-```
+```bash
 # delete local remote-tracking branches (lol)
   git remote prune origin
 ```
 
-```
+```bash
 # list merged branches
   git branch -a --merged
 ```
 
-```
+```bash
 # delete remote branch
   git push origin :$branchname
 ```
 
-```
+```bash
 # go back to previous branch
   git checkout -
 ```
       
 ### Collaboration
 
-```
+```bash
 # Rebase your changes on top of the remote master
   git pull --rebase upstream master
 ```
 
-```
+```bash
 # Squash multiple commits into one for a cleaner git log
 # (on the following screen change the word pick to either 'f' or 's')
   git rebase -i $commit_ref
@@ -72,17 +72,17 @@ Submodules
 
 ### Submodules
 
-```
+```bash
 # Import .gitmodules
   git submodule init
 ```
 
-```
+```bash
 # Clone missing submodules, and checkout commits
   git submodule update --init --recursive
 ```
 
-```
+```bash
 # Update remote URLs in .gitmodules
 # (Use when you changed remotes in submodules)
   git submodule sync
@@ -102,7 +102,7 @@ git diff --stat
 
 ### Just filenames
 
-```
+```bash
 git diff --name-only
 ```
 
@@ -130,23 +130,23 @@ Misc
 
 ### Cherry pick
 
-```
+```bash
   git cherry-pick $commit
 ```
 
 ### Misc
 
-```
+```bash
 # get current commit ID
   git rev-parse HEAD
 ```
 
-```
+```bash
 # show single commit info
   git log -1 $commit
 ```
 
-```
+```bash
 # Go back up to root directory
   cd "$(git rev-parse --show-toplevel)"
 ```
@@ -178,7 +178,7 @@ Use a range such as `HEAD~20..HEAD` to count a release.
 
 ## Bisect
 
-```
+```bash
 git bisect start HEAD HEAD~6
 git bisect run npm test
 git checkout refs/bisect/bad   # this is where it screwed up
@@ -187,7 +187,7 @@ git bisect reset
 
 ### Manual bisection
 
-```
+```bash
 git bisect start
 git bisect good   # current version is good
 
@@ -200,7 +200,7 @@ git bisect reset  # abort
 
 ### Searching
 
-```
+```bash
 git log --grep="fixes things"  # search in commit messages
 git log -S"window.alert"       # search in code
 git log -G"foo.*"              # search in code (regex)
@@ -208,7 +208,7 @@ git log -G"foo.*"              # search in code (regex)
 
 ### GPG signing
 
-```
+```bash
 git config set user.signingkey "$KEY_ID"  # key to sign with
 git commit -m "Implement feature Y" -S     # sign this commit
 git config set commit.gpgsign true         # sign by default

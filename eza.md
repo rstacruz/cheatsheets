@@ -62,6 +62,9 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#displa
 
 ### Long format
 
+![Permissions, size, owner, date and two-letter Git status columns line up before each filename](/assets/illustrations/eza-long-format.svg "One row per file, with staged and unstaged Git letters before the name.")
+<!-- {: .-figure } -->
+
 ```bash
 eza -l --icons --git
 ```
@@ -78,6 +81,22 @@ One row per file with permissions, size, owner, and date. `--git` adds staged an
 
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
+
+### Icons in the grid
+
+![A three-by-three grid where folders, documents, code, images, links and scripts are told apart by their icons](/assets/illustrations/eza-icons-grid.svg "Icons let you scan the grid by file type before reading names.")
+<!-- {: .-figure } -->
+
+```bash
+eza --icons
+```
+<!-- {: data-highlight="--icons"} -->
+
+File-type glyphs in the default grid, so directories, code, and images read at a glance. Needs a Nerd Font; add `--icons=always` when piped.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
+
+## Trees and hidden files
 
 ### Tree view
 

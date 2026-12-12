@@ -1,6 +1,6 @@
 ---
 title: How to persist Zustand state to localStorage
-link_title: Zustand persist to localStorage
+link_title: Persist state to localStorage
 subtitle: Save state across reloads
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
@@ -41,7 +41,7 @@ export const useBearStore =
 
 **Saves to localStorage.** The `name` option is the storage key, and saved state merges back on load. See [Persisting store data](https://zustand.docs.pmnd.rs/reference/integrations/persisting-store-data).
 
-### Persist selected fields only
+### Persist selected fields
 <!-- {: .-snippet} -->
 
 ```ts

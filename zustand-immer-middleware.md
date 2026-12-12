@@ -1,6 +1,6 @@
 ---
 title: How to use Immer middleware in Zustand
-link_title: Zustand Immer middleware
+link_title: Mutate drafts with Immer
 subtitle: Mutate drafts, stay immutable
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
@@ -28,29 +28,39 @@ links:
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 
-const useBearStore = create(
-  immer((set) => ({
-    nested: { count: 0 },
-    inc: () =>
-      set((s) => {
-        s.nested.count += 1
-      }),
-  })),
-)
+interface BearState {
+  nested: { count: number }
+  inc: () => void
+  incAsync: () => Promise<void>
+}
+
+export const useBearStore =
+  create<BearState>()(
+    immer((set) => ({
+      nested: { count: 0 },
+      inc: () =>
+        set((s) => {
+          s.nested.count += 1
+        }),
+    })),
+  )
 ```
 <!-- {: data-highlight="immer("} -->
 
-**Mutates the draft.** Install `immer` with zustand, then mutate inside `set` and Immer produces the next immutable state. See [immer](https://zustand.docs.pmnd.rs/reference/middlewares/immer).
+**Mutates the draft.** Install `immer` with zustand first. See [immer](https://zustand.docs.pmnd.rs/reference/middlewares/immer).
 
-### Mix drafts and plain updates
+### Update a draft after await
 <!-- {: .-snippet} -->
 
 ```ts
-set({ bears: 0 })
-
-set((s) => {
-  s.nested.count += 1
-})
+incAsync: async () => {
+  const res = await fetch('/api/count')
+  const data = await res.json()
+  set((s) => {
+    s.nested.count = data.count
+  })
+},
 ```
+<!-- {: data-highlight="s.nested.count = data.count"} -->
 
-**Handles both forms.** Plain objects merge as usual; updater functions receive a draft. See [Immer middleware](https://zustand.docs.pmnd.rs/reference/integrations/immer-middleware).
+**Writes after `await`.** The draft is created when `set` runs, so fetched values can mutate it directly. See [Immer middleware](https://zustand.docs.pmnd.rs/reference/integrations/immer-middleware).

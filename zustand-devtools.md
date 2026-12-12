@@ -1,6 +1,6 @@
 ---
 title: How to use Redux DevTools with Zustand
-link_title: Zustand Redux DevTools
+link_title: Inspect state in DevTools
 subtitle: Inspect store changes visually
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
@@ -21,24 +21,30 @@ links:
 ## Redux DevTools
 <!-- {: .-snippets} -->
 
-### Enable DevTools
+### Debug with Redux DevTools
 <!-- {: .-snippet} -->
 
 ```ts
 import { create } from 'zustand'
 import { devtools } from 'zustand/middleware'
 
-export const useBearStore = create(
-  devtools((set) => ({
-    bears: 0,
-    increase: () =>
-      set((s) => ({ bears: s.bears + 1 })),
-  })),
-)
+interface BearState {
+  bears: number
+  increase: () => void
+}
+
+export const useBearStore =
+  create<BearState>()(
+    devtools((set) => ({
+      bears: 0,
+      increase: () =>
+        set((s) => ({ bears: s.bears + 1 })),
+    })),
+  )
 ```
 <!-- {: data-highlight="devtools("} -->
 
-**Shows every change.** Install `@redux-devtools/extension` first, then open the browser extension to inspect state. See [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools).
+**Shows changes in development.** Install `@redux-devtools/extension` first, then open the browser extension to inspect state. Pass `{ enabled: true }` to force it on in production builds. See [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools).
 
 ### Name actions in DevTools
 <!-- {: .-snippet} -->

@@ -1,6 +1,6 @@
 ---
 title: How to fetch data with a Zustand async action
-link_title: Zustand async actions
+link_title: Fetch data with Zustand
 subtitle: Fetch into the store
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
@@ -21,7 +21,47 @@ links:
 ## Async actions
 <!-- {: .-snippets} -->
 
-### Load data into the store
+### Fetch data into the store
+<!-- {: .-snippet} -->
+
+```js
+export const useBearStore = create((set) => ({
+  bears: [],
+  loading: false,
+  fetchBears: async () => {
+    set({ loading: true })
+    const res = await fetch('/api/bears')
+    const bears = await res.json()
+    set({ bears, loading: false })
+  },
+}))
+```
+<!-- {: data-highlight="fetchBears: async"} -->
+
+**Loads on demand.** Trigger it from an event handler for user actions, or an effect on mount. See [create](https://zustand.docs.pmnd.rs/reference/apis/create).
+
+### Handle fetch errors
+<!-- {: .-snippet} -->
+
+```ts
+fetchBears: async () => {
+  set({ loading: true, error: null })
+  try {
+    const res = await fetch('/api/bears')
+    if (!res.ok) throw new Error('fail')
+    set({ bears: await res.json() })
+  } catch (error) {
+    set({ error })
+  } finally {
+    set({ loading: false })
+  }
+},
+```
+<!-- {: data-highlight="set({ error })"} -->
+
+**Records failures.** Put the error in state and clear `loading` in `finally` so the UI never stalls. See [create](https://zustand.docs.pmnd.rs/reference/apis/create).
+
+### Type the fetch action
 <!-- {: .-snippet} -->
 
 ```ts
@@ -47,27 +87,6 @@ export const useBearStore =
     },
   }))
 ```
-<!-- {: data-highlight="fetchBears: async"} -->
+<!-- {: data-highlight="create<BearState>()("} -->
 
-**Loads on demand.** Call `fetchBears()` from a component or effect; the store holds the result. See [create](https://zustand.docs.pmnd.rs/reference/apis/create).
-
-### Store errors and stop loading
-<!-- {: .-snippet} -->
-
-```ts
-fetchBears: async () => {
-  set({ loading: true, error: null })
-  try {
-    const res = await fetch('/api/bears')
-    if (!res.ok) throw new Error('fail')
-    set({ bears: await res.json() })
-  } catch (error) {
-    set({ error })
-  } finally {
-    set({ loading: false })
-  }
-},
-```
-<!-- {: data-highlight="set({ error })"} -->
-
-**Records failures.** Put the error in state and clear `loading` in `finally` so the UI never stalls. See [create](https://zustand.docs.pmnd.rs/reference/apis/create).
+**Types every field.** The curried form checks each `set` call against the interface. See [Beginner TypeScript](https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript).

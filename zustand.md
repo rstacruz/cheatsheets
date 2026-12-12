@@ -44,7 +44,7 @@ See: [Introduction](https://zustand.docs.pmnd.rs/learn/getting-started/introduct
 
 ### Create a store
 
-```ts
+```js
 import { create } from 'zustand'
 
 export const useBearStore = create((set) => ({
@@ -72,7 +72,7 @@ function BearCounter() {
 
 The component re-renders only when the selected `bears` value changes.
 
-See: [create](https://zustand.docs.pmnd.rs/reference/apis/create)
+See: [Introduction](https://zustand.docs.pmnd.rs/learn/getting-started/introduction)
 
 ### Update state from anywhere
 
@@ -80,6 +80,7 @@ See: [create](https://zustand.docs.pmnd.rs/reference/apis/create)
 useBearStore.getState().increasePopulation()
 useBearStore.setState({ bears: 5 })
 
+// one-off snapshot, not reactive
 const bears = useBearStore.getState().bears
 ```
 <!-- {: data-highlight="useBearStore.setState("} -->
@@ -122,36 +123,26 @@ function TotalFood() {
 
 Compute derived values in the selector instead of storing duplicates that can drift.
 
-See: [Beginner TypeScript](https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript)
-
-### Subscribe outside React
-
-```ts
-const unsubscribe = useBearStore.subscribe(
-  (state) => console.log(state.bears),
-)
-
-unsubscribe()
-```
-<!-- {: data-highlight=".subscribe("} -->
-
-The listener receives the whole state on every change; use `subscribeWithSelector` to listen to one field.
-
-See: [subscribeWithSelector](https://zustand.docs.pmnd.rs/reference/middlewares/subscribe-with-selector)
+See: [Derived state](https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript)
 
 ## Actions and updates
+<!-- {: .-three-column} -->
 
 ### Define actions with set and get
 
-```ts
-export const useBearStore = create((set, get) => ({
-  bears: 0,
-  increase: () =>
-    set((state) => ({ bears: state.bears + 1 })),
-  isCrowded: () => get().bears > 10,
-}))
+```js
+export const useBearStore = create(
+  (set, get) => ({
+    bears: 0,
+    increase: () =>
+      set((state) => ({
+        bears: state.bears + 1,
+      })),
+    isCrowded: () => get().bears > 10,
+  }),
+)
 ```
-<!-- {: data-highlight="set((state)"} -->
+<!-- {: data-highlight="set((state); get()."} -->
 
 `get()` reads current state inside actions; `set` merges your partial update into it.
 
@@ -171,7 +162,9 @@ set((state) => ({
 #### Arrays
 
 ```ts
-set((state) => ({ items: [...state.items, 'honey'] }))
+set((state) => ({
+  items: [...state.items, 'honey'],
+}))
 ```
 <!-- {: data-highlight="...state.items,"} -->
 
@@ -179,58 +172,89 @@ set((state) => ({ items: [...state.items, 'honey'] }))
 
 See: [Updating state](https://zustand.docs.pmnd.rs/learn/guides/updating-state)
 
-### Reset the store
+### Add a reset action
 
-```ts
-const initialState = { bears: 0, fishes: 0 }
+```js
+const initialState = {
+  bears: 0,
+  fishes: 0,
+}
 
-export const useBearStore = create((set) => ({
-  ...initialState,
-  reset: () => set(initialState),
-}))
+export const useBearStore = create(
+  (set) => ({
+    ...initialState,
+    reset: () => set(initialState),
+  }),
+)
 ```
 <!-- {: data-highlight="set(initialState)"} -->
 
-Keep initial data in a constant so reset restores it without recreating the actions.
+Keep initial data in a constant so reset restores it without recreating the actions. For tests, reset with `getInitialState()` instead (see Testing).
 
 See: [How to reset state](https://zustand.docs.pmnd.rs/learn/guides/how-to-reset-state)
+
+### Subscribe outside React
+
+```ts
+const unsubscribe =
+  useBearStore.subscribe(
+    (state) => console.log(state.bears),
+  )
+
+unsubscribe()
+```
+<!-- {: data-highlight=".subscribe("} -->
+
+The listener receives the whole state on every change; use `subscribeWithSelector` to listen to one field.
+
+See: [subscribeWithSelector](https://zustand.docs.pmnd.rs/reference/middlewares/subscribe-with-selector)
 
 ## Async actions
 
 ### Fetch data into the store
 
 ```ts
-export const useBearStore = create<BearState>()(
-  (set) => ({
-    bears: [],
+interface BearListState {
+  list: { name: string }[]
+  loading: boolean
+  error: unknown
+  fetchBears: () => Promise<void>
+}
+
+export const useBearListStore =
+  create<BearListState>()((set) => ({
+    list: [],
     loading: false,
+    error: null,
     fetchBears: async () => {
       set({ loading: true })
       const res = await fetch('/api/bears')
-      const bears = await res.json()
-      set({ bears, loading: false })
+      const list = await res.json()
+      set({ list, loading: false })
     },
-  }),
-)
+  }))
 ```
 <!-- {: data-highlight="fetchBears: async"} -->
 
-Async actions are ordinary actions that `await`, then `set` the result when it arrives.
+Trigger this action from an event handler or an effect; the store holds `loading`, the result, and any error.
 
-See: [Beginner TypeScript](https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript)
+See: [create](https://zustand.docs.pmnd.rs/reference/apis/create), [fetch data into a store](./zustand-async-store)
 
 ### Handle fetch errors
 
 ```ts
-try {
-  const res = await fetch('/api/bears')
-  if (!res.ok) throw new Error('Request failed')
-  set({ bears: await res.json() })
-} catch (error) {
-  set({ error })
-} finally {
-  set({ loading: false })
-}
+fetchBears: async () => {
+  set({ loading: true, error: null })
+  try {
+    const res = await fetch('/api/bears')
+    if (!res.ok) throw new Error('Request failed')
+    set({ list: await res.json() })
+  } catch (error) {
+    set({ error })
+  } finally {
+    set({ loading: false })
+  }
+},
 ```
 <!-- {: data-highlight="set({ error })"} -->
 
@@ -260,28 +284,36 @@ The curried `create<T>()(...)` form lets TypeScript infer `set` and the selector
 
 See: [Beginner TypeScript](https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript)
 
-### Infer types with combine
+### Extract the store type
 
 ```ts
-import { combine } from 'zustand/middleware'
+import type { ExtractState } from 'zustand'
+import { useBearStore } from './store'
 
-export const useBearStore = create(
-  combine({ bears: 0 }, (set) => ({
-    increase: () =>
-      set((s) => ({ bears: s.bears + 1 })),
-  })),
-)
+type BearState = ExtractState<
+  typeof useBearStore
+>
 ```
-<!-- {: data-highlight="combine({"} -->
+<!-- {: data-highlight="ExtractState<"} -->
 
-`combine` infers both types; add `ExtractState<typeof useBearStore>` when a component needs the store type as a prop.
+Use the extracted type for props, tests, or helpers that read the store without importing its creator.
 
-See: [combine](https://zustand.docs.pmnd.rs/reference/middlewares/combine)
+See: [Beginner TypeScript](https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript)
 
 ## Middleware
 
 ### Middleware at a glance
 <!-- {: .-full-width} -->
+
+```ts
+export const useBearStore = create<BearState>()(
+  persist((set) => ({ bears: 0 }), {
+    name: 'bear-store',
+  }),
+)
+```
+
+#### Options
 
 | Middleware | Use it for |
 | --- | --- |
@@ -293,7 +325,7 @@ See: [combine](https://zustand.docs.pmnd.rs/reference/middlewares/combine)
 
 <!-- {: .-headers} -->
 
-Wrap the state creator once; middleware compose by nesting calls.
+Wrap the function passed to `create` once; middleware compose by nesting calls.
 
 See: [create](https://zustand.docs.pmnd.rs/reference/apis/create)
 
@@ -317,7 +349,7 @@ export const useBearStore = create<BearState>()(
 
 `name` is the storage key; persistence defaults to `localStorage` and rehydrates on load.
 
-See: [Persisting store data](https://zustand.docs.pmnd.rs/reference/integrations/persisting-store-data)
+See: [Persisting store data](https://zustand.docs.pmnd.rs/reference/integrations/persisting-store-data), [persist state to localStorage](./zustand-persist-localstorage)
 
 ### Persist selected fields
 
@@ -340,17 +372,15 @@ See: [persist](https://zustand.docs.pmnd.rs/reference/middlewares/persist)
 ```ts
 import { devtools } from 'zustand/middleware'
 
-export const useBearStore = create<BearState>()(
-  devtools((set) => ({
-    bears: 0,
-    increase: () =>
-      set((s) => ({ bears: s.bears + 1 })),
-  })),
-)
+devtools((set) => ({
+  bears: 0,
+  increase: () =>
+    set((s) => ({ bears: s.bears + 1 })),
+}))
 ```
 <!-- {: data-highlight="devtools("} -->
 
-Install `@redux-devtools/extension` first; name actions with `set(partial, false, 'bear/increase')` in development.
+Install `@redux-devtools/extension` first; devtools is on in development only. Name actions with `set(partial, false, 'bear/increase')`.
 
 See: [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools)
 
@@ -359,19 +389,22 @@ See: [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools)
 ```ts
 import { immer } from 'zustand/middleware/immer'
 
-export const useBearStore = create<BearState>()(
-  immer((set) => ({
-    nested: { count: 0 },
-    inc: () =>
-      set((state) => {
-        state.nested.count += 1
-      }),
-  })),
-)
+interface BearState {
+  nested: { count: number }
+  inc: () => void
+}
+
+immer((set) => ({
+  nested: { count: 0 },
+  inc: () =>
+    set((state) => {
+      state.nested.count += 1
+    }),
+}))
 ```
 <!-- {: data-highlight="immer("} -->
 
-Mutate the draft inside `set`; Immer produces the next immutable state and zustand merges it.
+Install `immer` first; mutate the draft inside `set` and Immer produces the next immutable state.
 
 See: [immer](https://zustand.docs.pmnd.rs/reference/middlewares/immer)
 
@@ -380,13 +413,11 @@ See: [immer](https://zustand.docs.pmnd.rs/reference/middlewares/immer)
 ```ts
 import { subscribeWithSelector } from 'zustand/middleware'
 
-export const useBearStore = create<BearState>()(
-  subscribeWithSelector((set) => ({
-    bears: 0,
-    increase: () =>
-      set((s) => ({ bears: s.bears + 1 })),
-  })),
-)
+subscribeWithSelector((set) => ({
+  bears: 0,
+  increase: () =>
+    set((s) => ({ bears: s.bears + 1 })),
+}))
 
 useBearStore.subscribe(
   (state) => state.bears,
@@ -398,6 +429,24 @@ useBearStore.subscribe(
 The listener runs only when the selected field changes, unlike the whole-state `subscribe`.
 
 See: [subscribeWithSelector](https://zustand.docs.pmnd.rs/reference/middlewares/subscribe-with-selector)
+
+### Infer types with combine
+
+```ts
+import { combine } from 'zustand/middleware'
+
+export const useBearStore = create(
+  combine({ bears: 0 }, (set) => ({
+    increase: () =>
+      set((s) => ({ bears: s.bears + 1 })),
+  })),
+)
+```
+<!-- {: data-highlight="combine({"} -->
+
+`combine` separates initial state from actions and infers both types, so no interface is needed.
+
+See: [combine](https://zustand.docs.pmnd.rs/reference/middlewares/combine)
 
 ## Testing
 
@@ -413,9 +462,9 @@ beforeEach(() => {
 ```
 <!-- {: data-highlight="getInitialState()"} -->
 
-Pass `true` to replace the whole state, actions included, with the initial snapshot.
+Pass `true` to replace the whole state, actions included, with the initial snapshot. For an in-app reset action, see Add a reset action.
 
-See: [Testing](https://zustand.docs.pmnd.rs/learn/guides/testing)
+See: [Testing](https://zustand.docs.pmnd.rs/learn/guides/testing), [reset Zustand stores in tests](./zustand-testing-reset)
 
 ### Test actions without React
 

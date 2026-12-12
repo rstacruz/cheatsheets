@@ -1,7 +1,7 @@
 ---
 title: How to avoid Zustand re-renders with useShallow
-link_title: Zustand useShallow re-renders
-subtitle: Select objects without looping
+link_title: Stop re-renders with useShallow
+subtitle: Prevent unnecessary re-renders
 logo: { set: icon-park-outline, name: database-code }
 category: JavaScript frameworks
 layout: snippet
@@ -21,7 +21,7 @@ links:
 ## Avoiding re-renders
 <!-- {: .-snippets} -->
 
-### Wrap an object selector
+### Select multiple fields
 <!-- {: .-snippet} -->
 
 ```tsx
@@ -44,10 +44,12 @@ const { bears, fishes } = useBearStore(
 <!-- {: .-snippet} -->
 
 ```tsx
-const keys = useBearStore(
-  useShallow((state) => Object.keys(state)),
+const names = useBearStore(
+  useShallow((state) =>
+    Object.keys(state.meals),
+  ),
 )
 ```
-<!-- {: data-highlight="Object.keys(state)"} -->
+<!-- {: data-highlight="Object.keys(state.meals)"} -->
 
-**Skips equal arrays.** Derived keys stay stable until a key is added or removed. See [Prevent re-renders with useShallow](https://zustand.docs.pmnd.rs/learn/guides/prevent-rerenders-with-use-shallow).
+**Skips equal arrays.** The meal list re-renders only when a bear is added or removed, not when a meal changes. See [Prevent re-renders with useShallow](https://zustand.docs.pmnd.rs/learn/guides/prevent-rerenders-with-use-shallow).

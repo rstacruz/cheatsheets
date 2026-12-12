@@ -42,12 +42,18 @@ beforeEach(() => {
 <!-- {: .-snippet} -->
 
 ```tsx
+import {
+  render,
+  screen,
+} from '@testing-library/react'
+import { BearCounter } from './BearCounter'
+
 useBearStore.setState({ bears: 2 })
 
 render(<BearCounter />)
 
 expect(
-  screen.getByText('2 bears around'),
+  screen.getByText('2 bears around here...'),
 ).toBeInTheDocument()
 ```
 <!-- {: data-highlight="useBearStore.setState("} -->

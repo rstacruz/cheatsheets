@@ -225,8 +225,10 @@ eza -l -m -U
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
 
 ## Git status
+<!-- {: .-three-column} -->
 
 ### Per-file status
+
 
 ```bash
 eza -l --git
@@ -240,15 +242,13 @@ eza -l --git
 | `M`  | Modified |
 | `N`  | New file |
 | `D`  | Deleted |
-| `R`  | Renamed |
-| --- | --- |
-| `T`  | Type changed |
 | `I`  | Ignored |
 | `U`  | Conflicted |
 | `-`  | Unchanged |
 <!-- {: .-headers} -->
 
-First character is staged, second unstaged; `-` means unchanged in that column. Directories take the status of their contents.
+First character is staged, second unstaged; `-` means unchanged in that column. Directories take the status of their contents. Renames report as `N`.
+
 
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
@@ -371,6 +371,7 @@ eza -a
 eza -aa
 eza -A
 ```
+<!-- {: data-highlight="-aa; -A"} -->
 
 `-a` shows hidden files; twice also shows `.` and `..`. `-A` matches plain `-a` and exists for `ls -A` compatibility.
 

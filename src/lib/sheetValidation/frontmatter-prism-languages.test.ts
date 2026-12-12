@@ -1,11 +1,5 @@
 import { collectSheetFindings } from './sheets'
 
-/**
- * `prism_languages:` was a Jekyll-era frontmatter field naming the Prism
- * components to CDN-load per page. It has had no reader since the Astro
- * rewrite, and Shiki needs no per-sheet language list (the fence tag is
- * the only source of truth), so the field is rejected if it reappears.
- */
 function findPrismLanguages(source: string) {
   const lines = source.split('\n')
   if (lines[0] !== '---') return []

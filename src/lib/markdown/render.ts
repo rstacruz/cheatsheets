@@ -13,20 +13,17 @@ import { plugin as rehypeSectionize } from '@rstacruz/rehype-sectionize'
 
 const SHIKI_CONFIG = {
   theme: devhintsTheme,
-  // Fence tag → bundled grammar, for tags Shiki does not bundle under
-  // that name. (Prism's alias map ran the other way: canonical → tags.)
   langAlias: {
     dosini: 'ini',
     jinja2: 'jinja',
     'splunk-spl': 'splunk'
   },
-  // `textile`, `gitignore`, `nohighlight`, … have no grammar and render
-  // plain instead of failing the build.
+  // Tags with no Shiki grammar fall back to plain text
   fallbackLanguage: 'text',
   addLanguageClass: true
 }
 
-/** Splices the children of any nested `root` nodes into their parent. */
+/** Splices nested `root` children into parent */
 function unwrapRootChildren(node: Element | Root): void {
   node.children = node.children.flatMap((child) => {
     if (child.type === 'root') {
@@ -39,13 +36,8 @@ function unwrapRootChildren(node: Element | Root): void {
 }
 
 /**
- * Shiki replaces every `<pre>` wholesale, dropping the attributes
- * `ial.ts` hoisted onto it (`-setup`, `data-highlight`, …) and adding
- * its own inline `style`/`tabIndex`, and wraps the replacement in a
- * `root` node (which downstream plugins like sectionize reject as a
- * section child). Stash the original properties before Shiki runs,
- * unwrap its replacements, and put the properties back afterwards, so
- * downstream plugins and `code.css` see the same `<pre>` as before.
+ * Shiki replaces `<pre>` wholesale, dropping hoisted attributes, and
+ * wraps the replacement in a `root` node
  */
 function createPrePropsPreserver() {
   const stash: Properties[] = []
@@ -71,8 +63,7 @@ function createPrePropsPreserver() {
         const original = stash[index++]
         if (!original) return
         const properties: Properties = { ...node.properties }
-        // Shiki writes raw `class`/`tabindex` keys instead of hast's
-        // `className`/`tabIndex`; normalize before merging our own.
+        // Shiki emits raw `class`/`tabindex`, not hast names
         const shikiClasses = classList(properties.className ?? properties.class)
         delete properties.class
         delete properties.style

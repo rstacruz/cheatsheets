@@ -20,11 +20,6 @@
     font-size: 11px;
   }
 
-  /*
-   * Undo shiki theme styles (the inline `style` Shiki puts on `<pre>` is
-   * stripped in `render.ts`; only the token spans keep inline colours)
-   */
-
   .MarkdownBody {
     & pre {
       box-shadow: none;
@@ -74,10 +69,4 @@
   .MarkdownBody p.-crosslink {
     background: var(--muted);
   }
-
-  /*
-   * Syntax colours come from `theme.ts`: Shiki writes them as inline
-   * `color: var(--token)` styles on token spans, so there are no
-   * `.token.*` rules any more.
-   */
 }

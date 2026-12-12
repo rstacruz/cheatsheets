@@ -1,17 +1,8 @@
 import type { ThemeRegistration } from 'shiki'
 
 /**
- * The site palette as a Shiki theme, mirroring the old Prism `.token`
- * rules in `code.css`: keyword → `--link`, tag → `--link-strong`,
- * string/number/regex → `--highlight-text`, function/attr-name →
- * `--link-bright`, punctuation/operator → `--syntax-punctuation`,
- * comment → `--syntax-comment`. Unmapped scopes fall back to the editor
- * foreground, `--heading` (the `pre > code` colour).
- *
- * Registered directly rather than via `createCssVariablesTheme`, which
- * was probed to ignore custom `tokenColors` and emit `--shiki-token-*`
- * variables instead — direct registration puts the design tokens in the
- * inline styles, so `light-dark()` keeps driving them.
+ * Not `createCssVariablesTheme`: it ignores custom `tokenColors` and
+ * emits `--shiki-token-*` variables instead of design tokens
  */
 export const devhintsTheme: ThemeRegistration = {
   name: 'devhints',

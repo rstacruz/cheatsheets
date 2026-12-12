@@ -1,0 +1,92 @@
+<svg class="ill-numpy-accumulate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img">
+  <style>
+    .ill-numpy-accumulate .ill-cell {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .ill-numpy-accumulate .ill-cell-final {
+      fill: var(--primary);
+      fill-opacity: 0.16;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .ill-numpy-accumulate .ill-num {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .ill-numpy-accumulate .ill-fn {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      paint-order: stroke;
+      stroke: var(--card);
+      stroke-width: 6px;
+      stroke-linejoin: round;
+    }
+    .ill-numpy-accumulate .ill-endpoint {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .ill-numpy-accumulate .ill-guide {
+      stroke: var(--border);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .ill-numpy-accumulate .ill-step {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+  </style>
+  <defs>
+    <marker id="ill-numpy-accumulate-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="var(--primary)" />
+    </marker>
+  </defs>
+
+  <!-- Alignment guides: same centres as the input cells above -->
+  <line class="ill-guide" x1="80" y1="48" x2="80" y2="154" />
+  <line class="ill-guide" x1="164" y1="48" x2="164" y2="132" />
+  <line class="ill-guide" x1="248" y1="48" x2="248" y2="110" />
+  <line class="ill-guide" x1="332" y1="48" x2="332" y2="88" />
+
+  <!-- Input row: 1, 2, 3, 4 -->
+  <g text-anchor="middle" dominant-baseline="middle">
+    <rect class="ill-cell" x="48" y="16" width="64" height="32" rx="4" />
+    <rect class="ill-cell" x="132" y="16" width="64" height="32" rx="4" />
+    <rect class="ill-cell" x="216" y="16" width="64" height="32" rx="4" />
+    <rect class="ill-cell" x="300" y="16" width="64" height="32" rx="4" />
+  </g>
+  <g class="ill-num" text-anchor="middle" dominant-baseline="middle">
+    <text x="80" y="33">1</text>
+    <text x="164" y="33">2</text>
+    <text x="248" y="33">3</text>
+    <text x="332" y="33">4</text>
+  </g>
+
+  <!-- Rising staircase of partial products, x-aligned under each input -->
+  <g text-anchor="middle" dominant-baseline="middle">
+    <rect class="ill-cell" x="48" y="154" width="64" height="32" rx="4" />
+    <rect class="ill-cell" x="132" y="132" width="64" height="32" rx="4" />
+    <rect class="ill-cell" x="216" y="110" width="64" height="32" rx="4" />
+    <rect class="ill-cell-final" x="300" y="88" width="64" height="32" rx="4" />
+  </g>
+  <g class="ill-num" text-anchor="middle" dominant-baseline="middle">
+    <text x="80" y="171">1</text>
+    <text x="164" y="149">2</text>
+    <text x="248" y="127">6</text>
+    <text x="332" y="105">24</text>
+  </g>
+
+  <!-- Step arrows in the 20px gaps: heads land on each target's left border -->
+  <path class="ill-step" d="M112,170 L122,170 L122,148 L132,148" marker-end="url(#ill-numpy-accumulate-arrow)" />
+  <path class="ill-step" d="M196,148 L206,148 L206,126 L216,126" marker-end="url(#ill-numpy-accumulate-arrow)" />
+  <path class="ill-step" d="M280,126 L290,126 L290,104 L300,104" marker-end="url(#ill-numpy-accumulate-arrow)" />
+
+  <!-- Labels -->
+  <text class="ill-fn" x="206" y="70" text-anchor="middle">np.multiply.accumulate</text>
+  <text class="ill-endpoint" x="332" y="140" text-anchor="middle">24 = full product</text>
+</svg>

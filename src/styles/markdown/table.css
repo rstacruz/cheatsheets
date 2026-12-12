@@ -72,7 +72,7 @@
     }
 
     & td:first-child > code {
-      font-size: 1rem;
+      font-size: var(--text-sm);
       letter-spacing: normal;
       padding: 5px 6px;
       padding-left: 8px; /* compensation */
@@ -85,7 +85,7 @@
 
   .MarkdownBody table.-shortcuts-right {
     & td:last-child > code {
-      font-size: 1rem;
+      font-size: var(--text-sm);
       letter-spacing: normal;
       padding: 5px 6px;
       padding-left: 8px; /* compensation */

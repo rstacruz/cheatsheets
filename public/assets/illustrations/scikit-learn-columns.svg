@@ -1,0 +1,52 @@
+<svg class="scikit-columns" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="ColumnTransformer routes the age column to StandardScaler and the city column to OneHotEncoder, then concatenates num_age, cat_city_LA and cat_city_NY">
+  <style>
+    .scikit-columns .panel { fill: var(--card); stroke: var(--border); }
+    .scikit-columns .chip { fill: var(--primary); fill-opacity: 0.18; stroke: var(--primary); }
+    .scikit-columns .mono { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
+    .scikit-columns .mono-sm { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .scikit-columns .mono-muted { font-family: var(--font-mono); font-size: 9px; fill: var(--muted-foreground); }
+    .scikit-columns .connector-label { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .scikit-columns .caption { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-columns .arrow { stroke: var(--primary); stroke-width: 1.6; fill: none; }
+    .scikit-columns .head { fill: var(--primary); }
+  </style>
+
+  <!-- Caption -->
+  <text class="caption" x="410" y="16" text-anchor="end">each column group -&gt; its own preprocessor</text>
+
+  <!-- TOP: input frame with column chips -->
+  <rect class="panel" x="110" y="22" width="200" height="46" rx="6" />
+  <text class="mono-muted" x="210" y="36" text-anchor="middle">frame</text>
+  <rect class="chip" x="130" y="42" width="60" height="18" rx="4" />
+  <text class="mono-sm" x="160" y="54" text-anchor="middle">age</text>
+  <rect class="chip" x="230" y="42" width="60" height="18" rx="4" />
+  <text class="mono-sm" x="260" y="54" text-anchor="middle">city</text>
+
+  <!-- Fan-out connectors: age (left), city (right) -->
+  <path class="arrow" d="M160 68 V80 H115 V89" />
+  <path class="head" d="M115 96 l-5 -8 h10 z" />
+  <text class="connector-label" x="166" y="76">age</text>
+
+  <path class="arrow" d="M260 68 V80 H305 V89" />
+  <path class="head" d="M305 96 l-5 -8 h10 z" />
+  <text class="connector-label" x="266" y="76">city</text>
+
+  <!-- Branch rects -->
+  <rect class="panel" x="40" y="96" width="150" height="32" rx="6" />
+  <text class="mono" x="115" y="115" text-anchor="middle">StandardScaler</text>
+
+  <rect class="panel" x="230" y="96" width="150" height="32" rx="6" />
+  <text class="mono" x="305" y="115" text-anchor="middle">OneHotEncoder</text>
+
+  <!-- Join connectors into output -->
+  <path class="arrow" d="M115 128 V138 H165 V143" />
+  <path class="head" d="M165 150 l-5 -8 h10 z" />
+
+  <path class="arrow" d="M305 128 V138 H255 V143" />
+  <path class="head" d="M255 150 l-5 -8 h10 z" />
+
+  <!-- BOTTOM: concatenated output -->
+  <rect class="panel" x="60" y="150" width="300" height="38" rx="6" />
+  <text class="mono-sm" x="210" y="166" text-anchor="middle">num__age  cat__city_LA</text>
+  <text class="mono-sm" x="210" y="180" text-anchor="middle">cat__city_NY</text>
+</svg>

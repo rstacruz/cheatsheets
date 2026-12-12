@@ -1,0 +1,33 @@
+<svg class="scikit-imp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="Random forest feature importances rank petal length and petal width highest at 0.436 each, ahead of sepal length at 0.106 and sepal width at 0.022">
+  <style>
+    .scikit-imp .title { font-family: var(--font-mono); font-size: 13px; fill: var(--muted-foreground); }
+    .scikit-imp .name { font-family: var(--font-body); font-size: 12px; fill: var(--foreground); }
+    .scikit-imp .value { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .scikit-imp .value-muted { font-family: var(--font-mono); font-size: 11px; fill: var(--muted-foreground); }
+    .scikit-imp .bar-top { fill: var(--primary); }
+    .scikit-imp .bar-muted { fill: var(--muted-foreground); opacity: 0.45; }
+    .scikit-imp .track { fill: none; stroke: var(--border); }
+  </style>
+
+  <text class="title" x="10" y="26">feature_importances_</text>
+
+  <!-- petal length 0.436 -> 240px -->
+  <text class="name" x="108" y="71" text-anchor="end">petal length</text>
+  <rect class="bar-top" x="116" y="56" width="240" height="18" rx="3" />
+  <text class="value" x="364" y="70">0.436</text>
+
+  <!-- petal width 0.436 -> 240px -->
+  <text class="name" x="108" y="107" text-anchor="end">petal width</text>
+  <rect class="bar-top" x="116" y="92" width="240" height="18" rx="3" />
+  <text class="value" x="364" y="106">0.436</text>
+
+  <!-- sepal length 0.106 -> 58px -->
+  <text class="name" x="108" y="143" text-anchor="end">sepal length</text>
+  <rect class="bar-muted" x="116" y="128" width="58" height="18" rx="3" />
+  <text class="value-muted" x="182" y="142">0.106</text>
+
+  <!-- sepal width 0.022 -> 12px -->
+  <text class="name" x="108" y="179" text-anchor="end">sepal width</text>
+  <rect class="bar-muted" x="116" y="164" width="12" height="18" rx="3" />
+  <text class="value-muted" x="136" y="178">0.022</text>
+</svg>

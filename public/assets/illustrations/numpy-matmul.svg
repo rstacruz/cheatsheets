@@ -1,0 +1,132 @@
+<svg class="ill-numpy-matmul" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-numpy-matmul .ill-letter {
+      fill: var(--foreground);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .ill-numpy-matmul .ill-shape {
+      fill: var(--foreground);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .ill-numpy-matmul .ill-shape-inner {
+      fill: var(--primary);
+    }
+    .ill-numpy-matmul .ill-eq {
+      fill: var(--primary);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .ill-numpy-matmul     .ill-axis {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-numpy-matmul .ill-note {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .ill-numpy-matmul .ill-cell {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .ill-numpy-matmul .ill-num {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .ill-numpy-matmul .ill-op {
+      fill: var(--foreground);
+      font-family: var(--font-body);
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .ill-numpy-matmul .ill-link {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+  </style>
+
+  <!-- Names and shapes: inner dimensions tinted, outer dimensions plain -->
+  <g text-anchor="middle">
+    <text class="ill-letter" x="101" y="24">A</text>
+    <text class="ill-letter" x="246" y="24">B</text>
+    <text class="ill-letter" x="348" y="24">C</text>
+    <text class="ill-shape" x="101" y="47">2 × <tspan class="ill-shape-inner">3</tspan></text>
+    <text class="ill-shape" x="246" y="47"><tspan class="ill-shape-inner">3</tspan> × 2</text>
+    <text class="ill-shape" x="348" y="47">2 × 2</text>
+    <text class="ill-axis" x="101" y="63">rows × cols</text>
+    <text class="ill-axis" x="246" y="63">rows × cols</text>
+    <text class="ill-axis" x="348" y="63">rows × cols</text>
+  </g>
+
+  <!-- The matching inner dimensions, between A's cols and B's rows -->
+  <text class="ill-eq" x="174" y="47" text-anchor="middle">3 = 3</text>
+  <line class="ill-link" x1="155" y1="55" x2="193" y2="55" />
+
+  <!-- A (2,3): centreline y=118 -->
+  <g class="ill-cell">
+    <rect x="56" y="92" width="30" height="26" />
+    <rect x="86" y="92" width="30" height="26" />
+    <rect x="116" y="92" width="30" height="26" />
+    <rect x="56" y="118" width="30" height="26" />
+    <rect x="86" y="118" width="30" height="26" />
+    <rect x="116" y="118" width="30" height="26" />
+  </g>
+  <g class="ill-num" text-anchor="middle" dominant-baseline="middle">
+    <text x="71" y="106">1</text>
+    <text x="101" y="106">2</text>
+    <text x="131" y="106">3</text>
+    <text x="71" y="132">4</text>
+    <text x="101" y="132">5</text>
+    <text x="131" y="132">6</text>
+  </g>
+
+  <!-- @ on the shared centreline, between A and B -->
+  <text class="ill-op" x="174" y="118" text-anchor="middle" dominant-baseline="middle">@</text>
+
+  <!-- B (3,2): centreline y=118 -->
+  <g class="ill-cell">
+    <rect x="216" y="79" width="30" height="26" />
+    <rect x="246" y="79" width="30" height="26" />
+    <rect x="216" y="105" width="30" height="26" />
+    <rect x="246" y="105" width="30" height="26" />
+    <rect x="216" y="131" width="30" height="26" />
+    <rect x="246" y="131" width="30" height="26" />
+  </g>
+  <g class="ill-num" text-anchor="middle" dominant-baseline="middle">
+    <text x="231" y="93">7</text>
+    <text x="261" y="93">8</text>
+    <text x="231" y="119">9</text>
+    <text x="261" y="119">10</text>
+    <text x="231" y="145">11</text>
+    <text x="261" y="145">12</text>
+  </g>
+
+  <!-- = on the shared centreline, between B and C -->
+  <text class="ill-op" x="294" y="118" text-anchor="middle" dominant-baseline="middle">=</text>
+
+  <!-- C (2,2) = A @ B: centreline y=118 -->
+  <g class="ill-cell">
+    <rect x="312" y="92" width="36" height="26" />
+    <rect x="348" y="92" width="36" height="26" />
+    <rect x="312" y="118" width="36" height="26" />
+    <rect x="348" y="118" width="36" height="26" />
+  </g>
+  <g class="ill-num" text-anchor="middle" dominant-baseline="middle">
+    <text x="330" y="106">58</text>
+    <text x="366" y="106">64</text>
+    <text x="330" y="132">139</text>
+    <text x="366" y="132">154</text>
+  </g>
+
+  <!-- Each result cell contracts one row of A with one column of B -->
+  <text class="ill-note" x="210" y="182" text-anchor="middle">58 = 1·7 + 2·9 + 3·11 — the inner 3s contract away</text>
+</svg>

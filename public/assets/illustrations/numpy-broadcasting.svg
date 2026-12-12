@@ -1,0 +1,138 @@
+<svg class="ill-numpy-broadcast" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-numpy-broadcast .ill-label {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .ill-numpy-broadcast .ill-mono {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .ill-numpy-broadcast .ill-id {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .ill-numpy-broadcast .ill-cell {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .ill-numpy-broadcast .ill-input {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .ill-numpy-broadcast .ill-result-frame {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .ill-numpy-broadcast .ill-corner {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .ill-numpy-broadcast .ill-plus {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 14px;
+    }
+    .ill-numpy-broadcast .ill-arrow {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .ill-numpy-broadcast .ill-head { fill: var(--primary); }
+  </style>
+
+  <!-- Shape labels, centred over the vectors they name -->
+  <text class="ill-id" x="131" y="18" text-anchor="middle">a (3,1)</text>
+  <text class="ill-id" x="262" y="18" text-anchor="middle">b (1,4)</text>
+
+  <!-- Row vector b: one cell per result column, on the same centrelines -->
+  <g class="ill-input">
+    <rect x="178" y="30" width="42" height="26" />
+    <rect x="220" y="30" width="42" height="26" />
+    <rect x="262" y="30" width="42" height="26" />
+    <rect x="304" y="30" width="42" height="26" />
+  </g>
+  <g class="ill-mono" text-anchor="middle">
+    <text x="199" y="47">0</text>
+    <text x="241" y="47">1</text>
+    <text x="283" y="47">2</text>
+    <text x="325" y="47">3</text>
+  </g>
+
+  <!-- Corner where the two axes meet -->
+  <rect class="ill-corner" x="110" y="30" width="42" height="26" />
+  <text class="ill-plus" x="131" y="48" text-anchor="middle">+</text>
+
+  <!-- Column vector a: one cell per result row, on the same centrelines -->
+  <g class="ill-input">
+    <rect x="110" y="82" width="42" height="26" />
+    <rect x="110" y="108" width="42" height="26" />
+    <rect x="110" y="134" width="42" height="26" />
+  </g>
+  <g class="ill-mono" text-anchor="middle">
+    <text x="131" y="99">0</text>
+    <text x="131" y="125">1</text>
+    <text x="131" y="151">2</text>
+  </g>
+
+  <!-- Result grid: column value + row value in every cell -->
+  <g class="ill-cell">
+    <rect x="178" y="82" width="42" height="26" />
+    <rect x="220" y="82" width="42" height="26" />
+    <rect x="262" y="82" width="42" height="26" />
+    <rect x="304" y="82" width="42" height="26" />
+    <rect x="178" y="108" width="42" height="26" />
+    <rect x="220" y="108" width="42" height="26" />
+    <rect x="262" y="108" width="42" height="26" />
+    <rect x="304" y="108" width="42" height="26" />
+    <rect x="178" y="134" width="42" height="26" />
+    <rect x="220" y="134" width="42" height="26" />
+    <rect x="262" y="134" width="42" height="26" />
+    <rect x="304" y="134" width="42" height="26" />
+  </g>
+  <rect class="ill-result-frame" x="178" y="82" width="168" height="78" />
+  <g class="ill-mono" text-anchor="middle">
+    <text x="199" y="99">0</text>
+    <text x="241" y="99">1</text>
+    <text x="283" y="99">2</text>
+    <text x="325" y="99">3</text>
+    <text x="199" y="125">1</text>
+    <text x="241" y="125">2</text>
+    <text x="283" y="125">3</text>
+    <text x="325" y="125">4</text>
+    <text x="199" y="151">2</text>
+    <text x="241" y="151">3</text>
+    <text x="283" y="151">4</text>
+    <text x="325" y="151">5</text>
+  </g>
+
+  <!-- Stretch arrows: shaft from the source centreline, head on the result border -->
+  <g class="ill-arrow">
+    <path d="M199 56v18" />
+    <path d="M241 56v18" />
+    <path d="M283 56v18" />
+    <path d="M325 56v18" />
+    <path d="M152 95h18" />
+    <path d="M152 121h18" />
+    <path d="M152 147h18" />
+  </g>
+  <g class="ill-head">
+    <polygon points="195,74 203,74 199,82" />
+    <polygon points="237,74 245,74 241,82" />
+    <polygon points="279,74 287,74 283,82" />
+    <polygon points="321,74 329,74 325,82" />
+    <polygon points="170,91 170,99 178,95" />
+    <polygon points="170,117 170,125 178,121" />
+    <polygon points="170,143 170,151 178,147" />
+  </g>
+
+  <text class="ill-label" x="262" y="180" text-anchor="middle">result (3,4): each cell is column + row</text>
+</svg>

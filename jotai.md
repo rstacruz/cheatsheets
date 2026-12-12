@@ -7,7 +7,7 @@ created_at: 2026-12-13
 updated: 2026-12-13
 last_verified_at: 2026-12-13
 last_verified_with: "Jotai 3.1.0, jotai-family 1.1.0."
-tier: t2
+tier: t3
 fragments:
   - "atom(0)"
   - "useAtom("

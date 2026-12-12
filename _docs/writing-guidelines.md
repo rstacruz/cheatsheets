@@ -42,7 +42,7 @@ last_verified_with: "Ecto 3.14 / Phoenix 1.8, Elixir 1.18.6."
 
 ### Fragments
 
-Every [T1 and T2 sheet](tiers.md) needs `fragments`: 12–20 short strings shown muted with
+Every [T1, T2, and T3 sheet](tiers.md) needs `fragments`: 12–20 short strings shown muted with
 a bottom fade on the sheet's homepage card. They are decoration, not
 documentation.
 
@@ -71,7 +71,7 @@ fragments:
 - Keep cards distinct; skip generic `--help`, `install`, `usage`.
 - Order for visual rhythm, not importance.
 
-`t3`, `t4`, and untiered sheets may omit fragments. `pnpm test` enforces presence and length.
+`t4` and untiered sheets may omit fragments. `pnpm test` enforces presence and length.
 
 ### Logos
 

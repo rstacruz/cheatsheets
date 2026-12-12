@@ -1,0 +1,86 @@
+<svg class="ill-eza-term" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-eza-term .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-eza-term .ill-bar { fill: var(--muted); }
+    .ill-eza-term .ill-rule { stroke: var(--border); fill: none; }
+    .ill-eza-term .ill-ink { fill: var(--foreground); }
+    .ill-eza-term .ill-mute { fill: var(--muted-foreground); }
+    .ill-eza-term .ill-dir { fill: var(--primary); }
+    .ill-eza-term .ill-dot { fill: var(--border-strong); }
+    .ill-eza-term .ill-glyph { stroke: var(--foreground); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-eza-term .ill-glyph-faint { stroke: var(--muted-foreground); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-eza-term .ill-glyph-fill { fill: var(--foreground); }
+    .ill-eza-term .ill-glyph-fill-faint { fill: var(--muted-foreground); }
+    .ill-eza-term text { font-family: var(--font-body); font-size: 9px; }
+    .ill-eza-term .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Terminal window -->
+  <rect class="ill-frame" x="8" y="14" width="404" height="172" rx="8" />
+  <path class="ill-bar" d="M8 22a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v18H8z" />
+  <path class="ill-rule" d="M8 40h404" stroke-width="1" />
+  <circle class="ill-dot" cx="22" cy="27" r="3" />
+  <circle class="ill-dot" cx="32" cy="27" r="3" />
+  <circle class="ill-dot" cx="42" cy="27" r="3" />
+  <text class="ill-mute" x="54" y="30" font-size="9">project</text>
+
+  <!-- Prompt -->
+  <text class="ill-ink mono" x="22" y="62" font-size="10">$ eza -l --icons=always --color=always</text>
+
+  <!-- Directory -->
+  <text class="ill-mute mono" x="22" y="88" font-size="9">drwxr-xr-x</text>
+  <text class="ill-ink mono" x="104" y="88" font-size="9" text-anchor="end">4.0K</text>
+  <text class="ill-ink mono" x="114" y="88" font-size="9">rico</text>
+  <text class="ill-mute mono" x="146" y="88" font-size="9">12 Dec 09:41</text>
+  <g transform="translate(222,79)">
+    <path class="ill-dir" d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3l1.8 2h3.2A1.5 1.5 0 0 1 12 5.5v4A1.5 1.5 0 0 1 10.5 11H2.5A1.5 1.5 0 0 1 1 9.5z" />
+  </g>
+  <text class="ill-dir mono" x="242" y="88" font-size="9">src/</text>
+
+  <!-- Rust source -->
+  <text class="ill-mute mono" x="22" y="110" font-size="9">.rw-r--r--</text>
+  <text class="ill-ink mono" x="104" y="110" font-size="9" text-anchor="end">12K</text>
+  <text class="ill-ink mono" x="114" y="110" font-size="9">rico</text>
+  <text class="ill-mute mono" x="146" y="110" font-size="9">12 Dec 10:02</text>
+  <g transform="translate(222,101)">
+    <path class="ill-glyph" d="M3 1h4l3 3v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+    <path class="ill-glyph" d="M7 1v3h3" />
+    <path class="ill-glyph" d="M4.6 4.8 2.8 6.2l1.8 1.4M7.4 4.8l1.8 1.4-1.8 1.4" />
+  </g>
+  <text class="ill-ink mono" x="242" y="110" font-size="9">main.rs</text>
+
+  <!-- Markdown -->
+  <text class="ill-mute mono" x="22" y="132" font-size="9">.rw-r--r--</text>
+  <text class="ill-ink mono" x="104" y="132" font-size="9" text-anchor="end">3.1K</text>
+  <text class="ill-ink mono" x="114" y="132" font-size="9">rico</text>
+  <text class="ill-mute mono" x="146" y="132" font-size="9">11 Dec 18:20</text>
+  <g transform="translate(222,123)">
+    <path class="ill-glyph" d="M3 1h4l3 3v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+    <path class="ill-glyph" d="M7 1v3h3" />
+    <path class="ill-glyph" d="M4 6h4M4 8.4h4M4 10.8h2.6" />
+  </g>
+  <text class="ill-ink mono" x="242" y="132" font-size="9">README.md</text>
+
+  <!-- Image -->
+  <text class="ill-mute mono" x="22" y="154" font-size="9">.rw-r--r--</text>
+  <text class="ill-ink mono" x="104" y="154" font-size="9" text-anchor="end">482K</text>
+  <text class="ill-ink mono" x="114" y="154" font-size="9">rico</text>
+  <text class="ill-mute mono" x="146" y="154" font-size="9">12 Dec 08:15</text>
+  <g transform="translate(222,145)">
+    <rect class="ill-glyph" x="1" y="2" width="10" height="8" rx="1" />
+    <circle class="ill-glyph-fill" cx="4" cy="5" r="1" />
+    <path class="ill-glyph" d="M1.5 9.5 4.5 6.5l2 2 2-2.5 2 2.5" />
+  </g>
+  <text class="ill-ink mono" x="242" y="154" font-size="9">screenshot.png</text>
+
+  <!-- Symlink -->
+  <text class="ill-mute mono" x="22" y="176" font-size="9">lrwxrwxrwx</text>
+  <text class="ill-ink mono" x="104" y="176" font-size="9" text-anchor="end">9</text>
+  <text class="ill-ink mono" x="114" y="176" font-size="9">rico</text>
+  <text class="ill-mute mono" x="146" y="176" font-size="9">12 Dec 10:24</text>
+  <g transform="translate(222,167)">
+    <path class="ill-glyph-faint" d="M5 2H2.5A.5.5 0 0 0 2 2.5v7a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V7" />
+    <path class="ill-glyph-faint" d="M6.5 1.5H10.5V5.5M10.5 1.5 6 6" />
+  </g>
+  <text class="ill-mute mono" x="242" y="176" font-size="9">latest<tspan> -&gt; releases/v2</tspan></text>
+</svg>

@@ -1,0 +1,116 @@
+<svg class="ill-numpy-reshape" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-numpy-reshape .ill-panel {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.2;
+    }
+    .ill-numpy-reshape .ill-divider {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .ill-numpy-reshape .ill-head {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+    }
+    .ill-numpy-reshape .ill-shape {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .ill-numpy-reshape .ill-num {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .ill-numpy-reshape .ill-arrow {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+    .ill-numpy-reshape .ill-arrowhead { fill: var(--primary); }
+    .ill-numpy-reshape .ill-tint {
+      fill: var(--primary);
+      fill-opacity: .14;
+    }
+    .ill-numpy-reshape .ill-op {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .ill-numpy-reshape .ill-note {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+  </style>
+
+  <!-- State labels and shapes -->
+  <text class="ill-head" x="67" y="30" text-anchor="middle">BEFORE</text>
+  <text class="ill-head" x="372" y="30" text-anchor="middle">AFTER</text>
+  <text class="ill-shape" x="67" y="52" text-anchor="middle">(6,)</text>
+  <text class="ill-shape" x="229" y="52" text-anchor="middle">(2, 3)</text>
+  <text class="ill-shape" x="372" y="52" text-anchor="middle">(3, 2)</text>
+
+  <!-- Panel 1: 1-D [0,1,2,3,4,5], centred on y=102 -->
+  <rect class="ill-panel" x="10" y="88" width="114" height="28" rx="4" />
+  <g class="ill-divider">
+    <path d="M29 88v28M48 88v28M67 88v28M86 88v28M105 88v28" />
+  </g>
+  <g class="ill-num" text-anchor="middle">
+    <text x="19.5" y="106">0</text>
+    <text x="38.5" y="106">1</text>
+    <text x="57.5" y="106">2</text>
+    <text x="76.5" y="106">3</text>
+    <text x="95.5" y="106">4</text>
+    <text x="114.5" y="106">5</text>
+  </g>
+
+  <!-- Arrow 1: .reshape(2, 3) -->
+  <path class="ill-arrow" d="M124 102h38" />
+  <path class="ill-arrowhead" d="M164 97.5 172 102l-8 4.5z" />
+  <rect class="ill-tint" x="125" y="114" width="46" height="34" rx="6" />
+  <text class="ill-op" x="148" y="128" text-anchor="middle">.reshape</text>
+  <text class="ill-op" x="148" y="141" text-anchor="middle">(2, 3)</text>
+
+  <!-- Panel 2: 2x3 [[0,1,2],[3,4,5]], centred on y=102 -->
+  <rect class="ill-panel" x="172" y="74" width="114" height="56" rx="4" />
+  <g class="ill-divider">
+    <path d="M210 74v56M248 74v56M172 102h114" />
+  </g>
+  <g class="ill-num" text-anchor="middle">
+    <text x="191" y="92">0</text>
+    <text x="229" y="92">1</text>
+    <text x="267" y="92">2</text>
+    <text x="191" y="120">3</text>
+    <text x="229" y="120">4</text>
+    <text x="267" y="120">5</text>
+  </g>
+
+  <!-- Arrow 2: .T -->
+  <path class="ill-arrow" d="M286 102h38" />
+  <path class="ill-arrowhead" d="M326 97.5 334 102l-8 4.5z" />
+  <rect class="ill-tint" x="292" y="114" width="36" height="22" rx="6" />
+  <text class="ill-op" x="310" y="129" text-anchor="middle">.T</text>
+
+  <!-- Panel 3: 3x2 [[0,3],[1,4],[2,5]], centred on y=102 -->
+  <rect class="ill-panel" x="334" y="60" width="76" height="84" rx="4" />
+  <g class="ill-divider">
+    <path d="M372 60v84M334 88h76M334 116h76" />
+  </g>
+  <g class="ill-num" text-anchor="middle">
+    <text x="353" y="79">0</text>
+    <text x="391" y="79">3</text>
+    <text x="353" y="107">1</text>
+    <text x="391" y="107">4</text>
+    <text x="353" y="135">2</text>
+    <text x="391" y="135">5</text>
+  </g>
+
+  <text class="ill-note" x="210" y="176" text-anchor="middle">same six values — reshape re-reads them row-major, .T swaps the axes</text>
+</svg>

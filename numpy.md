@@ -82,6 +82,9 @@ See: [array creation](https://numpy.org/doc/stable/reference/routines.array-crea
 
 ### Select rows and columns
 
+![The first slice keeps rows from index 1 onward and the second keeps columns before index 2, selecting 4, 5, 7 and 8](/assets/illustrations/numpy-slicing.svg "a[1:, :2] keeps rows 1 onward and columns 0–1 — the 2×2 block 4, 5, 7, 8")
+<!-- {: .-figure } -->
+
 ```python
 a = np.array([[1, 2, 3],
               [4, 5, 6]])
@@ -100,6 +103,9 @@ Index per axis, slice with `:`, step with `a[::-1]` to reverse a whole axis.
 See: [indexing](https://numpy.org/doc/stable/user/basics.indexing.html)
 
 ### Reshape and transpose
+
+![Reshape re-reads the same six values row-major; transposing swaps the axes](/assets/illustrations/numpy-reshape.svg "Reshape re-reads the same values in a new shape; .T swaps the last two axes")
+<!-- {: .-figure } -->
 
 ```python
 x = np.arange(6)
@@ -137,6 +143,9 @@ Operators and ufuncs apply per element; no Python loop is needed. A *ufunc* is a
 See: [ufuncs](https://numpy.org/doc/stable/reference/ufuncs.html)
 
 ### Reduce along an axis
+
+![Collapsing each column downward gives [5, 7, 9], while collapsing each row rightward gives [6, 15]](/assets/illustrations/numpy-reduce.svg "axis=0 sums each column downward; axis=1 sums each row across")
+<!-- {: .-figure } -->
 
 ```python
 m = np.array([[1, 2, 3],
@@ -359,6 +368,9 @@ See: [splitting arrays](https://numpy.org/doc/stable/reference/routines.array-ma
 <!-- {: .-three-column} -->
 
 ### Multiply matrices
+
+![A 2×3 matrix times a 3×2 matrix gives a 2×2 matrix: the inner 3s match and contract away](/assets/illustrations/numpy-matmul.svg "Inner dimensions must match (3 = 3); the outer dimensions 2 and 2 become the result's shape.")
+<!-- {: .-figure } -->
 
 ```python
 A = np.array([[1.0, 2.0],

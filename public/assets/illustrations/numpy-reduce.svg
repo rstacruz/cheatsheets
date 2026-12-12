@@ -1,0 +1,105 @@
+<svg class="ill-numpy-reduce"
+  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-numpy-reduce .ill-label {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .ill-numpy-reduce .ill-mono {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .ill-numpy-reduce .ill-cell {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .ill-numpy-reduce .ill-result {
+      fill: var(--card);
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .ill-numpy-reduce .ill-arrow {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .ill-numpy-reduce .ill-head { fill: var(--primary); }
+  </style>
+
+  <!-- axis=0: collapse each column downward -->
+  <text class="ill-label" x="86" y="14"
+    text-anchor="middle">m.sum(axis=0)</text>
+  <g class="ill-cell">
+    <rect x="28" y="20" width="36" height="22" />
+    <rect x="68" y="20" width="36" height="22" />
+    <rect x="108" y="20" width="36" height="22" />
+    <rect x="28" y="46" width="36" height="22" />
+    <rect x="68" y="46" width="36" height="22" />
+    <rect x="108" y="46" width="36" height="22" />
+  </g>
+  <g class="ill-mono" text-anchor="middle">
+    <text x="46" y="35">1</text>
+    <text x="86" y="35">2</text>
+    <text x="126" y="35">3</text>
+    <text x="46" y="61">4</text>
+    <text x="86" y="61">5</text>
+    <text x="126" y="61">6</text>
+    <text x="46" y="101">5</text>
+    <text x="86" y="101">7</text>
+    <text x="126" y="101">9</text>
+  </g>
+  <g class="ill-arrow">
+    <path d="M46 68V82" />
+    <path d="M86 68V82" />
+    <path d="M126 68V82" />
+  </g>
+  <g class="ill-head">
+    <polygon points="42,82 50,82 46,86" />
+    <polygon points="82,82 90,82 86,86" />
+    <polygon points="122,82 130,82 126,86" />
+  </g>
+  <g class="ill-result">
+    <rect x="28" y="86" width="36" height="22" />
+    <rect x="68" y="86" width="36" height="22" />
+    <rect x="108" y="86" width="36" height="22" />
+  </g>
+  <text class="ill-mono" x="164" y="101">[5, 7, 9]</text>
+
+  <!-- axis=1: collapse each row rightward -->
+  <text class="ill-label" x="86" y="126"
+    text-anchor="middle">m.sum(axis=1)</text>
+  <g class="ill-cell">
+    <rect x="28" y="132" width="36" height="22" />
+    <rect x="68" y="132" width="36" height="22" />
+    <rect x="108" y="132" width="36" height="22" />
+    <rect x="28" y="158" width="36" height="22" />
+    <rect x="68" y="158" width="36" height="22" />
+    <rect x="108" y="158" width="36" height="22" />
+  </g>
+  <g class="ill-mono" text-anchor="middle">
+    <text x="46" y="147">1</text>
+    <text x="86" y="147">2</text>
+    <text x="126" y="147">3</text>
+    <text x="46" y="173">4</text>
+    <text x="86" y="173">5</text>
+    <text x="126" y="173">6</text>
+    <text x="186" y="147">6</text>
+    <text x="186" y="173">15</text>
+  </g>
+  <g class="ill-arrow">
+    <path d="M144 143H164" />
+    <path d="M144 169H164" />
+  </g>
+  <g class="ill-head">
+    <polygon points="164,139 164,147 168,143" />
+    <polygon points="164,165 164,173 168,169" />
+  </g>
+  <g class="ill-result">
+    <rect x="168" y="132" width="36" height="22" />
+    <rect x="168" y="158" width="36" height="22" />
+  </g>
+  <text class="ill-mono" x="220" y="160">[6, 15]</text>
+</svg>

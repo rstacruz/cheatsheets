@@ -2,7 +2,7 @@
 title: How to open clipboard history in Omarchy
 link_title: Omarchy clipboard history
 subtitle: Super+Ctrl+V manager
-description: 'Press `Super + Ctrl + V` to open the clipboard manager; `Super + C/X/V` copy, cut, and paste everywhere, terminal included.'
+description: 'Press `Super + Ctrl + V` to open clipboard history; `Return` pastes an entry, `Shift + Return` copies only, `Delete` removes it.'
 layout: snippet
 parent: /omarchy
 category: Linux
@@ -27,7 +27,7 @@ links:
 Super + Ctrl + V
 ```
 
-**Reopens earlier copies.** Pick from history in the clipboard manager instead of re-copying. See [Universal clipboard](https://omarchy.org/manual/hotkeys/#universal-clipboard).
+**Reopens earlier copies.** History covers text and images; type to search, `Return` pastes, `Shift + Return` copies only. See [Universal clipboard](https://omarchy.org/manual/unified-clipboard-history/).
 
 ### Copy and paste everywhere
 <!-- {: .-snippet} -->
@@ -39,4 +39,4 @@ Super + V   paste
 Super + A   select all
 ```
 
-**Works in every app.** Terminals still use `Ctrl + Shift + C/V`; `Super + A` selects all where `Ctrl + A` does. See [Universal clipboard](https://omarchy.org/manual/hotkeys/#universal-clipboard).
+**Unifies copy and paste.** `Super + C/V` work in terminals too, acting as `Ctrl + Shift + C/V`; `Super + A` selects all where `Ctrl + A` does. See [Universal clipboard](https://omarchy.org/manual/hotkeys/#universal-clipboard).

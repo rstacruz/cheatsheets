@@ -2,7 +2,7 @@
 title: How to change Omarchy hotkeys
 link_title: Change Omarchy hotkeys
 subtitle: Rebind keys in bindings.lua
-description: 'Edit `~/.config/hypr/bindings.lua` and add an `hl.bind(...)` line; pick the plane by job and use `Alt` only for variants.'
+description: 'Edit `~/.config/hypr/bindings.lua` with `o.bind(...)` to add a named binding or `o.rebind(...)` to replace a default; pick the plane by job.'
 layout: snippet
 parent: /omarchy
 category: Linux
@@ -24,23 +24,23 @@ links:
 <!-- {: .-snippet} -->
 
 ```lua
-hl.bind(
+o.bind(
   "SUPER + SHIFT + S",
-  hl.dsp.exec_cmd("omarchy-capture-screenshot")
+  "Screenshot",
+  "omarchy-capture-screenshot"
 )
 ```
 
-**Moves the screenshot key.** Add the line to `~/.config/hypr/bindings.lua` to put screenshots on `Super + Shift + S`; `Print` keeps working unless you remove it. See [Hotkeys](https://omarchy.org/manual/hotkeys/#how-hotkeys-are-laid-out).
+**Adds the screenshot chord.** Put the line in `~/.config/hypr/bindings.lua` to bind screenshots to `Super + Shift + S`; use `o.rebind` to replace a default instead. See [Hotkeys](https://omarchy.org/manual/hotkeys/#how-hotkeys-are-laid-out).
 
 ### Add a binding on the right plane
 <!-- {: .-snippet} -->
 
 ```lua
-hl.bind(
-  "SUPER + SHIFT + ALT + B",
-  hl.dsp.exec_cmd(
-    "omarchy-launch-browser --private"
-  )
+o.bind(
+  "SUPER + SHIFT + R",
+  "SSH",
+  "alacritty -e ssh your-server"
 )
 ```
 

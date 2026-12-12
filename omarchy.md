@@ -60,9 +60,27 @@ links:
 
 <!-- {: .-shortcuts} -->
 
-`Super + K` lists the main bindings; the top bar toggle is the one `Super + Shift` key that is not an app.
+`Super + K` lists the main bindings, labelled for your keyboard layout.
 
 See: [Hotkeys](https://omarchy.org/manual/hotkeys/)
+
+### Workspaces
+
+| Shortcut | Description |
+| --- | --- |
+| `Super + 1…9`, `Super + 0` | Jump to workspace (0 is 10) |
+| `Super + Tab` | Next workspace on this monitor |
+| `Super + Shift + Tab` | Previous workspace on this monitor |
+| `Super + Ctrl + Tab` | Former workspace on this monitor |
+| `Super + Shift + 1…9`, `Super + Shift + 0` | Move window to workspace, follow it |
+| `Super + Shift + Alt + 1…9`, `… + 0` | Move window to workspace, stay put |
+| `Super + Scroll wheel` | Scroll workspaces on this monitor |
+
+<!-- {: .-shortcuts} -->
+
+Workspaces are per-monitor; number keys jump on the focused monitor.
+
+See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 
 ### Launch apps
 
@@ -124,6 +142,7 @@ See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
 | Shortcut | Description |
 | --- | --- |
 | `Super + W`, `Super + Q` | Close window |
+| `Ctrl + Alt + Del` | Close all windows |
 | `Super + T` | Toggle tiling/floating |
 | `Super + F` | Full screen |
 | `Super + Alt + F` | Full width |
@@ -182,6 +201,8 @@ See: [How hotkeys are laid out](https://omarchy.org/manual/hotkeys/#how-hotkeys-
 | `Alt + Tab` | Cycle windows on this workspace |
 | `Alt + Shift + Tab` | Cycle windows backward |
 | `Ctrl + Alt + Tab` | Cycle focus across monitors |
+| `Ctrl + Alt + Shift + Tab` | Cycle focus backward across monitors |
+| --- | --- |
 | `Super + Left mouse` | Drag window |
 | `Super + Right mouse` | Resize window |
 | `Super + I`, `Super + Shift + I` | Switch input language forward/back |
@@ -192,24 +213,6 @@ Focus crosses to the monitor on that side at the screen's edge.
 
 See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 
-### Workspaces
-
-| Shortcut | Description |
-| --- | --- |
-| `Super + 1…9`, `Super + 0` | Jump to workspace (0 is 10) |
-| `Super + Tab` | Next workspace on this monitor |
-| `Super + Shift + Tab` | Previous workspace on this monitor |
-| `Super + Ctrl + Tab` | Former workspace on this monitor |
-| `Super + Shift + 1…9`, `Super + Shift + 0` | Move window to workspace, follow it |
-| `Super + Shift + Alt + 1…9`, `… + 0` | Move window to workspace, stay put |
-| `Super + Scroll wheel` | Scroll workspaces on this monitor |
-
-<!-- {: .-shortcuts} -->
-
-Workspaces are per-monitor; number keys jump on the focused monitor.
-
-See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
-
 ### Layouts and resize
 
 | Shortcut | Description |
@@ -217,7 +220,7 @@ See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 | `Super + L` | Cycle layouts (dwindle, floating, scrolling) |
 | `Super + Alt + L` | Cycle layouts backward |
 | `Super + J` | Toggle horizontal/vertical window position |
-| `Super + O` | Pop window into sticky, floating |
+| `Super + O` | Toggle sticky, floating pop-out |
 | --- | --- |
 | `Super + Minus` / `Super + Equal` | Expand / shrink window left |
 | `Super + Shift + Minus` / `… + Equal` | Shrink up / expand down |
@@ -228,6 +231,12 @@ See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 | `Super + G` | Toggle window grouping |
 | `Super + Alt + G` | Move window out of grouping |
 | `Super + Alt + Tab` | Cycle windows in grouping |
+| `Super + Alt + Shift + Tab` | Cycle grouping backward |
+| `Super + Alt + Scroll wheel` | Cycle windows in grouping |
+| --- | --- |
+| `Super + Alt + Arrow` | Move window into grouping that way |
+| `Super + Alt + 1…5` | Jump to window in grouping |
+| `Super + Ctrl + Left/Right` | Move inside a tiling group |
 
 <!-- {: .-shortcuts} -->
 
@@ -316,11 +325,17 @@ See: [System controls](https://omarchy.org/manual/hotkeys/#system-controls)
 | `Alt + Brightness up/down` | Brightness by 1% |
 | `Alt + Volume up/down` | Volume by 1% |
 | --- | --- |
-| `Keyboard brightness` / `Ctrl + Brightness` | Keyboard backlight brighter/dimmer |
+| `Keyboard brightness up/down` | Backlight brighter/dimmer |
+| `Keyboard backlight` | Cycle backlight levels |
+| `Ctrl + Brightness up/down` | Backlight, no dedicated keys |
 | `Shift + Mute` | Switch audio output |
 | `Mic mute` | Mute the microphone |
+| --- | --- |
+| `Shift + Play` | Switch media source |
 | `Alt + Play` | Next track |
 | `Alt + Shift + Play` | Previous track |
+| `Touchpad toggle` | Touchpad on/off |
+| `Display` | Cycle workspace layout |
 
 <!-- {: .-shortcuts} -->
 
@@ -332,8 +347,8 @@ See: [Adjustments](https://omarchy.org/manual/hotkeys/#adjustments)
 
 | Shortcut | Description |
 | --- | --- |
-| `Super + Ctrl + T` | Pick a theme |
-| `Super + Ctrl + W` | Pick theme background |
+| `Super + Ctrl + T`, `Super + Ctrl + Shift + Space` | Pick a theme |
+| `Super + Ctrl + W`, `Super + Ctrl + Space` | Pick theme background |
 | `Super + Backspace` | Toggle window transparency |
 | `Super + Ctrl + Backspace` | Toggle single-window square aspect |
 
@@ -356,7 +371,7 @@ See: [Style](https://omarchy.org/manual/hotkeys/#style)
 
 <!-- {: .-shortcuts} -->
 
-Terminals still use `Ctrl + Shift + C/V`; these keys work everywhere else too.
+`Super + C/V` work in terminals too, acting as `Ctrl + Shift + C/V` there.
 
 See: [Universal clipboard](https://omarchy.org/manual/hotkeys/#universal-clipboard)
 
@@ -364,11 +379,16 @@ See: [Universal clipboard](https://omarchy.org/manual/hotkeys/#universal-clipboa
 
 | Shortcut | Description |
 | --- | --- |
-| `Super + Ctrl + V` | Clipboard manager |
+| `Super + Ctrl + V` | Clipboard manager (text and images) |
+| `Return` (in manager) | Paste entry into app |
+| `Shift + Return` (in manager) | Copy entry only |
+| `Alt + Return` (in manager) | Open entry |
+| `Delete` (in manager) | Remove entry from history |
+| `Shift + Delete` (in manager) | Clear whole history |
 
 <!-- {: .-shortcuts} -->
 
-Opens the clipboard manager for earlier copies.
+Type to search history while the manager is open.
 
 See: [Unified clipboard & history](https://omarchy.org/manual/unified-clipboard-history/)
 
@@ -423,7 +443,7 @@ See: [Capture](https://omarchy.org/manual/hotkeys/#capture), [Screenshots and re
 
 <!-- {: .-shortcuts} -->
 
-Acting opens the notification, or presses its only button, or dismisses it.
+Acting opens it, presses its only button, picks from its choices, or dismisses it.
 
 See: [Notifications](https://omarchy.org/manual/hotkeys/#notifications)
 
@@ -536,18 +556,28 @@ See: [Tmux](https://omarchy.org/manual/hotkeys/#tmux)
 ### Change a binding
 
 ```lua
-hl.bind(
+o.bind(
   "SUPER + SHIFT + S",
-  hl.dsp.exec_cmd("omarchy-capture-screenshot")
+  "Screenshot",
+  "omarchy-capture-screenshot"
 )
 ```
-<!-- {: data-highlight="hl.bind"} -->
+<!-- {: data-highlight="o.bind"} -->
 
-Rebinds screenshots to `Super + Shift + S`; the default stays on `Print`.
+In `~/.config/hypr/bindings.lua`: adds screenshots on `Super + Shift + S`. Use `o.rebind` to replace a default's chord; `omarchy menu keybindings --print` lists named bindings.
 
 See: [Hotkeys](https://omarchy.org/manual/hotkeys/), [Hyprland binds](https://wiki.hypr.land/Configuring/Binds/)
 
 ### Add a binding on the right plane
+
+```lua
+o.bind(
+  "SUPER + SHIFT + R",
+  "SSH",
+  "alacritty -e ssh your-server"
+)
+```
+<!-- {: data-highlight="o.bind"} -->
 
 1. Pick the plane from what it does, then pick the key.
 2. Do not move an existing hotkey to make room.

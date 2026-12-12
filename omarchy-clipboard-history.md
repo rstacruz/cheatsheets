@@ -25,9 +25,13 @@ links:
 
 ```text
 Super + Ctrl + V
+Return          paste entry
+Shift + Return  copy entry only
+Alt + Return    open entry
+Delete          remove from history
 ```
 
-**Reopens earlier copies.** History covers text and images; type to search, `Return` pastes, `Shift + Return` copies only. See [Universal clipboard](https://omarchy.org/manual/unified-clipboard-history/).
+**Reopens earlier copies.** History covers text and images; type to search while it is open. See [Universal clipboard](https://omarchy.org/manual/unified-clipboard-history/).
 
 ### Copy and paste everywhere
 <!-- {: .-snippet} -->

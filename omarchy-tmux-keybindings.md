@@ -24,13 +24,16 @@ links:
 <!-- {: .-snippet} -->
 
 ```text
+Prefix = Ctrl + Space (Ctrl + B too)
 Prefix + v   split beside
 Prefix + h   split below
 Prefix + x   kill pane
 Prefix + z   zoom pane
+Alt + Enter  split below, no prefix
+Alt + Escape kill pane, no prefix
 ```
 
-**Splits panes without the mouse.** `Alt + Enter` and `Alt + Escape` do the same with no prefix. See [Tmux](https://omarchy.org/manual/hotkeys/#tmux).
+**Splits panes without the mouse.** The `Alt` rows need no prefix. See [Tmux](https://omarchy.org/manual/hotkeys/#tmux).
 
 ### Switch windows and sessions
 <!-- {: .-snippet} -->

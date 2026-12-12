@@ -45,8 +45,10 @@ Super + Ctrl + Tab
 <!-- {: .-snippet} -->
 
 ```text
-Super + Shift + 1…9, 0
-Super + Shift + Alt + 1…9, 0
+Super + Shift + 1…9
+Super + Shift + 0
+Super + Shift + Alt + 1…9
+Super + Shift + Alt + 0
 ```
 
 **Sends the window over.** Plain `Shift` follows it; adding `Alt` moves it without following. See [Navigating](https://omarchy.org/manual/hotkeys/#navigating).

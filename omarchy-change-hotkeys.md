@@ -45,3 +45,16 @@ o.bind(
 ```
 
 **Picks the plane by job.** Apps go on `Super + Shift`, panels on `Super + Ctrl`; add `Alt` only for a variant, and never move an existing hotkey to make room. See [Hotkeys](https://omarchy.org/manual/hotkeys/#how-hotkeys-are-laid-out).
+
+### Replace a default binding
+<!-- {: .-snippet} -->
+
+```lua
+o.rebind(
+  "SUPER + SHIFT + F",
+  "File manager",
+  { launch = "flea" }
+)
+```
+
+**Replaces a default chord.** `o.rebind` takes the same arguments as `o.bind` and swaps the existing binding out. See [Hotkeys](https://omarchy.org/manual/hotkeys/#how-hotkeys-are-laid-out).

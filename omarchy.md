@@ -9,20 +9,20 @@ updated: 2026-12-13
 last_verified_at: 2026-12-13
 last_verified_with: "Omarchy 4.6.1."
 fragments:
-  - "Super + Space"
-  - "Super + Return"
+  - "Super+Space"
+  - "Super+Return"
   - "Super+Shift+B"
-  - "Super + K"
-  - "Super + 1"
-  - "Super + Tab"
-  - "Super + Ctrl + N"
-  - "Super + Ctrl + V"
-  - "Super + Ctrl + C"
+  - "Super+K"
+  - "Super+1"
+  - "Super+Tab"
+  - "Super+Ctrl+N"
+  - "Super+Ctrl+V"
+  - "Super+Ctrl+C"
   - "Print Screen"
-  - "Super + F"
-  - "Prefix + v"
+  - "Super+F"
+  - "Prefix+v"
   - "Super+Shift+E"
-  - "Super + Ctrl + L"
+  - "Super+Ctrl+L"
 keywords:
   - omarchy hotkeys
   - omarchy keybindings
@@ -43,7 +43,7 @@ links:
 
 ## Everyday hotkeys
 
-### Menus and lock
+### Menus, lock and hotkeys
 <!-- {: .-prime} -->
 
 | Shortcut | Description |
@@ -73,12 +73,12 @@ See: [Hotkeys](https://omarchy.org/manual/hotkeys/)
 | `Super + Shift + Tab` | Previous workspace on this monitor |
 | `Super + Ctrl + Tab` | Former workspace on this monitor |
 | `Super + Shift + 1…9`, `Super + Shift + 0` | Move window to workspace, follow it |
-| `Super + Shift + Alt + 1…9`, `… + 0` | Move window to workspace, stay put |
+| `Super + Shift + Alt + 1…9`, `Super + Shift + Alt + 0` | Move window to workspace, stay put |
 | `Super + Scroll wheel` | Scroll workspaces on this monitor |
 
 <!-- {: .-shortcuts} -->
 
-Workspaces are per-monitor; number keys jump on the focused monitor.
+Workspaces are per-monitor; number keys jump on the focused monitor. `Super + Ctrl + Tab` jumps to the last-visited workspace, not the numerically previous one.
 
 See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 
@@ -98,7 +98,7 @@ See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 | `Super + Shift + M` | Music (Spotify) |
 | `Super + Shift + Alt + M` | Music TUI (cliamp) |
 | `Super + Shift + /` | Password manager |
-| `Super + Shift + Q`, `Calculator` | Calculator |
+| `Super + Shift + Q`, Calculator key | Calculator |
 | `Super + Shift + D` | Docker (lazydocker, if installed) |
 | `Super + Shift + T` | Activity monitor (btop) |
 | `Super + Shift + N` | Editor |
@@ -108,6 +108,24 @@ See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 Apps live on the `Super + Shift` plane; adding `Alt` opens a variant.
 
 See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
+
+### Windows
+
+| Shortcut | Description |
+| --- | --- |
+| `Super + W`, `Super + Q` | Close window |
+| `Ctrl + Alt + Del` | Close all windows |
+| `Super + T` | Toggle tiling/floating |
+| `Super + F` | Full screen |
+| `Super + Alt + F` | Full width |
+| `Super + Ctrl + F` | Full screen inside window |
+| `Super + M` | Minimize window to dock |
+
+<!-- {: .-shortcuts} -->
+
+Window sizing and layout keys are in [Layouts and resize](#layouts-and-resize).
+
+See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 
 ### Launch web apps
 
@@ -135,23 +153,75 @@ See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
 
 See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
 
-### Windows
+## Clipboard
+
+### Copy and paste everywhere
 
 | Shortcut | Description |
 | --- | --- |
-| `Super + W`, `Super + Q` | Close window |
-| `Ctrl + Alt + Del` | Close all windows |
-| `Super + T` | Toggle tiling/floating |
-| `Super + F` | Full screen |
-| `Super + Alt + F` | Full width |
-| `Super + Ctrl + F` | Full screen inside window |
-| `Super + M` | Minimize window to dock |
+| `Super + A` | Select all (where `Ctrl + A` works) |
+| `Super + C` | Copy |
+| `Super + X` | Cut (not in terminal) |
+| `Super + V` | Paste |
 
 <!-- {: .-shortcuts} -->
 
-Window sizing and layout keys are under [Navigation](#navigation-and-workspaces).
+`Super + C/V` work in terminals too, acting as `Ctrl + Shift + C/V` there.
 
-See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
+See: [Universal clipboard](https://omarchy.org/manual/hotkeys/#universal-clipboard)
+
+### Clipboard history
+
+| Shortcut | Description |
+| --- | --- |
+| `Super + Ctrl + V` | Clipboard manager (text and images) |
+| `Return` (in manager) | Paste entry into app |
+| `Shift + Return` (in manager) | Copy entry only |
+| `Alt + Return` (in manager) | Open entry |
+| `Delete` (in manager) | Remove entry from history |
+| `Shift + Delete` (in manager) | Clear whole history |
+
+<!-- {: .-shortcuts} -->
+
+Type to search history while the manager is open.
+
+See: [Unified clipboard & history](https://omarchy.org/manual/unified-clipboard-history/)
+
+## Capture
+
+### Screenshot
+
+| Shortcut | Description |
+| --- | --- |
+| `Print` | Screenshot |
+| `Super + Ctrl + Alt + C` | Screenshot (no Print key needed) |
+| `Super + Ctrl + C` | Capture menu |
+| `Super + Print` | Color picker |
+| `Super + Ctrl + Print` | Extract text to clipboard |
+
+<!-- {: .-shortcuts} -->
+
+`Super + Ctrl + C` opens the menu to choose what to capture.
+
+See: [Capture](https://omarchy.org/manual/hotkeys/#capture), [Screenshots and recording](https://omarchy.org/manual/screenshots-recording/)
+
+### Record, extract and dictate
+
+| Shortcut | Description |
+| --- | --- |
+| `Alt + Print` | Start/stop screen recording |
+| `Super + Shift + Ctrl + Alt + C` | Record silently, skip menu (again to stop) |
+| `Super + Alt + [` / `]` | Shrink / grow webcam overlay while recording |
+| `Alt + Shift + L` | Copy current page URL |
+| `Alt + Shift + D` | Download page video to `~/Videos` |
+| `Alt + Space` | Start/stop dictation |
+| `Right Alt` (hold) | Dictate while held |
+
+<!-- {: .-shortcuts} -->
+
+Recording asks which audio to include first; hit the hotkey again to stop. Dictation needs the setup default enabled.
+
+See: [Capture](https://omarchy.org/manual/hotkeys/#capture), [Screenshots and recording](https://omarchy.org/manual/screenshots-recording/)
 
 ## Hotkey planes
 
@@ -221,7 +291,7 @@ See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 | `Super + O` | Toggle sticky, floating pop-out |
 | --- | --- |
 | `Super + Minus` / `Super + Equal` | Expand / shrink window left |
-| `Super + Shift + Minus` / `… + Equal` | Shrink up / expand down |
+| `Super + Shift + Minus` / `Super + Shift + Equal` | Shrink up / expand down |
 | `Super + Alt + Minus/Equal` | Same resize, smaller steps |
 | `Super + Ctrl + Minus/Equal` | Same resize, bigger steps |
 | `Super + Alt + Home` | Save window width |
@@ -315,7 +385,7 @@ The emoji picker types the pick straight into the app you are in.
 
 See: [System controls](https://omarchy.org/manual/hotkeys/#system-controls)
 
-### Brightness, volume and media keys
+### Brightness, volume, media and display keys
 
 | Shortcut | Description |
 | --- | --- |
@@ -356,76 +426,6 @@ Extra backgrounds live in `~/.config/omarchy/backgrounds/<theme name>`.
 
 See: [Style](https://omarchy.org/manual/hotkeys/#style)
 
-## Clipboard
-
-### Copy and paste everywhere
-
-| Shortcut | Description |
-| --- | --- |
-| `Super + A` | Select all (where `Ctrl + A` works) |
-| `Super + C` | Copy |
-| `Super + X` | Cut (not in terminal) |
-| `Super + V` | Paste |
-
-<!-- {: .-shortcuts} -->
-
-`Super + C/V` work in terminals too, acting as `Ctrl + Shift + C/V` there.
-
-See: [Universal clipboard](https://omarchy.org/manual/hotkeys/#universal-clipboard)
-
-### Clipboard history
-
-| Shortcut | Description |
-| --- | --- |
-| `Super + Ctrl + V` | Clipboard manager (text and images) |
-| `Return` (in manager) | Paste entry into app |
-| `Shift + Return` (in manager) | Copy entry only |
-| `Alt + Return` (in manager) | Open entry |
-| `Delete` (in manager) | Remove entry from history |
-| `Shift + Delete` (in manager) | Clear whole history |
-
-<!-- {: .-shortcuts} -->
-
-Type to search history while the manager is open.
-
-See: [Unified clipboard & history](https://omarchy.org/manual/unified-clipboard-history/)
-
-## Capture
-
-### Screenshot
-
-| Shortcut | Description |
-| --- | --- |
-| `Print` | Screenshot |
-| `Super + Ctrl + Alt + C` | Screenshot (no Print key needed) |
-| `Super + Ctrl + C` | Capture menu |
-| `Super + Print` | Color picker |
-| `Super + Ctrl + Print` | Extract text to clipboard |
-
-<!-- {: .-shortcuts} -->
-
-`Super + Ctrl + C` opens the menu to choose what to capture.
-
-See: [Capture](https://omarchy.org/manual/hotkeys/#capture), [Screenshots and recording](https://omarchy.org/manual/screenshots-recording/)
-
-### Record and extract
-
-| Shortcut | Description |
-| --- | --- |
-| `Alt + Print` | Start/stop screen recording |
-| `Super + Shift + Ctrl + Alt + C` | Record silently, skip menu (again to stop) |
-| `Super + Alt + [` / `]` | Shrink / grow webcam overlay while recording |
-| `Alt + Shift + L` | Copy current page URL |
-| `Alt + Shift + D` | Download page video to `~/Videos` |
-| `Alt + Space` | Start/stop dictation |
-| `Right Alt` (hold) | Dictate while held |
-
-<!-- {: .-shortcuts} -->
-
-Recording asks which audio to include first; hit the hotkey again to stop. Dictation needs the setup default enabled.
-
-See: [Capture](https://omarchy.org/manual/hotkeys/#capture), [Screenshots and recording](https://omarchy.org/manual/screenshots-recording/)
-
 ## Notifications and toggles
 
 ### Notifications
@@ -458,7 +458,7 @@ See: [Notifications](https://omarchy.org/manual/hotkeys/#notifications)
 
 <!-- {: .-shortcuts} -->
 
-Notices are one-shot `Super + Ctrl + Alt` quick actions.
+Notices are one-shot `Super + Ctrl + Alt` quick actions, unlike notifications above.
 
 See: [Reminders](https://omarchy.org/manual/hotkeys/#reminders), [Notices](https://omarchy.org/manual/hotkeys/#notices)
 
@@ -530,9 +530,11 @@ See: [Tmux](https://omarchy.org/manual/hotkeys/#tmux), [tmux cheatsheet](./tmux)
 
 <!-- {: .-shortcuts} -->
 
+`Prefix + c/k/r` act on windows; capital `C/K/R` act on sessions.
+
 See: [Tmux](https://omarchy.org/manual/hotkeys/#tmux)
 
-### Copy mode and general
+### Copy mode and commands
 
 | Shortcut | Description |
 | --- | --- |

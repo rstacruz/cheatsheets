@@ -7,15 +7,9 @@ export type CategoryNavGroup = {
   categories: { title: string; slug: string; count: number }[]
 }
 
-export type CategoryNavLink = { title: string; slug: string }
+type Props = { groups: CategoryNavGroup[] }
 
-type Props = {
-  groups: CategoryNavGroup[]
-  highlights?: CategoryNavLink[]
-  footerLinks?: CategoryNavLink[]
-}
-
-const { groups, highlights = [], footerLinks = [] } = Astro.props as Props
+const { groups } = Astro.props as Props
 
 const groupTotal = (group: CategoryNavGroup) =>
   group.categories.reduce((total, category) => total + category.count, 0)
@@ -27,11 +21,7 @@ const styles = {
   group: 'CategoryNav__group mb-5',
   groupLink:
     'CategoryNav__groupLink flex items-baseline justify-between gap-2 rounded-sm px-2 py-1 text-sm font-semibold text-heading no-underline hover:bg-muted',
-  highlightLink: cx(
-    'CategoryNav__highlightLink flex items-baseline gap-2 rounded-sm px-2 py-1 text-sm font-semibold text-heading no-underline',
-    'hover:bg-muted data-[current=true]:bg-muted data-[current=true]:text-primary'
-  ),
-  subList: 'CategoryNav__subList m-0 mt-1 list-none p-0',
+  subList: 'CategoryNav__subList m-0 list-none p-0',
   subItem: 'CategoryNav__subItem',
   subLink: cx(
     'CategoryNav__subLink group/subLink flex items-baseline justify-between gap-2 rounded-sm px-2 py-1 text-sm text-muted-foreground no-underline',
@@ -46,19 +36,6 @@ const styles = {
 
 <aside class={styles.sidebar}>
   <nav class={styles.nav} aria-label="Categories">
-    {highlights.length > 0 && (
-      <div class={styles.group}>
-        {highlights.map((link) => (
-          <a
-            href={`#${link.slug}`}
-            data-home-cat-link={link.slug}
-            class={styles.highlightLink}
-          >
-            <span>{link.title}</span>
-          </a>
-        ))}
-      </div>
-    )}
     {groups.map((group) => (
       <div class={styles.group} data-nav-group={group.slug}>
         <button
@@ -74,7 +51,7 @@ const styles = {
         <ul
           id={`nav-group-list-${group.slug}`}
           data-nav-group-list
-          class={styles.subList + ' hidden'}
+          class={styles.subList}
         >
           {group.categories.map((category) => (
             <li class={styles.subItem}>
@@ -91,18 +68,5 @@ const styles = {
         </ul>
       </div>
     ))}
-    {footerLinks.length > 0 && (
-      <div class={styles.group}>
-        {footerLinks.map((link) => (
-          <a
-            href={`#${link.slug}`}
-            data-home-cat-link={link.slug}
-            class={styles.highlightLink}
-          >
-            <span>{link.title}</span>
-          </a>
-        ))}
-      </div>
-    )}
   </nav>
 </aside>

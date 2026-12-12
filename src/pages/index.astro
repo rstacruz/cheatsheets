@@ -78,15 +78,6 @@ const t = {
   requestCheatsheet: 'Request cheatsheet'
 }
 
-const navHighlights = [
-  ...(featuredPages.length > 0
-    ? [{ title: 'Featured', slug: 'featured' }]
-    : []),
-  ...(trendingPages.length > 0 ? [{ title: t.trending, slug: 'trending' }] : [])
-]
-
-const navFooterLinks = (snippetPages.length > 0 ? [{ title: t.snippets, slug: 'snippets' }] : [])
-
 const styles = {
   body: 'V2017Sheet__body max-w-none p-6 md:px-8 lg:pl-0',
   pagesList:
@@ -141,8 +132,26 @@ const headingStyles = {
       var q = new URLSearchParams(location.search).get('q')?.trim()
       if (q) location.replace('/search?q=' + encodeURIComponent(q))
     </script>
+    <style is:global>
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+        [data-nav-group-list] {
+          transition: height 220ms ease-out;
+        }
+      }
+      [data-nav-group-list] {
+        height: 0;
+        overflow: hidden;
+        interpolate-size: allow-keywords;
+      }
+      [data-nav-group-list].is-expanded {
+        height: auto;
+      }
+    </style>
   </Fragment>
-  <div class="sticky top-0 z-40 bg-background">
+  <div class="sticky top-0 z-40 bg-linear-to-b from-background via-background/60 to-transparent">
     <TopNav noEdit />
   </div>
   <div class={styles.body}>
@@ -159,11 +168,7 @@ const headingStyles = {
     </div>
 
     <div class={styles.layout}>
-      <CategoryNav
-        groups={navGroups}
-        highlights={navHighlights}
-        footerLinks={navFooterLinks}
-      />
+      <CategoryNav groups={navGroups} />
       <div class={styles.pagesList} role="main">
         <nav class={styles.chips} aria-label="Category groups">
           {groupedCategories.map((group) => (
@@ -173,23 +178,12 @@ const headingStyles = {
           ))}
         </nav>
         {/* Featured pages */}
-        <div
-          id="featured"
-          class="col-span-full scroll-mt-24"
-          data-home-category="featured"
-        >
-          <FeaturedPages pages={featuredPages} />
-        </div>
+        <FeaturedPages pages={featuredPages} />
 
         {/* Trending pages */}
         {trendingPages.length > 0 && (
           <>
-            <h2
-              id="trending"
-              class={cx(sectionHeadingStyles.root, 'scroll-mt-24')}
-              data-js-searchable-header
-              data-home-category="trending"
-            >
+            <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
               <span>{t.trending}</span>
               <a class={sectionHeadingStyles.link} href="/trending">
                 {t.allTrending}
@@ -236,12 +230,7 @@ const headingStyles = {
 
         {snippetPages.length > 0 && (
           <>
-            <h2
-              id="snippets"
-              class={cx(sectionHeadingStyles.root, 'scroll-mt-24')}
-              data-js-searchable-header
-              data-home-category="snippets"
-            >
+            <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
               <span>{t.snippets}</span>
               <a class={sectionHeadingStyles.link} href="/snippets">
                 {t.allSnippets}
@@ -283,7 +272,7 @@ const headingStyles = {
           ?.setAttribute('aria-expanded', String(expanded))
         group
           .querySelector('[data-nav-group-list]')
-          ?.classList.toggle('hidden', !expanded)
+          ?.classList.toggle('is-expanded', expanded)
       }
       const expandNavGroup = (slug) =>
         navGroups.forEach((group) =>
@@ -295,11 +284,12 @@ const headingStyles = {
           ?.addEventListener('click', () => {
             const list = group.querySelector('[data-nav-group-list]')
             const isExpanded =
-              Boolean(list) && !list.classList.contains('hidden')
+              Boolean(list) && list.classList.contains('is-expanded')
             if (isExpanded) {
               setGroupExpanded(group, false)
             } else {
               expandNavGroup(group.getAttribute('data-nav-group'))
+              list?.querySelector('[data-home-cat-link]')?.click()
             }
           })
       })
@@ -332,7 +322,7 @@ const headingStyles = {
             })
           })
         },
-        { rootMargin: '-10% 0px -80% 0px' }
+        { rootMargin: '-64px 0px -80% 0px' }
       )
       document
         .querySelectorAll('[data-home-category]')

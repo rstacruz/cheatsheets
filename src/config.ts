@@ -59,7 +59,7 @@ export const categoryGroups: CategoryGroup[] = [
     categories: ['Agents', 'Agent skills', 'Agent IDEs', 'Local LLMs']
   },
   {
-    title: 'JavaScript ecosystem',
+    title: 'JS ecosystem',
     categories: [
       'JavaScript',
       'JavaScript libraries',

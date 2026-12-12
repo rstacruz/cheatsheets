@@ -18,6 +18,7 @@ describe('categories config', () => {
     )
     expect(categoryGroups.at(-1)?.categories).toEqual(['Others'])
     for (const group of categoryGroups) {
+      expect(group.title.length).toBeLessThanOrEqual(MAX_GROUP_TITLE_LENGTH)
       expect(group.categories.length).toBeGreaterThan(0)
       expect(
         group.categories.length,
@@ -48,6 +49,7 @@ const MIN_PER_CATEGORY = 3
 const MAX_PER_CATEGORY = 16
 const MAX_OTHERS = 12
 const MAX_CATEGORIES_PER_GROUP = 14
+const MAX_GROUP_TITLE_LENGTH = 18
 
 describe('category sizes', () => {
   test('listed non-snippet sheets stay within the size bounds', async () => {

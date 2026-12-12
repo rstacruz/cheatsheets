@@ -1,4 +1,4 @@
-import { categories } from '~/config'
+import { categoryGroups, categories } from '~/config'
 import { getPages } from './page'
 import { isListed } from './page/accessors'
 import { getPagesByCategory } from './page/queries'
@@ -11,6 +11,15 @@ describe('categories config', () => {
 
   test('has no duplicate entries', () => {
     expect(new Set(categories).size).toBe(categories.length)
+  })
+  test('groups partition the category list', () => {
+    expect(categoryGroups.flatMap((group) => group.categories)).toEqual(
+      categories
+    )
+    expect(categoryGroups.at(-1)?.categories).toEqual(['Others'])
+    for (const group of categoryGroups) {
+      expect(group.categories.length).toBeGreaterThan(0)
+    }
   })
 
   test('every listed sheet has a known category', async () => {

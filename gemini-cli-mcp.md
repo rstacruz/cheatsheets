@@ -23,7 +23,7 @@ fragments:
   - "args"
   - "/mcp reload"
   - "mcpServers"
-  - "type"
+  - "httpUrl"
   - "command"
   - "env"
   - "npx -y"

@@ -8,6 +8,19 @@ updated: 2026-12-13
 last_verified_at: 2026-12-13
 last_verified_with: "Zustand 5.1.0."
 tier: t3
+fragments:
+  - "create"
+  - "useArticleStore"
+  - "state.articles"
+  - "setState"
+  - "getState"
+  - "useShallow"
+  - "persist"
+  - "devtools"
+  - "immer"
+  - "subscribe"
+  - "getInitialState"
+  - "partialize"
 intro: |
   Zustand is a small React state manager. This sheet covers stores, selectors, actions, async updates, middleware, persistence, and testing for Zustand 5.
 links:

@@ -36,9 +36,10 @@ function unwrapRootChildren(node: Element | Root): void {
 }
 
 /**
- * Shiki replaces `<pre>` wholesale, dropping hoisted attributes, and
- * wraps the replacement in a `root` node
+ * Shiki replaces `<pre>`, dropping hoisted attributes, and wraps the
+ * replacement in a `root` node
  */
+
 function createPrePropsPreserver() {
   const stash: Properties[] = []
 

@@ -1,9 +1,10 @@
 import type { ThemeRegistration } from 'shiki'
 
 /**
- * Not `createCssVariablesTheme`: it ignores custom `tokenColors` and
- * emits `--shiki-token-*` variables instead of design tokens
+ * `createCssVariablesTheme` ignores custom `tokenColors` and emits
+ * `--shiki-token-*` variables instead of design tokens
  */
+
 export const devhintsTheme: ThemeRegistration = {
   name: 'devhints',
   type: 'dark',

@@ -301,7 +301,7 @@ See [`archiving.md`](archiving.md) for when a sheet is worth archiving.
 
 ## Syntax highlighting
 
-Ensure syntax highlighting languages are [bundled Shiki languages](https://shiki.style/languages); a fence tag with no Shiki grammar (`textile`, `gitignore`, `nohighlight`, …) renders plain via the `text` fallback.
+Use a [bundled Shiki language](https://shiki.style/languages) for fence tags; a tag with no Shiki grammar (`textile`, `gitignore`, `nohighlight`, …) renders plain via the `text` fallback.
 
 ## Rules
 

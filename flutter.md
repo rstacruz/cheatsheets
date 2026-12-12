@@ -161,6 +161,9 @@ Scaffold(
 
 ### Column and row
 
+![Column stacks children vertically along its main axis while Row lays them out horizontally; the arrow follows the main axis in each panel](/assets/illustrations/flutter-row-column.svg "Same children, two main axes: vertical for Column, horizontal for Row.")
+<!-- {: .-figure } -->
+
 #### Column
 
 ```dart

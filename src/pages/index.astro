@@ -43,6 +43,7 @@ const slugify = (value: string) =>
 const groupedCategories = categoryGroups
   .map((group) => ({
     title: group.title,
+    icon: group.icon,
     slug: slugify(group.title),
     categories: group.categories
       .map((title) => ({
@@ -56,6 +57,7 @@ const groupedCategories = categoryGroups
 
 const navGroups = groupedCategories.map((group) => ({
   title: group.title,
+  icon: group.icon,
   slug: group.slug,
   categories: group.categories.map((category) => ({
     title: category.title,
@@ -86,7 +88,7 @@ const styles = {
   layout:
     'HomePage__layout grid grid-cols-1 items-start gap-4 lg:grid-cols-[272px_minmax(0,1fr)]',
   chips:
-    'HomePage__chips sticky top-[56px] z-20 col-span-full -mx-2 flex gap-2 overflow-x-auto bg-background px-2 py-3 min-[481px]:top-[64px] lg:hidden',
+    'HomePage__chips sticky top-[56px] z-20 -mx-2 flex gap-2 overflow-x-auto bg-background px-2 py-3 min-[481px]:top-[64px] lg:hidden',
   chip: 'HomePage__chip shrink-0 rounded-full border border-border px-3 py-1 text-sm text-muted-foreground no-underline hover:text-heading',
   snippetList: cx(
     'HomePage__snippetList',
@@ -138,18 +140,37 @@ const headingStyles = {
           scroll-behavior: smooth;
         }
         [data-nav-group-list] {
-          transition: height 220ms ease-out;
+          transition:
+            grid-template-rows 220ms ease-out,
+            visibility 0s 220ms;
+        }
+        [data-nav-group-list].is-expanded {
+          transition:
+            grid-template-rows 220ms ease-out,
+            visibility 0s 0s;
         }
       }
       [data-nav-group-list] {
-        height: 0;
-        overflow: hidden;
-        interpolate-size: allow-keywords;
+        grid-template-rows: 0fr;
+        visibility: hidden;
       }
       [data-nav-group-list].is-expanded {
-        height: auto;
+        grid-template-rows: 1fr;
+        visibility: visible;
+      }
+      [data-nav-group-list] > ul {
+        overflow: hidden;
+        min-height: 0;
       }
     </style>
+    <noscript>
+      <style>
+        div[data-nav-group-list] {
+          grid-template-rows: 1fr;
+          visibility: visible;
+        }
+      </style>
+    </noscript>
   </Fragment>
   <div class="sticky top-0 z-40 bg-linear-to-b from-background via-background/60 to-transparent">
     <TopNav noEdit />
@@ -167,16 +188,17 @@ const headingStyles = {
       </div>
     </div>
 
+    <nav class={styles.chips} aria-label="Category groups">
+      {groupedCategories.map((group) => (
+        <a href={`#${group.categories[0]?.slug}`} class={styles.chip}>
+          {group.title}
+        </a>
+      ))}
+    </nav>
+
     <div class={styles.layout}>
       <CategoryNav groups={navGroups} />
       <div class={styles.pagesList} role="main">
-        <nav class={styles.chips} aria-label="Category groups">
-          {groupedCategories.map((group) => (
-            <a href={`#${group.categories[0]?.slug}`} class={styles.chip}>
-              {group.title}
-            </a>
-          ))}
-        </nav>
         {/* Featured pages */}
         <FeaturedPages pages={featuredPages} />
 
@@ -215,7 +237,7 @@ const headingStyles = {
             <>
               <h2
                 id={category.slug}
-                class={cx(sectionHeadingStyles.root, 'scroll-mt-24')}
+                class={cx(sectionHeadingStyles.root, 'scroll-mt-[118px]')}
                 data-js-searchable-header
                 data-home-category={category.slug}
               >
@@ -336,20 +358,28 @@ const headingStyles = {
       if (hashGroup) {
         expandNavGroup(hashGroup.getAttribute('data-nav-group'))
       }
+      const categoryHeadings = document.querySelectorAll('[data-home-category]')
+      const firstHeading = categoryHeadings[0]
       const observer = new IntersectionObserver(
         (entries) => {
           if (scrollspyPaused) return
           entries.forEach((entry) => {
-            if (!entry.isIntersecting) return
+            if (!entry.isIntersecting) {
+              if (
+                entry.target === firstHeading &&
+                entry.boundingClientRect.top > window.innerHeight * 0.25
+              ) {
+                setCurrentCategory(null)
+              }
+              return
+            }
             const slug = entry.target.getAttribute('data-home-category')
             setCurrentCategory(slug)
           })
         },
-        { rootMargin: '-64px 0px -80% 0px' }
+        { rootMargin: '-64px 0px -75% 0px' }
       )
-      document
-        .querySelectorAll('[data-home-category]')
-        .forEach((el) => observer.observe(el))
+      categoryHeadings.forEach((el) => observer.observe(el))
     </script>
   </div>
   <Announcements />

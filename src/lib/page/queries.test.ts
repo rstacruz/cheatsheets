@@ -109,6 +109,7 @@ const pages = mapGlobToPages({
     ...REQUIRED,
     'tier: t3',
     'last_verified_with: "Tool 1.0."',
+    'fragments: [a, b, c, d, e, f, g, h, i, j, k, l]',
     'updated: 2024-06-03',
     'last_verified_at: 2024-06-03',
     '---',

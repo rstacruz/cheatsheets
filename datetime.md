@@ -8,8 +8,8 @@ logo: { set: icon-park-outline, name: calendar }
 weight: -5
 created_at: 2013-06-20
 updated: 2026-11-18
-last_verified_at: 2026-11-18
-last_verified_with: "strftime, JavaScript, PHP, Go, Java, Swift and C# date APIs."
+last_verified_at: 2026-12-12
+last_verified_with: "GNU strftime, JavaScript Intl (Node 26.15.0), Go 1.27.5, PHP, Java 25, Swift and C# date APIs."
 tier: t2
 fragments:
   - "YYYY-MM-DD"

@@ -5,7 +5,7 @@ logo: { set: icon-park-outline, name: toolkit }
 category: Ruby libraries
 created_at: 2024-09-24
 updated: 2026-11-18
-last_verified_at: 2026-11-18
+last_verified_at: 2026-12-12
 last_verified_with: "packs 0.3.0."
 tier: t2
 fragments:

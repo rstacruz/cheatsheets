@@ -7,8 +7,8 @@ logo: { src: /assets/logos/pm2.svg, mono: true }
 category: Node.js libraries
 created_at: 2017-10-31
 updated: 2026-11-18
-last_verified_at: 2026-11-18
-last_verified_with: "PM2 7.1.2."
+last_verified_at: 2026-12-12
+last_verified_with: "PM2 7.1.4."
 tier: t2
 fragments:
   - "pm2 start"

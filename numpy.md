@@ -205,6 +205,9 @@ See: [boolean indexing](https://numpy.org/doc/stable/user/basics.indexing.html#b
 
 ### Index with lists of positions
 
+![Index 2 picks 30 once, while index 0 picks the same 10 twice, so x[[2, 0, 0]] becomes [30, 10, 10]](/assets/illustrations/numpy-fancy.svg "A list of positions gathers elements in list order — repeats are allowed")
+<!-- {: .-figure } -->
+
 ```python
 x = np.array([10, 20, 30, 40])
 
@@ -322,6 +325,9 @@ See: [available ufuncs](https://numpy.org/doc/stable/reference/ufuncs.html)
 
 ### Reduce with a ufunc
 
+![Each input folded in keeps the running product: 1, then ×2 = 2, then ×3 = 6, then ×4 = 24](/assets/illustrations/numpy-accumulate.svg "accumulate returns every running total, so the last value is the full product.")
+<!-- {: .-figure } -->
+
 ```python
 np.add.reduce(np.array([1, 2, 3]))
 # 6
@@ -357,6 +363,9 @@ np.column_stack([p, q])  # array([[1, 3], [2, 4]])
 See: [joining arrays](https://numpy.org/doc/stable/reference/routines.array-manipulation.html#joining-arrays)
 
 ### Split arrays
+
+![One strip [0,1,2,3,4,5] cut after 1 and after 3 becomes three equal pieces [0,1], [2,3], and [4,5]](/assets/illustrations/numpy-split.svg "Cuts between 1|2 and 3|4 drop each pair straight down into its own piece — the middle piece, tinted, is array([2, 3]).")
+<!-- {: .-figure } -->
 
 ```python
 x = np.arange(6)
@@ -516,6 +525,9 @@ np.argsort(x)
 See: [sorting routines](https://numpy.org/doc/stable/reference/routines.sort.html)
 
 ### Select and deduplicate
+
+![Second copies dimmed and dropped, leaving one sorted copy of each value](/assets/illustrations/numpy-unique.svg "`np.unique` keeps one copy of each value and sorts the rest")
+<!-- {: .-figure } -->
 
 ```python
 m = np.array([[1, 2, 3],

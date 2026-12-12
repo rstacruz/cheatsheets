@@ -1,0 +1,421 @@
+---
+title: eza
+subtitle: Modern ls replacement
+logo: { set: icon-park-outline, name: folder }
+category: Linux
+tier: t2
+created_at: 2026-12-12
+updated: 2026-12-12
+last_verified_at: 2026-12-12
+last_verified_with: "eza 0.23.5."
+fragments:
+  - "eza"
+  - "eza -l"
+  - "--icons"
+  - "--git"
+  - "-T"
+  - "--level=2"
+  - "-a"
+  - "-s size"
+  - "-s modified"
+  - "-I '*.log'"
+  - "-lh"
+  - "--time-style"
+  - "-D"
+  - "-1"
+  - "--hyperlink"
+  - "--total-size"
+keywords: [ls replacement, tree view, git status, icons, ls]
+intro: |
+  [eza](https://eza.rocks/) is a modern replacement for `ls` with colour, icons, Git status, and a tree view in one binary.
+links:
+  - title: eza homepage
+    url: https://eza.rocks/
+  - title: eza manual (eza.1.md)
+    url: https://github.com/eza-community/eza/blob/main/man/eza.1.md
+  - title: GitHub repository
+    url: https://github.com/eza-community/eza
+  - title: Install instructions
+    url: https://github.com/eza-community/eza/blob/main/INSTALL.md
+---
+
+## Install
+
+### Install eza
+
+```bash
+cargo install eza
+brew install eza
+sudo pacman -S eza
+```
+
+`cargo install eza` works anywhere Rust does; distro packages cover Linux and macOS. See [INSTALL.md](https://github.com/eza-community/eza/blob/main/INSTALL.md) for every method.
+
+### Verify install
+
+```bash
+eza --version
+# v0.23.5 [+git]
+```
+
+The `[+git]` build enables `--git` and `--git-ignore`; without it those flags are missing.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#meta-options)
+
+## Everyday listing
+
+### List files
+<!-- {: .-prime} -->
+
+```bash
+eza
+```
+<!-- {: data-highlight="eza"} -->
+
+#### Output
+
+```text
+Cargo.toml  debug.log  docs  readme-link
+README.md   src
+```
+
+Grid by default, unlike `ls`. Colour and icons appear on a terminal and drop out when piped.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
+
+### Long format
+
+```bash
+eza -l --icons --git
+```
+<!-- {: data-highlight="-l"} -->
+
+
+One row per file with permissions, size, owner, and date. `--git` adds staged and unstaged status; icons need a Nerd Font.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
+
+### Tree view
+
+```bash
+eza -T
+eza -T --level=2 src/
+```
+<!-- {: data-highlight="-T"} -->
+
+`-T` recurses as a tree instead of listing each directory separately. `--level` caps the depth, so big repos stay scannable.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
+
+### Show hidden files
+
+```bash
+eza -a
+eza -l --icons --git -a
+```
+<!-- {: data-highlight="-a"} -->
+
+`-a` adds dotfiles such as `.gitignore`. Run it twice (`-aa`) to also show `.` and `..`.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options)
+
+## Replace ls
+
+### Use eza as ls
+
+#### Bash and zsh
+
+```sh
+alias ls='eza -l --icons --git'
+alias la='eza -la --icons --git'
+alias lt='eza -T --level=2 --icons'
+```
+
+#### Fish
+
+```fish
+alias ls 'eza -l --icons --git'
+alias la 'eza -la --icons --git'
+alias lt 'eza -T --level=2 --icons'
+```
+
+Keep `ls` itself working for scripts: eza accepts most `ls` flags but is not flag-compatible.
+
+See: [examples](https://github.com/eza-community/eza/blob/main/man/eza.1.md#examples)
+
+
+### Alias eza for defaults
+
+```bash
+alias eza='eza --icons --group-directories-first'
+```
+
+Flags you type later override the alias (rightmost wins), so `eza -l` still works. `EZA_STRICT=1` turns conflicting flags into errors, for wrapper scripts.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#eza_strict)
+
+## Columns and sizes
+
+### Header and totals
+
+```bash
+eza -lh
+eza -lh --total-size
+```
+<!-- {: data-highlight="--total-size"} -->
+
+`-h` labels each column. `--total-size` shows a directory's recursive size instead of `-`; `-B` prints raw bytes.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
+
+### Extra columns
+
+```bash
+eza -l -i -H -g
+```
+<!-- {: data-highlight="-i; -H"} -->
+
+`-i` adds the inode, `-H` the hard-link count, and `-g` the group. `-o` shows octal permissions; `-n` swaps names for numeric IDs.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
+
+### Hide columns
+
+```bash
+eza -l --no-permissions --no-user --no-time
+```
+
+`--no-permissions`, `--no-filesize`, `--no-user`, and `--no-time` each drop one column. Handy in narrow panes.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
+
+## Dates and times
+<!-- {: .-three-column} -->
+
+### Human dates
+
+```bash
+eza -l --time-style=relative
+eza -l --time-style=long-iso
+```
+<!-- {: data-highlight="--time-style=relative"} -->
+
+`relative` prints `now`, `5 minutes ago`, `2 weeks`. Styles are `default`, `iso`, `long-iso`, `full-iso`, or a custom `+FORMAT`.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
+
+### Pick the timestamp
+
+```bash
+eza -l -t accessed
+eza -l -m -U
+```
+
+`-t` picks one field (`modified`, `changed`, `accessed`, `created`). `-m`, `-u`, `--changed`, and `-U` add columns side by side instead.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
+
+## Git status
+
+### Per-file status
+
+```bash
+eza -l --git
+```
+<!-- {: data-highlight="--git"} -->
+
+#### Status codes
+
+| Code | Meaning |
+| ---- | ------- |
+| `M`  | Modified |
+| `N`  | New file |
+| `D`  | Deleted |
+| `R`  | Renamed |
+| --- | --- |
+| `T`  | Type changed |
+| `I`  | Ignored |
+| `U`  | Conflicted |
+| `-`  | Unchanged |
+<!-- {: .-headers} -->
+
+First character is staged, second unstaged; `-` means unchanged in that column. Directories take the status of their contents.
+
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
+
+### Per-repository status
+
+```bash
+eza -l --git-repos ~/src
+eza -l --git-repos-no-status ~/src
+```
+
+`--git-repos` prints `|` for clean, `+` for dirty, and `~` for unknown. The no-status form skips the check and is much faster.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
+
+### Respect .gitignore
+
+```bash
+eza --git-ignore
+eza -T --git-ignore --level=2
+```
+<!-- {: data-highlight="--git-ignore"} -->
+
+`--git-ignore` drops files named in `.gitignore`. It needs a `[+git]` build, like the other Git flags.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options)
+
+## Tree and recursion
+<!-- {: .-three-column} -->
+
+### Limit the depth
+
+```bash
+eza -T --level=2
+eza -lT --level=3 src/
+```
+<!-- {: data-highlight="--level=2"} -->
+
+`-L` is the short form. Combine with `-l` for a long tree (`-lT`) with metadata on every entry.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options)
+
+### Follow symlinks
+
+```bash
+eza -T --follow-symlinks
+eza -lX link.txt
+```
+
+`--follow-symlinks` recurses into linked directories. `-X` dereferences links when showing metadata, so a link row describes its target.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
+
+### Recurse without a tree
+
+```bash
+eza -R src/
+```
+
+`-R` lists each directory's contents flat, in `ls -R` style. Prefer `-T` when the nesting itself is the point.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
+
+## Sorting
+
+### Sort by a field
+
+```bash
+eza -l -s size -r
+eza -l -s modified -r
+```
+<!-- {: data-highlight="-s size"} -->
+
+#### Fields
+
+| Field | Sorts by |
+| ----- | -------- |
+| `name` | File name (case-insensitive) |
+| `Name` | File name (uppercase first) |
+| `extension` | File extension |
+| `size` | File size |
+| --- | --- |
+| `modified` | Modification time (`date`, `time`, `newest`) |
+| `accessed`, `changed`, `created` | Other timestamps |
+| `type`, `inode` | Kind, then name; inode number |
+| `none` | Directory order, unsorted |
+<!-- {: .-headers} -->
+
+`-r` reverses the order, so `-s size -r` is largest first. Capital fields sort `A` before `a`; lowercase fields mix case.
+
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options)
+
+### Group directories
+
+```bash
+eza --group-directories-first
+eza --group-directories-last
+```
+
+Directories lead (or trail) the listing regardless of `-s`. The default mixes them in with files.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options)
+
+## Filtering
+<!-- {: .-three-column} -->
+
+### Show dotfiles
+
+```bash
+eza -a
+eza -aa
+eza -A
+```
+
+`-a` shows hidden files; twice also shows `.` and `..`. `-A` matches plain `-a` and exists for `ls -A` compatibility.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options)
+
+### Only dirs or files
+
+```bash
+eza -D
+eza -f
+eza -D --no-symlinks
+```
+
+`-D` lists directories only, `-f` files only. `--no-symlinks` drops links; `--show-symlinks` keeps them with `-D`/`-f`.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options)
+
+### Exclude with globs
+
+```bash
+eza -I '*.log'
+eza -I '*.log|build'
+```
+<!-- {: data-highlight="-I '*.log'"} -->
+
+`-I` takes pipe-separated globs. Pair it with `--git-ignore` to hide both patterns and ignored files.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options)
+
+## Display options
+<!-- {: .-three-column} -->
+
+### Icons and colour
+
+```bash
+eza -l --icons=always --color=always
+eza -l --icons=never --color=never
+```
+
+`auto` (default) drops icons and colour when piped, which breaks previews and scripts. Force `always` there; `EZA_COLORS` tunes the palette.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
+
+### Classify names
+
+```bash
+eza -1 --classify=always
+eza --hyperlink
+```
+
+`-F` appends `/` to directories (and `*`, `@`, `|` to executables, links, FIFOs). `--hyperlink` makes names clickable where the terminal supports it.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
+
+### Grid and width
+
+```bash
+eza --across
+eza -w 80
+eza -1
+```
+
+The grid fills columns top-to-bottom; `--across` goes row by row. `-w` sets the column width, and `-1` prints one entry per line.
+
+See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)

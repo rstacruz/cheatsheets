@@ -187,6 +187,9 @@ See: [broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html)
 
 ### Filter with a boolean mask
 
+![Applying m greater than 3 keeps only the values above 3, so m[mask] returns the single row 4, 5, 6](/assets/illustrations/numpy-mask.svg "m > 3 marks the bottom row — indexing with the mask keeps 4, 5, 6 and drops the rest")
+<!-- {: .-figure } -->
+
 ```python
 m = np.array([[1, 2, 3],
               [4, 5, 6]])
@@ -215,6 +218,9 @@ Fancy indexing reads and repeats elements; the result is always a copy.
 See: [fancy indexing](https://numpy.org/doc/stable/user/basics.indexing.html#advanced-indexing)
 
 ### Copy to detach a view
+
+![A reshape shares x's buffer, so writes through the view rewrite x; a copy gets its own buffer, so writes through it stay local](/assets/illustrations/numpy-views.svg "Views point at the original buffer; copies point at their own — detach with .copy() before mutating")
+<!-- {: .-figure } -->
 
 ```python
 x = np.arange(6)
@@ -332,6 +338,9 @@ See: [ufunc methods](https://numpy.org/doc/stable/reference/generated/numpy.ufun
 ## Stacking and splitting
 
 ### Join arrays
+
+![Same p=[1,2] and q=[3,4] become rows with vstack, columns with column_stack, and one flat row with concatenate](/assets/illustrations/numpy-join.svg "vstack keeps each input as a row, column_stack makes each input a column, and concatenate flattens them into one row.")
+<!-- {: .-figure } -->
 
 ```python
 p = np.array([1, 2])
@@ -487,6 +496,9 @@ See: [shuffling](https://numpy.org/doc/stable/reference/random/generated/numpy.r
 ## Sorting and searching
 
 ### Sort and argsort
+
+![`argsort` returns where each sorted value came from, not the values](/assets/illustrations/numpy-argsort.svg "Indices ride along under their values, so `x[np.argsort(x)]` sorts `x`")
+<!-- {: .-figure } -->
 
 ```python
 x = np.array([3, 1, 2])

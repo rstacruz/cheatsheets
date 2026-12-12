@@ -169,6 +169,9 @@ const headingStyles = {
           grid-template-rows: 1fr;
           visibility: visible;
         }
+        button[data-nav-group-button] {
+          display: none;
+        }
       </style>
     </noscript>
   </Fragment>
@@ -297,9 +300,11 @@ const headingStyles = {
           ?.classList.toggle('is-expanded', expanded)
       }
       const expandNavGroup = (slug) =>
-        navGroups.forEach((group) =>
-          setGroupExpanded(group, group.getAttribute('data-nav-group') === slug)
-        )
+        navGroups.forEach((group) => {
+          const isTarget = group.getAttribute('data-nav-group') === slug
+          const hasFocus = group.contains(document.activeElement)
+          setGroupExpanded(group, isTarget || hasFocus)
+        })
       navGroups.forEach((group) => {
         group
           .querySelector('[data-nav-group-button]')
@@ -333,6 +338,7 @@ const headingStyles = {
             expandNavGroup(group?.getAttribute('data-nav-group') ?? null)
           }
         })
+        if (!slug) expandNavGroup(null)
       }
 
       // Pause scrollspy while a click-driven smooth scroll is in flight so
@@ -347,6 +353,14 @@ const headingStyles = {
           const resume = () => {
             document.removeEventListener('scrollend', resume)
             scrollspyPaused = false
+            const bandBottom = window.innerHeight * 0.25
+            let current = null
+            categoryHeadings.forEach((heading) => {
+              if (heading.getBoundingClientRect().top <= bandBottom) {
+                current = heading.getAttribute('data-home-category')
+              }
+            })
+            setCurrentCategory(current)
           }
           document.addEventListener('scrollend', resume, { once: true })
           scrollspyResumeTimer = setTimeout(resume, 1200)

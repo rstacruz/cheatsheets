@@ -33,17 +33,19 @@
   <text class="ill-dir mono" x="42" y="92" font-size="9">src/</text>
 
   <!-- Row 1: docs/ -->
-  <g transform="translate(152,83)">
+  <g transform="translate(160,
+83)">
     <path class="ill-dir" d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3l1.8 2h3.2A1.5 1.5 0 0 1 12 5.5v4A1.5 1.5 0 0 1 10.5 11H2.5A1.5 1.5 0 0 1 1 9.5z" />
   </g>
-  <text class="ill-dir mono" x="172" y="92" font-size="9">docs/</text>
+  <text class="ill-dir mono" x="180"
+ y="92" font-size="9">docs/</text>
 
   <!-- Row 1: Cargo.toml -->
-  <g transform="translate(282,83)">
+  <g transform="translate(292,83)">
     <path class="ill-glyph" d="M3 1h4l3 3v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
     <path class="ill-glyph" d="M7 1v3h3" />
   </g>
-  <text class="ill-ink mono" x="302" y="92" font-size="9">Cargo.toml</text>
+  <text class="ill-ink mono" x="312" y="92" font-size="9">Cargo.toml</text>
 
   <!-- Row 2: README.md -->
   <g transform="translate(22,111)">
@@ -54,20 +56,22 @@
   <text class="ill-ink mono" x="42" y="120" font-size="9">README.md</text>
 
   <!-- Row 2: main.rs -->
-  <g transform="translate(152,111)">
+  <g transform="translate(160,
+111)">
     <path class="ill-glyph" d="M3 1h4l3 3v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
     <path class="ill-glyph" d="M7 1v3h3" />
     <path class="ill-glyph" d="M4.6 4.8 2.8 6.2l1.8 1.4M7.4 4.8l1.8 1.4-1.8 1.4" />
   </g>
-  <text class="ill-ink mono" x="172" y="120" font-size="9">main.rs</text>
+  <text class="ill-ink mono" x="180"
+ y="120" font-size="9">main.rs</text>
 
   <!-- Row 2: screenshot.png -->
-  <g transform="translate(282,111)">
+  <g transform="translate(292,111)">
     <rect class="ill-glyph" x="1" y="2" width="10" height="8" rx="1" />
     <circle class="ill-glyph-fill" cx="4" cy="5" r="1" />
     <path class="ill-glyph" d="M1.5 9.5 4.5 6.5l2 2 2-2.5 2 2.5" />
   </g>
-  <text class="ill-ink mono" x="302" y="120" font-size="9">screenshot.png</text>
+  <text class="ill-ink mono" x="312" y="120" font-size="9">screenshot.png</text>
 
   <!-- Row 3: latest -->
   <g transform="translate(22,139)">
@@ -77,19 +81,21 @@
   <text class="ill-ink mono" x="42" y="148" font-size="8">latest<tspan class="ill-mute"> -&gt; releases/v2</tspan></text>
 
   <!-- Row 3: run.sh -->
-  <g transform="translate(152,139)">
+  <g transform="translate(160,
+139)">
     <rect class="ill-glyph" x="1" y="2" width="10" height="8" rx="1" />
     <path class="ill-glyph" d="M3.5 5l2 1.5-2 1.5M6.5 8.2h2" />
   </g>
-  <text class="ill-ink mono" x="172" y="148" font-size="9">run.sh</text>
+  <text class="ill-ink mono" x="180"
+ y="148" font-size="9">run.sh</text>
 
   <!-- Row 3: build.sh -->
-  <g transform="translate(282,139)">
+  <g transform="translate(292,139)">
     <path class="ill-glyph" d="M3 1h4l3 3v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
     <path class="ill-glyph" d="M7 1v3h3" />
     <circle class="ill-glyph" cx="6" cy="7.4" r="1.8" />
     <circle class="ill-glyph-fill" cx="6" cy="7.4" r="0.7" />
     <path class="ill-glyph" d="M6 4.6v1M6 9.2v1M3.2 7.4h1M7.8 7.4h1" />
   </g>
-  <text class="ill-ink mono" x="302" y="148" font-size="9">build.sh</text>
+  <text class="ill-ink mono" x="312" y="148" font-size="9">build.sh</text>
 </svg>

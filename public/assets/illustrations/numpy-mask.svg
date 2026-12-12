@@ -1,0 +1,74 @@
+<svg class="fig-numpy-mask" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="Applying m greater than 3 keeps only the values above 3, so m[mask] returns the single row 4, 5, 6.">
+  <style>
+    .fig-numpy-mask .cell { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .fig-numpy-mask .cell-dim { fill: var(--muted-foreground); fill-opacity: 0.08; stroke: var(--border); stroke-width: 1; }
+    .fig-numpy-mask .cell-sel { fill: var(--primary); fill-opacity: 0.22; stroke: var(--border); stroke-width: 1; }
+    .fig-numpy-mask .sel-frame { fill: none; stroke: var(--primary); stroke-width: 1.5; }
+    .fig-numpy-mask .num { font-family: var(--font-mono); font-size: 13px; fill: var(--foreground); text-anchor: middle; }
+    .fig-numpy-mask .num-mute { font-family: var(--font-mono); font-size: 13px; fill: var(--muted-foreground); text-anchor: middle; }
+    .fig-numpy-mask .bool { font-family: var(--font-mono); font-size: 9px; text-anchor: middle; }
+    .fig-numpy-mask .bool-true { fill: var(--foreground); }
+    .fig-numpy-mask .bool-false { fill: var(--muted-foreground); }
+    .fig-numpy-mask .panel-id { font-family: var(--font-mono); font-size: 12px; fill: var(--muted-foreground); text-anchor: middle; }
+    .fig-numpy-mask .panel-label { font-family: var(--font-body); font-size: 11px; fill: var(--muted-foreground); text-anchor: middle; }
+    .fig-numpy-mask .arrow-label { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); text-anchor: middle; }
+    .fig-numpy-mask .arrow { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .fig-numpy-mask .head { fill: var(--primary); }
+  </style>
+
+  <!-- Panel 1: m = [[1,2,3],[4,5,6]] — 1,2,3 muted to foreshadow the mask. Grid x=10..112, y=62..130, centreline y=96 -->
+  <text class="panel-id" x="61" y="52">m</text>
+  <g>
+    <rect class="cell" x="10" y="62" width="34" height="34" />
+    <rect class="cell" x="44" y="62" width="34" height="34" />
+    <rect class="cell" x="78" y="62" width="34" height="34" />
+    <rect class="cell" x="10" y="96" width="34" height="34" />
+    <rect class="cell" x="44" y="96" width="34" height="34" />
+    <rect class="cell" x="78" y="96" width="34" height="34" />
+  </g>
+  <g class="num-mute">
+    <text x="27" y="83">1</text><text x="61" y="83">2</text><text x="95" y="83">3</text>
+  </g>
+  <g class="num">
+    <text x="27" y="117">4</text><text x="61" y="117">5</text><text x="95" y="117">6</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 on centreline y=96, head on panel 2 border (x=156), shaft from panel 1 border (x=112) -->
+  <line class="arrow" x1="112" y1="96" x2="148" y2="96" />
+  <path class="head" d="M156 96 l-8 -4 v8 z" />
+  <text class="arrow-label" x="134" y="88">m &gt; 3</text>
+
+  <!-- Panel 2: mask m > 3 — top row False (dim), bottom row True (primary tint). Grid x=156..258 -->
+  <text class="panel-id" x="207" y="52">mask</text>
+  <g>
+    <rect class="cell-dim" x="156" y="62" width="34" height="34" />
+    <rect class="cell-dim" x="190" y="62" width="34" height="34" />
+    <rect class="cell-dim" x="224" y="62" width="34" height="34" />
+    <rect class="cell-sel" x="156" y="96" width="34" height="34" />
+    <rect class="cell-sel" x="190" y="96" width="34" height="34" />
+    <rect class="cell-sel" x="224" y="96" width="34" height="34" />
+  </g>
+  <g class="bool bool-false">
+    <text x="173" y="82">False</text><text x="207" y="82">False</text><text x="241" y="82">False</text>
+  </g>
+  <g class="bool bool-true">
+    <text x="173" y="116">True</text><text x="207" y="116">True</text><text x="241" y="116">True</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 on centreline y=96, head on result border (x=302) -->
+  <line class="arrow" x1="258" y1="96" x2="294" y2="96" />
+  <path class="head" d="M302 96 l-8 -4 v8 z" />
+  <text class="arrow-label" x="280" y="88">m[mask]</text>
+
+  <!-- Panel 3: result strip [4,5,6], centred on y=96. Grid x=302..404, y=79..113 -->
+  <text class="panel-label" x="353" y="52">result</text>
+  <g>
+    <rect class="cell-sel" x="302" y="79" width="34" height="34" />
+    <rect class="cell-sel" x="336" y="79" width="34" height="34" />
+    <rect class="cell-sel" x="370" y="79" width="34" height="34" />
+  </g>
+  <rect class="sel-frame" x="302" y="79" width="102" height="34" />
+  <g class="num">
+    <text x="319" y="100">4</text><text x="353" y="100">5</text><text x="387" y="100">6</text>
+  </g>
+</svg>

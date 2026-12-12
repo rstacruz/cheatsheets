@@ -1,0 +1,104 @@
+<svg class="np-argsort" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .np-argsort .np-panel {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+    .np-argsort .np-cell {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+    .np-argsort .np-value {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .np-argsort .np-index {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .np-argsort .np-label {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .np-argsort .np-idx {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .np-argsort .np-code {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .np-argsort .np-code-dim {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-anchor: end;
+    }
+    .np-argsort .np-caption {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-anchor: middle;
+    }
+    .np-argsort .np-arrow {
+      stroke: var(--foreground);
+      stroke-width: 1.5;
+      fill: none;
+    }
+    .np-argsort .np-head { fill: var(--foreground); }
+  </style>
+
+  <!-- BEFORE: x = [3, 1, 2], indices 0, 1, 2 underneath -->
+  <rect class="np-panel" x="100" y="6" width="220" height="76" rx="8" />
+  <text class="np-label" x="112" y="21">BEFORE</text>
+  <text class="np-code-dim" x="308" y="21">x = [3, 1, 2]</text>
+
+  <rect class="np-cell" x="132" y="26" width="48" height="34" rx="6" />
+  <rect class="np-cell" x="186" y="26" width="48" height="34" rx="6" />
+  <rect class="np-cell" x="240" y="26" width="48" height="34" rx="6" />
+  <text class="np-value" x="156" y="48">3</text>
+  <text class="np-value" x="210" y="48">1</text>
+  <text class="np-value" x="264" y="48">2</text>
+
+  <text class="np-idx" x="112" y="74">idx</text>
+  <text class="np-index" x="156" y="74">0</text>
+  <text class="np-index" x="210" y="74">1</text>
+  <text class="np-index" x="264" y="74">2</text>
+
+  <!-- argsort arrow: head lands on the AFTER panel border -->
+  <line class="np-arrow" x1="210" y1="82" x2="210" y2="93" />
+  <path class="np-head" d="M203.5 92.5 L210 100 L216.5 92.5 Z" />
+  <text class="np-code" x="220" y="96">np.argsort(x) → [1, 2, 0]</text>
+
+  <!-- AFTER: [1, 2, 3], original indices carried underneath -->
+  <rect class="np-panel" x="100" y="100" width="220" height="76" rx="8" />
+  <text class="np-label" x="112" y="115">AFTER</text>
+  <text class="np-code-dim" x="308" y="115">sorted values</text>
+
+  <rect class="np-cell" x="132" y="120" width="48" height="34" rx="6" />
+  <rect class="np-cell" x="186" y="120" width="48" height="34" rx="6" />
+  <rect class="np-cell" x="240" y="120" width="48" height="34" rx="6" />
+  <text class="np-value" x="156" y="142">1</text>
+  <text class="np-value" x="210" y="142">2</text>
+  <text class="np-value" x="264" y="142">3</text>
+
+  <text class="np-idx" x="112" y="168">idx</text>
+  <text class="np-index" x="156" y="168">1</text>
+  <text class="np-index" x="210" y="168">2</text>
+  <text class="np-index" x="264" y="168">0</text>
+
+  <text class="np-caption" x="210" y="193">x[np.argsort(x)] → [1, 2, 3]</text>
+</svg>

@@ -1,7 +1,7 @@
 ---
 title: Zustand
 subtitle: Small React state manager
-logo: { set: icon-park-outline, name: database-code }
+logo: { src: /assets/logos/zustand.svg, mono: true }
 category: JavaScript frameworks
 created_at: 2026-12-13
 updated: 2026-12-13

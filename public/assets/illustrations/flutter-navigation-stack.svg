@@ -1,0 +1,38 @@
+<svg class="ill-flutter-nav-stack" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-flutter-nav-stack .back { fill: var(--background); stroke: var(--border); stroke-width: 1.4; }
+    .ill-flutter-nav-stack .front { fill: var(--card); stroke: var(--primary); stroke-width: 1.4; }
+    .ill-flutter-nav-stack .line { stroke: var(--border); stroke-width: 2; stroke-linecap: round; }
+    .ill-flutter-nav-stack .arrow { fill: none; stroke: var(--primary); stroke-width: 1.8; }
+    .ill-flutter-nav-stack .arrow-head { fill: var(--primary); }
+    .ill-flutter-nav-stack .ink { fill: var(--foreground); }
+    .ill-flutter-nav-stack .mute { fill: var(--muted-foreground); }
+    .ill-flutter-nav-stack text { font-family: var(--font-body); font-size: 11px; }
+    .ill-flutter-nav-stack .mono { font-family: var(--font-mono); font-size: 10px; }
+  </style>
+  <defs>
+    <marker id="fln-push" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow-head" d="M0 0L10 5L0 10z" />
+    </marker>
+    <marker id="fln-pop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow-head" d="M0 0L10 5L0 10z" />
+    </marker>
+  </defs>
+
+  <!-- HomePage peeking out behind, top-left -->
+  <rect class="back" x="55" y="25" width="180" height="140" rx="8" />
+  <text class="mute mono" x="67" y="47">HomePage</text>
+  <line class="line" x1="67" y1="138" x2="110" y2="138" />
+
+  <!-- DetailsPage slid over it, offset down-right -->
+  <rect class="front" x="125" y="45" width="180" height="140" rx="8" />
+  <text class="ink mono" x="139" y="70">DetailsPage</text>
+  <line class="line" x1="139" y1="88" x2="270" y2="88" />
+  <line class="line" x1="139" y1="104" x2="240" y2="104" />
+
+  <!-- Push: rightward onto the front page's left border; pop: back left -->
+  <line class="arrow" x1="72" y1="88" x2="123" y2="88" marker-end="url(#fln-push)" />
+  <text class="mute mono" x="98" y="80" text-anchor="middle">push</text>
+  <line class="arrow" x1="123" y1="112" x2="57" y2="112" marker-end="url(#fln-pop)" />
+  <text class="mute mono" x="98" y="128" text-anchor="middle">pop</text>
+</svg>

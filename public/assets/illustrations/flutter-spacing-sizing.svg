@@ -1,0 +1,24 @@
+<svg class="ill-flutter-spacing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-flutter-spacing .outer { fill: none; stroke: var(--border); stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .ill-flutter-spacing .padded { fill: var(--background); stroke: var(--primary); stroke-width: 1.4; }
+    .ill-flutter-spacing .fixed { fill: var(--card); stroke: var(--border); stroke-width: 1.4; }
+    .ill-flutter-spacing .ink { fill: var(--foreground); }
+    .ill-flutter-spacing .mute { fill: var(--muted-foreground); }
+    .ill-flutter-spacing text { font-family: var(--font-body); font-size: 11px; }
+    .ill-flutter-spacing .mono { font-family: var(--font-mono); font-size: 10px; }
+    .ill-flutter-spacing .small { font-size: 9px; }
+  </style>
+
+  <!-- Center region (dashed): content is centered inside it -->
+  <rect class="outer" x="55" y="20" width="310" height="160" rx="8" />
+  <text class="mute mono" x="68" y="42">Center</text>
+
+  <!-- Padding box: 16 units of inset on every side -->
+  <rect class="padded" x="125" y="45" width="220" height="110" rx="6" />
+  <text class="ink mono small" x="134" y="58">Padding · 16</text>
+
+  <!-- SizedBox: fixed 120 x 48 logical pixels -->
+  <rect class="fixed" x="141" y="61" width="188" height="78" rx="5" />
+  <text class="ink mono" x="235" y="105" text-anchor="middle">SizedBox 120 × 48</text>
+</svg>

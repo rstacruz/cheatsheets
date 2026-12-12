@@ -172,6 +172,34 @@ aws s3 cp dist/ s3://mybucket/dist/ --exclude "*" --include "*.js"
 <!-- {: data-highlight="--exclude; --include"} -->
 ````
 
+**In a hello-world card, the entry point is the lesson.** Tint `main()` (or `fun main`, `func main`), not the incidental `print(`/`echo` inside it — unless the card is about printing. Plumbing calls in setup blocks are never the tint.
+
+**Good:** the card teaches where execution starts, so `main()` is tinted.
+
+````md
+### Hello world
+
+```dart
+void main() {
+  print('Hello, Dart!');
+}
+```
+<!-- {: data-highlight="main()"} -->
+````
+
+**Bad:** the tint lands on the payload call instead of the entry point.
+
+````md
+### Hello world
+
+```dart
+void main() {
+  print('Hello, Dart!');
+}
+```
+<!-- {: data-highlight="print("} -->
+````
+
 ### code/no-install-highlight
 
 🤖 Check: `code/no-install-highlight`.
@@ -305,8 +333,7 @@ echo "${name:0:2}"
 <!-- {: data-highlight="${name/J/j}"} -->
 ````
 
-Long reference lists with no single lesson need no highlight; the card's
-`See:` line already points to the full reference.
+Reference lists with no single lesson need no highlight — long tables of flags, or short operator sets (`&&`, `==`, `>=`) alike; the card's `See:` line already points to the full reference.
 
 ### code/highlight-card-title
 
@@ -835,6 +862,30 @@ Structural typing needs no base class or inheritance.
 ````
 
 Terms like *protocol*, *generic*, *ParamSpec* and *structural typing* need this sentence. Obvious mechanics do not; see `prose/omit-redundant`.
+
+### prose/explain-the-choice
+
+When trailing prose is warranted, explain the choice the code leaves open: when to use this form, its limits, defaults, or failure modes. Restating the syntax adds nothing (`prose/omit-redundant`); saying when each form applies is the paragraph's job.
+
+**Bad:** restates the code; the reader still cannot choose between forms.
+
+````md
+```dart
+int add(int a, int b) => a + b;
+```
+
+Use `=>` when the body is a single expression; it returns implicitly.
+````
+
+**Good:** states the limit that decides between the forms.
+
+````md
+```dart
+int add(int a, int b) => a + b;
+```
+
+`=>` replaces braces and `return` for a single expression. It cannot hold statements, so keep multi-step bodies in `{...}`.
+````
 
 ### prose/no-marketing
 

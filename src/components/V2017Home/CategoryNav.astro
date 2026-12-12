@@ -7,20 +7,26 @@ export type CategoryNavGroup = {
   categories: { title: string; slug: string; count: number }[]
 }
 
-type Props = { groups: CategoryNavGroup[] }
+export type CategoryNavLink = { title: string; slug: string }
 
-const { groups } = Astro.props as Props
+type Props = { groups: CategoryNavGroup[]; highlights?: CategoryNavLink[] }
+
+const { groups, highlights = [] } = Astro.props as Props
 
 const groupTotal = (group: CategoryNavGroup) =>
   group.categories.reduce((total, category) => total + category.count, 0)
 
 const styles = {
   sidebar:
-    'CategoryNav__sidebar hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:max-h-none lg:overflow-y-auto lg:pl-6 lg:pt-6',
+    'CategoryNav__sidebar hidden lg:sticky lg:top-[64px] lg:block lg:h-[calc(100vh-64px)] lg:max-h-none lg:overflow-y-auto lg:pl-[25px] lg:pr-6 lg:pt-6',
   nav: 'CategoryNav__nav pb-8 pr-2',
   group: 'CategoryNav__group mb-5',
   groupLink:
     'CategoryNav__groupLink flex items-baseline justify-between gap-2 rounded-sm px-2 py-1 text-sm font-semibold text-heading no-underline hover:bg-muted',
+  highlightLink: cx(
+    'CategoryNav__highlightLink flex items-baseline gap-2 rounded-sm px-2 py-1 text-sm font-semibold text-heading no-underline',
+    'hover:bg-muted data-[current=true]:bg-muted data-[current=true]:text-primary'
+  ),
   subList: 'CategoryNav__subList m-0 mt-1 list-none p-0',
   subItem: 'CategoryNav__subItem',
   subLink: cx(
@@ -36,13 +42,36 @@ const styles = {
 
 <aside class={styles.sidebar}>
   <nav class={styles.nav} aria-label="Categories">
-    {groups.map((group) => (
+    {highlights.length > 0 && (
       <div class={styles.group}>
-        <a href={`#${group.categories[0]?.slug}`} class={styles.groupLink}>
+        {highlights.map((link) => (
+          <a
+            href={`#${link.slug}`}
+            data-home-cat-link={link.slug}
+            class={styles.highlightLink}
+          >
+            <span>{link.title}</span>
+          </a>
+        ))}
+      </div>
+    )}
+    {groups.map((group) => (
+      <div class={styles.group} data-nav-group={group.slug}>
+        <button
+          type="button"
+          data-nav-group-button
+          aria-expanded="false"
+          aria-controls={`nav-group-list-${group.slug}`}
+          class={styles.groupLink + ' w-full cursor-pointer text-left'}
+        >
           <span>{group.title}</span>
           <span class={styles.count}>{groupTotal(group)}</span>
-        </a>
-        <ul class={styles.subList}>
+        </button>
+        <ul
+          id={`nav-group-list-${group.slug}`}
+          data-nav-group-list
+          class={styles.subList + ' hidden'}
+        >
           {group.categories.map((category) => (
             <li class={styles.subItem}>
               <a

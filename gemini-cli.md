@@ -83,7 +83,7 @@ gemini -w                         # start in a new git worktree
 ```
 <!-- {: data-highlight="gemini -r latest"} -->
 
-Use `gemini -r <index>` or a session ID for older chats; `gemini --list-sessions` prints the indices. See: [CLI reference](https://geminicli.com/docs/cli/cli-reference/)
+Use `gemini -r <index>` or a session ID for older chats; `gemini --list-sessions` prints the indices. `-w` requires `experimental.worktrees: true` in settings. See: [CLI reference](https://geminicli.com/docs/cli/cli-reference/)
 
 ## CLI reference
 
@@ -311,7 +311,7 @@ Inside a session, `/mcp list` shows tools and `/mcp reload` restarts servers. Se
 ```
 <!-- {: data-highlight="mcpServers"} -->
 
-Use `url` with `type: "http"` for HTTP or `url` alone for SSE; `mcp.allowed` limits which ones load. See: [MCP configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers)
+Use `httpUrl` for HTTP streaming or `url` for SSE; `mcp.allowed` limits which ones load. See: [MCP configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers)
 
 ## Common workflows
 

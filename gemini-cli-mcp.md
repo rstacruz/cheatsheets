@@ -90,7 +90,7 @@ gemini mcp add --scope user db \
 ```
 <!-- {: data-highlight="mcpServers"} -->
 
-**Defines servers as JSON.** Use `url` with `type: "http"` for HTTP or `url` alone for SSE. See [server configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers).
+**Defines servers as JSON.** Use `httpUrl` for HTTP streaming or `url` for SSE. See [server configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers).
 
 ### List and remove servers
 <!-- {: .-snippet} -->
@@ -99,6 +99,6 @@ gemini mcp add --scope user db \
 gemini mcp list
 gemini mcp remove github
 ```
-<!-- {: data-highlight="gemini mcp list"} -->
+<!-- {: data-highlight="gemini mcp list; gemini mcp remove"} -->
 
 **Lists and removes configured servers.** In a session, `/mcp list` shows tools and `/mcp reload` restarts them. See [CLI reference](https://geminicli.com/docs/cli/cli-reference/#mcp-server-management).

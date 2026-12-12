@@ -26,7 +26,31 @@ export const trendingHistory: SheetList = [
   { slug: 'ollama', date: '2026-12-06' },
   { slug: 'rtorrent', date: '2026-12-06' },
   { slug: 'rsync', date: '2026-12-06' },
-  { slug: 'semver', date: '2026-12-06' }
+  { slug: 'semver', date: '2026-12-06' },
+  { slug: 'orca-bots', date: '2026-12-13' },
+  { slug: 'post-quantum-ssh', date: '2026-12-13' },
+  { slug: 'go', date: '2026-12-13' },
+  { slug: 'lua', date: '2026-12-13' },
+  { slug: 'mysql', date: '2026-12-13' },
+  { slug: 'curl', date: '2026-12-13' },
+  { slug: 'orca', date: '2026-12-13' },
+  { slug: 'docker-compose', date: '2026-12-13' },
+  { slug: 'oh-my-pi', date: '2026-12-13' },
+  { slug: 'homebrew', date: '2026-12-13' },
+  { slug: 'datetime', date: '2026-12-13' },
+  { slug: 'mattpocock-skills', date: '2026-12-13' },
+  { slug: 'kotlin', date: '2026-12-13' },
+  { slug: 'vim-diff', date: '2026-12-13' },
+  { slug: 'strata', date: '2026-12-13' },
+  { slug: 'pacman', date: '2026-12-13' },
+  { slug: 'herdr-app', date: '2026-12-13' },
+  { slug: 'makefile', date: '2026-12-13' },
+  { slug: 'css', date: '2026-12-13' },
+  { slug: 'resolutions', date: '2026-12-13' },
+  { slug: 'moment', date: '2026-12-13' },
+  { slug: 'herdr-tui', date: '2026-12-13' },
+  { slug: 'unsloth', date: '2026-12-13' },
+  { slug: 'rsync', date: '2026-12-13' }
 ]
 
 /** Fallback for the month shelf; real weeks take over. */

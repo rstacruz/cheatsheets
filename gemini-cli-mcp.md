@@ -7,10 +7,10 @@ category: Agents
 layout: snippet
 parent: /gemini-cli
 description: 'Add a server with `gemini mcp add`, choose `--scope user` or project scope, and check connections with `gemini mcp list` or `/mcp list`.'
-last_verified_with: "Gemini CLI 0.72.0."
+last_verified_with: "Gemini CLI 0.73.0."
 created_at: 2026-12-02
-updated: 2026-12-02
-last_verified_at: 2026-12-02
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 fragments:
   - "gemini mcp add"
   - "mcp list"

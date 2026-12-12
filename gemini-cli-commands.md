@@ -7,10 +7,10 @@ category: Agents
 layout: snippet
 parent: /gemini-cli
 description: 'Run `gemini` for the TUI, `gemini -p "query"` for one answer, `gemini -i "query"` to keep chatting, and `gemini -r latest` to resume.'
-last_verified_with: "Gemini CLI 0.72.0."
+last_verified_with: "Gemini CLI 0.73.0."
 created_at: 2026-12-02
-updated: 2026-12-02
-last_verified_at: 2026-12-02
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 fragments:
   - "gemini"
   - "gemini -p"

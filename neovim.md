@@ -4,9 +4,9 @@ subtitle: Lua-configured Vim fork
 logo: { src: /assets/logos/neovim.svg }
 category: Vim
 created_at: 2026-12-01
-updated: 2026-12-01
-last_verified_at: 2026-12-01
-last_verified_with: "Neovim 0.12.0."
+updated: 2026-12-13
+last_verified_at: 2026-12-13
+last_verified_with: "Neovim 0.13.0."
 tier: t1
 fragments:
   - "vim.opt"
@@ -250,11 +250,11 @@ vim.keymap.set(
   'n',
   '<leader>p',
   '"+p',
-  { buffer = true })
+  { buf = 0 })
 ```
-<!-- {: data-highlight="buffer = true"} -->
+<!-- {: data-highlight="buf = 0"} -->
 
-A mode list maps several modes; `buffer = true` scopes a map to one buffer.
+A mode list maps several modes; `buf = 0` scopes a map to the current buffer.
 
 See: [Key mappings](https://neovim.io/doc/user/map.html)
 
@@ -279,7 +279,7 @@ See: [Map leader](https://neovim.io/doc/user/map.html#mapleader)
 vim.keymap.del('n', '<leader>w')
 
 vim.keymap.del('n', '<leader>p',
-  { buffer = true })
+  { buf = 0 })
 ```
 <!-- {: data-highlight="vim.keymap.del"} -->
 
@@ -332,16 +332,16 @@ See: [Autocmd groups](https://neovim.io/doc/user/autocmd.html)
 
 ```lua
 vim.api.nvim_create_autocmd('BufEnter', {
-  buffer = 0,
+  buf = 0,
   once = true,
   callback = function(args)
     print(args.buf)
   end,
 })
 ```
-<!-- {: data-highlight="buffer = 0; once = true"} -->
+<!-- {: data-highlight="once = true"} -->
 
-`buffer = 0` watches the current buffer; `once = true` runs the command once.
+`buf = 0` watches the current buffer; `once = true` runs the command once.
 
 See: [Autocmd events](https://neovim.io/doc/user/autocmd.html)
 
@@ -463,7 +463,7 @@ vim.lsp.enable('lua_ls')
 ```
 <!-- {: data-highlight="vim.lsp.config; vim.lsp.enable"} -->
 
-Neovim 0.11+ reads built-in server configs directly: no lspconfig setup.
+`vim.lsp.enable()` needs no plugin. Server configs (`cmd`, `filetypes`) come from `lsp/<name>.lua` on your `runtimepath` (directories Neovim searches for runtime files, e.g. via nvim-lspconfig), or from your own `vim.lsp.config()` call.
 
 See: [LSP client](https://neovim.io/doc/user/lsp.html)
 
@@ -499,7 +499,7 @@ vim.keymap.set('n', '<leader>f',
 | `gO`  | Document symbols |
 <!-- {: .-shortcuts .-headers} -->
 
-Neovim creates these at startup; `grr` needs no custom map.
+`grr`, `grn`, … and `gO` are created at startup; `K` is buffer-local once LSP attaches.
 
 See: [LSP methods](https://neovim.io/doc/user/lsp.html), [LSP defaults](https://neovim.io/doc/user/lsp.html#lsp-defaults)
 

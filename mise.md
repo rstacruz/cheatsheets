@@ -4,9 +4,9 @@ subtitle: Dev tool version manager
 logo: { src: /assets/logos/mise.svg, mono: true }
 category: Package managers
 created_at: 2026-10-04
-updated: 2026-11-30
-last_verified_at: 2026-12-01
-last_verified_with: "mise 2026.10.17 APIs."
+updated: 2026-12-13
+last_verified_at: 2026-12-13
+last_verified_with: "mise 2026.12.7."
 tier: t1
 fragments:
   - "mise use"
@@ -359,7 +359,7 @@ trusted_config_paths = ["~/work/trusted"]
 ```
 <!-- {: data-highlight="trusted_config_paths"} -->
 
-Settings control mise itself; project env vars belong in `[env]`. Settings with no `--local` write to the global config.
+Settings control mise itself; project env vars belong in `[env]`. Settings with no `--local` write to the global config. `minimum_release_age` (default `24h`) holds back newly published versions.
 
 See: [Settings](https://mise.jdx.dev/configuration/settings.html)
 
@@ -384,6 +384,7 @@ See: [Environment variables](https://mise.jdx.dev/configuration/environment-vari
 mise trust --show            # trust status of nearby configs
 mise trust                   # trust the local config
 mise trust --all             # dir, parents, subdirs
+mise trust --worktrees       # trust this path in every checkout
 mise untrust mise.toml
 mise trust --ignore
 ```
@@ -540,10 +541,13 @@ depends_post = ["notify"]
 run = "cargo build"
 sources = ["src/**/*.rs", "Cargo.toml"]
 outputs = ["target/debug/app"]
-```
-<!-- {: data-highlight="depends; depends_post; sources; outputs"} -->
 
-`depends` runs first and only once; `depends_post` runs after; `sources`/`outputs` skip a task whose outputs are newer.
+[tasks.check]
+run = [{ parallel = ["cargo fmt --check", "cargo clippy"] }]
+```
+<!-- {: data-highlight="depends; parallel; sources; outputs"} -->
+
+`depends` runs first and only once; `depends_post` runs after; `sources`/`outputs` skip a task whose outputs are newer. A `{ parallel = [...] }` step runs its commands at the same time.
 
 See: [Task config](https://mise.jdx.dev/tasks/task-configuration.html)
 

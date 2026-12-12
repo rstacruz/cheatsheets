@@ -5,9 +5,9 @@ description: Gemini CLI commands, flags, headless runs, MCP servers, and setting
 logo: { src: /assets/logos/gemini.svg }
 category: Agents
 created_at: 2026-12-02
-updated: 2026-12-02
-last_verified_at: 2026-12-02
-last_verified_with: "Gemini CLI 0.72.0."
+updated: 2026-12-13
+last_verified_at: 2026-12-13
+last_verified_with: "Gemini CLI 0.73.0."
 tier: t1
 fragments:
   - "gemini"
@@ -68,7 +68,7 @@ brew install gemini-cli
 npx @google/gemini-cli
 ```
 
-Requires Node.js 20+. Windows uses the same npm command in PowerShell; release channels are `@latest`, `@preview`, and `@nightly`.
+Requires Node.js 20+; the same npm command works on Windows. Free and Google AI Pro/Ultra use [Antigravity CLI](./antigravity) since 2026-06-18; Gemini CLI targets Code Assist Standard/Enterprise plus legacy API or Vertex keys. Channels: `@latest`, `@preview`, `@nightly`.
 
 See: [Installation](https://geminicli.com/docs/get-started/installation/)
 
@@ -79,10 +79,11 @@ gemini                            # interactive TUI
 gemini "explain this repo"        # open the TUI with a prompt
 gemini -i "explain this repo"     # run prompt, then stay in TUI
 gemini -r latest "fix the tests"  # resume the last session
+gemini -w                         # start in a new git worktree
 ```
 <!-- {: data-highlight="gemini -r latest"} -->
 
-Use `gemini -r <index>` or a session ID for older chats; `gemini --list-sessions` prints the indices. See: [CLI reference](https://geminicli.com/docs/cli/cli-reference/)
+Use `gemini -r <index>` or a session ID for older chats; `gemini --list-sessions` prints the indices. `-w` requires `experimental.worktrees: true` in settings. See: [CLI reference](https://geminicli.com/docs/cli/cli-reference/)
 
 ## CLI reference
 
@@ -113,6 +114,7 @@ See: [CLI reference](https://geminicli.com/docs/cli/cli-reference/)
 | `-p, --prompt <text>`           | Run once, non-interactively   |
 | `-i, --prompt-interactive`      | Prompt, then keep the TUI     |
 | `-r, --resume <session>`        | Resume a saved session        |
+| `-w, --worktree [name]`         | Start in a new git worktree   |
 | ------------------------------- | ----------------------------- |
 | `--approval-mode <mode>`        | `default`, `auto_edit`, etc.  |
 | `-o, --output-format <format>`  | `text`, `json`, `stream-json` |
@@ -309,7 +311,7 @@ Inside a session, `/mcp list` shows tools and `/mcp reload` restarts servers. Se
 ```
 <!-- {: data-highlight="mcpServers"} -->
 
-Use `url` with `type: "http"` for HTTP or `url` alone for SSE; `mcp.allowed` limits which ones load. See: [MCP configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers)
+Use `httpUrl` for HTTP streaming or `url` for SSE; `mcp.allowed` limits which ones load. See: [MCP configuration](https://geminicli.com/docs/tools/mcp-server/#server-specific-configuration-mcpservers)
 
 ## Common workflows
 

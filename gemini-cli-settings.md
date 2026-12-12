@@ -7,10 +7,10 @@ category: Agents
 layout: snippet
 parent: /gemini-cli
 description: 'Edit `~/.gemini/settings.json` or `.gemini/settings.json`, open `/settings` in the TUI, and set keys such as `ui.theme` and `model.name`.'
-last_verified_with: "Gemini CLI 0.72.0."
+last_verified_with: "Gemini CLI 0.73.0."
 created_at: 2026-12-02
-updated: 2026-12-02
-last_verified_at: 2026-12-02
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 fragments:
   - "/settings"
   - "settings.json"

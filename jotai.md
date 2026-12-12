@@ -154,7 +154,7 @@ const fahrenheitAtom = atom(
 ```
 <!-- {: data-highlight="(get, set, fahrenheit)"} -->
 
-The write function receives the new value and can set any number of atoms. Its `get` is an untracked snapshot, unlike read's.
+The write function receives the new value and can set any number of atoms. Its `get` reads current values without subscribing, unlike read's tracked `get`.
 
 See: [atom](https://jotai.org/docs/core/atom)
 
@@ -196,6 +196,8 @@ See: [atomWithReset](https://jotai.org/docs/utilities/resettable)
 #### Read
 
 ```ts
+const userIdAtom = atom(1)
+
 const userAtom = atom(async (get, { signal }) => {
   const res = await fetch(
     `/api/users/${get(userIdAtom)}`,
@@ -342,7 +344,7 @@ Hydration runs once per store, so later prop changes are ignored. It is a client
 
 See: [useHydrateAtoms](https://jotai.org/docs/utilities/ssr)
 
-## Families and persistence
+## Families, persistence, and defaults
 
 ### Atoms per id
 
@@ -468,6 +470,8 @@ See: [splitAtom](https://jotai.org/docs/utilities/split)
 ```ts
 import { atomEffect } from 'jotai-effect'
 
+const themeAtom = atom('dark')
+
 export const logEffectAtom = atomEffect((get) => {
   console.log('theme is', get(themeAtom))
 })
@@ -531,7 +535,7 @@ See: [testing guide](https://jotai.org/docs/guides/testing)
 ### Test atoms without React
 
 ```ts
-import { createStore } from 'jotai'
+import { createStore } from 'jotai/vanilla'
 import { countAtom, doubledAtom } from './atoms'
 
 test('doubles the count', () => {

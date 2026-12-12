@@ -63,7 +63,7 @@ function NameField({ id }: { id: number }) {
 import { atomFamily } from 'jotai-family'
 import deepEqual from 'fast-deep-equal'
 
-const userAtom = atomFamily(
+const userByObjectAtom = atomFamily(
   (user: { id: number }) => atom(user),
   deepEqual,
 )

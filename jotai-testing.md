@@ -24,6 +24,7 @@ links:
 <!-- {: .-snippet} -->
 
 ```tsx
+import { Provider } from 'jotai'
 import {
   fireEvent,
   render,
@@ -31,7 +32,11 @@ import {
 } from '@testing-library/react'
 
 test('increments on click', () => {
-  render(<Counter />)
+  render(
+    <Provider>
+      <Counter />
+    </Provider>,
+  )
   const button = screen.getByRole('button')
   fireEvent.click(button)
   expect(button).toHaveTextContent('Count: 1')

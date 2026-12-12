@@ -1,0 +1,142 @@
+<svg class="ill-numpy-fancy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="x is [10, 20, 30, 40] at indices 0 to 3. Index 2 picks 30 once; index 0 is picked twice and forks to two 10 cells, so x[[2, 0, 0]] is [30, 10, 10].">
+  <style>
+    .ill-numpy-fancy .ill-cell {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.2;
+    }
+    .ill-numpy-fancy .ill-cell-picked { stroke: var(--primary); stroke-width: 1.5; }
+    .ill-numpy-fancy .ill-cell-tinted {
+      fill: var(--primary);
+      fill-opacity: 0.14;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .ill-numpy-fancy .ill-divider { stroke: var(--border); stroke-width: 1; }
+    .ill-numpy-fancy .ill-name {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .ill-numpy-fancy .ill-value {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .ill-numpy-fancy .ill-value-dim { fill: var(--muted-foreground); font-weight: 400; }
+    .ill-numpy-fancy .ill-index-label {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+    }
+    .ill-numpy-fancy .ill-index-label-hot { fill: var(--primary); font-weight: 600; }
+    .ill-numpy-fancy .ill-row-label {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 10.5px;
+    }
+    .ill-numpy-fancy .ill-card {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.2;
+    }
+    .ill-numpy-fancy .ill-card-hot { stroke: var(--primary); stroke-width: 1.5; }
+    .ill-numpy-fancy .ill-card-value {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .ill-numpy-fancy .ill-card-value-hot { fill: var(--primary); }
+    .ill-numpy-fancy .ill-arrow {
+      fill: none;
+      stroke: var(--muted-foreground);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ill-numpy-fancy .ill-arrow-hot {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ill-numpy-fancy .ill-head { fill: var(--muted-foreground); }
+    .ill-numpy-fancy .ill-head-hot { fill: var(--primary); }
+    .ill-numpy-fancy .ill-arrow-label {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      paint-order: stroke;
+      stroke: var(--card);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+  </style>
+
+  <!-- Source strip x = [10, 20, 30, 40], indices beneath -->
+  <text class="ill-name" x="72" y="44" text-anchor="end">x</text>
+  <rect class="ill-cell" x="84" y="24" width="240" height="30" rx="4" />
+  <rect class="ill-cell-picked" x="84" y="24" width="60" height="30" rx="4" />
+  <rect class="ill-cell-tinted" x="204" y="24" width="60" height="30" rx="4" />
+  <path class="ill-divider" d="M144 24v30M204 24v30M264 24v30" />
+  <g class="ill-value" text-anchor="middle">
+    <text x="114" y="44">10</text>
+    <text class="ill-value-dim" x="174" y="44">20</text>
+    <text x="234" y="44">30</text>
+    <text class="ill-value-dim" x="294" y="44">40</text>
+  </g>
+  <g class="ill-index-label" text-anchor="middle">
+    <text class="ill-index-label-hot" x="114" y="68">0</text>
+    <text x="174" y="68">1</text>
+    <text class="ill-index-label-hot" x="234" y="68">2</text>
+    <text x="294" y="68">3</text>
+  </g>
+
+  <!--
+    Gather arrows: index 0 (x=114) forks along the y=88 bus into both
+    0 cards (centres 210 and 280); index 2 (x=234) elbows along y=78
+    into the 2 card (centre 140), crossing the bus once.
+  -->
+  <path class="ill-arrow" d="M114 72v16h166v12" />
+  <path class="ill-arrow" d="M210 88v12" />
+  <path class="ill-head" d="M206 100h8l-4 8z" />
+  <path class="ill-head" d="M276 100h8l-4 8z" />
+  <path class="ill-arrow-hot" d="M234 72v6h-94v22" />
+  <path class="ill-head-hot" d="M136 100h8l-4 8z" />
+
+  <!-- Index cards [2, 0, 0] -->
+  <text class="ill-row-label" x="100" y="124" text-anchor="end">index</text>
+  <rect class="ill-card ill-card-hot" x="112" y="108" width="56" height="26" rx="4" />
+  <rect class="ill-card" x="182" y="108" width="56" height="26" rx="4" />
+  <rect class="ill-card" x="252" y="108" width="56" height="26" rx="4" />
+  <g class="ill-card-value" text-anchor="middle">
+    <text class="ill-card-value-hot" x="140" y="125">2</text>
+    <text x="210" y="125">0</text>
+    <text x="280" y="125">0</text>
+  </g>
+
+  <!-- Index -> result arrows, sharing centrelines with both rows -->
+  <path class="ill-arrow-hot" d="M140 134v22" />
+  <path class="ill-head-hot" d="M136 156h8l-4 8z" />
+  <path class="ill-arrow" d="M210 134v22" />
+  <path class="ill-head" d="M206 156h8l-4 8z" />
+  <path class="ill-arrow" d="M280 134v22" />
+  <path class="ill-head" d="M276 156h8l-4 8z" />
+  <text class="ill-arrow-label" x="210" y="151" text-anchor="middle">x[[2, 0, 0]]</text>
+
+  <!-- Result cells [30, 10, 10] -->
+  <text class="ill-row-label" x="100" y="180" text-anchor="end">result</text>
+  <rect class="ill-cell-tinted" x="112" y="164" width="56" height="26" rx="4" />
+  <rect class="ill-cell" x="182" y="164" width="56" height="26" rx="4" />
+  <rect class="ill-cell" x="252" y="164" width="56" height="26" rx="4" />
+  <g class="ill-value" text-anchor="middle">
+    <text x="140" y="181">30</text>
+    <text x="210" y="181">10</text>
+    <text x="280" y="181">10</text>
+  </g>
+</svg>

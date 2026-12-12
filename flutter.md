@@ -208,6 +208,9 @@ A parent can also pass unbounded height, which is why a `ListView` in a `Column`
 
 ### Spacing and sizing
 
+![A fixed-size SizedBox sits inside 16 units of Padding, and the padded box is centered within its parent region](/assets/illustrations/flutter-spacing-sizing.svg "Padding insets by 16 on every side; SizedBox pins the size at 120 by 48.")
+<!-- {: .-figure } -->
+
 ```dart
 Center(
   child: Padding(
@@ -225,6 +228,9 @@ Center(
 Reach for `SizedBox` to fix a size, `Padding` for insets, and `Center` to center a child. See: [Layout](https://docs.flutter.dev/ui/layout)
 
 ### Scrolling lists
+
+![A ListView viewport shows three full rows and a fourth row cut off at the bottom edge, with a scrollbar and a downward scroll arrow](/assets/illustrations/flutter-scrolling-list.svg "Rows are built as they scroll into view; the last row is clipped by the viewport edge.")
+<!-- {: .-figure } -->
 
 ```dart
 ListView.builder(

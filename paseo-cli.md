@@ -4,9 +4,9 @@ subtitle: Multi-agent coding CLI
 logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents
 created_at: 2026-11-21
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "paseo 0.18.1."
+updated: 2026-12-12
+last_verified_at: 2026-12-12
+last_verified_with: "paseo 0.21.1."
 tier: t1
 fragments:
   - "paseo"
@@ -60,7 +60,7 @@ paseo                         # starts daemon, then offers pairing
 ```
 <!-- {: data-highlight="npm install"} -->
 
-The desktop app bundles a daemon; Paseo does not ship a coding agent, so install at least one provider CLI.
+The desktop app bundles a daemon; Paseo does not ship a coding agent, so install at least one provider CLI. Requires Node.js 22.16+ (CLI and daemon, since 0.19.0).
 
 See: [Server / CLI](https://paseo.sh/docs#server--cli)
 
@@ -132,21 +132,24 @@ paseo send <id> --no-wait "run this task"
 ```
 <!-- {: data-highlight="paseo send"} -->
 
-Agent sends queue until the running turn ends; `--behavior steer` joins that turn. Human sends default to `interrupt`.
+From an agent, `--behavior` defaults to `steer` (joins the turn; `queue` waits, `interrupt` replaces). From a person it defaults to `interrupt`.
 
 See: [Sending messages](https://paseo.sh/docs/cli#sending-messages)
 
-### Wait and stop
+### Wait, stop, and delete
 
 ```bash
 paseo wait <id>
 paseo wait <id> --timeout 60
 paseo stop <id>
 paseo stop --all
+paseo inspect <id>
+paseo archive <id>
+paseo delete <id>
 ```
-<!-- {: data-highlight="paseo wait; paseo stop"} -->
+<!-- {: data-highlight="paseo wait; paseo stop; paseo delete"} -->
 
-`wait` blocks until the current task finishes; `stop` is a no-op for idle agents.
+`wait` blocks until the current task finishes; `stop` is a no-op for idle agents. `inspect` shows details; `archive` soft-deletes, `delete` hard-deletes.
 
 See: [Waiting for agents](https://paseo.sh/docs/cli#waiting-for-agents)
 
@@ -154,7 +157,7 @@ See: [Waiting for agents](https://paseo.sh/docs/cli#waiting-for-agents)
 
 ```bash
 paseo permit ls
-paseo permit allow <id>
+paseo permit allow <id> --all
 paseo permit deny <id> --all
 paseo agent mode <id> --list
 paseo agent mode <id> plan
@@ -324,6 +327,7 @@ See: [Create](https://paseo.sh/docs/schedules-cli#create) and [Cadence](https://
 
 ```bash
 paseo schedule ls
+paseo schedule ls --all
 paseo schedule inspect <id>
 paseo schedule logs <id>
 paseo schedule pause <id>
@@ -335,7 +339,7 @@ paseo schedule delete <id>
 ```
 <!-- {: data-highlight="paseo schedule"} -->
 
-Each run starts a fresh agent and archives its workspace by default; `--no-archive-on-finish` keeps run workspaces active.
+Each run starts a fresh agent and archives its workspace by default; `--no-archive-on-finish` keeps run workspaces active. `ls --all` includes schedules targeting existing agents.
 
 See: [Manage](https://paseo.sh/docs/schedules-cli#manage)
 
@@ -363,11 +367,12 @@ paseo daemon config set daemon.listen 127.0.0.1:6799 \
   --home ~/.paseo
 paseo daemon config set daemon.relay.enabled false \
   --home ~/.paseo
+paseo daemon set-password --home ~/.paseo
 paseo daemon reload --home ~/.paseo
 ```
 <!-- {: data-highlight="paseo daemon config set"} -->
 
-`reload` applies runtime-safe changes and never restarts implicitly.
+`reload` applies runtime-safe changes and never restarts implicitly. `set-password` changes the password live, without a restart.
 
 See: [Apply changes](https://paseo.sh/docs/configuration#apply-changes)
 

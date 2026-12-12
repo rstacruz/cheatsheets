@@ -4,8 +4,8 @@ subtitle: Terminal keyboard shortcuts
 logo: { src: /assets/logos/herdr.svg, mono: true }
 category: Agent IDEs
 created_at: 2026-10-31
-updated: 2026-11-28
-last_verified_at: 2026-11-28
+updated: 2026-12-12
+last_verified_at: 2026-12-12
 last_verified_with: "herdr 0.9.5."
 tier: t1
 fragments:
@@ -186,7 +186,7 @@ See: [Keybindings](https://herdr.dev/tui/docs/configuration/#keybindings)
 | Key | Action |
 | --- | --- |
 | `prefix+g` | Open the picker of agents and terminals |
-| `/` | Search names, branches, or paths |
+| `/` | Search names, agent kinds, tabs, workspaces, branches, or paths |
 | `up` / `down`, `j` / `k` | Move through results |
 | `b` / `w` / `i` / `d` | Filter blocked, working, idle, done |
 | `a` | Show all terminals again |

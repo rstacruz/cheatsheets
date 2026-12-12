@@ -25,18 +25,18 @@ links:
 <!-- {: .-snippet} -->
 
 ```js
-export const useBearStore = create((set) => ({
-  bears: [],
+export const useArticleStore = create((set) => ({
+  articles: [],
   loading: false,
-  fetchBears: async () => {
+  fetchArticles: async () => {
     set({ loading: true })
-    const res = await fetch('/api/bears')
-    const bears = await res.json()
-    set({ bears, loading: false })
+    const res = await fetch('/api/articles')
+    const articles = await res.json()
+    set({ articles, loading: false })
   },
 }))
 ```
-<!-- {: data-highlight="fetchBears: async"} -->
+<!-- {: data-highlight="fetchArticles: async"} -->
 
 **Loads on demand.** Trigger it from an event handler for user actions, or an effect on mount. See [create](https://zustand.docs.pmnd.rs/reference/apis/create).
 
@@ -44,12 +44,12 @@ export const useBearStore = create((set) => ({
 <!-- {: .-snippet} -->
 
 ```ts
-fetchBears: async () => {
+fetchArticles: async () => {
   set({ loading: true, error: null })
   try {
-    const res = await fetch('/api/bears')
+    const res = await fetch('/api/articles')
     if (!res.ok) throw new Error('fail')
-    set({ bears: await res.json() })
+    set({ articles: await res.json() })
   } catch (error) {
     set({ error })
   } finally {
@@ -65,28 +65,28 @@ fetchBears: async () => {
 <!-- {: .-snippet} -->
 
 ```ts
-type Bear = { name: string }
+type Article = { title: string }
 
-type BearState = {
-  bears: Bear[]
+type ArticleState = {
+  articles: Article[]
   loading: boolean
   error: unknown
-  fetchBears: () => Promise<void>
+  fetchArticles: () => Promise<void>
 }
 
-export const useBearStore =
-  create<BearState>()((set) => ({
-    bears: [],
+export const useArticleStore =
+  create<ArticleState>()((set) => ({
+    articles: [],
     loading: false,
     error: null,
-    fetchBears: async () => {
+    fetchArticles: async () => {
       set({ loading: true })
-      const res = await fetch('/api/bears')
-      const bears = await res.json()
-      set({ bears, loading: false })
+      const res = await fetch('/api/articles')
+      const articles = await res.json()
+      set({ articles, loading: false })
     },
   }))
 ```
-<!-- {: data-highlight="create<BearState>()("} -->
+<!-- {: data-highlight="create<ArticleState>()("} -->
 
 **Types every field.** The curried form checks each `set` call against the interface. See [Beginner TypeScript](https://zustand.docs.pmnd.rs/learn/guides/beginner-typescript).

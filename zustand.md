@@ -10,8 +10,8 @@ last_verified_with: "Zustand 5.1.0."
 tier: t2
 fragments:
   - "create"
-  - "useBearStore"
-  - "state.bears"
+  - "useArticleStore"
+  - "state.articles"
   - "setState"
   - "getState"
   - "useShallow"
@@ -47,11 +47,11 @@ See: [Introduction](https://zustand.docs.pmnd.rs/learn/getting-started/introduct
 ```js
 import { create } from 'zustand'
 
-export const useBearStore = create((set) => ({
-  bears: 0,
-  increasePopulation: () =>
-    set((state) => ({ bears: state.bears + 1 })),
-  removeAllBears: () => set({ bears: 0 }),
+export const useArticleStore = create((set) => ({
+  articles: 0,
+  publish: () =>
+    set((state) => ({ articles: state.articles + 1 })),
+  unpublishAll: () => set({ articles: 0 }),
 }))
 ```
 <!-- {: data-highlight="create((set)"} -->
@@ -63,27 +63,27 @@ See: [create](https://zustand.docs.pmnd.rs/reference/apis/create)
 ### Read state in a component
 
 ```tsx
-function BearCounter() {
-  const bears = useBearStore((state) => state.bears)
-  return <h1>{bears} bears around here...</h1>
+function ArticleCounter() {
+  const articles = useArticleStore((state) => state.articles)
+  return <h1>{articles} articles published</h1>
 }
 ```
-<!-- {: data-highlight="useBearStore((state)"} -->
+<!-- {: data-highlight="useArticleStore((state)"} -->
 
-The component re-renders only when the selected `bears` value changes.
+The component re-renders only when the selected `articles` value changes.
 
 See: [Introduction](https://zustand.docs.pmnd.rs/learn/getting-started/introduction)
 
 ### Update state from anywhere
 
 ```ts
-useBearStore.getState().increasePopulation()
-useBearStore.setState({ bears: 5 })
+useArticleStore.getState().publish()
+useArticleStore.setState({ articles: 5 })
 
 // one-off snapshot, not reactive
-const bears = useBearStore.getState().bears
+const articles = useArticleStore.getState().articles
 ```
-<!-- {: data-highlight="useBearStore.setState("} -->
+<!-- {: data-highlight="useArticleStore.setState("} -->
 
 Actions are plain functions on the state, so they work in event handlers, async code, and tests.
 
@@ -96,10 +96,10 @@ See: [useStore](https://zustand.docs.pmnd.rs/reference/hooks/use-store)
 ```tsx
 import { useShallow } from 'zustand/react/shallow'
 
-const { bears, fishes } = useBearStore(
+const { articles, comments } = useArticleStore(
   useShallow((state) => ({
-    bears: state.bears,
-    fishes: state.fishes,
+    articles: state.articles,
+    comments: state.comments,
   })),
 )
 ```
@@ -112,14 +112,14 @@ See: [useShallow](https://zustand.docs.pmnd.rs/reference/hooks/use-shallow)
 ### Derive values in selectors
 
 ```tsx
-function TotalFood() {
-  const totalFood = useBearStore(
-    (state) => state.bears * state.foodPerBear,
+function TotalComments() {
+  const totalComments = useArticleStore(
+    (state) => state.articles * state.commentsPerArticle,
   )
-  return <div>{totalFood} jars of honey</div>
+  return <div>{totalComments} comments in total</div>
 }
 ```
-<!-- {: data-highlight="state.bears * state.foodPerBear"} -->
+<!-- {: data-highlight="state.articles * state.commentsPerArticle"} -->
 
 Compute derived values in the selector instead of storing duplicates that can drift.
 
@@ -131,14 +131,14 @@ See: [Derived state](https://zustand.docs.pmnd.rs/learn/guides/beginner-typescri
 ### Define actions with set and get
 
 ```js
-export const useBearStore = create(
+export const useArticleStore = create(
   (set, get) => ({
-    bears: 0,
-    increase: () =>
+    articles: 0,
+    publish: () =>
       set((state) => ({
-        bears: state.bears + 1,
+        articles: state.articles + 1,
       })),
-    isCrowded: () => get().bears > 10,
+    isPopular: () => get().articles > 10,
   }),
 )
 ```
@@ -163,10 +163,10 @@ set((state) => ({
 
 ```ts
 set((state) => ({
-  items: [...state.items, 'honey'],
+  tags: [...state.tags, 'draft'],
 }))
 ```
-<!-- {: data-highlight="...state.items,"} -->
+<!-- {: data-highlight="...state.tags,"} -->
 
 `set` merges only the top level, so replace nested objects and arrays with new ones instead of mutating them.
 
@@ -176,11 +176,11 @@ See: [Updating state](https://zustand.docs.pmnd.rs/learn/guides/updating-state)
 
 ```js
 const initialState = {
-  bears: 0,
-  fishes: 0,
+  articles: 0,
+  comments: 0,
 }
 
-export const useBearStore = create(
+export const useArticleStore = create(
   (set) => ({
     ...initialState,
     reset: () => set(initialState),
@@ -197,8 +197,9 @@ See: [How to reset state](https://zustand.docs.pmnd.rs/learn/guides/how-to-reset
 
 ```ts
 const unsubscribe =
-  useBearStore.subscribe(
-    (state) => console.log(state.bears),
+  useArticleStore.subscribe(
+    (state) =>
+      console.log(state.articles),
   )
 
 unsubscribe()
@@ -214,27 +215,27 @@ See: [subscribeWithSelector](https://zustand.docs.pmnd.rs/reference/middlewares/
 ### Fetch data into the store
 
 ```ts
-interface BearListState {
-  list: { name: string }[]
+interface ArticleListState {
+  articles: { title: string }[]
   loading: boolean
   error: unknown
-  fetchBears: () => Promise<void>
+  fetchArticles: () => Promise<void>
 }
 
-export const useBearListStore =
-  create<BearListState>()((set) => ({
-    list: [],
+export const useArticleListStore =
+  create<ArticleListState>()((set) => ({
+    articles: [],
     loading: false,
     error: null,
-    fetchBears: async () => {
+    fetchArticles: async () => {
       set({ loading: true })
-      const res = await fetch('/api/bears')
-      const list = await res.json()
-      set({ list, loading: false })
+      const res = await fetch('/api/articles')
+      const articles = await res.json()
+      set({ articles, loading: false })
     },
   }))
 ```
-<!-- {: data-highlight="fetchBears: async"} -->
+<!-- {: data-highlight="fetchArticles: async"} -->
 
 Trigger this action from an event handler or an effect; the store holds `loading`, the result, and any error.
 
@@ -243,12 +244,12 @@ See: [create](https://zustand.docs.pmnd.rs/reference/apis/create), [fetch data i
 ### Handle fetch errors
 
 ```ts
-fetchBears: async () => {
+fetchArticles: async () => {
   set({ loading: true, error: null })
   try {
-    const res = await fetch('/api/bears')
+    const res = await fetch('/api/articles')
     if (!res.ok) throw new Error('Request failed')
-    set({ list: await res.json() })
+    set({ articles: await res.json() })
   } catch (error) {
     set({ error })
   } finally {
@@ -267,18 +268,18 @@ See: [create](https://zustand.docs.pmnd.rs/reference/apis/create)
 ### Type a store
 
 ```ts
-interface BearState {
-  bears: number
-  increase: () => void
+interface ArticleState {
+  articles: number
+  publish: () => void
 }
 
-export const useBearStore = create<BearState>()((set) => ({
-  bears: 0,
-  increase: () =>
-    set((state) => ({ bears: state.bears + 1 })),
+export const useArticleStore = create<ArticleState>()((set) => ({
+  articles: 0,
+  publish: () =>
+    set((state) => ({ articles: state.articles + 1 })),
 }))
 ```
-<!-- {: data-highlight="create<BearState>()("} -->
+<!-- {: data-highlight="create<ArticleState>()("} -->
 
 The curried `create<T>()(...)` form lets TypeScript infer `set` and the selector types.
 
@@ -288,10 +289,10 @@ See: [Beginner TypeScript](https://zustand.docs.pmnd.rs/learn/guides/beginner-ty
 
 ```ts
 import type { ExtractState } from 'zustand'
-import { useBearStore } from './store'
+import { useArticleStore } from './store'
 
-type BearState = ExtractState<
-  typeof useBearStore
+type ArticleState = ExtractState<
+  typeof useArticleStore
 >
 ```
 <!-- {: data-highlight="ExtractState<"} -->
@@ -306,9 +307,9 @@ See: [Beginner TypeScript](https://zustand.docs.pmnd.rs/learn/guides/beginner-ty
 <!-- {: .-full-width} -->
 
 ```ts
-export const useBearStore = create<BearState>()(
-  persist((set) => ({ bears: 0 }), {
-    name: 'bear-store',
+export const useArticleStore = create<ArticleState>()(
+  persist((set) => ({ articles: 0 }), {
+    name: 'article-store',
   }),
 )
 ```
@@ -334,14 +335,14 @@ See: [create](https://zustand.docs.pmnd.rs/reference/apis/create)
 ```ts
 import { persist } from 'zustand/middleware'
 
-export const useBearStore = create<BearState>()(
+export const useArticleStore = create<ArticleState>()(
   persist(
     (set) => ({
-      bears: 0,
-      increase: () =>
-        set((s) => ({ bears: s.bears + 1 })),
+      articles: 0,
+      publish: () =>
+        set((s) => ({ articles: s.articles + 1 })),
     }),
-    { name: 'bear-store' },
+    { name: 'article-store' },
   ),
 )
 ```
@@ -355,9 +356,9 @@ See: [Persisting store data](https://zustand.docs.pmnd.rs/reference/integrations
 
 ```ts
 {
-  name: 'bear-store',
+  name: 'article-store',
   partialize: (state) => ({
-    bears: state.bears,
+    articles: state.articles,
   }),
 },
 ```
@@ -373,14 +374,14 @@ See: [persist](https://zustand.docs.pmnd.rs/reference/middlewares/persist)
 import { devtools } from 'zustand/middleware'
 
 devtools((set) => ({
-  bears: 0,
-  increase: () =>
-    set((s) => ({ bears: s.bears + 1 })),
+  articles: 0,
+  publish: () =>
+    set((s) => ({ articles: s.articles + 1 })),
 }))
 ```
 <!-- {: data-highlight="devtools("} -->
 
-Install `@redux-devtools/extension` first; devtools is on in development only. Name actions with `set(partial, false, 'bear/increase')`.
+Install `@redux-devtools/extension` first; devtools is on in development only. Name actions with `set(partial, false, 'article/publish')`.
 
 See: [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools), [name actions in DevTools](./zustand-devtools)
 
@@ -389,16 +390,16 @@ See: [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools), [n
 ```ts
 import { immer } from 'zustand/middleware/immer'
 
-interface BearState {
-  nested: { count: number }
-  inc: () => void
+interface ArticleState {
+  article: { views: number }
+  recordView: () => void
 }
 
 immer((set) => ({
-  nested: { count: 0 },
-  inc: () =>
+  article: { views: 0 },
+  recordView: () =>
     set((state) => {
-      state.nested.count += 1
+      state.article.views += 1
     }),
 }))
 ```
@@ -414,14 +415,14 @@ See: [immer](https://zustand.docs.pmnd.rs/reference/middlewares/immer)
 import { subscribeWithSelector } from 'zustand/middleware'
 
 subscribeWithSelector((set) => ({
-  bears: 0,
-  increase: () =>
-    set((s) => ({ bears: s.bears + 1 })),
+  articles: 0,
+  publish: () =>
+    set((s) => ({ articles: s.articles + 1 })),
 }))
 
-useBearStore.subscribe(
-  (state) => state.bears,
-  (bears) => console.log(bears),
+useArticleStore.subscribe(
+  (state) => state.articles,
+  (articles) => console.log(articles),
 )
 ```
 <!-- {: data-highlight="subscribeWithSelector("} -->
@@ -435,10 +436,10 @@ See: [subscribeWithSelector](https://zustand.docs.pmnd.rs/reference/middlewares/
 ```ts
 import { combine } from 'zustand/middleware'
 
-export const useBearStore = create(
-  combine({ bears: 0 }, (set) => ({
-    increase: () =>
-      set((s) => ({ bears: s.bears + 1 })),
+export const useArticleStore = create(
+  combine({ articles: 0 }, (set) => ({
+    publish: () =>
+      set((s) => ({ articles: s.articles + 1 })),
   })),
 )
 ```
@@ -454,8 +455,8 @@ See: [combine](https://zustand.docs.pmnd.rs/reference/middlewares/combine)
 
 ```ts
 beforeEach(() => {
-  useBearStore.setState(
-    useBearStore.getInitialState(),
+  useArticleStore.setState(
+    useArticleStore.getInitialState(),
     true,
   )
 })
@@ -469,11 +470,11 @@ See: [Testing](https://zustand.docs.pmnd.rs/learn/guides/testing), [reset Zustan
 ### Test actions without React
 
 ```ts
-import { useBearStore } from './store'
+import { useArticleStore } from './store'
 
-test('increase adds one bear', () => {
-  useBearStore.getState().increase()
-  expect(useBearStore.getState().bears).toBe(1)
+test('publish adds one article', () => {
+  useArticleStore.getState().publish()
+  expect(useArticleStore.getState().articles).toBe(1)
 })
 ```
 <!-- {: data-highlight=".getState("} -->

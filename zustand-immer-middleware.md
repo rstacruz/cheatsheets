@@ -28,18 +28,18 @@ links:
 import { create } from 'zustand'
 import { immer } from 'zustand/middleware/immer'
 
-interface BearState {
-  nested: { count: number }
-  inc: () => void
+interface ArticleState {
+  article: { views: number }
+  recordView: () => void
 }
 
-export const useBearStore =
-  create<BearState>()(
+export const useArticleStore =
+  create<ArticleState>()(
     immer((set) => ({
-      nested: { count: 0 },
-      inc: () =>
+      article: { views: 0 },
+      recordView: () =>
         set((s) => {
-          s.nested.count += 1
+          s.article.views += 1
         }),
     })),
   )
@@ -52,14 +52,14 @@ export const useBearStore =
 <!-- {: .-snippet} -->
 
 ```ts
-incAsync: async () => {
-  const res = await fetch('/api/count')
+recordViewAsync: async () => {
+  const res = await fetch('/api/views')
   const data = await res.json()
   set((s) => {
-    s.nested.count = data.count
+    s.article.views = data.views
   })
 },
 ```
-<!-- {: data-highlight="s.nested.count = data.count"} -->
+<!-- {: data-highlight="s.article.views = data.views"} -->
 
 **Writes after `await`.** The draft is created when `set` runs, so fetched values can mutate it directly. See [Immer middleware](https://zustand.docs.pmnd.rs/reference/integrations/immer-middleware).

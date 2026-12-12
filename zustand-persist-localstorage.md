@@ -28,12 +28,12 @@ links:
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-type BearStore = { bears: number }
+type ArticleStore = { articles: number }
 
-export const useBearStore =
-  create<BearStore>()(
-    persist(() => ({ bears: 0 }), {
-      name: 'bear-store',
+export const useArticleStore =
+  create<ArticleStore>()(
+    persist(() => ({ articles: 0 }), {
+      name: 'article-store',
     }),
   )
 ```
@@ -47,28 +47,28 @@ export const useBearStore =
 ```ts
 persist(
   (set) => ({
-    bears: 0,
+    articles: 0,
     loading: false,
   }),
   {
-    name: 'bear-store',
+    name: 'article-store',
     partialize: (state) => ({
-      bears: state.bears,
+      articles: state.articles,
     }),
   },
 )
 ```
 <!-- {: data-highlight="partialize:"} -->
 
-**Stores only `bears`.** `partialize` picks the fields to serialize, so transient state like `loading` is never saved. See [persist](https://zustand.docs.pmnd.rs/reference/middlewares/persist).
+**Stores only `articles`.** `partialize` picks the fields to serialize, so transient state like `loading` is never saved. See [persist](https://zustand.docs.pmnd.rs/reference/middlewares/persist).
 
 ### Clear or rehydrate storage
 <!-- {: .-snippet} -->
 
 ```ts
-await useBearStore.persist.rehydrate()
+await useArticleStore.persist.rehydrate()
 
-useBearStore.persist.clearStorage()
+useArticleStore.persist.clearStorage()
 ```
 <!-- {: data-highlight="persist.rehydrate(; persist.clearStorage("} -->
 

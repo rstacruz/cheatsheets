@@ -25,11 +25,11 @@ links:
 <!-- {: .-snippet} -->
 
 ```ts
-import { useBearStore } from './store'
+import { useArticleStore } from './store'
 
 beforeEach(() => {
-  useBearStore.setState(
-    useBearStore.getInitialState(),
+  useArticleStore.setState(
+    useArticleStore.getInitialState(),
     true,
   )
 })
@@ -46,16 +46,16 @@ import {
   render,
   screen,
 } from '@testing-library/react'
-import { BearCounter } from './BearCounter'
+import { ArticleCounter } from './ArticleCounter'
 
-useBearStore.setState({ bears: 2 })
+useArticleStore.setState({ articles: 2 })
 
-render(<BearCounter />)
+render(<ArticleCounter />)
 
 expect(
-  screen.getByText('2 bears around here...'),
+  screen.getByText('2 articles published'),
 ).toBeInTheDocument()
 ```
-<!-- {: data-highlight="useBearStore.setState("} -->
+<!-- {: data-highlight="useArticleStore.setState("} -->
 
 **Seeds then renders.** Set the state a component needs, then assert on the rendered output with Testing Library. See [Testing](https://zustand.docs.pmnd.rs/learn/guides/testing).

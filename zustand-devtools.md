@@ -28,17 +28,19 @@ links:
 import { create } from 'zustand'
 import { devtools } from 'zustand/middleware'
 
-interface BearState {
-  bears: number
-  increase: () => void
+interface ArticleState {
+  articles: number
+  publish: () => void
 }
 
-export const useBearStore =
-  create<BearState>()(
+export const useArticleStore =
+  create<ArticleState>()(
     devtools((set) => ({
-      bears: 0,
-      increase: () =>
-        set((s) => ({ bears: s.bears + 1 })),
+      articles: 0,
+      publish: () =>
+        set((s) => ({
+          articles: s.articles + 1,
+        })),
     })),
   )
 ```
@@ -50,13 +52,13 @@ export const useBearStore =
 <!-- {: .-snippet} -->
 
 ```ts
-increase: () =>
+publish: () =>
   set(
-    (s) => ({ bears: s.bears + 1 }),
+    (s) => ({ articles: s.articles + 1 }),
     false,
-    'bear/increase',
+    'article/publish',
   ),
 ```
-<!-- {: data-highlight="'bear/increase'"} -->
+<!-- {: data-highlight="'article/publish'"} -->
 
 **Labels the entry.** Pass the action name as the third `set` argument so DevTools shows it instead of `anonymous`. See [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools).

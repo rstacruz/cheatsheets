@@ -29,10 +29,10 @@ import {
   useShallow,
 } from 'zustand/react/shallow'
 
-const { bears, fishes } = useBearStore(
+const { articles, comments } = useArticleStore(
   useShallow((state) => ({
-    bears: state.bears,
-    fishes: state.fishes,
+    articles: state.articles,
+    comments: state.comments,
   })),
 )
 ```
@@ -44,12 +44,12 @@ const { bears, fishes } = useBearStore(
 <!-- {: .-snippet} -->
 
 ```tsx
-const names = useBearStore(
+const tags = useArticleStore(
   useShallow((state) =>
-    Object.keys(state.meals),
+    Object.keys(state.tags),
   ),
 )
 ```
-<!-- {: data-highlight="Object.keys(state.meals)"} -->
+<!-- {: data-highlight="Object.keys(state.tags)"} -->
 
-**Skips equal arrays.** The meal list re-renders only when a bear is added or removed, not when a meal changes. See [Prevent re-renders with useShallow](https://zustand.docs.pmnd.rs/learn/guides/prevent-rerenders-with-use-shallow).
+**Skips equal arrays.** The tag list re-renders only when a tag is added or removed, not when a tag's count changes. See [Prevent re-renders with useShallow](https://zustand.docs.pmnd.rs/learn/guides/prevent-rerenders-with-use-shallow).

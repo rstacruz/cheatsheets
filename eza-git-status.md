@@ -31,14 +31,14 @@ eza -l --git
 #### Output
 
 ```text
+.rw-r--r-- 10 rsc 12 Dec 22:18 N- Cargo.toml
+.rw-r--r--  9 rsc 12 Dec 22:18 -I debug.log
 .rw-r--r-- 11 rsc 12 Dec 22:18 NM README.md
-
-src:
-.rw-r--r-- 15 rsc 12 Dec 22:18 N- lib.rs
-.rw-r--r-- 13 rsc 12 Dec 22:18 N- main.rs
+drwxr-xr-x  - rsc 12 Dec 22:18 N- src
 ```
 
-**Shows staged then unstaged.** `NM` is new in the index, modified in the worktree; `N-` is staged only. `-` means unchanged in that column. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options).
+**Shows staged then unstaged.** `N-` is new and staged; `-I` is ignored; `NM` is staged, then modified again. `-` means unchanged. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options).
+
 
 ### Per-repository status
 
@@ -49,5 +49,4 @@ eza -l --git-repos ~/src
 eza -l --git-repos-no-status ~/src
 ```
 
-**Marks repos clean or dirty.**
- `|` is clean, `+` dirty, `~` unknown. The no-status form only marks repo roots, which is much faster. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options).
+**Marks repos clean or dirty.** `|` is clean, `+` dirty, `~` unknown. The no-status form only marks repo roots, which is much faster. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options).

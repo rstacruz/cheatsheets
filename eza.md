@@ -75,11 +75,11 @@ eza
 #### Output
 
 ```text
-Cargo.toml  debug.log  docs  readme-link
-README.md   src
+Cargo.toml  debug.log  docs  readme-link  README.md  src
 ```
 
-Grid by default, unlike `ls`. Colour and icons appear on a terminal and drop out when piped.
+Colour appears on a terminal and drops out when piped. Add `--icons` for file-type glyphs.
+
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
 
@@ -155,14 +155,16 @@ Flags you type later override the alias (rightmost wins), so `eza -l` still work
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#eza_strict)
 
 ## Columns and sizes
+<!-- {: .-three-column} -->
 
 ### Header and totals
 
 ```bash
-eza -lh
+eza -l --header
 eza -lh --total-size
 ```
-<!-- {: data-highlight="--total-size"} -->
+<!-- {: data-highlight="--header; --total-size"} -->
+
 
 `-h` labels each column. `--total-size` shows a directory's recursive size instead of `-`; `-B` prints raw bytes.
 
@@ -173,7 +175,8 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-v
 ```bash
 eza -l -i -H -g
 ```
-<!-- {: data-highlight="-i; -H"} -->
+<!-- {: data-highlight="-i; -H; -g"} -->
+
 
 `-i` adds the inode, `-H` the hard-link count, and `-g` the group. `-o` shows octal permissions; `-n` swaps names for numeric IDs.
 
@@ -182,8 +185,11 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-v
 ### Hide columns
 
 ```bash
-eza -l --no-permissions --no-user --no-time
+eza -l --no-permissions \
+  --no-user --no-time
 ```
+<!-- {: data-highlight="--no-permissions; --no-user; --no-time"} -->
+
 
 `--no-permissions`, `--no-filesize`, `--no-user`, and `--no-time` each drop one column. Handy in narrow panes.
 
@@ -200,7 +206,8 @@ eza -l --time-style=long-iso
 ```
 <!-- {: data-highlight="--time-style=relative"} -->
 
-`relative` prints `now`, `5 minutes ago`, `2 weeks`. Styles are `default`, `iso`, `long-iso`, `full-iso`, or a custom `+FORMAT`.
+`relative` prints `now`, `5 minutes`, `2 weeks`. Styles: `default`, `iso`, `long-iso`, `full-iso`, `relative`, or custom `+FORMAT`.
+
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
 
@@ -210,6 +217,8 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-v
 eza -l -t accessed
 eza -l -m -U
 ```
+<!-- {: data-highlight="-t accessed"} -->
+
 
 `-t` picks one field (`modified`, `changed`, `accessed`, `created`). `-m`, `-u`, `--changed`, and `-U` add columns side by side instead.
 
@@ -250,6 +259,8 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-v
 eza -l --git-repos ~/src
 eza -l --git-repos-no-status ~/src
 ```
+<!-- {: data-highlight="--git-repos"} -->
+
 
 `--git-repos` prints `|` for clean, `+` for dirty, and `~` for unknown. The no-status form skips the check and is much faster.
 
@@ -288,6 +299,8 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filter
 eza -T --follow-symlinks
 eza -lX link.txt
 ```
+<!-- {: data-highlight="--follow-symlinks"} -->
+
 
 `--follow-symlinks` recurses into linked directories. `-X` dereferences links when showing metadata, so a link row describes its target.
 
@@ -298,6 +311,8 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#displa
 ```bash
 eza -R src/
 ```
+<!-- {: data-highlight="-R"} -->
+
 
 `-R` lists each directory's contents flat, in `ls -R` style. Prefer `-T` when the nesting itself is the point.
 
@@ -339,6 +354,8 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filter
 eza --group-directories-first
 eza --group-directories-last
 ```
+<!-- {: data-highlight="--group-directories-first; --group-directories-last"} -->
+
 
 Directories lead (or trail) the listing regardless of `-s`. The default mixes them in with files.
 
@@ -366,6 +383,8 @@ eza -D
 eza -f
 eza -D --no-symlinks
 ```
+<!-- {: data-highlight="-D; -f"} -->
+
 
 `-D` lists directories only, `-f` files only. `--no-symlinks` drops links; `--show-symlinks` keeps them with `-D`/`-f`.
 
@@ -392,6 +411,8 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filter
 eza -l --icons=always --color=always
 eza -l --icons=never --color=never
 ```
+<!-- {: data-highlight="--icons=always; --color=always"} -->
+
 
 `auto` (default) drops icons and colour when piped, which breaks previews and scripts. Force `always` there; `EZA_COLORS` tunes the palette.
 
@@ -403,8 +424,10 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#displa
 eza -1 --classify=always
 eza --hyperlink
 ```
+<!-- {: data-highlight="--classify=always; --hyperlink"} -->
 
-`-F` appends `/` to directories (and `*`, `@`, `|` to executables, links, FIFOs). `--hyperlink` makes names clickable where the terminal supports it.
+`-F` appends `/` to directories, `*` to executables, and `|` to FIFOs; links show their targets.
+
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
 
@@ -415,6 +438,8 @@ eza --across
 eza -w 80
 eza -1
 ```
+<!-- {: data-highlight="--across; -w 80"} -->
+
 
 The grid fills columns top-to-bottom; `--across` goes row by row. `-w` sets the column width, and `-1` prints one entry per line.
 

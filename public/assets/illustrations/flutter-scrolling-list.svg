@@ -1,0 +1,46 @@
+<svg class="ill-flutter-scroll-list" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-flutter-scroll-list .viewport { fill: var(--card); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-flutter-scroll-list .row { fill: var(--background); stroke: var(--border); stroke-width: 1.2; }
+    .ill-flutter-scroll-list .line { stroke: var(--muted-foreground); stroke-width: 2.5; stroke-linecap: round; }
+    .ill-flutter-scroll-list .track { fill: var(--background); stroke: var(--border); stroke-width: 1.1; }
+    .ill-flutter-scroll-list .thumb { fill: var(--primary); }
+    .ill-flutter-scroll-list .arrow { fill: none; stroke: var(--primary); stroke-width: 1.8; }
+    .ill-flutter-scroll-list .arrow-head { fill: var(--primary); }
+    .ill-flutter-scroll-list .ink { fill: var(--foreground); }
+    .ill-flutter-scroll-list .mute { fill: var(--muted-foreground); }
+    .ill-flutter-scroll-list text { font-family: var(--font-body); font-size: 11px; }
+    .ill-flutter-scroll-list .mono { font-family: var(--font-mono); font-size: 10px; }
+  </style>
+  <defs>
+    <clipPath id="flsl-clip">
+      <rect x="70" y="20" width="240" height="160" rx="10" />
+    </clipPath>
+    <marker id="flsl-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow-head" d="M0 0L10 5L0 10z" />
+    </marker>
+  </defs>
+
+  <text class="ink mono" x="70" y="14">ListView.builder</text>
+
+  <!-- Viewport: rows built on demand, clipped at the edges -->
+  <rect class="viewport" x="70" y="20" width="240" height="160" rx="10" />
+  <g clip-path="url(#flsl-clip)">
+    <rect class="row" x="82" y="32" width="216" height="34" rx="5" />
+    <line class="line" x1="94" y1="49" x2="180" y2="49" />
+    <rect class="row" x="82" y="72" width="216" height="34" rx="5" />
+    <line class="line" x1="94" y1="89" x2="210" y2="89" />
+    <rect class="row" x="82" y="112" width="216" height="34" rx="5" />
+    <line class="line" x1="94" y1="129" x2="165" y2="129" />
+    <rect class="row" x="82" y="152" width="216" height="34" rx="5" />
+    <line class="line" x1="94" y1="169" x2="195" y2="169" />
+  </g>
+
+  <!-- Scrollbar -->
+  <rect class="track" x="322" y="32" width="7" height="136" rx="3.5" />
+  <rect class="thumb" x="322" y="32" width="7" height="44" rx="3.5" />
+
+  <!-- Scroll direction -->
+  <line class="arrow" x1="355" y1="45" x2="355" y2="115" marker-end="url(#flsl-down)" />
+  <text class="mute mono" x="355" y="135" text-anchor="middle">scrolls</text>
+</svg>

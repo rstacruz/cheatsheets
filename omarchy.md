@@ -133,8 +133,6 @@ See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
 
 <!-- {: .-shortcuts} -->
 
-Web apps also launch from the browser plane with the same keys.
-
 See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
 
 ### Windows
@@ -270,7 +268,7 @@ See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 
 <!-- {: .-shortcuts} -->
 
-Three- and four-finger touchpad swipes switch workspaces and move windows.
+Three- and four-finger swipes switch workspaces, move windows, and open the menu and Quake console.
 
 See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating), [Keyboard, mouse, trackpad](https://omarchy.org/manual/keyboard-mouse-trackpad/)
 
@@ -555,6 +553,8 @@ See: [Tmux](https://omarchy.org/manual/hotkeys/#tmux)
 
 ### Change a binding
 
+#### Add a chord
+
 ```lua
 o.bind(
   "SUPER + SHIFT + S",
@@ -564,7 +564,14 @@ o.bind(
 ```
 <!-- {: data-highlight="o.bind"} -->
 
-In `~/.config/hypr/bindings.lua`: adds screenshots on `Super + Shift + S`. Use `o.rebind` to replace a default's chord; `omarchy menu keybindings --print` lists named bindings.
+#### Replace a default
+
+```lua
+o.rebind("SUPER + SHIFT + F", "File manager", { launch = "flea" })
+```
+<!-- {: data-highlight="o.rebind"} -->
+
+In `~/.config/hypr/bindings.lua`, `o.bind` adds a named binding and `o.rebind` replaces a default's chord; `omarchy menu keybindings --print` lists named bindings.
 
 See: [Hotkeys](https://omarchy.org/manual/hotkeys/), [Hyprland binds](https://wiki.hypr.land/Configuring/Binds/)
 
@@ -577,7 +584,7 @@ o.bind(
   "alacritty -e ssh your-server"
 )
 ```
-<!-- {: data-highlight="o.bind"} -->
+<!-- {: data-highlight="SUPER + SHIFT + R"} -->
 
 1. Pick the plane from what it does, then pick the key.
 2. Do not move an existing hotkey to make room.

@@ -20,7 +20,7 @@ links:
 ## Change hotkeys
 <!-- {: .-snippets} -->
 
-### Rebind screenshots to Super + Shift + S
+### Add screenshots to Super + Shift + S
 <!-- {: .-snippet} -->
 
 ```lua

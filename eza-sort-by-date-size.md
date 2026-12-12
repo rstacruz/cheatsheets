@@ -32,10 +32,11 @@ eza -l -s modified -r
 #### Output
 
 ```text
-.rw-r--r-- 11 rsc 12 Dec 22:18 README.md
-.rw-r--r--  9 rsc 12 Dec 22:18 debug.log
-drwxr-xr-x  - rsc 12 Dec 22:18 docs
+.rw-r--r-- 9.0k rsc 10 Dec 21:00 big.txt
+.rw-r--r--  480 rsc  5 Dec 21:00 medium.txt
+.rw-r--r--    6 rsc  1 Dec 21:00 small.txt
 ```
+
 
 **Puts recent edits on top.** `-s modified` alone is oldest first; `-r` reverses it. `date`, `time`, and `newest` alias the same field. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options).
 
@@ -47,7 +48,16 @@ drwxr-xr-x  - rsc 12 Dec 22:18 docs
 eza -l -s size -r
 ```
 
-**Puts biggest files on top.** Directories show `-` for size in long view, so they sink among the ties; add `--total-size` to rank them too. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options).
+#### Output
+
+```text
+.rw-r--r-- 9.0k rsc 10 Dec 21:00 big.txt
+.rw-r--r--  480 rsc  5 Dec 21:00 medium.txt
+.rw-r--r--    6 rsc  1 Dec 21:00 small.txt
+```
+
+**Puts biggest files on top.** The size column reads largest-first; `--total-size` also ranks directories by their contents. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options).
+
 
 ### By extension or name
 

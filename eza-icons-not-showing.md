@@ -20,16 +20,16 @@ links:
 ## Icons not showing
 <!-- {: .-snippets} -->
 
-### Force icons always
+### Force icons when piped
 
 <!-- {: .-snippet} -->
 
 ```bash
-eza -l --icons=always
-eza -l --color=always
+eza -l --icons=always --color=always
 ```
 
-**Overrides automatic mode.** `auto` drops icons and colour when output is piped (previews, scripts, files), which looks like a bug. `always` forces them back. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options).
+**Overrides automatic mode.** `auto` drops icons and colour when output is piped (previews, scripts, files), which looks like a bug. `always` forces both back. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options).
+
 
 ### Check for a Nerd Font
 

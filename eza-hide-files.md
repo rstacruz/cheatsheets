@@ -20,9 +20,18 @@ links:
 ## Hide files
 <!-- {: .-snippets} -->
 
-### Respect .gitignore
+### Skip Git-ignored files
 
 <!-- {: .-snippet} -->
+
+#### Before
+
+```text
+Cargo.toml  docs         README.md
+debug.log   readme-link  src
+```
+
+#### After
 
 ```bash
 eza --git-ignore

@@ -90,8 +90,15 @@ eza -l --icons --git
 ```
 <!-- {: data-highlight="-l"} -->
 
+#### Output
+
+```text
+.rw-r--r-- 10 rsc 12 Dec 22:18 N- Cargo.toml
+.rw-r--r-- 11 rsc 12 Dec 22:18 NM README.md
+```
 
 One row per file with permissions, size, owner, and date. `--git` adds staged and unstaged status; icons need a Nerd Font.
+
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
 
@@ -162,11 +169,12 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#eza_st
 ```bash
 eza -l --header
 eza -lh --total-size
+eza -lh --bytes
 ```
 <!-- {: data-highlight="--header; --total-size"} -->
 
+`-h` (`--header`) labels each column. `--total-size` shows a directory's recursive size instead of `-`; `-B` prints raw bytes.
 
-`-h` labels each column. `--total-size` shows a directory's recursive size instead of `-`; `-B` prints raw bytes.
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
 
@@ -174,7 +182,9 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-v
 
 ```bash
 eza -l -i -H -g
+eza -lo -n
 ```
+
 <!-- {: data-highlight="-i; -H; -g"} -->
 
 
@@ -186,8 +196,9 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-v
 
 ```bash
 eza -l --no-permissions \
-  --no-user --no-time
+  --no-user --no-time --no-filesize
 ```
+
 <!-- {: data-highlight="--no-permissions; --no-user; --no-time"} -->
 
 
@@ -198,12 +209,14 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-v
 ## Dates and times
 <!-- {: .-three-column} -->
 
-### Human dates
+### Time styles
 
 ```bash
 eza -l --time-style=relative
 eza -l --time-style=long-iso
+eza -l --time-style=full-iso
 ```
+
 <!-- {: data-highlight="--time-style=relative"} -->
 
 `relative` prints `now`, `5 minutes`, `2 weeks`. Styles: `default`, `iso`, `long-iso`, `full-iso`, `relative`, or custom `+FORMAT`.
@@ -216,7 +229,9 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-v
 ```bash
 eza -l -t accessed
 eza -l -m -U
+eza -l -u --changed
 ```
+
 <!-- {: data-highlight="-t accessed"} -->
 
 
@@ -266,7 +281,8 @@ eza -l --git-repos-no-status ~/src
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options)
 
-### Respect .gitignore
+### Skip Git-ignored files
+
 
 ```bash
 eza --git-ignore
@@ -383,7 +399,9 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filter
 eza -D
 eza -f
 eza -D --no-symlinks
+eza -D --show-symlinks
 ```
+
 <!-- {: data-highlight="-D; -f"} -->
 
 
@@ -419,12 +437,14 @@ eza -l --icons=never --color=never
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
 
-### Classify names
+### Classify and link names
 
 ```bash
 eza -1 --classify=always
+eza -1F
 eza --hyperlink
 ```
+
 <!-- {: data-highlight="--classify=always; --hyperlink"} -->
 
 `-F` appends `/` to directories, `*` to executables, and `|` to FIFOs; links show their targets.

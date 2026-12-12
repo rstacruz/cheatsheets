@@ -33,13 +33,16 @@ eza -T --level=2 src
 
 ```text
 src
-├── lib.rs
-└── main.rs
+└── a
+    ├── b
+    └── file.txt
 ```
+
 
 **Recurses as a tree.** `-T` replaces the flat grid with nested branches, and `--level=2` stops two levels below the argument. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options).
 
-### Go deeper, or add metadata
+### Deeper and long trees
+
 
 <!-- {: .-snippet} -->
 

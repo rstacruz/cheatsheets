@@ -54,6 +54,9 @@ See: [Installing scikit-learn](https://scikit-learn.org/stable/install.html)
 
 ### Load a dataset
 
+![load_iris bundles features and target together; return_X_y=True unpacks them into X (150, 4) and y (150,), aligned row by row](/assets/illustrations/scikit-learn-data.svg "One bundle in, X and y out — one row is one sample plus its label.")
+<!-- {: .-figure } -->
+
 ```python
 from sklearn.datasets import load_iris
 
@@ -72,6 +75,9 @@ y[:3]
 See: [load_iris](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html)
 
 ### Split train and test
+
+![train_test_split with test_size=0.2 turns 150 rows into 120 training rows and 30 held-out test rows](/assets/illustrations/scikit-learn-split.svg "80% to train on, 20% held out for scoring.")
+<!-- {: .-figure } -->
 
 ```python
 from sklearn.model_selection import (
@@ -95,6 +101,9 @@ X_test.shape
 See: [train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html)
 
 ### Fit a classifier
+
+![fit() changes an unfitted estimator (parameters only) into a fitted one with learned coef_ and classes_](/assets/illustrations/scikit-learn-fit.svg "fit() is a state change: parameters in, learned attributes out.")
+<!-- {: .-figure } -->
 
 ```python
 from sklearn.linear_model import (

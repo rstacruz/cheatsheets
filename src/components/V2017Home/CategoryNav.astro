@@ -1,8 +1,10 @@
 ---
 import cx from 'clsx'
+import Icon from '~/components/Icon.astro'
 
 export type CategoryNavGroup = {
   title: string
+  icon: string
   slug: string
   categories: { title: string; slug: string; count: number }[]
 }
@@ -45,27 +47,32 @@ const styles = {
           aria-controls={`nav-group-list-${group.slug}`}
           class={styles.groupLink + ' w-full cursor-pointer text-left'}
         >
-          <span>{group.title}</span>
+          <span class="flex items-center gap-2">
+            <Icon set="icon-park-outline" name={group.icon} />
+            <span>{group.title}</span>
+          </span>
           <span class={styles.count}>{groupTotal(group)}</span>
         </button>
-        <ul
+        <div
           id={`nav-group-list-${group.slug}`}
           data-nav-group-list
-          class={styles.subList}
+          class="grid"
         >
-          {group.categories.map((category) => (
-            <li class={styles.subItem}>
-              <a
-                href={`#${category.slug}`}
-                data-home-cat-link={category.slug}
-                class={styles.subLink}
-              >
-                <span>{category.title}</span>
-                <span class={styles.count}>{category.count}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+          <ul class={styles.subList}>
+            {group.categories.map((category) => (
+              <li class={styles.subItem}>
+                <a
+                  href={`#${category.slug}`}
+                  data-home-cat-link={category.slug}
+                  class={styles.subLink}
+                >
+                  <span>{category.title}</span>
+                  <span class={styles.count}>{category.count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     ))}
   </nav>

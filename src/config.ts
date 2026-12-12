@@ -50,16 +50,19 @@ export const carbon = {
 // this grouping is presentation only.
 export type CategoryGroup = {
   title: string
+  icon: string
   categories: string[]
 }
 
 export const categoryGroups: CategoryGroup[] = [
   {
     title: 'AI',
+    icon: 'brain',
     categories: ['Agents', 'Agent skills', 'Agent IDEs', 'Local LLMs']
   },
   {
     title: 'JS ecosystem',
+    icon: 'code',
     categories: [
       'JavaScript',
       'JavaScript libraries',
@@ -72,18 +75,22 @@ export const categoryGroups: CategoryGroup[] = [
   },
   {
     title: 'Web frontend',
+    icon: 'browser',
     categories: ['JavaScript frameworks', 'HTML', 'CSS', 'Browser APIs']
   },
   {
     title: 'Languages',
+    icon: 'translate',
     categories: ['Python', 'Elixir', 'C-like', 'Shell']
   },
   {
     title: 'Ruby ecosystem',
+    icon: 'diamond',
     categories: ['Ruby', 'Ruby libraries', 'Rails']
   },
   {
     title: 'Infrastructure',
+    icon: 'server',
     categories: [
       'Databases',
       'API',
@@ -96,6 +103,7 @@ export const categoryGroups: CategoryGroup[] = [
   },
   {
     title: 'Developer workflow',
+    icon: 'terminal',
     categories: [
       'Git',
       'CLI',
@@ -107,9 +115,10 @@ export const categoryGroups: CategoryGroup[] = [
   },
   {
     title: 'Productivity',
+    icon: 'notebook',
     categories: ['Markup', 'Media tools', 'Apps', 'Plain-text accounting']
   },
-  { title: 'Others', categories: ['Others'] }
+  { title: 'Others', icon: 'grid-four', categories: ['Others'] }
 ]
 
 export const categories: string[] = categoryGroups.flatMap(

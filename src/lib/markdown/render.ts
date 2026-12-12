@@ -1,7 +1,7 @@
 import rehypeShiki from '@shikijs/rehype'
 import rehypeParse from 'rehype-parse'
 import rehypeStringify from 'rehype-stringify'
-import type { Element, Properties, Root } from 'hast'
+import type { Element, ElementContent, Properties, Root } from 'hast'
 import { unified } from 'unified'
 import { visit } from 'unist-util-visit'
 import { rehypeFigures } from './figures'
@@ -24,14 +24,18 @@ const SHIKI_CONFIG = {
 }
 
 /** Splices nested `root` children into parent */
-function unwrapRootChildren(node: Element | Root): void {
-  node.children = node.children.flatMap((child) => {
-    if (child.type === 'root') {
-      unwrapRootChildren(child)
-      return child.children
-    }
-    if (child.type === 'element') unwrapRootChildren(child)
-    return [child]
+function unwrapRootChildren(tree: Root) {
+  // Shiki wraps replacements in a `root` node, which HAST child unions
+  // do not admit; reach it through a widened view of each child.
+  const splice = (children: ElementContent[]): ElementContent[] =>
+    children.flatMap((child) => {
+      const widened = child as ElementContent | Root
+      return widened.type === 'root'
+        ? splice(widened.children as ElementContent[])
+        : [child]
+    })
+  visit(tree, 'element', (node: Element) => {
+    node.children = splice(node.children)
   })
 }
 
@@ -43,7 +47,16 @@ function unwrapRootChildren(node: Element | Root): void {
 function createPrePropsPreserver() {
   const stash: Properties[] = []
 
-  const classList = (value: Properties['className']) =>
+  const classList = (
+    value:
+      | Properties['className']
+      | string
+      | number
+      | boolean
+      | Array<string | number>
+      | null
+      | undefined
+  ) =>
     Array.isArray(value)
       ? value.map(String)
       : String(value ?? '')

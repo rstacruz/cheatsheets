@@ -44,6 +44,8 @@ export default function App() {
 <!-- {: .-snippet} -->
 
 ```tsx
+import { useState } from 'react'
+
 function App() {
   const [store, setStore] =
     useState(() => createStore())

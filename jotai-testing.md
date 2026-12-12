@@ -39,7 +39,7 @@ test('increments on click', () => {
 ```
 <!-- {: data-highlight="fireEvent.click("} -->
 
-**Asserts what users see.** Click and read the DOM like a user would; atom internals stay free to change under the test. See [testing guide](https://jotai.org/docs/guides/testing).
+**Asserts what users see.** Fire the click and assert on the DOM; atom internals stay free to change under the test. See [testing guide](https://jotai.org/docs/guides/testing).
 
 ### Seed a store
 <!-- {: .-snippet} -->
@@ -56,6 +56,9 @@ test('starts at 100', () => {
       <Counter />
     </Provider>,
   )
+
+  expect(screen.getByRole('button'))
+    .toHaveTextContent('Count: 100')
 })
 ```
 <!-- {: data-highlight="store.set(countAtom, 100)"} -->

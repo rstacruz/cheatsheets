@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: contrast }
 category: JavaScript frameworks
 layout: snippet
 parent: /jotai
-description: 'Pick Jotai for many small derivable atoms read in components; pick Zustand for one store with actions callable anywhere.'
+description: 'Pick Jotai for many small derivable atoms, each read where used; pick Zustand for one flat store with actions beside the data.'
 created_at: 2026-12-13
 updated: 2026-12-13
 last_verified_with: "Jotai 3.1.0, Zustand 5.1.0."
@@ -24,6 +24,8 @@ links:
 <!-- {: .-snippet} -->
 
 ```tsx
+import { atom, useAtomValue } from 'jotai'
+
 const countAtom = atom(0)
 const doubledAtom = atom(
   (get) => get(countAtom) * 2,
@@ -68,11 +70,13 @@ export const useCounterStore =
 ```ts
 console.log(store.get(countAtom))
 ```
+<!-- {: data-highlight="store.get("} -->
 
 #### Zustand
 
 ```ts
 console.log(useCounterStore.getState().count)
 ```
+<!-- {: data-highlight="getState().count"} -->
 
 **Both escape components.** Jotai reads through its store; Zustand reads through `getState()`. Choose on state shape first, tooling second. See [Jotai comparison](https://jotai.org/docs/basics/comparison).

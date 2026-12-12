@@ -122,6 +122,7 @@ function Counter() {
   )
 }
 ```
+<!-- {: data-highlight="setCount((c) => c + 1)"} -->
 
 The setter mirrors `useState`, updater functions included. Define atoms outside render, or memoize them: a recreated atom loops forever.
 
@@ -164,7 +165,7 @@ const incrementAtom = atom(null, (get, set) =>
   set(countAtom, (c) => c + 1),
 )
 ```
-<!-- {: data-highlight="null,"} -->
+<!-- {: data-highlight="atom(null,"} -->
 
 Write-only atoms pass `null` as the read function, by convention. Call one with `useSetAtom(incrementAtom)` in a handler; nobody reads its value.
 
@@ -223,7 +224,7 @@ function UserSection() {
   )
 }
 ```
-<!-- {: data-highlight="Suspense"} -->
+<!-- {: data-highlight="<Suspense"} -->
 
 The promise suspends the reader; `signal` aborts the stale fetch when a dependency changes. Async write functions work the same way.
 
@@ -231,16 +232,19 @@ See: [async guide](https://jotai.org/docs/guides/async)
 
 ### Read without suspending
 
-```ts
+```tsx
 import { unwrap } from 'jotai/utils'
 
 const nameAtom = unwrap(userAtom, (prev) => prev?.name)
-const [name] = useAtom(nameAtom)
-// name is undefined while the fetch is pending
+
+function Name() {
+  const [name] = useAtom(nameAtom)
+  return <p>{name}</p>
+}
 ```
 <!-- {: data-highlight="unwrap("} -->
 
-`unwrap` swaps the promise for a sync value or fallback, keeping the previous result between refetches. Errors still throw; `useAtomValueRaw` exposes the raw promise.
+`unwrap` swaps the promise for a sync value or fallback (`undefined` while pending with no fallback), keeping the previous result between refetches. Errors still throw; `useAtomValueRaw` exposes the raw promise.
 
 See: [unwrap](https://jotai.org/docs/utilities/async)
 
@@ -260,7 +264,7 @@ function PostsList() {
 ```
 <!-- {: data-highlight="atomWithRefresh("} -->
 
-Calling the setter with no arguments re-runs the read function. Pass arguments and a write function takes over instead.
+Calling the setter with no arguments re-runs the read function. Add a write function and arguments are passed to it instead.
 
 See: [atomWithRefresh](https://jotai.org/docs/utilities/resettable)
 
@@ -349,7 +353,7 @@ const userAtom = atomFamily((id: number) => atom({ id }))
 ```
 <!-- {: data-highlight="atomFamily("} -->
 
-Each param gets a cached atom with its own value. Params compare with `Object.is`; pass an equality function for object params.
+Each param gets a cached atom with its own value. Params compare with `Object.is`; pass an equality function for objects. Call `remove(param)` to prune ids you no longer need.
 
 See: [atomFamily](https://jotai.org/docs/utilities/family)
 
@@ -455,7 +459,7 @@ const todoAtomsAtom = splitAtom(todosAtom, (t) => t.id)
 ```
 <!-- {: data-highlight="splitAtom("} -->
 
-Each item gets a writable atom that writes back to the list. Pass a key extractor so items keep their atoms when the list reorders.
+Each item gets a writable atom that writes back to the list. A key extractor, unique per item, keeps atoms stable when the list reorders.
 
 See: [splitAtom](https://jotai.org/docs/utilities/split)
 
@@ -479,17 +483,22 @@ See: [jotai-effect](https://jotai.org/docs/extensions/effect)
 ### Test through the UI
 
 ```tsx
+import { Provider } from 'jotai'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 test('increments', async () => {
-  render(<Counter />)
+  render(
+    <Provider>
+      <Counter />
+    </Provider>,
+  )
   await userEvent.click(screen.getByRole('button'))
   expect(screen.getByRole('button'))
     .toHaveTextContent('Count: 1')
 })
 ```
-<!-- {: data-highlight="render(<Counter />)"} -->
+<!-- {: data-highlight="userEvent.click("} -->
 
 Treat atoms as an implementation detail and assert on the UI. Wrap each test in a fresh `Provider` so the shared default store cannot leak state between tests.
 

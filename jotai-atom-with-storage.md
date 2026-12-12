@@ -33,7 +33,11 @@ const darkAtom = atomWithStorage(
 
 function ThemeToggle() {
   const [dark, setDark] = useAtom(darkAtom)
-  return <p>{dark ? 'dark' : 'light'}</p>
+  return (
+    <button onClick={() => setDark(!dark)}>
+      {dark ? 'dark' : 'light'}
+    </button>
+  )
 }
 ```
 <!-- {: data-highlight="atomWithStorage("} -->
@@ -51,6 +55,7 @@ const darkAtom = atomWithStorage(
   { getOnInit: true },
 )
 ```
+<!-- {: data-highlight="{ getOnInit: true }"} -->
 
 **Reads storage immediately.** Without `getOnInit`, the first render always shows the initial value and storage applies after mount. See [atomWithStorage](https://jotai.org/docs/utilities/storage).
 

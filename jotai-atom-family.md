@@ -33,7 +33,7 @@ const userAtom = atomFamily((id: number) =>
 ```
 <!-- {: data-highlight="atomFamily("} -->
 
-**Caches one atom per id.** The same id always returns the same atom, so every component reading `userAtom(1)` shares one value. See [atomFamily](https://jotai.org/docs/utilities/family).
+**Caches one atom per id.** The same id always returns the same atom, so every component reading `userAtom(1)` shares one value. Call `remove(id)` to prune ids you no longer need. See [atomFamily](https://jotai.org/docs/utilities/family).
 
 ### Read and update one id
 <!-- {: .-snippet} -->
@@ -68,5 +68,6 @@ const userAtom = atomFamily(
   deepEqual,
 )
 ```
+<!-- {: data-highlight="deepEqual,"} -->
 
 **Compares params deeply.** The default `Object.is` treats each new `{ id: 1 }` object as a different atom, so pass an equality function for object params. See [atomFamily](https://jotai.org/docs/utilities/family).

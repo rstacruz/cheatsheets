@@ -252,7 +252,7 @@ vim.keymap.set(
   '"+p',
   { buf = 0 })
 ```
-<!-- {: data-highlight="buf = 0"} -->
+<!-- {: data-highlight="{ 'n', 'v' }"} -->
 
 A mode list maps several modes; `buf = 0` scopes a map to the current buffer.
 
@@ -339,7 +339,7 @@ vim.api.nvim_create_autocmd('BufEnter', {
   end,
 })
 ```
-<!-- {: data-highlight="once = true"} -->
+<!-- {: data-highlight="buf = 0; once = true"} -->
 
 `buf = 0` watches the current buffer; `once = true` runs the command once.
 

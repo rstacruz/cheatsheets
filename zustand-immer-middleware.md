@@ -31,7 +31,6 @@ import { immer } from 'zustand/middleware/immer'
 interface BearState {
   nested: { count: number }
   inc: () => void
-  incAsync: () => Promise<void>
 }
 
 export const useBearStore =

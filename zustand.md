@@ -382,7 +382,7 @@ devtools((set) => ({
 
 Install `@redux-devtools/extension` first; devtools is on in development only. Name actions with `set(partial, false, 'bear/increase')`.
 
-See: [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools)
+See: [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools), [name actions in DevTools](./zustand-devtools)
 
 ### Mutate drafts with Immer
 

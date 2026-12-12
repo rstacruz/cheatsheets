@@ -70,6 +70,6 @@ await useBearStore.persist.rehydrate()
 
 useBearStore.persist.clearStorage()
 ```
-<!-- {: data-highlight="persist.rehydrate("} -->
+<!-- {: data-highlight="persist.rehydrate(; persist.clearStorage("} -->
 
 **Replays stored state.** `rehydrate()` reloads from storage; `clearStorage()` removes the saved value. See [persist](https://zustand.docs.pmnd.rs/reference/middlewares/persist).

@@ -39,29 +39,6 @@ links:
     url: https://github.com/eza-community/eza/blob/main/INSTALL.md
 ---
 
-## Install
-
-### Install eza
-
-```bash
-cargo install eza
-brew install eza
-sudo pacman -S eza
-```
-
-`cargo install eza` works anywhere Rust does; distro packages cover Linux and macOS. See [INSTALL.md](https://github.com/eza-community/eza/blob/main/INSTALL.md) for every method.
-
-### Verify install
-
-```bash
-eza --version
-# v0.23.5 [+git]
-```
-
-The `[+git]` build enables `--git` and `--git-ignore`; without it those flags are missing.
-
-See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#meta-options)
-
 ## Everyday listing
 
 ### List files
@@ -110,6 +87,15 @@ eza -T --level=2 src/
 ```
 <!-- {: data-highlight="-T"} -->
 
+#### Output
+
+```text
+src
+└── a
+    ├── b
+    └── file.txt
+```
+
 `-T` recurses as a tree instead of listing each directory separately. `--level` caps the depth, so big repos stay scannable.
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#display-options)
@@ -121,6 +107,14 @@ eza -a
 eza -l --icons --git -a
 ```
 <!-- {: data-highlight="-a"} -->
+
+#### Output
+
+```text
+.git        Cargo.toml  docs         README.md
+.gitignore  debug.log   readme-link  src
+```
+
 
 `-a` adds dotfiles such as `.gitignore`. Run it twice (`-aa`) to also show `.` and `..`.
 
@@ -173,6 +167,15 @@ eza -lh --bytes
 ```
 <!-- {: data-highlight="--header; --total-size"} -->
 
+#### Output
+
+```text
+Permissions Size User Date Modified Name
+.rw-r--r--     2 rsc  12 Dec 23:54  a.txt
+.rw-r--r--     2 rsc  12 Dec 23:54  b.rs
+```
+
+
 `-h` (`--header`) labels each column. `--total-size` shows a directory's recursive size instead of `-`; `-B` prints raw bytes.
 
 
@@ -201,6 +204,14 @@ eza -l --no-permissions \
 
 <!-- {: data-highlight="--no-permissions; --no-user; --no-time"} -->
 
+#### Output
+
+```text
+10 12 Dec 22:18 Cargo.toml
+ 9 12 Dec 22:18 debug.log
+```
+
+
 
 `--no-permissions`, `--no-filesize`, `--no-user`, and `--no-time` each drop one column. Handy in narrow panes.
 
@@ -218,6 +229,15 @@ eza -l --time-style=full-iso
 ```
 
 <!-- {: data-highlight="--time-style=relative"} -->
+
+#### Output
+
+```text
+.rw-r--r-- 10 rsc 1 hour Cargo.toml
+.rw-r--r--  9 rsc 1 hour debug.log
+drwxr-xr-x  - rsc 1 hour docs
+```
+
 
 `relative` prints `now`, `5 minutes`, `2 weeks`. Styles: `default`, `iso`, `long-iso`, `full-iso`, `relative`, or custom `+FORMAT`.
 
@@ -276,6 +296,14 @@ eza -l --git-repos-no-status ~/src
 ```
 <!-- {: data-highlight="--git-repos"} -->
 
+#### Output
+
+```text
+drwxr-xr-x - rsc 12 Dec 23:54 | main a
+drwxr-xr-x - rsc 12 Dec 23:54 + -    b
+```
+
+
 
 `--git-repos` prints `|` for clean, `+` for dirty, and `~` for unknown. The no-status form skips the check and is much faster.
 
@@ -290,6 +318,14 @@ eza -T --git-ignore --level=2
 ```
 <!-- {: data-highlight="--git-ignore"} -->
 
+#### Output
+
+```text
+Cargo.toml  readme-link  src
+docs        README.md
+```
+
+
 `--git-ignore` drops files named in `.gitignore`. It needs a `[+git]` build, like the other Git flags.
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options)
@@ -301,9 +337,19 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filter
 
 ```bash
 eza -T --level=2
-eza -lT --level=3 src/
+eza -lT --level=2 src/
 ```
 <!-- {: data-highlight="--level=2"} -->
+
+#### Output
+
+```text
+drwxr-xr-x - rsc 12 Dec 23:54 src
+drwxr-xr-x - rsc 12 Dec 23:54 └── a
+drwxr-xr-x - rsc 12 Dec 23:54     ├── b
+.rw-r--r-- 2 rsc 12 Dec 23:54     └── f
+```
+
 
 `-L` is the short form. Combine with `-l` for a long tree (`-lT`) with metadata on every entry.
 
@@ -329,6 +375,20 @@ eza -R src/
 ```
 <!-- {: data-highlight="-R"} -->
 
+#### Output
+
+```text
+a
+
+src/a:
+b
+file.txt
+
+src/a/b:
+deep.txt
+```
+
+
 
 `-R` lists each directory's contents flat, in `ls -R` style. Prefer `-T` when the nesting itself is the point.
 
@@ -343,6 +403,15 @@ eza -l -s size -r
 eza -l -s modified -r
 ```
 <!-- {: data-highlight="-s size"} -->
+
+#### Output
+
+```text
+.rw-r--r-- 9.0k rsc 10 Dec 21:00 big.txt
+.rw-r--r--  480 rsc  5 Dec 21:00 medium.txt
+.rw-r--r--    6 rsc  1 Dec 21:00 small.txt
+```
+
 
 #### Fields
 
@@ -371,6 +440,14 @@ eza --group-directories-first
 eza --group-directories-last
 ```
 <!-- {: data-highlight="--group-directories-first; --group-directories-last"} -->
+
+#### Output
+
+```text
+docs  Cargo.toml  readme-link
+src   debug.log   README.md
+```
+
 
 
 Directories lead (or trail) the listing regardless of `-s`. The default mixes them in with files.
@@ -404,6 +481,13 @@ eza -D --show-symlinks
 
 <!-- {: data-highlight="-D; -f"} -->
 
+#### Output
+
+```text
+docs  src
+```
+
+
 
 `-D` lists directories only, `-f` files only. `--no-symlinks` drops links; `--show-symlinks` keeps them with `-D`/`-f`.
 
@@ -417,6 +501,14 @@ eza -I '*.log|build'
 ```
 <!-- {: data-highlight="-I '*.log'"} -->
 
+#### Output
+
+```text
+Cargo.toml  readme-link  src
+docs        README.md
+```
+
+
 `-I` takes pipe-separated globs. Pair it with `--git-ignore` to hide both patterns and ignored files.
 
 See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filtering-and-sorting-options)
@@ -425,6 +517,9 @@ See: [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#filter
 <!-- {: .-three-column} -->
 
 ### Icons and colour
+
+![A terminal long listing where a folder, Rust source, Markdown, PNG and symlink each have a distinct icon and colour](/assets/illustrations/eza-icons-colour.svg "Colour and icons sort the listing by type before you read a name.")
+<!-- {: .-figure } -->
 
 ```bash
 eza -l --icons=always --color=always
@@ -446,6 +541,17 @@ eza --hyperlink
 ```
 
 <!-- {: data-highlight="--classify=always; --hyperlink"} -->
+
+#### Output
+
+```text
+Cargo.toml
+debug.log
+docs/
+readme-link -> README.md
+README.md
+src/
+```
 
 `-F` appends `/` to directories, `*` to executables, and `|` to FIFOs; links show their targets.
 

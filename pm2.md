@@ -348,8 +348,6 @@ See: [CLI reference](https://pm2.keymetrics.io/docs/usage/commands/)
 | `pm2 ping`   | Check that the daemon is running   |
 | `pm2 kill`   | Stop the daemon and its processes  |
 
-`updatePM2` is the legacy alias for `pm2 update`.
-
 See: [Update PM2](https://pm2.keymetrics.io/docs/usage/update-pm2/)
 
 ### Report & dashboard

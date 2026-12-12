@@ -208,8 +208,6 @@ $ bin/packs lint_package_yml_files \
 ```
 <!-- {: data-highlight="lint_package_yml_files"} -->
 
-Lint `package.yml` files.
-
 See: [CLI documentation](https://github.com/rubyatscale/packs#cli-documentation)
 
 ### List top violations

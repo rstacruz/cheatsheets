@@ -82,23 +82,11 @@ const styles = {
   body: 'V2017Sheet__body max-w-[1280px] p-6 md:px-8 mx-auto',
   pagesList:
     'HomePage__pagesList pages-list grid grid-cols-2 gap-[16px] min-[481px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]',
-  mockupBar:
-    'HomePage__mockupBar mb-6 flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground',
-  mockupLink: cx(
-    'HomePage__mockupLink rounded-full border border-border px-3 py-1 text-muted-foreground no-underline',
-    'hover:text-heading data-[active=true]:border-primary-solid data-[active=true]:bg-primary-solid data-[active=true]:text-primary-foreground'
-  ),
   layout:
-    'HomePage__layout grid grid-cols-1 items-start gap-10 lg:grid-cols-[240px_minmax(0,1fr)] group-data-[sidebar=b]/navmock:lg:grid-cols-1',
-  band: 'HomePage__groupBand col-span-full mt-14 mb-2 hidden border-t-2 border-border-strong pt-6 text-2xl text-heading group-data-[sidebar=b]/navmock:block',
-  bandCount:
-    'HomePage__groupBandCount ml-3 align-middle text-sm font-normal text-muted-foreground',
+    'HomePage__layout grid grid-cols-1 items-start gap-10 lg:grid-cols-[240px_minmax(0,1fr)]',
   chips:
-    'HomePage__chips sticky top-0 z-20 col-span-full -mx-2 flex gap-2 overflow-x-auto bg-background px-2 py-3 lg:hidden group-data-[sidebar=b]/navmock:lg:flex',
-  chip: cx(
-    'HomePage__chip shrink-0 rounded-full border border-border px-3 py-1 text-sm text-muted-foreground no-underline',
-    'hover:text-heading data-[active=true]:border-primary-solid data-[active=true]:bg-primary-solid data-[active=true]:text-primary-foreground'
-  ),
+    'HomePage__chips sticky top-0 z-20 col-span-full -mx-2 flex gap-2 overflow-x-auto bg-background px-2 py-3 lg:hidden',
+  chip: 'HomePage__chip shrink-0 rounded-full border border-border px-3 py-1 text-sm text-muted-foreground no-underline hover:text-heading',
   snippetList: cx(
     'HomePage__snippetList',
     'col-span-full grid grid-cols-[minmax(0,1fr)] gap-x-[24px] border-t border-t-border',
@@ -156,242 +144,128 @@ const headingStyles = {
       <div class="mt-16"></div>
     </div>
 
-    <div id="home-nav-mockup" data-sidebar="a" class="group/navmock">
-      <script is:inline>
-        try {
-          var v = new URLSearchParams(location.search).get('sidebar')
-          if (v === 'a' || v === 'b' || v === 'c') {
-            document
-              .getElementById('home-nav-mockup')
-              ?.setAttribute('data-sidebar', v)
-          }
-        } catch {}
-      </script>
-      <div class={styles.mockupBar} role="group" aria-label="Sidebar mockup">
-        <span>Sidebar mockup:</span>
-        <a href="/?sidebar=a" data-sidebar-link="a" class={styles.mockupLink}>
-          A · Sticky sidebar
-        </a>
-        <a href="/?sidebar=b" data-sidebar-link="b" class={styles.mockupLink}>
-          B · Bands + chips
-        </a>
-        <a href="/?sidebar=c" data-sidebar-link="c" class={styles.mockupLink}>
-          C · Filtered groups
-        </a>
-      </div>
-      <div class={styles.layout}>
-        <CategoryNav groups={navGroups} />
-        <div class={styles.pagesList} role="main">
-          <nav class={styles.chips} aria-label="Category groups">
-            {groupedCategories.map((group) => (
-              <a
-                href={`#${group.categories[0]?.slug}`}
-                data-home-chip={group.slug}
-                class={styles.chip}
-              >
-                {group.title}
-              </a>
-            ))}
-          </nav>
-          <div class="contents" data-home-extra>
-            {/* Featured pages */}
-            <FeaturedPages pages={featuredPages} />
+    <div class={styles.layout}>
+      <CategoryNav groups={navGroups} />
+      <div class={styles.pagesList} role="main">
+        <nav class={styles.chips} aria-label="Category groups">
+          {groupedCategories.map((group) => (
+            <a href={`#${group.categories[0]?.slug}`} class={styles.chip}>
+              {group.title}
+            </a>
+          ))}
+        </nav>
+        {/* Featured pages */}
+        <FeaturedPages pages={featuredPages} />
 
-            {/* Trending pages */}
-            {trendingPages.length > 0 && (
-              <>
-                <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
-                  <span>{t.trending}</span>
-                  <a class={sectionHeadingStyles.link} href="/trending">
-                    {t.allTrending}
-                    <span class={sectionHeadingStyles.icon}>
-                      <Icon name="chevron-forward" size={16} />
-                    </span>
-                  </a>
-                </h2>
-                <TrendingPages pages={trendingPages} />
-              </>
-            )}
-
-            {/* Recent pages */}
+        {/* Trending pages */}
+        {trendingPages.length > 0 && (
+          <>
             <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
-              <span>{t.recentlyUpdated}</span>
-              <a class={sectionHeadingStyles.link} href="/latest">
-                {t.seeLatest}
+              <span>{t.trending}</span>
+              <a class={sectionHeadingStyles.link} href="/trending">
+                {t.allTrending}
                 <span class={sectionHeadingStyles.icon}>
                   <Icon name="chevron-forward" size={16} />
                 </span>
               </a>
             </h2>
-            {recentPages.map((page) => (
-              <PageListItem page={page} />
-            ))}
-          </div>
+            <TrendingPages pages={trendingPages} />
+          </>
+        )}
 
-          {groupedCategories.map((group) => (
+        {/* Recent pages */}
+        <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
+          <span>{t.recentlyUpdated}</span>
+          <a class={sectionHeadingStyles.link} href="/latest">
+            {t.seeLatest}
+            <span class={sectionHeadingStyles.icon}>
+              <Icon name="chevron-forward" size={16} />
+            </span>
+          </a>
+        </h2>
+        {recentPages.map((page) => (
+          <PageListItem page={page} />
+        ))}
+
+        {groupedCategories.map((group) =>
+          group.categories.map((category) => (
             <>
-              <h2 class={styles.band} data-home-band={group.slug}>
-                {group.title}
-                <span class={styles.bandCount}>
-                  {group.categories.reduce(
-                    (total, category) => total + category.pages.length,
-                    0
-                  )}{' '}
-                  sheets
-                </span>
+              <h2
+                id={category.slug}
+                class={cx(sectionHeadingStyles.root, 'scroll-mt-24')}
+                data-js-searchable-header
+                data-home-category={category.slug}
+              >
+                <span>{category.title}</span>
               </h2>
-              {group.categories.map((category) => (
-                <div class="contents" data-home-group={group.slug}>
-                  <h2
-                    id={category.slug}
-                    class={cx(sectionHeadingStyles.root, 'scroll-mt-24')}
-                    data-js-searchable-header
-                    data-home-category={category.slug}
-                  >
-                    <span>{category.title}</span>
-                  </h2>
-                  {category.pages.map((page) => (
-                    <PageListItem page={page} />
-                  ))}
-                </div>
+              {category.pages.map((page) => (
+                <PageListItem page={page} />
               ))}
             </>
-          ))}
+          ))
+        )}
 
-          {snippetPages.length > 0 && (
-            <>
-              <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
-                <span>{t.snippets}</span>
-                <a class={sectionHeadingStyles.link} href="/snippets">
-                  {t.allSnippets}
-                  <span class={sectionHeadingStyles.icon}>
-                    <Icon name="chevron-forward" size={16} />
-                  </span>
-                </a>
-              </h2>
-              <div class={styles.snippetList}>
-                {snippetPages.map((page) => (
-                  <SnippetLink page={page} />
-                ))}
-              </div>
-            </>
-          )}
-
-          <div class={styles.missingMessage}>
-            <h3 class={styles.missingTitle}>{t.seeSomethingMissing}</h3>
-            <p class={styles.missingBody}>
-              <a class={styles.pushButton} href={urls.newCheatsheetUrl}>
-                {t.requestCheatsheet}
+        {snippetPages.length > 0 && (
+          <>
+            <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
+              <span>{t.snippets}</span>
+              <a class={sectionHeadingStyles.link} href="/snippets">
+                {t.allSnippets}
+                <span class={sectionHeadingStyles.icon}>
+                  <Icon name="chevron-forward" size={16} />
+                </span>
               </a>
-            </p>
-          </div>
+            </h2>
+            <div class={styles.snippetList}>
+              {snippetPages.map((page) => (
+                <SnippetLink page={page} />
+              ))}
+            </div>
+          </>
+        )}
 
-          <p class="col-span-full pt-8 text-center text-sm text-muted-foreground">
-            <a class="hover:underline" href="/archive">
-              Archive
-            </a>{' '}
-            — older cheatsheets
+        <div class={styles.missingMessage}>
+          <h3 class={styles.missingTitle}>{t.seeSomethingMissing}</h3>
+          <p class={styles.missingBody}>
+            <a class={styles.pushButton} href={urls.newCheatsheetUrl}>
+              {t.requestCheatsheet}
+            </a>
           </p>
         </div>
+
+        <p class="col-span-full pt-8 text-center text-sm text-muted-foreground">
+          <a class="hover:underline" href="/archive">
+            Archive
+          </a>{' '}
+          — older cheatsheets
+        </p>
       </div>
     </div>
     <script>
-      const mockupRoot = document.getElementById('home-nav-mockup')
-      if (mockupRoot) {
-        const variant = mockupRoot.getAttribute('data-sidebar') || 'a'
-        mockupRoot.querySelectorAll('[data-sidebar-link]').forEach((link) => {
-          const active = link.getAttribute('data-sidebar-link') === variant
-          link.setAttribute('data-active', String(active))
-          if (active) link.setAttribute('aria-current', 'true')
-        })
-
-        const setDisplay = (selector, show) => {
-          mockupRoot.querySelectorAll(selector).forEach((el) => {
-            el.style.display = show ? '' : 'none'
-          })
-        }
-
-        const selectGroup = (slug) => {
-          mockupRoot.querySelectorAll('[data-home-group]').forEach((el) => {
-            el.style.display =
-              el.getAttribute('data-home-group') === slug ? '' : 'none'
-          })
-          setDisplay('[data-home-band]', true)
-          setDisplay('[data-home-extra]', false)
-          mockupRoot
-            .querySelectorAll('[data-home-group-link], [data-home-chip]')
-            .forEach((el) => {
-              const active =
-                (el.getAttribute('data-home-group-link') ||
-                  el.getAttribute('data-home-chip')) === slug
-              el.setAttribute('data-active', String(active))
-              if (active) el.setAttribute('aria-current', 'true')
-              else el.removeAttribute('aria-current')
-            })
-        }
-
-        if (variant === 'c') {
-          const slugs = Array.from(
-            mockupRoot.querySelectorAll('[data-home-band]')
-          ).map((el) => el.getAttribute('data-home-band'))
-          const wanted = new URLSearchParams(location.search).get('group')
-          let initial = slugs[0]
-          if (wanted && slugs.includes(wanted)) initial = wanted
-          if (initial) selectGroup(initial)
-
-          const applyGroup = (slug, event) => {
-            if (!slug) return
-            if (event) event.preventDefault()
-            selectGroup(slug)
-            const url = new URL(location.href)
-            url.searchParams.set('sidebar', 'c')
-            url.searchParams.set('group', slug)
-            history.replaceState(null, '', url)
-          }
-
-          mockupRoot
-            .querySelectorAll('[data-home-group-link], [data-home-chip]')
-            .forEach((el) => {
-              el.addEventListener('click', (event) =>
-                applyGroup(
-                  el.getAttribute('data-home-group-link') ||
-                    el.getAttribute('data-home-chip'),
-                  event
-                )
-              )
-            })
-          mockupRoot.querySelectorAll('[data-home-cat-link]').forEach((el) => {
-            el.addEventListener('click', () =>
-              selectGroup(el.getAttribute('data-home-group-of'))
-            )
-          })
-        }
-
-        const catLinks = new Map()
-        mockupRoot
-          .querySelectorAll('[data-home-cat-link]')
-          .forEach((el) =>
-            catLinks.set(el.getAttribute('data-home-cat-link'), el)
-          )
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return
-              const slug = entry.target.getAttribute('data-home-category')
-              catLinks.forEach((link, key) => {
-                const active = key === slug
-                link.setAttribute('data-current', String(active))
-                if (active) link.setAttribute('aria-current', 'true')
-                else link.removeAttribute('aria-current')
-              })
-            })
-          },
-          { rootMargin: '-10% 0px -80% 0px' }
+      const catLinks = new Map()
+      document
+        .querySelectorAll('[data-home-cat-link]')
+        .forEach((el) =>
+          catLinks.set(el.getAttribute('data-home-cat-link'), el)
         )
-        mockupRoot
-          .querySelectorAll('[data-home-category]')
-          .forEach((el) => observer.observe(el))
-      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return
+            const slug = entry.target.getAttribute('data-home-category')
+            catLinks.forEach((link, key) => {
+              const active = key === slug
+              link.setAttribute('data-current', String(active))
+              if (active) link.setAttribute('aria-current', 'true')
+              else link.removeAttribute('aria-current')
+            })
+          })
+        },
+        { rootMargin: '-10% 0px -80% 0px' }
+      )
+      document
+        .querySelectorAll('[data-home-category]')
+        .forEach((el) => observer.observe(el))
     </script>
   </div>
   <Announcements />

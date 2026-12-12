@@ -16,13 +16,11 @@ const groupTotal = (group: CategoryNavGroup) =>
 
 const styles = {
   sidebar:
-    'CategoryNav__sidebar hidden lg:sticky lg:top-6 lg:block lg:max-h-[calc(100vh-48px)] lg:overflow-y-auto group-data-[sidebar=b]/navmock:lg:hidden',
+    'CategoryNav__sidebar hidden lg:sticky lg:top-6 lg:block lg:max-h-[calc(100vh-48px)] lg:overflow-y-auto',
   nav: 'CategoryNav__nav pb-8 pr-2',
   group: 'CategoryNav__group mb-5',
-  groupLink: cx(
-    'CategoryNav__groupLink group/groupLink flex items-baseline justify-between gap-2 rounded-sm px-2 py-1 text-sm font-semibold text-heading no-underline',
-    'hover:bg-muted data-[active=true]:bg-primary-solid data-[active=true]:text-primary-foreground'
-  ),
+  groupLink:
+    'CategoryNav__groupLink flex items-baseline justify-between gap-2 rounded-sm px-2 py-1 text-sm font-semibold text-heading no-underline hover:bg-muted',
   subList: 'CategoryNav__subList m-0 mt-1 list-none p-0',
   subItem: 'CategoryNav__subItem',
   subLink: cx(
@@ -31,7 +29,7 @@ const styles = {
   ),
   count: cx(
     'CategoryNav__count text-xs text-muted-foreground-subtle',
-    'group-data-[active=true]/groupLink:text-primary-foreground group-data-[current=true]/subLink:text-primary'
+    'group-data-[current=true]/subLink:text-primary'
   )
 }
 ---
@@ -40,11 +38,7 @@ const styles = {
   <nav class={styles.nav} aria-label="Categories">
     {groups.map((group) => (
       <div class={styles.group}>
-        <a
-          href={`#${group.categories[0]?.slug}`}
-          data-home-group-link={group.slug}
-          class={styles.groupLink}
-        >
+        <a href={`#${group.categories[0]?.slug}`} class={styles.groupLink}>
           <span>{group.title}</span>
           <span class={styles.count}>{groupTotal(group)}</span>
         </a>
@@ -54,7 +48,6 @@ const styles = {
               <a
                 href={`#${category.slug}`}
                 data-home-cat-link={category.slug}
-                data-home-group-of={group.slug}
                 class={styles.subLink}
               >
                 <span>{category.title}</span>

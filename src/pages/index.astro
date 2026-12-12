@@ -79,9 +79,10 @@ const t = {
 }
 
 const styles = {
-  body: 'V2017Sheet__body max-w-[1280px] p-6 md:px-8 mx-auto',
+  body: 'V2017Sheet__body max-w-none p-6 md:px-8 lg:pl-0',
   pagesList:
-    'HomePage__pagesList pages-list grid grid-cols-2 gap-[16px] min-[481px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]',
+    'HomePage__pagesList pages-list grid grid-cols-2 gap-[16px] min-[481px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] lg:w-full lg:max-w-[1024px] lg:justify-self-center',
+  hero: 'HomePage__hero mx-auto w-full max-w-[1304px] lg:pl-[280px]',
   layout:
     'HomePage__layout grid grid-cols-1 items-start gap-10 lg:grid-cols-[240px_minmax(0,1fr)]',
   chips:
@@ -118,7 +119,7 @@ const styles = {
 }
 
 const headingStyles = {
-  root: cx('SiteHeading__root', 'my-12 text-center'),
+  root: cx('SiteHeading__root', 'my-12'),
   h1: cx('SiteHeading__h1', typeStyles.manrope, 'text-5xl text-heading'),
   tagline: cx('SiteHeading__tagline', 'text-xl', 'mt-4')
 }
@@ -134,14 +135,16 @@ const headingStyles = {
   </Fragment>
   <TopNav noEdit />
   <div class={styles.body}>
-    <div class={headingStyles.root}>
-      <h1 class={headingStyles.h1}>{t.title}</h1>
-      <p class={headingStyles.tagline} set:html={t.tagline} />
-    </div>
-    <div role="banner">
-      <SearchForm isLive />
+    <div class={styles.hero}>
+      <div class={headingStyles.root}>
+        <h1 class={headingStyles.h1}>{t.title}</h1>
+        <p class={headingStyles.tagline} set:html={t.tagline} />
+      </div>
+      <div role="banner">
+        <SearchForm isLive />
 
-      <div class="mt-16"></div>
+        <div class="mt-16"></div>
+      </div>
     </div>
 
     <div class={styles.layout}>

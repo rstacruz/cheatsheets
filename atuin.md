@@ -66,7 +66,7 @@ See: [Installation](https://docs.atuin.sh/latest/guide/installation/)
 
 <!-- {: .-shortcuts .-headers} -->
 
-Atuin records the directory, duration, exit code, host, and session of every command, and search can filter on all of them. Pressing `Ctrl-R` inside search cycles global, host, session, directory, and workspace scope.
+Atuin records the directory, duration, exit code, host, and session of every command; search filters by directory, host, session, and exit code. Pressing `Ctrl-R` inside search cycles global, host, session, directory, and workspace scope.
 
 See: [Basic usage](https://docs.atuin.sh/latest/guide/basic-usage/)
 
@@ -75,15 +75,18 @@ See: [Basic usage](https://docs.atuin.sh/latest/guide/basic-usage/)
 ```bash
 atuin import auto
 ```
+<!-- {: data-highlight="import auto"} -->
 
 #### Output
 
 ```text
+Importing history...
+Detected Bash
 Importing history from bash
 Import complete!
 ```
 
-Setup imports your current shell's history file and leaves it untouched. Import again with a named shell (`atuin import zsh`, `fish`, `nu`) when the file sits somewhere else.
+Setup imports your current shell's history file and leaves it untouched. Name a shell (`atuin import zsh`, `fish`, `nu`) when `auto` picks the wrong one, and set `HISTFILE` for a non-default history path.
 
 See: [Import existing history](https://docs.atuin.sh/latest/guide/import/)
 
@@ -116,7 +119,7 @@ ls -la
 npm install
 ```
 
-Add `--format` for custom columns, or `--style json` for full entries as JSON. `--reverse=false` reads oldest first.
+Add `--format` for custom columns, or `--style json` for full entries as JSON. The default order is oldest first; `--reverse=false` reads newest first.
 
 See: [history list reference](https://docs.atuin.sh/latest/reference/list/)
 
@@ -132,7 +135,7 @@ See: [history list reference](https://docs.atuin.sh/latest/reference/list/)
 
 <!-- {: .-headers} -->
 
-Search modes pick the matcher instead: `prefix`, `fulltext`, or `fuzzy` (the default). Set the defaults once with `filter_mode` and `search_mode` in the config file.
+Search modes pick the matcher instead: `prefix`, `fulltext`, `fuzzy` (the default), or `daemon-fuzzy`. Set the defaults once with `filter_mode` and `search_mode` in the config file.
 
 See: [Advanced usage](https://docs.atuin.sh/latest/guide/advanced-usage/)
 
@@ -161,13 +164,20 @@ See: [stats reference](https://docs.atuin.sh/latest/reference/stats/)
 
 ### Register and log in
 
+#### Atuin Cloud
+
+```bash
+atuin setup --sync cloud
+```
+
+#### Self-hosted server
+
 ```bash
 atuin register -u you -e you@example.com
 atuin key
-atuin login -u you
 ```
 
-Save the `atuin key` output somewhere safe: it is the encryption key for your history, needed to log in on any other machine, and it cannot be recovered. History stays on this machine until you register.
+On your next machine, `atuin login -u you` prompts for the key. Save the `atuin key` output somewhere safe: it encrypts your history and cannot be recovered.
 
 See: [Setting up sync](https://docs.atuin.sh/latest/guide/sync/)
 
@@ -208,6 +218,7 @@ history_filter = [
 cwd_filter = ["^/private"]
 secrets_filter = true
 ```
+<!-- {: data-highlight="history_filter; cwd_filter; secrets_filter"} -->
 
 Filters are unanchored regexes matched against the command (or directory for `cwd_filter`). `secrets_filter` also drops AWS keys, GitHub tokens, and Slack secrets before they are saved; `store_failed = false` skips commands that exited non-zero.
 
@@ -229,7 +240,7 @@ search_mode = "fuzzy"
 sync_frequency = "5m"
 ```
 
-`atuin config set` edits the file in place, preserving comments; `config print` shows every value, `config check` flags unrecognized keys, and `atuin doctor` collects diagnostics for bug reports. `atuin info` prints database and key paths.
+`atuin config set` edits the file in place, preserving comments; `config print` dumps it as-is, and `config get <key> --resolved` shows effective values. `atuin doctor` collects diagnostics for bug reports.
 
 See: [config reference](https://docs.atuin.sh/latest/reference/config/)
 
@@ -237,8 +248,8 @@ See: [config reference](https://docs.atuin.sh/latest/reference/config/)
 
 | Setting | Effect |
 | --- | --- |
-| `search_mode` | `prefix`, `fulltext`, or `fuzzy` matching |
-| `filter_mode` | Default scope: `global` or `directory` |
+| `search_mode` | `prefix`, `fulltext`, `fuzzy`, or `daemon-fuzzy` matching |
+| `filter_mode` | Default scope: `global`, `directory`, `host`, or `workspace` |
 | `enter_accept` | `Enter` runs the pick; `false` only inserts it |
 | `inline_height` | Search window lines; `0` is full screen |
 | `sync_frequency` | How often auto-sync runs |

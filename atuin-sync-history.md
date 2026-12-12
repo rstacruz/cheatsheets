@@ -21,12 +21,12 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-atuin register -u you \
-  -e you@example.com
+atuin setup --sync cloud
 atuin key
 ```
+<!-- {: data-highlight="setup --sync; atuin key"} -->
 
-**Prints your encryption key.** Save it somewhere safe: every other machine needs it to log in, and it cannot be recovered if lost. See [Setting up sync](https://docs.atuin.sh/latest/guide/sync/).
+**Registers and prints your key.** Save the key somewhere safe: every other machine needs it to log in, and it cannot be recovered if lost. Self-hosting instead? `atuin register -u you -e you@example.com`. See [Setting up sync](https://docs.atuin.sh/latest/guide/sync/).
 
 ### Log in elsewhere
 <!-- {: .-snippet} -->
@@ -34,8 +34,9 @@ atuin key
 ```bash
 atuin login -u you
 ```
+<!-- {: data-highlight="atuin login"} -->
 
-**Prompts for key and password.** Pass `-k <key>` inline instead; history is end-to-end encrypted, so the server never sees it. Already have an account? Skip `register`. See [sync reference](https://docs.atuin.sh/latest/reference/sync/).
+**Prompts for key and password.** Answer at the prompt; `-k <key>` would put the key in your shell history, so save it for scripts. Already have an account? Skip registering. See [sync reference](https://docs.atuin.sh/latest/reference/sync/).
 
 ### Sync on demand
 <!-- {: .-snippet} -->

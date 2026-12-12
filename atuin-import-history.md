@@ -28,6 +28,8 @@ atuin import auto
 #### Output
 
 ```text
+Importing history...
+Detected Bash
 Importing history from bash
 Import complete!
 ```

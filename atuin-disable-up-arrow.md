@@ -33,6 +33,7 @@ atuin setup --only --no-up-arrow
 ```toml
 bind_up_arrow = false
 ```
+<!-- {: data-highlight="bind_up_arrow"} -->
 
 **Same result, by hand.** The setting is read when `atuin init` runs, so restart your shell after editing `~/.atuin/config.toml`. See [Config](https://docs.atuin.sh/latest/configuration/config/).
 
@@ -43,5 +44,6 @@ bind_up_arrow = false
 export ATUIN_NOBIND=true
 eval "$(atuin init zsh)"
 ```
+<!-- {: data-highlight="ATUIN_NOBIND"} -->
 
 **Binds no keys at all.** Put the export before the init line; Atuin then only records history, and you open search with `atuin search -i`. See [Key Binding](https://docs.atuin.sh/latest/configuration/key-binding/#disable-all-keybindings).

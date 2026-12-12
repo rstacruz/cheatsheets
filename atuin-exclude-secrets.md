@@ -28,7 +28,7 @@ history_filter = [
 ```
 <!-- {: data-highlight="history_filter"} -->
 
-**Skips matching commands.** Regexes are unanchored unless you anchor them with `^` and `$`; they apply from the next shell on. See [Keeping secrets out](https://docs.atuin.sh/latest/guide/excluding-commands/).
+**Skips matching commands.** Regexes are unanchored unless you anchor them with `^` and `$`; a config edit applies from the next command on, no restart needed. See [Keeping secrets out](https://docs.atuin.sh/latest/guide/excluding-commands/).
 
 ### Filter by directory
 <!-- {: .-snippet} -->
@@ -36,15 +36,16 @@ history_filter = [
 ```toml
 cwd_filter = ["^/private"]
 ```
+<!-- {: data-highlight="cwd_filter"} -->
 
 **Skips whole directories.** Anything run under a matching path is never recorded, handy for work trees with credentials. See [Config](https://docs.atuin.sh/latest/configuration/config/).
 
-### Rely on built-in filters
+### Built-in secret filter
 <!-- {: .-snippet} -->
 
 ```toml
 secrets_filter = true
-store_failed = false
 ```
+<!-- {: data-highlight="secrets_filter"} -->
 
-**Catches known tokens.** `secrets_filter` (on by default) drops AWS keys, GitHub tokens, and Slack secrets; `store_failed = false` also skips non-zero exits. See [Keeping secrets out](https://docs.atuin.sh/latest/guide/excluding-commands/).
+**Catches known tokens.** `secrets_filter` is on by default and drops AWS keys, GitHub tokens, and Slack secrets; add `store_failed = false` beside it to also skip failed commands. See [Keeping secrets out](https://docs.atuin.sh/latest/guide/excluding-commands/).

@@ -35,10 +35,11 @@ curl --proto '=https' --tlsv1.2 \
 ```bash
 eval "$(atuin init zsh)"
 ```
+<!-- {: data-highlight="atuin init"} -->
 
 **Records every command.** Add the `atuin init` line for your shell (zsh, bash, fish, nu) near the top of its rc file when you installed with a package manager. See [Shell integration](https://docs.atuin.sh/latest/guide/shell-integration/).
 
-### First search
+### Import old history
 <!-- {: .-snippet} -->
 
 ```bash
@@ -46,4 +47,4 @@ atuin import auto
 ```
 <!-- {: data-highlight="import auto"} -->
 
-**Imports old commands.** Setup already imported your history file; run it again if you skipped it, then restart the shell and press `Ctrl-R`. See [Getting started](https://docs.atuin.sh/latest/guide/getting-started/).
+**Imports old commands.** Setup already imported your history file; run it again if you skipped it, then restart the shell and press `Ctrl-R`. See [Importing history](https://docs.atuin.sh/latest/guide/import/).

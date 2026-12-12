@@ -25,7 +25,7 @@ atuin search --delete secret-cmd
 ```
 <!-- {: data-highlight="--delete"} -->
 
-**Removes every match.** The query matches like a search, so narrow it (`--cwd`, `--exit`) before deleting; nothing is printed back. See [Deleting history](https://docs.atuin.sh/latest/guide/delete-history/).
+**Removes every match.** The query matches like a search, so narrow it (`--cwd`, `--exit`) before deleting; each deleted entry's ID prints to stderr. See [Deleting history](https://docs.atuin.sh/latest/guide/delete-history/).
 
 ### Prune filtered entries
 <!-- {: .-snippet} -->
@@ -43,5 +43,6 @@ atuin history prune
 ```bash
 atuin search --delete-it-all
 ```
+<!-- {: data-highlight="--delete-it-all"} -->
 
-**Wipes the whole database.** Synced history re-downloads on the next `atuin sync` unless you also delete it server-side. See [Deleting history](https://docs.atuin.sh/latest/guide/delete-history/).
+**Wipes the whole database.** Deletions sync to your other machines; to start completely fresh, delete the sync account and re-register. See [Deleting history](https://docs.atuin.sh/latest/guide/delete-history/).

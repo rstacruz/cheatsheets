@@ -8,7 +8,7 @@ category: Shell
 created_at: 2026-12-12
 updated: 2026-12-12
 last_verified_with: "Atuin 18.28.0."
-description: 'Run `atuin register` on one machine, save `atuin key` output, then `atuin login` elsewhere; `atuin sync` pushes and pulls.'
+description: 'Run `atuin setup --sync cloud` to register, save the `atuin key` output, then `atuin login` on other machines; `atuin sync` pushes and pulls.'
 links:
   - title: Setting up sync
     url: https://docs.atuin.sh/latest/guide/sync/

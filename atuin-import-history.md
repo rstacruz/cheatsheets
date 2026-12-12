@@ -34,7 +34,7 @@ Importing history from bash
 Import complete!
 ```
 
-**Detects your shell.** `auto` reads the history file of the shell Atuin was set up for; the file itself stays untouched. See [Importing history](https://docs.atuin.sh/latest/guide/import/).
+**Detects your shell.** `auto` detects the current shell from `$SHELL` and reads its history file, which stays untouched. See [Importing history](https://docs.atuin.sh/latest/guide/import/).
 
 ### Import a named shell
 <!-- {: .-snippet} -->

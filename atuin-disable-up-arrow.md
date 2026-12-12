@@ -46,4 +46,4 @@ eval "$(atuin init zsh)"
 ```
 <!-- {: data-highlight="ATUIN_NOBIND"} -->
 
-**Binds no keys at all.** Put the export before the init line; Atuin then only records history, and you open search with `atuin search -i`. See [Key Binding](https://docs.atuin.sh/latest/configuration/key-binding/#disable-all-keybindings).
+**Binds no keys at all.** Put the export before the init line; Atuin then only records history, and you open search with `atuin search -i`. See [Key Binding](https://docs.atuin.sh/latest/configuration/key-binding/#disable-up-arrow).

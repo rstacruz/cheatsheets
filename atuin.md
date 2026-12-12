@@ -9,12 +9,12 @@ last_verified_at: 2026-12-12
 last_verified_with: "Atuin 18.28.0."
 tier: t2
 fragments:
-  - "atuin init zsh"
+  - "atuin setup"
   - "atuin import"
   - "atuin sync"
   - "atuin stats"
   - "Ctrl-R"
-  - "atuin search git"
+  - "--cmd-only"
   - "history_filter"
   - "sync_frequency"
   - "search_mode"
@@ -168,6 +168,7 @@ See: [stats reference](https://docs.atuin.sh/latest/reference/stats/)
 
 ```bash
 atuin setup --sync cloud
+atuin key
 ```
 
 #### Self-hosted server
@@ -240,7 +241,7 @@ search_mode = "fuzzy"
 sync_frequency = "5m"
 ```
 
-`atuin config set` edits the file in place, preserving comments; `config print` dumps it as-is, and `config get <key> --resolved` shows effective values. `atuin doctor` collects diagnostics for bug reports.
+`atuin config set` edits the file in place, preserving comments; `config print` shows the file's values, and `config get <key> --resolved` shows effective values. `atuin doctor` collects diagnostics for bug reports.
 
 See: [config reference](https://docs.atuin.sh/latest/reference/config/)
 
@@ -249,7 +250,7 @@ See: [config reference](https://docs.atuin.sh/latest/reference/config/)
 | Setting | Effect |
 | --- | --- |
 | `search_mode` | `prefix`, `fulltext`, `fuzzy`, or `daemon-fuzzy` matching |
-| `filter_mode` | Default scope: `global`, `directory`, `host`, or `workspace` |
+| `filter_mode` | Default scope: `global`, `host`, `session`, `directory`, or `workspace` |
 | `enter_accept` | `Enter` runs the pick; `false` only inserts it |
 | `inline_height` | Search window lines; `0` is full screen |
 | `sync_frequency` | How often auto-sync runs |

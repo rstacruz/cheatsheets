@@ -37,7 +37,7 @@ eval "$(atuin init zsh)"
 ```
 <!-- {: data-highlight="atuin init"} -->
 
-**Records every command.** Add the `atuin init` line for your shell (zsh, bash, fish, nu) near the top of its rc file when you installed with a package manager. See [Shell integration](https://docs.atuin.sh/latest/guide/shell-integration/).
+**Records every command.** Add the `atuin init` line for your shell (zsh, bash, fish, nu) at the end of its rc file when you installed with a package manager. See [Shell integration](https://docs.atuin.sh/latest/guide/shell-integration/).
 
 ### Import old history
 <!-- {: .-snippet} -->

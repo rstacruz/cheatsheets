@@ -167,6 +167,9 @@ See: [LinearRegression](https://scikit-learn.org/stable/modules/generated/sklear
 
 ### Cluster data
 
+![KMeans groups four points into two clusters without labels; fit_predict returns cluster ids and learned centres](/assets/illustrations/scikit-learn-cluster.svg "No labels in — group ids and centres out.")
+<!-- {: .-figure } -->
+
 ```python
 from sklearn.cluster import KMeans
 
@@ -223,6 +226,9 @@ See: [LogisticRegression](https://scikit-learn.org/stable/modules/generated/skle
 <!-- {: .-three-column} -->
 
 ### Scale numeric features
+
+![StandardScaler rescales each column by its training mean and spread, so columns spanning 1-3 and 10-30 both centre on zero after fitting](/assets/illustrations/scikit-learn-scale.svg "Fit on train rows, then every column centres on zero.")
+<!-- {: .-figure } -->
 
 ```python
 import numpy as np
@@ -384,6 +390,9 @@ See: [Pipeline](https://scikit-learn.org/stable/modules/generated/sklearn.pipeli
 
 ### Cross-validate a model
 
+![Cross-validation splits data into five folds, holds out a different fold as test in each round, and averages the five scores](/assets/illustrations/scikit-learn-cv.svg "Five rounds, each holding out a different fold.")
+<!-- {: .-figure } -->
+
 ```python
 from sklearn.model_selection import (
     cross_val_score,
@@ -495,6 +504,9 @@ RMSE penalizes large errors most; MAE reports the typical error size in target u
 See: [root_mean_squared_error](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.root_mean_squared_error.html), [mean_absolute_error](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_absolute_error.html), [r2_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html)
 
 ### Inspect feature importances
+
+![Random forest feature importances rank petal length and petal width highest at 0.436 each, ahead of sepal length at 0.106 and sepal width at 0.022](/assets/illustrations/scikit-learn-importances.svg "Importances sum to 1 — petal features carry this forest.")
+<!-- {: .-figure } -->
 
 ```python
 from sklearn.ensemble import (

@@ -124,6 +124,9 @@ See: [LogisticRegression](https://scikit-learn.org/stable/modules/generated/skle
 
 ### Predict labels and probabilities
 
+![predict_proba returns one probability per class and predict picks the highest: class 1 at 0.828 wins over class 0 at 0.004 and class 2 at 0.168](/assets/illustrations/scikit-learn-proba.svg "One probability per class — predict picks the largest.")
+<!-- {: .-figure } -->
+
 ```python
 model.predict(X_test[:3])
 # array([1, 0, 2])
@@ -256,6 +259,9 @@ See: [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.
 
 ### Encode categories
 
+![OneHotEncoder turns one category column with values red, blue, red into two 0/1 columns, one per category](/assets/illustrations/scikit-learn-encode.svg "One text column becomes one 0/1 column per category.")
+<!-- {: .-figure } -->
+
 ```python
 from sklearn.preprocessing import (
     OneHotEncoder,
@@ -278,6 +284,9 @@ Each category becomes its own 0/1 column; `sparse_output=False` returns a plain 
 See: [OneHotEncoder](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.OneHotEncoder.html)
 
 ### Impute missing values
+
+![SimpleImputer with mean strategy fills the two NaN gaps with their column means, 4 and 2, giving a complete 3 by 2 array](/assets/illustrations/scikit-learn-impute.svg "Gaps are filled with each column's mean.")
+<!-- {: .-figure } -->
 
 ```python
 import numpy as np
@@ -336,6 +345,9 @@ A pipeline chains transformers into a final estimator, so preprocessing refits a
 See: [Pipeline](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html)
 
 ### Preprocess columns
+
+![ColumnTransformer routes the age column to StandardScaler and the city column to OneHotEncoder, then concatenates num_age, cat_city_LA and cat_city_NY](/assets/illustrations/scikit-learn-columns.svg "Each column group goes to its own preprocessor.")
+<!-- {: .-figure } -->
 
 ```python
 import pandas as pd
@@ -453,6 +465,9 @@ See: [Metrics](https://scikit-learn.org/stable/modules/model_evaluation.html), [
 
 ### Read a confusion matrix
 
+![Confusion matrix with true labels as rows and predicted labels as columns; diagonal cells 1, 2, 1 are correct predictions and off-diagonal cells are mix-ups](/assets/illustrations/scikit-learn-confusion.svg "Diagonal is correct; off-diagonal is mix-ups.")
+<!-- {: .-figure } -->
+
 ```python
 import numpy as np
 
@@ -531,6 +546,9 @@ See: [RandomForestClassifier](https://scikit-learn.org/stable/modules/generated/
 <!-- {: .-three-column} -->
 
 ### Grid search
+
+![GridSearchCV tries all four combinations of n_estimators 50 or 100 and max_depth None or 3, and the winner max_depth None with n_estimators 50 is refit on all rows](/assets/illustrations/scikit-learn-grid.svg "Every combo scored by CV — best refit on all rows.")
+<!-- {: .-figure } -->
 
 ```python
 from sklearn.ensemble import (

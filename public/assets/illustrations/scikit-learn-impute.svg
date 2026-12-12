@@ -1,0 +1,67 @@
+<svg class="scikit-impute" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="SimpleImputer with mean strategy fills the two NaN gaps with their column means, 4 and 2, giving a complete 3 by 2 array">
+  <style>
+    .scikit-impute .panel { fill: var(--card); stroke: var(--border); }
+    .scikit-impute .heading { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-impute .label { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+    .scikit-impute .caption { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-impute .value { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .scikit-impute .nan { font-family: var(--font-mono); font-size: 11px; fill: var(--primary); }
+    .scikit-impute .arrow-label { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .scikit-impute .cell { fill: none; stroke: var(--border); }
+    .scikit-impute .nan-cell { fill: none; stroke: var(--primary); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .scikit-impute .filled-cell { fill: var(--primary); fill-opacity: 0.25; stroke: var(--primary); }
+    .scikit-impute .arrow { stroke: var(--primary); stroke-width: 1.6; fill: none; }
+    .scikit-impute .head { fill: var(--primary); }
+  </style>
+
+  <!-- Headings -->
+  <text class="heading" x="89" y="36" text-anchor="middle">BEFORE</text>
+  <text class="heading" x="328" y="36" text-anchor="middle">AFTER</text>
+
+  <!-- LEFT panel -->
+  <rect class="panel" x="20" y="44" width="138" height="124" rx="6" />
+
+  <!-- 3 x 2 grid: col1 x=40 w=48, col2 x=92 w=48; rows y=58,86,114 h=24 -->
+  <rect class="cell" x="40" y="58" width="48" height="24" />
+  <text class="value" x="64" y="74" text-anchor="middle">1.0</text>
+  <rect class="nan-cell" x="92" y="58" width="48" height="24" />
+  <text class="nan" x="116" y="74" text-anchor="middle">NaN</text>
+
+  <rect class="nan-cell" x="40" y="86" width="48" height="24" />
+  <text class="nan" x="64" y="102" text-anchor="middle">NaN</text>
+  <rect class="cell" x="92" y="86" width="48" height="24" />
+  <text class="value" x="116" y="102" text-anchor="middle">4.0</text>
+
+  <rect class="cell" x="40" y="114" width="48" height="24" />
+  <text class="value" x="64" y="130" text-anchor="middle">3.0</text>
+  <rect class="cell" x="92" y="114" width="48" height="24" />
+  <text class="value" x="116" y="130" text-anchor="middle">4.0</text>
+
+  <!-- Arrow between panels, on y=100, head on AFTER panel border (x=256) -->
+  <text class="arrow-label" x="207" y="76" text-anchor="middle">SimpleImputer(</text>
+  <text class="arrow-label" x="207" y="88" text-anchor="middle">strategy="mean")</text>
+  <line class="arrow" x1="160" y1="100" x2="244" y2="100" />
+  <path class="head" d="M256 100 l-12 -5 v10 z" />
+
+  <!-- RIGHT panel -->
+  <rect class="panel" x="256" y="44" width="144" height="124" rx="6" />
+
+  <!-- 3 x 2 grid: col1 x=279 w=48, col2 x=331 w=48; rows y=58,86,114 h=24 -->
+  <rect class="cell" x="279" y="58" width="48" height="24" />
+  <text class="value" x="303" y="74" text-anchor="middle">1.0</text>
+  <rect class="filled-cell" x="331" y="58" width="48" height="24" />
+  <text class="value" x="355" y="74" text-anchor="middle">4.0</text>
+
+  <rect class="filled-cell" x="279" y="86" width="48" height="24" />
+  <text class="value" x="303" y="102" text-anchor="middle">2.0</text>
+  <rect class="cell" x="331" y="86" width="48" height="24" />
+  <text class="value" x="355" y="102" text-anchor="middle">4.0</text>
+
+  <rect class="cell" x="279" y="114" width="48" height="24" />
+  <text class="value" x="303" y="130" text-anchor="middle">3.0</text>
+  <rect class="cell" x="331" y="114" width="48" height="24" />
+  <text class="value" x="355" y="130" text-anchor="middle">4.0</text>
+
+  <!-- Caption under AFTER grid -->
+  <text class="caption" x="328" y="158" text-anchor="middle">gaps filled with column means</text>
+</svg>

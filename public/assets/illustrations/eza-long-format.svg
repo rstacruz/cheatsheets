@@ -1,0 +1,75 @@
+<svg class="ill-eza-long" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img">
+  <style>
+    .ill-eza-long .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-eza-long .ill-bar { fill: var(--muted); }
+    .ill-eza-long .ill-rule { stroke: var(--border); fill: none; }
+    .ill-eza-long .ill-ink { fill: var(--foreground); }
+    .ill-eza-long .ill-mute { fill: var(--muted-foreground); }
+    .ill-eza-long .ill-dir { fill: var(--primary); }
+    .ill-eza-long .ill-dot { fill: var(--border-strong); }
+    .ill-eza-long .ill-glyph { stroke: var(--foreground); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-eza-long .ill-glyph-faint { stroke: var(--muted-foreground); fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-eza-long text { font-family: var(--font-body); font-size: 9px; }
+    .ill-eza-long .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- Terminal window -->
+  <rect class="ill-frame" x="8" y="14" width="404" height="172" rx="8" />
+  <path class="ill-bar" d="M8 22a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v18H8z" />
+  <path class="ill-rule" d="M8 40h404" stroke-width="1" />
+  <circle class="ill-dot" cx="22" cy="27" r="3" />
+  <circle class="ill-dot" cx="32" cy="27" r="3" />
+  <circle class="ill-dot" cx="42" cy="27" r="3" />
+  <text class="ill-mute" x="54" y="30" font-size="9">project</text>
+
+  <!-- Prompt -->
+  <text class="ill-ink mono" x="22" y="62" font-size="10">$ eza -l --icons --git</text>
+
+  <!-- Cargo.toml -->
+  <text class="ill-mute mono" x="22" y="92" font-size="9">.rw-r--r--</text>
+  <text class="ill-ink mono" x="108" y="92" font-size="9" text-anchor="end">480</text>
+  <text class="ill-ink mono" x="118" y="92" font-size="9">rsc</text>
+  <text class="ill-mute mono" x="148" y="92" font-size="9">12 Dec 09:41</text>
+  <text class="ill-ink mono" x="217" y="92" font-size="9">N-</text>
+  <g transform="translate(238,83)">
+    <path class="ill-glyph" d="M3 1h4l3 3v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+    <path class="ill-glyph" d="M7 1v3h3" />
+  </g>
+  <text class="ill-ink mono" x="258" y="92" font-size="9">Cargo.toml</text>
+
+  <!-- README.md -->
+  <text class="ill-mute mono" x="22" y="114" font-size="9">.rw-r--r--</text>
+  <text class="ill-ink mono" x="108" y="114" font-size="9" text-anchor="end">11</text>
+  <text class="ill-ink mono" x="118" y="114" font-size="9">rsc</text>
+  <text class="ill-mute mono" x="148" y="114" font-size="9">12 Dec 10:58</text>
+  <text class="ill-ink mono" x="217" y="114" font-size="9">NM</text>
+  <g transform="translate(238,105)">
+    <path class="ill-glyph" d="M3 1h4l3 3v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+    <path class="ill-glyph" d="M7 1v3h3" />
+    <path class="ill-glyph" d="M4 6h4M4 8.4h4M4 10.8h2.6" />
+  </g>
+  <text class="ill-ink mono" x="258" y="114" font-size="9">README.md</text>
+
+  <!-- src/ -->
+  <text class="ill-mute mono" x="22" y="136" font-size="9">drwxr-xr-x</text>
+  <text class="ill-ink mono" x="108" y="136" font-size="9" text-anchor="end">-</text>
+  <text class="ill-ink mono" x="118" y="136" font-size="9">rsc</text>
+  <text class="ill-mute mono" x="148" y="136" font-size="9">11 Dec 18:20</text>
+  <text class="ill-ink mono" x="217" y="136" font-size="9">N-</text>
+  <g transform="translate(238,127)">
+    <path class="ill-dir" d="M1 3.5A1.5 1.5 0 0 1 2.5 2h3l1.8 2h3.2A1.5 1.5 0 0 1 12 5.5v4A1.5 1.5 0 0 1 10.5 11H2.5A1.5 1.5 0 0 1 1 9.5z" />
+  </g>
+  <text class="ill-dir mono" x="258" y="136" font-size="9">src/</text>
+
+  <!-- debug.log -->
+  <text class="ill-mute mono" x="22" y="158" font-size="9">.rw-r--r--</text>
+  <text class="ill-ink mono" x="108" y="158" font-size="9" text-anchor="end">9</text>
+  <text class="ill-ink mono" x="118" y="158" font-size="9">rsc</text>
+  <text class="ill-mute mono" x="148" y="158" font-size="9">12 Dec 08:15</text>
+  <text class="ill-ink mono" x="217" y="158" font-size="9">-I</text>
+  <g transform="translate(238,149)">
+    <path class="ill-glyph-faint" d="M3 1h4l3 3v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" />
+    <path class="ill-glyph-faint" d="M7 1v3h3" />
+  </g>
+  <text class="ill-mute mono" x="258" y="158" font-size="9">debug.log</text>
+</svg>

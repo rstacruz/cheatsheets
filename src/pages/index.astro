@@ -82,11 +82,10 @@ const navHighlights = [
   ...(featuredPages.length > 0
     ? [{ title: 'Featured', slug: 'featured' }]
     : []),
-  ...(trendingPages.length > 0
-    ? [{ title: t.trending, slug: 'trending' }]
-    : []),
-  ...(snippetPages.length > 0 ? [{ title: t.snippets, slug: 'snippets' }] : [])
+  ...(trendingPages.length > 0 ? [{ title: t.trending, slug: 'trending' }] : [])
 ]
+
+const navFooterLinks = (snippetPages.length > 0 ? [{ title: t.snippets, slug: 'snippets' }] : [])
 
 const styles = {
   body: 'V2017Sheet__body max-w-none p-6 md:px-8 lg:pl-0',
@@ -160,7 +159,11 @@ const headingStyles = {
     </div>
 
     <div class={styles.layout}>
-      <CategoryNav groups={navGroups} highlights={navHighlights} />
+      <CategoryNav
+        groups={navGroups}
+        highlights={navHighlights}
+        footerLinks={navFooterLinks}
+      />
       <div class={styles.pagesList} role="main">
         <nav class={styles.chips} aria-label="Category groups">
           {groupedCategories.map((group) => (

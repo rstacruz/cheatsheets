@@ -9,9 +9,13 @@ export type CategoryNavGroup = {
 
 export type CategoryNavLink = { title: string; slug: string }
 
-type Props = { groups: CategoryNavGroup[]; highlights?: CategoryNavLink[] }
+type Props = {
+  groups: CategoryNavGroup[]
+  highlights?: CategoryNavLink[]
+  footerLinks?: CategoryNavLink[]
+}
 
-const { groups, highlights = [] } = Astro.props as Props
+const { groups, highlights = [], footerLinks = [] } = Astro.props as Props
 
 const groupTotal = (group: CategoryNavGroup) =>
   group.categories.reduce((total, category) => total + category.count, 0)
@@ -87,5 +91,18 @@ const styles = {
         </ul>
       </div>
     ))}
+    {footerLinks.length > 0 && (
+      <div class={styles.group}>
+        {footerLinks.map((link) => (
+          <a
+            href={`#${link.slug}`}
+            data-home-cat-link={link.slug}
+            class={styles.highlightLink}
+          >
+            <span>{link.title}</span>
+          </a>
+        ))}
+      </div>
+    )}
   </nav>
 </aside>

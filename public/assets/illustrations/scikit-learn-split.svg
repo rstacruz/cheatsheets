@@ -1,0 +1,50 @@
+<svg class="scikit-split" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="train_test_split with test_size=0.2 turns 150 rows into 120 training rows and 30 held-out test rows">
+  <style>
+    .scikit-split .heading { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-split .code { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .scikit-split .code-label { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
+    .scikit-split .before-bar { fill: var(--card); stroke: var(--muted-foreground); }
+    .scikit-split .tick { stroke: var(--muted-foreground); }
+    .scikit-split .train-bar { fill: var(--card); stroke: var(--primary); stroke-width: 1.5; }
+    .scikit-split .test-bar { fill: var(--card); stroke: var(--muted-foreground); stroke-dasharray: 5 3; }
+    .scikit-split .arrow { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .scikit-split .head { fill: var(--primary); }
+  </style>
+
+  <!-- BEFORE -->
+  <text class="heading" x="50" y="22">BEFORE - 150 rows</text>
+  <text class="code" x="370" y="22" text-anchor="end">X, y</text>
+  <rect class="before-bar" x="50" y="30" width="320" height="24" />
+  <line class="tick" x1="66" y1="30" x2="66" y2="54" />
+  <line class="tick" x1="82" y1="30" x2="82" y2="54" />
+  <line class="tick" x1="98" y1="30" x2="98" y2="54" />
+  <line class="tick" x1="114" y1="30" x2="114" y2="54" />
+  <line class="tick" x1="130" y1="30" x2="130" y2="54" />
+  <line class="tick" x1="146" y1="30" x2="146" y2="54" />
+  <line class="tick" x1="162" y1="30" x2="162" y2="54" />
+  <line class="tick" x1="178" y1="30" x2="178" y2="54" />
+  <line class="tick" x1="194" y1="30" x2="194" y2="54" />
+  <line class="tick" x1="210" y1="30" x2="210" y2="54" />
+  <line class="tick" x1="226" y1="30" x2="226" y2="54" />
+  <line class="tick" x1="242" y1="30" x2="242" y2="54" />
+  <line class="tick" x1="258" y1="30" x2="258" y2="54" />
+  <line class="tick" x1="274" y1="30" x2="274" y2="54" />
+  <line class="tick" x1="290" y1="30" x2="290" y2="54" />
+  <line class="tick" x1="306" y1="30" x2="306" y2="54" />
+  <line class="tick" x1="322" y1="30" x2="322" y2="54" />
+  <line class="tick" x1="338" y1="30" x2="338" y2="54" />
+  <line class="tick" x1="354" y1="30" x2="354" y2="54" />
+
+  <!-- Split arrow (starts at BEFORE centreline, head lands on the X_train bar) -->
+  <line class="arrow" x1="210" y1="62" x2="210" y2="108" />
+  <path class="head" d="M210 116 L205 108 L215 108 Z" />
+  <text class="code" x="222" y="84">train_test_split(test_size=0.2,</text>
+  <text class="code" x="222" y="97">random_state=42)</text>
+
+  <!-- AFTER -->
+  <text class="heading" x="50" y="106">AFTER</text>
+  <rect class="train-bar" x="50" y="116" width="256" height="26" />
+  <text class="code-label" x="62" y="133">X_train (120, 4)</text>
+  <rect class="test-bar" x="50" y="150" width="64" height="26" />
+  <text class="code-label" x="122" y="167">X_test (30, 4)</text>
+</svg>

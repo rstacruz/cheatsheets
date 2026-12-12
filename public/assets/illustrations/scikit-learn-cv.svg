@@ -1,0 +1,68 @@
+<svg class="scikit-cv" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="Cross-validation splits data into five folds, holds out a different fold as test in each round, and averages the five scores">
+  <style>
+    .scikit-cv .seg { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .scikit-cv .seg-test { fill: var(--primary); fill-opacity: 0.25; stroke: var(--primary); stroke-width: 1; }
+    .scikit-cv .label { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-cv .legend-label { font-family: var(--font-body); font-size: 9px; fill: var(--foreground); }
+    .scikit-cv .mono { font-family: var(--font-mono); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-cv .row-num { font-family: var(--font-mono); font-size: 9px; fill: var(--muted-foreground); }
+    .scikit-cv .caption { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+  </style>
+
+  <!-- Top bar: the full dataset in 5 folds -->
+  <text class="label" x="40" y="20">5 folds</text>
+  <text class="mono" x="300" y="20" text-anchor="end">X, y</text>
+  <rect class="seg" x="40" y="26" width="52" height="18"/>
+  <rect class="seg" x="92" y="26" width="52" height="18"/>
+  <rect class="seg" x="144" y="26" width="52" height="18"/>
+  <rect class="seg" x="196" y="26" width="52" height="18"/>
+  <rect class="seg" x="248" y="26" width="52" height="18"/>
+
+  <!-- Round 1: fold 1 held out -->
+  <text class="row-num" x="28" y="70" text-anchor="end">1</text>
+  <rect class="seg-test" x="40" y="58" width="52" height="16"/>
+  <rect class="seg" x="92" y="58" width="52" height="16"/>
+  <rect class="seg" x="144" y="58" width="52" height="16"/>
+  <rect class="seg" x="196" y="58" width="52" height="16"/>
+  <rect class="seg" x="248" y="58" width="52" height="16"/>
+
+  <!-- Round 2: fold 2 held out -->
+  <text class="row-num" x="28" y="92" text-anchor="end">2</text>
+  <rect class="seg" x="40" y="80" width="52" height="16"/>
+  <rect class="seg-test" x="92" y="80" width="52" height="16"/>
+  <rect class="seg" x="144" y="80" width="52" height="16"/>
+  <rect class="seg" x="196" y="80" width="52" height="16"/>
+  <rect class="seg" x="248" y="80" width="52" height="16"/>
+
+  <!-- Round 3: fold 3 held out -->
+  <text class="row-num" x="28" y="114" text-anchor="end">3</text>
+  <rect class="seg" x="40" y="102" width="52" height="16"/>
+  <rect class="seg" x="92" y="102" width="52" height="16"/>
+  <rect class="seg-test" x="144" y="102" width="52" height="16"/>
+  <rect class="seg" x="196" y="102" width="52" height="16"/>
+  <rect class="seg" x="248" y="102" width="52" height="16"/>
+
+  <!-- Round 4: fold 4 held out -->
+  <text class="row-num" x="28" y="136" text-anchor="end">4</text>
+  <rect class="seg" x="40" y="124" width="52" height="16"/>
+  <rect class="seg" x="92" y="124" width="52" height="16"/>
+  <rect class="seg" x="144" y="124" width="52" height="16"/>
+  <rect class="seg-test" x="196" y="124" width="52" height="16"/>
+  <rect class="seg" x="248" y="124" width="52" height="16"/>
+
+  <!-- Round 5: fold 5 held out -->
+  <text class="row-num" x="28" y="158" text-anchor="end">5</text>
+  <rect class="seg" x="40" y="146" width="52" height="16"/>
+  <rect class="seg" x="92" y="146" width="52" height="16"/>
+  <rect class="seg" x="144" y="146" width="52" height="16"/>
+  <rect class="seg" x="196" y="146" width="52" height="16"/>
+  <rect class="seg-test" x="248" y="146" width="52" height="16"/>
+
+  <!-- Legend, right of the first row -->
+  <rect class="seg-test" x="318" y="58" width="14" height="10"/>
+  <text class="legend-label" x="338" y="67">test</text>
+  <rect class="seg" x="318" y="74" width="14" height="10"/>
+  <text class="legend-label" x="338" y="83">train</text>
+
+  <text class="caption" x="210" y="186" text-anchor="middle">rotate the held-out fold - average the 5 scores</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg class="scikit-grid" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="GridSearchCV tries all four combinations of n_estimators 50 or 100 and max_depth None or 3, and the winner max_depth None with n_estimators 50 is refit on all rows">
+  <style>
+    .scikit-grid .title { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .scikit-grid .header { font-family: var(--font-mono); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-grid .cell { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .scikit-grid .winner { fill: var(--primary); fill-opacity: 0.22; stroke: var(--primary); stroke-width: 1.5; }
+    .scikit-grid .param { font-family: var(--font-mono); font-size: 12px; fill: var(--foreground); }
+    .scikit-grid .best { font-family: var(--font-mono); font-size: 10px; fill: var(--primary); }
+    .scikit-grid .caption { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+  </style>
+
+  <text class="title" x="43" y="24">GridSearchCV</text>
+
+  <!-- Column headers: n_estimators -->
+  <text class="header" x="189" y="48" text-anchor="middle">n=50</text>
+  <text class="header" x="317" y="48" text-anchor="middle">n=100</text>
+
+  <!-- Row headers: max_depth -->
+  <text class="header" x="121" y="82" text-anchor="end">depth=None</text>
+  <text class="header" x="121" y="134" text-anchor="end">depth=3</text>
+
+  <!-- Winner: depth=None, n_estimators=50 -->
+  <rect class="winner" x="129" y="56" width="120" height="44" rx="6" />
+  <text class="best" x="249" y="50" text-anchor="end">best</text>
+  <text class="param" x="189" y="82" text-anchor="middle">None, 50</text>
+
+  <!-- Other combinations -->
+  <rect class="cell" x="257" y="56" width="120" height="44" rx="6" />
+  <text class="param" x="317" y="82" text-anchor="middle">None, 100</text>
+
+  <rect class="cell" x="129" y="108" width="120" height="44" rx="6" />
+  <text class="param" x="189" y="134" text-anchor="middle">3, 50</text>
+
+  <rect class="cell" x="257" y="108" width="120" height="44" rx="6" />
+  <text class="param" x="317" y="134" text-anchor="middle">3, 100</text>
+
+  <text class="caption" x="210" y="178" text-anchor="middle">every combo scored by CV - best refit on all rows</text>
+</svg>

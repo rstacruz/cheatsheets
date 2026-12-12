@@ -4,8 +4,8 @@ subtitle: Terminal workspace manager
 logo: { src: /assets/logos/herdr.svg, mono: true }
 category: Agent IDEs
 created_at: 2026-10-31
-updated: 2026-11-28
-last_verified_at: 2026-11-28
+updated: 2026-12-12
+last_verified_at: 2026-12-12
 last_verified_with: "herdr 0.9.5."
 tier: t1
 fragments:
@@ -172,7 +172,7 @@ herdr agent attach reviewer
 | Command | Purpose |
 | --- | --- |
 | `herdr agent` | Start, prompt, wait on, read agents |
-| `herdr integration` | Install, check agent integrations |
+| `herdr integration` | Install, uninstall, or status-check agent integrations |
 | `herdr plugin` | Install, update, manage plugins |
 <!-- {: .-shortcuts} -->
 
@@ -240,7 +240,7 @@ prefix = "ctrl+a"
 new_tab = ["prefix+c", "ctrl+alt+c"]
 ```
 
-Every binding is configurable, including the prefix. A binding can be a key or an array of keys; `prefix+?` lists bindings. `herdr config reset-keys` backs up `config.toml` and drops custom `[keys]` and `[[keys.command]]`; restart to apply.
+Every binding is configurable, including the prefix. A binding can be a key or an array of keys; `prefix+?` lists bindings. `herdr config reset-keys` backs up `config.toml` and drops custom `[keys]` and `[[keys.command]]`; restart or `herdr server reload-config` to apply.
 
 See: [Keybindings](https://herdr.dev/tui/docs/configuration/#keybindings)
 

@@ -4,9 +4,9 @@ subtitle: Open-source coding agent
 logo: { src: /assets/logos/opencode.svg, mono: true }
 category: Agents
 created_at: 2026-11-14
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "OpenCode 2.4.2 docs, 2.3.2 runtime."
+updated: 2026-12-12
+last_verified_at: 2026-12-12
+last_verified_with: "OpenCode 2.5.1 docs, 2.5.1 runtime."
 tier: t1
 fragments:
   - "opencode"
@@ -195,7 +195,7 @@ See: [CLI](https://opencode.ai/docs/cli#background-service)
 | `--format json`            | Emit newline-delimited JSON      |
 | `--auto`                   | Auto-approve anything not denied |
 | `--archived`               | Keep the session out of lists    |
-| `--worktree [name]`        | Run in a new Git worktree        |
+| `--worktree[=name]`        | Run in a new Git worktree        |
 | `--standalone`             | Run on a private server          |
 
 
@@ -480,7 +480,7 @@ opencode mcp list
 ```
 <!-- {: data-highlight="--url; --global"} -->
 
-Remote servers use OAuth by default; run `/mcps` to finish a sign-in. Servers live under `mcp.servers` in the config. Use `disabled: true` to keep one offline; `pool: true` shares a connection across directories.
+Remote servers use OAuth by default; run `/mcps` to finish a sign-in. Servers live under `mcp.servers`. Use `disabled: true` to keep one offline; remote servers pool one connection by default — set `pool: false` to opt out.
 
 See: [MCP servers](https://opencode.ai/docs/mcp-servers)
 

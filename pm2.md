@@ -6,7 +6,7 @@ subtitle: Node.js process manager
 logo: { src: /assets/logos/pm2.svg, mono: true }
 category: Node.js libraries
 created_at: 2017-10-31
-updated: 2026-11-18
+updated: 2026-12-12
 last_verified_at: 2026-12-12
 last_verified_with: "PM2 7.1.4."
 tier: t2
@@ -97,7 +97,7 @@ pm2 start ecosystem.config.js
 pm2 start ecosystem.config.js --only api
 pm2 start ecosystem.config.js --env production
 ```
-<!-- {: data-highlight="ecosystem.config.js"} -->
+<!-- {: data-highlight="pm2 init"} -->
 
 #### Ecosystem commands
 
@@ -198,8 +198,6 @@ See: [Cluster mode](https://pm2.keymetrics.io/docs/usage/cluster-mode/)
 | ---             | ---                            |
 | `pm2 delete api` | Remove one process from PM2   |
 | `pm2 delete all` | Remove all processes from PM2 |
-
-Deleting stops the process and drops it from the process list.
 
 See: [Process management](https://pm2.keymetrics.io/docs/usage/process-management/)
 

@@ -4,7 +4,7 @@ subtitle: Modular packaging for Ruby apps
 logo: { set: icon-park-outline, name: toolkit }
 category: Ruby libraries
 created_at: 2024-09-24
-updated: 2026-11-18
+updated: 2026-12-12
 last_verified_at: 2026-12-12
 last_verified_with: "packs 0.3.0."
 tier: t2
@@ -48,14 +48,6 @@ keywords:
 $ bin/packs create packs/pack_name
 ```
 <!-- {: data-highlight="create"} -->
-
-#### Example
-
-```bash
-$ bin/packs create packs/profiles
-```
-
-Create new pack named `profiles`.
 
 See: [CLI documentation](https://github.com/rubyatscale/packs#cli-documentation)
 

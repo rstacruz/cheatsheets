@@ -1,19 +1,28 @@
-import { collectSheetFindings } from './sheets'
+import grayMatter from 'gray-matter'
 
-function findPrismLanguages(source: string) {
-  const lines = source.split('\n')
-  if (lines[0] !== '---') return []
-  const end = lines.indexOf('---', 1)
-  if (end === -1) return []
-  return lines
-    .slice(1, end)
-    .flatMap((line, index) =>
-      /^prism_languages\s*:/.test(line)
-        ? [{ line: index + 2, text: line.trim() }]
-        : []
-    )
-}
+// Raw sources, mirroring the glob in `src/lib/page.ts`: `page.markdown`
+// is gray-matter body-only and `page.frontmatter` is Zod-parsed (unknown
+// keys stripped), so neither can see a `prism_languages` field — it was
+// a Jekyll-era field with no reader since the Astro rewrite.
+const files = import.meta.glob(
+  [
+    '../../../*.md',
+    '../../../*/*.md',
+    '!../../../README.md',
+    '!../../../AGENTS.md',
+    '!../../../CONTRIBUTING.md',
+    '!../../../_docs/**',
+    '!../../../artefacts/**',
+    '!../../../404.md',
+    '!../../../index.md',
+    '!../../../index@2016.md'
+  ],
+  { eager: true, query: '?raw', import: 'default' }
+) as Record<string, string>
 
-test('no sheet declares prism_languages', async () => {
-  expect(await collectSheetFindings(findPrismLanguages)).toEqual([])
+test('no sheet declares prism_languages', () => {
+  const offenders = Object.entries(files).flatMap(([path, raw]) =>
+    'prism_languages' in grayMatter(raw).data ? [path] : []
+  )
+  expect(offenders).toEqual([])
 })

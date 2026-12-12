@@ -26,7 +26,7 @@ atuin key
 ```
 <!-- {: data-highlight="setup --sync; atuin key"} -->
 
-**Registers and prints your key.** Save the key somewhere safe: every other machine needs it to log in, and it cannot be recovered if lost. Self-hosting instead? `atuin register -u you -e you@example.com`. See [Setting up sync](https://docs.atuin.sh/latest/guide/sync/).
+**Registers and prints your key.** Save the key somewhere safe: every other machine needs it to log in, and it cannot be recovered if lost. Self-hosting instead? Set `sync_address` with `atuin setup --only --sync https://your.server`, then `atuin register -u you -e you@example.com`. See [Setting up sync](https://docs.atuin.sh/latest/guide/sync/).
 
 ### Log in elsewhere
 <!-- {: .-snippet} -->
@@ -45,5 +45,6 @@ atuin login -u you
 atuin sync
 atuin sync --force
 ```
+<!-- {: data-highlight="atuin sync"} -->
 
 **Pushes and pulls.** Auto-sync runs after commands, throttled by `sync_frequency`; `--force` re-downloads everything. See [sync reference](https://docs.atuin.sh/latest/reference/sync/).

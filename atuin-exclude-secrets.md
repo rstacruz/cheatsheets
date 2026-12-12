@@ -23,7 +23,7 @@ links:
 ```toml
 history_filter = [
   "^secret-cmd",
-  ".*--password=.+",
+  "--password=.+",
 ]
 ```
 <!-- {: data-highlight="history_filter"} -->
@@ -38,7 +38,7 @@ cwd_filter = ["^/private"]
 ```
 <!-- {: data-highlight="cwd_filter"} -->
 
-**Skips whole directories.** Anything run under a matching path is never recorded, handy for work trees with credentials. See [Config](https://docs.atuin.sh/latest/configuration/config/).
+**Skips whole directories.** Anything run under a matching path is never recorded, handy for working trees with credentials. See [Config](https://docs.atuin.sh/latest/configuration/config/).
 
 ### Built-in secret filter
 <!-- {: .-snippet} -->
@@ -48,4 +48,4 @@ secrets_filter = true
 ```
 <!-- {: data-highlight="secrets_filter"} -->
 
-**Catches known tokens.** `secrets_filter` is on by default and drops AWS keys, GitHub tokens, and Slack secrets; add `store_failed = false` beside it to also skip failed commands. See [Keeping secrets out](https://docs.atuin.sh/latest/guide/excluding-commands/).
+**Catches known tokens.** `secrets_filter` is on by default and drops AWS keys, GitHub tokens, and Slack secrets before they are saved. See [Keeping secrets out](https://docs.atuin.sh/latest/guide/excluding-commands/).

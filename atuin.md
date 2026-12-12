@@ -18,7 +18,7 @@ fragments:
   - "history_filter"
   - "sync_frequency"
   - "search_mode"
-  - "atuin doctor"
+  - "bind_up_arrow"
   - "atuin key"
   - "enter_accept"
 keywords:
@@ -27,7 +27,7 @@ keywords:
   - history sync
   - SQLite history
 intro: |
-  [Atuin](https://docs.atuin.sh/) replaces shell history with a searchable SQLite database, synced end-to-end encrypted across machines.
+  [Atuin](https://docs.atuin.sh/) replaces shell history with a searchable SQLite database, synced across machines with end-to-end encryption.
 links:
   - title: Atuin documentation
     url: https://docs.atuin.sh/
@@ -42,8 +42,8 @@ links:
 ### Install
 
 ```bash
-curl --proto '=https' --tlsv1.2 -LsSf \
-  https://setup.atuin.sh | sh
+curl --proto '=https' --tlsv1.2 \
+  -LsSf https://setup.atuin.sh | sh
 ```
 
 The script installs the binary and runs `atuin setup`, which adds the shell hook and offers sync. Restart your shell afterwards, or add the init line yourself when installing with a package manager.
@@ -53,20 +53,21 @@ See: [Installation](https://docs.atuin.sh/latest/guide/installation/)
 ### Search with Ctrl-R
 <!-- {: .-prime} -->
 
-![Atuin search: query at top, matching commands below with duration and age](/assets/illustrations/atuin-search-tui.svg "Type to filter; Enter runs the highlighted command")
+![Atuin search: query at top, matching commands below with duration and age](/assets/illustrations/atuin-search-tui.svg "The query filters every recorded command, on every machine")
 <!-- {: .-figure } -->
 
 | Key | Action |
 | --- | --- |
 | `Ctrl-R` | Open history search |
-| `Up` | Search from what you've typed |
+| `Up` | Open search with the current line |
 | `Enter` | Run the selected command |
 | `Tab` | Put it on the command line to edit |
 | `Ctrl-R` again | Cycle the filter mode |
+| `Ctrl-S` | Cycle the search mode |
 
 <!-- {: .-shortcuts .-headers} -->
 
-Atuin records the directory, duration, exit code, host, and session of every command; search filters by directory, host, session, and exit code. Pressing `Ctrl-R` inside search cycles global, host, session, directory, and workspace scope.
+Atuin records the directory, duration, exit code, host, and session of every command. Pressing `Ctrl-R` inside search cycles the filter mode: global, host, session, workspace, directory, then session-preload.
 
 See: [Basic usage](https://docs.atuin.sh/latest/guide/basic-usage/)
 
@@ -86,13 +87,13 @@ Importing history from bash
 Import complete!
 ```
 
-Setup imports your current shell's history file and leaves it untouched. Name a shell (`atuin import zsh`, `fish`, `nu`) when `auto` picks the wrong one, and set `HISTFILE` for a non-default history path.
+Setup imports your current shell's history file and leaves it untouched. Pick the shell when `auto` guesses wrong (`atuin import zsh`, `fish`, or `nu`); for bash or zsh, set `HISTFILE` to read another file.
 
 See: [Import existing history](https://docs.atuin.sh/latest/guide/import/)
 
 ## Reading your history
 
-### Search without the TUI
+### Search from the CLI
 
 ```bash
 atuin search --cmd-only git
@@ -104,7 +105,7 @@ atuin search --cmd-only \
 
 See: [search reference](https://docs.atuin.sh/latest/reference/search/)
 
-### List recent history
+### List history
 
 ```bash
 atuin history list --cmd-only
@@ -130,8 +131,9 @@ See: [history list reference](https://docs.atuin.sh/latest/reference/list/)
 | `global` | Every machine, every directory |
 | `host` | This machine only |
 | `directory` | Commands run in this directory |
-| `workspace` | Anywhere in this Git repository |
+| `workspace` | Anywhere in this Git or Jujutsu repository |
 | `session` | This shell session only |
+| `session-preload` | This session, plus history from before it |
 
 <!-- {: .-headers} -->
 
@@ -156,7 +158,7 @@ Total commands:   4
 Unique commands:  3
 ```
 
-Pass a period (`atuin stats week`, `month`, or `year`), `-c` for the top-N count, or `--filter-mode directory` to scope it. `[stats]` in the config sets subcommands like `git status` to count separately.
+Pass a period (`week`, `month`, or `year`), `-c` for the top-N count, or `--filter-mode directory` to scope it. The `[stats]` `common_subcommands` setting counts subcommands like `git status` separately.
 
 See: [stats reference](https://docs.atuin.sh/latest/reference/stats/)
 
@@ -174,11 +176,12 @@ atuin key
 #### Self-hosted server
 
 ```bash
+atuin setup --only --sync https://your.server
 atuin register -u you -e you@example.com
 atuin key
 ```
 
-On your next machine, `atuin login -u you` prompts for the key. Save the `atuin key` output somewhere safe: it encrypts your history and cannot be recovered.
+On another machine with the same `sync_address`, `atuin login -u you` prompts for password and key. Save the `atuin key` output somewhere safe: it encrypts your history and cannot be recovered.
 
 See: [Setting up sync](https://docs.atuin.sh/latest/guide/sync/)
 
@@ -213,15 +216,15 @@ See: [Deleting history](https://docs.atuin.sh/latest/guide/delete-history/)
 ```toml
 history_filter = [
   "^secret-cmd",
-  ".*--password=.+",
+  "--password=.+",
 ]
 
-cwd_filter = ["^/private"]
+cwd_filter = ["^/private/"]
 secrets_filter = true
 ```
 <!-- {: data-highlight="history_filter; cwd_filter; secrets_filter"} -->
 
-Filters are unanchored regexes matched against the command (or directory for `cwd_filter`). `secrets_filter` also drops AWS keys, GitHub tokens, and Slack secrets before they are saved; `store_failed = false` skips commands that exited non-zero.
+Filters are unanchored regexes matched against the command (or directory for `cwd_filter`). `secrets_filter` (on by default) also drops AWS keys, GitHub tokens, and Slack secrets before they are saved.
 
 See: [Keeping secrets out](https://docs.atuin.sh/latest/guide/excluding-commands/)
 
@@ -250,14 +253,15 @@ See: [config reference](https://docs.atuin.sh/latest/reference/config/)
 | Setting | Effect |
 | --- | --- |
 | `search_mode` | `prefix`, `fulltext`, `fuzzy`, or `daemon-fuzzy` matching |
-| `filter_mode` | Default scope: `global`, `host`, `session`, `directory`, or `workspace` |
-| `enter_accept` | `Enter` runs the pick; `false` only inserts it |
+| `filter_mode` | Starting filter: `global`, `host`, `session`, `directory` |
+| `enter_accept` | `Enter` runs the selected command; `false` only inserts it |
 | `inline_height` | Search window lines; `0` is full screen |
+| `style` | UI density: `auto`, `compact`, or `full` |
 | `sync_frequency` | How often auto-sync runs |
 | `bind_up_arrow` | `false` leaves `Up` to your shell |
 
 <!-- {: .-headers} -->
 
-Prefer `Enter` to insert instead of run? Set `enter_accept = false`. Full-screen search annoying? Lower `inline_height` or set `style = "compact"`.
+Set `enter_accept = false` to insert instead of run. Lower `inline_height`, or set `style = "compact"`, to keep search in a smaller window.
 
 See: [Config](https://docs.atuin.sh/latest/configuration/config/)

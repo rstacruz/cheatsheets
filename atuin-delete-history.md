@@ -25,7 +25,7 @@ atuin search --delete secret-cmd
 ```
 <!-- {: data-highlight="--delete"} -->
 
-**Removes every match.** The query matches like a search, so narrow it (`--cwd`, `--exit`) before deleting; each deleted entry's ID prints to stderr. See [Deleting history](https://docs.atuin.sh/latest/guide/delete-history/).
+**Removes every match.** The query matches like a search, so preview it as a plain search first, then narrow it (`--cwd`, `--exit`) before deleting. See [Deleting history](https://docs.atuin.sh/latest/guide/delete-history/).
 
 ### Prune filtered entries
 <!-- {: .-snippet} -->
@@ -34,6 +34,7 @@ atuin search --delete secret-cmd
 atuin history prune --dry-run
 atuin history prune
 ```
+<!-- {: data-highlight="history prune"} -->
 
 **Deletes what filters exclude.** Preview with `--dry-run`, then prune for real; use it after adding rules to `history_filter`. See [history prune](https://docs.atuin.sh/latest/reference/prune/).
 

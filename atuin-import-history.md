@@ -17,7 +17,7 @@ links:
 ## Importing history
 <!-- {: .-snippets} -->
 
-### Import the current shell
+### Import this shell's history
 <!-- {: .-snippet} -->
 
 ```bash
@@ -36,7 +36,7 @@ Import complete!
 
 **Detects your shell.** `auto` detects the current shell from `$SHELL` and reads its history file, which stays untouched. See [Importing history](https://docs.atuin.sh/latest/guide/import/).
 
-### Import a named shell
+### Import another shell's history
 <!-- {: .-snippet} -->
 
 ```bash
@@ -44,7 +44,7 @@ atuin import zsh
 atuin import fish
 ```
 
-**Reads that shell's file.** Use a named import for a non-default history location; set `HISTFILE` to point `atuin import zsh` at an alternate file. See [Import reference](https://docs.atuin.sh/latest/reference/import/).
+**Reads that shell's file.** Use a named import when `auto` guesses wrong; the bash and zsh importers read `HISTFILE` for a non-default path. See [Import reference](https://docs.atuin.sh/latest/reference/import/).
 
 ### Verify the import
 <!-- {: .-snippet} -->

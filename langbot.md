@@ -69,6 +69,9 @@ See: [One-line install](https://langbot.app/docs/en/deploy/langbot/one-line)
 
 ### First bot
 
+![The Edit Bot page: sidebar with Bots selected, Enable on, and an event route binding message.received to the default Chat.](/assets/illustrations/langbot-edit-bot.svg "Name the bot, bind `message.received` to a Chat, enable, and save.")
+<!-- {: .-figure } -->
+
 1. Add a model under **Models** (see [Models](#models)).
 2. Create a bot under **Bots** and bind `message.received` to a Chat.
 3. Enable the bot, then send it a test message in the chat app.
@@ -226,6 +229,9 @@ See: [Manage with lbctl](https://langbot.app/docs/en/deploy/lbctl#bring-an-exist
 ## Models
 
 ### Add a model
+
+![The Add Model dialog: Chat or Embedding tab, name, provider, request URL, masked API key, Vision and Tool Use capability checkboxes, Add and Test buttons.](/assets/illustrations/langbot-add-model.svg "Fill name, provider, request URL, and key — then enable only the capabilities the model supports.")
+<!-- {: .-figure } -->
 
 ```bash
 lbctl provider create --file provider.yaml

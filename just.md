@@ -10,7 +10,7 @@ keywords:
   - just --list
 created_at: 2026-12-14
 updated: 2026-12-14
-tier: t2
+tier: t3
 last_verified_at: 2026-12-14
 last_verified_with: "just 1.59.0."
 fragments:

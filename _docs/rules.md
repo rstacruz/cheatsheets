@@ -401,7 +401,7 @@ Do not add an `### Updates` or `### Upgrading` card for generic install or updat
 
 🤖 Check: `cards/short-trailing-prose`.
 
-Prose after the last block stays under 40 words; a single sentence usually suffices.
+Prose after the last block stays within 27 words; a single sentence usually suffices. If a card needs more explanation than fits, split the H3 into two cards instead of stretching the prose.
 
 ````markdown
 ### Errors
@@ -493,6 +493,10 @@ command -a
 ### workflow/verify-output-against-runtime
 
 Run the example, capture its real output, and paste it verbatim. Watch for NBSP and other invisible characters.
+
+### figures/ui-surface
+
+When a card's task happens inside a web UI, show the surface: crop a current licensed upstream screenshot (credit it in the caption) or draw a facsimile modeled on the real page with current labels. A form or dialog a reader must fill earns a figure; prose steps alone make them hunt for fields. See [Figures](figures.md#ui-screenshots-and-facsimiles).
 
 ### prose/single-line
 

@@ -32,7 +32,6 @@ keywords:
   - Async
   - Streams
   - Packages
-prism_languages: [dart, bash]
 intro: |
   [Dart](https://dart.dev/) is Google's programming language for web, mobile, desktop, and server apps. This reference covers syntax, null safety, collections, classes, and async.
 links:

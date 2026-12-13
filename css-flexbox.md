@@ -7,7 +7,6 @@ created_at: 2014-04-28
 updated: 2026-11-23
 tier: t4
 last_verified_with: "CSS Flexible Box Layout Module Level 1."
-prism_languages: [css]
 weight: -3
 intro: |
   CSS flexbox reference for containers and items, alignment, reordering, vertical centering, and responsive layouts.

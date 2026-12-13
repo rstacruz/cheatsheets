@@ -1,0 +1,81 @@
+<svg class="lb-edit-bot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img">
+  <title>The Edit Bot page: sidebar with Bots selected, Enable on, and an event route binding message.received to the default Chat.</title>
+  <style>
+    .lb-edit-bot .frame { fill: var(--card); stroke: var(--border); }
+    .lb-edit-bot .card { fill: var(--card); stroke: var(--border); }
+    .lb-edit-bot .rule { stroke: var(--border); }
+    .lb-edit-bot .ink { fill: var(--foreground); }
+    .lb-edit-bot .mute { fill: var(--muted-foreground); }
+    .lb-edit-bot .primary { fill: var(--primary); }
+    .lb-edit-bot .primary-text { fill: var(--card); }
+    .lb-edit-bot .tint { fill: var(--primary); fill-opacity: 0.14; }
+    .lb-edit-bot .glyph { fill: none; stroke: var(--muted-foreground); }
+    .lb-edit-bot text { font-family: var(--font-body); font-size: 10px; }
+    .lb-edit-bot .mono { font-family: var(--font-mono); font-size: 9.5px; }
+    .lb-edit-bot .small { font-size: 9px; }
+  </style>
+
+  <!-- Window -->
+  <rect class="frame" x="6" y="4" width="408" height="192" rx="10" stroke-width="1.2" />
+  <line class="rule" x1="98" y1="4" x2="98" y2="196" stroke-width="1" />
+
+  <!-- Sidebar -->
+  <rect class="primary" x="13" y="13" width="10" height="10" rx="3" />
+  <text class="ink" x="27" y="22" font-size="11" font-weight="600">LangBot</text>
+
+  <rect class="glyph" x="14" y="35" width="7" height="7" rx="1.5" stroke-width="1" />
+  <text class="mute" x="27" y="42" font-size="9.5">Dashboard</text>
+
+  <rect class="glyph" x="14" y="51" width="7" height="7" rx="1.5" stroke-width="1" />
+  <text class="mute" x="27" y="58" font-size="9.5">Schedules</text>
+
+  <rect class="tint" x="10" y="65" width="84" height="17" rx="4" />
+  <rect class="primary" x="14" y="70" width="7" height="7" rx="1.5" />
+  <text class="ink" x="27" y="77" font-size="9.5" font-weight="600">Bots</text>
+
+  <rect class="glyph" x="14" y="87" width="7" height="7" rx="1.5" stroke-width="1" />
+  <text class="mute" x="27" y="94" font-size="9.5">Processors</text>
+
+  <rect class="glyph" x="14" y="103" width="7" height="7" rx="1.5" stroke-width="1" />
+  <text class="mute" x="27" y="110" font-size="9.5">Knowledge</text>
+
+  <line class="rule" x1="14" y1="122" x2="90" y2="122" stroke-width="1" />
+
+  <rect class="glyph" x="14" y="131" width="7" height="7" rx="1.5" stroke-width="1" />
+  <text class="mute" x="27" y="138" font-size="9.5">Models</text>
+
+  <rect class="glyph" x="14" y="147" width="7" height="7" rx="1.5" stroke-width="1" />
+  <text class="mute" x="27" y="154" font-size="9">API Integration</text>
+
+  <!-- Main pane: breadcrumb and title row -->
+  <text class="mute small" x="110" y="21">Home › <tspan class="ink">Bots</tspan> › <tspan class="ink">MyBot</tspan></text>
+
+  <text class="ink" x="110" y="41" font-size="14" font-weight="600">Edit Bot</text>
+  <rect class="primary" x="172" y="28" width="28" height="14" rx="7" />
+  <circle class="primary-text" cx="193" cy="35" r="5" />
+  <text class="mute small" x="205" y="38.5">Enable</text>
+
+  <rect class="primary" x="364" y="26" width="40" height="20" rx="5" />
+  <text class="primary-text" x="384" y="40" text-anchor="middle" font-size="10.5" font-weight="600">Save</text>
+
+  <!-- Tabs -->
+  <rect class="tint" x="110" y="50" width="94" height="18" rx="5" />
+  <text class="ink" x="157" y="62.5" text-anchor="middle" font-weight="600">Configuration</text>
+  <text class="mute" x="216" y="62.5">Logs</text>
+  <text class="mute" x="254" y="62.5">Sessions</text>
+
+  <!-- Card 1: Basic Information -->
+  <rect class="card" x="110" y="74" width="298" height="50" rx="6" stroke-width="1" />
+  <text class="ink" x="120" y="89" font-size="11" font-weight="600">Basic Information</text>
+  <text class="mute small" x="120" y="108">Bot Name</text>
+  <rect class="card" x="166" y="96" width="232" height="18" rx="4" stroke-width="1" />
+  <text class="ink" x="174" y="108.5">MyBot</text>
+
+  <!-- Card 2: Event routing -->
+  <rect class="card" x="110" y="130" width="298" height="56" rx="6" stroke-width="1" />
+  <text class="ink" x="120" y="146" font-size="11" font-weight="600">Event routing</text>
+  <rect class="card" x="342" y="136" width="58" height="16" rx="4" stroke-width="1" />
+  <text class="ink small" x="371" y="147.5" text-anchor="middle">+ Add rule</text>
+  <rect class="tint" x="120" y="154" width="224" height="20" rx="5" />
+  <text class="ink mono" x="130" y="167.5">message.received → Default Chat</text>
+</svg>

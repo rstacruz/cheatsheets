@@ -42,7 +42,7 @@ last_verified_with: "Ecto 3.14 / Phoenix 1.8, Elixir 1.18.6."
 
 ### Fragments
 
-Every [T1 and T2 sheet](tiers.md) needs `fragments`: 12–20 short strings shown muted with
+Every [T1, T2, and T3 sheet](tiers.md) needs `fragments`: 12–20 short strings shown muted with
 a bottom fade on the sheet's homepage card. They are decoration, not
 documentation.
 
@@ -71,7 +71,7 @@ fragments:
 - Keep cards distinct; skip generic `--help`, `install`, `usage`.
 - Order for visual rhythm, not importance.
 
-`t3`, `t4`, and untiered sheets may omit fragments. `pnpm test` enforces presence and length.
+`t4` and untiered sheets may omit fragments. `pnpm test` enforces presence and length.
 
 ### Logos
 
@@ -262,7 +262,7 @@ d.format('YYYY-MM-DD')
 
 ### Illustrations
 
-Put a `.-figure` image directly under the H3, before the first example, so it opens the card. Keep `alt` descriptive and use `title` only for a caption; see [Figures](markdown-dialect.md#figures).
+Put a `.-figure` image directly under the H3, before the first example, so it opens the card. Keep `alt` descriptive and use `title` only for a caption; see [Figures](markdown-dialect.md#figures). When a card's task happens inside a web UI (a page, form, or dialog), check for a figure opportunity first: a cropped screenshot or a facsimile modeled on one beats prose steps describing where to click; see [UI screenshots and facsimiles](figures.md#ui-screenshots-and-facsimiles).
 
 ## Quick starts
 
@@ -301,7 +301,7 @@ See [`archiving.md`](archiving.md) for when a sheet is worth archiving.
 
 ## Syntax highlighting
 
-Ensure syntax highlighting languages are part of [PrismJS's supported languages](https://github.com/PrismJS/prism/tree/v1.29.0/components).
+Use a [bundled Shiki language](https://shiki.style/languages) for fence tags; a tag with no Shiki grammar (`textile`, `gitignore`, `nohighlight`, …) renders plain via the `text` fallback.
 
 ## Rules
 

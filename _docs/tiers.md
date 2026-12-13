@@ -16,7 +16,7 @@ tier of the index sheet named by their `parent:`.
 Tiers do not appear in the sheet body, but they change the authoring rules that
 apply. Every tier (`t1`–`t4`) needs `last_verified_with`, plus the tiered-sheet
 section rules (see [content organisation](writing-guidelines.md#content-organisation) and [frontmatter/h3-links](rules.md#frontmatterh3-links)).
-Only `t1` and `t2` need `fragments`; `t3` and `t4` skip them.
+Only `t4` (and untiered sheets) skip `fragments`; `t1`, `t2`, and `t3` need them.
 A `t1`, `t2`, or `t3` cheatsheet updated within the last six weeks gets a
 `<title>` suffix with the month and year of its `updated` date, eg
 `Bash scripting cheatsheet (Nov 2026)`; snippet pages keep their plain title.
@@ -58,8 +58,8 @@ as-of day, and `--limit N` caps the list.
   `react` are T2.
 - **T3** — slow-moving surfaces: frozen specs and mature tools whose docs change
   slower than monthly. `beancount`, `toml`, and `vim` are T3. They are checked
-  every 56 days and need `last_verified_with`, `last_verified_at`, and H3 links,
-  but no fragments.
+  every 56 days and need `last_verified_with`, `last_verified_at`, `fragments`,
+  and H3 links.
 - **T4** — best effort, but still validated. Use it for legacy sheets that are
   kept current without a schedule; they need `last_verified_with` and H3 links,
   but no fragments or stamp.

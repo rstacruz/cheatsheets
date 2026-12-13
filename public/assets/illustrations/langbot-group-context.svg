@@ -1,0 +1,91 @@
+<svg class="lb-group-ctx" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img">
+  <style>
+    .lb-group-ctx .lb-panel-label {
+      fill: var(--foreground);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lb-group-ctx .lb-divider {
+      stroke: var(--border);
+      stroke-width: 1;
+      stroke-dasharray: 3 4;
+    }
+    .lb-group-ctx .lb-chip {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .lb-group-ctx .lb-convo {
+      fill: var(--primary);
+      fill-opacity: 0.16;
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .lb-group-ctx .lb-member {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lb-group-ctx .lb-convo-label {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .lb-group-ctx .lb-arrow {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+  </style>
+  <defs>
+    <marker id="lb-group-ctx-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--primary)" />
+    </marker>
+  </defs>
+
+  <!-- Panel labels -->
+  <text class="lb-panel-label" x="105" y="30" text-anchor="middle">Separate per member</text>
+  <text class="lb-panel-label" x="312" y="30" text-anchor="middle">Shared by group</text>
+
+  <line class="lb-divider" x1="210" y1="24" x2="210" y2="176" />
+
+  <!-- LEFT: member chips, centred on x=56 and x=154, y=52..84 -->
+  <rect class="lb-chip" x="28" y="52" width="56" height="32" rx="8" />
+  <rect class="lb-chip" x="126" y="52" width="56" height="32" rx="8" />
+
+  <!-- LEFT: arrows down each chip centreline to its own box top border (y=136) -->
+  <line class="lb-arrow" x1="56" y1="84" x2="56" y2="136" marker-end="url(#lb-group-ctx-arrow)" />
+  <line class="lb-arrow" x1="154" y1="84" x2="154" y2="136" marker-end="url(#lb-group-ctx-arrow)" />
+
+  <!-- LEFT: two conversation boxes, y=136..170 -->
+  <rect class="lb-convo" x="16" y="136" width="80" height="34" rx="8" />
+  <rect class="lb-convo" x="114" y="136" width="80" height="34" rx="8" />
+
+  <!-- RIGHT: member chips, centred on x=262 and x=362, y=52..84 -->
+  <rect class="lb-chip" x="234" y="52" width="56" height="32" rx="8" />
+  <rect class="lb-chip" x="334" y="52" width="56" height="32" rx="8" />
+
+  <!-- RIGHT: arrows from each chip centreline converging onto the one box top border (y=136) -->
+  <line class="lb-arrow" x1="262" y1="84" x2="292" y2="136" marker-end="url(#lb-group-ctx-arrow)" />
+  <line class="lb-arrow" x1="362" y1="84" x2="332" y2="136" marker-end="url(#lb-group-ctx-arrow)" />
+
+  <!-- RIGHT: one shared conversation box, centred on x=312, y=136..170 -->
+  <rect class="lb-convo" x="253" y="136" width="118" height="34" rx="8" />
+
+  <!-- Member letters, centred in chips -->
+  <g class="lb-member" text-anchor="middle" dominant-baseline="middle">
+    <text x="56" y="69">A</text>
+    <text x="154" y="69">B</text>
+    <text x="262" y="69">A</text>
+    <text x="362" y="69">B</text>
+  </g>
+
+  <!-- Conversation labels, centred in boxes -->
+  <g class="lb-convo-label" text-anchor="middle" dominant-baseline="middle">
+    <text x="56" y="154">convo A</text>
+    <text x="154" y="154">convo B</text>
+    <text x="312" y="154">one convo</text>
+  </g>
+</svg>

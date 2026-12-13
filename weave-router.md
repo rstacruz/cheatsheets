@@ -30,7 +30,7 @@ keywords:
   - model router
   - rk_ router key
 intro: |
-  [Weave Router](https://weaveos.com/products/router) is a model router for agentic systems — an HMM classifier picks a model per prompt behind standard LLM endpoints.
+  [Weave Router](https://weaveos.com/products/router) is a model router for coding agents: each prompt goes to a right-sized model, cutting cost, behind endpoints your tools already use.
 links:
   - title: Documentation
     url: https://weaveos.com/router/quickstart
@@ -126,7 +126,7 @@ See: [Forcing a model](https://github.com/weave-os/router/blob/main/docs/CONFIGU
 | Step | What happens |
 | ---- | ------------ |
 | 1 | Exclusions and context fit narrow the eligible set |
-| 2 | HMM classifier scores the turn (`hmm_embedding`) |
+| 2 | HMM classifier sorts the turn by difficulty (`hmm_embedding`) |
 | 3 | Session pin reuses the first-routed model, if there is one |
 | 4 | Planner switches only when savings beat the cache-write cost |
 

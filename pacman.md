@@ -24,7 +24,7 @@ links:
 | ----------------------- | --------------------------------- |
 | `pacman -Syu <pkg>`     | Install (and update package list) |
 | `pacman -S <pkg>`       | Install only                      |
-| `pacman -Rsc <pkg>`     | Uninstall                         |
+| `pacman -Rs <pkg>`      | Uninstall                         |
 | `pacman -Ss <keywords>` | Search                            |
 | `pacman -Syu`           | Upgrade everything                |
 
@@ -69,4 +69,5 @@ See: [pactree(8)](https://man.archlinux.org/man/pactree.8)
 
 ### References
 
+* [Pacman](https://wiki.archlinux.org/index.php/Pacman) _(wiki.archlinux.org)_
 * [Pacman tips and tricks](https://wiki.archlinux.org/index.php/Pacman/Tips_and_tricks) _(wiki.archlinux.org)_

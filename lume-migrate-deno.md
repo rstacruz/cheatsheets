@@ -28,7 +28,7 @@ npm create lume@latest .
 ```
 <!-- {: data-highlight="npm create lume"} -->
 
-**Rewrites a Deno project.** Run it in a Lume 3 folder; it writes `package.json` and `tsconfig.json`, installs detected dependencies and rewrites imports. Remove Deno files after the build passes. See [Migrate to Lume 4](https://lume.land/docs/advanced/migrate-to-lume4/).
+**Rewrites a Deno project.** Run it in a Lume 3 folder; it writes `package.json` and `tsconfig.json` and rewrites imports. Migration may be incomplete — run the build and finish remaining changes by hand. See [Migrate to Lume 4](https://lume.land/docs/advanced/migrate-to-lume4/).
 
 ### Rewrite imports manually
 <!-- {: .-snippet} -->

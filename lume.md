@@ -149,7 +149,7 @@ draft: false
 url: /hello/
 ---
 ```
-<!-- {: data-highlight="title:"} -->
+<!-- {: data-highlight="date:; draft:; url:"} -->
 
 Frontmatter is YAML on the page. `date` defaults to the file creation date, `draft: true` pages are skipped unless drafts are enabled, and `url` overrides the output path.
 
@@ -219,7 +219,7 @@ const site = lume({
 
 export default site;
 ```
-<!-- {: data-highlight="dest:"} -->
+<!-- {: data-highlight="dest:; location:; server:"} -->
 
 #### Options
 
@@ -301,7 +301,7 @@ npm create lume@latest my-blog \
 ```
 <!-- {: data-highlight="--theme=@lumeland/theme-simple-blog"} -->
 
-Scaffolds a site with the theme installed and its setup run. With `pnpm` or `yarn`, drop the extra `--`. Official themes: Simple Blog, Simple Me, Simple Wiki and Tech CV.
+Scaffolds a site with the theme installed and its setup run. With `pnpm` or `yarn`, drop the extra `--`. Official themes: Simple Blog, Simple Me, Simple Wiki, Tech CV and Emergency Site.
 
 See: [Themes](https://lume.land/themes/)
 
@@ -317,6 +317,7 @@ metas:
   site: Blog name
   description: A short description
 ```
+<!-- {: data-highlight="site:"} -->
 
 Theme setup creates `_data.yml`, `posts/` and `404.md`. Edit `_data.yml` for titles and menus, and add posts as Markdown in `posts/`.
 
@@ -337,7 +338,7 @@ See: [Simple Blog theme](https://lume.land/theme/simple-blog/)
 | `--dest <folder>`      | Output folder (default `_site`)        |
 | `--src <folder>`       | Source folder (default `./`)           |
 | `--location <url>`     | Public URL for absolute links          |
-| `--watch`              | Rebuild on change, without serving     |
+| `-w, --watch`          | Rebuild on change, without serving     |
 | ---                    | ---                                    |
 | `--dry-run`            | Build in memory; write nothing (CI)    |
 | `-i, --inspect`        | Start a Node inspector server          |

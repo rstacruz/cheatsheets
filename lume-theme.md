@@ -61,4 +61,4 @@ npm create lume@latest my-site \
 ```
 <!-- {: data-highlight="--theme=@lumeland/theme-simple-me"} -->
 
-**Swaps the starter theme.** Official themes also include Simple Wiki (`theme-simple-wiki`) and Tech CV (`theme-tech-cv`). See [Themes](https://lume.land/themes/).
+**Swaps the starter theme.** Official themes also include Simple Wiki (`theme-simple-wiki`), Tech CV (`theme-tech-cv`) and Emergency Site (`lume-theme-emergency-site`). See [Themes](https://lume.land/themes/).

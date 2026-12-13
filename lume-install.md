@@ -35,16 +35,7 @@ cd my-site && npm run serve
 ```
 <!-- {: data-highlight="npm run serve"} -->
 
-**Scaffolds and serves locally.** Node 24 LTS or newer is required. The project gets `_config.ts`, `package.json`, `tsconfig.json` and an `index.md` hello world, served at `http://localhost:3000`. See [Installation](https://lume.land/docs/overview/installation/).
-
-### Pick plugins at the prompt
-<!-- {: .-snippet} -->
-
-```bash
-npm create lume@latest my-site
-```
-
-**Chooses plugins interactively.** Tab selects plugins, Enter confirms, then a prompt asks about setting up Lume CMS. Choose none to get the minimal `_config.ts`. See [Installation](https://lume.land/docs/overview/installation/).
+**Scaffolds and serves locally.** Node 24 LTS or newer is required. Files: `_config.ts`, `package.json`, `tsconfig.json`, `index.md`. The prompt picks plugins and an optional CMS; choose none for the minimal config. See [Installation](https://lume.land/docs/overview/installation/).
 
 ### Use JavaScript or a source folder
 <!-- {: .-snippet} -->
@@ -59,6 +50,7 @@ npm create lume@latest my-site -- --js
 # put sources in ./src
 npm create lume@latest my-site -- --src=src
 ```
+<!-- {: data-highlight="--src=src"} -->
 
 **Writes `_config.js`.** `--src` sets the source folder recorded in `_config.ts`; with pnpm or yarn, drop the extra `--`. See [Installation](https://lume.land/docs/overview/installation/).
 
@@ -71,13 +63,3 @@ npx lume --version
 <!-- {: data-highlight="npx lume --version"} -->
 
 **Prints the CLI version.** Run it inside the project after installing; `npx lume -h` lists the `build` and `run` commands. See [Command line usage](https://lume.land/docs/overview/command-line/).
-
-### Upgrade Lume
-<!-- {: .-snippet} -->
-
-```bash
-npm update @lumeland/lume
-```
-<!-- {: data-highlight="npm update @lumeland/lume"} -->
-
-**Updates within the declared range.** Re-run `npm update` with a plugin name such as `@lumeland/plugin-svgo` to upgrade plugins the same way. See [Installation](https://lume.land/docs/overview/installation/).

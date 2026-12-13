@@ -45,7 +45,7 @@ const site = lume({
   server: { port: 8000 },
 });
 ```
-<!-- {: data-highlight="dest:"} -->
+<!-- {: data-highlight="dest:; location:; server:"} -->
 
 **Moves sources and output.** `src` defaults to `.` and `dest` to `_site/`; `location` sets the public URL for absolute links, and the dev server still uses `localhost`. See [The _config file](https://lume.land/docs/configuration/config-file/).
 

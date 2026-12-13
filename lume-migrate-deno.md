@@ -50,7 +50,7 @@ import basePath from
 ```
 <!-- {: data-highlight="@lumeland/lume; @lumeland/plugin-base-path"} -->
 
-**Swaps specifiers to npm packages.** The core is `@lumeland/lume` and each plugin moves to `@lumeland/plugin-<name>`, with underscores becoming hyphens. Plugins `attributes`, `fff` and `decap-cms` were not ported. See [Migrate to Lume 4](https://lume.land/docs/advanced/migrate-to-lume4/).
+**Swaps specifiers to npm packages.** The core is `@lumeland/lume`; plugins move to `@lumeland/plugin-<name>` (underscores become hyphens). Not ported: `attributes`, `fff`, `decap-cms`. See [Migrate to Lume 4](https://lume.land/docs/advanced/migrate-to-lume4/).
 
 ### Replace Deno tasks with npm scripts
 <!-- {: .-snippet} -->

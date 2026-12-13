@@ -52,7 +52,7 @@ npm create lume@latest my-site -- --src=src
 ```
 <!-- {: data-highlight="--src=src"} -->
 
-**Writes `_config.js`.** `--src` sets the source folder recorded in `_config.ts`; with pnpm or yarn, drop the extra `--`. See [Installation](https://lume.land/docs/overview/installation/).
+**Writes `_config.js` or sets `src`.** `--js` swaps the config file; `--src` sets the source folder in `_config.ts`. With pnpm or yarn, drop the extra `--`. See [Installation](https://lume.land/docs/overview/installation/).
 
 ### Check the version
 <!-- {: .-snippet} -->

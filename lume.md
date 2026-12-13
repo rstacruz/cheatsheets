@@ -57,13 +57,14 @@ cd my-site
 npm run serve
 ```
 
-Needs Node 24 LTS or newer. The prompt picks plugins (Tab to select, Enter to confirm) and an optional CMS, and creates `_config.ts`, `package.json`, `tsconfig.json` and `index.md`. `--js` writes `_config.js` instead.
+Needs Node 24 LTS or newer. The prompt picks plugins (Tab, Enter) and an optional CMS. It creates `_config.ts`, `package.json`, `tsconfig.json` and `index.md`. `--js` writes `_config.js` instead.
 
 See: [Installation](https://lume.land/docs/overview/installation/)
 
 ### Serve locally
 
 ```bash
+# serve locally
 npm run serve
 ```
 <!-- {: data-highlight="npm run serve"} -->
@@ -212,6 +213,7 @@ See: [Tags](https://lume.land/docs/creating-pages/tags/)
 import lume from "@lumeland/lume";
 
 const site = lume({
+  src: "./src",
   dest: "./dist",
   location: new URL("https://example.com"),
   server: { port: 8000 },
@@ -219,7 +221,7 @@ const site = lume({
 
 export default site;
 ```
-<!-- {: data-highlight="dest:; location:; server:"} -->
+<!-- {: data-highlight="src:; dest:; location:; server:"} -->
 
 #### Options
 
@@ -319,7 +321,7 @@ metas:
 ```
 <!-- {: data-highlight="lang:; welcome:; site:; description:"} -->
 
-Theme setup creates `_data.yml`, `posts/` and `404.md`. Edit `_data.yml` for titles and menus, and add posts as Markdown in `posts/`.
+Theme setup creates `_data.yml`, `posts/` and `404.md`. Edit `_data.yml` for the site title and description, and add posts as Markdown in `posts/`.
 
 See: [Simple Blog theme](https://lume.land/theme/simple-blog/)
 
@@ -368,9 +370,9 @@ npx lume run <archetype>
 ```
 <!-- {: data-highlight="lume run"} -->
 
-Archetypes are site automation tasks defined in the project, for example theme setup scripts. `lume -h` lists the build and run commands.
+Archetypes are JS/TS files in `_archetypes/`; the filename is the name. They generate starter files such as new posts, and themes use them for setup.
 
-See: [Command line usage](https://lume.land/docs/overview/command-line/)
+See: [Archetypes](https://lume.land/docs/core/archetypes/)
 
 ## Deploy
 
@@ -380,8 +382,6 @@ See: [Command line usage](https://lume.land/docs/overview/command-line/)
 | ------------------------------------- | ------- | ------------------------------------ |
 | `npm run build`                       | `_site` | Netlify, Vercel, Cloudflare Pages    |
 | `npm run build -- --dest=public`      | `public` | GitLab Pages                        |
-
-Any static host works the same way: run the build, publish the output folder.
 
 See: [Deployment](https://lume.land/docs/advanced/deployment/)
 
@@ -437,11 +437,10 @@ site.use(basePath());
 
 | Lume 3 (Deno)               | Lume 4 (Node)                       |
 | --------------------------- | ----------------------------------- |
-| `deno task serve`           | `npm run serve`                     |
-| `deno.json` imports         | `package.json` dependencies         |
-| `lume/plugins/base_path.ts` | `@lumeland/plugin-base-path`        |
+| `deno task serve`   | `npm run serve`             |
+| `deno.json` imports | `package.json` dependencies |
 
-Underscores become hyphens in plugin names. Not ported: `attributes`, `fff`, `decap-cms`. The CMS needs `@lumeland/cms` with `@lumeland/plugin-cms` enabled explicitly.
+Not ported: `attributes`, `fff` and `decap-cms` — check those first. Underscores become hyphens in plugin names. The CMS needs `@lumeland/cms` with `@lumeland/plugin-cms` enabled explicitly.
 
 See: [Migrate to Lume 4](https://lume.land/docs/advanced/migrate-to-lume4/)
 

@@ -20,7 +20,7 @@ links:
 ## Themes
 <!-- {: .-snippets} -->
 
-### Scaffold with a theme
+### Install a theme
 <!-- {: .-snippet} -->
 
 ```bash
@@ -37,7 +37,7 @@ cd my-blog && npm run serve
 
 **Installs the theme package.** Setup copies starter content such as `_data.yml`, `posts/hello-world.md` and `404.md`, then serves at `http://localhost:3000`. With pnpm or yarn, drop the extra `--`. See [Simple Blog theme](https://lume.land/theme/simple-blog/).
 
-### Customize the theme data
+### Customize a theme
 <!-- {: .-snippet} -->
 
 #### _data.yml
@@ -50,9 +50,9 @@ metas:
 ```
 <!-- {: data-highlight="lang:; site:; description:"} -->
 
-**Edits site-wide settings.** The theme reads its title, description and menus from `_data.yml`; add posts as Markdown files in `posts/`. See [Simple Blog theme](https://lume.land/theme/simple-blog/).
+**Edits site-wide settings.** The theme reads its title and description from `_data.yml`; add posts as Markdown files in `posts/`. See [Simple Blog theme](https://lume.land/theme/simple-blog/).
 
-### Scaffold another theme
+### Scaffold with Simple Me
 <!-- {: .-snippet} -->
 
 ```bash

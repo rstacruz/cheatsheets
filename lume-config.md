@@ -62,8 +62,10 @@ npm install @lumeland/plugin-svgo
 #### _config.ts
 
 ```ts
+import lume from "@lumeland/lume";
 import svgo from "@lumeland/plugin-svgo";
 
+const site = lume();
 site.use(svgo());
 ```
 <!-- {: data-highlight="site.use("} -->
@@ -74,6 +76,9 @@ site.use(svgo());
 <!-- {: .-snippet} -->
 
 ```ts
+import lume from "@lumeland/lume";
+
+const site = lume();
 site.add("/styles.css");
 site.ignore("README.md");
 site.data("siteName", "My site");

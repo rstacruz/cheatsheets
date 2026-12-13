@@ -33,6 +33,16 @@ const recentPages = getRecentPages(pages, {
 })
 const snippetPages = selectWeeklySnippets(getSnippetPages(pages), new Date())
 
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
+const pillCategories = Object.values(pageCategories).filter(
+  (category) => category.pages.length > 0
+)
+
 const seoProps = getSEOPropsForHome()
 const t = {
   title: "Rico's cheatsheets",
@@ -51,6 +61,12 @@ const styles = {
   body: 'V2017Sheet__body max-w-home p-6 md:px-8 mx-auto',
   pagesList:
     'HomePage__pagesList pages-list grid grid-cols-2 gap-[16px] min-[481px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]',
+  pillNav:
+    'HomePage__pillNav sticky top-0 z-20 -mx-2 flex gap-2 overflow-x-auto bg-background px-2 py-3 min-[481px]:hidden',
+  pill: cx(
+    'HomePage__pill shrink-0 rounded-full border border-border px-3 py-1 text-sm text-muted-foreground no-underline',
+    'hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+  ),
   snippetList: cx(
     'HomePage__snippetList',
     'col-span-full grid grid-cols-[minmax(0,1fr)] gap-x-[24px] border-t border-t-border',
@@ -98,6 +114,13 @@ const headingStyles = {
   </Fragment>
   <TopNav noEdit />
   <div class={styles.body}>
+    <nav class={styles.pillNav} aria-label="Categories">
+      {pillCategories.map((category) => (
+        <a href={`#${slugify(category.title)}`} class={styles.pill}>
+          {category.title}
+        </a>
+      ))}
+    </nav>
     <div class={headingStyles.root}>
       <h1 class={headingStyles.h1}>{t.title}</h1>
       <p class={headingStyles.tagline} set:html={t.tagline} />
@@ -147,7 +170,14 @@ const headingStyles = {
 
         return (
           <>
-            <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
+            <h2
+              class={cx(
+                sectionHeadingStyles.root,
+                'scroll-mt-[56px] min-[481px]:scroll-mt-0'
+              )}
+              id={slugify(category.title)}
+              data-js-searchable-header
+            >
               <span>{category.title}</span>
             </h2>
 

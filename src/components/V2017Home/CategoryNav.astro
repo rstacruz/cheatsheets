@@ -1,0 +1,79 @@
+---
+import cx from 'clsx'
+import Icon from '~/components/Icon.astro'
+
+export type CategoryNavGroup = {
+  title: string
+  icon: string
+  slug: string
+  categories: { title: string; slug: string; count: number }[]
+}
+
+type Props = { groups: CategoryNavGroup[] }
+
+const { groups } = Astro.props as Props
+
+const groupTotal = (group: CategoryNavGroup) =>
+  group.categories.reduce((total, category) => total + category.count, 0)
+
+const styles = {
+  sidebar:
+    'CategoryNav__sidebar hidden lg:sticky lg:top-[64px] lg:block lg:h-[calc(100vh-64px)] lg:max-h-none lg:overflow-y-auto lg:pl-[25px] lg:pr-6 lg:pt-6',
+  nav: 'CategoryNav__nav pb-8 pr-2',
+  group: 'CategoryNav__group mb-5',
+  groupLink:
+    'CategoryNav__groupLink flex items-baseline justify-between gap-2 rounded-sm px-2 py-1 text-sm font-semibold text-heading no-underline hover:bg-muted',
+  subList: 'CategoryNav__subList m-0 list-none p-0',
+  subItem: 'CategoryNav__subItem',
+  subLink: cx(
+    'CategoryNav__subLink group/subLink flex items-baseline justify-between gap-2 rounded-sm px-2 py-1 text-sm text-muted-foreground no-underline',
+    'hover:text-heading data-[current=true]:bg-muted data-[current=true]:font-semibold data-[current=true]:text-primary'
+  ),
+  count: cx(
+    'CategoryNav__count text-xs text-muted-foreground-subtle',
+    'group-data-[current=true]/subLink:text-primary'
+  )
+}
+---
+
+<aside class={styles.sidebar}>
+  <nav class={styles.nav} aria-label="Categories">
+    {groups.map((group) => (
+      <div class={styles.group} data-nav-group={group.slug}>
+        <button
+          type="button"
+          data-nav-group-button
+          aria-expanded="false"
+          aria-controls={`nav-group-list-${group.slug}`}
+          class={styles.groupLink + ' w-full cursor-pointer text-left'}
+        >
+          <span class="flex items-center gap-2">
+            <Icon set="icon-park-outline" name={group.icon} />
+            <span>{group.title}</span>
+          </span>
+          <span class={styles.count}>{groupTotal(group)}</span>
+        </button>
+        <div
+          id={`nav-group-list-${group.slug}`}
+          data-nav-group-list
+          class="grid"
+        >
+          <ul class={styles.subList}>
+            {group.categories.map((category) => (
+              <li class={styles.subItem}>
+                <a
+                  href={`#${category.slug}`}
+                  data-home-cat-link={category.slug}
+                  class={styles.subLink}
+                >
+                  <span>{category.title}</span>
+                  <span class={styles.count}>{category.count}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    ))}
+  </nav>
+</aside>

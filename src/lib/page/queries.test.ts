@@ -109,6 +109,7 @@ const pages = mapGlobToPages({
     ...REQUIRED,
     'tier: t3',
     'last_verified_with: "Tool 1.0."',
+    'fragments: [a, b, c, d, e, f, g, h, i, j, k, l]',
     'updated: 2024-06-03',
     'last_verified_at: 2024-06-03',
     '---',
@@ -227,9 +228,9 @@ test('snippets are grouped by category in nav order', () => {
 
   const grouped = getSnippetsByCategory(snippetPages)
 
-  expect(grouped.map((category) => category.title)).toEqual(['CLI', 'Git'])
-  expect(grouped[0].pages.map((page) => page.slug)).toEqual(['alpha'])
-  expect(grouped[1].pages.map((page) => page.slug)).toEqual(['beta', 'zeta'])
+  expect(grouped.map((category) => category.title)).toEqual(['Git', 'CLI'])
+  expect(grouped[0].pages.map((page) => page.slug)).toEqual(['beta', 'zeta'])
+  expect(grouped[1].pages.map((page) => page.slug)).toEqual(['alpha'])
 })
 
 test('recent pages only include t1, t2, and t3 sheets', () => {

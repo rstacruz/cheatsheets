@@ -8,6 +8,22 @@ updated: 2026-12-10
 last_verified_at: 2026-12-10
 last_verified_with: "Lean 4.35.0."
 tier: t3
+fragments:
+  - "theorem"
+  - "def twice"
+  - "lake build"
+  - "#check"
+  - "⊢ 1 = 1"
+  - "#eval"
+  - ":= by rfl"
+  - "rw [h]"
+  - "simp"
+  - "#print"
+  - "omega"
+  - "intro"
+  - "inductive"
+  - "lake update"
+  - "deriving Repr"
 keywords: [Lean 4, Lean theorem prover, Lean tactics, Prop, lake new, Mathlib]
 intro: |
   [Lean](https://lean-lang.org/) is a functional programming language and interactive theorem prover. This reference covers installation, definitions, proofs, inspection commands, and Mathlib projects.

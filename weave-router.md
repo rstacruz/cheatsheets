@@ -123,11 +123,11 @@ See: [Forcing a model](https://github.com/weave-os/router/blob/main/docs/CONFIGU
 ![A tool sends a weave-auto request to Weave Router, which picks a provider model and translates the reply back](/assets/illustrations/weave-router-request-flow.svg "The tool keeps its format; the router picks the model and translates both ways.")
 <!-- {: .-figure } -->
 
-| Hop              | What changes                      |
-| ---------------- | --------------------------------- |
-| Tool → Router    | `weave-auto`; request format unchanged |
-| Router → Provider | Model picked; request translated |
-| Provider → Tool  | Reply translated back             |
+| Hop               | What changes                      |
+| ----------------- | --------------------------------- |
+| Tool sends        | `weave-auto`; request format unchanged |
+| Router sends      | Model picked; request translated |
+| Provider returns  | Reply translated back             |
 <!-- {: .-headers} -->
 
 The next card applies exclusions, difficulty, pins, and planner savings to that pick.

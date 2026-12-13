@@ -37,7 +37,7 @@ links:
 ```
 <!-- {: data-highlight="/cli-anything"} -->
 
-**Runs all seven phases.** Analyze, design, implement, plan tests, write tests, document, publish — input can be a local path or a repo URL. Older Claude Code builds: `/cli-anything:cli-anything ./gimp`. See [CLI-Anything](https://github.com/HKUDS/CLI-Anything#-claude-code).
+**Runs all seven phases.** Analyze, design, implement, plan tests, write tests, document, publish — from a local path or repo URL. Older builds: `/cli-anything:cli-anything ./gimp`. See [CLI-Anything](https://github.com/HKUDS/CLI-Anything#-claude-code).
 
 ### Refine the coverage
 <!-- {: .-snippet} -->

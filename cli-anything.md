@@ -259,7 +259,7 @@ See: [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/RE
 cli-hub list --json | jq '.[].name'
 cli-hub search blender --json
 ```
-<!-- {: data-highlight="search blender --json"} -->
+<!-- {: data-highlight="cli-hub list --json; cli-hub search blender --json"} -->
 
 Listing and search take `--json` for scripts and agents; every matrix subcommand does too.
 

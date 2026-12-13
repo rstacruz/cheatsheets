@@ -2,7 +2,7 @@
 title: How to run a generated CLI-Anything harness
 link_title: Run a generated CLI
 subtitle: Install and run a harness
-description: 'Run `cli-hub install drawio`, then `cli-anything-drawio --json project new -o diagram.drawio`, or the bare command for its REPL.'
+description: 'Run `cli-hub install drawio`, then `cli-anything-drawio --json project new -o /tmp/diagram.drawio`, or the bare command for its REPL.'
 logo: { set: icon-park-outline, name: application }
 category: Agent skills
 layout: snippet
@@ -35,7 +35,7 @@ cli-anything-drawio
 
 ```bash
 cli-anything-drawio --json \
-  project new -o diagram.drawio
+  project new -o /tmp/diagram.drawio
 ```
 <!-- {: data-highlight="--json"} -->
 
@@ -46,7 +46,7 @@ cli-anything-drawio --json \
   "action": "new_project",
   "preset": "letter",
   "page_size": "850x1100",
-  "saved_to": "/tmp/demo.drawio"
+  "saved_to": "/tmp/diagram.drawio"
 }
 ```
 

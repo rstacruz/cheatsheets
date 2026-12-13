@@ -63,5 +63,6 @@ cli-hub matrix doctor video-creation
 cli-hub matrix install \
   video-creation --resume
 ```
+<!-- {: data-highlight="--resume"} -->
 
 **Resumes only failures.** `doctor` audits which member CLIs are present; `--resume` retries just the ones that failed. See [cli-hub-meta-skill](https://github.com/HKUDS/CLI-Anything/blob/main/skills/cli-hub-meta-skill/SKILL.md).

@@ -437,7 +437,7 @@ See: [List secrets](https://infisical.com/docs/sdks/languages/node/secrets/list-
 | `infisical-cpp-sdk` | C++ |
 | `Infisical::SDK` | Perl |
 
-Every SDK logs in as a machine identity; no SDK, call the API instead. Prefer `run` or the Agent (writes secrets to files) when the app needs variables only at startup.
+Every SDK logs in as a machine identity; no SDK, call the API. Prefer `run` or the Agent (writes secrets to files) for startup-only variables.
 
 See: [SDKs](https://infisical.com/docs/sdks/overview)
 

@@ -29,7 +29,7 @@ infisical secrets-manager secrets export \
 ```
 <!-- {: data-highlight="--output-file"} -->
 
-**Writes dotenv by default.** Defaults to the `dev` environment at `/`. The file goes stale when a secret changes, so gitignore it and regenerate it rather than editing it by hand. See [secrets export](https://infisical.com/docs/cli/reference#secrets-manager-secrets-export).
+**Writes dotenv by default.** From `dev` at `/`. Gitignore the file and regenerate it on change, never edit by hand. See [secrets export](https://infisical.com/docs/cli/reference#secrets-manager-secrets-export).
 
 ### Export as JSON
 <!-- {: .-snippet} -->
@@ -62,4 +62,4 @@ infisical secrets-manager secrets export \
 ```
 <!-- {: data-highlight="--template"} -->
 
-**Renders your own layout.** `--template` runs a Go template using the Agent's functions (`listSecrets`, `getSecretByName`); the Agent renders secrets into files. It picks its own project, environment, and folder, ignoring other export flags. See [Infisical Agent](https://infisical.com/docs/integrations/platforms/infisical-agent).
+**Renders your own layout.** `--template` runs a Go template (Agent functions like `listSecrets`); it picks its own project/environment, ignoring other export flags. See [Infisical Agent](https://infisical.com/docs/integrations/platforms/infisical-agent).

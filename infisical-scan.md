@@ -28,7 +28,7 @@ infisical scan --verbose
 ```
 <!-- {: data-highlight="infisical scan"} -->
 
-**Scans every branch locally.** The CLI reads `git log -p` for all commits on all branches; no login needed. `git-changes` and `install` below cover the working tree and hook. See [scan](https://infisical.com/docs/cli/reference#scan).
+**Scans every branch locally.** Reads `git log -p` across all branches; no login needed. Below: `git-changes` and `install` for the working tree. See [scan](https://infisical.com/docs/cli/reference#scan).
 
 ### Scan staged changes
 <!-- {: .-snippet} -->
@@ -48,7 +48,7 @@ infisical scan install --pre-commit-hook
 ```
 <!-- {: data-highlight="--pre-commit-hook"} -->
 
-**Installs a blocking hook.** The hook runs the staged scan before each commit and blocks on findings; opt out per repo with `git config hooks.infisical-scan false`. See [scan install](https://infisical.com/docs/cli/reference#scan-install).
+**Installs a blocking hook.** Runs the staged scan pre-commit, blocks on findings. Opt out: `git config hooks.infisical-scan false`. See [scan install](https://infisical.com/docs/cli/reference#scan-install).
 
 ### Write a report
 <!-- {: .-snippet} -->

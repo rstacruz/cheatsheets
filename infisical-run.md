@@ -28,7 +28,7 @@ infisical secrets-manager run -- npm run dev
 ```
 <!-- {: data-highlight="secrets-manager run"} -->
 
-**Injects secrets, writes nothing.** The CLI fetches the linked project's `dev` secrets and starts the command with them as environment variables; the short alias `infisical run` also works. See [secrets-manager run](https://infisical.com/docs/cli/reference#secrets-manager-run).
+**Injects secrets, writes nothing.** Fetches the linked project's `dev` secrets into the command's env; `infisical run` is a short alias. See [secrets-manager run](https://infisical.com/docs/cli/reference#secrets-manager-run).
 
 ### Pick an environment and folders
 <!-- {: .-snippet} -->
@@ -52,7 +52,7 @@ DATABASE_URL=postgres://localhost:5432/dev \
 ```
 <!-- {: data-highlight="--prefer-local-env"} -->
 
-**Prefers your shell values.** With `--prefer-local-env`, a variable already set in your shell replaces the secret of the same name — handy for pointing a dev server at a local database. See [secrets-manager run](https://infisical.com/docs/cli/reference#secrets-manager-run--flag-prefer-local-env).
+**Prefers your shell values.** `--prefer-local-env` keeps a set shell variable over the same-name secret, handy for a local database. See [secrets-manager run](https://infisical.com/docs/cli/reference#secrets-manager-run--flag-prefer-local-env).
 
 ### Restart when secrets change
 <!-- {: .-snippet} -->

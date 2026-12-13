@@ -32,7 +32,7 @@ export INFISICAL_TOKEN=$(infisical login \
 ```
 <!-- {: data-highlight="--method=universal-auth"} -->
 
-**Prints only the token.** `--plain --silent` strips all CLI notices, so the short-lived access token lands in `INFISICAL_TOKEN` for later commands. On EU/self-hosted, set `INFISICAL_DOMAIN` first — see the last card. See [Universal Auth](https://infisical.com/docs/documentation/platform/identities/universal-auth).
+**Prints only the token.** `--plain --silent` strips notices, landing the short-lived token in `INFISICAL_TOKEN`. EU/self-hosted? Set `INFISICAL_DOMAIN` first (last card). See [Universal Auth](https://infisical.com/docs/documentation/platform/identities/universal-auth).
 
 ### Fetch secrets with the token
 <!-- {: .-snippet} -->
@@ -54,4 +54,4 @@ export INFISICAL_DOMAIN=https://eu.infisical.com
 ```
 <!-- {: data-highlight="INFISICAL_DOMAIN"} -->
 
-**Points at your instance.** A machine-identity login saves no instance, so EU Cloud and self-hosted deployments need `INFISICAL_DOMAIN` (or `--domain`) set on every machine. See [Set the Infisical instance](https://infisical.com/docs/cli/project-config#set-the-infisical-instance).
+**Points at your instance.** Machine-identity logins save none, so EU/self-hosted needs `INFISICAL_DOMAIN` (or `--domain`) everywhere. See [Set the Infisical instance](https://infisical.com/docs/cli/project-config#set-the-infisical-instance).

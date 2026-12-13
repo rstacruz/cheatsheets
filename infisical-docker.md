@@ -31,7 +31,7 @@ CMD ["infisical", "sm", "run", \
 ```
 <!-- {: data-highlight='"infisical", "sm", "run"'} -->
 
-**Fetches at container start.** Install the CLI in the image and wrap the start command (`sm` is the `secrets-manager` alias); the app reads ordinary environment variables. See [Docker](https://infisical.com/docs/integrations/platforms/docker).
+**Fetches at container start.** Install the CLI in the image and wrap the start command (`sm` = `secrets-manager`); the app reads ordinary env vars. See [Docker](https://infisical.com/docs/integrations/platforms/docker).
 
 ### Run the container
 <!-- {: .-snippet} -->
@@ -53,7 +53,7 @@ docker run --rm --env INFISICAL_TOKEN \
 ```
 <!-- {: data-highlight="--env INFISICAL_TOKEN"} -->
 
-**Passes the token at runtime.** Store the client ID and secret in your deploy platform's secret store and log in right before `docker run`; the image never holds them. See [Docker](https://infisical.com/docs/integrations/platforms/docker).
+**Passes token at runtime.** Keep client ID/secret in your deploy platform's secret store; log in right before `docker run`, never bake them into the image. See [Docker](https://infisical.com/docs/integrations/platforms/docker).
 
 ### Export from the host instead
 <!-- {: .-snippet} -->
@@ -67,4 +67,4 @@ docker run --rm \
 ```
 <!-- {: data-highlight="--env-file"} -->
 
-**Exports without rebuilding.** For an existing image, stream dotenv from the host CLI via process substitution (bash or zsh) — but `--env-file` cannot carry multiline values. See [Docker](https://infisical.com/docs/integrations/platforms/docker).
+**Exports without rebuilding.** For an existing image, stream dotenv from the host via process substitution (bash/zsh); `--env-file` can't carry multiline values. See [Docker](https://infisical.com/docs/integrations/platforms/docker).

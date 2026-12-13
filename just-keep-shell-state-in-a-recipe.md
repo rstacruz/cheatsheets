@@ -1,6 +1,6 @@
 ---
 title: How to keep shell state across lines in a just recipe
-link_title: Keep shell state in a recipe
+link_title: Shell state across recipe lines
 subtitle: Shell state
 description: 'Start a recipe with `#!/usr/bin/env bash` so all its lines run in one shell and `cd` and variables persist.'
 logo: { src: /assets/logos/just.svg, mono: true }

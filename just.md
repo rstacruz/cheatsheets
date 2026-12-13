@@ -77,17 +77,18 @@ See: [Quick start](https://just.systems/man/en/quick-start.html)
 <!-- {: .-prime} -->
 
 ```just
+[default]
 default:
     @just --list
 ```
-<!-- {: data-highlight="default:"} -->
+<!-- {: data-highlight="[default]"} -->
 
 ```bash
 # no arguments
 just
 ```
 
-Bare `just` runs the first recipe, or `default` when one is named.
+Bare `just` runs the `[default]` recipe, or the first recipe when none is marked.
 
 See: [The default recipe](https://just.systems/man/en/the-default-recipe.html)
 
@@ -226,7 +227,7 @@ target := root / "dist"
 ```
 <!-- {: data-highlight="uppercase(; justfile_directory("} -->
 
-`just --evaluate` prints every variable with its value, one per line.
+Functions return values like any expression; `/` joins paths, so `root / "dist"` needs no slash handling.
 
 See: [Expressions](https://just.systems/man/en/expressions.html)
 
@@ -328,14 +329,14 @@ See: [Recipe parameters](https://just.systems/man/en/recipe-parameters.html)
 greet $name="world" verbose="":
     @echo "hi {{ name }} {{ verbose }}"
 ```
-<!-- {: data-highlight='long="verbose"'} -->
+<!-- {: data-highlight="[arg("} -->
 
 ```bash
 # spelled as flags
 just greet --name Bob --verbose
 ```
 
-`$name` marks a flag parameter; `[arg(...)]` gives it `--name` and `-n` spellings.
+`$name` marks a flag parameter; `[arg(...)]` gives it `--name`/`-n` spellings, and `value` makes `--verbose` a flag.
 
 See: [Attributes](https://just.systems/man/en/attributes.html)
 
@@ -346,7 +347,7 @@ See: [Attributes](https://just.systems/man/en/attributes.html)
 ```just
 x := if "hello" =~ 'hel+o' { "match" } else { "mismatch" }
 ```
-<!-- {: data-highlight="=~"} -->
+<!-- {: data-highlight="if"} -->
 
 ```just
 # chain more conditions
@@ -489,13 +490,13 @@ See: [Attributes](https://just.systems/man/en/attributes.html)
 | `--fmt` | Format the justfile in place |
 | `--init` | Create a starter justfile |
 | --- | --- |
-| `-e, --edit` | Edit the justfile in `$EDITOR` |
+| `-e, --edit` | Edit the justfile in `$VISUAL` or `$EDITOR` |
 | `-f, --justfile FILE` | Use FILE instead of `justfile` |
 | `-d, --working-directory DIR` | Run from DIR |
 | `-n, --dry-run` | Print commands without running |
 | `--set NAME VALUE` | Override a variable |
 | `-c, --command CMD` | Run an arbitrary command |
-| `-q, --quiet` | Suppress echoed commands |
+| `-q, --quiet` | Suppress all output |
 
 <!-- {: .-headers} -->
 

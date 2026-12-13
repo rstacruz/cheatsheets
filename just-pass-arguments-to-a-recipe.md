@@ -1,6 +1,6 @@
 ---
 title: How to pass arguments to a just recipe
-link_title: Pass arguments to a just recipe
+link_title: Pass just recipe arguments
 subtitle: Recipe arguments
 description: 'Pass arguments after the recipe name: `just build release` fills `target`; defaults and `*args` make values optional.'
 logo: { src: /assets/logos/just.svg, mono: true }

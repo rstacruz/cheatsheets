@@ -53,6 +53,9 @@ build target:
 ```just
 test: build
     @echo testing
+
+build target="debug":
+    @echo "building {{ target }}"
 ```
 
 ```bash

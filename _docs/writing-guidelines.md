@@ -262,7 +262,7 @@ d.format('YYYY-MM-DD')
 
 ### Illustrations
 
-Put a `.-figure` image directly under the H3, before the first example, so it opens the card. Keep `alt` descriptive and use `title` only for a caption; see [Figures](markdown-dialect.md#figures).
+Put a `.-figure` image directly under the H3, before the first example, so it opens the card. Keep `alt` descriptive and use `title` only for a caption; see [Figures](markdown-dialect.md#figures). When a card's task happens inside a web UI (a page, form, or dialog), check for a figure opportunity first: a cropped screenshot or a facsimile modeled on one beats prose steps describing where to click; see [UI screenshots and facsimiles](figures.md#ui-screenshots-and-facsimiles).
 
 ## Quick starts
 

@@ -301,7 +301,7 @@ See [`archiving.md`](archiving.md) for when a sheet is worth archiving.
 
 ## Syntax highlighting
 
-Ensure syntax highlighting languages are part of [PrismJS's supported languages](https://github.com/PrismJS/prism/tree/v1.29.0/components).
+Use a [bundled Shiki language](https://shiki.style/languages) for fence tags; a tag with no Shiki grammar (`textile`, `gitignore`, `nohighlight`, …) renders plain via the `text` fallback.
 
 ## Rules
 

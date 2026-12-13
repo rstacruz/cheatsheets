@@ -8,7 +8,7 @@ parent: /lean
 category: Others
 logo: { set: icon-park-outline, name: check-one }
 created_at: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-13
 last_verified_with: "Lean 4.35.0."
 links:
   - title: Propositions and Proofs
@@ -23,7 +23,7 @@ links:
 ### Close with rfl
 <!-- {: .-snippet} -->
 
-```text
+```lean
 theorem one_eq_one : 1 = 1 := by
   rfl
 ```
@@ -34,7 +34,7 @@ theorem one_eq_one : 1 = 1 := by
 ### Let Lean decide
 <!-- {: .-snippet} -->
 
-```text
+```lean
 example : 1 = 1 := by
   decide
 ```
@@ -45,7 +45,7 @@ example : 1 = 1 := by
 ### Simplify the goal
 <!-- {: .-snippet} -->
 
-```text
+```lean
 example : 1 = 1 := by
   simp
 ```

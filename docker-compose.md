@@ -3,7 +3,6 @@ title: docker-compose
 subtitle: Multi-container app definition
 logo: { src: /assets/logos/docker.svg }
 category: Containers
-prism_languages: [yaml]
 weight: -1
 created_at: 2016-06-29
 updated: 2026-11-28

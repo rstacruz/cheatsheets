@@ -46,7 +46,7 @@ curl --proto '=https' --tlsv1.2 \
   -LsSf https://setup.atuin.sh | sh
 ```
 
-The script installs the binary and runs `atuin setup`, which adds the shell hook and offers sync. Restart your shell afterwards, or add the init line yourself when installing with a package manager.
+Restart your shell afterwards; if you installed with a package manager, add the init line yourself instead.
 
 See: [Installation](https://docs.atuin.sh/latest/guide/installation/)
 

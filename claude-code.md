@@ -363,7 +363,9 @@ CLAUDE.local.md       # personal notes, not committed
 | `dontAsk`           | Pre-approved tools only; rest denied    |
 | `bypassPermissions` | Everything                              |
 
-`auto` is the built-in starting mode in terminal and VS Code sessions on v2.1.283+; `-p` runs start in `default`. `Shift+Tab` cycles modes; a classifier can still block actions, and explicit ask rules still prompt. See: [Permission modes](https://code.claude.com/docs/en/permission-modes)
+`auto` starts terminal/VS Code sessions; `-p` starts in `default`. `Shift+Tab` cycles modes, but a classifier can still block, and ask rules still prompt.
+
+See: [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
 ## Common workflows
 

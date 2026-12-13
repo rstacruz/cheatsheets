@@ -938,7 +938,7 @@ a + b == e # => true
 ('16.1'.to_f  + "1.1".to_f).to_s #=> 17.200000000000003
 ```
 
-Experimental: the size is arbitrary and internally a fraction from Golang's `big.Rat` type. Decimal literal is TBD for now and you can get `Decimal` number via `to_d` method from `Integer`/`Float`/`String`.
+Experimental: arbitrary size, backed by Go's `big.Rat`. No decimal literal yet; use `to_d` on `Integer`, `Float`, or `String`.
 
 * **`Decimal.methods`**: the same as `Class.methods`
 * **`(1.1).to_d.methods`**: `!=`, `*`, `**`, `+`, `-`, `/`, `<`, `<=`, `<=>`, `==`, `>`, `>=`, `denominator`, `fraction`, `inverse`

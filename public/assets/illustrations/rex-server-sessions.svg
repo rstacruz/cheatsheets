@@ -1,0 +1,46 @@
+<svg class="rex-server-figure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .rex-server-figure .rex-box { fill: var(--card); stroke: var(--border); }
+    .rex-server-figure .rex-server-box { fill: var(--card); stroke: var(--primary); }
+    .rex-server-figure .rex-pill { fill: var(--card); stroke: var(--border); }
+    .rex-server-figure .rex-faded-box { fill: var(--card); stroke: var(--muted-foreground); stroke-dasharray: 5 4; }
+    .rex-server-figure .rex-dot { fill: var(--primary); }
+    .rex-server-figure .rex-ink { fill: var(--foreground); }
+    .rex-server-figure .rex-mute { fill: var(--muted-foreground); }
+    .rex-server-figure .rex-wire { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .rex-server-figure .rex-wire-faded { stroke: var(--muted-foreground); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    .rex-server-figure text { font-family: var(--font-body); font-size: 11px; }
+    .rex-server-figure .rex-small { font-size: 9.5px; }
+    .rex-server-figure .rex-mono { font-family: var(--font-mono); font-size: 11px; }
+  </style>
+
+  <!-- Clients attached to the server, on the pill's centreline -->
+  <rect class="rex-box" x="8" y="41" width="84" height="38" rx="6" stroke-width="1.2" />
+  <text class="rex-ink" x="50" y="65" text-anchor="middle">Mac</text>
+
+  <rect class="rex-box" x="328" y="41" width="84" height="38" rx="6" stroke-width="1.2" />
+  <text class="rex-ink" x="370" y="65" text-anchor="middle">iPhone</text>
+
+  <!-- The server box, holding the session -->
+  <rect class="rex-server-box" x="162" y="24" width="96" height="104" rx="8" stroke-width="1.5" />
+  <text class="rex-ink" x="210" y="42" text-anchor="middle" font-weight="600" font-size="12">Rex server</text>
+  <rect class="rex-pill" x="176" y="48" width="68" height="24" rx="12" stroke-width="1.2" />
+  <circle class="rex-dot" cx="189" cy="60" r="3.5" />
+  <text class="rex-ink rex-mono" x="198" y="64">work</text>
+  <rect class="rex-pill" x="176" y="76" width="68" height="24" rx="12" stroke-width="1.2" />
+  <text class="rex-mute rex-mono" x="186" y="92">build</text>
+
+  <!-- A client that has gone away; the session above stays put -->
+  <path class="rex-wire-faded" d="M210 128v16" opacity="0.65" />
+  <text class="rex-mute rex-small" x="219" y="140">disconnected</text>
+  <g opacity="0.55">
+    <rect class="rex-faded-box" x="162" y="144" width="96" height="38" rx="6" stroke-width="1.2" />
+    <text class="rex-mute" x="210" y="168" text-anchor="middle">closed laptop</text>
+  </g>
+
+  <!-- Solid connectors to the clients that are attached -->
+  <path class="rex-wire" d="M92 60h70" />
+  <text class="rex-mute rex-small" x="127" y="52" text-anchor="middle">attached</text>
+  <path class="rex-wire" d="M258 60h70" />
+  <text class="rex-mute rex-small" x="293" y="52" text-anchor="middle">attached</text>
+</svg>

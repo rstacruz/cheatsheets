@@ -3,7 +3,7 @@ title: How to send text to a Rex block
 link_title: Send text to a Rex block
 subtitle: Type into another block
 description: 'Use `rex send --submit -b agent "fix it"` to type into a Rex block and press Enter in one step, or `rex send-key` for keys.'
-logo: { set: icon-park-outline, name: layout-one }
+logo: { src: /assets/logos/rex.png }
 category: Terminal
 layout: snippet
 parent: /rex

@@ -3,7 +3,7 @@ title: How to run a Lua script with rex do
 link_title: Run Lua with rex do
 subtitle: Drive Rex from Lua
 description: 'Run `rex do ./layout.lua branch=main` to execute a Lua script against Rex, passing `branch=main` as `rex.args.branch`.'
-logo: { set: icon-park-outline, name: layout-one }
+logo: { src: /assets/logos/rex.png }
 category: Terminal
 layout: snippet
 parent: /rex

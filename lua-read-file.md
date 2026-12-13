@@ -37,7 +37,7 @@ line one
 line two
 ```
 
-**`io.lines` yields each line.** The loop ends at EOF with no manual close; shown for a `notes.txt` holding two lines. See [Input and output](https://www.lua.org/manual/5.4/manual.html#6.8).
+**`io.lines` yields each line.** The loop ends at EOF with no manual close. See [Input and output](https://www.lua.org/manual/5.4/manual.html#6.8).
 
 ### Read a whole file into a string
 <!-- {: .-snippet} -->

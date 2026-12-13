@@ -1,6 +1,6 @@
 ---
 title: How to sort a table in Lua
-link_title: Sort a table in Lua
+link_title: Sort a table
 subtitle: Sort tables in place
 category: Others
 layout: snippet

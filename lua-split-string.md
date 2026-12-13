@@ -5,7 +5,7 @@ subtitle: Split strings with gmatch patterns
 category: Others
 layout: snippet
 parent: /lua
-description: 'Split a string in Lua by looping over s:gmatch("[^,]+") and collecting each match into a table, one field per turn.'
+description: 'Split a string in Lua by looping over s:gmatch("[^,]+") and collecting each match into a table.'
 last_verified_with: "Lua 5.4.9, Lua 5.5.1."
 created_at: 2026-12-13
 updated: 2026-12-13
@@ -20,7 +20,7 @@ links:
 ## Split a string
 <!-- {: .-snippets} -->
 
-### Split on a delimiter
+### Split on commas, skip empties
 <!-- {: .-snippet} -->
 
 ```lua

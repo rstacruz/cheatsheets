@@ -27,15 +27,15 @@ links:
 print(string.format("%s is %d", "Ada", 36))
 -- Ada is 36
 
-print(string.format("%05d", 42))
--- 00042
-
 print(string.format("%.2f", 3.14159))
 -- 3.14
+
+print(string.format("%e", 12345))
+-- 1.234500e+04
 ```
 <!-- {: data-highlight="string.format"} -->
 
-**Placeholders fill in values.** `%s` takes text, `%d` an integer, and `%.2f` rounds to two decimals; `05` pads `42` to five digits with zeros. See [String manipulation](https://www.lua.org/manual/5.4/manual.html#6.4).
+**Placeholders fill in values.** `%s` takes text, `%d` an integer, `%f` a float with precision after the dot, and `%e` scientific notation. See [String manipulation](https://www.lua.org/manual/5.4/manual.html#6.4).
 
 ### Format hex and quoted text
 <!-- {: .-snippet} -->

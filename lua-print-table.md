@@ -1,7 +1,7 @@
 ---
 title: How to print a table in Lua
 link_title: Print a table
-subtitle: Print tables with two loops
+subtitle: Print any table three ways
 category: Others
 layout: snippet
 parent: /lua
@@ -20,7 +20,7 @@ links:
 ## Print a table
 <!-- {: .-snippets} -->
 
-### Print an array table
+### Print a table in order
 <!-- {: .-snippet} -->
 
 ```lua

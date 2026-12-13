@@ -9,7 +9,7 @@ updated: 2026-12-13
 last_verified_at: 2026-12-13
 tier: t4
 intro: |
-  [Lua](https://www.lua.org/) is a lightweight scripting language. This reference covers syntax, tables, functions, metatables, operators, and the standard library.
+  [Lua](https://www.lua.org/) is a lightweight scripting language. This reference covers tables, syntax, operators, errors, metatables, and the standard library.
 links:
   - title: Lua 5.4 reference manual
     url: https://www.lua.org/manual/5.4/manual.html
@@ -44,6 +44,65 @@ lua                    # REPL alone; Ctrl-D exits
 Install from [lua.org/download](https://www.lua.org/download.html) or your package manager.
 
 See: [Getting started](https://www.lua.org/start.html)
+
+## Tables
+<!-- {: .-three-column} -->
+
+### Create and index tables
+
+```lua
+local t = {}
+t.name = "Ada"          -- string key
+t["age"] = 36           -- same as t.age
+t.missing               -- nil (no error)
+
+-- array part, 1-based
+local list = { "a", "b", "c" }
+list[2]  -- "b"
+#list  -- 3
+list[#list + 1] = "d"   -- append
+```
+<!-- {: data-highlight="list[2]; #list"} -->
+
+`#` is only reliable on hole-free arrays; a `nil` in the middle makes the border unspecified.
+
+See: [Table constructors](https://www.lua.org/manual/5.4/manual.html#3.4.9)
+
+### Iterate tables
+
+```lua
+local t = { "a", "b", c = 3 }
+
+for i, v in ipairs(t) do  -- in order
+  print(i, v)  -- 1 a, then 2 b
+end
+
+for k, v in pairs(t) do    -- all keys
+  print(k, v)
+end
+```
+<!-- {: data-highlight="ipairs; pairs"} -->
+
+`ipairs` stops at the first `nil`, so it only suits hole-free arrays. `pairs` order is unspecified; collect keys, sort them with `table.sort`, then iterate the sorted keys for stable output.
+
+See: [Print a table](/lua-print-table), [For statement](https://www.lua.org/manual/5.4/manual.html#3.3.5)
+
+### Table utilities
+
+```lua
+local list = { "a", "b", "c", "d" }
+
+table.insert(list, "e")     -- append
+table.insert(list, 2, "x")  -- at index 2
+table.remove(list, 2)  -- returns it
+table.concat(list, ", ") -- a, b, c, d, e
+table.sort(list)  -- ascending
+```
+<!-- {: data-highlight="table.insert; table.remove; table.concat; table.sort"} -->
+
+`sort` mutates in place and returns nothing; pass a comparator for descending or by-field order.
+
+See: [Sort a table](/lua-sort-table), [Table manipulation](https://www.lua.org/manual/5.4/manual.html#6.6)
 
 ## Syntax basics
 
@@ -119,6 +178,7 @@ else
   print("C")
 end
 
+local ok = true
 local label = ok and "yes" or "no"  -- and/or idiom, no ternary
 ```
 <!-- {: data-highlight="if; elseif"} -->
@@ -134,6 +194,7 @@ for i = 10, 1, -2 do print(i) end   -- 10, 8, 6, 4, 2
 
 local t = { "a", "b" }
 for k, v in pairs(t) do  -- generic for, order unspecified
+  print(k, v)
 end
 
 local n = 3
@@ -147,6 +208,7 @@ until n >= 10
 
 for i = 1, 10 do
   if i == 3 then break end  -- exits the loop
+  print(i)                  -- 1, 2
 end
 ```
 <!-- {: data-highlight="for; while; repeat; break"} -->
@@ -172,6 +234,8 @@ local function greet(name, ...)
   local extras = { ... }
   return "Hello " .. name, #extras
 end
+
+print(greet("Ada", 1, 2))
 ```
 <!-- {: data-highlight="local function add"} -->
 
@@ -197,65 +261,6 @@ print(counter.n)       -- 5
 The colon passes the table itself as the hidden first argument, `self`.
 
 See: [Function calls](https://www.lua.org/manual/5.4/manual.html#3.4.10)
-
-## Tables
-<!-- {: .-three-column} -->
-
-### Create and index tables
-
-```lua
-local t = {}
-t.name = "Ada"          -- string key
-t["age"] = 36           -- same as t.age
-t.missing               -- nil (no error)
-
--- array part, 1-based
-local list = { "a", "b", "c" }
-list[2]  -- "b"
-#list  -- 3
-list[#list + 1] = "d"   -- append
-```
-<!-- {: data-highlight="list[2]; #list"} -->
-
-`#` is only reliable on hole-free arrays; a `nil` in the middle makes the border unspecified.
-
-See: [Table constructors](https://www.lua.org/manual/5.4/manual.html#3.4.9)
-
-### Iterate tables
-
-```lua
-local t = { "a", "b", c = 3 }
-
-for i, v in ipairs(t) do  -- in order
-  print(i, v)  -- 1 a, then 2 b
-end
-
-for k, v in pairs(t) do    -- all keys
-  print(k, v)
-end
-```
-<!-- {: data-highlight="ipairs; pairs"} -->
-
-`ipairs` stops at the first `nil`, so it only suits hole-free arrays. `pairs` order is unspecified; collect keys, sort them with `table.sort`, then iterate the sorted keys for stable output.
-
-See: [For statement](https://www.lua.org/manual/5.4/manual.html#3.3.5)
-
-### Table utilities
-
-```lua
-local list = { "a", "b", "c", "d" }
-
-table.insert(list, "e")     -- append
-table.insert(list, 2, "x")  -- at index 2
-table.remove(list, 2)  -- returns it
-table.concat(list, ", ") -- a, b, c, d, e
-table.sort(list)  -- ascending
-```
-<!-- {: data-highlight="table.insert; table.remove; table.concat; table.sort"} -->
-
-`sort` mutates in place and returns nothing; pass a comparator for descending or by-field order.
-
-See: [Sort a table](/lua-sort-table), [Table manipulation](https://www.lua.org/manual/5.4/manual.html#6.6)
 
 ## Operators
 
@@ -283,7 +288,7 @@ See: [Sort a table](/lua-sort-table), [Table manipulation](https://www.lua.org/m
 | `>=` | Greater or equal (swapped) | `__le` |
 <!-- {: .-headers} -->
 
-`>` and `>=` swap operands and reuse `__lt`/`__le`; there are no `__gt`/`__ge`. Bitwise `&`, `|`, `~`, `>>`, `<<` take integer operands (Lua 5.3+).
+`>` and `>=` swap operands, reusing `__lt`/`__le` (no `__gt`/`__ge`). A metamethod is the metatable field Lua calls for an operator. Bitwise `&`, `|`, `~`, `>>`, `<<` need integers (5.3+).
 
 See: [Relational operators](https://www.lua.org/manual/5.4/manual.html#3.4.4)
 
@@ -297,7 +302,7 @@ local x = x or "default"  -- default when nil/false
 ```
 <!-- {: data-highlight="and; or"} -->
 
-`and`/`or` return an operand, not a boolean; `not` always returns a boolean.
+`and`/`or` return an operand, so `x or default` picks a fallback; `not` always returns a boolean.
 
 See: [Logical operators](https://www.lua.org/manual/5.4/manual.html#3.4.5)
 
@@ -377,7 +382,7 @@ print(acct:withdraw(200))   -- 8800
 
 `__index = Account` makes lookups that miss on the instance fall through to the class table; instance fields shadow it.
 
-See: [Make a class in Lua](/lua-class-metatable), [Metatables and metamethods](https://www.lua.org/manual/5.4/manual.html#2.4)
+See: [Make a class](/lua-class-metatable), [Metatables and metamethods](https://www.lua.org/manual/5.4/manual.html#2.4)
 
 ## Standard library
 
@@ -416,7 +421,7 @@ See: [Basic functions](https://www.lua.org/manual/5.4/manual.html#6.1)
 
 Method calls dispatch through the string metatable, so `("x"):upper()` is `string.upper("x")`. Patterns use `%` classes, not regex.
 
-See: [Split a string](/lua-split-string), [String manipulation](https://www.lua.org/manual/5.4/manual.html#6.4)
+See: [Format a string](/lua-string-format), [Split a string](/lua-split-string), [String manipulation](https://www.lua.org/manual/5.4/manual.html#6.4)
 
 ### Math library
 
@@ -450,18 +455,18 @@ end
 
 Modes are `"r"`, `"w"`, `"a"`, each optionally `+` for update and `b` for binary. `read("a")` reads the whole file; `read("l")` reads a line.
 
-See: [Read a file in Lua](/lua-read-file), [Input and output](https://www.lua.org/manual/5.4/manual.html#6.8)
+See: [Read a file](/lua-read-file), [Input and output](https://www.lua.org/manual/5.4/manual.html#6.8)
 
 ## Versions and dialects
 
-### Which Lua am I running?
+### Check your Lua version
 
 ```lua
 print(_VERSION)   -- "Lua 5.4"; LuaJIT prints "Lua 5.1"
 ```
 <!-- {: data-highlight="_VERSION"} -->
 
-LuaJIT implements 5.1 plus extensions (`ffi`, `jit` global); Redis and many game engines embed 5.1-flavored Lua. Detect LuaJIT with `jit ~= nil`.
+LuaJIT implements 5.1 plus extensions (`ffi`, and a `jit` global). Detect it with `jit ~= nil`.
 
 See: [LuaJIT](https://luajit.org/)
 
@@ -469,9 +474,9 @@ See: [LuaJIT](https://luajit.org/)
 
 | Removed | Replacement |
 | --- | --- |
-| `setfenv` / `getfenv` | `_ENV` upvalues |
-| `loadstring` | `load` |
-| `table.foreach` | `pairs` / `ipairs` loop |
+| `setfenv` / `getfenv` | Use _ENV upvalues |
+| `loadstring` | Use load |
+| `table.foreach` | Use a pairs/ipairs loop |
 | `table.getn` / `table.setn` | Use #t |
 | `string.gfind` | Use string.gmatch |
 | global `unpack` | Use table.unpack |

@@ -1,6 +1,6 @@
 ---
 title: How to start a Droidspaces container from a rootfs
-link_title: Start a container from a rootfs
+link_title: Start from a rootfs
 subtitle: First start saves its flags
 logo: { set: icon-park-outline, name: android }
 category: Containers
@@ -48,5 +48,6 @@ sudo droidspaces --name=web \
 ```bash
 sudo droidspaces --name=web start
 ```
+<!-- {: data-highlight="--name=web start"} -->
 
 **Reuses the saved config.** The first `start` wrote every flag to `container.config`, so `--rootfs` is never repeated. See [the config file](https://www.droidspaces.org/docs/linux-cli.html).

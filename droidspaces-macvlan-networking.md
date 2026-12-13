@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: android }
 category: Containers
 layout: snippet
 parent: /droidspaces
-description: "Use `--net=macvlan --macvlan-parent=eth0` to give a container its own LAN address on the host network."
+description: "Run `sudo droidspaces --name=ubuntu --net=macvlan --macvlan-parent=eth0 start` to give a container its own LAN address."
 last_verified_with: "Droidspaces 7.4.0."
 created_at: 2026-12-14
 updated: 2026-12-14

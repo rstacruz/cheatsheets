@@ -41,6 +41,7 @@ links:
 ---
 
 ## Getting started
+<!-- {: .-three-column} -->
 
 ### Install
 
@@ -85,6 +86,7 @@ sudo droidspaces --name=web \
 ```bash
 sudo droidspaces --name=web start
 ```
+<!-- {: data-highlight="--name=web start"} -->
 
 The first `start` saves its flags, so later starts need only `--name=web`. Add `--foreground` to watch the boot.
 
@@ -102,6 +104,7 @@ sudo droidspaces --name=web enter
 # login shell as alice
 sudo droidspaces --name=web enter alice
 ```
+<!-- {: data-highlight="enter alice"} -->
 
 Uses the container's `su -l USER`; `--name` is optional when exactly one container runs.
 
@@ -117,8 +120,10 @@ sudo droidspaces --name=web run uptime
 
 ```bash
 # pipe a script in
-sudo droidspaces --name=web --stdin run sh -s < setup.sh
+sudo droidspaces --name=web \
+  --stdin run sh -s < setup.sh
 ```
+<!-- {: data-highlight="--stdin run"} -->
 
 Everything after `run` belongs to the command; quote a pipe to run it through `/bin/sh -c`.
 
@@ -151,17 +156,12 @@ sudo droidspaces show
 <!-- {: data-highlight="show"} -->
 
 ```bash
-# JSON: OS, addresses, uptime, CPU and RAM
+# JSON form
 sudo droidspaces --json show
 ```
+<!-- {: data-highlight="--json"} -->
 
-#### Output
-
-```text
-{"total":3,"ram_total_kb":16047624,"running":[]}
-```
-
-`total` counts installed containers. `--json` adds each running container's OS, addresses, uptime, CPU and RAM.
+`--json` adds each running container's OS, addresses, uptime, CPU and RAM.
 
 See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 
@@ -292,7 +292,7 @@ sudo droidspaces --name=web \
   --memory=1G --cpus=2 \
   --cpuset-cpus=0-3 --pids-limit=512 start
 ```
-<!-- {: data-highlight="--memory=1G; --cpus=2; --pids-limit=512"} -->
+<!-- {: data-highlight="--memory=1G; --cpus=2; --cpuset-cpus=0-3; --pids-limit=512"} -->
 
 `--memory` takes `K`/`M`/`G`/`T` (minimum `4M`); `--allow-swap` permits swap against the limit.
 
@@ -413,8 +413,9 @@ See: [Android installation](https://www.droidspaces.org/docs/installation-androi
 
 ### Install a container in the app
 
-- **Repository** — pick a distribution for your architecture, tap **Download**, then **Install**
-- **Install from file** — a `.tar.xz` or `.tar.gz` rootfs already on the phone
+- **Repository** pick a distribution for your architecture, tap **Download**, then **Install**
+- **Install from file** a `.tar.xz` or `.tar.gz` rootfs already on the phone
+<!-- {: .-term-tiles} -->
 
 The wizard defaults to NAT and a sparse ext4 image; every setting stays editable from the container menu.
 

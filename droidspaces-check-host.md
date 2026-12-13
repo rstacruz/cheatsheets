@@ -40,11 +40,11 @@ sudo droidspaces --json check
 
 **Scripts the probes.** One `0` or `1` per probe, plus `requirements_met` — `1` only when every required probe passed. See [JSON output](https://www.droidspaces.org/docs/linux-cli.html).
 
-### Run it as root
+### Without root it understates
 <!-- {: .-snippet} -->
 
 ```bash
-sudo droidspaces check
+droidspaces check
 ```
 
-**Needs root for truth.** Without it, `root` and several namespace probes report missing, so a plain run understates the host. See [Linux installation](https://www.droidspaces.org/docs/installation-linux.html).
+**Needs root for truth.** Without `sudo`, `root` and several namespace probes report missing, so a plain run understates the host. See [Linux installation](https://www.droidspaces.org/docs/installation-linux.html).

@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: android }
 category: Containers
 layout: snippet
 parent: /droidspaces
-description: "Forward with `--port=8080:80` in NAT mode; the host port reaches container port 80 over TCP by default."
+description: "Run `sudo droidspaces --name=web --port=8080:80 start` to publish container port 80 on host port 8080 over TCP."
 last_verified_with: "Droidspaces 7.4.0."
 created_at: 2026-12-14
 updated: 2026-12-14
@@ -40,7 +40,7 @@ sudo droidspaces --name=web \
   --port=5353:53/udp \
   --port=8000-8010:8000-8010 start
 ```
-<!-- {: data-highlight="--port=5353:53/udp"} -->
+<!-- {: data-highlight="--port=5353:53/udp; --port=8000-8010:8000-8010"} -->
 
 **Repeats per port.** Append `/tcp`, `/udp`, `/tcp6` or `/udp6`, and write ranges as `a-b:a-b`; repeat or comma-separate `--port`. See [flags](https://www.droidspaces.org/docs/linux-cli.html).
 

@@ -401,7 +401,7 @@ Do not add an `### Updates` or `### Upgrading` card for generic install or updat
 
 🤖 Check: `cards/short-trailing-prose`.
 
-Prose after the last block stays under 40 words; a single sentence usually suffices.
+Prose after the last block stays within 27 words; a single sentence usually suffices. If a card needs more explanation than fits, split the H3 into two cards instead of stretching the prose.
 
 ````markdown
 ### Errors

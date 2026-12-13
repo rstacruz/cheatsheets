@@ -75,7 +75,7 @@ lbctl plugin install github \
 ```
 <!-- {: data-highlight="lbctl plugin install"} -->
 
-**Installs a GitHub release.** The file names `owner`, `repo`, `release_tag`, and an `asset_url` (or release/asset IDs); the CLI submits the same request as the WebUI. See [LangBot CLI](https://github.com/langbot-app/langbot-cli#plugin-and-skill).
+**Installs a GitHub release.** The file gives `owner`/`repo`/`release_tag`/`asset_url`; CLI mirrors the WebUI request. See [LangBot CLI](https://github.com/langbot-app/langbot-cli#plugin-and-skill).
 
 ### Enable on the bot
 <!-- {: .-snippet} -->
@@ -97,4 +97,4 @@ lbctl plugin upgrade <author> <name> --wait
 ```
 <!-- {: data-highlight="lbctl plugin config; lbctl plugin upgrade"} -->
 
-**Tunes a plugin after install.** Read its config with `lbctl plugin config get`, fill the config page prompts, then update — only marketplace installs offer in-place updates. See [Plugins](https://langbot.app/docs/en/plugin/plugin-intro#plugin-management).
+**Tunes a plugin after install.** Check config via `lbctl plugin config get`, fill its page, then update (marketplace only). See [Plugins](https://langbot.app/docs/en/plugin/plugin-intro#plugin-management).

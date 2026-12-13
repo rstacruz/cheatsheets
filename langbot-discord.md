@@ -71,7 +71,7 @@ Route: message.received → Chat with a model
 ```
 <!-- {: data-highlight="Client ID"} -->
 
-**Binds a Chat route.** Enter the Application ID as Client ID, not a server or channel ID, then enable the bot and save. See [Discord setup](https://langbot.app/docs/en/usage/platforms/discord#connect-langbot).
+**Binds a Chat route.** Enter the Application ID as Client ID, not a server or channel ID, enable the bot and save. See [Discord setup](https://langbot.app/docs/en/usage/platforms/discord#connect-langbot).
 
 ### Install it in a server
 <!-- {: .-snippet} -->
@@ -97,4 +97,4 @@ lbctl bot list
 ```
 <!-- {: data-highlight="Discord adapter"} -->
 
-**Confirms the gateway login.** Look for `Discord adapter running as ...`, then send a real message matching the trigger rules in a channel. See [Discord setup](https://langbot.app/docs/en/usage/platforms/discord#verify-delivery).
+**Confirms the gateway login.** Look for `Discord adapter running as ...`, then send a test message in-channel. See [Discord setup](https://langbot.app/docs/en/usage/platforms/discord#verify-delivery).

@@ -70,7 +70,7 @@ lbctl logs -f
 ```
 <!-- {: data-highlight="lbctl bot list"} -->
 
-**Verifies the bot is live.** Click **Start** in the bot's DM first; in groups, the bot must satisfy trigger rules such as a mention. See [Telegram setup](https://langbot.app/docs/en/usage/platforms/telegram#private-chats-and-groups).
+**Verifies the bot is live.** Click **Start** in the DM first; in groups it must be mentioned. See [Telegram setup](https://langbot.app/docs/en/usage/platforms/telegram#private-chats-and-groups).
 
 ### Fix group silence
 <!-- {: .-snippet} -->

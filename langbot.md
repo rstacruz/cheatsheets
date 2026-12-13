@@ -338,7 +338,7 @@ Intents: Server Members + Message Content
 ```
 <!-- {: data-highlight="Server Members; Message Content"} -->
 
-In the Developer Portal, enable both privileged intents, then install with View Channels, Send Messages, Embed Links, Attach Files, Read Message History, and Add Reactions.
+Enable both privileged intents, then install with View Channels, Send Messages, Embed Links, Attach Files, Read Message History, and Add Reactions.
 
 See: [Discord](https://langbot.app/docs/en/usage/platforms/discord), [Discord bot snippet](/langbot-discord)
 

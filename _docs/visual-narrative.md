@@ -185,7 +185,7 @@ The good sentence names the takeaway the figure just showed. The bad sentence re
 - [ ] The first card in each act is the common case.
 - [ ] Every term is defined before it is used.
 - [ ] Each figure carries an idea a table or paragraph could not.
-- [ ] Prose after the last block is under 40 words; most cards are under 30.
+- [ ] Prose after the last block is within 27 words.
 - [ ] The rendered page reads in source order; no card is stranded by column flow.
 - [ ] Every code block is copyable, complete, and verified.
 - [ ] Figures are legible at card width and in both themes.

@@ -56,7 +56,7 @@ curl -sI http://localhost:5300 | head -1
 ```
 <!-- {: data-highlight="localhost:5300"} -->
 
-**Opens the web dashboard.** Create the administrator account on first visit, then add a model and a bot before sending a test message. See [Docker deployment](https://langbot.app/docs/en/deploy/langbot/docker#4-open-the-dashboard).
+**Opens the dashboard.** Create the admin account, add a model and bot, send a test message. See [Docker deployment](https://langbot.app/docs/en/deploy/langbot/docker#4-open-the-dashboard).
 
 ### Update the images
 <!-- {: .-snippet} -->

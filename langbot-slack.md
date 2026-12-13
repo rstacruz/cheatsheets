@@ -58,7 +58,7 @@ Create and configure → Authorize in Slack → Allow
 ```
 <!-- {: data-highlight="Authorize in Slack"} -->
 
-**Creates the Slack app.** Configuration tokens only set up the app through the setup panel in the LangBot web UI; they are not runtime tokens. See [Slack setup](https://langbot.app/docs/en/usage/platforms/slack#2-get-app-configuration-tokens).
+**Creates the Slack app.** These tokens only run setup (via the LangBot web UI panel) — not runtime tokens. See [Slack setup](https://langbot.app/docs/en/usage/platforms/slack#2-get-app-configuration-tokens).
 
 ### Add the App-Level Token
 <!-- {: .-snippet} -->

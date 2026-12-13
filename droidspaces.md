@@ -58,14 +58,14 @@ sudo droidspaces check
 ```
 <!-- {: data-highlight="droidspaces check"} -->
 
-Every `[MUST HAVE]` probe must pass; an `[OPTIONAL]` miss only disables its feature (macvlan, bridges, resource limits).
+Every `[MUST HAVE]` probe must pass; `[RECOMMENDED]` and `[OPTIONAL]` misses only disable features. Run as root — without it, probes under-report.
 
 See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 
 ### Start a container
 <!-- {: .-prime} -->
 
-#### From a directory
+#### From a directory rootfs
 
 ```bash
 sudo droidspaces --name=web \
@@ -81,7 +81,7 @@ sudo droidspaces --name=web \
 ```
 <!-- {: data-highlight="--rootfs-img=/srv/web.img"} -->
 
-#### Later starts
+#### Later starts need only the name
 
 ```bash
 sudo droidspaces --name=web start
@@ -119,13 +119,13 @@ sudo droidspaces --name=web run uptime
 <!-- {: data-highlight="run uptime"} -->
 
 ```bash
-# pipe a script in
+# feed a script on stdin
 sudo droidspaces --name=web \
   --stdin run sh -s < setup.sh
 ```
 <!-- {: data-highlight="--stdin run"} -->
 
-Everything after `run` belongs to the command; quote a pipe to run it through `/bin/sh -c`.
+Everything after `run` belongs to the command.
 
 See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 
@@ -217,7 +217,7 @@ sudo droidspaces --name=ubuntu \
 ```
 <!-- {: data-highlight="--net=macvlan"} -->
 
-The container gets its own LAN address. `--macvlan-mode` is `bridge` (default), `private`, `vepa` or `passthru`.
+Its own LAN address. `--macvlan-mode`: `bridge` (default) shares, `private` blocks siblings, `vepa` needs hairpin switching, `passthru` dedicates the NIC.
 
 See: [Container settings](https://www.droidspaces.org/docs/features.html)
 
@@ -253,35 +253,38 @@ net_mode=nat
 port_forwards=80:80/tcp,443:443/tcp
 bind_mounts=/srv/www:/var/www:ro
 memory_limit=1073741824
-cpu_quota=200000
-cpu_period=100000
 allow_sandboxing=1
 ```
 
 1. The file named by `--config`
 2. `container.config` beside the rootfs, when `--rootfs` is given
-3. `<workspace>/Containers/<name>/container.config`
+3. `<workspace>/Containers/<name>/container.config` — `/var/lib/Droidspaces` on Linux, `/data/local/Droidspaces` on Android
 
-Booleans are `0`/`1`. `start` saves to the file it used, and always to the workspace copy; a running container's boot copy is at `/run/droidspaces/container.config`.
+Booleans are `0`/`1`. `start` saves to the file it used, and always to the workspace copy.
 
 See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 
-### Bind mounts and env file
+### Bind mounts
 
 ```bash
-# share a host directory read-only
 sudo droidspaces --name=web --bind-mount=/srv/www:/var/www:ro \
   start
 ```
 <!-- {: data-highlight="--bind-mount=/srv/www:/var/www:ro"} -->
 
+`--bind` (`-B`) is repeatable or comma-separated; append `:ro` for read-only.
+
+See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
+
+### Env file
+
 ```bash
-# variables, re-read on every start
+# re-read on start, enter and run
 sudo droidspaces --name=web --env=/srv/web.env start
 ```
 <!-- {: data-highlight="--env=/srv/web.env"} -->
 
-`--bind` (`-B`) is repeatable or comma-separated. `--env` is re-read on each start, `enter` and `run`.
+`--env` takes a `KEY=value` file, re-read on each start, `enter` and `run`.
 
 See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 
@@ -294,11 +297,11 @@ sudo droidspaces --name=web \
 ```
 <!-- {: data-highlight="--memory=1G; --cpus=2; --cpuset-cpus=0-3; --pids-limit=512"} -->
 
-`--memory` takes `K`/`M`/`G`/`T` (minimum `4M`); `--allow-swap` permits swap against the limit.
+`--memory` takes `K`/`M`/`G`/`T` (minimum `4M`); `--cpuset-cpus` pins cores, `--pids-limit` caps processes.
 
 See: [Container settings](https://www.droidspaces.org/docs/features.html)
 
-### Security and boot flags
+### Privileges and runtime flags
 
 | Flag | Effect |
 | --- | --- |
@@ -306,9 +309,9 @@ See: [Container settings](https://www.droidspaces.org/docs/features.html)
 | `-P, --selinux-permissive` | Host SELinux permissive, restored on stop |
 | `--allow-sandboxing` | Allows (unprivileged) user namespaces |
 | `-V, --volatile` | Rootfs changes discarded on stop |
-| `--force-cgroupv1` | Legacy cgroup hierarchy |
-| `-H, --hw-access` | Host hardware devices |
-| `--gpu` | GPU mode |
+| `--force-cgroupv1` | cgroup v1 even where v2 exists |
+| `-H, --hw-access` | Real host `/dev` (GPU, USB, blocks) |
+| `--gpu` | Mirrors GPU nodes only; private `/dev` kept |
 
 `--privileged` also takes `nomask`, `nocaps`, `noseccomp` and `shared`, comma-separated.
 
@@ -346,12 +349,6 @@ Both need a running container; `--name` is optional when exactly one runs.
 See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 
 ### Read status as JSON
-
-```bash
-# every running container
-sudo droidspaces --json show
-```
-<!-- {: data-highlight="--json show"} -->
 
 ```bash
 # one container
@@ -402,12 +399,12 @@ See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 
 ### Install on Android
 
+GrapheneOS and SuSFS are unsupported, and most stock kernels lack namespaces — see [kernel configuration](https://www.droidspaces.org/docs/kernel-configuration.html).
+
 1. Root the phone (KernelSU recommended; Magisk and APatch work).
 2. Install the APK and allow root for Droidspaces.
 3. Tap **Get Started**, then **Check Root Access** — the app installs the backend.
 4. Reboot when asked; SELinux rules apply and the daemon starts.
-
-GrapheneOS and SuSFS are unsupported, and most stock kernels lack namespaces — see [kernel configuration](https://www.droidspaces.org/docs/kernel-configuration.html).
 
 See: [Android installation](https://www.droidspaces.org/docs/installation-android.html)
 
@@ -452,10 +449,11 @@ See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 | `pid` | PID of the container's init |
 | --- | --- |
 | `scan` | Re-registers containers with lost records |
-| `check` | Probes the kernel (no root needed) |
+| `check` | Probes the kernel; root for full results |
 | `daemon` | Starts the background daemon |
 | `mode` | Prints `daemon` or `direct` |
-| `help`, `version` | Flag summary; the version |
+| `help` | Flag summary on one screen |
+| `version` | Prints the version |
 <!-- {: .-headers} -->
 
 See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)

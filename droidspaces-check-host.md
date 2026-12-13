@@ -40,7 +40,7 @@ sudo droidspaces --json check
 
 **Scripts the probes.** One `0` or `1` per probe, plus `requirements_met` — `1` only when every required probe passed. See [JSON output](https://www.droidspaces.org/docs/linux-cli.html).
 
-### Without root it understates
+### Without sudo, probes under-report
 <!-- {: .-snippet} -->
 
 ```bash

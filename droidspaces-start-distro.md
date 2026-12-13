@@ -40,7 +40,7 @@ sudo droidspaces --name=web \
 ```
 <!-- {: data-highlight="--rootfs-img=/srv/web.img"} -->
 
-**Starts from an image.** One portable sparse file instead of a directory tree; `--foreground` watches the boot on the console. See [Command line reference](https://www.droidspaces.org/docs/linux-cli.html).
+**Starts from an image.** One portable sparse file instead of a directory tree. See [Command line reference](https://www.droidspaces.org/docs/linux-cli.html).
 
 ### Later starts need only the name
 <!-- {: .-snippet} -->
@@ -50,4 +50,4 @@ sudo droidspaces --name=web start
 ```
 <!-- {: data-highlight="--name=web start"} -->
 
-**Reuses the saved config.** The first `start` wrote every flag to `container.config`, so `--rootfs` is never repeated. See [the config file](https://www.droidspaces.org/docs/linux-cli.html).
+**Reuses the config.** The first `start` wrote every flag to `container.config`, so `--rootfs` is never repeated. Add `--foreground` to watch the boot. See [the config file](https://www.droidspaces.org/docs/linux-cli.html).

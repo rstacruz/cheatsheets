@@ -32,7 +32,7 @@ sudo droidspaces --json show
 {"total":3,"ram_total_kb":16047624,"running":[]}
 ```
 
-**Lists every container.** `total` counts installed ones; each `running` entry adds OS, hostname, addresses, uptime, CPU and RAM. See [JSON output](https://www.droidspaces.org/docs/linux-cli.html).
+**Lists every container.** `total` counts installed containers, running or not; `running` is empty above because none were up. See [JSON output](https://www.droidspaces.org/docs/linux-cli.html).
 
 ### Inspect one container
 <!-- {: .-snippet} -->

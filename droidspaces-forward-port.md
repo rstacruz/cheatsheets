@@ -42,7 +42,7 @@ sudo droidspaces --name=web \
 ```
 <!-- {: data-highlight="--port=5353:53/udp; --port=8000-8010:8000-8010"} -->
 
-**Repeats per port.** Append `/tcp`, `/udp`, `/tcp6` or `/udp6`, and write ranges as `a-b:a-b`; repeat or comma-separate `--port`. See [flags](https://www.droidspaces.org/docs/linux-cli.html).
+**Repeats per port.** Append `/tcp`, `/udp`, `/tcp6` or `/udp6`, and write ranges as `a-b:a-b` (TCP by default); repeat or comma-separate `--port`. See [flags](https://www.droidspaces.org/docs/linux-cli.html).
 
 ### Pin the NAT address
 <!-- {: .-snippet} -->

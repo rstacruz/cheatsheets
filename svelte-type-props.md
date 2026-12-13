@@ -56,7 +56,7 @@ links:
 ```
 <!-- {: data-highlight="size = 'sm'"} -->
 
-**Defaults go in destructuring.** Put them in destructuring pattern; a prop with a default is optional to callers, and `size` narrows to `'sm' | 'lg'`. See [`$props`](https://svelte.dev/docs/svelte/$props).
+**Defaults go in destructuring.** Put them in the destructuring pattern; a prop with a default is optional, and `size` narrows to `'sm' | 'lg'`. See [`$props`](https://svelte.dev/docs/svelte/$props).
 
 ### Type children
 <!-- {: .-snippet} -->

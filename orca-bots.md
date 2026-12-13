@@ -67,7 +67,7 @@ When CI fails on a pull request, say whether it is flaky or real.
 ```
 <!-- {: data-highlight="summarize acme/web changes"} -->
 
-The bot does one piece now and writes its purpose to `SOUL.md`; later chats start from the place. One giant first job is the common beginner mistake.
+The bot does one piece now and writes its purpose to `SOUL.md`; later chats start from the same place. One giant first job is the beginner mistake.
 
 See: [Give it a first job](https://orca.dev/docs/bots#give-it-a-first-job)
 

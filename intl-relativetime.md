@@ -147,7 +147,7 @@ rtf.format(-1, 'week')    // → 'last week'
 ```
 <!-- {: .-wrap data-highlight="'yesterday'; 'tomorrow'; 'today'; 'now'"} -->
 
-`'auto'` uses wording only where the locale has one for value and unit; `2` stays numeric. The default, `'always'`, prints `'1 day ago'` and `'in 0 days'`.
+`'auto'` uses a wording where the locale has one for that value and unit; `2` stays numeric. Default `'always'` prints `'1 day ago'` and `'in 0 days'`.
 
 See: [numeric option](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/RelativeTimeFormat/RelativeTimeFormat#numeric)
 

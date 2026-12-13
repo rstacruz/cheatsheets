@@ -317,7 +317,7 @@ See: [Hook locations](https://code.claude.com/docs/en/hooks#hook-locations)
 | `mcp__memory__.*` | Regex: server tools |
 <!-- {: .-headers} -->
 
-Regex is unanchored and applies when value contains characters outside letters, digits, `_`, `-`, spaces, `,`, `|`. `FileChanged` and `StopFailure` use letters, digits, `_`, and `|` only.
+Unanchored regex applies when the value contains characters outside letters, digits, `_`, `-`, spaces, `,`, `|`. `FileChanged` and `StopFailure` use letters, digits, `_`, and `|` only.
 
 See: [Matcher patterns](https://code.claude.com/docs/en/hooks#matcher-patterns)
 

@@ -484,7 +484,7 @@ range.splitBy({ days: 7 })
 ```
 <!-- {: data-highlight="splitBy({ days: 7 })"} -->
 
-`splitBy()` fills the range with evenly sized pieces. The slice can be shorter than the step, and `toISODate()` hides its time when it lands on the date.
+`splitBy()` fills the range with equal pieces. The final slice is shorter than the step, and `toISODate()` hides its time when it lands on the same date.
 
 See: [Split](https://moment.github.io/luxon/api-docs/index.html)
 

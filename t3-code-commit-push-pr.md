@@ -65,4 +65,4 @@ New comments and reviews
 Merge-queue drops
 ```
 
-**Wakes the agent on events.** Ask a thread to watch a PR or toggle it in **Linked items**; server polls every two minutes. See [Linked pull requests](https://t3.codes/docs/source-control#linked-pull-requests-and-watching).
+**Wakes the agent on events.** Ask a thread to watch the PR or toggle **Linked items**; the server polls every two minutes. See [Linked pull requests](https://t3.codes/docs/source-control#linked-pull-requests-and-watching).

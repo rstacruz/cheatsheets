@@ -424,7 +424,7 @@ import 'intl-pluralrules'
 ```
 <!-- {: data-highlight="Hermes"} -->
 
-Hermes ships without `Intl`, so i18next resolves only `_one` and `_other` keys and locales with more forms break. Import the polyfill once at the app entry point.
+Hermes has incomplete `Intl` support, so i18next resolves `_one` and `_other` keys and locales with more forms break. Import the polyfill once at the app entry point.
 
 See: [React Native and Expo](https://www.i18next.com/react/react-native)
 

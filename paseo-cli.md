@@ -60,7 +60,7 @@ paseo                         # starts daemon, then offers pairing
 ```
 <!-- {: data-highlight="npm install"} -->
 
-The desktop app bundles daemon; Paseo does not ship a coding agent, so install at least one provider CLI. Requires Node.js 22.16+ (CLI and daemon, since 0.19.0).
+The desktop app bundles a daemon; Paseo does not ship a coding agent, so install a provider CLI. Requires Node.js 22.16+ (CLI and daemon, since 0.19.0).
 
 See: [Server / CLI](https://paseo.sh/docs#server--cli)
 

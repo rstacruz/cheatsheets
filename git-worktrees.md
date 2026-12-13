@@ -265,7 +265,7 @@ git -C repo.git worktree add ../main main
 ```
 <!-- {: data-highlight="git clone --bare; git -C repo.git worktree add"} -->
 
-A bare repository has no checkout, so each checkout lives in a sibling directory while sharing object store. This layout suits dotfiles and build hosts.
+A bare repository has no checkout, so each checkout lives in a sibling directory while sharing one object store. This layout suits dotfiles and build hosts.
 
 See: [git clone --bare](https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---bare)
 

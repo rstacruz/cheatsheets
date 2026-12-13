@@ -60,7 +60,7 @@ new Intl.DateTimeFormat('en-US', {
 ```
 <!-- {: .-wrap data-highlight="timeZoneName: 'shortOffset'"} -->
 
-**Appends the offset.** It adds an offset rather than a region name; `'short'` uses abbreviation when the zone has one, while `'longGeneric'` drops daylight saving. See [timeZoneName](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#timezonename).
+**Appends the offset.** It adds an offset, not a region name; `'short'` uses an abbreviation when the zone has one, while `'longGeneric'` drops daylight saving. See [timeZoneName](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#timezonename).
 
 ### Catch an unknown zone
 <!-- {: .-snippet} -->

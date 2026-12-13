@@ -158,7 +158,7 @@ Total commands:   4
 Unique commands:  3
 ```
 
-Pass a period (`week`, `month`, or `year`), `-c` for top-N count, or `--filter-mode directory` to scope it. The `[stats]` `common_subcommands` setting counts subcommands like `git status` separately.
+Pass a period (`week`, `month`, or `year`), `-c` for the top-N count, or `--filter-mode directory`. The `[stats]` `common_subcommands` setting counts subcommands like `git status` separately.
 
 See: [stats reference](https://docs.atuin.sh/latest/reference/stats/)
 

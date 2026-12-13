@@ -29,7 +29,7 @@ new Date('2026-11-26').toISOString()
 ```
 <!-- {: .-wrap data-highlight="'2026-11-26'"} -->
 
-**A bare date is UTC.** It parses as UTC, so west of Greenwich it displays as previous day and `getDate()` returns `25` in Los Angeles. See [Date.parse()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse).
+**A bare date is UTC.** It parses as midnight UTC, west of Greenwich it shows the previous day and `getDate()` returns `25` in Los Angeles. See [Date.parse()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse).
 
 ### Add a time for local dates
 <!-- {: .-snippet} -->

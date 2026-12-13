@@ -267,7 +267,7 @@ unreachable commit bc2e2d9819a396a80c2ee502fb6aadfb636e923c
 ```
 <!-- {: data-highlight="git fsck --unreachable"} -->
 
-Dropped or popped entry becomes unreachable, not deleted. Only `WIP on`/`On` merge commit is stash-like; `index on` and `untracked files on` commits are rejected by `stash store`.
+Dropped or popped entries become unreachable, not deleted. Only `WIP on`/`On` merge commits are stash-like; `index on` and `untracked files on` are rejected by `stash store`.
 
 See: [Recovering stashed changes](https://git-scm.com/docs/git-stash#Documentation/git-stash.txt-Recoveringstashentriesthatwerecleareddroppederroneously)
 

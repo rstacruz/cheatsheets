@@ -49,7 +49,7 @@ index=web earliest=-1mon@mon latest=@mon
 index=web earliest=11/01/2026:00:00:00
 ```
 
-Units are `s`, `m`, `h`, `d`, `w`, `mon`, `q`, `y`. `@` snaps down to
+Units are `s`, `m`, `h`, `d`, `w`, `mon`, `q`, `y`. `@` snaps to a
 boundary: `@d`, `@h`, or `@w0` for Sunday.
 
 Relative `earliest` pairs with `latest=now`.

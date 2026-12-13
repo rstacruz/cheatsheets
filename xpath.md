@@ -682,7 +682,7 @@ See: [XPath](https://developer.mozilla.org/en-US/docs/Web/XML/XPath)
 ```
 <!-- {: data-highlight="[.//h1[@id='section-name']]"} -->
 
-The first finds a `<section>` that contains `h1#section-name`; the second finds one that contains it anywhere, with the leading `.` making the path relative to the section.
+The first finds a `<section>` directly containing `h1#section-name`; the second finds one that contains it anywhere, with the leading `.` making the path relative to the section.
 
 See: [Child axis](https://developer.mozilla.org/en-US/docs/Web/XML/XPath/Reference/Axes#child), [descendant-or-self axis](https://developer.mozilla.org/en-US/docs/Web/XML/XPath/Reference/Axes#descendant-or-self)
 

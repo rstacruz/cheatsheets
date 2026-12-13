@@ -406,7 +406,7 @@ mcode exec --permission full "Complete the migration"
 ```
 <!-- {: data-highlight="--permission smart; --permission full"} -->
 
-Headless rejects `ask`; `smart` is headless name for TUI Auto. Use `full` in an isolated workspace, and use the TUI or ACP when a human must approve.
+Headless rejects `ask`; `smart` is the headless name for TUI Auto. Use `full` in an isolated workspace, and use the TUI or ACP when approval is needed.
 
 See: [Security and permissions](https://agent.minimax.io/docs/cli/security)
 

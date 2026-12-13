@@ -53,7 +53,7 @@ orca status --json       # fails until the app runs
 ```
 <!-- {: data-highlight="brew install"} -->
 
-The CLI ships with the app; register it under **Settings → General → Orca CLI**. On Linux the command is `orca-ide`; bare `orca` is GNOME screen reader.
+The CLI ships with the app; register it under **Settings → General → Orca CLI**. On Linux use `orca-ide`; bare `orca` is the GNOME screen reader.
 
 See: [Install](https://orca.dev/docs/install)
 

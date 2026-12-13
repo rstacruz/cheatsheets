@@ -60,7 +60,7 @@ mise which node     # real path, not shim
 ```
 <!-- {: data-highlight="mise reshim"} -->
 
-**Rebuilds after installs.** Run `reshim` when another package manager adds CLI inside a tool install; `mise which` shows the executable a shim resolves to. See [mise reshim](https://mise.jdx.dev/cli/reshim.html).
+**Rebuilds after installs.** Run `reshim` when another manager adds a CLI in a tool install; `mise which` shows the executable a shim resolves to. See [mise reshim](https://mise.jdx.dev/cli/reshim.html).
 
 ### Shims or activation
 <!-- {: .-snippet} -->

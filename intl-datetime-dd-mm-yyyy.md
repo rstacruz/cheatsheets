@@ -93,4 +93,4 @@ new Intl.DateTimeFormat('en-GB', {
 ```
 <!-- {: .-wrap data-highlight="timeZone: 'UTC'"} -->
 
-**Sets the time zone.** Without `timeZone`, the browser's zone decides the day: the instant falls on 25th in Los Angeles and the 26th in UTC. See [timeZone](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#timezone).
+**Sets zone.** Without `timeZone`, the browser zone decides the day: the instant falls on the 25th in Los Angeles and the 26th in UTC. See [timeZone](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#timezone).

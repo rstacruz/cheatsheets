@@ -6,10 +6,10 @@ category: Markup
 layout: snippet
 parent: /pandoc
 description: 'Run `pandoc notes.md --lua-filter=upper.lua -o out.md` to transform a document with a Lua filter.'
-last_verified_with: "Pandoc 3.14, Weavon 0.3.0."
+last_verified_with: "Pandoc 3.14, Weavon 0.3.1."
 created_at: 2026-12-06
-updated: 2026-12-07
-last_verified_at: 2026-12-07
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 links:
   - title: Pandoc Lua filters
     url: https://pandoc.org/lua-filters.html

@@ -51,7 +51,7 @@ links:
 npx @weave-os/router
 ```
 
-Needs Node 18+. It opens the hosted setup page and prompts for a tool and scope; get a router key (`rk_…`) there or in the Weave dashboard under Settings → API keys.
+Needs Node 18+. Opens hosted setup, prompts for tool/scope. Get an `rk_…` key there or in Weave dashboard → Settings → API keys.
 
 See: [Router quickstart](https://weaveos.com/router/quickstart)
 
@@ -90,7 +90,7 @@ npx @weave-os/router status --codex
 ```
 <!-- {: data-highlight="router off; router on; router status"} -->
 
-`off` keeps the config, so `on` is instant; `--uninstall --claude` removes it. Claude Code reads its router setting at launch — quit and reopen it after a toggle.
+`off` keeps the config, so `on` is instant; `--uninstall --claude` removes it. Reopen Claude Code after toggling — it reads the setting at launch.
 
 See: [Installation guide](https://github.com/weave-os/router/blob/main/install/README.md)
 
@@ -112,7 +112,7 @@ $ufm
 ```
 <!-- {: data-highlight="$fm"} -->
 
-A pin overrides automatic routing — in Codex, `$fm` pins even under `weave-auto`, until `$ufm`. Excluded models stay excluded: if every provider for your pinned model is excluded, the request fails instead of routing elsewhere.
+A pin overrides automatic routing — in Codex, `$fm` pins even under `weave-auto`, until `$ufm`. If every provider for your pinned model is excluded, the request fails.
 
 See: [Forcing a model](https://github.com/weave-os/router/blob/main/docs/CONFIGURATION.md#forcing-a-model-or-a-routing-cluster)
 
@@ -142,7 +142,7 @@ See: [Routing](https://github.com/weave-os/router/blob/main/docs/CONFIGURATION.m
 | `weave-auto-efficient` | Cheaper lane; managed hosting only   |
 | `weave/auto`          | Name shown in opencode/Copilot pickers |
 
-`weave-auto-efficient` has no fallback to the `weave-auto` profile. If it isn't assigned, requests return `403`; switching lane mid-conversation returns `409` — start a new thread. It isn't listed in `/v1/models` or the installers.
+`weave-auto-efficient` has no `weave-auto` fallback. Unassigned, it returns `403`; switching lane mid-conversation returns `409` — start a new thread. Not listed in `/v1/models`.
 
 See: [The efficient routing model](https://github.com/weave-os/router/blob/main/docs/CONFIGURATION.md#the-weave-auto-efficient-routing-model)
 
@@ -155,7 +155,7 @@ npx @weave-os/router models enable gpt-5.6 --claude
 ```
 <!-- {: data-highlight="models disable; models enable"} -->
 
-Exclusions are subtracted before routing — the policy, pins, and failover all stay off excluded models and providers, even when you supply your own key (BYOK). Excluding everything eligible returns `503`.
+Exclusions are subtracted before routing — policy, pins, and failover stay off excluded models/providers, even with your own key (BYOK). Excluding everything eligible returns `503`.
 
 See: [Provider and model exclusions](https://github.com/weave-os/router/blob/main/docs/CONFIGURATION.md#provider-and-model-exclusions)
 
@@ -171,7 +171,7 @@ JSON
 ```
 <!-- {: data-highlight="/v1/route/chat/completions"} -->
 
-Returns the decision (model, effort, provider, reason) with no upstream call. It is a preview: serving re-runs routing and can pick a different model — check the served turn's `x-router-model` header.
+Returns the decision (model, effort, provider, reason); no upstream call. Serving re-runs routing and may pick another model — check the served turn's `x-router-model` header.
 
 See: [Endpoint reference](https://github.com/weave-os/router/blob/main/docs/ENDPOINTS.md)
 
@@ -220,7 +220,7 @@ See: [Get started](https://github.com/weave-os/router#get-started)
 | `ROUTER_MODEL_ID_MAP` | Rewrites catalog IDs on the OpenRouter wire only   |
 <!-- {: .-headers} -->
 
-A provider registers only when its key is present. Per-installation BYOK keys live in the dashboard instead, stored encrypted in Postgres and used only for that installation's traffic.
+A provider registers only when its key is present. Per-installation BYOK keys live encrypted in the dashboard's Postgres, for that installation only.
 
 See: [Provider API keys](https://github.com/weave-os/router/blob/main/docs/CONFIGURATION.md#provider-api-keys)
 
@@ -237,7 +237,7 @@ make full-setup
 ```
 <!-- {: data-highlight="make full-setup"} -->
 
-Needs Docker, Go 1.26+, and a provider key. It starts the router and Postgres with a stub classifier at `http://localhost:8080` (dashboard `/ui/`); the `rk_` key prints during setup. This stack is local-dev only — never deploy it.
+Needs Docker, Go 1.26+, provider key. Starts router + Postgres (stub classifier) at `http://localhost:8080`, dashboard `/ui/`; setup prints the `rk_` key. Local-dev only — never deploy it.
 
 See: [Run it yourself](https://github.com/weave-os/router#run-it-yourself)
 
@@ -250,7 +250,7 @@ npx @weave-os/router --claude \
 ```
 <!-- {: data-highlight="--local; --base-url"} -->
 
-`--local` targets `http://localhost:8080`. Cursor calls the base URL from its own servers, so a localhost router is unreachable there — use the hosted router or a public URL, with a custom model named `Weave Auto` (the `weave-auto` routing model).
+`--local` targets `http://localhost:8080`. Cursor calls the base URL from its servers, so localhost is unreachable — use hosted/public with custom model `Weave Auto`.
 
 See: [Installation guide](https://github.com/weave-os/router/blob/main/install/README.md)
 
@@ -263,7 +263,7 @@ curl http://127.0.0.1:8080/v1/version
 ```
 <!-- {: data-highlight="deploy/selfhosted/docker-compose.yml"} -->
 
-The production stack serves the managed `prod/stable` routing graph, pinned by digest. Set `ROUTER_POSTGRES_PASSWORD`, `DATABASE_URL`, `EXTERNAL_KEY_ENCRYPTION_KEY`, and `ROUTER_ADMIN_PASSWORD`, plus a provider key; put a TLS proxy in front (it binds `127.0.0.1:8080`).
+Serves the managed `prod/stable` graph, pinned by digest. Set `ROUTER_POSTGRES_PASSWORD`, `DATABASE_URL`, `EXTERNAL_KEY_ENCRYPTION_KEY`, `ROUTER_ADMIN_PASSWORD`, plus a provider key; front it with TLS (binds `127.0.0.1:8080`).
 
 See: [Self-hosted production router](https://github.com/weave-os/router/blob/main/docs/SELF_HOSTED.md)
 
@@ -321,7 +321,7 @@ See: [Strikes and cooldowns](https://github.com/weave-os/router/blob/main/docs/F
 | `prompt is too long`      | Anthropic-format |
 | `context_length_exceeded` | OpenAI-format    |
 
-The router never rewrites history; the client compacts against the window it asked for. Shorten the prompt or compact the conversation — the router won't do it for you.
+The router never rewrites history; the client compacts against its requested window. Shorten the prompt or compact — it won't trim for you.
 
 See: [Context overflow](https://github.com/weave-os/router/blob/main/docs/FAILOVER.md#context-overflow)
 
@@ -331,7 +331,7 @@ See: [Context overflow](https://github.com/weave-os/router/blob/main/docs/FAILOV
 | ----------------------------------------------- | ------------------------------------------------- |
 | Codex `usage_limit_reached`, `insufficient_quota` | OpenAI API key (BYOK or `OPENAI_API_KEY`); plan marked exhausted |
 
-Without a fallback API key the upstream quota error surfaces unchanged — dropping the plan token for nothing is worse than failing. A managed-subscription turn never fails over to a paid binding.
+Without a fallback key, the quota error surfaces unchanged. A managed-subscription turn never fails over to a paid binding.
 
 See: [Codex subscription quota](https://github.com/weave-os/router/blob/main/docs/FAILOVER.md#codex-subscription-quota)
 

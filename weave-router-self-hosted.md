@@ -34,7 +34,7 @@ make full-setup
 ```
 <!-- {: data-highlight="make full-setup"} -->
 
-**Starts router and Postgres locally.** Needs Docker, Go 1.26+, and a provider key; setup prints the `rk_` key (dashboard `/ui/`). The classifier is a stub: local dev only, never deploy it. See [run it yourself](https://github.com/weave-os/router#run-it-yourself).
+**Starts router and Postgres locally.** Needs Docker, Go 1.26+, provider key. Prints the `rk_` key. Stub classifier — local dev only. See [run it yourself](https://github.com/weave-os/router#run-it-yourself).
 
 ### Connect tools to localhost
 <!-- {: .-snippet} -->
@@ -45,7 +45,7 @@ npx @weave-os/router --codex --local
 ```
 <!-- {: data-highlight="--local"} -->
 
-**Points tools at localhost:8080.** Cursor cannot use it: Cursor calls the base URL from its own servers, so use the hosted router or a public URL there. See the [installation guide](https://github.com/weave-os/router/blob/main/install/README.md).
+**Points tools at localhost:8080.** Cursor calls the base URL from its servers, so use hosted or a public URL there. See the [installation guide](https://github.com/weave-os/router/blob/main/install/README.md).
 
 ### Go to production
 <!-- {: .-snippet} -->

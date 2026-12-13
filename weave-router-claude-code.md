@@ -57,7 +57,7 @@ npx @weave-os/router status --claude
 ```
 <!-- {: data-highlight="router status"} -->
 
-**Off, on, and status.** Claude Code reads its router setting at launch, so quit and reopen it after toggling; `--uninstall --claude` removes the config entirely. See the [installation guide](https://github.com/weave-os/router/blob/main/install/README.md).
+**Off, on, and status.** Reopen Claude Code after toggling — it reads the setting at launch. `--uninstall --claude` removes the config. See the [installation guide](https://github.com/weave-os/router/blob/main/install/README.md).
 
 ### Force a model in a session
 <!-- {: .-snippet} -->

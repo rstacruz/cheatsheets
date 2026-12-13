@@ -46,7 +46,7 @@ npx @weave-os/router off --codex
 ```
 <!-- {: data-highlight="router off"} -->
 
-**Back to your ChatGPT login.** `$disable-routing` does the same from inside Codex, and selecting Weave Router in `/model` resumes routing; `on --codex` switches back too. See the [installation guide](https://github.com/weave-os/router/blob/main/install/README.md).
+**Back to your ChatGPT login.** `$disable-routing` does the same in Codex; selecting Weave Router in `/model` resumes routing; `on --codex` switches back. See the [installation guide](https://github.com/weave-os/router/blob/main/install/README.md).
 
 ### Force a model with $fm
 <!-- {: .-snippet} -->
@@ -57,4 +57,4 @@ $ufm
 ```
 <!-- {: data-highlight="$fm"} -->
 
-**Pins the session from Codex.** `$fm` (`$force-model`) applies even in automatic mode until `$ufm` clears it; Codex's native `/model` selection forces a model without writing an `$fm` pin. See the [installation guide](https://github.com/weave-os/router/blob/main/install/README.md).
+**Pins the session from Codex.** `$fm` applies even in automatic mode until `$ufm`. Native `/model` selection forces without writing an `$fm` pin. See the [installation guide](https://github.com/weave-os/router/blob/main/install/README.md).

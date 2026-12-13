@@ -4,9 +4,9 @@ subtitle: Agent development environment
 logo: { src: /assets/logos/orca.svg, mono: true }
 category: Agent IDEs
 created_at: 2026-11-29
-updated: 2026-11-30
-last_verified_at: 2026-11-30
-last_verified_with: "Orca 1.4.282."
+updated: 2026-12-13
+last_verified_at: 2026-12-13
+last_verified_with: "Orca 1.4.308."
 tier: t1
 fragments:
   - "orca repo add"
@@ -23,6 +23,8 @@ fragments:
   - "Local"
   - "Mobile"
   - "Base ref"
+  - "multi-repo"
+  - "Cmd+Shift+A"
 keywords:
   - Orca
   - agent development environment
@@ -51,7 +53,6 @@ links:
 ```sh
 brew install --cask stablyai/orca/orca
 ```
-<!-- {: data-highlight="brew install" } -->
 
 Installs the app; register its bundled CLI under **Settings → General → Orca CLI**. Windows and Linux use the installers on [orca.dev/download](https://orca.dev/download); on Linux the CLI is `orca-ide`.
 
@@ -64,7 +65,7 @@ orca repo add --path ~/code/app
 ```
 <!-- {: data-highlight="orca repo add" } -->
 
-**Add Repo** in the sidebar does the same. Orca picks up the repo's default branch as its base ref (usually `origin/main`), which you can change per repo.
+**Add Repo** in the sidebar does the same; Orca uses default branch (usually `origin/main`) as base. A parent folder becomes one multi-repo project, one worktree per repo.
 
 See: [Your first session](https://orca.dev/docs/first-session)
 
@@ -88,10 +89,11 @@ See: [Worktrees](https://orca.dev/docs/model/worktrees)
 | `Cmd-P`  | Quick-open a file         |
 | `Cmd-T`  | New terminal tab          |
 | `Cmd+Shift+]` / `[` | Next / previous tab |
+| `Cmd-1`–`Cmd-6` | Open a recent session from the jump palette |
 
 <!-- {: .-shortcuts} -->
 
-On Windows and Linux, read `Cmd` as `Ctrl`.
+On Windows and Linux, read `Cmd` as `Ctrl`, except for jump, which is `Ctrl+Shift+J`.
 
 See: [Quick open and jump palette](https://orca.dev/docs/model/quick-open)
 
@@ -159,6 +161,9 @@ See: [Start-from picker](https://orca.dev/docs/model/worktrees#start-from-picker
 - Chat UI gives supported agents a structured transcript with model, effort, and permission controls.
 - The terminal runs the raw CLI for any agent.
 - Move a supported conversation between them from the tab menu.
+- Use **Hand off to agent** in the chat header to switch agents mid-chat.
+- Type `/plan <prompt>` to enter Plan mode and send the prompt in one step. Codex chats use `/default <prompt>`.
+- MCP Apps open inside Claude and Codex chats, under the tool call.
 
 See: [Chat UI](https://orca.dev/docs/agents/native-chat)
 
@@ -168,7 +173,7 @@ See: [Chat UI](https://orca.dev/docs/agents/native-chat)
 
 - A name, purpose, and memory.
 - One folder on one computer.
-- Connectors for Slack, Linear, GitHub, schedules, and chat.
+- Connectors for Slack, Linear, GitHub, Google, schedules, and chat.
 
 It hands code changes to workers in new worktrees.
 
@@ -208,7 +213,7 @@ See: [References](https://orca.dev/docs/cli/reference#references)
 
 - Combined diff across staged, unstaged, and untracked files.
 - Switch the comparison branch or commit from the toolbar.
-- Stage by hunk or line once it looks right.
+- Stage changed files from Source Control once it looks right.
 
 See: [Diff viewer](https://orca.dev/docs/review/diff-viewer)
 
@@ -217,16 +222,14 @@ See: [Diff viewer](https://orca.dev/docs/review/diff-viewer)
 ![A diff with a line comment pinned to a changed line and a batch send button](/assets/illustrations/orca-annotate-diff.svg "Comment on lines, then send the batch to the agent.")
 <!-- {: .-figure } -->
 
-| Key | Action               |
-| --- | -------------------- |
-| `c` | Comment on the line  |
-| `s` | Stage the hunk       |
-| `j` | Next changed file    |
-| `k` | Previous changed file |
+| Key | Action                                   |
+| --- | ---------------------------------------- |
+| `F7` / `Shift+F7` | Next / previous change in the editor |
+| `Cmd+Shift+A` | Add a review note on the line        |
 
 <!-- {: .-shortcuts} -->
 
-Hover a line and click **+**, or press `c`, to pin a Markdown comment. Orca tracks comments as the diff shifts.
+Hover a line and click **+**, or press `Cmd+Shift+A` (`Ctrl+Shift+A` on Windows/Linux), to pin a Markdown comment. Orca tracks comments as the diff shifts.
 
 See: [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff)
 
@@ -244,7 +247,7 @@ See: [Send the batch](https://orca.dev/docs/review/annotate-ai-diff#send-the-bat
 
 ### Commit and push
 
-- Stage by hunk.
+- Stage changed files.
 - Write a message or use **Generate with AI**.
 - Commit; the first push sets upstream.
 - Force push is a separate **Force push with lease** action.
@@ -281,9 +284,11 @@ See: [Commit failures](https://orca.dev/docs/review/commit-push#commit)
 | **Local**         | This computer                      | Fast iteration            |
 | **SSH target**    | A host you reach over SSH          | Dev boxes and GPU hosts   |
 | **Remote server** | A machine running `orca serve`     | Always-on sessions, phone |
-| **Cloud VM**      | A per-workspace recipe environment | Disposable sandboxes      |
+| **Cloud VM**      | A disposable per-workspace VM | Disposable sandboxes      |
 
 <!-- {: .-headers} -->
+
+Cloud VMs run on a cloud provider you set up under **Settings → Experimental**.
 
 See: [Ways to run Orca](https://orca.dev/docs/ways-to-run)
 
@@ -292,8 +297,7 @@ See: [Ways to run Orca](https://orca.dev/docs/ways-to-run)
 - Pair the iOS or Android app.
 - Answer agents from your phone.
 - The paired desktop still owns the sessions.
-
-Mobile is a remote control, not a full editor.
+- Edit files and commit from Source Control on the phone.
 
 See: [Mobile companion](https://orca.dev/docs/mobile)
 

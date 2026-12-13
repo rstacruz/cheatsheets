@@ -7,7 +7,7 @@ layout: snippet
 parent: /drizzle
 description: "Call `db.insert(users).values({ ... }).returning()` to add a row and read generated columns in one statement."
 created_at: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-13
 last_verified_with: "Drizzle ORM 0.45.4."
 links:
   - title: Insert
@@ -30,7 +30,7 @@ const [user] = await db.insert(users).values({
 
 #### Output
 
-```text
+```json
 [{"id":1,"name":"Ada"}]
 ```
 

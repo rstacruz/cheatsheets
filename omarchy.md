@@ -82,33 +82,6 @@ Workspaces are per-monitor; number keys jump on the focused monitor. `Super + Ct
 
 See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 
-### Launch apps
-
-| Shortcut | Description |
-| --- | --- |
-| `Super + Return` | Terminal |
-| `Super + Alt + Return` | Tmux terminal |
-| `Super + Ctrl + Return` | Herdr (agent manager) |
-| --- | --- |
-| `Super + Shift + Return`, `Super + Shift + B` | Browser |
-| `Super + Shift + Alt + B` | Browser, private/incognito |
-| `Super + Shift + F` | File manager |
-| `Super + Shift + Alt + F` | File manager at terminal's folder |
-| --- | --- |
-| `Super + Shift + M` | Music (Spotify) |
-| `Super + Shift + Alt + M` | Music TUI (cliamp) |
-| `Super + Shift + /` | Password manager |
-| `Super + Shift + Q`, Calculator key | Calculator |
-| `Super + Shift + D` | Docker (lazydocker, if installed) |
-| `Super + Shift + T` | Activity monitor (btop) |
-| `Super + Shift + N` | Editor |
-
-<!-- {: .-shortcuts} -->
-
-Apps live on the `Super + Shift` plane; adding `Alt` opens a variant.
-
-See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
-
 ### Windows
 
 | Shortcut | Description |
@@ -123,23 +96,76 @@ See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
 
 <!-- {: .-shortcuts} -->
 
-Window sizing and layout keys are in [Layouts and resize](#layouts-and-resize).
+Window sizing and layout keys are in [Resize windows](#resize-windows).
 
 See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 
-### Launch web apps
+## Launching apps
+
+### Terminal and browser
+
+| Shortcut | Description |
+| --- | --- |
+| `Super + Return` | Terminal |
+| `Super + Alt + Return` | Tmux terminal |
+| `Super + Ctrl + Return` | Herdr (agent manager) |
+| `Super + Shift + Return`, `Super + Shift + B` | Browser |
+| `Super + Shift + Alt + B` | Browser, private/incognito |
+
+<!-- {: .-shortcuts} -->
+
+See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
+
+### Files, music and utilities
+
+| Shortcut | Description |
+| --- | --- |
+| `Super + Shift + F` | File manager |
+| `Super + Shift + Alt + F` | File manager at terminal's folder |
+| `Super + Shift + M` | Music (Spotify) |
+| `Super + Shift + Alt + M` | Music TUI (cliamp) |
+| --- | --- |
+| `Super + Shift + /` | Password manager |
+| `Super + Shift + Q`, Calculator key | Calculator |
+| `Super + Shift + D` | Docker (lazydocker, if installed) |
+| `Super + Shift + T` | Activity monitor (btop) |
+| `Super + Shift + N` | Editor |
+
+<!-- {: .-shortcuts} -->
+
+Apps live on the `Super + Shift` plane; adding `Alt` opens a variant.
+
+See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
+
+### HEY, email and AI
 
 | Shortcut | Description |
 | --- | --- |
 | `Super + Shift + C` | Calendar (HEY) |
 | `Super + Shift + E` | Email (HEY) |
 | `Super + Shift + Alt + E` | New email (HEY) |
-| --- | --- |
 | `Super + Shift + A` | AI chat (ChatGPT) |
 | `Super + Shift + Alt + A` | AI chat (Grok) |
+
+<!-- {: .-shortcuts} -->
+
+See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
+
+### Messaging apps
+
+| Shortcut | Description |
+| --- | --- |
 | `Super + Shift + G` | Messenger (Signal) |
 | `Super + Shift + Alt + G` | Messenger (WhatsApp) |
 | `Super + Shift + Ctrl + G` | Messenger (Google Messages) |
+
+<!-- {: .-shortcuts} -->
+
+See: [Launching apps](https://omarchy.org/manual/hotkeys/#launching-apps)
+
+### Photos, maps and social
+
+| Shortcut | Description |
 | --- | --- |
 | `Super + Shift + P` | Google Photos |
 | `Super + Shift + S` | Google Maps |
@@ -266,11 +292,6 @@ See: [How hotkeys are laid out](https://omarchy.org/manual/hotkeys/#how-hotkeys-
 | `Super + Shift + Ctrl + Arrow` | Move window to monitor that way |
 | `Super + Shift + Alt + Arrow` | Move workspace to monitor that way |
 | --- | --- |
-| `Alt + Tab` | Cycle windows on this workspace |
-| `Alt + Shift + Tab` | Cycle windows backward |
-| `Ctrl + Alt + Tab` | Cycle focus across monitors |
-| `Ctrl + Alt + Shift + Tab` | Cycle focus backward across monitors |
-| --- | --- |
 | `Super + Left mouse` | Drag window |
 | `Super + Right mouse` | Resize window |
 | `Super + I`, `Super + Shift + I` | Switch input language forward/back |
@@ -281,34 +302,16 @@ Focus crosses to the monitor on that side at the screen's edge.
 
 See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 
-### Layouts and resize
+### Cycle windows and monitors
 
 | Shortcut | Description |
 | --- | --- |
-| `Super + L` | Cycle layouts (dwindle, floating, scrolling) |
-| `Super + Alt + L` | Cycle layouts backward |
-| `Super + J` | Toggle horizontal/vertical window position |
-| `Super + O` | Toggle sticky, floating pop-out |
-| --- | --- |
-| `Super + Minus` / `Super + Equal` | Expand / shrink window left |
-| `Super + Shift + Minus` / `Super + Shift + Equal` | Shrink up / expand down |
-| `Super + Alt + Minus/Equal` | Same resize, smaller steps |
-| `Super + Ctrl + Minus/Equal` | Same resize, bigger steps |
-| `Super + Alt + Home` | Save window width |
-| `Super + Home` | Restore saved window width |
-| `Super + G` | Toggle window grouping |
-| `Super + Alt + G` | Move window out of grouping |
-| `Super + Alt + Tab` | Cycle windows in grouping |
-| `Super + Alt + Shift + Tab` | Cycle grouping backward |
-| `Super + Alt + Scroll wheel` | Cycle windows in grouping |
-| --- | --- |
-| `Super + Alt + Arrow` | Move window into grouping that way |
-| `Super + Alt + 1…5` | Jump to window in grouping |
-| `Super + Ctrl + Left/Right` | Move inside a tiling group |
+| `Alt + Tab` | Cycle windows on this workspace |
+| `Alt + Shift + Tab` | Cycle windows backward |
+| `Ctrl + Alt + Tab` | Cycle focus across monitors |
+| `Ctrl + Alt + Shift + Tab` | Cycle focus backward across monitors |
 
 <!-- {: .-shortcuts} -->
-
-Resize uses the two keys right of `0`, whatever your layout prints on them; `Super + K` shows your keyboard's labels.
 
 See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 
@@ -341,6 +344,56 @@ See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 Three- and four-finger swipes switch workspaces, move windows, and open the menu and Quake console.
 
 See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating), [Keyboard, mouse, trackpad](https://omarchy.org/manual/keyboard-mouse-trackpad/)
+
+## Layouts and resizing
+
+### Layouts
+
+| Shortcut | Description |
+| --- | --- |
+| `Super + L` | Cycle layouts (dwindle, floating, scrolling) |
+| `Super + Alt + L` | Cycle layouts backward |
+| `Super + J` | Toggle horizontal/vertical window position |
+| `Super + O` | Toggle sticky, floating pop-out |
+
+<!-- {: .-shortcuts} -->
+
+See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
+
+### Resize windows
+
+| Shortcut | Description |
+| --- | --- |
+| `Super + Minus` / `Super + Equal` | Expand / shrink window left |
+| `Super + Shift + Minus` / `Super + Shift + Equal` | Shrink up / expand down |
+| `Super + Alt + Minus/Equal` | Same resize, smaller steps |
+| `Super + Ctrl + Minus/Equal` | Same resize, bigger steps |
+| `Super + Alt + Home` | Save window width |
+| `Super + Home` | Restore saved window width |
+
+<!-- {: .-shortcuts} -->
+
+Resize uses the two keys right of `0`, whatever your layout prints on them; `Super + K` shows your keyboard's labels.
+
+See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
+
+### Window groups
+
+| Shortcut | Description |
+| --- | --- |
+| `Super + G` | Toggle window grouping |
+| `Super + Alt + G` | Move window out of grouping |
+| `Super + Alt + Tab` | Cycle windows in grouping |
+| `Super + Alt + Shift + Tab` | Cycle grouping backward |
+| `Super + Alt + Scroll wheel` | Cycle windows in grouping |
+| --- | --- |
+| `Super + Alt + Arrow` | Move window into grouping that way |
+| `Super + Alt + 1…5` | Jump to window in grouping |
+| `Super + Ctrl + Left/Right` | Move inside a tiling group |
+
+<!-- {: .-shortcuts} -->
+
+See: [Navigating](https://omarchy.org/manual/hotkeys/#navigating)
 
 ## Panels and system controls
 
@@ -385,7 +438,7 @@ The emoji picker types the pick straight into the app you are in.
 
 See: [System controls](https://omarchy.org/manual/hotkeys/#system-controls)
 
-### Brightness, volume, media and display keys
+### Brightness, volume and backlight
 
 | Shortcut | Description |
 | --- | --- |
@@ -396,18 +449,27 @@ See: [System controls](https://omarchy.org/manual/hotkeys/#system-controls)
 | `Keyboard brightness up/down` | Backlight brighter/dimmer |
 | `Keyboard backlight` | Cycle backlight levels |
 | `Ctrl + Brightness up/down` | Backlight, no dedicated keys |
-| `Shift + Mute` | Switch audio output |
-| `Mic mute` | Mute the microphone |
-| --- | --- |
-| `Shift + Play` | Switch media source |
-| `Alt + Play` | Next track |
-| `Alt + Shift + Play` | Previous track |
-| `Touchpad toggle` | Touchpad on/off |
-| `Display` | Cycle workspace layout |
 
 <!-- {: .-shortcuts} -->
 
 `Ctrl + Brightness` covers keyboards with no backlight keys.
+
+See: [Adjustments](https://omarchy.org/manual/hotkeys/#adjustments)
+
+### Media, touchpad and display keys
+
+| Shortcut | Description |
+| --- | --- |
+| `Shift + Mute` | Switch audio output |
+| `Mic mute` | Mute the microphone |
+| `Shift + Play` | Switch media source |
+| `Alt + Play` | Next track |
+| `Alt + Shift + Play` | Previous track |
+| --- | --- |
+| `Touchpad toggle` | Touchpad on/off |
+| `Display` | Cycle workspace layout |
+
+<!-- {: .-shortcuts} -->
 
 See: [Adjustments](https://omarchy.org/manual/hotkeys/#adjustments)
 

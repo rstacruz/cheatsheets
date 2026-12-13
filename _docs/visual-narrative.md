@@ -112,7 +112,7 @@ Show before and after, not a paragraph about rewrites.
 - Define jargon once, on first use, in plain language.
 - Cut “as you can see”, “simply”, “just”, and history.
 
-Code follows [Rules](rules.md): one verified example per block, setup and use split with H4s, and the teaching token highlighted. Use `text` when the language has no Prism grammar; the figure carries the vocabulary.
+Code follows [Rules](rules.md): one verified example per block, setup and use split with H4s, and the teaching token highlighted. Use `text` when the language has no Shiki grammar; the figure carries the vocabulary.
 
 ## Good and bad
 

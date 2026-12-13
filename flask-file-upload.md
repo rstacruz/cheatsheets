@@ -9,7 +9,7 @@ parent: /flask
 description: "Handle a Flask file upload with `request.files['avatar']` and `secure_filename(file.filename)` before saving it."
 last_verified_with: "Flask 3.1.3."
 created_at: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-13
 links:
   - title: File uploads
     url: https://flask.palletsprojects.com/en/stable/patterns/fileuploads/
@@ -38,7 +38,7 @@ def avatar():
 
 #### Output
 
-```text
+```json
 {"saved":"My_Photo.png"}
 ```
 

@@ -32,7 +32,7 @@ rex.bind("cmd+d", "pane.split",
 ```
 <!-- {: data-highlight="rex.bind"} -->
 
-**Binds key to action.** The third argument passes the action's arguments; binding over a default replaces it outright. See [keyboard shortcuts](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts#binding-a-key).
+**Binds a key.** The optional third argument is passed to that action; rebinding a default key replaces the default. See [keyboard shortcuts](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts#binding-a-key).
 
 ### Reload and check the config
 <!-- {: .-snippet} -->
@@ -53,4 +53,4 @@ rex.unbind("cmd+t", "client.tab.new")
 ```
 <!-- {: data-highlight="rex.unbind"} -->
 
-**Hands the key back.** Pass the action name to remove only that binding; an unbound key goes to the focused terminal. See [keyboard shortcuts](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts#removing-a-shortcut).
+**Removes one binding.** Pass the action name to remove only that binding; the freed key then goes to the focused block. See [keyboard shortcuts](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts#removing-a-shortcut).

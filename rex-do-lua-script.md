@@ -59,7 +59,7 @@ rex do -e 'return { ok = true }' \
 }
 ```
 
-**Returns JSON.** A script's return value prints as JSON; `--json` indents it, and a script that returns nothing prints nothing. See [Lua scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts#results-and-errors).
+**Returns JSON.** A script's return value prints as JSON — indented when `--json` is passed — and a script that returns nothing prints nothing. See [Lua scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts#results-and-errors).
 
 ### Open a window from Lua
 <!-- {: .-snippet} -->
@@ -80,4 +80,4 @@ rex.session.new_window{
 rex do ./htop.lua
 ```
 
-**Creates real windows.** Scripts use the same `rex` API as `init.lua`, on one connection to the server. See [Lua scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts).
+**Opens a new window.** Scripts use the same `rex` API as in `init.lua`, against the current session. See [Lua scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts).

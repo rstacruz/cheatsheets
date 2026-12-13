@@ -31,7 +31,7 @@ fragments:
   - "pane.split"
   - "rex kill work"
 intro: |
-  Rex is a server-backed terminal multiplexer: sessions survive disconnects and any client reconnects, and agents drive it through the CLI and Lua.
+  Rex is a server-backed terminal multiplexer: sessions hold windows split into blocks (panes), survive disconnects, and agents drive them by CLI and Lua.
 links:
   - title: Rex documentation
     url: https://www.superlogical.com/rex/docs/
@@ -52,7 +52,7 @@ curl -fsSL https://pkgs.superlogical.com/rex/install.sh \
   | sh -s -- --user
 ```
 
-`--user` installs only the `rex` binary into `~/.local/bin`; Linux gets the server only, the apps are for Mac, iOS and Windows (alpha).
+`--user` installs only the `rex` binary into `~/.local/bin`; Linux gets the server only, the apps are for Mac and iOS, and for Windows (alpha).
 
 See: [Download Rex](https://www.superlogical.com/rex/download), [Installing on Linux](https://www.superlogical.com/rex/docs/linux/installation)
 
@@ -103,7 +103,7 @@ rex run --wait -- make test
 ```
 <!-- {: data-highlight="rex run --wait"} -->
 
-`rex wait` exits with the child's status, even if the block was kept open; a `--for` timeout exits 1.
+`rex wait tests` (the label, given positionally) exits with the command's status, even if the block was kept open; `--for 10m` times out with status 1.
 
 See: [Shell scripting](https://www.superlogical.com/rex/docs/automate/shell-scripting)
 
@@ -122,7 +122,7 @@ rex capture -b tests --format=html \
 rex capture -b tests --unwrap
 ```
 
-Capture reads the screen plus scrollback (about 64 MiB); full-screen programs expose only their current screen.
+`-b tests` targets the block labelled `tests`. Capture reads the screen plus scrollback (about 64 MiB); full-screen programs expose only their current screen.
 
 See: [Reading a terminal](https://www.superlogical.com/rex/docs/automate/shell-scripting#reading-a-terminal)
 
@@ -179,7 +179,7 @@ See: [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions)
 | --- | --- |
 | `shift+cmd+c` | Enter copy mode |
 | `v` | Start character selection |
-| `shift+v` / `ctrl+v` | Select line / block |
+| `shift+v` / `ctrl+v` | Select line / rectangular selection |
 | `y` or `enter` | Yank selection and exit |
 | `/` | Search scrollback |
 | `n` / `shift+n` | Next / previous match |
@@ -218,7 +218,7 @@ rex run -s work --label logs --focus=false -- make
 ```
 <!-- {: data-highlight="rex split"} -->
 
-`rex split` puts the block beside an existing one; plain `rex run` opens a new window instead.
+`rex split` puts the new block beside an existing one; without `--split`, plain `rex run` opens a new window instead.
 
 See: [Building a layout](https://www.superlogical.com/rex/docs/automate/shell-scripting#building-a-layout)
 
@@ -250,12 +250,12 @@ See: [Command targets](https://www.superlogical.com/rex/docs/automate/cli#comman
 
 ```bash
 rex focus left
-rex focus -s work logs
+rex focus -s work logs   # focus block "logs" in session "work"
 rex zoom -b logs --on
 ```
 <!-- {: data-highlight="rex focus; rex zoom"} -->
 
-`rex zoom` only changes how the block is displayed; the underlying window layout is untouched.
+`rex focus` moves by direction or target; `rex zoom` changes only the display, not the underlying layout.
 
 See: [CLI commands](https://www.superlogical.com/rex/docs/reference/cli)
 
@@ -295,7 +295,7 @@ rex.session.new_window{
 ```
 <!-- {: data-highlight="rex.session.new_window"} -->
 
-`horizontal` takes the first pane's share; nest `vertical` for grids. `rex.block(label)` handles a pane later.
+`horizontal(0.5, …)` gives the first block half the window; nest `vertical` for grids. Use `rex.block(label)` to refer to a block later.
 
 See: [Lua scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts#layouts)
 
@@ -333,7 +333,7 @@ rex config check
 ```
 <!-- {: data-highlight="rex config reload"} -->
 
-Config lives at `~/.config/rex/init.lua` on the server (`%AppData%\rex` on Windows); app-set shortcuts outrank it.
+Config lives at `~/.config/rex/init.lua` on the server (`%AppData%\rex` when the server is on Windows); a client app's own shortcuts take precedence over it.
 
 See: [Configuration file](https://www.superlogical.com/rex/docs/customize/config), [Keyboard shortcuts](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts)
 
@@ -350,7 +350,7 @@ A misspelled action name passes `rex config check`; the client warns about it wh
 
 See: [Finding actions](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts#finding-actions)
 
-## Clients, hosts and themes
+## Remote hosts, themes and files
 <!-- {: .-three-column} -->
 
 ### Connect to other hosts

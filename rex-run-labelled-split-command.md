@@ -49,4 +49,4 @@ rex run --split=below --ratio 30 \
 ```
 <!-- {: data-highlight="--ratio 30"} -->
 
-**Sizes the new pane.** `--ratio 30` gives the new block 30 percent of the split; the default is 50. See [CLI commands](https://www.superlogical.com/rex/docs/reference/cli).
+**Sizes the new block.** `--ratio 30` gives the new block 30 percent of the split; the default is 50. See [CLI commands](https://www.superlogical.com/rex/docs/reference/cli).

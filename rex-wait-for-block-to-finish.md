@@ -34,7 +34,7 @@ Error: exit status 2
 2
 ```
 
-**Returns the child's status.** `rex wait` blocks until the block's program exits, then exits with that same status. See [shell scripting](https://www.superlogical.com/rex/docs/automate/shell-scripting#running-a-command-and-waiting).
+**Returns the child's status.** `rex wait` blocks until the program exits, then exits with that status. `echo $?` prints the second line. See [shell scripting](https://www.superlogical.com/rex/docs/automate/shell-scripting#running-a-command-and-waiting).
 
 ### Wait in the same command
 <!-- {: .-snippet} -->
@@ -55,4 +55,4 @@ rex wait --for 10m tests \
 ```
 <!-- {: data-highlight="--for 10m"} -->
 
-**Times out with status 1.** `--for` bounds the wait; a timeout is indistinguishable from failure unless you check the message. See [CLI commands](https://www.superlogical.com/rex/docs/reference/cli).
+**Times out with status 1.** `--for` bounds the wait; a timeout is indistinguishable from failure unless you check rex's timeout message. See [CLI commands](https://www.superlogical.com/rex/docs/reference/cli).

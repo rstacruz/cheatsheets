@@ -1,7 +1,7 @@
 ---
 title: How to send text to a Rex block
 link_title: Send text to a Rex block
-subtitle: Type into another pane
+subtitle: Type into another block
 description: 'Use `rex send --submit -b agent "fix it"` to type into a Rex block and press Enter in one step, or `rex send-key` for keys.'
 logo: { set: icon-park-outline, name: layout-one }
 category: Terminal
@@ -39,7 +39,7 @@ rex send-key -b build enter
 ```
 <!-- {: data-highlight="rex send"} -->
 
-**Waits for a separate Enter.** Plain `rex send` types exactly what it's given, newline or not; follow it with `send-key enter`. See [shell scripting](https://www.superlogical.com/rex/docs/automate/shell-scripting#typing-into-a-terminal).
+**Nothing runs yet.** Plain `rex send` types exactly what it's given, newline or not, so nothing runs until `send-key enter` follows. See [shell scripting](https://www.superlogical.com/rex/docs/automate/shell-scripting#typing-into-a-terminal).
 
 ### Interrupt with a named key
 <!-- {: .-snippet} -->

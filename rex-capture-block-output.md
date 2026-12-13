@@ -2,7 +2,7 @@
 title: How to capture a Rex block's output
 link_title: Capture Rex block output
 subtitle: Read a block's screen text
-description: 'Run `rex capture -b tests --trim` to read a Rex block screen and scrollback as text, or `--format=html` to keep styling.'
+description: 'Run `rex capture -b tests --trim` to read the screen and scrollback of a Rex block as text, or `--format=html` for styling.'
 logo: { set: icon-park-outline, name: layout-one }
 category: Terminal
 layout: snippet
@@ -44,7 +44,7 @@ rex capture -b tests --trim \
 --- FAIL: TestSyncResume (2.04s)
 ```
 
-**Filters like a file.** Capture writes plain text to stdout, so pipes, `grep` and redirection all apply. See [shell scripting](https://www.superlogical.com/rex/docs/automate/shell-scripting#reading-a-terminal).
+**Works in a pipeline.** Capture writes plain text to stdout, so pipes, `grep` and redirection all apply. See [shell scripting](https://www.superlogical.com/rex/docs/automate/shell-scripting#reading-a-terminal).
 
 ### Keep the styling
 <!-- {: .-snippet} -->

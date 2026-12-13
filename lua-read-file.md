@@ -28,6 +28,7 @@ for line in io.lines("notes.txt") do
   print(line)
 end
 ```
+<!-- {: data-highlight="io.lines"} -->
 
 #### Output
 
@@ -47,6 +48,7 @@ local text = f:read("a")
 f:close()
 print(text)
 ```
+<!-- {: data-highlight='read("a")'} -->
 
 #### Output
 
@@ -55,7 +57,7 @@ line one
 line two
 ```
 
-**`read("a")` takes the whole file.** `assert` turns a failed open into an error instead of a `nil` handle to guard. See [File formats](https://www.lua.org/manual/5.4/manual.html#6.8).
+**`read("a")` takes the whole file.** `assert` turns a failed open into an error instead of a `nil` handle to guard. See [Input and output](https://www.lua.org/manual/5.4/manual.html#6.8).
 
 ### Write a file
 <!-- {: .-snippet} -->

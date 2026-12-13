@@ -35,7 +35,7 @@ print(table.concat(parts, "|"))
 
 **`gmatch` collects the fields.** `[^,]+` matches runs of non-commas, so empty fields between `,,` are skipped. See [String manipulation](https://www.lua.org/manual/5.4/manual.html#6.4).
 
-### Keep empty fields
+### Keep inner empty fields
 <!-- {: .-snippet} -->
 
 ```lua
@@ -49,7 +49,7 @@ print(table.concat(fields, "|"))
 ```
 <!-- {: data-highlight="(.-),"} -->
 
-**`(.-),` keeps empty fields.** The pattern matches as little as possible up to each comma; the trailing comma lets the last field match too. See [Patterns](https://www.lua.org/manual/5.4/manual.html#6.4).
+**`(.-),` keeps inner empties.** The pattern matches as little as possible up to each comma, so empty fields between commas survive; a trailing comma adds no final empty field. See [Patterns](https://www.lua.org/manual/5.4/manual.html#6.4).
 
 ### Split on whitespace
 <!-- {: .-snippet} -->

@@ -105,7 +105,6 @@ local t = 'single quotes'
 line]]              -- long string, no escapes
 "tab\tnewline\n"    -- escapes in short strings
 ```
-<!-- {: data-highlight=".."} -->
 
 See: [Lexical conventions](https://www.lua.org/manual/5.4/manual.html#3.1)
 
@@ -152,7 +151,7 @@ for i = 1, 10 do
   if i == 3 then break end  -- exits the loop
 end
 ```
-<!-- {: data-highlight="while; repeat; break"} -->
+<!-- {: data-highlight="for; while; repeat; break"} -->
 
 `repeat … until` tests at the end and can see locals declared inside its block.
 
@@ -202,6 +201,7 @@ The colon passes the table itself as the hidden first argument, `self`.
 See: [Function calls](https://www.lua.org/manual/5.4/manual.html#3.4.10)
 
 ## Tables
+<!-- {: .-three-column} -->
 
 ### Create and index tables
 
@@ -211,9 +211,10 @@ t.name = "Ada"          -- string key
 t["age"] = 36           -- same as t.age
 t.missing               -- nil (no error)
 
-local list = { "a", "b", "c" }   -- array part, 1-based
-list[2]                 -- "b"
-#list                   -- 3 (array length)
+-- array part, 1-based
+local list = { "a", "b", "c" }
+list[2]  -- "b"
+#list  -- 3
 list[#list + 1] = "d"   -- append
 ```
 <!-- {: data-highlight="list[2]; #list"} -->
@@ -227,11 +228,11 @@ See: [Table constructors](https://www.lua.org/manual/5.4/manual.html#3.4.9)
 ```lua
 local t = { "a", "b", c = 3 }
 
-for i, v in ipairs(t) do   -- array part, in order
-  print(i, v)              -- 1 a, then 2 b
+for i, v in ipairs(t) do  -- in order
+  print(i, v)  -- 1 a, then 2 b
 end
 
-for k, v in pairs(t) do    -- every key, order unspecified
+for k, v in pairs(t) do    -- all keys
   print(k, v)
 end
 ```
@@ -244,11 +245,11 @@ See: [For statement](https://www.lua.org/manual/5.4/manual.html#3.3.5)
 ### Table utilities
 
 ```lua
-table.insert(list, "e")       -- append
-table.insert(list, 2, "x")    -- insert at index 2
-table.remove(list, 2)         -- removes and returns it
-table.concat(list, ", ")      -- join: "a, b, c, d, e"
-table.sort(list)              -- in place, ascending
+table.insert(list, "e")     -- append
+table.insert(list, 2, "x")  -- at index 2
+table.remove(list, 2)  -- returns it
+table.concat(list, ", ") -- a, b, c, d, e
+table.sort(list)  -- ascending
 ```
 <!-- {: data-highlight="table.insert; table.remove; table.concat; table.sort"} -->
 
@@ -294,7 +295,7 @@ false or "y"    -- "y"
 0 and 20        -- 20 (0 is truthy)
 local x = x or "default"  -- default when nil/false
 ```
-<!-- {: data-highlight="false or"} -->
+<!-- {: data-highlight="and; or"} -->
 
 `and`/`or` return an operand, not a boolean; `not` always returns a boolean.
 
@@ -321,7 +322,7 @@ See: [Basic functions](https://www.lua.org/manual/5.4/manual.html#6.1)
 
 ```lua
 local ok, err = pcall(function() error("boom", 0) end)
-print(ok, err)   -- false, "boom"
+print(ok, err)   -- false, boom
 
 local ok2, result = pcall(function() return 1 + 2 end)
 print(ok2, result)   -- true, 3
@@ -348,7 +349,7 @@ end
 print(box(2) + box(3))  -- 5
 print(box(5))           -- Box(5), via __tostring
 ```
-<!-- {: data-highlight="setmetatable; __add"} -->
+<!-- {: data-highlight="setmetatable; __add; __tostring"} -->
 
 Metamethods are fields of the metatable, named after the operation (`__add`, `__index`, `__call`, …). `__index` also handles missing-key lookups.
 
@@ -411,7 +412,7 @@ See: [Basic functions](https://www.lua.org/manual/5.4/manual.html#6.1)
 ("2026-12-13"):match("(%d+)-(%d+)")  -- "2026", "12"
 "n=" .. 42               -- "n=42"
 ```
-<!-- {: data-highlight=":gsub(; :match("} -->
+<!-- {: data-highlight=":upper(; :sub(; :gsub(; :match("} -->
 
 Method calls dispatch through the string metatable, so `("x"):upper()` is `string.upper("x")`. Patterns use `%` classes, not regex.
 

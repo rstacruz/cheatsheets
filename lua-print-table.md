@@ -59,4 +59,4 @@ print(table.concat(tags, ", "))
 ```
 <!-- {: data-highlight="table.concat"} -->
 
-**`table.concat` joins one line.** It takes the array part only, so stringify non-string values first if needed. See [Table manipulation](https://www.lua.org/manual/5.4/manual.html#6.6).
+**`table.concat` joins one line.** It takes the array part only and accepts strings or numbers, so convert other types first. See [Table manipulation](https://www.lua.org/manual/5.4/manual.html#6.6).

@@ -1,6 +1,6 @@
 ---
 title: How to make a class in Lua
-link_title: Lua class with metatables
+link_title: Make a class
 subtitle: Classes with metatables and __index
 category: Others
 layout: snippet
@@ -70,7 +70,7 @@ function Savings:withdraw(amount)
 end
 
 local s = Savings:new(500)
-print(s:withdraw(700))  -- "insufficient"
+print(s:withdraw(700))  -- insufficient
 print(s:withdraw(100))  -- 400
 ```
 <!-- {: data-highlight="__index = Account"} -->

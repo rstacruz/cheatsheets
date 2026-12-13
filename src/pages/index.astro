@@ -88,8 +88,8 @@ const styles = {
   layout:
     'HomePage__layout grid grid-cols-1 items-start gap-4 lg:grid-cols-[272px_minmax(0,1fr)]',
   chips:
-    'HomePage__chips sticky top-0 z-20 -mx-2 flex gap-2 overflow-x-auto bg-background px-2 py-3 min-[481px]:top-[64px] lg:hidden',
-  chip: 'HomePage__chip shrink-0 rounded-full border border-border px-3 py-1 text-sm text-muted-foreground no-underline hover:text-heading',
+    'HomePage__chips sticky top-0 z-20 -mx-2 flex gap-2 overflow-x-auto bg-linear-to-b from-background via-background/60 to-transparent px-2 py-3 min-[481px]:top-[64px] lg:hidden',
+  chip: 'HomePage__chip shrink-0 rounded-full border border-border bg-background/60 px-3 py-1 text-sm text-muted-foreground no-underline backdrop-blur-2xl hover:bg-background/80 hover:text-heading data-[current=true]:border-primary-solid data-[current=true]:bg-primary-solid data-[current=true]:text-primary-foreground',
   snippetList: cx(
     'HomePage__snippetList',
     'col-span-full grid grid-cols-[minmax(0,1fr)] gap-x-[24px] border-t border-t-border',
@@ -193,7 +193,11 @@ const headingStyles = {
 
     <nav class={styles.chips} aria-label="Category groups">
       {groupedCategories.map((group) => (
-        <a href={`#${group.categories[0]?.slug}`} class={styles.chip}>
+        <a
+          href={`#${group.categories[0]?.slug}`}
+          data-home-chip={group.slug}
+          class={styles.chip}
+        >
           {group.title}
         </a>
       ))}
@@ -330,7 +334,26 @@ const headingStyles = {
         .forEach((el) =>
           catLinks.set(el.getAttribute('data-home-cat-link'), el)
         )
+      const chipLinks = new Map()
+      document
+        .querySelectorAll('[data-home-chip]')
+        .forEach((el) => chipLinks.set(el.getAttribute('data-home-chip'), el))
+      const scrollChipIntoView = (chip) => {
+        const row = chip.parentElement
+        if (!row || !row.clientWidth) return
+        const viewLeft = row.scrollLeft
+        const viewRight = viewLeft + row.clientWidth
+        const chipLeft = chip.offsetLeft
+        const chipRight = chipLeft + chip.clientWidth
+        if (chipLeft < viewLeft || chipRight > viewRight) {
+          row.scrollTo({
+            left: chipLeft - row.clientWidth / 2 + chip.clientWidth / 2,
+            behavior: 'smooth'
+          })
+        }
+      }
       const setCurrentCategory = (slug) => {
+        let activeGroupSlug = null
         catLinks.forEach((link, key) => {
           const active = key === slug
           link.setAttribute('data-current', String(active))
@@ -338,35 +361,52 @@ const headingStyles = {
           else link.removeAttribute('aria-current')
           if (active) {
             const group = link.closest?.('[data-nav-group]')
-            expandNavGroup(group?.getAttribute('data-nav-group') ?? null)
+            activeGroupSlug = group?.getAttribute('data-nav-group') ?? null
+            expandNavGroup(activeGroupSlug)
           }
         })
         if (!slug) expandNavGroup(null)
+        chipLinks.forEach((chip, groupSlug) => {
+          const active = groupSlug === activeGroupSlug
+          chip.setAttribute('data-current', String(active))
+          if (active) {
+            chip.setAttribute('aria-current', 'true')
+            scrollChipIntoView(chip)
+          } else {
+            chip.removeAttribute('aria-current')
+          }
+        })
       }
 
       // Pause scrollspy while a click-driven smooth scroll is in flight so
       // it doesn't flicker through every section it passes.
       let scrollspyPaused = false
       let scrollspyResumeTimer
+      const pauseScrollspy = (slug) => {
+        setCurrentCategory(slug)
+        scrollspyPaused = true
+        clearTimeout(scrollspyResumeTimer)
+        const resume = () => {
+          document.removeEventListener('scrollend', resume)
+          scrollspyPaused = false
+          const bandBottom = window.innerHeight * 0.25
+          let current = null
+          categoryHeadings.forEach((heading) => {
+            if (heading.getBoundingClientRect().top <= bandBottom) {
+              current = heading.getAttribute('data-home-category')
+            }
+          })
+          setCurrentCategory(current)
+        }
+        document.addEventListener('scrollend', resume, { once: true })
+        scrollspyResumeTimer = setTimeout(resume, 1200)
+      }
       catLinks.forEach((link, slug) => {
-        link.addEventListener('click', () => {
-          setCurrentCategory(slug)
-          scrollspyPaused = true
-          clearTimeout(scrollspyResumeTimer)
-          const resume = () => {
-            document.removeEventListener('scrollend', resume)
-            scrollspyPaused = false
-            const bandBottom = window.innerHeight * 0.25
-            let current = null
-            categoryHeadings.forEach((heading) => {
-              if (heading.getBoundingClientRect().top <= bandBottom) {
-                current = heading.getAttribute('data-home-category')
-              }
-            })
-            setCurrentCategory(current)
-          }
-          document.addEventListener('scrollend', resume, { once: true })
-          scrollspyResumeTimer = setTimeout(resume, 1200)
+        link.addEventListener('click', () => pauseScrollspy(slug))
+      })
+      chipLinks.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          pauseScrollspy(chip.getAttribute('href')?.slice(1))
         })
       })
 

@@ -7,9 +7,9 @@ subtitle: Date format codes by tool
 logo: { set: icon-park-outline, name: calendar }
 weight: -5
 created_at: 2013-06-20
-updated: 2026-11-18
-last_verified_at: 2026-11-18
-last_verified_with: "strftime, JavaScript, PHP, Go, Java, Swift and C# date APIs."
+updated: 2026-12-12
+last_verified_at: 2026-12-12
+last_verified_with: "GNU strftime, JavaScript Intl (Node 26.15.0), Go 1.27.5, PHP, Java 25, Swift and C# date APIs."
 tier: t2
 fragments:
   - "YYYY-MM-DD"
@@ -47,17 +47,17 @@ links:
 
 ### The same date
 
-| Tool | Pattern | Result |
+| Pattern | Tool | Result |
 | --- | --- | --- |
-| strftime | `%Y-%m-%d %H:%M` | 2013-06-05 23:05 |
-| Moment | `YYYY-MM-DD HH:mm` | 2013-06-05 23:05 |
-| PHP | `Y-m-d H:i` | 2013-06-05 23:05 |
-| Go | `2006-01-02 15:04` | 2013-06-05 23:05 |
-| Java | `yyyy-MM-dd HH:mm` | 2013-06-05 23:05 |
-| C# | `yyyy-MM-dd HH:mm` | 2013-06-05 23:05 |
-| Swift | `yyyy-MM-dd HH:mm` | 2013-06-05 23:05 |
+| `%Y-%m-%d %H:%M` | strftime | 2013-06-05 23:05 |
+| `YYYY-MM-DD HH:mm` | Moment | 2013-06-05 23:05 |
+| `Y-m-d H:i` | PHP | 2013-06-05 23:05 |
+| `2006-01-02 15:04` | Go | 2013-06-05 23:05 |
+| `yyyy-MM-dd HH:mm` | Java | 2013-06-05 23:05 |
+| `yyyy-MM-dd HH:mm` | C# | 2013-06-05 23:05 |
+| `yyyy-MM-dd HH:mm` | Swift | 2013-06-05 23:05 |
 | --- | --- | --- |
-| JS `Intl` | `{ dateStyle: 'short' }` | 05/06/2013 |
+| `{ dateStyle: 'short' }` | JS `Intl` | 05/06/2013 |
 
 <!-- {: .-headers} -->
 
@@ -124,7 +124,7 @@ SELECT to_char(NOW(), 'YYYY-MM-DD');     -- PostgreSQL
 SELECT strftime('%Y-%m-%d', 'now');      -- SQLite
 SELECT FORMAT(GETDATE(), 'yyyy-MM-dd');  -- SQL Server
 ```
-<!-- {: data-highlight="%Y-%m-%d; YYYY-MM-DD"} -->
+<!-- {: data-highlight="%Y-%m-%d; YYYY-MM-DD; yyyy-MM-dd"} -->
 
 MySQL and SQLite copy strftime tokens; PostgreSQL and SQL Server use their own patterns.
 
@@ -155,7 +155,7 @@ new Intl.DateTimeFormat('en-GB', {
 
 date.toISOString()       // 2013-06-05T23:05:00.000Z
 ```
-<!-- {: data-highlight="toISOString()"} -->
+<!-- {: data-highlight="Intl.DateTimeFormat(; toISOString()"} -->
 
 `Intl` is for humans and follows the locale; `toISOString()` is always UTC and always ISO 8601.
 
@@ -208,7 +208,7 @@ f.string(from: date)
 
 ISO8601DateFormatter().string(from: date)
 ```
-<!-- {: data-highlight="ISO8601DateFormatter"} -->
+<!-- {: data-highlight="DateFormatter; ISO8601DateFormatter"} -->
 
 `DateFormatter` follows Unicode TR35 patterns. `ISO8601DateFormatter` is the safe way to write ISO 8601.
 

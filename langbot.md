@@ -63,7 +63,7 @@ curl -fsSL https://langbot.app/install.sh | bash
 irm https://langbot.app/install.ps1 | iex
 ```
 
-Native mode is the default: Python is set up automatically, with no admin rights needed. Open `http://localhost:5300` and create the administrator account.
+Native mode installs Python automatically — no admin rights needed. Open `http://localhost:5300` and create the admin account.
 
 See: [One-line install](https://langbot.app/docs/en/deploy/langbot/one-line)
 
@@ -76,7 +76,7 @@ See: [One-line install](https://langbot.app/docs/en/deploy/langbot/one-line)
 2. Create a bot under **Bots** and bind `message.received` to a Chat.
 3. Enable the bot, then send it a test message in the chat app.
 
-Going live needs all three: a working model, a route to a Chat, and a real reply in the platform. A bot is one platform adapter; a Chat holds the model, prompt, and runner it routes to.
+All three are required. A bot is one platform adapter; a Chat holds the model, prompt, and runner it routes to.
 
 See: [Bots](https://langbot.app/docs/en/usage/platforms/readme)
 
@@ -94,7 +94,7 @@ See: [Bots](https://langbot.app/docs/en/usage/platforms/readme)
 | `/remind` | Manage reminders in this chat |
 | `/whoami` | Show sender and session IDs |
 
-`/reset` aliases `/new`. Commands use the bot's prefix (default `/`) and enabled system commands beat same-named plugin commands.
+`/reset` aliases `/new`. Commands use the bot prefix (default `/`); system commands beat same-named plugin commands.
 
 See: [System commands](https://langbot.app/docs/en/deploy/system-commands)
 
@@ -125,7 +125,7 @@ lbctl list       # all instances on this machine
 ```
 <!-- {: data-highlight="lbctl status; lbctl doctor; lbctl list"} -->
 
-Run `lbctl doctor` first when something breaks. It names each failing check and the next command to run.
+Run `lbctl doctor` first when broken: it names each failed check and the next command.
 
 See: [Manage with lbctl](https://langbot.app/docs/en/deploy/lbctl#status-and-diagnostics)
 
@@ -141,7 +141,7 @@ lbctl logs --tail 1000
 ```
 <!-- {: data-highlight="lbctl start; lbctl stop; lbctl restart; lbctl logs"} -->
 
-Native logs rotate under `logs/langbot.log` in the instance directory. Docker deployments add `--service langbot_plugin_runtime` for plugin logs.
+Native logs rotate at `logs/langbot.log`. Docker: add `--service langbot_plugin_runtime` for plugin logs.
 
 See: [Manage with lbctl](https://langbot.app/docs/en/deploy/lbctl#start-stop-and-logs)
 
@@ -154,7 +154,7 @@ lbctl upgrade --version v4.12.2 --yes
 ```
 <!-- {: data-highlight="lbctl upgrade"} -->
 
-Upgrades back up data first and restore the old version if the new one fails its health check. `lbctl update` upgrades lbctl itself, not LangBot.
+Upgrades back up data first and roll back on a failed health check. `lbctl update` upgrades lbctl itself.
 
 See: [Manage with lbctl](https://langbot.app/docs/en/deploy/lbctl#upgrade-langbot)
 
@@ -166,7 +166,7 @@ lbctl uninstall --purge-data --yes
 ```
 <!-- {: data-highlight="lbctl uninstall"} -->
 
-Uninstall stops the service but keeps data under `~/.langbot/instances/<name>`. Add `--purge-data` to delete the instance data too.
+Uninstall stops the service; data stays in `~/.langbot/instances/<name>` unless `--purge-data`.
 
 See: [Manage with lbctl](https://langbot.app/docs/en/deploy/lbctl#uninstall)
 
@@ -181,7 +181,7 @@ lbctl --context remote bot list
 ```
 <!-- {: data-highlight="lbctl context add"} -->
 
-Local installs connect automatically. Remote and Cloud instances take an API key from the WebUI, passed by environment variable, never on the command line.
+Local installs connect automatically. Remote/Cloud: pass the WebUI API key by environment variable, never on the CLI.
 
 See: [LangBot CLI](https://github.com/langbot-app/langbot-cli#configure-remote-instances)
 
@@ -196,7 +196,7 @@ docker compose --profile all up -d
 ```
 <!-- {: data-highlight="docker compose"} -->
 
-The dashboard listens on `http://localhost:5300`. Restrict dashboard and runtime ports to trusted sources on a server.
+Dashboard: `http://localhost:5300`. On a server, restrict dashboard and runtime ports.
 
 See: [Docker deployment](https://langbot.app/docs/en/deploy/langbot/docker)
 
@@ -208,7 +208,7 @@ See: [Docker deployment](https://langbot.app/docs/en/deploy/langbot/docker)
 | `rockchin/langbot:latest-milvus` | **Milvus** |
 | `rockchin/langbot:latest-valkey` | **Valkey Search** |
 
-The default image ships Chroma, Qdrant, and pgvector support. Swap only the `langbot` service tag, then `pull` and `up -d` again.
+Default image ships Chroma, Qdrant, and pgvector. Swap only the `langbot` tag, then `pull` and `up -d`.
 
 See: [Docker deployment](https://langbot.app/docs/en/deploy/langbot/docker#optional-vector-store-images-optional)
 
@@ -222,7 +222,7 @@ lbctl status
 ```
 <!-- {: data-highlight="adopt"} -->
 
-Adoption leaves the Compose file unchanged. Afterwards `status`, `upgrade`, and `logs` work through lbctl; re-run `adopt` after hand-editing the Compose file.
+The Compose file is unchanged; `status`/`upgrade`/`logs` now work via lbctl. Re-run `adopt` after hand edits.
 
 See: [Manage with lbctl](https://langbot.app/docs/en/deploy/lbctl#bring-an-existing-docker-compose-deployment-under-lbctl)
 
@@ -240,7 +240,7 @@ lbctl model list --type llm
 ```
 <!-- {: data-highlight="lbctl model create"} -->
 
-The WebUI asks for model name, provider, request URL, and API key. The first model you add becomes the default Chat's model. For the CLI, `--help` on each command shows the YAML body shape.
+WebUI: name, provider, request URL, API key. First model added becomes the default Chat's. CLI: `--help` shows each YAML body.
 
 See: [Models](https://langbot.app/docs/en/usage/models/readme)
 
@@ -252,7 +252,7 @@ lbctl model test <uuid> --type llm
 ```
 <!-- {: data-highlight="lbctl model test"} -->
 
-Enable **Tool Use** on the model whenever MCP tools, sandbox tools, or Skills should be callable. Without it, bound tools never run.
+Enable **Tool Use** for MCP/sandbox tools or Skills. Without it, bound tools never run.
 
 See: [Models](https://langbot.app/docs/en/usage/models/readme#custom-models)
 
@@ -268,7 +268,7 @@ See: [Models](https://langbot.app/docs/en/usage/models/readme#custom-models)
 | **LM Studio** | Local OpenAI-compatible server |
 | **OpenRouter** | Aggregated models gateway |
 
-LangBot fronts providers with LiteLLM, so other OpenAI-compatible endpoints work too. LangBot Models adds starter quota once you initialize with a LangBot Space account.
+Providers are fronted by LiteLLM — other OpenAI-compatible endpoints work too. LangBot Models adds starter quota after Space account init.
 
 See: [Features](https://langbot.app/docs/en/insight/features#model-and-agent-platform-support)
 
@@ -280,7 +280,7 @@ See: [Features](https://langbot.app/docs/en/insight/features#model-and-agent-pla
 | `seekdb-built-in` | Embedding, needs SeekDB extra |
 | **Rerank model** | Optional top-K re-scoring |
 
-Embedding models power knowledge bases. Rerank is optional: without one, retrieval results keep their original order.
+Embedding powers knowledge bases. Rerank is optional; without it, results keep their original order.
 
 See: [Models](https://langbot.app/docs/en/usage/models/readme#embedding-model)
 
@@ -293,7 +293,7 @@ See: [Models](https://langbot.app/docs/en/usage/models/readme#embedding-model)
 3. Under **Event routing**, bind `message.received` to a Chat or Agent.
 4. Save, enable the bot, and send a test message.
 
-Bots hand events to a Chat, Agent, workflow, or plugin processor via routes. One route can override the bot's default message policy.
+Bots route events to a Chat, Agent, workflow, or plugin. A route can override the bot's message policy.
 
 See: [Bots](https://langbot.app/docs/en/usage/platforms/readme)
 
@@ -305,7 +305,7 @@ See: [Bots](https://langbot.app/docs/en/usage/platforms/readme)
 | **Safety** | Content filter, rate limit |
 | **Output** | Long text, delay, @sender, quoting |
 
-Trigger rules decide when a bot answers in groups. **Reply to commands in groups without @** lets `/help` work without a mention.
+Trigger rules gate group replies. **Reply to commands in groups without @** lets `/help` work unmentioned.
 
 See: [Bots](https://langbot.app/docs/en/usage/platforms/readme#event-routing-plugins-and-message-policy)
 
@@ -325,7 +325,7 @@ See: [Bots](https://langbot.app/docs/en/usage/platforms/readme#event-routing-plu
 | **WeChat** | Personal and Official Account |
 | **WhatsApp** | Business Cloud API, community |
 
-Webhook platforms (Slack webhook mode, LINE, Lark, WeCom) need a public HTTPS callback. Socket Mode and polling adapters do not.
+Webhook platforms (Slack webhook, LINE, Lark, WeCom) need public HTTPS. Socket Mode and polling adapters don't.
 
 See: [Platform support](https://langbot.app/docs/en/insight/platform-features)
 
@@ -338,7 +338,7 @@ Intents: Server Members + Message Content
 ```
 <!-- {: data-highlight="Server Members; Message Content"} -->
 
-Create the app in the Discord Developer Portal, enable both privileged intents, then install the bot with View Channels, Send Messages, Embed Links, Attach Files, Read Message History, and Add Reactions permissions.
+In the Developer Portal, enable both privileged intents, then install with View Channels, Send Messages, Embed Links, Attach Files, Read Message History, and Add Reactions.
 
 See: [Discord](https://langbot.app/docs/en/usage/platforms/discord), [Discord bot snippet](/langbot-discord)
 
@@ -349,7 +349,7 @@ lbctl bot list
 lbctl logs -f
 ```
 
-Enter the token BotFather returns, bind `message.received`, enable, then click **Start** in the bot's DM and send a test message. Telegram uses long polling, so no inbound webhook is needed.
+Paste the BotFather token, bind `message.received`, enable, click **Start** in the DM, send a test. Long polling — no inbound webhook needed.
 
 See: [Telegram](https://langbot.app/docs/en/usage/platforms/telegram), [Telegram bot snippet](/langbot-telegram)
 
@@ -365,7 +365,7 @@ Bot Token: xoxb-...
 ```
 <!-- {: data-highlight="connections:write"} -->
 
-The App-Level Token needs the `connections:write` scope. Webhook mode instead needs a public HTTPS endpoint copied from the bot page into Slack's Event Subscriptions as the Request URL.
+App-Level Token needs the `connections:write` scope. Webhook: paste your public URL into Slack's Event Subscriptions as the Request URL.
 
 See: [Slack](https://langbot.app/docs/en/usage/platforms/slack), [Slack bot snippet](/langbot-slack)
 
@@ -381,7 +381,7 @@ See: [Slack](https://langbot.app/docs/en/usage/platforms/slack), [Slack bot snip
 | **Coze** | Existing Coze bot |
 | **Langflow** | Existing Langflow flow |
 
-A Chat (formerly Pipeline) holds the runner, model, and prompt. New bots route to the default Chat until you bind another one. The built-in runner is the "Local Agent" some docs name.
+Chat (formerly Pipeline) holds runner, model, prompt. New bots route to the default Chat; the built-in runner is docs' "Local Agent".
 
 See: [Chat](https://langbot.app/docs/en/usage/pipelines/readme)
 
@@ -395,7 +395,7 @@ See: [Chat](https://langbot.app/docs/en/usage/pipelines/readme)
 | **Separate per member** | Each member, own conversation (default) |
 | **Shared by group** | Whole group, one conversation |
 
-The setting lives under the Chat's **Runner**. Resetting one member also resets the shared group conversation when shared.
+Under the Chat's **Runner**. Resetting one member also resets shared group memory.
 
 See: [Chat](https://langbot.app/docs/en/usage/pipelines/readme#group-chat-context)
 
@@ -414,7 +414,7 @@ See: [Chat](https://langbot.app/docs/en/usage/pipelines/readme#group-chat-contex
 | `group_name` | Group name, if any |
 | `sender_name` | Sender name |
 
-External runners like Dify receive these as workflow start variables. Add the ones your start node needs, such as `launcher_type`.
+External runners (e.g. Dify) get these as start variables — add the ones your start node needs.
 
 See: [Chat](https://langbot.app/docs/en/usage/pipelines/readme#conversation-variables)
 
@@ -430,7 +430,7 @@ lbctl plugin list
 ```
 <!-- {: data-highlight="lbctl plugin install"} -->
 
-The WebUI also installs `.lbpkg` uploads and marketplace picks, choosing the latest version compatible with your LangBot release.
+Also installs `.lbpkg` uploads; marketplace picks the latest version matching your LangBot release.
 
 See: [Plugins](https://langbot.app/docs/en/plugin/plugin-intro#installing-plugins)
 
@@ -443,7 +443,7 @@ lbctl plugin upgrade <author> <name> --wait
 ```
 <!-- {: data-highlight="lbctl plugin config; lbctl plugin upgrade"} -->
 
-Installing is not enough: enable the plugin on each bot under **Plugins & commands**, then fill its config page. Only marketplace plugins offer in-place updates.
+Install ≠ enable: turn it on per bot under **Plugins & commands**, fill its config page. Only marketplace plugins update in place.
 
 See: [Plugins](https://langbot.app/docs/en/plugin/plugin-intro#plugin-management)
 
@@ -455,7 +455,7 @@ lbctl mcp-server test <name> --wait
 ```
 <!-- {: data-highlight="lbctl mcp-server test"} -->
 
-MCP servers (stdio or HTTP) extend the built-in Agent with external tools. Tools only fire when the model's **Tool Use** capability is on.
+MCP servers (stdio/HTTP) add external tools to the built-in Agent — only when **Tool Use** is on.
 
 See: [MCP server](https://langbot.app/docs/en/usage/mcp/readme)
 
@@ -467,7 +467,7 @@ lbctl skill install upload --dir ./my-skill
 ```
 <!-- {: data-highlight="lbctl skill install"} -->
 
-Skills are on-demand instruction packs the Agent pulls into context when a task matches. Installs take a directory or a `.zip` upload.
+Skills are instruction packs pulled into context on a match. Install from a directory or `.zip`.
 
 See: [Skills](https://langbot.app/docs/en/usage/skills/readme)
 
@@ -482,7 +482,7 @@ lbctl knowledge-base ingest <uuid> --dir ./documents --wait
 ```
 <!-- {: data-highlight="lbctl knowledge-base create; lbctl knowledge-base ingest"} -->
 
-Uploads cap at 10 MiB per file. `--dir` imports a tree recursively; `--wait` follows each ingestion task to completion.
+Per-file cap: 10 MiB. `--dir` imports recursively; `--wait` follows tasks to completion.
 
 See: [Knowledge base](https://langbot.app/docs/en/usage/knowledge/readme)
 
@@ -492,7 +492,7 @@ See: [Knowledge base](https://langbot.app/docs/en/usage/knowledge/readme)
 2. Configure its embedding model (built-in Chroma needs none).
 3. In the Chat, set the runner to **Local Agent** and select it.
 
-Binding only works with the **Local Agent** runner. Add a rerank model under the Chat to keep the top-K (default 5) results.
+Works only with the **Local Agent** runner. Rerank under the Chat keeps top-K results (default 5).
 
 See: [Knowledge base](https://langbot.app/docs/en/usage/knowledge/readme#using-the-knowledge-base)
 
@@ -514,7 +514,7 @@ storage:
 ```
 <!-- {: data-highlight="webhook_prefix"} -->
 
-Runtime config lives in `data/config.yaml`, generated on first start. Set `api.webhook_prefix` to your public URL for webhook platforms, and keep `global_api_key` empty on untrusted networks.
+Generated at `data/config.yaml` on first start. Set `api.webhook_prefix` for webhook platforms; leave `global_api_key` empty on untrusted networks.
 
 See: [System settings](https://langbot.app/docs/en/deploy/settings)
 
@@ -527,6 +527,6 @@ See: [System settings](https://langbot.app/docs/en/deploy/settings)
 | `5410` | Sandbox / Box (native) |
 | `2280-2285` | Adapter ports (Docker) |
 
-Native installs need 5401 and 5410 free, so run multiple instances with Docker. The HTTP port itself is set at install time.
+Multiple instances need Docker: native ports 5401/5410 must be free. HTTP port is set at install.
 
 See: [Manage with lbctl](https://langbot.app/docs/en/deploy/lbctl#install-options)

@@ -1,6 +1,6 @@
 ---
 title: Droidspaces
-subtitle: Linux containers on Android
+subtitle: Linux container runtime
 description: "Droidspaces commands: check, start, enter, stop, networking, config and JSON status. Copy-paste reference with examples."
 logo: { set: icon-park-outline, name: android }
 category: Containers
@@ -145,9 +145,15 @@ See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 ### Show running containers
 
 ```bash
+# name and PID, as text
 sudo droidspaces show
 ```
 <!-- {: data-highlight="show"} -->
+
+```bash
+# JSON: OS, addresses, uptime, CPU and RAM
+sudo droidspaces --json show
+```
 
 #### Output
 

@@ -112,6 +112,8 @@ See: [Lexical conventions](https://www.lua.org/manual/5.4/manual.html#3.1)
 ### Conditionals
 
 ```lua
+local score = 85
+
 if score >= 90 then
   print("A")
 elseif score >= 80 then
@@ -133,9 +135,11 @@ for i = 1, 3 do print(i) end        -- 1, 2, 3
 
 for i = 10, 1, -2 do print(i) end   -- 10, 8, 6, 4, 2
 
+local t = { "a", "b" }
 for k, v in pairs(t) do  -- generic for, order unspecified
 end
 
+local n = 3
 while n > 0 do
   n = n - 1
 end

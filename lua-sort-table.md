@@ -37,6 +37,7 @@ print(table.concat(nums, ","))
 <!-- {: .-snippet} -->
 
 ```lua
+local nums = { 3, 1, 4, 1, 5 }
 table.sort(nums, function(a, b)
   return a > b
 end)

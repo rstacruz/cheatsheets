@@ -211,7 +211,7 @@ agent -p --force "upgrade the test runner"
 ```
 <!-- {: data-highlight="-p"} -->
 
-Print mode follows session approval rules but cannot ask: allowlisted edits run, the rest is rejected.
+Print mode follows approval rules but cannot ask: allowlisted edits run, the rest is rejected.
 
 Add `--force` to run what it would reject; outside-workspace writes stay blocked.
 

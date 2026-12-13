@@ -67,7 +67,7 @@ See: [Installation](https://docs.atuin.sh/latest/guide/installation/)
 
 <!-- {: .-shortcuts .-headers} -->
 
-Atuin records the directory, duration, exit code, host, and session of every command. Pressing `Ctrl-R` inside search cycles the filter mode: global, host, session, workspace, directory, then session-preload.
+Atuin records the directory, duration, exit code, host, and session of every command. Pressing `Ctrl-R` cycles the filter mode: global, host, session, workspace, directory, then session-preload.
 
 See: [Basic usage](https://docs.atuin.sh/latest/guide/basic-usage/)
 
@@ -158,7 +158,7 @@ Total commands:   4
 Unique commands:  3
 ```
 
-Pass a period (`week`, `month`, or `year`), `-c` for the top-N count, or `--filter-mode directory` to scope it. The `[stats]` `common_subcommands` setting counts subcommands like `git status` separately.
+Pass a period (`week`, `month`, or `year`), `-c` for top-N count, or `--filter-mode directory` to scope it. The `[stats]` `common_subcommands` setting counts subcommands like `git status` separately.
 
 See: [stats reference](https://docs.atuin.sh/latest/reference/stats/)
 

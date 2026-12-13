@@ -95,7 +95,7 @@ grok update --channel unified        # legacy Grok CLI
 ```
 <!-- {: data-highlight="cursor-agent update --channel grok"} -->
 
-Formerly Cursor CLI: `agent` (also `cursor-agent`) and its API automations keep working; `grok agent stdio` is only the ACP adapter. Switch `@Cursor` mentions to `@Build` from December 7.
+Formerly Cursor CLI: `agent` (also `cursor-agent`) and its API automations keep working; `grok agent stdio` is the ACP adapter. Switch `@Cursor` mentions to `@Build` from December 7.
 
 See: [Grok Build 2.0 guide](https://docs.grok.com/build/whats-new)
 

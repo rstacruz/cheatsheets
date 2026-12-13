@@ -924,7 +924,7 @@ gh event listen \
 ```
 <!-- {: data-highlight="--jq .data.conclusion"} -->
 
-`gh event listen` exits after the first event; `--follow` keeps listening, and `--timeout 30m` gives up. It is a preview on github.com for accounts enabled for event subscriptions.
+`gh event listen` exits after the event; `--follow` keeps listening, and `--timeout 30m` gives up. It is a preview on github.com for accounts enabled for event subscriptions.
 
 See: [gh event listen](https://cli.github.com/manual/gh_event_listen)
 

@@ -154,7 +154,7 @@ git worktree unlock ../hotfix
 ```
 <!-- {: data-highlight="git worktree lock"} -->
 
-Locking prevents `prune`, `move`, and `remove` from touching the entry. Use it for worktrees on removable or network paths. `add --lock` locks at creation without a race window.
+Locking prevents `prune`, `move`, `remove` from touching the entry. Use it for worktrees on removable or network paths. `add --lock` locks at creation without a race window.
 
 See: [git worktree lock](https://git-scm.com/docs/git-worktree#_commands)
 

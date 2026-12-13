@@ -502,7 +502,7 @@ hermes -w -z "Fix issue #123"
 ```
 <!-- {: data-highlight="/worktree new"} -->
 
-Exiting an interactive session asks whether to keep or archive a dirty tree. One-shot runs keep it for the stale sweep; `hermes worktree restore` brings an archive back.
+Exiting an interactive session asks whether to keep or archive a dirty tree. One-shot runs keep it for stale sweep; `hermes worktree restore` brings an archive back.
 
 See: [Git worktrees](https://hermesagent.com/docs/user-guide/git-worktrees)
 

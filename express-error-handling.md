@@ -32,7 +32,7 @@ app.use((err, req, res, next) => {
 ```
 <!-- {: data-highlight="(err, req, res, next)"} -->
 
-**Catches errors.** It receives errors passed with `next(err)`; register it last, after routes, and give it four parameters to mark it as an error handler. See [error handling](https://expressjs.com/en/5x/guide/error-handling.html).
+**Catches errors.** It receives errors passed with `next(err)`; register it last, after routes, and give four parameters to mark it as an error handler. See [error handling](https://expressjs.com/en/5x/guide/error-handling.html).
 
 ### Async errors
 <!-- {: .-snippet} -->

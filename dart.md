@@ -264,7 +264,7 @@ doubler(21); // 42
 ```
 <!-- {: data-highlight="Function(int)"} -->
 
-Anonymous functions are values: store one in a variable, pass it around, or return it. `typedef` names that function type, such as `int Function(int)`, so signatures stay readable.
+Anonymous functions are values: store one in a variable, pass it, or return it. `typedef` names that function type, such as `int Function(int)`, so signatures stay readable.
 
 See: [Functions as values](https://dart.dev/language/functions#functions-as-first-class-objects), [Typedefs](https://dart.dev/language/typedefs)
 

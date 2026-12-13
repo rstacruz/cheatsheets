@@ -75,7 +75,7 @@ See: [Front doors](https://www.aihero.dev/skills-grilling)
 ```
 <!-- {: data-highlight="➡️"} -->
 
-The whole frontier arrives at once. Each question is numbered, titled, and followed by a recommendation on its own `➡️` line. Word questions so "yes" accepts the recommendation.
+The frontier arrives at once. Each question is numbered, titled, and followed by a recommendation on its own `➡️` line. Word questions so "yes" accepts the recommendation.
 
 See: [grilling SKILL.md](https://github.com/mattpocock/skills/blob/v1.3.2/skills/productivity/grilling/SKILL.md)
 

@@ -401,7 +401,7 @@ hc attach web
 hc ls
 ```
 
-`hc run` waits and returns the exit code; `--bg` returns at once. After 180 seconds `hc run` leaves the program running and prints its address. Detach with `ctrl+\`.
+`hc run` waits and returns the exit code; `--bg` returns once. After 180 seconds `hc run` leaves the program running and prints its address. Detach with `ctrl+\`.
 
 See: [herdr-core](https://herdr.dev/core/)
 

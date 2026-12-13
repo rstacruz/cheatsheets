@@ -184,7 +184,7 @@ See: [Tags](https://beancount.github.io/docs/beancount_language_syntax/#tags)
 ```
 <!-- {: data-highlight="; 37.45 USD"} -->
 
-At most one posting in a transaction may omit its amount; Beancount fills it in, inserting one posting per commodity as needed so the weights sum to zero.
+At most one posting in a transaction may omit its amount; Beancount fills it in, inserting one posting per commodity so the weights sum to zero.
 
 See: [Amount interpolation](https://beancount.github.io/docs/beancount_language_syntax/#amount-interpolation)
 

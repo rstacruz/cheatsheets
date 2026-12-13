@@ -31,7 +31,7 @@ done
 ```
 <!-- {: data-highlight="break"} -->
 
-**Leaves the loop early.** It exits as soon as the test passes: nothing after `break` in the body runs, and the loop does not resume. See [looping constructs](https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html).
+**Leaves the loop early.** It exits when the test passes: nothing after `break` in the body runs, and the loop does not resume. See [looping constructs](https://www.gnu.org/software/bash/manual/html_node/Looping-Constructs.html).
 
 ### Skip an iteration
 <!-- {: .-snippet} -->

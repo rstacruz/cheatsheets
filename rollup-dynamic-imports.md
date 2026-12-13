@@ -7,10 +7,10 @@ category: Build tools
 layout: snippet
 parent: /rollup
 description: 'Set `output.dir` and use `import(''./feature.js'')` to emit one chunk per dynamic import; `output.file` fails on multiple chunks.'
-last_verified_with: 'Rollup 4.69.1.'
+last_verified_with: 'Rollup 4.71.0.'
 created_at: 2026-12-01
 updated: 2026-12-01
-last_verified_at: 2026-12-01
+last_verified_at: 2026-12-14
 fragments:
   - "chunkFileNames"
   - ".then("

@@ -5,11 +5,11 @@ logo: { src: /assets/logos/rollup.svg }
 category: Build tools
 created_at: 2017-11-02
 updated: 2026-11-18
-last_verified_at: 2026-11-18
+last_verified_at: 2026-12-14
 authors:
   - github: ryanSN
 tier: t2
-last_verified_with: "rollup 4.68.8."
+last_verified_with: "rollup 4.71.0."
 fragments:
   - "rollup -c"
   - "rollup -c -w"

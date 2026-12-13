@@ -40,5 +40,5 @@
   <!-- Arrow on shared centreline y=100; head touches right panel border -->
   <line class="arrow" x1="150" y1="100" x2="262" y2="100" />
   <path class="head" d="M270 100 l-8 -4.5 v9 z" />
-  <text class="fit-label" x="210" y="88" text-anchor="middle" textLength="108" lengthAdjust="spacingAndGlyphs">.fit(X_train, y_train)</text>
+  <text class="fit-label" x="210" y="88" text-anchor="middle">.fit(X_train, y_train)</text>
 </svg>

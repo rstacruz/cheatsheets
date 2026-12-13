@@ -10,11 +10,12 @@
   <rect class="panel" x="12" y="16" width="396" height="48" rx="6" />
   <text class="code" x="32" y="46"><tspan class="kw">theorem</tspan> one_eq_one : 1 = 1 := by rfl</text>
 
-  <line class="underline" x1="94.4" y1="76" x2="172.4" y2="76" />
-  <line class="underline" x1="195.8" y1="76" x2="234.8" y2="76" />
-  <line class="underline" x1="266" y1="76" x2="312.8" y2="76" />
+  <!-- Underline/label positions measured against the site mono font: 6.5px per char at 13px (0.5em), text starts x=32 -->
+  <line class="underline" x1="84" y1="76" x2="149" y2="76" />
+  <line class="underline" x1="168.5" y1="76" x2="201" y2="76" />
+  <line class="underline" x1="227" y1="76" x2="266" y2="76" />
 
-  <text class="label" x="133.4" y="90" text-anchor="middle">Name</text>
-  <text class="label" x="215.3" y="90" text-anchor="middle">Claim</text>
-  <text class="label" x="289.4" y="90" text-anchor="middle">Proof</text>
+  <text class="label" x="116.5" y="90" text-anchor="middle">Name</text>
+  <text class="label" x="184.8" y="90" text-anchor="middle">Claim</text>
+  <text class="label" x="246.5" y="90" text-anchor="middle">Proof</text>
 </svg>

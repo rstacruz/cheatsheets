@@ -16,22 +16,22 @@
     .fig-numpy-slicing .head { fill: var(--primary); }
   </style>
 
-  <!-- Numbered callouts directly over the segments they name: "1:" centred at x=187, ":2" at x=249 -->
-  <circle class="callout" cx="187" cy="14" r="10" />
-  <text class="callout-num" x="187" y="18">1</text>
-  <circle class="callout" cx="249" cy="14" r="10" />
-  <text class="callout-num" x="249" y="18">2</text>
-  <line class="tick" x1="187" y1="24" x2="187" y2="30" />
-  <line class="tick" x1="249" y1="24" x2="249" y2="30" />
+  <!-- Numbered callouts directly over the segments they name: "1:" centred at x=195.5, ":2" at x=242.5 (13px per char at 26px font, 0.5em) -->
+  <circle class="callout" cx="195.5" cy="14" r="10" />
+  <text class="callout-num" x="195.5" y="18">1</text>
+  <circle class="callout" cx="242.5" cy="14" r="10" />
+  <text class="callout-num" x="242.5" y="18">2</text>
+  <line class="tick" x1="195.5" y1="24" x2="195.5" y2="30" />
+  <line class="tick" x1="242.5" y1="24" x2="242.5" y2="30" />
 
   <!-- Syntax line, one segment per text element so callouts stay centred -->
-  <text class="syntax" x="140" y="54">a[</text>
-  <text class="syntax" x="171" y="54">1:</text>
-  <text class="syntax" x="202" y="54">, </text>
-  <text class="syntax" x="234" y="54">:2</text>
-  <text class="syntax" x="265" y="54">]</text>
-  <line class="underline" x1="171" y1="62" x2="202" y2="62" />
-  <line class="underline" x1="234" y1="62" x2="265" y2="62" />
+  <text class="syntax" x="151.5" y="54">a[</text>
+  <text class="syntax" x="177.5" y="54">1:</text>
+  <text class="syntax" x="203.5" y="54">, </text>
+  <text class="syntax" x="229.5" y="54">:2</text>
+  <text class="syntax" x="255.5" y="54">]</text>
+  <line class="underline" x1="177.5" y1="62" x2="203.5" y2="62" />
+  <line class="underline" x1="229.5" y1="62" x2="255.5" y2="62" />
 
   <!-- Legend, in reading order -->
   <circle class="callout" cx="82" cy="80" r="9" />

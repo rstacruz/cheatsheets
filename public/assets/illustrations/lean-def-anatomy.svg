@@ -10,13 +10,14 @@
   <rect class="panel" x="12" y="16" width="396" height="48" rx="6" />
   <text class="code" x="32" y="46"><tspan class="kw">def</tspan> twice (n : <tspan class="kw">Nat</tspan>) : <tspan class="kw">Nat</tspan> := n + n</text>
 
-  <line class="underline" x1="63.2" y1="76" x2="102.2" y2="76" />
-  <line class="underline" x1="110" y1="76" x2="180.2" y2="76" />
-  <line class="underline" x1="203.6" y1="76" x2="227" y2="76" />
-  <line class="underline" x1="258.2" y1="76" x2="297.2" y2="76" />
+  <!-- Underline/label positions measured against the site mono font: 6.5px per char at 13px (0.5em), text starts x=32 -->
+  <line class="underline" x1="58" y1="76" x2="90.5" y2="76" />
+  <line class="underline" x1="97" y1="76" x2="155.5" y2="76" />
+  <line class="underline" x1="175" y1="76" x2="194.5" y2="76" />
+  <line class="underline" x1="220.5" y1="76" x2="253" y2="76" />
 
-  <text class="label" x="82.7" y="90" text-anchor="middle">Name</text>
-  <text class="label" x="145.1" y="90" text-anchor="middle">Input type</text>
-  <text class="label" x="215.3" y="90" text-anchor="middle">Result type</text>
-  <text class="label" x="277.7" y="90" text-anchor="middle">Body</text>
+  <text class="label" x="74.3" y="90" text-anchor="middle">Name</text>
+  <text class="label" x="126.3" y="90" text-anchor="middle">Input type</text>
+  <text class="label" x="184.8" y="90" text-anchor="middle">Result type</text>
+  <text class="label" x="236.8" y="90" text-anchor="middle">Body</text>
 </svg>

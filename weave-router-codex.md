@@ -3,7 +3,7 @@ title: How to install Weave Router for Codex
 link_title: Weave Router for Codex
 subtitle: Route Codex through Weave
 logo: { src: /assets/logos/weave-router.svg }
-category: Agents
+category: API
 layout: snippet
 parent: /weave-router
 description: 'Run `npx @weave-os/router --codex` to route Codex through Weave Router as `weave-auto`; run `off --codex` to return to your ChatGPT login.'

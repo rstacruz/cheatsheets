@@ -3,7 +3,7 @@ title: How to self-host Weave Router
 link_title: Self-host Weave Router
 subtitle: Run the router yourself
 logo: { src: /assets/logos/weave-router.svg }
-category: Agents
+category: API
 layout: snippet
 parent: /weave-router
 description: 'Clone weave-os/router, add a provider key to `.env.local`, then run `make full-setup` for a local router at `localhost:8080`.'

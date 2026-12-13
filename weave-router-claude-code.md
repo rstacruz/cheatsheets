@@ -3,7 +3,7 @@ title: How to install Weave Router for Claude Code
 link_title: Weave Router for Claude Code
 subtitle: Route Claude Code through Weave
 logo: { src: /assets/logos/weave-router.svg }
-category: Agents
+category: API
 layout: snippet
 parent: /weave-router
 description: 'Run `npx @weave-os/router --claude` to route Claude Code through Weave Router; use `off --claude` to go direct to Anthropic.'

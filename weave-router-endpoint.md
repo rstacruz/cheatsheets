@@ -3,7 +3,7 @@ title: How to point any client at Weave Router
 link_title: Weave Router endpoint setup
 subtitle: Endpoint-only client integration
 logo: { src: /assets/logos/weave-router.svg }
-category: Agents
+category: API
 layout: snippet
 parent: /weave-router
 description: 'Point any OpenAI-compatible client at `https://router.weaveos.com/v1` with model `weave-auto` and an `rk_` key; no SDK change needed.'

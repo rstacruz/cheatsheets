@@ -2,7 +2,7 @@
 title: Weave Router
 subtitle: Model router for AI agents
 logo: { src: /assets/logos/weave-router.svg }
-category: Agents
+category: API
 tier: t1
 created_at: 2026-12-13
 updated: 2026-12-13

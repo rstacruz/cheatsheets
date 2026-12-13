@@ -28,7 +28,7 @@ infisical scan --verbose
 ```
 <!-- {: data-highlight="infisical scan"} -->
 
-**Scans every branch locally.** By default the CLI reads `git log -p` for all commits on all branches, with no Infisical login needed. The `git-changes` and `install` cards below cover the working tree and the pre-commit hook. See [scan](https://infisical.com/docs/cli/reference#scan).
+**Scans every branch locally.** The CLI reads `git log -p` for all commits on all branches; no login needed. `git-changes` and `install` below cover the working tree and hook. See [scan](https://infisical.com/docs/cli/reference#scan).
 
 ### Scan staged changes
 <!-- {: .-snippet} -->

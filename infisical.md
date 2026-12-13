@@ -76,7 +76,7 @@ infisical login status
 ```
 <!-- {: data-highlight="login status"} -->
 
-Opens a browser sign-in; `-i` prompts in the terminal on headless machines. EU and self-hosted instances take `--domain=https://eu.infisical.com`; CI uses a machine identity instead (see [machine identity login](./infisical-machine-identity)).
+Opens a browser sign-in; `-i` prompts in the terminal on headless machines. CI and containers use a machine identity instead ([machine identity login](./infisical-machine-identity)).
 
 See: [CLI quickstart](https://infisical.com/docs/cli/usage)
 
@@ -94,6 +94,9 @@ See: [CLI project configuration](https://infisical.com/docs/cli/project-config)
 ### Run with secrets
 <!-- {: .-prime} -->
 
+![Anatomy of infisical sm run: subcommand, scope flag, separator, then your command](/assets/illustrations/infisical-run-anatomy.svg "Subcommand, scope, separator, then your command.")
+<!-- {: .-figure } -->
+
 ```bash
 infisical secrets-manager run \
   --env=prod --path=/backend \
@@ -101,7 +104,7 @@ infisical secrets-manager run \
 ```
 <!-- {: data-highlight="secrets-manager run"} -->
 
-Injects secrets as environment variables and starts the command — nothing hits disk. `--env`/`--path` pick the scope (defaults `dev` and `/`); `infisical run` and `infisical sm run` are short aliases. `--prefer-local-env` keeps shell values; `PATH`-like names are never injected.
+`infisical run` and `infisical sm run` are short aliases. Nothing hits disk, `PATH`-like names are never injected, and `--prefer-local-env` keeps shell values.
 
 See: [secrets-manager run](https://infisical.com/docs/cli/reference#secrets-manager-run), [run a command](./infisical-run), [Docker](./infisical-docker)
 
@@ -134,7 +137,7 @@ export INFISICAL_TOKEN=$(infisical \
 ```
 <!-- {: data-highlight="--method=universal-auth"} -->
 
-For CI, containers, and scripts, `--plain --silent` prints only the short-lived token, stored in `INFISICAL_TOKEN`. Machine-identity `run`/`secrets`/`export` ignore `.infisical.yaml`'s project — pass `--projectId` there; EU/self-hosted also needs `INFISICAL_DOMAIN`.
+For CI and scripts, `--plain --silent` prints only the token into `INFISICAL_TOKEN`. Machine-identity `run`/`secrets`/`export` ignore `.infisical.yaml` — pass `--projectId`; EU/self-hosted also needs `INFISICAL_DOMAIN`.
 
 See: [Universal Auth](https://infisical.com/docs/documentation/platform/identities/universal-auth), [run in CI](./infisical-machine-identity)
 
@@ -153,7 +156,7 @@ infisical secrets-manager secrets create \
 infisical secrets-manager secrets create --file=./.env
 ```
 
-Fails without writing anything if a name already exists (`secret_exists`) — use `update` for existing secrets. `NAME=@path` reads the value from a file. `--type=personal` overrides a shared secret only for you; `--tag=backend` attaches a tag.
+Fails atomically if a name exists (`secret_exists`); use `update` for existing secrets. `NAME=@path` reads from a file, `--type=personal` overrides only for you, `--tag=backend` attaches a tag.
 
 See: [secrets create](https://infisical.com/docs/cli/reference#secrets-manager-secrets-create)
 
@@ -172,7 +175,7 @@ infisical secrets-manager secrets delete \
 ```
 <!-- {: data-highlight="secrets delete"} -->
 
-`update` fails if a name is missing; `create` adds it. `delete` defaults to your personal override, so pass `--type=shared` for the shared secret. Result tables mask values unless `--show-values` is passed.
+`update` fails on missing names; `create` adds them. `delete` defaults to your personal override — `--type=shared` deletes the shared secret. Values stay masked unless `--show-values`.
 
 See: [secrets update](https://infisical.com/docs/cli/reference#secrets-manager-secrets-update), [secrets delete](https://infisical.com/docs/cli/reference#secrets-manager-secrets-delete)
 
@@ -198,7 +201,7 @@ infisical secrets-manager secrets export --output-file=./.env
 | `dotenv-eval` | quoted, `eval`-safe lines |
 | `json`, `yaml`, `csv` | structured documents |
 
-Regenerate exported files as values change; prefer `run` when the process can take environment variables. `--template=./secrets.tmpl` renders a Go template; it picks its own project and environment, and other export flags are ignored.
+`--template=./secrets.tmpl` renders a Go template with its own project/environment; other export flags are ignored. Prefer `run` when possible — exported files go stale.
 
 See: [secrets export](https://infisical.com/docs/cli/reference#secrets-manager-secrets-export), [export secrets](./infisical-export-secrets)
 
@@ -221,13 +224,16 @@ See: [secrets-manager folders](https://infisical.com/docs/cli/reference#secrets-
 
 ### Reference other secrets
 
+![A stored secret referencing DB_HOST resolves to the real host when fetched](/assets/illustrations/infisical-secret-reference.svg "The reference is replaced by the real value at fetch time.")
+<!-- {: .-figure } -->
+
 ```bash
 # .env, imported with --file
 DATABASE_URL=postgres://${DB_HOST}:5432/app
 ```
 <!-- {: data-highlight="${DB_HOST}"} -->
 
-`${...}` references resolve at fetch time (`${DB_HOST}` in the same environment, `${dev.DB_HOST}` across environments), as do shell expansions. Pass `--expand=false` to inject values exactly as stored.
+References resolve at fetch time (`${DB_HOST}` same environment, `${dev.DB_HOST}` across environments); `--expand=false` injects values as stored.
 
 See: [Secret referencing](https://infisical.com/docs/documentation/platform/secret-reference)
 
@@ -245,7 +251,7 @@ infisical secrets-manager projects get
 infisical secrets-manager projects create --name=my-app
 ```
 
-`projects get <slug-or-id>` also shows the project's environments. Creating makes `dev`, `staging`, and `prod` environments and prints the `infisical init` command that links the directory. The project ID is what `--projectId` takes in CI.
+`projects get <slug-or-id>` also shows the project's environments. `create` adds `dev`, `staging`, and `prod`, and prints the linking `init` command.
 
 See: [projects get](https://infisical.com/docs/cli/reference#secrets-manager-projects-get), [projects create](https://infisical.com/docs/cli/reference#secrets-manager-projects-create)
 
@@ -282,7 +288,7 @@ secrets-management:
         environment: prod
 ```
 
-The committed pointer file holds no secret values. Precedence for environment: `--env` flag, then `INFISICAL_ENVIRONMENT`, then a Git-branch mapping (`overrides.git-branch`, such as `main` → `prod`), then this file, then `dev`.
+Holds no secret values. Environment precedence: `--env`, `INFISICAL_ENVIRONMENT`, branch mapping (`main` → `prod` above), this file, then `dev`.
 
 See: [CLI project configuration](https://infisical.com/docs/cli/project-config)
 
@@ -367,7 +373,7 @@ infisical scan git-changes --staged --verbose
 ```
 <!-- {: data-highlight="git-changes"} -->
 
-Runs locally with no login, and exits non-zero when it finds leaks. `--report-path=findings.json` writes a `json`, `csv`, `sarif`, or `junit` report; `.infisical-scan.toml` tunes rules and `--baseline-path` skips known findings.
+Local, no login; exits non-zero on findings. `--report-path` writes `json`, `csv`, `sarif`, or `junit`; `.infisical-scan.toml` tunes rules, `--baseline-path` skips known findings.
 
 See: [Scan code locally](https://infisical.com/docs/documentation/platform/secret-scanning/scan-locally), [scan a repo](./infisical-scan)
 
@@ -431,7 +437,7 @@ See: [List secrets](https://infisical.com/docs/sdks/languages/node/secrets/list-
 | `infisical-cpp-sdk` | C++ |
 | `Infisical::SDK` | Perl |
 
-Every SDK logs in as a machine identity and fetches secrets at runtime; with no SDK, call the API instead. Use `run` or the Infisical Agent, which writes secrets to files, when the app needs variables only at startup.
+Every SDK logs in as a machine identity; no SDK, call the API instead. Prefer `run` or the Agent (writes secrets to files) when the app needs variables only at startup.
 
 See: [SDKs](https://infisical.com/docs/sdks/overview)
 
@@ -445,7 +451,7 @@ infisical secrets-manager dynamic-secrets lease create \
 ```
 <!-- {: data-highlight="lease create"} -->
 
-Prints expiring credentials from a dynamic secret — a database user, an SSH certificate — instead of a stored password. Keep the lease ID to renew it or revoke early with `lease delete`; `--output=json` suits scripts.
+Prints expiring credentials — a database user, an SSH certificate — not stored passwords. Keep the lease ID to renew or revoke; `--output=json` suits scripts.
 
 See: [dynamic-secrets lease create](https://infisical.com/docs/cli/reference#secrets-manager-dynamic-secrets-lease-create)
 
@@ -460,6 +466,6 @@ infisical cert-manager certificates issue \
 ```
 <!-- {: data-highlight="certificates issue"} -->
 
-Issues from a certificate profile in a PKI application, writing PEM files with `--output-certificate-file` and `--output-chain-file`; `--force` overwrites existing files. With `--csr=./request.pem`, Infisical issues for your key and returns no private key.
+Issues from a PKI profile; `--output-certificate-file`/`--output-chain-file` write PEM, `--force` overwrites. With `--csr`, Infisical issues for your key and returns no private key.
 
 See: [certificates issue](https://infisical.com/docs/cli/reference#cert-manager-certificates-issue)

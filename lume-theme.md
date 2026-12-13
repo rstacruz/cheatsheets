@@ -48,7 +48,7 @@ metas:
   site: Blog name
   description: A short description
 ```
-<!-- {: data-highlight="site:"} -->
+<!-- {: data-highlight="lang:; site:; description:"} -->
 
 **Edits site-wide settings.** The theme reads its title, description and menus from `_data.yml`; add posts as Markdown files in `posts/`. See [Simple Blog theme](https://lume.land/theme/simple-blog/).
 
@@ -61,4 +61,4 @@ npm create lume@latest my-site \
 ```
 <!-- {: data-highlight="--theme=@lumeland/theme-simple-me"} -->
 
-**Swaps the starter theme.** Official themes also include Simple Wiki (`theme-simple-wiki`), Tech CV (`theme-tech-cv`) and Emergency Site (`lume-theme-emergency-site`). See [Themes](https://lume.land/themes/).
+**Swaps the starter theme.** Official themes also include Simple Wiki (`@lumeland/theme-simple-wiki`), Tech CV (`@lumeland/theme-tech-cv`) and Emergency Site (`lume-theme-emergency-site`). See [Themes](https://lume.land/themes/).

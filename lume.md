@@ -317,7 +317,7 @@ metas:
   site: Blog name
   description: A short description
 ```
-<!-- {: data-highlight="site:"} -->
+<!-- {: data-highlight="lang:; welcome:; site:; description:"} -->
 
 Theme setup creates `_data.yml`, `posts/` and `404.md`. Edit `_data.yml` for titles and menus, and add posts as Markdown in `posts/`.
 
@@ -406,7 +406,7 @@ npm create lume@latest .
 ```
 <!-- {: data-highlight="npm create lume"} -->
 
-Run it in a Lume 3 folder: it detects `deno.json` plus `_config.ts`, asks to migrate, writes `package.json` and `tsconfig.json`, installs detected dependencies and rewrites imports. Deno files stay until you remove them.
+Run it in a Lume 3 folder: it detects `deno.json` plus `_config.ts`, writes `package.json` and `tsconfig.json`, installs detected dependencies and rewrites imports. Migration may be incomplete — build and finish by hand. Deno files stay.
 
 See: [Migrate to Lume 4](https://lume.land/docs/advanced/migrate-to-lume4/)
 

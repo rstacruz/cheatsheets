@@ -4,8 +4,8 @@ subtitle: Text processing language
 logo: { set: icon-park-outline, name: data-file }
 category: Shell
 created_at: 2026-11-18
-updated: 2026-11-18
-last_verified_at: 2026-11-18
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 last_verified_with: "awk 1.32.0."
 tier: t3
 fragments:
@@ -58,7 +58,7 @@ See: [Invoking awk](https://www.gnu.org/software/gawk/manual/gawk.html#Invoking-
 
 ### Program shape
 
-```
+```awk
 BEGIN      { ... }        # Once, before any input
 /pattern/  { ... }        # Lines matching the regex
 $3 > 100   { ... }        # Lines matching a condition

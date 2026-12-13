@@ -1,28 +1,98 @@
-import rehypePrism from '@mapbox/rehype-prism'
+import rehypeShiki from '@shikijs/rehype'
 import rehypeParse from 'rehype-parse'
 import rehypeStringify from 'rehype-stringify'
+import type { Element, ElementContent, Properties, Root } from 'hast'
 import { unified } from 'unified'
+import { visit } from 'unist-util-visit'
 import { rehypeFigures } from './figures'
 import { rehypeInlineHighlight } from './inlineHighlight'
 import { renderMarkdown } from './index'
 import { insertIntroCard, type IntroOptions } from './intro'
+import { devhintsTheme } from './theme'
 import { plugin as rehypeSectionize } from '@rstacruz/rehype-sectionize'
 
-const PRISM_CONFIG = {
-  // For a list of languages Prism supports:
-  // https://github.com/PrismJS/prism/tree/master/components
-  alias: {
-    glsl: ['wgsl'],
-    bash: ['sh', 'fish'],
-    ini: ['dosini'],
-    pug: ['jade'],
-    // "ignore" actually is for gitignore files, but it's closest to a
-    // neutral highlighting that I can find
-    ignore: [
-      // "nohighlight" was a Jekyll thing to prevent syntax highlighting
-      'nohighlight',
-      'org'
-    ]
+const SHIKI_CONFIG = {
+  theme: devhintsTheme,
+  langAlias: {
+    dosini: 'ini',
+    jinja2: 'jinja',
+    'splunk-spl': 'splunk'
+  },
+  // Tags with no Shiki grammar fall back to plain text
+  fallbackLanguage: 'text',
+  addLanguageClass: true
+}
+
+/** Splices nested `root` children into parent */
+function unwrapRootChildren(tree: Root) {
+  // Shiki wraps replacements in a `root` node, which HAST child unions
+  // do not admit; reach it through a widened view of each child.
+  const splice = (children: ElementContent[]): ElementContent[] =>
+    children.flatMap((child) => {
+      const widened = child as ElementContent | Root
+      return widened.type === 'root'
+        ? splice(widened.children as ElementContent[])
+        : [child]
+    })
+  visit(tree, 'element', (node: Element) => {
+    node.children = splice(node.children)
+  })
+}
+
+/**
+ * Shiki replaces `<pre>`, dropping hoisted attributes, and wraps the
+ * replacement in a `root` node
+ */
+
+function createPrePropsPreserver() {
+  const stash: Properties[] = []
+
+  const classList = (
+    value:
+      | Properties['className']
+      | string
+      | number
+      | boolean
+      | Array<string | number>
+      | null
+      | undefined
+  ) =>
+    Array.isArray(value)
+      ? value.map(String)
+      : String(value ?? '')
+          .split(/\s+/)
+          .filter(Boolean)
+
+  return {
+    before: () => (tree: Root) => {
+      visit(tree, 'element', (node: Element) => {
+        if (node.tagName === 'pre') stash.push(node.properties ?? {})
+      })
+    },
+    after: () => (tree: Root) => {
+      unwrapRootChildren(tree)
+      let index = 0
+      visit(tree, 'element', (node: Element) => {
+        if (node.tagName !== 'pre') return
+        const original = stash[index++]
+        if (!original) return
+        const properties: Properties = { ...node.properties }
+        // Shiki emits raw `class`/`tabindex`, not hast names
+        const shikiClasses = classList(properties.className ?? properties.class)
+        delete properties.class
+        delete properties.style
+        delete properties.tabIndex
+        delete properties.tabindex
+        const merged = [
+          ...new Set([...shikiClasses, ...classList(original.className)])
+        ]
+        if (merged.length) properties.className = merged
+        for (const [key, value] of Object.entries(original)) {
+          if (key !== 'className') properties[key] = value
+        }
+        node.properties = properties
+      })
+    }
   }
 }
 
@@ -112,10 +182,12 @@ function removeBlankHeadings(html: string): string {
  */
 
 async function processRehype(inputHtml: string): Promise<string> {
+  const preservePreProps = createPrePropsPreserver()
   const processResult = await unified()
     .use(rehypeParse)
-    // @ts-expect-error dunno how to fix this
-    .use(rehypePrism, PRISM_CONFIG)
+    .use(preservePreProps.before)
+    .use(rehypeShiki, SHIKI_CONFIG)
+    .use(preservePreProps.after)
     .use(rehypeInlineHighlight)
     .use(rehypeStringify)
     // @ts-expect-error dunno how to fix this

@@ -7,7 +7,6 @@ last_verified_with: "CSS Grid Layout Module Levels 1 and 2."
 created_at: 2018-12-07
 updated: 2026-11-25
 tier: t4
-prism_languages: [css]
 intro: |
   Create two-dimensional grid layouts with container tracks, named areas, item placement, and responsive sizing.
 links:

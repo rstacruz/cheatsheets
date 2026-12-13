@@ -5,7 +5,6 @@ description: "Fish shell syntax: variables, functions, control flow and history.
 subtitle: Interactive shell with autosuggestions
 logo: { src: /assets/logos/fishshell.svg }
 category: Shell
-prism_languages: [fish]
 last_verified_with: "fish 4.9."
 created_at: 2015-05-26
 updated: 2026-11-14

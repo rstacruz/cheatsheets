@@ -2,7 +2,6 @@
 title: editorconfig
 subtitle: Editor config format
 logo: { src: /assets/logos/editorconfig.svg, mono: true }
-prism_languages: [ini]
 weight: -1
 created_at: 2014-09-24
 updated: 2026-11-23

@@ -298,58 +298,9 @@ See: [Self-hosted production router](https://github.com/weave-os/router/blob/mai
 | `ROUTER_EXCLUDED_PROVIDERS`         | —               | Deployment-wide provider exclusion list  |
 <!-- {: .-headers} -->
 
-With the deadline fallback off (the default), an undecided request returns `503` rather than guessing a model.
+Undecided requests return `503` (no silent default). Overflow errors are the client's to compact — the router never rewrites history.
 
 See: [Routing](https://github.com/weave-os/router/blob/main/docs/CONFIGURATION.md#routing)
-
-## When routing fails
-
-### When the routed model fails
-
-![Sibling rescue works only before the first byte streams](/assets/illustrations/weave-router-rescue.svg "Before the commit point a sibling model can rescue the turn; after it, failures arrive in-stream.")
-<!-- {: .-figure } -->
-
-| Surface                | Rescue order                                        |
-| ---------------------- | --------------------------------------------------- |
-| `POST /v1/messages`    | Anthropic baseline, subscription retry, sibling rescue |
-| Chat / Responses       | Subscription retries, cyber-refusal retry, sibling rescue |
-
-Sibling rescue never returns the model that just failed, and respects exclusions and context fit — after the commit point, failures arrive as in-stream SSE errors instead.
-
-See: [Failover and rescue](https://github.com/weave-os/router/blob/main/docs/FAILOVER.md#the-rescue-chain)
-
-### Strikes, cooldowns, and overload
-
-| Signal                              | Effect                                                   |
-| ----------------------------------- | -------------------------------------------------------- |
-| Upstream `429` or gateway `5xx`     | Cooldown demotion when transient rate-limit handling is on |
-| Upstream `529`                      | Circuit opens after 3 overloads in 2 minutes; half-open probe after 30s |
-| Rescued or committed-stream failure | Session strike on the failed model; two strikes evict its pin |
-
-Strikes are soft: if excluding a model would leave nothing eligible, that exclusion is dropped for the turn.
-
-See: [Strikes and cooldowns](https://github.com/weave-os/router/blob/main/docs/FAILOVER.md#strikes-demotions-and-cooldowns)
-
-### Context overflow
-
-| Error                     | Client           |
-| ------------------------- | ---------------- |
-| `prompt is too long`      | Anthropic-format |
-| `context_length_exceeded` | OpenAI-format    |
-
-The router never rewrites history; the client compacts against its requested window. Shorten the prompt or compact — it won't trim for you.
-
-See: [Context overflow](https://github.com/weave-os/router/blob/main/docs/FAILOVER.md#context-overflow)
-
-### Subscription quota fallback
-
-| Signal                                          | Fallback                                          |
-| ----------------------------------------------- | ------------------------------------------------- |
-| Codex `usage_limit_reached`, `insufficient_quota` | OpenAI API key (BYOK or `OPENAI_API_KEY`); plan marked exhausted |
-
-Without a fallback key, the quota error surfaces unchanged. A managed-subscription turn never fails over to a paid binding.
-
-See: [Codex subscription quota](https://github.com/weave-os/router/blob/main/docs/FAILOVER.md#codex-subscription-quota)
 
 ## Also see
 

@@ -1,5 +1,5 @@
 import { getPages, type SheetPage } from '../page'
-import { getJSONLDsForPage, serializeJsonLd } from './jsonLd'
+import { getJSONLDsForHome, getJSONLDsForPage, serializeJsonLd } from './jsonLd'
 import { getPageURL } from './seo'
 
 const BASE_PAGE = {
@@ -81,6 +81,40 @@ it('breadcrumbs go from Home to the sheet', () => {
       }
     ]
   })
+})
+
+it('emits homepage WebSite with a search action', () => {
+  const [website] = getJSONLDsForHome()
+  const [article] = getJSONLDsForPage(BASE_PAGE)
+
+  expect(website).toMatchObject({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': 'https://devhints.io/#website',
+    inLanguage: 'en',
+    publisher: { '@id': 'https://devhints.io/#organization' },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: 'https://devhints.io/search?q={search_term_string}'
+      },
+      'query-input': 'required name=search_term_string'
+    }
+  })
+  expect(article.isPartOf['@id']).toBe(website['@id'])
+})
+
+it('emits homepage Organization sharing the publisher id', () => {
+  const [, organization] = getJSONLDsForHome()
+  const [article] = getJSONLDsForPage(BASE_PAGE)
+
+  expect(organization).toMatchObject({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': 'https://devhints.io/#organization'
+  })
+  expect(organization['@id']).toBe(article.publisher['@id'])
 })
 
 it.each<[string, Partial<SheetPage['frontmatter']>, string]>([

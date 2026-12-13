@@ -2,7 +2,8 @@ import type {
   JsonLdBreadcrumbList,
   JsonLdDocument,
   JsonLdOrganization,
-  JsonLdTechArticle
+  JsonLdTechArticle,
+  JsonLdWebSite
 } from '~/types/JsonLdDocument'
 import { github, site } from '../../config'
 import type { SheetPage } from '../page'
@@ -25,6 +26,33 @@ function getOrganization(): JsonLdOrganization {
     },
     sameAs: [github.repositoryUrl]
   }
+}
+
+export function getJSONLDsForHome(): [JsonLdWebSite, JsonLdOrganization] {
+  const website: JsonLdWebSite = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: site.url,
+    name: site.name,
+    inLanguage: 'en',
+    publisher: getOrganization(),
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${site.url}/search?q={search_term_string}`
+      },
+      'query-input': 'required name=search_term_string'
+    }
+  }
+
+  const organization: JsonLdOrganization = {
+    '@context': 'https://schema.org',
+    ...getOrganization()
+  }
+
+  return [website, organization]
 }
 
 export function getJSONLDsForPage(

@@ -69,18 +69,21 @@ The first `rex` command autostarts a missing local server, so `rex server instal
 See: [Installing on Linux](https://www.superlogical.com/rex/docs/linux/installation)
 
 ## Everyday automation
+<!-- {: .-three-column} -->
 
 ### Run a labelled split
 <!-- {: .-prime} -->
 
 ```bash
-rex run --label tests --split=below -- make test
+rex run --label tests --split=below \
+  -- make test
 ```
 <!-- {: data-highlight="rex run"} -->
 
 ```bash
-# keep the block after it exits, so you can capture it
-rex run --label tests --keep-open -- make test
+# keep it open to capture afterwards
+rex run --label tests --keep-open \
+  -- make test
 ```
 
 A `COMMAND` runs with your login shell's environment, but not its interactive rc files; use `sh -c '…'` for pipes.
@@ -95,7 +98,7 @@ rex wait tests; echo $?
 <!-- {: data-highlight="rex wait"} -->
 
 ```bash
-# or block in the same command, exiting with its status
+# or wait in the same command
 rex run --wait -- make test
 ```
 <!-- {: data-highlight="rex run --wait"} -->
@@ -107,13 +110,15 @@ See: [Shell scripting](https://www.superlogical.com/rex/docs/automate/shell-scri
 ### Capture its output
 
 ```bash
-rex capture -b tests --trim | grep -- '--- FAIL'
+rex capture -b tests --trim \
+  | grep -- '--- FAIL'
 ```
 <!-- {: data-highlight="rex capture"} -->
 
 ```bash
-# keep styling as HTML, or join soft-wrapped lines
-rex capture -b tests --format=html > screen.html
+# keep styling, or unwrap lines
+rex capture -b tests --format=html \
+  > screen.html
 rex capture -b tests --unwrap
 ```
 
@@ -124,12 +129,13 @@ See: [Reading a terminal](https://www.superlogical.com/rex/docs/automate/shell-s
 ### Send input to a block
 
 ```bash
-rex send --submit -b agent "Fix the spacing in tabs.png"
+rex send --submit -b agent \
+  "Fix the spacing in tabs.png"
 ```
 <!-- {: data-highlight="rex send"} -->
 
 ```bash
-# press keys by name instead of typing text
+# press keys by name
 rex send-key -b logs ctrl+c
 ```
 <!-- {: data-highlight="rex send-key"} -->
@@ -345,11 +351,13 @@ A misspelled action name passes `rex config check`; the client warns about it wh
 See: [Finding actions](https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts#finding-actions)
 
 ## Clients, hosts and themes
+<!-- {: .-three-column} -->
 
 ### Connect to other hosts
 
 ```bash
-rex hosts add build ssh://alice@build.example.com
+rex hosts add build \
+  ssh://alice@build.example.com
 rex -S build ls
 rex client ls
 ```
@@ -363,7 +371,8 @@ See: [Command targets](https://www.superlogical.com/rex/docs/automate/cli#comman
 
 ```bash
 rex do client.theme.change name=dark
-rex do client.theme.import path=/path/to/theme.toml
+rex do client.theme.import \
+  path=/path/to/theme.toml
 ```
 <!-- {: data-highlight="client.theme.change"} -->
 
@@ -380,7 +389,7 @@ rex cp report.pdf :docs/
 <!-- {: data-highlight="rex cp"} -->
 
 ```bash
-# open a dev server from a labelled block on this machine
+# open a block's dev server here
 rex forward open web --url-only
 ```
 <!-- {: data-highlight="rex forward open"} -->

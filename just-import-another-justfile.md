@@ -22,6 +22,8 @@ links:
 ### Import a file
 <!-- {: .-snippet} -->
 
+#### justfile
+
 ```just
 import 'foo/bar.just'
 
@@ -29,6 +31,13 @@ a: b
     @echo A
 ```
 <!-- {: data-highlight="import 'foo/bar.just'"} -->
+
+#### foo/bar.just
+
+```just
+b:
+    @echo B
+```
 
 **Merges the recipes.** `b` from `foo/bar.just` becomes a top-level recipe here. See [imports](https://just.systems/man/en/imports.html).
 

@@ -120,6 +120,9 @@ See: [Forcing a model](https://github.com/weave-os/router/blob/main/docs/CONFIGU
 
 ### How routing picks a model
 
+![Both turns in a session route to the same model](/assets/illustrations/weave-router-session-pin.svg "The session pin stores the first-routed model and reuses it on later turns.")
+<!-- {: .-figure } -->
+
 | Step | What happens |
 | ---- | ------------ |
 | 1 | Exclusions and context fit narrow the eligible set |
@@ -127,7 +130,7 @@ See: [Forcing a model](https://github.com/weave-os/router/blob/main/docs/CONFIGU
 | 3 | Session pin reuses the first-routed model, if there is one |
 | 4 | Planner switches only when savings beat the cache-write cost |
 
-A session pin (`ROUTER_SESSION_PIN_ENABLED`, on by default) keeps multi-turn conversations coherent. Titles and probes don't set the pin — each is scored on its own.
+The pin keeps a session on its first-routed model; titles and probes don't set it — each is scored on its own (`ROUTER_SESSION_PIN_ENABLED`, on by default).
 
 See: [Routing](https://github.com/weave-os/router/blob/main/docs/CONFIGURATION.md#routing)
 
@@ -287,12 +290,15 @@ See: [Routing](https://github.com/weave-os/router/blob/main/docs/CONFIGURATION.m
 
 ### When the routed model fails
 
+![Sibling rescue works only before the first byte streams](/assets/illustrations/weave-router-rescue.svg "Before the commit point a sibling model can rescue the turn; after it, failures arrive in-stream.")
+<!-- {: .-figure } -->
+
 | Surface                | Rescue order                                        |
 | ---------------------- | --------------------------------------------------- |
 | `POST /v1/messages`    | Anthropic baseline, subscription retry, sibling rescue |
 | Chat / Responses       | Subscription retries, cyber-refusal retry, sibling rescue |
 
-Rescue only happens before any output has streamed to you; after that, a failure arrives as an in-stream SSE error. Sibling rescue never returns the model that just failed and respects exclusions and context fit.
+Sibling rescue never returns the model that just failed, and respects exclusions and context fit — after the commit point, failures arrive as in-stream SSE errors instead.
 
 See: [Failover and rescue](https://github.com/weave-os/router/blob/main/docs/FAILOVER.md#the-rescue-chain)
 

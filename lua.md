@@ -9,9 +9,7 @@ updated: 2026-12-13
 last_verified_at: 2026-12-13
 tier: t4
 intro: |
-  [Lua](https://www.lua.org/) is a lightweight scripting language. This
-  reference covers syntax, tables, functions, metatables, operators, and the
-  standard library.
+  [Lua](https://www.lua.org/) is a lightweight scripting language. This reference covers syntax, tables, functions, metatables, operators, and the standard library.
 links:
   - title: Lua 5.4 reference manual
     url: https://www.lua.org/manual/5.4/manual.html
@@ -238,13 +236,15 @@ end
 ```
 <!-- {: data-highlight="ipairs; pairs"} -->
 
-`ipairs` stops at the first `nil`, so it only suits hole-free arrays. Sort before `pairs` when order matters.
+`ipairs` stops at the first `nil`, so it only suits hole-free arrays. `pairs` order is unspecified; collect keys, sort them with `table.sort`, then iterate the sorted keys for stable output.
 
 See: [For statement](https://www.lua.org/manual/5.4/manual.html#3.3.5)
 
 ### Table utilities
 
 ```lua
+local list = { "a", "b", "c", "d" }
+
 table.insert(list, "e")     -- append
 table.insert(list, 2, "x")  -- at index 2
 table.remove(list, 2)  -- returns it
@@ -373,7 +373,7 @@ end
 local acct = Account:new(9000)
 print(acct:withdraw(200))   -- 8800
 ```
-<!-- {: data-highlight="Account:new"} -->
+<!-- {: data-highlight="Account.__index"} -->
 
 `__index = Account` makes lookups that miss on the instance fall through to the class table; instance fields shadow it.
 

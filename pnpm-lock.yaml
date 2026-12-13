@@ -35,9 +35,6 @@ importers:
       '@fontsource/handjet':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/iosevka':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@fontsource/manrope':
         specifier: ^5.0.19
         version: 5.3.0
@@ -138,6 +135,9 @@ importers:
       '@astrojs/cloudflare':
         specifier: ^14.4.9
         version: 14.4.9(@types/node@26.6.6)(astro@7.4.12(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(workerd@1.20261123.1)(wrangler@4.168.0(@types/node@26.6.6)(vitest@5.1.0(@types/node@26.6.6)(happy-dom@21.0.4)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))))(yaml@2.9.1)
+      '@fontsource/iosevka':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@iconify-json/devicon':
         specifier: ^1.2.80
         version: 1.2.80

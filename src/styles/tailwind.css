@@ -9,6 +9,28 @@
 @source '../**/*.{astro,ts}';
 
 /*
+ * Lean Iosevka subsets (544 glyphs vs Fontsource's 5,706).
+ * Regenerate with `pnpm fonts:subset` — see scripts/subset-iosevka.py.
+ */
+@font-face {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- @font-face declares the family the --font-mono token names */
+  font-family: 'Iosevka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/iosevka-400.woff2') format('woff2');
+}
+
+@font-face {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- @font-face declares the family the --font-mono token names */
+  font-family: 'Iosevka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/iosevka-700.woff2') format('woff2');
+}
+
+/*
  * Primitives and scales. `static` keeps every variable in the output so plain
  * CSS can read them, not just the utilities Tailwind finds in the source.
  */

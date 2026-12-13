@@ -65,7 +65,7 @@ orca repo add --path ~/code/app
 ```
 <!-- {: data-highlight="orca repo add" } -->
 
-**Add Repo** in the sidebar does the same; Orca uses the repo's default branch (usually `origin/main`) as its base ref. Add a parent folder of repos as one multi-repo project; each workspace gets a worktree per repo.
+**Add Repo** in the sidebar does the same; Orca uses default branch (usually `origin/main`) as base. A parent folder becomes one multi-repo project, one worktree per repo.
 
 See: [Your first session](https://orca.dev/docs/first-session)
 

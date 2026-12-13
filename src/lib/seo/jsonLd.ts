@@ -28,12 +28,16 @@ function getOrganization(): JsonLdOrganization {
 }
 
 export function getJSONLDsForPage(
-  page: Pick<SheetPage, 'slug' | 'frontmatter'>
+  page: Pick<SheetPage, 'slug' | 'frontmatter'>,
+  options: {
+    parentPage?: Pick<SheetPage, 'slug' | 'frontmatter'> | null
+  } = {}
 ): [JsonLdTechArticle, JsonLdBreadcrumbList] {
   const description = getDescription(page)
   const image = getPageImage(page)
   const url = getPageURL(page)
   const headline = getPageTitle(page)
+  const { parentPage } = options
   const { created_at, updated, last_verified_at, category } = page.frontmatter
 
   const article: JsonLdTechArticle = {
@@ -64,21 +68,27 @@ export function getJSONLDsForPage(
     }
   }
 
+  const crumbs = [
+    { '@id': site.url, name: 'Home' },
+    ...(parentPage
+      ? [
+          {
+            '@id': getPageURL(parentPage),
+            name: parentPage.frontmatter.title ?? parentPage.slug
+          }
+        ]
+      : []),
+    { '@id': url, name: headline }
+  ]
+
   const breadcrumb: JsonLdBreadcrumbList = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        item: { '@id': site.url, name: 'Home' }
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        item: { '@id': url, name: headline }
-      }
-    ]
+    itemListElement: crumbs.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item
+    }))
   }
 
   return [article, breadcrumb]

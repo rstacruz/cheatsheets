@@ -31,7 +31,7 @@ new Intl.DateTimeFormat(undefined, {
 ```
 <!-- {: .-wrap data-highlight="undefined"} -->
 
-**Uses the default locale.** When omitted, the runtime chooses it: in Node that is the `LANG` setting, and in a browser the UI language, also `navigator.language`. See [locales argument](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument).
+**Uses the default locale.** When omitted, the runtime chooses it: in Node that is the `LANG` setting, and in browsers, the UI language (`navigator.language`). See [locales argument](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument).
 
 ### Offer the whole preference list
 <!-- {: .-snippet} -->

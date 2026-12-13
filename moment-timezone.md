@@ -238,7 +238,7 @@ moment.tz.setDefault()
 ```
 <!-- {: data-highlight="setDefault("} -->
 
-`guess()` uses `Intl` where available and caches its answer; pass `true` if the user may have moved. The default is global and leaves an explicit `moment.tz(..., zone)` alone.
+`guess()` uses `Intl` where available and caches its answer; pass `true` if the user may have moved. The default is global and leaves a `moment.tz(..., zone)` alone.
 
 See: [Guessing user zone](https://momentjs.com/timezone/docs/#/using-timezones/guessing-user-timezone/)
 

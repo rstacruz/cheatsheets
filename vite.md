@@ -377,7 +377,7 @@ export default defineConfig({
 ```
 <!-- {: data-highlight="https: {}"} -->
 
-`https` takes `https.createServer` options, so it needs a `key` and `cert`. `basicSsl()` mints and caches a self-signed pair for local work. The HTTPS server skips the host allow-list.
+`https` takes `https.createServer` options, so it needs `key` and `cert`. `basicSsl()` mints and caches a self-signed pair for local work. The HTTPS server skips the host allow-list.
 
 See: [server.https](https://vite.dev/config/server-options#server-https)
 

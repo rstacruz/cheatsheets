@@ -30,7 +30,7 @@ cd_on_quit = true
 ```
 <!-- {: data-highlight="cd_on_quit"} -->
 
-**Enables cd on quit.** On exit, superfile writes a `cd` command to the lastdir file; the shell function in the next card sources it. See [cd on quit](https://superfile.dev/guides/shell-integration/#cd-on-quit).
+**Enables cd on quit.** On exit, superfile writes a `cd` command to the lastdir file; the next card's shell function sources it. See [cd on quit](https://superfile.dev/guides/shell-integration/#cd-on-quit).
 
 ### Add the bash function
 <!-- {: .-snippet} -->

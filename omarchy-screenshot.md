@@ -28,7 +28,7 @@ Print
 Super + Ctrl + Alt + C  # no Print key
 ```
 
-**Takes a screenshot instantly.** `Super + Ctrl + Alt + C` is the same shot for keyboards with no `Print` key; it skips the capture menu. See [Capture](https://omarchy.org/manual/hotkeys/#capture).
+**Takes a screenshot.** `Super + Ctrl + Alt + C` is the same shot for keyboards with no `Print` key; it skips the capture menu. See [Capture](https://omarchy.org/manual/hotkeys/#capture).
 
 ### Choose what to capture
 <!-- {: .-snippet} -->

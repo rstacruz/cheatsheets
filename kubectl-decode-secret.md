@@ -40,7 +40,7 @@ kubectl get secret db -o json \
 ```
 <!-- {: data-highlight="map_values(@base64d)"} -->
 
-**Decodes every key.** It handles the whole secret at once; `jq`'s `@base64d` decodes each value, so you need not look up keys one by one. See [jq manual](https://jqlang.github.io/jq/manual/).
+**Decodes every key.** It handles the secret at once; `jq`'s `@base64d` decodes each value, so you need not look up keys one by one. See [jq manual](https://jqlang.github.io/jq/manual/).
 
 ### List the keys
 <!-- {: .-snippet} -->

@@ -74,7 +74,7 @@ links:
 {/if}
 ```
 
-**Keeps all three states explicit.** An async function keeps the flow readable and `finally` always clears the spinner; see [Await blocks](https://svelte.dev/docs/svelte/await) for the `{#await}` alternative to these three states.
+**Keeps all three states explicit.** An async function keeps the flow readable and `finally` clears the spinner; see [Await blocks](https://svelte.dev/docs/svelte/await) for the `{#await}` alternative to three states.
 
 ### Cancel on cleanup
 <!-- {: .-snippet} -->

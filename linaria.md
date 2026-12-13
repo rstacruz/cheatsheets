@@ -532,7 +532,7 @@ const { critical, other } = collect(html, css)
 ```
 <!-- {: data-highlight="collect(html"} -->
 
-Install `@linaria/server` first. `collect` returns the rules the rendered HTML uses and the rest, so the first paint loads less CSS. Pass the built stylesheet text as `css`.
+Install `@linaria/server` first. `collect` returns the rules the rendered HTML uses and the rest, so the paint loads less CSS. Pass the built stylesheet text as `css`.
 
 See: [Critical CSS](https://github.com/callstack/linaria/blob/master/docs/CRITICAL_CSS.md)
 

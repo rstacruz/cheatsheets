@@ -34,7 +34,7 @@ a:focus-visible {
 ```
 <!-- {: data-highlight=":focus-visible"} -->
 
-**Adds a focus ring.** `:focus-visible` matches when the browser wants a visible ring for keyboard users; mouse clicks on links and buttons do not trigger it. See [pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes).
+**Adds a focus ring.** `:focus-visible` matches when the browser wants a ring for keyboard users; mouse clicks on links and buttons do not trigger it. See [pseudo-classes](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-classes).
 
 ### First and last child
 <!-- {: .-snippet} -->

@@ -113,4 +113,4 @@ links:
 ```
 <!-- {: data-highlight="$effect.pre"} -->
 
-**Reads the pre-update DOM.** `$effect.pre` runs before Svelte applies the update: `height` is the pre-update measurement, which a plain `$effect` reports only once the DOM has grown. See [`$effect.pre`](https://svelte.dev/docs/svelte/$effect#$effect.pre).
+**Reads the pre-update DOM.** `$effect.pre` runs before Svelte applies the update: `height` is the pre-update measurement, which a `$effect` reports once the DOM has grown. See [`$effect.pre`](https://svelte.dev/docs/svelte/$effect#$effect.pre).

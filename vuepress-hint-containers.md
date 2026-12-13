@@ -52,4 +52,4 @@ The output is in `docs/.vuepress/dist`.
 ```
 <!-- {: data-highlight="::: details"} -->
 
-**Starts collapsed.** It expands on click; add a title after `details` to label the toggle, which defaults to `Details`, and `{no-title}` is ignored for this container. See [details](https://ecosystem.vuejs.press/themes/default/markdown.html#hint-containers).
+**Starts collapsed.** It expands on click; add a title after `details` to label the toggle, which defaults to `Details`, and `{no-title}` is ignored. See [details](https://ecosystem.vuejs.press/themes/default/markdown.html#hint-containers).

@@ -154,7 +154,7 @@ git worktree unlock ../hotfix
 ```
 <!-- {: data-highlight="git worktree lock"} -->
 
-Locking prevents `prune`, `move`, and `remove` from touching the entry. Use it for worktrees on removable or network paths. `add --lock` locks at creation without a race window.
+Locking prevents `prune`, `move`, `remove` from touching the entry. Use it for worktrees on removable or network paths. `add --lock` locks at creation without a race window.
 
 See: [git worktree lock](https://git-scm.com/docs/git-worktree#_commands)
 
@@ -227,7 +227,7 @@ See: [git-sparse-checkout](https://git-scm.com/docs/git-sparse-checkout)
 | `move` | refuses |
 | multiple checkouts | experimental, incomplete |
 
-Git still calls multiple checkouts experimental and warns that submodule support is incomplete. Avoid multiple checkouts of a superproject, and expect `--force` when removing one that carries submodules.
+Git calls multiple checkouts experimental and warns that submodule support is incomplete. Avoid multiple checkouts of a superproject, and expect `--force` when removing one that carries submodules.
 
 See: [git worktree bugs](https://git-scm.com/docs/git-worktree#_bugs)
 
@@ -241,7 +241,7 @@ git worktree add --detach ../review FETCH_HEAD
 ```
 <!-- {: data-highlight="pull/123/head; FETCH_HEAD"} -->
 
-The fetch ref works on GitHub and other forges that expose `pull/<n>/head`. A detached worktree keeps the review off your branch list; remove it when the review lands.
+The fetch ref works on GitHub and forges that expose `pull/<n>/head`. A detached worktree keeps the review off your branch list; remove it when the review lands.
 
 See: [Checking out pull requests locally](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/checking-out-pull-requests-locally)
 
@@ -265,7 +265,7 @@ git -C repo.git worktree add ../main main
 ```
 <!-- {: data-highlight="git clone --bare; git -C repo.git worktree add"} -->
 
-A bare repository has no checkout of its own, so each checkout lives in a sibling directory while sharing one object store. This layout suits dotfiles and build hosts.
+A bare repository has no checkout, so each checkout lives in a sibling directory while sharing one object store. This layout suits dotfiles and build hosts.
 
 See: [git clone --bare](https://git-scm.com/docs/git-clone#Documentation/git-clone.txt---bare)
 

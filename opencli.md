@@ -135,7 +135,7 @@ opencli browser extract --session work
 opencli browser close --session work
 ```
 
-`open` starts an owned tab; `state` lists interactive elements and `extract` returns Markdown. Owned tabs expire after 10 minutes idle; `close` releases the lease. See [Browser Bridge setup](https://opencli.info/docs/guide/browser-bridge.html).
+`open` starts an owned tab; `state` lists interactive elements and `extract` returns Markdown. Tabs expire after 10 minutes idle; `close` releases the lease. See [Browser Bridge setup](https://opencli.info/docs/guide/browser-bridge.html).
 
 ### Bind an existing tab
 

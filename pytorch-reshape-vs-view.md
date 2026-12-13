@@ -66,7 +66,7 @@ y.reshape(6)
 # tensor([0, 3, 1, 4, 2, 5])
 ```
 
-**Transposes can break view.** `x.transpose(0, 1).view(3, 2)` works, but `view(6)` fails with `view size is not compatible with input tensor's size and stride`; `reshape()` copies when needed. See [torch.Tensor.reshape](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.reshape.html).
+**Transposes can break view.** `x.transpose(0, 1).view(3, 2)` works, but `view(6)` fails with `view size is not compatible with input tensor's size and stride`; `reshape()` copies. See [torch.Tensor.reshape](https://docs.pytorch.org/docs/stable/generated/torch.Tensor.reshape.html).
 
 ### Infer one dimension
 <!-- {: .-snippet} -->

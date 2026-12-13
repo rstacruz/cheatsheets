@@ -67,7 +67,7 @@ When CI fails on a pull request, say whether it is flaky or real.
 ```
 <!-- {: data-highlight="summarize acme/web changes"} -->
 
-The bot does one small piece now and writes its purpose to `SOUL.md`; later chats start from the same place. One giant first job is the common beginner mistake.
+The bot does one piece now and writes its purpose to `SOUL.md`; later chats start from the same place. One giant first job is the beginner mistake.
 
 See: [Give it a first job](https://orca.dev/docs/bots#give-it-a-first-job)
 
@@ -81,7 +81,7 @@ See: [Give it a first job](https://orca.dev/docs/bots#give-it-a-first-job)
 ```
 <!-- {: data-highlight="SOUL.md; MEMORY.md"} -->
 
-The first paragraph of `SOUL.md` is the purpose. Memory is plain Markdown you can edit; the nightly tidy-up moves details into `memory/`, and chat offers **Undo** to restore `MEMORY.md`.
+The first paragraph of `SOUL.md` is the purpose. Memory is Markdown you can edit; the tidy-up moves details into `memory/`, and chat offers **Undo** to restore `MEMORY.md`.
 
 See: [What you can review](https://orca.dev/docs/bots/security#what-you-can-review)
 
@@ -94,7 +94,7 @@ See: [What you can review](https://orca.dev/docs/bots/security#what-you-can-revi
 ```
 <!-- {: data-highlight="@scout"} -->
 
-Select the bot to open its chat, or type `@` in any Orca chat to bring it in. **Home** is where it reports back and asks you questions.
+Select the bot to open its chat, or type `@` in Orca chat to bring it in. **Home** is where it reports back and asks you questions.
 
 See: [Talk to it](https://orca.dev/docs/bots#talk-to-it)
 

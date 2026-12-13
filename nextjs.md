@@ -310,7 +310,7 @@ export default async function Page() {
 ```
 <!-- {: data-highlight="await fetch"} -->
 
-`fetch` works in Server Components. Without Cache Components, requests are uncached but a static route still fetches once during `next build`. With `cacheComponents` on, data is dynamic by default.
+`fetch` works in Server Components. Without Cache Components, requests are uncached but static routes fetch once during `next build`. With `cacheComponents` on, data is dynamic by default.
 
 See: [fetch](https://nextjs.org/docs/app/api-reference/functions/fetch)
 

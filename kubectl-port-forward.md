@@ -36,7 +36,7 @@ kubectl port-forward deploy/web 8080:80
 ```
 <!-- {: data-highlight="deploy/web"} -->
 
-**Targets a workload.** Use a workload instead of a service; kubectl picks a running pod for a deployment, or use `pod/web-0` for a named pod. See [kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/).
+**Targets a workload.** Use a workload instead of a service; kubectl picks a pod for a deployment, or use `pod/web-0` for a named pod. See [kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/).
 
 ### Pick a local port
 <!-- {: .-snippet} -->

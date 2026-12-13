@@ -46,7 +46,7 @@ export const useArticleStore =
 ```
 <!-- {: data-highlight="devtools("} -->
 
-**Shows changes in development.** Install `@redux-devtools/extension` first, then open the browser extension to inspect state. Pass `{ enabled: true }` to force it on in production builds. See [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools).
+**Shows changes in development.** Install `@redux-devtools/extension`, then open the extension to inspect state. Pass `{ enabled: true }` to force it on in production builds. See [devtools](https://zustand.docs.pmnd.rs/reference/middlewares/devtools).
 
 ### Name actions in DevTools
 <!-- {: .-snippet} -->

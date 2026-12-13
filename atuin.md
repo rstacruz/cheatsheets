@@ -46,7 +46,7 @@ curl --proto '=https' --tlsv1.2 \
   -LsSf https://setup.atuin.sh | sh
 ```
 
-The script installs the binary and runs `atuin setup`, which adds the shell hook and offers sync. Restart your shell afterwards, or add the init line yourself when installing with a package manager.
+Restart your shell afterwards; if you installed with a package manager, add the init line yourself instead.
 
 See: [Installation](https://docs.atuin.sh/latest/guide/installation/)
 
@@ -67,7 +67,7 @@ See: [Installation](https://docs.atuin.sh/latest/guide/installation/)
 
 <!-- {: .-shortcuts .-headers} -->
 
-Atuin records the directory, duration, exit code, host, and session of every command. Pressing `Ctrl-R` inside search cycles the filter mode: global, host, session, workspace, directory, then session-preload.
+Atuin records the directory, duration, exit code, host, and session of every command. Pressing `Ctrl-R` cycles the filter mode: global, host, session, workspace, directory, then session-preload.
 
 See: [Basic usage](https://docs.atuin.sh/latest/guide/basic-usage/)
 
@@ -158,7 +158,7 @@ Total commands:   4
 Unique commands:  3
 ```
 
-Pass a period (`week`, `month`, or `year`), `-c` for the top-N count, or `--filter-mode directory` to scope it. The `[stats]` `common_subcommands` setting counts subcommands like `git status` separately.
+Pass a period (`week`, `month`, or `year`), `-c` for the top-N count, or `--filter-mode directory`. The `[stats]` `common_subcommands` setting counts subcommands like `git status` separately.
 
 See: [stats reference](https://docs.atuin.sh/latest/reference/stats/)
 
@@ -224,7 +224,7 @@ secrets_filter = true
 ```
 <!-- {: data-highlight="history_filter; cwd_filter; secrets_filter"} -->
 
-Filters are unanchored regexes matched against the command (or directory for `cwd_filter`). `secrets_filter` (on by default) also drops AWS keys, GitHub tokens, and Slack secrets before they are saved.
+Filters are unanchored regexes matched against the command (or directory for `cwd_filter`). `secrets_filter` (on by default) drops AWS keys, GitHub tokens, and Slack secrets before saving.
 
 See: [Keeping secrets out](https://docs.atuin.sh/latest/guide/excluding-commands/)
 

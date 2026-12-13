@@ -351,7 +351,7 @@ aws s3api put-public-access-block --bucket mybucket \
 ```
 <!-- {: data-highlight="s3:GetObject"} -->
 
-Public sites need this policy with `BlockPublicPolicy` and `RestrictPublicBuckets` off at both bucket and account level. For private hosting, use CloudFront with an S3 REST origin and OAC.
+Apply this policy with `BlockPublicPolicy` and `RestrictPublicBuckets` off, at bucket and account level.
 
 See: [Hosting a static website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)
 

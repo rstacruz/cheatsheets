@@ -442,7 +442,7 @@ permissions:
 ```
 <!-- {: data-highlight="permissions:"} -->
 
-Setting any permission turns all the others off, so `secrets.GITHUB_TOKEN` gets exactly this access. Start from `permissions: {}` and grant them per job, so a compromised action cannot push.
+Setting any permission turns the rest off, so `secrets.GITHUB_TOKEN` gets this access. Start from `permissions: {}` and grant them per job, so a compromised action cannot push.
 
 See: [permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions)
 

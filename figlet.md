@@ -77,7 +77,7 @@ echo "Hello" | \
   figlet -f smmono12 -d /usr/local/share/figlet
 ```
 
-Figlet comes with support for Toilet fonts, which are in `{share}/figlet`. This is not the default font dir, so you'll have to use `-d <path>` to access it.
+Figlet reads installed Toilet fonts from `{share}/figlet`. This is not the default font dir, so you'll have to use `-d <path>` to access it.
 
 See: [toilet manual](https://manpages.debian.org/toilet/toilet.1.en.html)
 

@@ -30,7 +30,7 @@ python -m ipykernel install --user \
 ```
 <!-- {: data-highlight="-m ipykernel install"} -->
 
-**Creates a kernel spec.** Run this inside the environment you want notebooks to use. `--name` is the internal ID; `--display-name` is the menu label. See [Installing the IPython kernel](https://ipython.readthedocs.io/en/stable/install/kernel_install.html)
+**Creates a kernel spec.** Run inside the environment you want notebooks to use. `--name` is the ID; `--display-name` is the menu label. See [Installing the IPython kernel](https://ipython.readthedocs.io/en/stable/install/kernel_install.html)
 
 ### Check the names
 <!-- {: .-snippet} -->

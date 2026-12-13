@@ -38,7 +38,7 @@ eza -l --git
 drwxr-xr-x  - rsc 12 Dec 22:18 N- src
 ```
 
-**Shows staged then unstaged.** `N-` is new and staged; `-I` is ignored; `NM` is staged, then modified again. `D` and `U` mark deleted and conflicted files. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options).
+**Shows staged then unstaged.** `N-` is new and staged; `-I` is ignored; `NM` is staged, then modified again. `D` and `U` mark deleted, conflicted files. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#long-view-options).
 
 
 

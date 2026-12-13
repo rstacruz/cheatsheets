@@ -195,7 +195,7 @@ pr.select(1) // → 'other'
 ```
 <!-- {: data-highlight="minimumFractionDigits"} -->
 
-Digit options are applied before the rules run, so `1` prints as `1.0` and selects `other`. Match these options to the ones on the `NumberFormat` that prints the count.
+Digit options are applied before rules run, so `1` prints as `1.0` and selects `other`. Match options to the ones on the `NumberFormat` that prints the count.
 
 See: [digit options](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules/PluralRules#options)
 
@@ -327,7 +327,7 @@ ru.select(21) // → 'one'   (21 товар)
 ```
 <!-- {: data-highlight="ru.select(2); ru.select(5)"} -->
 
-Russian uses `one` for 1 and 21, `few` for 2–4 and 22–24, and `many` for 0 and 5–20. The noun in the message must match the chosen form.
+Russian uses `one` for 1 and 21, `few` for 2–4 and 22–24, and `many` for 0 and 5–20. The noun in the message must match the form.
 
 See: [CLDR plural rules](https://cldr.unicode.org/index/cldr-spec/plural-rules)
 
@@ -424,7 +424,7 @@ import 'intl-pluralrules'
 ```
 <!-- {: data-highlight="Hermes"} -->
 
-Hermes ships without full `Intl`, so i18next resolves only `_one` and `_other` keys and locales with more forms break. Import the polyfill once at the app entry point.
+Hermes has incomplete `Intl` support, so i18next resolves `_one` and `_other` keys and locales with more forms break. Import the polyfill once at the app entry point.
 
 See: [React Native and Expo](https://www.i18next.com/react/react-native)
 

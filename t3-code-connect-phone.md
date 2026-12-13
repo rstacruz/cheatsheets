@@ -55,7 +55,7 @@ t3 up --lan
 t3 pair
 ```
 
-**Uses a local route.** Plain HTTP pairing opens in a local browser or the desktop and mobile apps, not the hosted web app. See [Pair over a LAN](https://t3.codes/docs/remote-access#pair-over-a-lan-or-private-network).
+**Uses a local route.** Plain HTTP pairing opens in a browser or the desktop and mobile apps, not the hosted web app. See [Pair over a LAN](https://t3.codes/docs/remote-access#pair-over-a-lan-or-private-network).
 
 ### Use Tailscale HTTPS
 <!-- {: .-snippet} -->

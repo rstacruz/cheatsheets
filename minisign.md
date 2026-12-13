@@ -222,7 +222,7 @@ minisign -V -m release.zip \
   -p minisign.pub
 ```
 
-`-p` selects the public key, whose type picks `.minisig2` or `.minisig`; use `-x` for another signature file. With no `-p`, `minisign2.pub` is used, or `minisign.pub` if it is absent.
+`-p` selects the public key, whose type picks `.minisig2` or `.minisig`; use `-x` for another signature file. With no `-p`, `minisign2.pub` is used, or `minisign.pub` if absent.
 
 See: [Verifying a file](https://jedisct1.github.io/minisign/#verifying-a-file)
 

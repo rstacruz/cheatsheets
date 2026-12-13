@@ -467,7 +467,7 @@ glab ci status --wait \
 ```
 <!-- {: data-highlight="--live; --wait; --fail-on-manual"} -->
 
-Reports the current branch's pipeline. `--live` redraws until it ends; `--wait` returns when it does, without redrawing. `--fail-on-manual blocking` exits 1 when a blocking manual job did not run.
+Reports the branch's pipeline. `--live` redraws until it ends; `--wait` returns without redrawing. `--fail-on-manual blocking` exits 1 when a blocking manual job did not run.
 
 See: [glab ci status](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/status.md)
 

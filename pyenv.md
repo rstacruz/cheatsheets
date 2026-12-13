@@ -71,7 +71,7 @@ exec "$SHELL"
 ```
 <!-- {: data-highlight="--install"} -->
 
-This adds the init lines to the shell rc and puts shims first on `PATH`. For manual setup, use `eval "$(pyenv init - bash)"` in the interactive rc.
+This adds init lines to the shell rc and puts shims first on `PATH`. For manual setup, use `eval "$(pyenv init - bash)"` in the interactive rc.
 
 See: [pyenv init](https://github.com/pyenv/pyenv/blob/master/COMMANDS.md#pyenv-init)
 

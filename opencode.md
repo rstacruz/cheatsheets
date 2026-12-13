@@ -244,7 +244,7 @@ See: [Background service](https://opencode.ai/docs/cli#background-service)
 | `/automation`     | Schedule a recurring run             |
 
 
-`/btw` answers from the session's context without adding it to the transcript. `/automation` schedules prompts or shell jobs; set `"automations": false` to disable them. `Esc` interrupts a run.
+`/btw` answers from the session's context without adding it to the transcript. `/automation` schedules prompts or shell jobs; set `"automations": false` to disable. `Esc` interrupts a run.
 
 See: [TUI](https://opencode.ai/docs/cli/tui)
 

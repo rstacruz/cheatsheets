@@ -143,7 +143,7 @@ See: [Navigation](https://superfile.dev/guides/navigation/)
 | `p` | Processes |
 <!-- {: .-shortcuts} -->
 
-Press `s`, `m`, or `p` again to return to the file panel. Panels keep their own folder, filter, selection, and sort; up to 10 fit, depending on terminal width.
+Press `s`, `m`, or `p` to return to the file panel. Each panel keeps its folder, filter, selection, and sort; max 10 fit, depending on terminal width.
 
 See: [Panels](https://superfile.dev/guides/navigation/#panels)
 
@@ -278,7 +278,7 @@ See: [Compress and extract](https://superfile.dev/guides/file-operations/#compre
 | `E` | Open folder in dir editor |
 <!-- {: .-shortcuts} -->
 
-`editor` sets the editor (`EDITOR` is the fallback), `dir_editor` sets the directory editor, and `[open_with]` maps extensions to GUI programs. Terminal editors such as `nvim` belong on `e`.
+`editor` sets the editor (`EDITOR` is the fallback), `dir_editor` sets the directory editor, and `[open_with]` maps extensions to GUI programs. Terminal editors like `nvim` belong on `e`.
 
 See: [Open files](https://superfile.dev/guides/file-operations/#open-files)
 

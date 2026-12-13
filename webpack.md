@@ -130,7 +130,7 @@ mode: 'production'   // => NODE_ENV=production, minified
 mode: 'none'         // => no defaults, NODE_ENV untouched
 ```
 
-Production mode also turns on tree shaking and deterministic module IDs. `mode` selects one of three default configurations; read it from an env var rather than hardcoding it twice.
+Production mode also turns on tree shaking and deterministic module IDs. `mode` selects one of three configurations; read it from an env var rather than hardcoding twice.
 
 See: [Mode](https://webpack.js.org/configuration/mode/)
 

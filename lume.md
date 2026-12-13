@@ -152,7 +152,7 @@ url: /hello/
 ```
 <!-- {: data-highlight="date:; draft:; url:"} -->
 
-Frontmatter is YAML on the page. `date` defaults to the file creation date, `draft: true` pages are skipped unless drafts are enabled, and `url` overrides the output path.
+Frontmatter is page YAML. `date` defaults to the file creation date, `draft: true` pages are skipped unless drafts are enabled, and `url` overrides the output path.
 
 See: [Page data](https://lume.land/docs/creating-pages/page-data/)
 

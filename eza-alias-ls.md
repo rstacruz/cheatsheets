@@ -30,7 +30,7 @@ alias la='eza -la --icons --git'
 alias lt='eza -T --level=2 --icons'
 ```
 
-**Makes eza the default.** `ls` becomes the long, icon, Git listing; `la` adds dotfiles and `lt` shows a shallow tree. Put these in `~/.bashrc` or `~/.zshrc`. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#examples).
+**Makes eza the default.** `ls` becomes the long, icon, Git listing; `la` adds dotfiles and `lt` shows a shallow tree. Put these in `~/.bashrc`/`~/.zshrc`. See [manual](https://github.com/eza-community/eza/blob/main/man/eza.1.md#examples).
 
 ### Fish
 

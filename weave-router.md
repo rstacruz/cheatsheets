@@ -118,6 +118,22 @@ See: [Forcing a model](https://github.com/weave-os/router/blob/main/docs/CONFIGU
 
 ## Routing rules
 
+### How a request flows
+
+![A tool sends a weave-auto request to Weave Router, which picks a provider model and translates the reply back](/assets/illustrations/weave-router-request-flow.svg "The tool keeps its format; the router picks the model and translates both ways.")
+<!-- {: .-figure } -->
+
+| Hop              | What changes                      |
+| ---------------- | --------------------------------- |
+| Tool → Router    | `weave-auto`; request format unchanged |
+| Router → Provider | Model picked; request translated |
+| Provider → Tool  | Reply translated back             |
+<!-- {: .-headers} -->
+
+The next card applies exclusions, difficulty, pins, and planner savings to that pick.
+
+See: [Endpoint reference](https://github.com/weave-os/router/blob/main/docs/ENDPOINTS.md)
+
 ### How routing picks a model
 
 ![Both turns in a session route to the same model](/assets/illustrations/weave-router-session-pin.svg "The session pin stores the first-routed model and reuses it on later turns.")

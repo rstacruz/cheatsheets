@@ -3,6 +3,7 @@ import cx from 'clsx'
 import snarkdown from 'snarkdown'
 import { render } from '../lib/markdown/render'
 import { getPages, type SheetPage } from '../lib/page'
+import { getParentPage } from '../lib/page/queries'
 import BaseLayout from './BaseLayout.astro'
 import TopNav from './TopNav.astro'
 import CommentsArea from './V2017Sheet/CommentsArea.astro'
@@ -37,7 +38,8 @@ const mkdn = await render(page.markdown, {
   linksTitle: snippetLayout ? 'Related links' : undefined
 })
 const seoProps = getSEOPropsForPage(page)
-const jsonLdSchemas = getJSONLDsForPage(page)
+const parentPage = getParentPage(pages, page)
+const jsonLdSchemas = getJSONLDsForPage(page, { parentPage })
 const tags = page.frontmatter.tags ?? []
 const deprecated = isDeprecated(page)
 const deprecatedBy = page.frontmatter.deprecated_by

@@ -3,417 +3,494 @@ title: Lua
 category: Others
 subtitle: Lightweight scripting language
 logo: { src: /assets/logos/lua.svg, mono: true }
-last_verified_with: "Lua 5.1.5, Lua 5.4.9."
+last_verified_with: "Lua 5.4.9, Lua 5.5.1."
 created_at: 2012-07-03
-updated: 2026-11-25
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 tier: t4
 intro: |
-  [Lua](https://www.lua.org/) is a lightweight scripting language. This sheet
-  covers syntax, tables, metatables, operators, and standard library functions.
+  [Lua](https://www.lua.org/) is a lightweight scripting language. This reference covers tables, syntax, operators, errors, metatables, and the standard library.
 links:
   - title: Lua 5.4 reference manual
     url: https://www.lua.org/manual/5.4/manual.html
-  - title: Lua 5.1 reference manual
-    url: https://www.lua.org/manual/5.1/manual.html
+  - title: LuaJIT
+    url: https://luajit.org/
 ---
 
-## Basic examples
+## Getting started
 
-### References
+### Hello world
+<!-- {: .-prime} -->
 
-See: [Metatables and metamethods](https://www.lua.org/manual/5.4/manual.html#2.4)
-
-### Comments
-
+```lua
+print("Hello, world!")
+-- Hello, world!
 ```
--- comment
---[[ Multiline
-     comment ]]
+<!-- {: data-highlight="print"} -->
+
+Top-level statements run directly; there is no `main`.
+
+See: [About Lua](https://www.lua.org/about.html)
+
+### Run Lua code
+
+```bash
+lua hello.lua          # run a script
+lua -e 'print("Hi")'   # run one statement
+lua -i hello.lua       # script, then REPL
+lua                    # REPL alone; Ctrl-D exits
 ```
-<!-- {: data-highlight="--[[; --"} -->
 
-See: [Lexical conventions](https://www.lua.org/manual/5.4/manual.html#3.1)
+Install from [lua.org/download](https://www.lua.org/download.html) or your package manager.
 
-### Invoking functions
+See: [Getting started](https://www.lua.org/start.html)
 
+## Tables
+<!-- {: .-three-column} -->
+
+### Create and index tables
+
+```lua
+local t = {}
+t.name = "Ada"          -- string key
+t["age"] = 36           -- same as t.age
+t.missing               -- nil (no error)
+
+-- array part, 1-based
+local list = { "a", "b", "c" }
+list[2]  -- "b"
+#list  -- 3
+list[#list + 1] = "d"   -- append
 ```
-print()
-print("Hi")
+<!-- {: data-highlight="list[2]; #list"} -->
 
--- Parentheses may be omitted with one string
--- or table literal argument
-print "Hello World"     <-->     print("Hello World")
-dofile 'a.lua'          <-->     dofile ('a.lua')
-print [[a multi-line    <-->     print([[a multi-line
- message]]                        message]])
-f{x=10, y=20}           <-->     f({x=10, y=20})
-type{}                  <-->     type({})
-```
-<!-- {: data-highlight="dofile 'a.lua'; f{x=10, y=20}; type{}"} -->
-
-See: [Function calls](https://www.lua.org/manual/5.4/manual.html#3.4.10)
-
-### Tables / arrays
-
-```
-t = {}
-t = { a = 1, b = 2 }
-t.a = function() ... end
-
-t = { ["hello"] = 200 }
-t.hello
-
--- Remember, arrays are also tables
-array = { "a", "b", "c", "d" }
-print(array[2])       -- "b" (one-indexed)
-print(#array)         -- 4 (length)
-```
-<!-- {: data-highlight="t.a; #array"} -->
+`#` is only reliable on hole-free arrays; a `nil` in the middle makes the border unspecified.
 
 See: [Table constructors](https://www.lua.org/manual/5.4/manual.html#3.4.9)
 
-### Loops
+### Iterate tables
 
-```
-while condition do
+```lua
+local t = { "a", "b", c = 3 }
+
+for i, v in ipairs(t) do  -- in order
+  print(i, v)  -- 1 a, then 2 b
 end
 
-for i = 1,5 do
-end
-
-for i = start,finish,delta do
-end
-
-for k,v in pairs(tab) do
-end
-
-repeat
-until condition
-
--- Breaking out:
-while x do
-  if condition then break end
+for k, v in pairs(t) do    -- all keys
+  print(k, v)
 end
 ```
-<!-- {: data-highlight="while; for; repeat"} -->
+<!-- {: data-highlight="ipairs; pairs"} -->
 
-See: [Control structures](https://www.lua.org/manual/5.4/manual.html#3.3.4)
+`ipairs` stops at the first `nil`, so it only suits hole-free arrays. `pairs` order is unspecified; collect keys, sort them with `table.sort`, then iterate the sorted keys for stable output.
 
-### Conditionals
+See: [Print a table](/lua-print-table), [For statement](https://www.lua.org/manual/5.4/manual.html#3.3.5)
 
+### Table utilities
+
+```lua
+local list = { "a", "b", "c", "d" }
+
+table.insert(list, "e")     -- append
+table.insert(list, 2, "x")  -- at index 2
+table.remove(list, 2)  -- returns it
+table.concat(list, ", ") -- a, b, c, d, e
+table.sort(list)  -- ascending
 ```
-if condition then
-  print("yes")
-elseif condition then
-  print("maybe")
-else
-  print("no")
-end
-```
-<!-- {: data-highlight="if; elseif; else"} -->
+<!-- {: data-highlight="table.insert; table.remove; table.concat; table.sort"} -->
 
-See: [Control structures](https://www.lua.org/manual/5.4/manual.html#3.3.4)
+`sort` mutates in place and returns nothing; pass a comparator for descending or by-field order.
 
-### Variables
+See: [Sort a table](/lua-sort-table), [Table manipulation](https://www.lua.org/manual/5.4/manual.html#6.6)
 
+## Syntax basics
+
+### Comments
+
+```lua
+-- single-line comment
+--[[
+multi-line
+comment
+]]
+local x = 1 -- trailing comment
 ```
-local x = 2
-two, four = 2, 4
+<!-- {: data-highlight="--[["} -->
+
+See: [Lexical conventions](https://www.lua.org/manual/5.4/manual.html#3.1)
+
+### Variables and scope
+
+```lua
+local x = 2        -- block-scoped (prefer this)
+name = "Ada"       -- global (avoid: pollutes _G)
+
+local a, b = 1, 2  -- multiple assignment
+a, b = b, a        -- swap
 ```
-<!-- {: data-highlight="local x; two, four"} -->
+<!-- {: data-highlight="local a, b"} -->
+
+Assigning `nil` deletes a key or clears a variable.
 
 See: [Variables](https://www.lua.org/manual/5.4/manual.html#3.2)
 
-### Functions
+### Values and types
 
+```lua
+type(nil)     -- "nil"
+type(42)      -- "number"
+type("hi")    -- "string"
+type(true)    -- "boolean"
+type({})      -- "table"
+type(print)   -- "function"
 ```
-function myFunction()
-  return 1
-end
+<!-- {: data-highlight="type("} -->
 
-function myFunctionWithArgs(a, b)
-  -- ...
-end
-
-myFunction()
-
-anonymousFunctions(function()
-  -- ...
-end)
-
--- Not exported in the module
-local function myPrivateFunction()
-end
-
--- Splats
-function doAction(action, ...)
-  print("Doing '"..action.."' to", ...)
-  --> print("Doing 'write' to", "Shirley", "Abed")
-end
-
-doAction('write', "Shirley", "Abed")
-```
-<!-- {: data-highlight="function; local function; doAction"} -->
-
-See: [Function definitions](https://www.lua.org/manual/5.4/manual.html#3.4.11)
-
-### Lookups
-
-```
-mytable = { x = 2, y = function() .. end }
-
--- The same:
-mytable.x
-mytable['x']
-
--- Syntactic sugar, these are equivalent:
-mytable.y(mytable)
-mytable:y()
-
-mytable.y(mytable, a, b)
-mytable:y(a, b)
-
-function X:y(z) .. end
-function X.y(self, z) .. end
-```
-<!-- {: data-highlight="mytable.x; mytable:y; function X:y"} -->
-
-See: [Function calls](https://www.lua.org/manual/5.4/manual.html#3.4.10)
-
-## More concepts
-
-### Metatables
-
-```
-mt = {}
-
--- A metatable is simply a table with functions in it.
-mt.__tostring = function() return "lol" end
-mt.__add      = function(b) ... end       -- a + b
-mt.__mul      = function(b) ... end       -- a * b
-mt.__index    = function(k) ... end       -- Lookups (a[k] or a.k)
-mt.__newindex = function(k, v) ... end    -- Setters (a[k] = v)
-
--- Metatables allow you to override behavior of another table.
-mytable = {}
-setmetatable(mytable, mt)
-
-print(myobject)
-```
-<!-- {: data-highlight="setmetatable"} -->
-
-See: [Metatables and metamethods](https://www.lua.org/manual/5.4/manual.html#2.4)
-
-### Classes
-
-```
-Account = {}
-
-function Account:new(balance)
-  local t = setmetatable({}, { __index = Account })
-
-  -- Your constructor stuff
-  t.balance = (balance or 0)
-  return t
-end
-
-function Account:withdraw(amount)
-  print("Withdrawing "..amount.."...")
-  self.balance = self.balance - amount
-  self:report()
-end
-
-function Account:report()
-  print("Your current balance is: "..self.balance)
-end
-
-a = Account:new(9000)
-a:withdraw(200)    -- method call
-```
-<!-- {: data-highlight="Account:new; self:report"} -->
-
-See: [Metatables and metamethods](https://www.lua.org/manual/5.4/manual.html#2.4)
-
-### Constants
-
-```
-nil
-false
-true
-```
-<!-- {: data-highlight="nil; false; true"} -->
+Only `nil` and `false` are falsy; `0` and `""` are truthy.
 
 See: [Values and types](https://www.lua.org/manual/5.4/manual.html#2.1)
 
-## Operators (and their metatable names)
+### Strings
 
-### Relational
-
+```lua
+local s = "double quotes"
+local t = 'single quotes'
+"con" .. "cat"      -- concat with ..
+#"hello"            -- length: 5
+[[multi
+line]]              -- long string, no escapes
+"tab\tnewline\n"    -- escapes in short strings
 ```
--- Relational (binary)
--- __eq  __lt  __gt  __le  __ge
-   ==    <     >     <=    >=
-   ~=   -- Not equal, just like !=
 
--- Arithmetic (binary)
--- __add  __sub  __muv  __div  __mod  __pow
-   +      -      *      /      %      ^
+See: [Lexical conventions](https://www.lua.org/manual/5.4/manual.html#3.1)
 
--- Arithmetic (unary)
--- __unm (unary minus)
-   -
+### Conditionals
+
+```lua
+local score = 85
+
+if score >= 90 then
+  print("A")
+elseif score >= 80 then
+  print("B")
+else
+  print("C")
+end
+
+local ok = true
+local label = ok and "yes" or "no"  -- and/or idiom, no ternary
 ```
-<!-- {: data-highlight="==; ~="} -->
+<!-- {: data-highlight="if; elseif"} -->
+
+See: [Control structures](https://www.lua.org/manual/5.4/manual.html#3.3.4)
+
+### Loops
+
+```lua
+for i = 1, 3 do print(i) end        -- 1, 2, 3
+
+for i = 10, 1, -2 do print(i) end   -- 10, 8, 6, 4, 2
+
+local t = { "a", "b" }
+for k, v in pairs(t) do  -- generic for, order unspecified
+  print(k, v)
+end
+
+local n = 3
+while n > 0 do
+  n = n - 1
+end
+
+repeat
+  n = n + 1
+until n >= 10
+
+for i = 1, 10 do
+  if i == 3 then break end  -- exits the loop
+  print(i)                  -- 1, 2
+end
+```
+<!-- {: data-highlight="for; while; repeat; break"} -->
+
+`repeat … until` tests at the end and can see locals declared inside its block.
+
+See: [Control structures](https://www.lua.org/manual/5.4/manual.html#3.3.4)
+
+### Functions
+
+```lua
+local function add(a, b)
+  return a + b
+end
+
+print(add(2, 3))   -- 5
+
+-- anonymous function as a value
+local double = function(x) return x * 2 end
+
+-- varargs and multiple returns
+local function greet(name, ...)
+  local extras = { ... }
+  return "Hello " .. name, #extras
+end
+
+print(greet("Ada", 1, 2))
+```
+<!-- {: data-highlight="local function add"} -->
+
+Functions are values. Multiple returns truncate to one value in expressions; assign to separate variables to keep them all.
+
+See: [Function definitions](https://www.lua.org/manual/5.4/manual.html#3.4.11)
+
+### Methods and self
+
+```lua
+local counter = { n = 0 }
+
+function counter:inc(step)      -- sugar for (self, step)
+  self.n = self.n + (step or 1)
+end
+
+counter:inc()          -- counter.inc(counter)
+counter.inc(counter, 4)
+print(counter.n)       -- 5
+```
+<!-- {: data-highlight="counter:inc"} -->
+
+The colon passes the table itself as the hidden first argument, `self`.
+
+See: [Function calls](https://www.lua.org/manual/5.4/manual.html#3.4.10)
+
+## Operators
+
+### Arithmetic operators
+
+| Operator | Meaning | Metamethod |
+| --- | --- | --- |
+| `+` | Add | `__add` |
+| `-` | Subtract | `__sub` |
+| `*` | Multiply | `__mul` |
+| `/` | Divide (always float) | `__div` |
+| `//` | Floor divide | `__idiv` |
+| `%` | Modulo | `__mod` |
+| `^` | Power | `__pow` |
+| --- | --- | --- |
+| `-x` | Negate | `__unm` |
+| `..` | Concatenate | `__concat` |
+| `#` | Length | `__len` |
+<!-- {: .-headers} -->
+
+A metamethod is the metatable field Lua calls for an operator. Bitwise `&`, `|`, `~`, `>>`, `<<` need integers (5.3+).
+
+See: [Expressions](https://www.lua.org/manual/5.4/manual.html#3.4)
+
+### Comparison operators
+
+| Operator | Meaning | Metamethod |
+| --- | --- | --- |
+| `==` | Equal | `__eq` |
+| `~=` | Not equal | `__eq` |
+| `<` | Less than | `__lt` |
+| `<=` | Less or equal | `__le` |
+| `>` | Greater than (swapped) | `__lt` |
+| `>=` | Greater or equal (swapped) | `__le` |
+<!-- {: .-headers} -->
+
+`>` and `>=` swap operands, reusing `__lt`/`__le`; there are no `__gt`/`__ge` metamethods.
 
 See: [Relational operators](https://www.lua.org/manual/5.4/manual.html#3.4.4)
 
-### Logic
+### Logic and truthiness
 
+```lua
+nil and "x"     -- nil
+false or "y"    -- "y"
+0 and 20        -- 20 (0 is truthy)
+local x = x or "default"  -- default when nil/false
 ```
--- Logic (and/or)
-nil and false  --> nil
-false and nil  --> false
-not true       --> false
-0 and 20       --> 20
-10 and 20      --> 20
-```
-<!-- {: data-highlight="and; not"} -->
+<!-- {: data-highlight="and; or"} -->
+
+`and`/`or` return an operand, so `x or default` picks a fallback; `not` always returns a boolean.
 
 See: [Logical operators](https://www.lua.org/manual/5.4/manual.html#3.4.5)
 
-### Tables
+## Errors
 
+### Raise errors
+
+```lua
+error("file missing")              -- stops with a message
+error("bad input", 0)              -- level 0: no position prefix
+assert(f ~= nil, "f is required")  -- message if the check fails
+
+local f = assert(io.open("data.txt"))
 ```
--- Length
--- __len(array)
-#array
+<!-- {: data-highlight="error(; assert("} -->
 
--- Indexing
--- __index(table, key)
-t[key]
-t.key
+`assert` returns its arguments when the check passes, so wrapping `io.open` turns a failed open into an error.
 
--- __newindex(table, key, value)
-t[key]=value
+See: [Basic functions](https://www.lua.org/manual/5.4/manual.html#6.1)
 
--- String concat
--- __concat(left, right)
-"hello, "..name
+### Catch errors with pcall
 
--- Call
--- __call(func, ...)
+```lua
+local ok, err = pcall(function() error("boom", 0) end)
+print(ok, err)   -- false, boom
+
+local ok2, result = pcall(function() return 1 + 2 end)
+print(ok2, result)   -- true, 3
 ```
-<!-- {: data-highlight="__len; __concat; __call"} -->
+<!-- {: data-highlight="pcall("} -->
+
+`pcall` returns `false` plus the message instead of raising; `xpcall` adds a handler that runs before unwinding.
+
+See: [Basic functions](https://www.lua.org/manual/5.4/manual.html#6.1)
+
+## Metatables and classes
+
+### Metamethods
+
+```lua
+local mt = {
+  __add = function(a, b) return a.value + b.value end,
+  __tostring = function(self) return "Box(" .. self.value .. ")" end,
+}
+local function box(v)
+  return setmetatable({ value = v }, mt)
+end
+
+print(box(2) + box(3))  -- 5
+print(box(5))           -- Box(5), via __tostring
+```
+<!-- {: data-highlight="setmetatable; __add; __tostring"} -->
+
+Metamethods are fields of the metatable, named after the operation (`__add`, `__index`, `__call`, …). `__index` also handles missing-key lookups.
 
 See: [Metatables and metamethods](https://www.lua.org/manual/5.4/manual.html#2.4)
 
-## API
+### Classes with __index
 
-### API: Global functions
+```lua
+local Account = { balance = 0 }
+Account.__index = Account
 
+function Account:new(balance)
+  return setmetatable({ balance = balance or 0 }, self)
+end
+
+function Account:withdraw(amount)
+  self.balance = self.balance - amount
+  return self.balance
+end
+
+local acct = Account:new(9000)
+print(acct:withdraw(200))   -- 8800
 ```
-dofile("hello.lua")
-loadfile("hello.lua")
+<!-- {: data-highlight="Account.__index"} -->
 
-assert(x)    -- x or (raise an error)
-assert(x, "failed")
+`__index = Account` makes lookups that miss on the instance fall through to the class table; instance fields shadow it.
 
-type(var)  -- "nil", "number", "string", "boolean",
-           -- "table", "function", "thread", "userdata"
+See: [Make a class](/lua-class-metatable), [Metatables and metamethods](https://www.lua.org/manual/5.4/manual.html#2.4)
 
--- Does /not/ invoke meta methods (__index and __newindex)
-rawset(t, index, value)    -- Like t[index] = value
-rawget(t, index)           -- Like t[index]
+## Standard library
 
-_G  -- Global context
-setfenv(1, {})  -- 1: current function, 2: caller,
-                -- {}: the new global environment
+### Global functions
 
-pairs(t)     -- iterable list of {key, value}
-ipairs(t)    -- iterable list of {index, value}
+| Function | What it does |
+| --- | --- |
+| `print(...)` | Writes args tab-separated, plus newline |
+| `tostring(x)` | Converts to a string (uses `__tostring`) |
+| `tonumber(x [, base])` | Parses a number, optional base |
+| `type(x)` | Returns the type name |
+| `pairs(t)` | Iterates all keys (order unspecified) |
+| `ipairs(t)` | Iterates the array part in order |
+| --- | --- |
+| `rawget(t, k)` / `rawset(t, k, v)` | Access skipping metamethods |
+| `select(n, ...)` | Picks varargs from index `n` (`#` counts them) |
+| --- | --- |
+| `dofile(path)` | Runs a chunk from a file |
+| `require(name)` | Loads a module by name |
+| `load(chunk)` | Compiles a string/function chunk |
+| `setmetatable(t, mt)` / `getmetatable(t)` | Sets or reads a metatable |
+<!-- {: .-headers} -->
 
-tonumber("34")
-tonumber("8f", 16)
+See: [Basic functions](https://www.lua.org/manual/5.4/manual.html#6.1)
+
+### String library
+
+```lua
+("Hello"):upper()        -- "HELLO"
+("Hello"):sub(1, 4)      -- "Hell"
+("a,b"):gsub(",", ";")   -- "a;b", 1
+("2026-12-13"):match("(%d+)-(%d+)")  -- "2026", "12"
+"n=" .. 42               -- "n=42"
 ```
-<!-- {: data-highlight="rawset; rawget; pairs; ipairs"} -->
+<!-- {: data-highlight=":upper(; :sub(; :gsub(; :match("} -->
 
-See: [Basic functions (Lua 5.1)](https://www.lua.org/manual/5.1/manual.html#5.2)
+Method calls dispatch through the string metatable, so `("x"):upper()` is `string.upper("x")`. Patterns use `%` classes, not regex.
 
-### API: Strings
+See: [Format a string](/lua-string-format), [Split a string](/lua-split-string), [String manipulation](https://www.lua.org/manual/5.4/manual.html#6.4)
 
+### Math library
+
+```lua
+math.max(1, 9, 3)     -- 9
+math.floor(3.9)       -- 3
+math.sqrt(144)        -- 12.0
+math.random(1, 6)     -- integer from 1 to 6, inclusive
+math.randomseed(42)   -- fixed seed: same sequence every run
 ```
-'string'..'concatenation'
+<!-- {: data-highlight="math.random(1, 6); math.randomseed"} -->
 
-s = "Hello"
-s:upper()
-s:lower()
-s:len()    -- Just like #s
-
-s:find()
-s:gfind()
-
-s:match()
-s:gmatch()
-
-s:sub()
-s:gsub()
-
-s:rep()
-s:char()
-s:dump()
-s:reverse()
-s:byte()
-s:format()
-```
-
-See: [String manipulation (Lua 5.1)](https://www.lua.org/manual/5.1/manual.html#5.4)
-
-### API: Tables
-
-```
-table.foreach(t, function(row) ... end)
-table.setn
-table.insert(t, 21)          -- append (--> t[#t+1] = 21)
-table.insert(t, 4, 99)
-table.getn
-table.concat
-table.sort
-table.remove(t, 4)
-```
-<!-- {: data-highlight="table.insert; table.remove; table.sort; table.concat"} -->
-
-See: [Table manipulation (Lua 5.1)](https://www.lua.org/manual/5.1/manual.html#5.5)
-
-### API: Math
-
-```
-math.abs     math.acos    math.asin       math.atan    math.atan2
-math.ceil    math.cos     math.cosh       math.deg     math.exp
-math.floor   math.fmod    math.frexp      math.ldexp   math.log
-math.log10   math.max     math.min        math.modf    math.pow
-math.rad     math.random  math.randomseed math.sin     math.sinh
-math.sqrt    math.tan     math.tanh
-
-math.sqrt(144)
-math
-```
+Since 5.4 the generator is seeded at startup, so skip `randomseed` unless you need a reproducible sequence.
 
 See: [Mathematical functions](https://www.lua.org/manual/5.4/manual.html#6.7)
 
-### API: Misc
+### File input and output
 
+```lua
+local f = assert(io.open("notes.txt", "w"))
+f:write("line one\nline two\n")
+f:close()
+
+local text = assert(io.open("notes.txt")):read("a")
+
+for line in io.lines("notes.txt") do
+  print(line)
+end
 ```
-io.output(io.open("file.txt", "w"))
-io.write(x)
-io.close()
+<!-- {: data-highlight="io.open; io.lines"} -->
 
-for line in io.lines("file.txt")
+Modes are `"r"`, `"w"`, `"a"`, each optionally `+` for update and `b` for binary. `read("a")` reads the whole file; `read("l")` reads a line.
 
-file = assert(io.open("file.txt", "r"))
-file:read()
-file:lines()
-file:close()
+See: [Read a file](/lua-read-file), [Input and output](https://www.lua.org/manual/5.4/manual.html#6.8)
+
+## Versions and dialects
+
+### Check your Lua version
+
+```lua
+print(_VERSION)   -- "Lua 5.4"; LuaJIT prints "Lua 5.1"
 ```
-<!-- {: data-highlight="io.output; io.write; io.lines; io.open"} -->
+<!-- {: data-highlight="_VERSION"} -->
 
-See: [Input and output facilities](https://www.lua.org/manual/5.4/manual.html#6.8)
+LuaJIT implements 5.1 plus extensions (`ffi`, and a `jit` global). Detect it with `jit ~= nil`.
+
+See: [LuaJIT](https://luajit.org/)
+
+### Removed after 5.1
+
+| Removed | Replacement |
+| --- | --- |
+| `setfenv` / `getfenv` | Use _ENV upvalues |
+| `loadstring` | Use load |
+| `table.foreach` | Use a pairs/ipairs loop |
+| `table.getn` / `table.setn` | Use #t |
+| `string.gfind` | Use string.gmatch |
+| global `unpack` | Use table.unpack |
+<!-- {: .-headers} -->
+
+These were removed in 5.2; calling one raises "attempt to call a nil value".
+
+See: [Lua versions](https://www.lua.org/versions.html)

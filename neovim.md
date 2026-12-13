@@ -463,7 +463,7 @@ vim.lsp.enable('lua_ls')
 ```
 <!-- {: data-highlight="vim.lsp.config; vim.lsp.enable"} -->
 
-`vim.lsp.enable()` needs no plugin. Server configs (`cmd`, `filetypes`) come from `lsp/<name>.lua` on your `runtimepath` (directories Neovim searches for runtime files, e.g. via nvim-lspconfig), or from your own `vim.lsp.config()` call.
+`vim.lsp.enable()` needs no plugin. Configs (`cmd`, `filetypes`) come from `lsp/<name>.lua` on your `runtimepath` (searched for runtime files, e.g. nvim-lspconfig), or your `vim.lsp.config()`.
 
 See: [LSP client](https://neovim.io/doc/user/lsp.html)
 

@@ -547,7 +547,7 @@ run = [{ parallel = ["cargo fmt --check", "cargo clippy"] }]
 ```
 <!-- {: data-highlight="depends; parallel; sources; outputs"} -->
 
-`depends` runs first and only once; `depends_post` runs after; `sources`/`outputs` skip a task whose outputs are newer. A `{ parallel = [...] }` step runs its commands at the same time.
+`depends` runs first, once; `depends_post` runs after. `sources`/`outputs` skip tasks with newer outputs; `{ parallel = [...] }` runs commands together.
 
 See: [Task config](https://mise.jdx.dev/tasks/task-configuration.html)
 

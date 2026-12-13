@@ -30,7 +30,7 @@ keywords:
   - droidspaces enter
   - droidspaces stop
 intro: |
-  [Droidspaces](https://www.droidspaces.org/) runs Linux containers on Android and Linux. This reference covers `check`, `start`, `enter`, networking, config and JSON status.
+  [Droidspaces](https://www.droidspaces.org/) runs Linux containers on Android and Linux. This reference covers `check`, `start`, `enter`, networking, the Android app, config and JSON status.
 links:
   - title: Documentation
     url: https://www.droidspaces.org/docs/
@@ -414,7 +414,7 @@ See: [Android installation](https://www.droidspaces.org/docs/installation-androi
 - **Install from file** a `.tar.xz` or `.tar.gz` rootfs already on the phone
 <!-- {: .-term-tiles} -->
 
-The wizard defaults to NAT and a sparse ext4 image; every setting stays editable from the container menu.
+Downloads land in Downloads (Retry on failure); **Manage Repositories** adds the [Linux Containers mirror](https://raw.githubusercontent.com/Droidspaces/linuxcontainers-mirror/refs/heads/main/rootfs.json). Defaults: NAT, sparse image.
 
 See: [Android app guide](https://www.droidspaces.org/docs/usage-android-app.html)
 
@@ -429,6 +429,107 @@ See: [Android app guide](https://www.droidspaces.org/docs/usage-android-app.html
 Enable **Integrate Droidspaces to the system path** to link it into `/system/bin` after a reboot. The workspace is `/data/local/Droidspaces`.
 
 See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
+
+## Android app
+
+### Home and Containers tabs
+<!-- {: .-full-width} -->
+
+![Home shows the backend status and device details, while Containers lists each container with Start, Stop and Restart buttons](/assets/illustrations/droidspaces-app-home-containers.svg "Home at a glance, Containers to run them")
+<!-- {: .-figure } -->
+
+- **Home** status card (**Backend: Installed** with a **DAEMON**/**DIRECT** pill; **Update available** or **Action required** tap through to install), container counts, Kernel/SELinux/Android/Architecture rows; pull to refresh
+- **Containers** one card per container (state, PID, hostname, mode, size, limits, options on); Start/Stop/Restart open a live log, **View logs** reopens the last one; tap a running card for details, press-and-hold (or tap a stopped card) for the menu
+<!-- {: .-term-tiles} -->
+
+Backend updates keep containers running. **Backend: Action required** means the backend or boot module is missing — tap to install.
+
+See: [Android app guide](https://www.droidspaces.org/docs/usage-android-app.html)
+
+### Container menu
+
+- **Edit Container Configuration** same form as at install time; changes apply at the next start
+- **Migrate to a sparse image** converts a directory container to an ext4 image file
+- **Resize the sparse image** raises the image size ceiling; replaces Migrate on image containers
+- **Export container as tarball** packs rootfs and settings for another phone; leave env vars off shared archives (secrets)
+- **Uninstall Container** deletes the container and all its data; type the name to confirm
+<!-- {: .-term-tiles} -->
+
+Migrate, Resize, Export and Uninstall stop a running container first.
+
+See: [Android app guide](https://www.droidspaces.org/docs/usage-android-app.html)
+
+### Panel and details
+
+![Panel shows live stats for running containers, with details below: users with Copy login, Terminal, and the init system with Manage](/assets/illustrations/droidspaces-app-panel.svg "Panel stats, details one tap away")
+<!-- {: .-figure } -->
+
+- **Panel** live stats per running container: distribution, uptime, IP, CPU and RAM (against limits when set)
+- **Terminal** opens a shell, reading **Restore** when sessions are already open; **Anland**/**Termux:X11** appear only for containers booted with that display
+- **Details** adds Container Info, Disk Usage (image containers), Available Users, display **Launch**, and the init system (systemd/OpenWrt/OpenRC/runit) with **Manage**
+
+**Copy login** is the bridge to Termux: paste the `enter` command in a root shell.
+
+See: [Android app guide](https://www.droidspaces.org/docs/usage-android-app.html)
+
+### Manage services
+
+![The service list filters by state; each unit shows Start or Stop, Enable or Disable, and Unmask when masked](/assets/illustrations/droidspaces-app-services.svg "Services per init system, filterable by state")
+<!-- {: .-figure } -->
+
+- **Filters** Running, Enabled, Disabled, Abnormal, Static, Masked, All (systemd; swipe between them, searchable)
+- **Start / Stop** acts now; a masked systemd unit shows **Unmask** instead
+- **Enable / Disable** sets boot behaviour; static systemd units have no Enable button
+- **Restart service** in the unit menu while it runs
+- **Mask service** (systemd) blocks starting entirely until unmasked
+- **Inspect unit** (systemd) properties, dependencies and `systemctl status` output
+- **View logs** (systemd) journal, with a line-count choice
+- **Edit override** (systemd) writes a drop-in from the phone; restart the unit to apply
+<!-- {: .-term-tiles} -->
+
+Menus by init: OpenRC adds Restart; OpenWrt adds Reload; runit toggles run-at-boot via its `down` file.
+
+See: [Android app guide](https://www.droidspaces.org/docs/usage-android-app.html)
+
+### Terminal in the app
+
+- **Tabs** labelled `user@hostname`; a new tab asks which user, unless root is the only one
+- **Sessions survive** in a foreground service — leaving, app-switching, screen-off; **EXIT** ends every session
+- **Wake lock** tap toggles `Wake lock: OFF`→`ON` to keep the CPU running screen-off
+- **Pinch** zooms the session text; **tap** opens the keyboard (cursor only when Open Keyboard On Tap is off)
+<!-- {: .-term-tiles} -->
+
+Settings → Terminal: font family/size, terminal-only dark mode, confirm-before-close, keyboard-on-tap, left keyboard button.
+
+See: [Android app guide](https://www.droidspaces.org/docs/usage-android-app.html)
+
+### Settings
+
+- **Daemon Mode** on by default, outside the root shell (past Magisk/APatch seccomp); leave on — changes need a reboot
+- **Reinstall Backend** rewrites binaries and boot module; containers and settings stay
+- **Integrate Droidspaces to the system path** `droidspaces` on every root shell's PATH after reboot; OverlayFS systems warn of boot loops
+- **Auto Boot Priority** drag-order for Run-at-Boot containers; gateway above its clients
+- **Requirements** kernel-option list with **Copy**, and **Check Requirements** to run every probe
+- **Appearance** language, follow-system/dark/AMOLED themes, Android 12+ palette or a picked accent
+- **Updates** check-on-open (off until enabled); results show on Home
+- **Debugging** bug report bundles logs and device info into one file
+- **Experimental** 64-bit backend toggle, only on 32-bit OS over a 64-bit kernel
+- **About** version, developer, source/Telegram links, contributors
+<!-- {: .-term-tiles} -->
+
+Uninstalling the app leaves `/data/local/Droidspaces` and the daemon running.
+
+See: [Android app guide](https://www.droidspaces.org/docs/usage-android-app.html)
+
+### Where data lives and first fixes
+
+- `/data/local/Droidspaces/bin/` — the binaries
+- `Containers/<name>/` — each `container.config` and rootfs/image
+- `Logs/<name>/log` — last operation log; `Logs/droidspacesd.log` — daemon log
+
+First fix for most app trouble: **Settings → Reinstall Backend** — safe, containers stay. Then read the container log.
+
+See: [Troubleshooting](https://www.droidspaces.org/docs/troubleshooting.html)
 
 ## Reference
 

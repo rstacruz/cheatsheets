@@ -1,0 +1,117 @@
+<svg class="ill-droid-hc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380">
+  <style>
+    .ill-droid-hc .phone { fill: var(--card); stroke: var(--border-strong); stroke-width: 1.6; }
+    .ill-droid-hc .card { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .ill-droid-hc .chip { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+    .ill-droid-hc .btn { fill: var(--muted); stroke: var(--border-strong); stroke-width: 1; }
+    .ill-droid-hc .btn-off { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+    .ill-droid-hc .pill { fill: var(--muted); stroke: var(--primary); stroke-width: 1; }
+    .ill-droid-hc .rule { stroke: var(--border); stroke-width: 1; }
+    .ill-droid-hc .ink { fill: var(--foreground); }
+    .ill-droid-hc .mute { fill: var(--muted-foreground); }
+    .ill-droid-hc .prim { fill: var(--primary); }
+    .ill-droid-hc .prim-stroke { stroke: var(--primary); fill: none; }
+    .ill-droid-hc text { font-family: var(--font-body); font-size: 12px; }
+    .ill-droid-hc .mono { font-family: var(--font-mono); font-size: 11px; }
+    .ill-droid-hc .small { font-size: 10px; }
+    .ill-droid-hc .pill-t { font-size: 9px; font-weight: 700; letter-spacing: 0.6px; }
+  </style>
+
+  <!-- LEFT PHONE : Home -->
+  <rect class="phone" x="16" y="10" width="328" height="360" rx="26" />
+  <text class="ink" x="36" y="46" font-size="17" font-weight="600">Home</text>
+  <circle class="prim" cx="314" cy="40" r="3" />
+
+  <!-- Backend status card -->
+  <rect class="card" x="32" y="58" width="296" height="66" rx="10" />
+  <circle class="prim" cx="48" cy="82" r="4" />
+  <text class="ink" x="60" y="86" font-weight="600">Backend: Installed</text>
+  <text class="mute mono" x="48" y="108">backend v7.4.0</text>
+  <rect class="pill" x="262" y="70" width="54" height="18" rx="9" />
+  <text class="prim pill-t" x="289" y="82" text-anchor="middle">DAEMON</text>
+
+  <!-- Count rows -->
+  <rect class="chip" x="32" y="134" width="142" height="46" rx="9" />
+  <text class="mute small" x="44" y="151">Containers</text>
+  <text class="ink" x="44" y="171" font-size="15" font-weight="600">3</text>
+  <rect class="chip" x="186" y="134" width="142" height="46" rx="9" />
+  <text class="mute small" x="198" y="151">Running</text>
+  <text class="ink" x="198" y="171" font-size="15" font-weight="600">1</text>
+
+  <!-- Device rows -->
+  <rect class="card" x="32" y="190" width="296" height="96" rx="10" />
+  <text class="mute small" x="46" y="208">Kernel</text>
+  <text class="ink mono" x="314" y="208" text-anchor="end">6.6.30</text>
+  <line class="rule" x1="46" y1="217" x2="314" y2="217" />
+  <text class="mute small" x="46" y="232">SELinux Status</text>
+  <text class="ink" x="314" y="232" text-anchor="end">Enforcing</text>
+  <line class="rule" x1="46" y1="241" x2="314" y2="241" />
+  <text class="mute small" x="46" y="256">Android Version</text>
+  <text class="ink mono" x="314" y="256" text-anchor="end">15</text>
+  <line class="rule" x1="46" y1="265" x2="314" y2="265" />
+  <text class="mute small" x="46" y="277">Architecture</text>
+  <text class="ink mono" x="314" y="277" text-anchor="end">arm64-v8a</text>
+
+  <!-- Onboarding button -->
+  <rect class="btn" x="32" y="296" width="296" height="34" rx="9" />
+  <text class="prim" x="180" y="317" text-anchor="middle" font-weight="600">New to Droidspaces?</text>
+
+  <!-- Tab bar : Home active -->
+  <line class="rule" x1="16" y1="342" x2="344" y2="342" />
+  <rect class="prim" x="70" y="352" width="20" height="4" rx="2" />
+  <text class="prim small" x="80" y="368" text-anchor="middle" font-weight="600">Home</text>
+  <circle class="mute" cx="180" cy="354" r="4" fill="none" />
+  <text class="mute small" x="180" y="368" text-anchor="middle">Containers</text>
+  <rect class="prim-stroke" x="272" y="350" width="16" height="10" rx="2" stroke-width="1.4" />
+  <text class="mute small" x="280" y="368" text-anchor="middle">Panel</text>
+
+  <!-- RIGHT PHONE : Containers -->
+  <rect class="phone" x="376" y="10" width="328" height="360" rx="26" />
+  <text class="ink" x="396" y="46" font-size="17" font-weight="600">Containers</text>
+  <rect class="chip" x="656" y="26" width="30" height="30" rx="8" />
+  <text class="ink" x="671" y="48" text-anchor="middle" font-size="17">+</text>
+
+  <!-- Running container card -->
+  <rect class="card" x="392" y="62" width="296" height="182" rx="10" />
+  <circle class="prim" cx="408" cy="82" r="4" />
+  <text class="ink" x="420" y="87" font-size="14" font-weight="600">ubuntu</text>
+  <rect class="pill" x="594" y="72" width="62" height="18" rx="9" />
+  <text class="prim pill-t" x="625" y="84" text-anchor="middle">RUNNING</text>
+  <text class="mute mono" x="408" y="108">PID 1234</text>
+  <text class="mute small" x="408" y="128">Hostname</text>
+  <text class="ink mono" x="674" y="128" text-anchor="end">ubuntu</text>
+  <text class="mute small" x="408" y="147">Network</text>
+  <text class="ink" x="674" y="147" text-anchor="end">NAT</text>
+  <text class="mute small" x="408" y="166">Image size</text>
+  <text class="ink mono" x="674" y="166" text-anchor="end">4.2 GB</text>
+  <rect class="chip" x="408" y="176" width="72" height="18" rx="9" />
+  <text class="mute pill-t" x="444" y="188" text-anchor="middle">systemd</text>
+  <rect class="chip" x="486" y="176" width="44" height="18" rx="9" />
+  <text class="mute pill-t" x="508" y="188" text-anchor="middle">SSH</text>
+  <rect class="btn-off" x="408" y="202" width="64" height="30" rx="8" />
+  <text class="mute" x="440" y="221" text-anchor="middle">Start</text>
+  <rect class="btn" x="480" y="202" width="64" height="30" rx="8" />
+  <text class="ink" x="512" y="221" text-anchor="middle">Stop</text>
+  <rect class="btn" x="552" y="202" width="82" height="30" rx="8" />
+  <text class="ink" x="593" y="221" text-anchor="middle">Restart</text>
+  <rect class="btn" x="642" y="202" width="30" height="30" rx="8" />
+  <path class="prim-stroke" d="M652 213h10M652 218h10M652 223h6" stroke-width="1.4" stroke-linecap="round" />
+
+  <!-- Stopped container card -->
+  <rect class="card" x="392" y="254" width="296" height="76" rx="10" />
+  <circle class="mute" cx="408" cy="280" r="4" />
+  <text class="mute" x="420" y="285" font-size="14" font-weight="600">debian</text>
+  <rect class="chip" x="596" y="270" width="66" height="18" rx="9" />
+  <text class="mute pill-t" x="629" y="282" text-anchor="middle">STOPPED</text>
+  <rect class="btn" x="608" y="298" width="64" height="22" rx="7" />
+  <text class="ink small" x="640" y="313" text-anchor="middle">Start</text>
+
+  <!-- Tab bar : Containers active -->
+  <line class="rule" x1="376" y1="342" x2="704" y2="342" />
+  <circle class="mute" cx="440" cy="354" r="4" fill="none" />
+  <text class="mute small" x="440" y="368" text-anchor="middle">Home</text>
+  <rect class="prim" x="530" y="352" width="20" height="4" rx="2" />
+  <text class="prim small" x="540" y="368" text-anchor="middle" font-weight="600">Containers</text>
+  <rect class="prim-stroke" x="632" y="350" width="16" height="10" rx="2" stroke-width="1.4" />
+  <text class="mute small" x="640" y="368" text-anchor="middle">Panel</text>
+</svg>

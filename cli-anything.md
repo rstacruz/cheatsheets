@@ -43,7 +43,8 @@ links:
     url: https://github.com/HKUDS/CLI-Anything/blob/main/skills/cli-hub-meta-skill/SKILL.md
 ---
 
-## Installing
+## Everyday use
+<!-- {: .-three-column} -->
 
 ### Install the hub
 
@@ -53,23 +54,9 @@ cli-hub --version
 # cli-hub 0.4.1
 ```
 
-Needs Python 3.10 or newer. Some harnesses also need the app they wrap installed (GIMP, Blender, LibreOffice, …).
+Needs Python 3.10+. A `cli-anything-<app>` command installed this way is a *harness*; some also need its app installed (GIMP, Blender, …).
 
-See: [CLI-Hub documentation](https://clianything.cc/docs.html), [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md)
-
-### Check the registry
-
-```bash
-cli-hub info gimp
-```
-<!-- {: data-highlight="cli-hub info"} -->
-
-`info` shows the entry point, the upstream app it needs, and its install status before you commit to installing.
-
-See: [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md)
-
-## Everyday use
-<!-- {: .-three-column} -->
+See: [CLI-Hub documentation](https://clianything.cc/docs.html), [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md)
 
 ### Install and run a CLI
 <!-- {: .-prime} -->
@@ -88,7 +75,7 @@ cli-hub launch gimp
 
 Installing creates the harness command (`cli-anything-gimp`); bare, it opens a REPL, and `cli-hub launch` passes arguments through.
 
-See: [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md)
+See: [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md)
 
 ### Find a CLI
 
@@ -105,11 +92,11 @@ cli-hub info gimp
 ```
 <!-- {: data-highlight="cli-hub search"} -->
 
-`list` groups by category; `info` shows the entry point, requirements, and skill path before you install.
+`list` groups by category; `info` shows the entry point, requirements, skill path, and whether it is installed.
 
-See: [Live catalog](https://reeceyang.sgp1.cdn.digitaloceanspaces.com/SKILL.md)
+See: [Live catalog SKILL.md](https://reeceyang.sgp1.cdn.digitaloceanspaces.com/SKILL.md)
 
-### Run it with JSON
+### Run a harness with JSON
 
 ```bash
 cli-anything-kdenlive --json \
@@ -117,9 +104,46 @@ cli-anything-kdenlive --json \
 ```
 <!-- {: data-highlight="--json"} -->
 
-Generated harnesses are stateful — project commands save state you can undo and redo in the REPL (`session undo`).
+Any harness takes `--json` before its subcommand; project commands save state you can undo in the REPL (`session undo`).
 
 See: [cli-hub-meta-skill](https://github.com/HKUDS/CLI-Anything/blob/main/skills/cli-hub-meta-skill/SKILL.md)
+
+### Use the REPL
+
+```text
+$ cli-anything-drawio
+◆ drawio ❯ help
+◆ drawio ❯ session undo
+```
+<!-- {: data-highlight="session undo"} -->
+
+Bare, a harness opens its REPL; `help` lists commands, and `session undo`/`redo` walk the state history.
+
+See: [cli-hub-meta-skill](https://github.com/HKUDS/CLI-Anything/blob/main/skills/cli-hub-meta-skill/SKILL.md)
+
+### Update and remove CLIs
+
+```bash
+cli-hub update gimp
+cli-hub uninstall gimp
+```
+<!-- {: data-highlight="cli-hub update; cli-hub uninstall"} -->
+
+`update` pulls the latest harness version from the registry; `uninstall` removes the installed harness command.
+
+See: [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md)
+
+### Get machine-readable lists
+
+```bash
+cli-hub list --json | jq '.[].name'
+cli-hub search blender --json
+```
+<!-- {: data-highlight="cli-hub list --json; cli-hub search blender --json"} -->
+
+Listing and search take `--json` for scripts and agents; every matrix subcommand does too.
+
+See: [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#json-output)
 
 ### Give your agent the meta-skill
 
@@ -151,7 +175,7 @@ See: [cli-hub-meta-skill](https://github.com/HKUDS/CLI-Anything/blob/main/skills
 → then /plugin install cli-anything
 ```
 
-#### Build it
+#### Run /cli-anything
 
 ```text
 /cli-anything ./gimp
@@ -182,7 +206,7 @@ See: [CLI-Anything](https://github.com/HKUDS/CLI-Anything#-claude-code)
 ```
 <!-- {: data-highlight="/cli-anything:test; /cli-anything:validate"} -->
 
-Auxiliary commands keep the `:subcommand` form; on older Claude Code builds the generator itself may need `/cli-anything:cli-anything`.
+Auxiliary commands keep the `:subcommand` form. If `/cli-anything <path>` isn't recognized (older Claude Code builds), use `/cli-anything:cli-anything <path>`.
 
 See: [CLI-Anything](https://github.com/HKUDS/CLI-Anything#-claude-code)
 
@@ -202,7 +226,7 @@ cli-hub matrix preflight video-creation \
 ```
 <!-- {: data-highlight="matrix preflight"} -->
 
-Preflight reports gaps before installing; exit 3 is partial coverage. `can` names the matching capability in every matrix.
+`can transcribe` searches every matrix; `-c text.transcribe` narrows preflight to one capability, and `--fix-hints` prints how to close each gap. Exit 3 is partial coverage.
 
 See: [cli-hub-meta-skill](https://github.com/HKUDS/CLI-Anything/blob/main/skills/cli-hub-meta-skill/SKILL.md)
 
@@ -239,32 +263,6 @@ cli-hub matrix install video-creation \
 
 See: [cli-hub-meta-skill](https://github.com/HKUDS/CLI-Anything/blob/main/skills/cli-hub-meta-skill/SKILL.md)
 
-## Managing installs
-
-### Update and remove CLIs
-
-```bash
-cli-hub update gimp
-cli-hub uninstall gimp
-```
-<!-- {: data-highlight="cli-hub update; cli-hub uninstall"} -->
-
-`update` pulls the latest harness version from the registry; `uninstall` removes the installed harness command.
-
-See: [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md)
-
-### Get machine-readable lists
-
-```bash
-cli-hub list --json | jq '.[].name'
-cli-hub search blender --json
-```
-<!-- {: data-highlight="cli-hub list --json; cli-hub search blender --json"} -->
-
-Listing and search take `--json` for scripts and agents; every matrix subcommand does too.
-
-See: [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#json-output)
-
 ## Previews
 
 ### Inspect a preview bundle
@@ -282,9 +280,9 @@ cli-hub previews inspect \
 ```
 <!-- {: data-highlight="previews inspect"} -->
 
-The harness publishes preview state; `cli-hub previews` never captures it — it only inspects, renders, watches, or opens existing state.
+The harness publishes state and prints its bundle/session path; `cli-hub previews` never captures it — it only inspects, renders, watches, or opens.
 
-See: [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#preview-viewer)
+See: [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#preview-viewer)
 
 ### Render or watch a preview
 
@@ -304,14 +302,14 @@ cli-hub previews watch \
 
 A live session carries `session.json` (current head) and `trajectory.json` (command-to-preview history) for the watcher to follow.
 
-See: [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#preview-viewer)
+See: [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#preview-viewer)
 
 ## Reference
 
 ### Command reference
 <!-- {: .-full-width} -->
 
-| Command | Does |
+| Command | What it does |
 | --- | --- |
 | `cli-hub list [-c category]` | Browse the registry |
 | `cli-hub search <query>` | Search name, description, category |
@@ -384,7 +382,7 @@ cli-hub list -c 3d
 - `web`
 <!-- {: .-enum-wide} -->
 
-Live registry slugs at 0.4.1; `search` also matches name and description (`cli-hub search blender --json`).
+Live registry slugs at 0.4.1. Unsure between two? `search` matches names and descriptions too (`cli-hub search blender --json`).
 
 See: [CLI-Hub documentation](https://clianything.cc/docs.html)
 
@@ -395,9 +393,9 @@ export CLI_HUB_NO_ANALYTICS=1
 ```
 <!-- {: data-highlight="CLI_HUB_NO_ANALYTICS=1"} -->
 
-cli-hub sends anonymous PostHog usage events by default; this opt-out stops them (legacy Umami via `CLI_HUB_ANALYTICS_PROVIDER=umami`).
+CLI-Hub sends anonymous PostHog usage events by default; this opt-out stops them (legacy Umami via `CLI_HUB_ANALYTICS_PROVIDER=umami`).
 
-See: [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#analytics)
+See: [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#analytics)
 
 ## Also see
 

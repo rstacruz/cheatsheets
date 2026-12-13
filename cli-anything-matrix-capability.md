@@ -35,16 +35,14 @@ cli-hub matrix preflight \
 
 ```bash
 # preview the plan first
-cli-hub matrix install \
-  video-creation --capability \
-  text.transcribe --dry-run
+cli-hub matrix install video-creation \
+  --capability text.transcribe --dry-run
 ```
 
 ```bash
 # then install for real
-cli-hub matrix install \
-  video-creation --capability \
-  text.transcribe
+cli-hub matrix install video-creation \
+  --capability text.transcribe
 ```
 <!-- {: data-highlight="--capability"} -->
 

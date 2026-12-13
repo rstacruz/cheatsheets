@@ -12,7 +12,7 @@ created_at: 2026-12-14
 updated: 2026-12-14
 last_verified_at: 2026-12-14
 links:
-  - title: cli-hub README
+  - title: CLI-Hub README
     url: https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md
 ---
 
@@ -28,7 +28,7 @@ cli-anything-drawio
 ```
 <!-- {: data-highlight="cli-hub install"} -->
 
-**Installs `cli-anything-drawio`.** The bare command opens a REPL; `cli-hub launch drawio` runs it through the hub instead. See [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md).
+**Installs `cli-anything-drawio`.** The bare command opens a REPL; `cli-hub launch drawio` runs it through the hub instead. See [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md).
 
 ### Run one command with JSON
 <!-- {: .-snippet} -->
@@ -50,7 +50,7 @@ cli-anything-drawio --json \
 }
 ```
 
-**Returns machine-readable results.** `--json` goes before the subcommand; scripts can parse `saved_to` instead of scraping text. See [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#what-gets-installed).
+**Returns machine-readable results.** `--json` goes before the subcommand; scripts can parse `saved_to` instead of scraping text. See [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#what-gets-installed).
 
 ### Drive the REPL
 <!-- {: .-snippet} -->

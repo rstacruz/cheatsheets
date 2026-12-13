@@ -1,7 +1,7 @@
 ---
 title: How to generate a new CLI with /cli-anything
 link_title: Generate a new CLI
-subtitle: Build an app harness
+subtitle: Build a generated CLI
 description: 'Add the marketplace and install the plugin in Claude Code, then run `/cli-anything ./gimp` to build a CLI harness in seven phases.'
 logo: { set: icon-park-outline, name: application }
 category: Agent skills
@@ -37,7 +37,7 @@ links:
 ```
 <!-- {: data-highlight="/cli-anything"} -->
 
-**Runs all seven phases.** Analyze, design, implement, plan tests, write tests, document, publish — input can be a local path or a repo URL. See [CLI-Anything](https://github.com/HKUDS/CLI-Anything#-claude-code).
+**Runs all seven phases.** Analyze, design, implement, plan tests, write tests, document, publish — input can be a local path or a repo URL. Older Claude Code builds: `/cli-anything:cli-anything ./gimp`. See [CLI-Anything](https://github.com/HKUDS/CLI-Anything#-claude-code).
 
 ### Refine the coverage
 <!-- {: .-snippet} -->

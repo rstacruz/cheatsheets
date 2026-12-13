@@ -38,7 +38,7 @@ cli-hub info gimp
 ```
 <!-- {: data-highlight="cli-hub info"} -->
 
-**Shows requirements before installing.** `info` prints the entry point (`cli-anything-gimp`), the upstream app it wraps, and whether it is installed. See [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md).
+**Shows requirements before installing.** `info` prints the entry point (`cli-anything-gimp`), the upstream app it wraps, and whether it is installed. See [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md).
 
 ### Turn off usage analytics
 <!-- {: .-snippet} -->
@@ -48,4 +48,4 @@ export CLI_HUB_NO_ANALYTICS=1
 ```
 <!-- {: data-highlight="CLI_HUB_NO_ANALYTICS=1"} -->
 
-**Opts out of anonymous events.** cli-hub sends PostHog usage events by default; this variable stops them. See [cli-hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#analytics).
+**Opts out of anonymous events.** CLI-Hub sends PostHog usage events by default; this variable stops them. See [CLI-Hub README](https://github.com/HKUDS/CLI-Anything/blob/main/cli-hub/README.md#analytics).

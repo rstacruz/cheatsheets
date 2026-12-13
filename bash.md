@@ -4,8 +4,8 @@ subtitle: Shell scripting language
 logo: { src: /assets/logos/bash.svg }
 category: Shell
 created_at: 2012-03-16
-updated: 2026-11-24
-last_verified_at: 2026-11-24
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 last_verified_with: "Bash 5.3, Bash 5.3.20."
 tier: t2
 fragments:
@@ -824,11 +824,18 @@ shopt -s extglob     # Extended patterns: @(a|b), !(a)
 ```
 <!-- {: data-highlight="shopt -s nullglob; shopt -s failglob; shopt -s globstar; shopt -s extglob"} -->
 
-`globskipdots` is on by default since bash 5.2. `GLOBSORT` picks the glob sort key (`name`, `size`, `mtime`), with `-` to reverse (bash 5.3).
-
-Set `GLOBIGNORE` as a colon-separated list of patterns to be removed from glob matches.
+`globskipdots` is on by default since bash 5.2.
 
 See: [The shopt builtin](https://www.gnu.org/software/bash/manual/html_node/The-Shopt-Builtin.html)
+
+### Glob variables
+
+```bash
+GLOBSORT=name         # sort key: name, size, mtime; - prefix reverses
+GLOBIGNORE="*.o:*.tmp"  # patterns removed from glob matches
+```
+
+See: [Filename expansion](https://www.gnu.org/software/bash/manual/html_node/Filename-Expansion.html)
 
 ## History
 

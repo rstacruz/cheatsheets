@@ -11,6 +11,7 @@
     "fmt:check": "oxfmt --check .",
     "fmt:format": "oxfmt --write .",
     "format": "concurrently -m 1 \"npm:lint:format\" \"npm:fmt:format\" \"npm:lint:css\"",
+    "fonts:subset": "python3 scripts/subset-iosevka.py",
     "icons": "node scripts/build-icons.mjs",
     "icons:check": "node scripts/build-icons.mjs --check",
     "lint:check": "oxlint --report-unused-disable-directives-severity=error .",
@@ -66,6 +67,7 @@
   },
   "devDependencies": {
     "@astrojs/cloudflare": "^14.4.9",
+    "@fontsource/iosevka": "^5.3.1",
     "@iconify-json/devicon": "^1.2.80",
     "@iconify-json/icon-park-outline": "^1.2.4",
     "@iconify-json/ion": "^1.2.7",

@@ -264,7 +264,7 @@ See: [Function calls](https://www.lua.org/manual/5.4/manual.html#3.4.10)
 
 ## Operators
 
-### Arithmetic and comparison
+### Arithmetic operators
 
 | Operator | Meaning | Metamethod |
 | --- | --- | --- |
@@ -279,6 +279,15 @@ See: [Function calls](https://www.lua.org/manual/5.4/manual.html#3.4.10)
 | `-x` | Negate | `__unm` |
 | `..` | Concatenate | `__concat` |
 | `#` | Length | `__len` |
+<!-- {: .-headers} -->
+
+A metamethod is the metatable field Lua calls for an operator. Bitwise `&`, `|`, `~`, `>>`, `<<` need integers (5.3+).
+
+See: [Expressions](https://www.lua.org/manual/5.4/manual.html#3.4)
+
+### Comparison operators
+
+| Operator | Meaning | Metamethod |
 | --- | --- | --- |
 | `==` | Equal | `__eq` |
 | `~=` | Not equal | `__eq` |
@@ -288,7 +297,7 @@ See: [Function calls](https://www.lua.org/manual/5.4/manual.html#3.4.10)
 | `>=` | Greater or equal (swapped) | `__le` |
 <!-- {: .-headers} -->
 
-`>` and `>=` swap operands, reusing `__lt`/`__le` (no `__gt`/`__ge`). A metamethod is the metatable field Lua calls for an operator. Bitwise `&`, `|`, `~`, `>>`, `<<` need integers (5.3+).
+`>` and `>=` swap operands, reusing `__lt`/`__le`; there are no `__gt`/`__ge` metamethods.
 
 See: [Relational operators](https://www.lua.org/manual/5.4/manual.html#3.4.4)
 

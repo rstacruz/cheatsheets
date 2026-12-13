@@ -137,6 +137,11 @@ export const SheetFrontmatterSchema = z
       .describe(
         'Page layout: `snippet` uses the two-column snippet cards and omits "cheatsheet" from the H1.'
       ),
+
+    builder: z
+      .enum(['curl'])
+      .optional()
+      .describe('Command builder shown above the reference.'),
     fragments: z
       .array(z.string().trim().min(1).max(16))
       .min(12)

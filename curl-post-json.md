@@ -10,6 +10,7 @@ description: "Run `curl -X POST https://api.example.com/items -H 'Content-Type: 
 last_verified_with: "curl 8.23.0."
 created_at: 2026-11-23
 updated: 2026-11-28
+deprecated_by: /curl/post-json
 links:
   - title: curl manual
     url: https://curl.se/docs/manpage.html

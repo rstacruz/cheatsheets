@@ -2,6 +2,7 @@ import { site } from '~/config'
 import { getPages } from '~/lib/page'
 import { isListed } from '~/lib/page/accessors'
 import { sitemapEntry } from '~/lib/sitemap'
+import { getTools } from '~/lib/commands/registry'
 
 export async function GET() {
   const lines = [
@@ -16,6 +17,12 @@ export async function GET() {
     lines.push(
       sitemapEntry(`${site.url}/${page.slug}`, page.frontmatter.updated)
     )
+  }
+
+  for (const tool of getTools()) {
+    for (const task of tool.tasks) {
+      lines.push(sitemapEntry(`${site.url}${tool.sheet}/${task.slug}`))
+    }
   }
 
   lines.push(sitemapEntry(`${site.url}/latest`))

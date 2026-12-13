@@ -35,6 +35,9 @@ links:
     url: https://curl.se/docs/
   - title: curl man page
     url: https://curl.se/docs/manpage.html
+builder: curl
+seo_title: Curl cheatsheet — command builder, flags, POST JSON
+description: Build or explain curl commands, then use the full flag and recipe reference for POST JSON, headers, auth, downloads and TLS.
 ---
 
 ## Getting started
@@ -232,5 +235,16 @@ See: [Using curl](https://ec.haxx.se/usingcurl/)
 
 ### JSON requests
 
-[curl POST JSON cheatsheet](./curl-post-json)
+[curl POST JSON command page](./curl/post-json)
 <!-- {: .-crosslink} -->
+
+### Build commands
+
+- [curl POST JSON](./curl/post-json)
+- [curl bearer token](./curl/bearer-auth)
+- [curl follow redirects](./curl/follow-redirects)
+- [curl upload file](./curl/upload-file)
+- [curl download file](./curl/download-file)
+- [curl HEAD request](./curl/head-request)
+
+See: [curl manual](https://curl.se/docs/manpage.html)

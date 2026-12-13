@@ -2,6 +2,7 @@ import { site } from '~/config'
 import { getPages } from '~/lib/page'
 import { isListed, isSnippet } from '~/lib/page/accessors'
 import { sitemapEntry } from '~/lib/sitemap'
+import { getTools } from '~/lib/commands/registry'
 import { GET } from '../sitemap.xml'
 
 let body: string
@@ -19,6 +20,18 @@ test('has data', async () => {
 
 test('includes /latest', () => {
   expect(body).toContain(`<loc>${site.url}/latest</loc>`)
+})
+
+test('indexes curated task pages but not explain variants', () => {
+  const tools = getTools()
+  expect(tools.length).toBeGreaterThan(0)
+
+  for (const tool of tools) {
+    for (const task of tool.tasks) {
+      expect(body).toContain(`<loc>${site.url}${tool.sheet}/${task.slug}</loc>`)
+    }
+    expect(body).not.toContain(`<loc>${site.url}${tool.sheet}/explain`)
+  }
 })
 
 test('adds lastmod from updated', async () => {

@@ -22,7 +22,7 @@
       font-family: var(--font-body);
       font-size: 10px;
     }
-    .rex-figure .mono { font-family: var(--font-mono); font-size: 9px; }
+    .rex-figure .mono { font-family: var(--font-mono); font-size: 11px; }
     .rex-figure .group {
       font-size: 8.5px;
       letter-spacing: 0.6px;
@@ -47,10 +47,6 @@
   <text class="rex-ink" x="38" y="76.5" font-weight="600">work</text>
   <circle class="rex-mute-dot" cx="28" cy="97" r="3" />
   <text class="rex-ink" x="38" y="100.5">build</text>
-  <text class="rex-mute group" x="20" y="124">panes</text>
-  <rect class="rex-line" x="20" y="132" width="62" height="6" rx="3" />
-  <rect class="rex-line" x="20" y="144" width="76" height="6" rx="3" />
-  <rect class="rex-line" x="20" y="156" width="48" height="6" rx="3" />
 
   <!-- Tab strip -->
   <rect class="rex-tab-on" x="128" y="44" width="66" height="20" rx="4" stroke-width="1.2" />
@@ -61,7 +57,7 @@
 
   <!-- Top pane: editor -->
   <rect class="rex-pane-focus" x="128" y="78" width="276" height="48" rx="5" stroke-width="1.4" />
-  <text class="rex-ink" x="138" y="93" font-size="9" font-weight="600">editor</text>
+  <text class="rex-ink" x="138" y="93" font-size="10" font-weight="600">editor</text>
   <line class="rex-pane-head" x1="128" y1="99" x2="404" y2="99" stroke-width="1" />
   <text class="rex-ink mono" x="138" y="113">nvim src/api.ts</text>
   <rect class="rex-line" x="252" y="106" width="58" height="6" rx="3" />
@@ -73,8 +69,8 @@
 
   <!-- Bottom pane: tests -->
   <rect class="rex-pane" x="128" y="138" width="276" height="44" rx="5" stroke-width="1" />
-  <text class="rex-mute" x="138" y="153" font-size="9" font-weight="600">tests</text>
-  <text class="rex-mute mono" x="178" y="153">$ make test</text>
+  <text class="rex-mute" x="138" y="153" font-size="10" font-weight="600">tests</text>
+  <text class="rex-mute mono" x="180" y="153">$ make test</text>
   <text class="rex-ok mono" x="138" y="169">ok examples</text>
-  <text class="rex-fail mono" x="216" y="169">FAIL TestSyncResume</text>
+  <text class="rex-fail mono" x="226" y="169">FAIL TestSyncResume</text>
 </svg>

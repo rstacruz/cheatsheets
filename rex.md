@@ -126,7 +126,7 @@ See: [Reading a terminal](https://www.superlogical.com/rex/docs/automate/shell-s
 ```bash
 rex send --submit -b agent "Fix the spacing in tabs.png"
 ```
-<!-- {: data-highlight="--submit"} -->
+<!-- {: data-highlight="rex send"} -->
 
 ```bash
 # press keys by name instead of typing text
@@ -137,6 +137,53 @@ rex send-key -b logs ctrl+c
 `rex send` types text exactly as given, with no newline; `--submit` pastes and then presses Enter as one input.
 
 See: [Typing into a terminal](https://www.superlogical.com/rex/docs/automate/shell-scripting#typing-into-a-terminal)
+
+## Keyboard shortcuts
+
+### Everyday chords on Mac
+
+| Shortcut | Action |
+| --- | --- |
+| `cmd+n` | New session |
+| `cmd+k` | Change session… |
+| `cmd+t` | New tab |
+| `cmd+1` to `cmd+9` | Go to tab |
+| --- | --- |
+| `cmd+d` | Split pane right |
+| `shift+cmd+d` | Split pane down |
+| `cmd+]` / `cmd+[` | Next / previous pane |
+| `alt+cmd+arrow` | Focus pane by direction |
+| `shift+cmd+enter` | Zoom pane |
+| --- | --- |
+| `cmd+p` | Go to anything… |
+| `shift+cmd+p` | Command palette |
+| `cmd+f` | Find in scrollback |
+| `shift+cmd+c` | Copy mode |
+| `cmd+w` | Close pane, tab or window |
+
+<!-- {: .-shortcuts} -->
+
+Defaults shown are the Mac client's; other clients differ. `rex keymap` lists what your server loaded.
+
+See: [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions)
+
+### Copy mode
+
+| Keys | Action |
+| --- | --- |
+| `shift+cmd+c` | Enter copy mode |
+| `v` | Start character selection |
+| `shift+v` / `ctrl+v` | Select line / block |
+| `y` or `enter` | Yank selection and exit |
+| `/` | Search scrollback |
+| `n` / `shift+n` | Next / previous match |
+| `esc` or `q` | Exit copy mode |
+
+<!-- {: .-shortcuts} -->
+
+Copy mode moves by character, word, line, page and paragraph, with an optional count prefix typed first.
+
+See: [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions)
 
 ## Sessions and blocks
 
@@ -200,58 +247,11 @@ rex focus left
 rex focus -s work logs
 rex zoom -b logs --on
 ```
-<!-- {: data-highlight="rex zoom"} -->
+<!-- {: data-highlight="rex focus; rex zoom"} -->
 
 `rex zoom` only changes how the block is displayed; the underlying window layout is untouched.
 
 See: [CLI commands](https://www.superlogical.com/rex/docs/reference/cli)
-
-## Keyboard shortcuts
-
-### Everyday chords on Mac
-
-| Shortcut | Action |
-| --- | --- |
-| `cmd+n` | New session |
-| `cmd+k` | Change session… |
-| `cmd+t` | New tab |
-| `cmd+1` to `cmd+9` | Go to tab |
-| --- | --- |
-| `cmd+d` | Split pane right |
-| `shift+cmd+d` | Split pane down |
-| `cmd+]` / `cmd+[` | Next / previous pane |
-| `alt+cmd+arrow` | Focus pane by direction |
-| `shift+cmd+enter` | Zoom pane |
-| --- | --- |
-| `cmd+p` | Go to anything… |
-| `shift+cmd+p` | Command palette |
-| `cmd+f` | Find in scrollback |
-| `shift+cmd+c` | Copy mode |
-| `cmd+w` | Close pane, tab or window |
-
-<!-- {: .-shortcuts} -->
-
-Defaults shown are the Mac client's; other clients differ. `rex keymap` lists what your server loaded.
-
-See: [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions)
-
-### Copy mode
-
-| Keys | Action |
-| --- | --- |
-| `shift+cmd+c` | Enter copy mode |
-| `v` | Start character selection |
-| `shift+v` / `ctrl+v` | Select line / block |
-| `y` or `enter` | Yank selection and exit |
-| `/` | Search scrollback |
-| `n` / `shift+n` | Next / previous match |
-| `esc` or `q` | Exit copy mode |
-
-<!-- {: .-shortcuts} -->
-
-Copy mode moves by character, word, line, page and paragraph, with an optional count prefix typed first.
-
-See: [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions)
 
 ## Scripting with Lua
 
@@ -391,8 +391,7 @@ See: [CLI commands](https://www.superlogical.com/rex/docs/reference/cli)
 
 ## Also see
 
-[tmux cheatsheet](./tmux)
-<!-- {: .-crosslink} -->
-
+- [tmux cheatsheet](./tmux)
 - [Zellij cheatsheet](./zellij)
 - [Orca CLI cheatsheet](./orca-cli)
+<!-- {: .-also-see} -->

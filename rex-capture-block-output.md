@@ -27,12 +27,6 @@ rex capture -b tests --trim
 ```
 <!-- {: data-highlight="rex capture"} -->
 
-#### Output
-
-```text
-hello-from-tests
-```
-
 **Prints screen plus scrollback.** `-b tests` picks the labelled block; `--trim` drops trailing blank lines. See [shell scripting](https://www.superlogical.com/rex/docs/automate/shell-scripting#reading-a-terminal).
 
 ### Search the capture
@@ -42,7 +36,13 @@ hello-from-tests
 rex capture -b tests --trim \
   | grep -- '--- FAIL'
 ```
-<!-- {: data-highlight="--trim"} -->
+<!-- {: data-highlight="grep"} -->
+
+#### Output
+
+```text
+--- FAIL: TestSyncResume (2.04s)
+```
 
 **Filters like a file.** Capture writes plain text to stdout, so pipes, `grep` and redirection all apply. See [shell scripting](https://www.superlogical.com/rex/docs/automate/shell-scripting#reading-a-terminal).
 

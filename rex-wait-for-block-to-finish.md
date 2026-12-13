@@ -30,6 +30,7 @@ rex wait tests; echo $?
 #### Output
 
 ```text
+Error: exit status 2
 2
 ```
 

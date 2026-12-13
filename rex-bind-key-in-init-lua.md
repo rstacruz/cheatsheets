@@ -41,7 +41,7 @@ rex.bind("cmd+d", "pane.split",
 rex config check
 rex config reload
 ```
-<!-- {: data-highlight="rex config reload"} -->
+<!-- {: data-highlight="rex config check; rex config reload"} -->
 
 **Applies without a restart.** Rex doesn't watch the file, so reload after editing; `check` reports mistakes with file and line. See [configuration file](https://www.superlogical.com/rex/docs/customize/config#validation).
 

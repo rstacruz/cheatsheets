@@ -131,7 +131,7 @@ just --variables
 ```
 <!-- {: data-highlight="--show; --evaluate; --variables"} -->
 
-`--show` prints a recipe with dependencies; `--evaluate NAME` prints one value.
+`--show` prints a recipe with dependencies; `--evaluate NAME` prints one value. `--variables` lists names only.
 
 See: [Variables and assignments](https://just.systems/man/en/variables-and-assignments.html)
 
@@ -243,7 +243,7 @@ show:
 ```
 <!-- {: data-highlight="dotenv-load; export EDITOR"} -->
 
-`.env` values are environment variables: read them as `$NAME`, not `{{ NAME }}`.
+`export` exposes `EDITOR` as `$EDITOR` in recipe lines; `set dotenv-load` loads `.env` values the same way, hence `$GREETING`.
 
 See: [Dotenv settings](https://just.systems/man/en/dotenv-settings.html)
 
@@ -300,7 +300,7 @@ Omitting a trailing argument uses its default; required parameters have none.
 
 See: [Recipe parameters](https://just.systems/man/en/recipe-parameters.html)
 
-### Accept many arguments
+### Accept many values
 
 ```just
 check *files:
@@ -336,7 +336,7 @@ greet $name="world" verbose="":
 just greet --name Bob --verbose
 ```
 
-`$name` marks a flag parameter; `[arg(...)]` gives it `--name`/`-n` spellings, and `value` makes `--verbose` a flag.
+`$name` takes a value passed as `--name`/`-n`; `verbose` needs no `$` because `value="true"` makes `--verbose` a switch.
 
 See: [Attributes](https://just.systems/man/en/attributes.html)
 
@@ -434,12 +434,10 @@ helper:
 
 See: [Attributes](https://just.systems/man/en/attributes.html)
 
-### Configure just with settings
+### Set the shell
 
 ```just
 set shell := ["bash", "-cu"]
-set dotenv-load
-set allow-duplicate-recipes
 ```
 <!-- {: data-highlight="set shell"} -->
 
@@ -458,7 +456,7 @@ py:
 ```
 <!-- {: data-highlight="#!/usr/bin/env python3"} -->
 
-The body is saved to a temp file and run directly, so state persists across lines.
+Saved to a temp file and run directly, so `cd` and variables persist across lines, unlike ordinary lines, which each get a fresh shell.
 
 See: [Shebang recipes](https://just.systems/man/en/shebang-recipes.html)
 
@@ -486,6 +484,7 @@ See: [Attributes](https://just.systems/man/en/attributes.html)
 | `--summary` | List recipe names only |
 | `--show RECIPE` | Show a recipe and dependencies |
 | `--evaluate [NAME]` | Print variables, or one value |
+| `--variables` | List variable names only |
 | `--choose` | Pick recipes with fzf |
 | `--fmt` | Format the justfile in place |
 | `--init` | Create a starter justfile |

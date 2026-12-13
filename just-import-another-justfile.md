@@ -41,7 +41,7 @@ b:
 
 **Merges the recipes.** `b` from `foo/bar.just` becomes a top-level recipe here. See [imports](https://just.systems/man/en/imports.html).
 
-### Run an imported recipe
+### Run a recipe that depends on an imported one
 <!-- {: .-snippet} -->
 
 ```bash

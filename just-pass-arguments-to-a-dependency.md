@@ -2,7 +2,7 @@
 title: How to pass arguments to a dependency in just
 link_title: Pass arguments to a dependency
 subtitle: Dependency arguments
-description: 'Wrap a dependency in parentheses with its values, as in `build: (_build target)`, to forward a parameter to it.'
+description: 'Wrap a dependency in parentheses with its values, as in `build target: (_build target)`, to forward a parameter to it.'
 logo: { src: /assets/logos/just.svg, mono: true }
 category: Build tools
 layout: snippet

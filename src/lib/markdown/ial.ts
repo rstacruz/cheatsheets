@@ -3,16 +3,7 @@ import type { Element, Properties, Root as HastRoot } from 'hast'
 import { visit } from 'unist-util-visit'
 import { TABLE_SENTINEL_LANG } from './tables'
 
-/**
- * Two post-parse shims: `restoreCodeLanguage` keeps Prism classes when an
- * attribute comment sets `<code>` attributes, and `hoistCodeAttrs` moves
- * non-`language-*` attributes to `<pre>` like kramdown
- */
-
-/**
- * mdast-util-to-hast overwrites `<code>` className with the attached classes,
- * dropping `language-*`; re-add it before conversion so Prism still highlights
- */
+/** Re-adds `language-*` dropped by mdast-util-to-hast */
 export function restoreCodeLanguage() {
   return (tree: Root) => {
     visit(tree, 'code', (node: Code) => {

@@ -44,50 +44,86 @@ export const carbon = {
     'https://pubsrv.devhints.io/carbon.js?serve=CWYIL2JI&placement=devhintsio&format=cover'
 } as const
 
-// Nav order. Every category except Others holds 3-16 non-snippet sheets;
-// Others holds at most 12. Enforced by src/lib/categories.test.ts.
-export const categories = [
-  'Agents',
-  'Agent skills',
-  'Local LLMs',
-  'Shell',
-  'Vim',
-  'Networking',
-  'C-like',
-  'HTML',
-  'JavaScript frameworks',
-  'Package managers',
-  'Containers',
-  'API',
-  'Databases',
-  'Linux',
-  'CLI',
-  'Build tools',
-  'Git',
-  'Markup',
-  'Node.js libraries',
-  'Python',
-  'Agent IDEs',
-  'Internationalization',
-  'CSS',
-  'Ruby libraries',
-  'Media tools',
-  'Ruby',
-  'Terminal',
-  'JavaScript',
-  'JavaScript testing',
-  'JavaScript libraries',
-  'Elixir',
-  'Date libraries',
-  'Apps',
-  'Plain-text accounting',
-  'Rails',
-  'Devops',
-  'Node.js',
-  'Browser APIs',
-  'Ansible',
-  'Others'
+// Nav order, grouped for browsing. Every category except Others holds 3-16
+// non-snippet sheets; Others holds at most 12. Enforced by
+// src/lib/categories.test.ts. Sheets keep their flat `category:` frontmatter;
+// this grouping is presentation only.
+export type CategoryGroup = {
+  title: string
+  icon: string
+  categories: string[]
+}
+
+export const categoryGroups: CategoryGroup[] = [
+  {
+    title: 'AI',
+    icon: 'brain',
+    categories: ['Agents', 'Agent skills', 'Agent IDEs', 'Local LLMs']
+  },
+  {
+    title: 'JS ecosystem',
+    icon: 'code',
+    categories: [
+      'JavaScript',
+      'JavaScript libraries',
+      'JavaScript testing',
+      'Node.js',
+      'Node.js libraries',
+      'Date libraries',
+      'Internationalization'
+    ]
+  },
+  {
+    title: 'Web frontend',
+    icon: 'browser',
+    categories: ['JavaScript frameworks', 'HTML', 'CSS', 'Browser APIs']
+  },
+  {
+    title: 'Languages',
+    icon: 'translate',
+    categories: ['Python', 'Elixir', 'C-like', 'Shell']
+  },
+  {
+    title: 'Ruby ecosystem',
+    icon: 'diamond',
+    categories: ['Ruby', 'Ruby libraries', 'Rails']
+  },
+  {
+    title: 'Infrastructure',
+    icon: 'server',
+    categories: [
+      'Databases',
+      'API',
+      'Networking',
+      'Devops',
+      'Containers',
+      'Ansible',
+      'Linux'
+    ]
+  },
+  {
+    title: 'Developer workflow',
+    icon: 'terminal',
+    categories: [
+      'Git',
+      'CLI',
+      'Terminal',
+      'Vim',
+      'Build tools',
+      'Package managers'
+    ]
+  },
+  {
+    title: 'Productivity',
+    icon: 'notebook',
+    categories: ['Markup', 'Media tools', 'Apps', 'Plain-text accounting']
+  },
+  { title: 'Others', icon: 'grid-four', categories: ['Others'] }
 ]
+
+export const categories: string[] = categoryGroups.flatMap(
+  (group) => group.categories
+)
 
 export const announcement = {
   id: '2026-10-03',

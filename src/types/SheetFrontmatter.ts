@@ -143,7 +143,7 @@ export const SheetFrontmatterSchema = z
       .max(20)
       .optional()
       .describe(
-        'Short fragments shown muted with a bottom fade on the homepage card. Required for t1 and t2 sheets.'
+        'Short fragments shown muted with a bottom fade on the homepage card. Required for t1, t2, and t3 sheets.'
       ),
     keywords: z
       .string()
@@ -275,11 +275,14 @@ export const SheetFrontmatterSchema = z
     }
 
     if (!value.tier) return
-    if ((value.tier === 't1' || value.tier === 't2') && !value.fragments) {
+    if (
+      (value.tier === 't1' || value.tier === 't2' || value.tier === 't3') &&
+      !value.fragments
+    ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['fragments'],
-        message: '`fragments` is required for t1 and t2 sheets'
+        message: '`fragments` is required for t1, t2, and t3 sheets'
       })
     }
 

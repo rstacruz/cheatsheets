@@ -12,7 +12,6 @@ links:
     url: https://stylus-lang.com/docs/mixins
   - title: Built-in functions
     url: https://stylus-lang.com/docs/bifs
-prism_languages: [stylus]
 weight: -3
 tier: t4
 last_verified_with: "Stylus 0.64.0."

@@ -40,7 +40,6 @@
   "ledger#Comments## also line comment",
   "ledger#Display## [balance] no grand total",
   "ledger#Display## [other] show subtotals",
-  "lua#Functions#-- ...",
   "makefile#Assignment## append, with a space",
   "makefile#Assignment## only when not already set",
   "makefile#Assignment## shell output",

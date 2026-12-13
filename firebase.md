@@ -4,7 +4,6 @@ created_at: 2014-10-23
 subtitle: Backend as a service
 category: Hidden
 # Documents the pre-2016 Firebase API (`new Firebase()`), removed in SDK 3.
-prism_languages: [coffeescript]
 tags: [Archived]
 archived: |
   This documents the Firebase 2.x API (`new Firebase()`), removed in the 3.x

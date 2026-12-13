@@ -1,4 +1,4 @@
-import { categories } from '~/config'
+import { categoryGroups, categories } from '~/config'
 import { getPages } from './page'
 import { isListed } from './page/accessors'
 import { getPagesByCategory } from './page/queries'
@@ -11,6 +11,21 @@ describe('categories config', () => {
 
   test('has no duplicate entries', () => {
     expect(new Set(categories).size).toBe(categories.length)
+  })
+  test('groups partition the category list', () => {
+    expect(categoryGroups.flatMap((group) => group.categories)).toEqual(
+      categories
+    )
+    expect(categoryGroups.at(-1)?.categories).toEqual(['Others'])
+    for (const group of categoryGroups) {
+      expect(group.title.length).toBeLessThanOrEqual(MAX_GROUP_TITLE_LENGTH)
+      expect(group.categories.length).toBeGreaterThan(0)
+      expect(
+        group.categories.length,
+        `${group.title} holds ${group.categories.length} categories ` +
+          `(max ${MAX_CATEGORIES_PER_GROUP})`
+      ).toBeLessThanOrEqual(MAX_CATEGORIES_PER_GROUP)
+    }
   })
 
   test('every listed sheet has a known category', async () => {
@@ -33,6 +48,8 @@ describe('categories config', () => {
 const MIN_PER_CATEGORY = 3
 const MAX_PER_CATEGORY = 16
 const MAX_OTHERS = 12
+const MAX_CATEGORIES_PER_GROUP = 14
+const MAX_GROUP_TITLE_LENGTH = 18
 
 describe('category sizes', () => {
   test('listed non-snippet sheets stay within the size bounds', async () => {

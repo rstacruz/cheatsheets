@@ -1,0 +1,135 @@
+<svg class="np-unique" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .np-unique .np-panel {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+    .np-unique .np-cell {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+    .np-unique .np-survivor {
+      fill: var(--primary);
+      fill-opacity: 0.16;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+    .np-unique .np-dup {
+      fill: var(--card);
+      stroke: var(--muted-foreground);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
+    }
+    .np-unique .np-value {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .np-unique .np-dup-value {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+    .np-unique .np-strike {
+      stroke: var(--muted-foreground);
+      stroke-width: 1.5;
+    }
+    .np-unique .np-label {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .np-unique .np-code {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .np-unique .np-code-dim {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-anchor: end;
+    }
+    .np-unique .np-caption {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-anchor: middle;
+    }
+    .np-unique .np-arrow {
+      stroke: var(--foreground);
+      stroke-width: 1.5;
+      fill: none;
+    }
+    .np-unique .np-head { fill: var(--foreground); }
+    .np-unique .np-drop {
+      stroke: var(--muted-foreground);
+      stroke-width: 1.2;
+      fill: none;
+    }
+    .np-unique .np-drop-head { fill: var(--muted-foreground); }
+    .np-unique .np-gap {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      text-anchor: middle;
+      opacity: 0.55;
+    }
+  </style>
+
+  <!-- BEFORE: [1, 1, 2, 3, 3], second copies muted with strikethrough -->
+  <rect class="np-panel" x="70" y="6" width="280" height="78" rx="8" />
+  <text class="np-label" x="82" y="21">BEFORE</text>
+  <text class="np-code-dim" x="338" y="21">[1, 1, 2, 3, 3]</text>
+
+  <rect class="np-cell" x="88" y="26" width="44" height="32" rx="6" />
+  <rect class="np-dup" x="138" y="26" width="44" height="32" rx="6" />
+  <rect class="np-cell" x="188" y="26" width="44" height="32" rx="6" />
+  <rect class="np-cell" x="238" y="26" width="44" height="32" rx="6" />
+  <rect class="np-dup" x="288" y="26" width="44" height="32" rx="6" />
+
+  <text class="np-value" x="110" y="48">1</text>
+  <text class="np-dup-value" x="160" y="48">1</text>
+  <line class="np-strike" x1="146" y1="42" x2="174" y2="42" />
+  <text class="np-value" x="210" y="48">2</text>
+  <text class="np-value" x="260" y="48">3</text>
+  <text class="np-dup-value" x="310" y="48">3</text>
+  <line class="np-strike" x1="296" y1="42" x2="324" y2="42" />
+
+  <!-- dupes dropping away -->
+  <line class="np-drop" x1="160" y1="60" x2="160" y2="67" />
+  <path class="np-drop-head" d="M156.5 66.5 L160 71 L163.5 66.5 Z" />
+  <line class="np-drop" x1="310" y1="60" x2="310" y2="67" />
+  <path class="np-drop-head" d="M306.5 66.5 L310 71 L313.5 66.5 Z" />
+
+  <!-- arrow: head lands on the AFTER panel border -->
+  <line class="np-arrow" x1="210" y1="84" x2="210" y2="95" />
+  <path class="np-head" d="M203.5 94.5 L210 102 L216.5 94.5 Z" />
+  <text class="np-code" x="220" y="98">np.unique</text>
+
+  <!-- AFTER: [1, 2, 3], survivors stay on their original centrelines -->
+  <rect class="np-panel" x="70" y="102" width="280" height="78" rx="8" />
+  <text class="np-label" x="82" y="117">AFTER</text>
+  <text class="np-code-dim" x="338" y="117">distinct, sorted</text>
+
+  <rect class="np-survivor" x="88" y="122" width="44" height="32" rx="6" />
+  <rect class="np-survivor" x="188" y="122" width="44" height="32" rx="6" />
+  <rect class="np-survivor" x="238" y="122" width="44" height="32" rx="6" />
+
+  <text class="np-value" x="110" y="144">1</text>
+  <text class="np-value" x="210" y="144">2</text>
+  <text class="np-value" x="260" y="144">3</text>
+
+  <text class="np-gap" x="160" y="144">&#215;</text>
+  <text class="np-gap" x="310" y="144">&#215;</text>
+
+  <text class="np-caption" x="210" y="195">np.unique([1, 1, 2, 3, 3]) &#8594; [1, 2, 3]</text>
+</svg>

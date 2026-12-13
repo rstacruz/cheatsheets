@@ -349,6 +349,9 @@ See: [Telegram](https://langbot.app/docs/en/usage/platforms/telegram), [Telegram
 
 ### Slack
 
+![Socket Mode: LangBot connects out to Slack with no public URL. Webhook: Slack posts events to LangBot at a public HTTPS URL.](/assets/illustrations/langbot-slack-modes.svg "Socket Mode needs no public URL; Webhook mode needs a public HTTPS callback.")
+<!-- {: .-figure } -->
+
 ```text
 Connection: Socket Mode (no public webhook)
 App-Level Token: xapp-... (scope: connections:write)
@@ -377,6 +380,9 @@ A Chat (formerly Pipeline) holds the runner, model, and prompt. New bots route t
 See: [Chat](https://langbot.app/docs/en/usage/pipelines/readme)
 
 ### Group chat context
+
+![Two memory settings compared: each member gets a separate conversation, or the whole group shares one conversation.](/assets/illustrations/langbot-group-context.svg "Separate per member keeps memories apart; shared by group keeps one group memory.")
+<!-- {: .-figure } -->
 
 | Setting | Behavior |
 | --- | --- |

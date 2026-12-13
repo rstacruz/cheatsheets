@@ -355,7 +355,7 @@ const userAtom = atomFamily((id: number) => atom({ id }))
 ```
 <!-- {: data-highlight="atomFamily("} -->
 
-Each param gets a cached atom with its own value. Params compare with `Object.is`; pass an equality function for objects. Call `remove(param)` to prune ids you no longer need.
+Each param gets an atom with its value. Params compare with `Object.is`; pass an equality function for objects. Call `remove(param)` to prune ids you no longer need.
 
 See: [atomFamily](https://jotai.org/docs/utilities/family)
 
@@ -504,7 +504,7 @@ test('increments', async () => {
 ```
 <!-- {: data-highlight="userEvent.click("} -->
 
-Treat atoms as an implementation detail and assert on the UI. Wrap each test in a fresh `Provider` so the shared default store cannot leak state between tests.
+Treat atoms as an implementation detail and assert on the UI. Wrap each test in a fresh `Provider` so the default store cannot leak state between tests.
 
 See: [testing guide](https://jotai.org/docs/guides/testing)
 

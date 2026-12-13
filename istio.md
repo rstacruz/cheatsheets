@@ -315,7 +315,7 @@ spec:
 ```
 <!-- {: data-highlight="istio-waypoint"} -->
 
-A waypoint is an optional Envoy proxy that enforces L7 policy. The command creates this Gateway and labels the namespace; its service account is named after the Gateway.
+A waypoint is an optional Envoy proxy that enforces L7 policy. The command creates this Gateway and labels the namespace; service account is named after the Gateway.
 
 See: [Waypoints](https://istio.io/latest/docs/ambient/usage/waypoint/)
 

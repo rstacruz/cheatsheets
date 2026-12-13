@@ -98,7 +98,7 @@ def answer : Nat := 42
 ```
 <!-- {: data-highlight="def"} -->
 
-`def` binds a name to a value or a function. The part before `:=` is the type; `:=` introduces the body. `n : Nat` reads "`n` has type `Nat`".
+`def` binds name to a value or a function. Part before `:=` is the type; `:=` introduces the body. `n : Nat` reads "`n` has type `Nat`".
 
 See: [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean/Getting-to-Know-Lean/)
 

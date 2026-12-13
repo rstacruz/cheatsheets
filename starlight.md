@@ -578,7 +578,7 @@ starlight({
 ```
 <!-- {: data-highlight="pagefind: false"} -->
 
-Starlight indexes the site with Pagefind at build time, so search is missing in `dev` and appears in `preview`. Set `pagefind: false` to remove the UI and index.
+Starlight indexes site with Pagefind at build time, so search is missing in `dev` and appears in `preview`. Set `pagefind: false` to remove the UI and index.
 
 See: [Site search](https://starlight.astro.build/guides/site-search/)
 

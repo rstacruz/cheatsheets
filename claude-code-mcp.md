@@ -61,7 +61,7 @@ claude mcp add --scope project \
 ```
 <!-- {: data-highlight="--scope project"} -->
 
-**Chooses where it loads.** `local` is private to this project in `~/.claude.json`; `project` writes `.mcp.json` and needs approval; `--scope user` loads everywhere. `-s` is short. See [installation scopes](https://code.claude.com/docs/en/mcp#mcp-installation-scopes).
+**Chooses where it loads.** `local` is private to this project in `~/.claude.json`; `project` writes `.mcp.json`, needs approval; `--scope user` loads everywhere. `-s` is short. See [installation scopes](https://code.claude.com/docs/en/mcp#mcp-installation-scopes).
 
 ### Load and verify
 <!-- {: .-snippet} -->

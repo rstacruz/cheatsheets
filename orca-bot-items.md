@@ -29,7 +29,7 @@ orca bot item show 12
 ```
 <!-- {: data-highlight="--status needs-you"} -->
 
-**Lists open decisions for you.** Each item carries the context, one question and its quick replies; answer in Orca or the chat that asked. See [item command specs](https://github.com/stablyai/orca/blob/main/src/cli/specs/bot-items.ts).
+**Lists open decisions for you.** Each item carries the context, one question and its replies; answer in Orca or the chat that asked. See [item command specs](https://github.com/stablyai/orca/blob/main/src/cli/specs/bot-items.ts).
 
 ### Close an item
 <!-- {: .-snippet} -->

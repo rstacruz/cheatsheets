@@ -146,7 +146,7 @@ strata connect codex --write --show-key
 ```
 <!-- {: data-highlight="codex"} -->
 
-The command writes `~/.codex/config.toml` for the running server; export the real `STRATA_API_KEY` it prints, because the file only names the variable. Codex may print a harmless model metadata warning.
+The command writes `~/.codex/config.toml` for the running server; export the `STRATA_API_KEY` it prints, because the file names the variable. Codex may print a harmless model metadata warning.
 
 See: [Connection guide](https://github.com/Niko1221/Strata/blob/main/docs/TERMINAL_LAUNCH.md#connect-your-apps-strata-connect)
 

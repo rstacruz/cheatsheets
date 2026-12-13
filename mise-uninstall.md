@@ -73,4 +73,4 @@ mise implode -y       # remove mise
 ```
 <!-- {: data-highlight="mise prune; mise implode"} -->
 
-**Cleans up stale installs.** `prune` deletes versions no tracked config selects; `implode` removes mise, its tools, cache, and state. Package-manager installs use their manager instead. See [mise prune](https://mise.jdx.dev/cli/prune.html), [uninstalling](https://mise.jdx.dev/installing-mise.html#uninstalling).
+**Cleans up stale installs.** `prune` deletes versions no config selects; `implode` removes mise, its tools, cache, and state. Package-manager installs use manager instead. See [mise prune](https://mise.jdx.dev/cli/prune.html), [uninstalling](https://mise.jdx.dev/installing-mise.html#uninstalling).

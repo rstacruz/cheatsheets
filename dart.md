@@ -249,7 +249,7 @@ log('hi', source: 'main');
 ```
 <!-- {: data-highlight="required String"} -->
 
-`[...]` makes trailing parameters optional (they default to `null`); `{...}` makes them named, so call sites read `log('hi', source: 'main')`. Give each named parameter a default or `required`.
+`[...]` makes parameters optional (they default to `null`); `{...}` makes them named, so call sites read `log('hi', source: 'main')`. Give each named parameter a default or `required`.
 
 See: [Optional parameters](https://dart.dev/language/functions#optional-positional-parameters)
 
@@ -280,7 +280,7 @@ firstOf(['a', 'b']);   // 'a'
 ```
 <!-- {: data-highlight="firstOf<"} -->
 
-`<T>` declares a type parameter: `T` stands for the element type the caller passes, inferred at the call site. One body serves every `List<T>` without falling back to `dynamic`.
+`<T>` declares a type parameter: `T` stands for the type the caller passes, inferred at the call site. One body serves `List<T>` without falling back to `dynamic`.
 
 See: [Generic functions](https://dart.dev/language/generics#using-generic-methods)
 

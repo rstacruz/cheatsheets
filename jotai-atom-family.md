@@ -70,4 +70,4 @@ const userByObjectAtom = atomFamily(
 ```
 <!-- {: data-highlight="deepEqual,"} -->
 
-**Compares params deeply.** The default `Object.is` treats each new `{ id: 1 }` object as a different atom, so pass an equality function for object params. See [atomFamily](https://jotai.org/docs/utilities/family).
+**Compares params deeply.** The default `Object.is` treats each `{ id: 1 }` object as a different atom, so pass an equality function for object params. See [atomFamily](https://jotai.org/docs/utilities/family).

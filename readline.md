@@ -100,7 +100,7 @@ See: [Readline killing commands](https://tiswww.case.edu/php/chet/readline/readl
 
 <!-- {: .-shortcuts} -->
 
-Undo is remembered per history line and steps all the way back to an empty line. `M-r` discards the whole edit instead of one step at a time.
+Undo is remembered per history line and steps all the way back to an empty line. `M-r` discards the edit instead of one step at a time.
 
 See: [Miscellaneous commands](https://tiswww.case.edu/php/chet/readline/readline.html#Some-Miscellaneous-Commands)
 

@@ -135,7 +135,7 @@ See: [Mods guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGE
   "content": { "mod": "hello" } }
 ```
 
-A layout block points at the mod folder by name. Give each node a unique `id`; layouts can place the same mod beside terminals or in a floating block.
+A layout block points at the mod folder by name. Give node a unique `id`; layouts can place the mod beside terminals or in a floating block.
 
 See: [Layouts guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#layouts-layoutsnamejson)
 

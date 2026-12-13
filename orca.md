@@ -54,7 +54,7 @@ links:
 brew install --cask stablyai/orca/orca
 ```
 
-Installs the app; register its bundled CLI under **Settings → General → Orca CLI**. Windows and Linux use the installers on [orca.dev/download](https://orca.dev/download); on Linux the CLI is `orca-ide`.
+Installs the app; register its CLI under **Settings → General → Orca CLI**. Windows and Linux use the installers on [orca.dev/download](https://orca.dev/download); on Linux the CLI is `orca-ide`.
 
 See: [Install](https://orca.dev/docs/install)
 

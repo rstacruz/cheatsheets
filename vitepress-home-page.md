@@ -57,7 +57,7 @@ features:
 ```
 <!-- {: data-highlight="features:"} -->
 
-**Renders feature cards.** A card grid appears below the hero. Each item takes a `title` and one line of `details`; `icon` accepts an emoji. See [home page features](https://vitepress.dev/reference/default-theme-home-page#features-section).
+**Renders feature cards.** A card grid appears below the hero. Each item takes a `title` and one line of `details`; `icon` accepts emoji. See [home page features](https://vitepress.dev/reference/default-theme-home-page#features-section).
 
 ### Use a hero image
 <!-- {: .-snippet} -->

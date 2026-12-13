@@ -347,7 +347,7 @@ location /assets/ {
 ```
 <!-- {: data-highlight="expires 30d"} -->
 
-Adds `Expires` and `Cache-Control` for a month. `add_header` applies to 200, 201, 204, 206, and the 301/302/303/304/307/308 redirects by default; add `always` to cover other statuses. See [expires](https://nginx.org/en/docs/http/ngx_http_headers_module.html#expires).
+Adds `Expires` and `Cache-Control` for a month. `add_header` applies to 200, 201, 204, 206, and the 301/302/303/304/307/308 redirects by default; add `always` to cover statuses. See [expires](https://nginx.org/en/docs/http/ngx_http_headers_module.html#expires).
 
 ### Revalidate HTML
 

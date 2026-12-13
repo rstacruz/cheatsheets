@@ -224,7 +224,7 @@ secrets_filter = true
 ```
 <!-- {: data-highlight="history_filter; cwd_filter; secrets_filter"} -->
 
-Filters are unanchored regexes matched against the command (or directory for `cwd_filter`). `secrets_filter` (on by default) also drops AWS keys, GitHub tokens, and Slack secrets before they are saved.
+Filters are unanchored regexes matched against the command (or directory for `cwd_filter`). `secrets_filter` (on by default) drops AWS keys, GitHub tokens, and Slack secrets before saving.
 
 See: [Keeping secrets out](https://docs.atuin.sh/latest/guide/excluding-commands/)
 

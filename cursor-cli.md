@@ -446,7 +446,7 @@ See: [Changelog](https://cursor.com/docs/cli/changelog)
 
 <!-- {: .-shortcuts} -->
 
-Auto-review sandboxes shell commands and sends the rest to a classifier. Set the mode with `approvalMode`, `--auto-review`, or `/auto-review`; `--force` (or `--yolo`) runs everything `permissions.deny` and team policy allow.
+Auto-review sandboxes commands and sends the rest to a classifier. Set mode with `approvalMode`, `--auto-review`, or `/auto-review`; `--force` (or `--yolo`) runs everything `permissions.deny` and team policy allow.
 
 See: [Run modes](https://cursor.com/docs/agent/security/run-modes)
 

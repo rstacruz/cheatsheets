@@ -44,7 +44,7 @@ hledger bal -N expenses:food
               $66.74  expenses:food
 ```
 
-**Sums in the posting.** The result is stored as `$66.74`; `print` shows the result, so record the parts in a comment if you need them. See [Amount expressions](https://hledger.org/2.0/hledger.html#amount-expressions).
+**Sums in the posting.** The result is stored as `$66.74`; `print` shows the result, so record the parts in a comment if needed. See [Amount expressions](https://hledger.org/2.0/hledger.html#amount-expressions).
 
 ### Multiply a bill
 <!-- {: .-snippet} -->

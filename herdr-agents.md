@@ -160,7 +160,7 @@ herdr agent attach reviewer --takeover   # another client owns input
 ```
 <!-- {: data-highlight="send-keys; focus; rename; attach"} -->
 
-Herdr validates keys before writing bytes (`escape` works for `esc`). Inspect blocked agents with `agent get`/`agent read`; `attach` takes over — detach with `ctrl+b q`.
+Herdr validates keys before writing bytes (`escape` works for `esc`). Inspect agents with `agent get`/`agent read`; `attach` takes over — detach with `ctrl+b q`.
 
 [Herdr keys cheatsheet](./herdr-keys)
 <!-- {: .-crosslink} -->

@@ -286,7 +286,7 @@ See: [Prices](https://beancount.github.io/docs/beancount_language_syntax/#prices
 ```
 <!-- {: data-highlight="lot-a"} -->
 
-Braces hold the cost basis. A reduction matches a lot by cost, date or label; `{}` can total several lots. `open` selects the booking method, `STRICT` by default.
+Braces hold the cost basis. A reduction matches a lot by cost, date or label; `{}` can total lots. `open` selects the booking method, `STRICT` by default.
 
 See: [How inventories work](https://beancount.github.io/docs/how_inventories_work/)
 

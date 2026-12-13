@@ -49,10 +49,10 @@ index=web earliest=-1mon@mon latest=@mon
 index=web earliest=11/01/2026:00:00:00
 ```
 
-Units are `s`, `m`, `h`, `d`, `w`, `mon`, `q`, `y`. `@` snaps down to a
+Units are `s`, `m`, `h`, `d`, `w`, `mon`, `q`, `y`. `@` snaps down to
 boundary: `@d`, `@h`, or `@w0` for Sunday.
 
-Relative `earliest` should be paired with `latest=now`.
+Relative `earliest` pairs with `latest=now`.
 
 See: [time modifiers](https://help.splunk.com/en/splunk-enterprise/search/search-manual/10.6/specify-time-ranges/specify-time-modifiers-in-your-search)
 

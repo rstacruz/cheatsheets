@@ -69,7 +69,7 @@ pnpm docs:dev
 ```
 <!-- {: data-highlight="pnpm create vuepress"} -->
 
-Scaffolds `docs/`, installs dependencies, and can add a GitHub Pages workflow. The starter ships its own theme config; use the manual install route to follow these examples unchanged.
+Scaffolds `docs/`, installs dependencies, and add a GitHub Pages workflow. The starter ships its own theme config; use the manual install route to follow these examples unchanged.
 
 See: [Getting started](https://v2.vuepress.vuejs.org/guide/getting-started.html)
 

@@ -52,7 +52,7 @@ location / {
 ```
 <!-- {: data-highlight="Host; X-Real-IP; X-Forwarded-For; X-Forwarded-Proto"} -->
 
-**Forwards client details.** By default the app sees the proxy's address; these headers pass the original host, client IP, and protocol, and `X-Forwarded-For` appends to the chain. See [proxy_set_header](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_set_header).
+**Forwards client details.** By default the app sees the proxy's address; these headers pass host, client IP, and protocol, and `X-Forwarded-For` appends to chain. See [proxy_set_header](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_set_header).
 
 ### Proxy WebSockets
 <!-- {: .-snippet} -->
@@ -93,4 +93,4 @@ location /api/ {
 ```
 <!-- {: data-highlight="http://127.0.0.1:3000/"} -->
 
-**Drops `/api/` before forwarding.** A URI in `proxy_pass` replaces the matched prefix, so `/api/users` reaches the app as `/users`; remove the trailing slash to keep the prefix; see [proxy_pass](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass).
+**Drops `/api/` before forwarding.** A URI in `proxy_pass` replaces prefix, so `/api/users` reaches the app as `/users`; remove the slash to keep the prefix; see [proxy_pass](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass).

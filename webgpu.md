@@ -316,7 +316,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
 ```
 <!-- {: data-highlight="@workgroup_size(64)"} -->
 
-A workgroup is a fixed group of invocations dispatched together; 64 here. Guard against IDs past the array end when the count is not a multiple of 64.
+A workgroup is a group of invocations dispatched together; 64 here. Guard against IDs past the array end when the count is not a multiple of 64.
 
 See: [WGSL compute shaders](https://www.w3.org/TR/WGSL/#compute-shader-stage)
 

@@ -46,7 +46,7 @@ export default defineUserConfig({
 ```
 <!-- {: data-highlight="'/zh/'"} -->
 
-**Declares each locale's language.** The title is declared too; entries fall back to the root values, so `head` only needs to be set once. See [site i18n config](https://v2.vuepress.vuejs.org/guide/i18n.html#site-i18n-config).
+**Declares each locale's language.** The title is declared too; entries fall back to the root values, so `head` needs to be set once. See [site i18n config](https://v2.vuepress.vuejs.org/guide/i18n.html#site-i18n-config).
 
 ### Label the language menu
 <!-- {: .-snippet} -->

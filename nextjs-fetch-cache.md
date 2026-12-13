@@ -28,7 +28,7 @@ const res = await fetch(url, {
 ```
 <!-- {: data-highlight="'force-cache'"} -->
 
-**Reuses a stored response.** Without Cache Components, a request with no cache option is not cached; a static route still fetches once during `next build`. See [cache options](https://nextjs.org/docs/app/api-reference/functions/fetch#optionscache).
+**Reuses a stored response.** Without Cache Components, a request with no cache option is not cached; a static route fetches once during `next build`. See [cache options](https://nextjs.org/docs/app/api-reference/functions/fetch#optionscache).
 
 ### Revalidate on a timer
 <!-- {: .-snippet} -->

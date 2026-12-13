@@ -259,7 +259,7 @@ git log --no-merges --format='%s' v1.2.0..HEAD |
 ```
 <!-- {: data-highlight="sed -nE"} -->
 
-Replace the range with your last tag. The expression drops the scope and `!` and skips subjects that do not parse, so the output is a count per type.
+Replace the range with your tag. The expression drops the scope and `!` and skips subjects that do not parse, so the output is count per type.
 
 See: [git log](https://git-scm.com/docs/git-log)
 

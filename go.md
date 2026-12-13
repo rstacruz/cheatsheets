@@ -324,9 +324,9 @@ q := new(42)  // pointer to 42
 ```
 <!-- {: data-highlight="new(42)"} -->
 
-Pointers point to a memory location of a variable. Go is fully garbage-collected and has no pointer arithmetic.
+Pointers point to a memory location of a variable. Go is garbage-collected and has no pointer arithmetic.
 
-Since Go 1.26, `new` accepts an expression as the initial value.
+Since Go 1.26, `new` accepts an expression as initial value.
 
 See: [Pointers](https://go.dev/tour/moretypes/1)
 

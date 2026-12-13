@@ -37,7 +37,7 @@ links:
 ```
 <!-- {: data-highlight="ansi" } -->
 
-**Fills the 16 ANSI colors.** Save it as `~/.config/herdr-app/themes/catppuccin-mocha.json`; panel colors derive from these; add a `colors` object to override names such as `canvas` or `accent`. See [the look](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#the-look-on-the-layout-cascading).
+**Fills the 16 ANSI colors.** Save it as `~/.config/herdr-app/themes/catppuccin-mocha.json`; colors derive from these; add `colors` object to override names such as `canvas` or `accent`. See [the look](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#the-look-on-the-layout-cascading).
 
 ### Pick it
 <!-- {: .-snippet} -->

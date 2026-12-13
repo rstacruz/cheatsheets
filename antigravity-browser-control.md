@@ -72,4 +72,4 @@ Browser panel → Stop
 ```
 <!-- {: data-highlight="Stop"} -->
 
-**Stops that tab's agent.** The tab returns to manual control. If the agent pauses for sign-in, MFA, or a CAPTCHA, reply in the conversation to continue. See [Browser](https://antigravity.google/docs/browser/).
+**Stops that tab's agent.** The tab returns to manual control. If the agent pauses for sign-in, MFA, or CAPTCHA, reply in the conversation to continue. See [Browser](https://antigravity.google/docs/browser/).

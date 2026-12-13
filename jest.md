@@ -129,6 +129,20 @@ See: [test.skip](https://jestjs.io/docs/api#testskipname-fn)
 
 See: [CLI options](https://jestjs.io/docs/cli#options)
 
+### Test Cases
+```js
+describe.each`
+  a    | b    | expected
+  ${1} | ${1} | ${2}
+  ${1} | ${2} | ${3}
+  ${2} | ${1} | ${3}
+`('sum', ({a, b, expected}) => {
+  it(`returns ${a} + {b} = ${expected}`, () => {
+    expect(a + b).toBe(expected);
+  });
+});
+```
+
 Expect
 ------
 

@@ -42,7 +42,7 @@ sudo droidspaces --name=ubuntu \
 ```
 <!-- {: data-highlight="--macvlan-mode=private"} -->
 
-**Isolates sibling containers.** `bridge` (default) shares one segment; `private` blocks container-to-container traffic, while `vepa` and `passthru` suit managed switches. See [flags](https://www.droidspaces.org/docs/linux-cli.html).
+**Isolates sibling containers.** `bridge` (default) shares one segment; `private` blocks container-to-container traffic; `vepa` needs a hairpin-capable switch, and `passthru` dedicates the whole interface. See [flags](https://www.droidspaces.org/docs/linux-cli.html).
 
 ### Check macvlan support first
 <!-- {: .-snippet} -->

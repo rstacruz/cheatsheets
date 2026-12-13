@@ -143,7 +143,7 @@ sudo droidspaces --name=web restart
 ```
 <!-- {: data-highlight="web restart"} -->
 
-`stop` asks init to shut down, waits 15 seconds, then kills. `restart` re-reads `container.config`, so edits apply.
+`stop` asks init to shut down, waits up to 15 seconds, then kills. `restart` re-reads `container.config`, so edits apply.
 
 See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 
@@ -259,10 +259,10 @@ allow_sandboxing=1
 ```
 
 1. The file named by `--config`
-2. `container.config` beside the rootfs
+2. `container.config` beside the rootfs, when `--rootfs` is given
 3. `<workspace>/Containers/<name>/container.config`
 
-Booleans are `0`/`1`. `start` always saves the workspace copy; a running container's boot copy is at `/run/droidspaces/container.config`.
+Booleans are `0`/`1`. `start` saves to the file it used, and always to the workspace copy; a running container's boot copy is at `/run/droidspaces/container.config`.
 
 See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 
@@ -303,7 +303,7 @@ See: [Container settings](https://www.droidspaces.org/docs/features.html)
 | Flag | Effect |
 | --- | --- |
 | `--privileged=full` | Drops masks, caps or seccomp |
-| `-P, --selinux-permissive` | Permissive SELinux inside |
+| `-P, --selinux-permissive` | Host SELinux permissive, restored on stop |
 | `--allow-sandboxing` | Allows (unprivileged) user namespaces |
 | `-V, --volatile` | Rootfs changes discarded on stop |
 | `--force-cgroupv1` | Legacy cgroup hierarchy |

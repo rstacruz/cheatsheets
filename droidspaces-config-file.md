@@ -43,7 +43,7 @@ sudo droidspaces --config=/srv/web.config \
 ```
 <!-- {: data-highlight="--config=/srv/web.config"} -->
 
-**Loads a named file.** `--config` wins over the file beside the rootfs and the workspace copy, and `start` saves back to it. See [the config file](https://www.droidspaces.org/docs/linux-cli.html).
+**Loads a named file.** `--config` wins over beside-rootfs (only with `--rootfs`) and workspace copies; `start` saves to both. See [the config file](https://www.droidspaces.org/docs/linux-cli.html).
 
 ### Reset to defaults
 <!-- {: .-snippet} -->

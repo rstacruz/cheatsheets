@@ -5,8 +5,8 @@ logo: { set: icon-park-outline, name: video }
 category: Media tools
 created_at: 2026-11-16
 updated: 2026-11-30
-last_verified_at: 2026-11-30
-last_verified_with: "yt-dlp 2026.11.23."
+last_verified_at: 2026-12-13
+last_verified_with: "yt-dlp 2026.12.06."
 tier: t1
 fragments:
   - "yt-dlp"

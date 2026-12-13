@@ -6,9 +6,9 @@ subtitle: AI coding agent
 logo: { src: /assets/logos/claude.svg }
 category: Agents
 created_at: 2025-08-24
-updated: 2026-12-01
-last_verified_at: 2026-12-01
-last_verified_with: "Claude Code 2.1.330."
+updated: 2026-12-13
+last_verified_at: 2026-12-13
+last_verified_with: "Claude Code 2.1.346."
 tier: t1
 fragments:
   - "claude"
@@ -50,7 +50,7 @@ links:
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash  # native
 brew install --cask claude-code                 # Homebrew
-npm install -g @anthropic-ai/claude-code@latest # npm, Node 22+
+npm install -g @anthropic-ai/claude-code@latest # npm, Node 18+
 claude install stable                           # stable channel
 ```
 
@@ -163,9 +163,9 @@ See: [CLI reference](https://code.claude.com/docs/en/cli-reference)
 | `--max-turns 3`              | Limit agentic turns              |
 | --- | --- |
 | `--max-budget-usd 5`         | Stop the run at a spend cap      |
-| `--bare`                     | Skip hooks, plugins, and memory  |
+| `--bare`                     | Skip hooks, plugin sync, and discovery |
 | `--input-format stream-json` | Stream input events              |
-| `--permission-prompts none`  | Deny unattended prompts          |
+| `--permission-prompts none`  | Deny anything that would prompt  |
 
 See: [Headless mode](https://code.claude.com/docs/en/headless)
 
@@ -358,12 +358,12 @@ CLAUDE.local.md       # personal notes, not committed
 | ------------------- | --------------------------------------- |
 | `default`           | Reads only (labeled Manual)             |
 | `acceptEdits`       | Reads, file edits, filesystem commands  |
-| `plan`              | Reads, approved commands until approval |
+| `plan`              | Reads, approved commands in auto mode   |
 | `auto`              | Everything, with safety checks          |
 | `dontAsk`           | Pre-approved tools only; rest denied    |
 | `bypassPermissions` | Everything                              |
 
-`auto` is the built-in starting mode in terminal and VS Code sessions on v2.1.283+; `-p` runs start in `default`. `Shift+Tab` cycles modes; a classifier can still block actions, and explicit ask rules still prompt. See: [Permission modes](https://code.claude.com/docs/en/permission-modes)
+`auto` is the starting mode in terminal/VS Code on v2.1.283+; `-p` starts in `default` (`manual` is an alias for it). `Shift+Tab` cycles modes; a classifier can still block actions, and explicit ask rules still prompt. See: [Permission modes](https://code.claude.com/docs/en/permission-modes)
 
 ## Common workflows
 
@@ -404,6 +404,8 @@ See: [Headless mode](https://code.claude.com/docs/en/headless)
 claude --bg "migrate the auth tests"  # detach immediately
 claude agents                         # monitor and dispatch
 claude attach <id>                    # attach in this terminal
+claude logs <id>                      # recent output, no attach
+claude stop <id>                      # stop it; conversation is kept
 ```
 <!-- {: data-highlight="--bg"} -->
 

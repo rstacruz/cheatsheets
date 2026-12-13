@@ -4,8 +4,8 @@ subtitle: Desktop app for coding agents
 logo: { set: icon-park-outline, name: monitor }
 category: Agent IDEs
 created_at: 2026-12-04
-updated: 2026-12-04
-last_verified_at: 2026-12-04
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 last_verified_with: "Herdr app 0.1.18, herdr-core 0.1.19."
 tier: t1
 fragments:
@@ -89,7 +89,15 @@ flowchart LR
 | **Pane** | A terminal or a mod panel |
 | **Agent** | A terminal that reports its status |
 
-Closing or updating the app leaves every terminal running in herdr-core. Closing a pane, tab, or space ends its terminals. After a reboot, kept panes return with a shell; agents do not resume.
+See: [herdr-core](https://herdr.dev/core/)
+
+### Closing and reboot
+
+| Action | Result |
+| --- | --- |
+| **Close or update app** | Terminals keep running in herdr-core |
+| **Close pane, tab, or space** | Its terminals end |
+| **Reboot** | Kept panes return with a shell; agents do not resume |
 
 See: [herdr-core](https://herdr.dev/core/)
 

@@ -84,7 +84,7 @@ puts "hi"
 
 `data-highlight` takes a semicolon-separated list of literal strings and tints the first occurrence of each token inside the block. Matches stop at identifier boundaries, so `-d` does not match inside `--diff-context`. Use it to point at one API name without shading its whole line.
 
-A `mermaid` fence renders as a diagram instead of highlighted code. Diagrams fit the card and zoom on hover, focus, or tap. Mermaid is not a Prism language; these fences bypass highlighting.
+A `mermaid` fence renders as a diagram instead of highlighted code. Diagrams fit the card and zoom on hover, focus, or tap. Mermaid is not a Shiki language; these fences bypass highlighting.
 
 - Name the diagram with `accTitle:` and describe it with `accDescr:` inside the source.
 - Don't put a `title="..."` on the fence; CI rejects it.

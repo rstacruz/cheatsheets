@@ -8,7 +8,7 @@ layout: snippet
 parent: /hono
 description: 'Use `streamSSE(c, async (stream) => ...)` in a Hono route, then send events with `stream.writeSSE()`.'
 created_at: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-13
 last_verified_with: "Hono 4.13.23."
 links:
   - title: Streaming helper
@@ -40,7 +40,7 @@ app.get('/events', (c) =>
 
 #### Output
 
-```text
+```http
 event: update
 data: tick
 id: 1

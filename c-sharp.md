@@ -39,7 +39,6 @@ keywords:
   - pattern matching
   - generics
   - dotnet CLI
-prism_languages: [csharp]
 intro: |
   [C#](https://learn.microsoft.com/en-us/dotnet/csharp/) is a statically typed language for .NET. This reference covers syntax, types, nullables, collections, LINQ, async, records, patterns, generics and the CLI.
 links:

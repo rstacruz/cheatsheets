@@ -9,6 +9,28 @@
 @source '../**/*.{astro,ts}';
 
 /*
+ * Lean Iosevka subsets (544 glyphs vs Fontsource's 5,706).
+ * Regenerate with `pnpm fonts:subset` — see scripts/subset-iosevka.py.
+ */
+@font-face {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- @font-face declares the family the --font-mono token names */
+  font-family: 'Iosevka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/iosevka-400.woff2') format('woff2');
+}
+
+@font-face {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- @font-face declares the family the --font-mono token names */
+  font-family: 'Iosevka';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/iosevka-700.woff2') format('woff2');
+}
+
+/*
  * Primitives and scales. `static` keeps every variable in the output so plain
  * CSS can read them, not just the utilities Tailwind finds in the source.
  */
@@ -42,7 +64,7 @@
     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
     'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   --font-mono:
-    Cousine, 'SFMono-Regular', Consolas, Menlo, 'Liberation Mono',
+    Iosevka, Cousine, 'SFMono-Regular', Consolas, Menlo, 'Liberation Mono',
     'Ubuntu Mono', Courier, monospace;
   --font-body: 'Geist Variable', var(--font-sans);
   --font-heading: var(--font-sans);
@@ -51,8 +73,8 @@
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-handjet: Handjet, var(--font-mono);
 
-  --text-code: 0.96em;
-  --leading-code: 1.5;
+  --text-code: 1.04em;
+  --leading-code: 1.4;
   --leading-heading: 1.2;
   --tracking-code: -0.03em;
   --tracking-caps: 0.05em;

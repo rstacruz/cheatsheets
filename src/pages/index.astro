@@ -13,6 +13,7 @@ import { selectWeeklySnippets } from '~/lib/weeklySnippets'
 import TopNav from '~/components/TopNav.astro'
 import BaseLayout from '~/components/BaseLayout.astro'
 import PageListItem from '~/components/V2017Home/PageListItem.astro'
+import CategoryNav from '~/components/V2017Home/CategoryNav.astro'
 import SnippetLink from '~/components/V2017Home/SnippetLink.astro'
 import FeaturedPages from '~/components/V2017Home/FeaturedPages.astro'
 import TrendingPages from '~/components/V2017Home/TrendingPages.astro'
@@ -21,7 +22,7 @@ import SearchForm from '~/components/V2017Sheet/SearchForm.astro'
 import SEO from '~/components/SEO/SEO.astro'
 import Icon from '~/components/Icon.astro'
 import { sectionHeadingStyles, typeStyles } from '~/styles/CommonStyles'
-import { urls } from '~/config'
+import { categoryGroups, urls } from '~/config'
 
 const pages = await getPages()
 const pageCategories = getPagesByCategory(pages, { excludeSnippets: true })
@@ -32,6 +33,38 @@ const recentPages = getRecentPages(pages, {
   excludeSnippets: true
 })
 const snippetPages = selectWeeklySnippets(getSnippetPages(pages), new Date())
+
+const slugify = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
+const groupedCategories = categoryGroups
+  .map((group) => ({
+    title: group.title,
+    icon: group.icon,
+    slug: slugify(group.title),
+    categories: group.categories
+      .map((title) => ({
+        title,
+        slug: slugify(title),
+        pages: pageCategories[title]?.pages ?? []
+      }))
+      .filter((category) => category.pages.length > 0)
+  }))
+  .filter((group) => group.categories.length > 0)
+
+const navGroups = groupedCategories.map((group) => ({
+  title: group.title,
+  icon: group.icon,
+  slug: group.slug,
+  categories: group.categories.map((category) => ({
+    title: category.title,
+    slug: category.slug,
+    count: category.pages.length
+  }))
+}))
 
 const seoProps = getSEOPropsForHome()
 const t = {
@@ -48,9 +81,15 @@ const t = {
 }
 
 const styles = {
-  body: 'V2017Sheet__body max-w-home p-6 md:px-8 mx-auto',
+  body: 'V2017Sheet__body max-w-none p-6 md:px-8 lg:pl-0',
   pagesList:
-    'HomePage__pagesList pages-list grid grid-cols-2 gap-[16px] min-[481px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]',
+    'HomePage__pagesList pages-list grid grid-cols-2 gap-[16px] min-[481px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] lg:w-full lg:max-w-[1024px] lg:mx-auto',
+  hero: 'HomePage__hero mx-auto w-full max-w-[1304px] lg:pl-[280px]',
+  layout:
+    'HomePage__layout grid grid-cols-1 items-start gap-4 lg:grid-cols-[272px_minmax(0,1fr)]',
+  chips:
+    'HomePage__chips sticky top-0 z-20 -mx-6 flex gap-2 overflow-x-auto bg-linear-to-b from-background via-background/60 to-transparent px-6 py-3 md:-mx-8 md:px-8 min-[481px]:top-[64px] lg:hidden',
+  chip: 'HomePage__chip shrink-0 rounded-full border border-border bg-background/60 px-3 py-1 text-sm text-muted-foreground no-underline backdrop-blur-2xl hover:bg-background/80 hover:text-heading data-[current=true]:border-primary-solid data-[current=true]:bg-primary-solid data-[current=true]:text-primary-foreground',
   snippetList: cx(
     'HomePage__snippetList',
     'col-span-full grid grid-cols-[minmax(0,1fr)] gap-x-[24px] border-t border-t-border',
@@ -82,7 +121,7 @@ const styles = {
 }
 
 const headingStyles = {
-  root: cx('SiteHeading__root', 'my-12 text-center'),
+  root: cx('SiteHeading__root', 'my-12'),
   h1: cx('SiteHeading__h1', typeStyles.manrope, 'text-5xl text-heading'),
   tagline: cx('SiteHeading__tagline', 'text-xl', 'mt-4')
 }
@@ -95,104 +134,314 @@ const headingStyles = {
       var q = new URLSearchParams(location.search).get('q')?.trim()
       if (q) location.replace('/search?q=' + encodeURIComponent(q))
     </script>
+    <style is:global>
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+        [data-nav-group-list] {
+          transition:
+            grid-template-rows 220ms ease-out,
+            visibility 0s 220ms;
+        }
+        [data-nav-group-list].is-expanded {
+          transition:
+            grid-template-rows 220ms ease-out,
+            visibility 0s 0s;
+        }
+      }
+      [data-nav-group-list] {
+        grid-template-rows: 0fr;
+        visibility: hidden;
+      }
+      [data-nav-group-list].is-expanded {
+        grid-template-rows: 1fr;
+        visibility: visible;
+      }
+      [data-nav-group-list] > ul {
+        overflow: hidden;
+        min-height: 0;
+      }
+    </style>
+    <noscript>
+      <style>
+        div[data-nav-group-list] {
+          grid-template-rows: 1fr;
+          visibility: visible;
+        }
+        button[data-nav-group-button] {
+          display: none;
+        }
+      </style>
+    </noscript>
   </Fragment>
-  <TopNav noEdit />
+  <div class="min-[481px]:sticky min-[481px]:top-0 min-[481px]:z-40 min-[481px]:bg-linear-to-b min-[481px]:from-background min-[481px]:via-background/60 min-[481px]:to-transparent">
+    <TopNav noEdit />
+  </div>
   <div class={styles.body}>
-    <div class={headingStyles.root}>
-      <h1 class={headingStyles.h1}>{t.title}</h1>
-      <p class={headingStyles.tagline} set:html={t.tagline} />
-    </div>
-    <div role="banner">
-      <SearchForm isLive />
-
-      <div class="mt-16"></div>
-    </div>
-
-    <div class={styles.pagesList} role="main">
-      {/* Featured pages */}
-      <FeaturedPages pages={featuredPages} />
-
-      {/* Trending pages */}
-      {trendingPages.length > 0 && (
-        <>
-          <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
-            <span>{t.trending}</span>
-            <a class={sectionHeadingStyles.link} href="/trending">
-              {t.allTrending}
-              <span class={sectionHeadingStyles.icon}>
-                <Icon name="chevron-forward" size={16} />
-              </span>
-            </a>
-          </h2>
-          <TrendingPages pages={trendingPages} />
-        </>
-      )}
-
-      {/* Recent pages */}
-      <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
-        <span>{t.recentlyUpdated}</span>
-        <a class={sectionHeadingStyles.link} href="/latest">
-          {t.seeLatest}
-          <span class={sectionHeadingStyles.icon}>
-            <Icon name="chevron-forward" size={16} />
-          </span>
-        </a>
-      </h2>
-      {recentPages.map((page) => (
-        <PageListItem page={page} />
-      ))}
-
-      {Object.values(pageCategories).map((category) => {
-        if (category.pages.length === 0) return
-
-        return (
-          <>
-            <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
-              <span>{category.title}</span>
-            </h2>
-
-            {category.pages.map((page) => (
-              <PageListItem page={page} />
-            ))}
-          </>
-        )
-      })}
-
-      {snippetPages.length > 0 && (
-        <>
-          <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
-            <span>{t.snippets}</span>
-            <a class={sectionHeadingStyles.link} href="/snippets">
-              {t.allSnippets}
-              <span class={sectionHeadingStyles.icon}>
-                <Icon name="chevron-forward" size={16} />
-              </span>
-            </a>
-          </h2>
-          <div class={styles.snippetList}>
-            {snippetPages.map((page) => (
-              <SnippetLink page={page} />
-            ))}
-          </div>
-        </>
-      )}
-
-      <div class={styles.missingMessage}>
-        <h3 class={styles.missingTitle}>{t.seeSomethingMissing}</h3>
-        <p class={styles.missingBody}>
-          <a class={styles.pushButton} href={urls.newCheatsheetUrl}>
-            {t.requestCheatsheet}
-          </a>
-        </p>
+    <div class={styles.hero}>
+      <div class={headingStyles.root}>
+        <h1 class={headingStyles.h1}>{t.title}</h1>
+        <p class={headingStyles.tagline} set:html={t.tagline} />
       </div>
+      <div role="banner">
+        <SearchForm isLive />
 
-      <p class="col-span-full pt-8 text-center text-sm text-muted-foreground">
-        <a class="hover:underline" href="/archive">
-          Archive
-        </a>{' '}
-        — older cheatsheets
-      </p>
+        <div class="mt-16"></div>
+      </div>
     </div>
+
+    <div class={styles.layout}>
+      <CategoryNav groups={navGroups} />
+      <div role="main">
+        <div class={styles.pagesList}>
+          {/* Featured pages */}
+          <FeaturedPages pages={featuredPages} />
+        </div>
+
+        <nav class={styles.chips} aria-label="Category groups">
+          {groupedCategories.map((group) => (
+            <a
+              href={`#${group.categories[0]?.slug}`}
+              data-home-chip={group.slug}
+              class={styles.chip}
+            >
+              {group.title}
+            </a>
+          ))}
+        </nav>
+
+        <div class={styles.pagesList}>
+          {/* Trending pages */}
+          {trendingPages.length > 0 && (
+            <>
+              <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
+                <span>{t.trending}</span>
+                <a class={sectionHeadingStyles.link} href="/trending">
+                  {t.allTrending}
+                  <span class={sectionHeadingStyles.icon}>
+                    <Icon name="chevron-forward" size={16} />
+                  </span>
+                </a>
+              </h2>
+              <TrendingPages pages={trendingPages} />
+            </>
+          )}
+
+          {/* Recent pages */}
+          <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
+            <span>{t.recentlyUpdated}</span>
+            <a class={sectionHeadingStyles.link} href="/latest">
+              {t.seeLatest}
+              <span class={sectionHeadingStyles.icon}>
+                <Icon name="chevron-forward" size={16} />
+              </span>
+            </a>
+          </h2>
+          {recentPages.map((page) => (
+            <PageListItem page={page} />
+          ))}
+
+          {groupedCategories.map((group) =>
+            group.categories.map((category) => (
+              <>
+                <h2
+                  id={category.slug}
+                  class={cx(
+                    sectionHeadingStyles.root,
+                    'scroll-mt-[60px] min-[481px]:scroll-mt-[118px]'
+                  )}
+                  data-js-searchable-header
+                  data-home-category={category.slug}
+                >
+                  <span>{category.title}</span>
+                </h2>
+                {category.pages.map((page) => (
+                  <PageListItem page={page} />
+                ))}
+              </>
+            ))
+          )}
+
+          {snippetPages.length > 0 && (
+            <>
+              <h2 class={sectionHeadingStyles.root} data-js-searchable-header>
+                <span>{t.snippets}</span>
+                <a class={sectionHeadingStyles.link} href="/snippets">
+                  {t.allSnippets}
+                  <span class={sectionHeadingStyles.icon}>
+                    <Icon name="chevron-forward" size={16} />
+                  </span>
+                </a>
+              </h2>
+              <div class={styles.snippetList}>
+                {snippetPages.map((page) => (
+                  <SnippetLink page={page} />
+                ))}
+              </div>
+            </>
+          )}
+
+          <div class={styles.missingMessage}>
+            <h3 class={styles.missingTitle}>{t.seeSomethingMissing}</h3>
+            <p class={styles.missingBody}>
+              <a class={styles.pushButton} href={urls.newCheatsheetUrl}>
+                {t.requestCheatsheet}
+              </a>
+            </p>
+          </div>
+
+          <p class="col-span-full pt-8 text-center text-sm text-muted-foreground">
+            <a class="hover:underline" href="/archive">
+              Archive
+            </a>{' '}
+            — older cheatsheets
+          </p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const navGroups = document.querySelectorAll('[data-nav-group]')
+      const setGroupExpanded = (group, expanded) => {
+        group
+          .querySelector('[data-nav-group-button]')
+          ?.setAttribute('aria-expanded', String(expanded))
+        group
+          .querySelector('[data-nav-group-list]')
+          ?.classList.toggle('is-expanded', expanded)
+      }
+      const expandNavGroup = (slug) =>
+        navGroups.forEach((group) => {
+          const isTarget = group.getAttribute('data-nav-group') === slug
+          const hasFocus = group.contains(document.activeElement)
+          setGroupExpanded(group, isTarget || hasFocus)
+        })
+      navGroups.forEach((group) => {
+        group
+          .querySelector('[data-nav-group-button]')
+          ?.addEventListener('click', () => {
+            const list = group.querySelector('[data-nav-group-list]')
+            const isExpanded =
+              Boolean(list) && list.classList.contains('is-expanded')
+            if (isExpanded) {
+              setGroupExpanded(group, false)
+            } else {
+              expandNavGroup(group.getAttribute('data-nav-group'))
+              list?.querySelector('[data-home-cat-link]')?.click()
+            }
+          })
+      })
+
+      const catLinks = new Map()
+      document
+        .querySelectorAll('[data-home-cat-link]')
+        .forEach((el) =>
+          catLinks.set(el.getAttribute('data-home-cat-link'), el)
+        )
+      const chipLinks = new Map()
+      document
+        .querySelectorAll('[data-home-chip]')
+        .forEach((el) => chipLinks.set(el.getAttribute('data-home-chip'), el))
+      const scrollChipIntoView = (chip) => {
+        const row = chip.parentElement
+        if (!row || !row.clientWidth) return
+        const viewLeft = row.scrollLeft
+        const viewRight = viewLeft + row.clientWidth
+        const chipLeft = chip.offsetLeft
+        const chipRight = chipLeft + chip.clientWidth
+        if (chipLeft < viewLeft || chipRight > viewRight) {
+          row.scrollTo({
+            left: chipLeft - row.clientWidth / 2 + chip.clientWidth / 2,
+            behavior: 'smooth'
+          })
+        }
+      }
+      const setCurrentCategory = (slug) => {
+        let activeGroupSlug = null
+        catLinks.forEach((link, key) => {
+          const active = key === slug
+          link.setAttribute('data-current', String(active))
+          if (active) link.setAttribute('aria-current', 'true')
+          else link.removeAttribute('aria-current')
+          if (active) {
+            const group = link.closest?.('[data-nav-group]')
+            activeGroupSlug = group?.getAttribute('data-nav-group') ?? null
+            expandNavGroup(activeGroupSlug)
+          }
+        })
+        if (!slug) expandNavGroup(null)
+        chipLinks.forEach((chip, groupSlug) => {
+          const active = groupSlug === activeGroupSlug
+          chip.setAttribute('data-current', String(active))
+          if (active) {
+            chip.setAttribute('aria-current', 'true')
+            scrollChipIntoView(chip)
+          } else {
+            chip.removeAttribute('aria-current')
+          }
+        })
+      }
+
+      // Pause scrollspy while a click-driven smooth scroll is in flight so
+      // it doesn't flicker through every section it passes.
+      let scrollspyPaused = false
+      let scrollspyResumeTimer
+      const pauseScrollspy = (slug) => {
+        setCurrentCategory(slug)
+        scrollspyPaused = true
+        clearTimeout(scrollspyResumeTimer)
+        const resume = () => {
+          document.removeEventListener('scrollend', resume)
+          scrollspyPaused = false
+          const bandBottom = window.innerHeight * 0.25
+          let current = null
+          categoryHeadings.forEach((heading) => {
+            if (heading.getBoundingClientRect().top <= bandBottom) {
+              current = heading.getAttribute('data-home-category')
+            }
+          })
+          setCurrentCategory(current)
+        }
+        document.addEventListener('scrollend', resume, { once: true })
+        scrollspyResumeTimer = setTimeout(resume, 1200)
+      }
+      catLinks.forEach((link, slug) => {
+        link.addEventListener('click', () => pauseScrollspy(slug))
+      })
+      chipLinks.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          pauseScrollspy(chip.getAttribute('href')?.slice(1))
+        })
+      })
+
+      const hashLink = catLinks.get(location.hash.slice(1))
+      const hashGroup = hashLink?.closest?.('[data-nav-group]')
+      if (hashGroup) {
+        expandNavGroup(hashGroup.getAttribute('data-nav-group'))
+      }
+      const categoryHeadings = document.querySelectorAll('[data-home-category]')
+      const firstHeading = categoryHeadings[0]
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (scrollspyPaused) return
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              if (
+                entry.target === firstHeading &&
+                entry.boundingClientRect.top > window.innerHeight * 0.25
+              ) {
+                setCurrentCategory(null)
+              }
+              return
+            }
+            const slug = entry.target.getAttribute('data-home-category')
+            setCurrentCategory(slug)
+          })
+        },
+        { rootMargin: '-64px 0px -75% 0px' }
+      )
+      categoryHeadings.forEach((el) => observer.observe(el))
+    </script>
   </div>
   <Announcements />
 </BaseLayout>

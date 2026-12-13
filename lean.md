@@ -4,10 +4,26 @@ subtitle: Interactive theorem prover
 category: Others
 logo: { src: /assets/logos/lean.svg }
 created_at: 2026-12-08
-updated: 2026-12-10
-last_verified_at: 2026-12-10
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 last_verified_with: "Lean 4.35.0."
 tier: t3
+fragments:
+  - "theorem"
+  - "def twice"
+  - "lake build"
+  - "#check"
+  - "⊢ 1 = 1"
+  - "#eval"
+  - ":= by rfl"
+  - "rw [h]"
+  - "simp"
+  - "#print"
+  - "omega"
+  - "intro"
+  - "inductive"
+  - "lake update"
+  - "deriving Repr"
 keywords: [Lean 4, Lean theorem prover, Lean tactics, Prop, lake new, Mathlib]
 intro: |
   [Lean](https://lean-lang.org/) is a functional programming language and interactive theorem prover. This reference covers installation, definitions, proofs, inspection commands, and Mathlib projects.
@@ -70,14 +86,14 @@ See: [Lake](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribut
 
 #### A function
 
-```text
+```lean
 def twice (n : Nat) : Nat := n + n
 ```
 <!-- {: data-highlight="def"} -->
 
 #### A value
 
-```text
+```lean
 def answer : Nat := 42
 ```
 <!-- {: data-highlight="def"} -->
@@ -93,14 +109,14 @@ See: [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean
 
 #### A named theorem
 
-```text
+```lean
 theorem one_eq_one : 1 = 1 := by rfl
 ```
 <!-- {: data-highlight="theorem"} -->
 
 #### An anonymous example
 
-```text
+```lean
 example : 1 = 1 := by rfl
 ```
 <!-- {: data-highlight="example"} -->
@@ -131,7 +147,7 @@ See: [Interacting with Lean](https://lean-lang.org/doc/reference/latest/Interact
 
 #### A function
 
-```text
+```lean
 #check Nat.add
 -- Nat.add : Nat → Nat → Nat
 ```
@@ -139,7 +155,7 @@ See: [Interacting with Lean](https://lean-lang.org/doc/reference/latest/Interact
 
 #### A proposition
 
-```text
+```lean
 #check (1 = 1)
 -- 1 = 1 : Prop
 ```
@@ -153,7 +169,7 @@ See: [Interacting with Lean](https://lean-lang.org/doc/reference/latest/Interact
 
 #### Arithmetic
 
-```text
+```lean
 #eval 2 + 2
 -- 4
 ```
@@ -161,7 +177,7 @@ See: [Interacting with Lean](https://lean-lang.org/doc/reference/latest/Interact
 
 #### A list
 
-```text
+```lean
 #eval (List.range 5).sum
 -- 10
 ```
@@ -175,13 +191,13 @@ See: [Interacting with Lean](https://lean-lang.org/doc/reference/latest/Interact
 
 #### A function
 
-```text
+```lean
 def twice (n : Nat) : Nat := n + n
 ```
 
 #### Its definition
 
-```text
+```lean
 #print twice
 -- def twice : Nat → Nat :=
 -- fun n => n + n
@@ -197,7 +213,7 @@ See: [Interacting with Lean](https://lean-lang.org/doc/reference/latest/Interact
 
 ### Pattern match
 
-```text
+```lean
 def isZero : Nat → Bool
   | 0 => true
   | _ + 1 => false
@@ -212,7 +228,7 @@ See: [Getting to Know Lean](https://lean-lang.org/functional_programming_in_lean
 
 #### The type
 
-```text
+```lean
 structure Point where
   x : Int
   y : Int
@@ -222,7 +238,7 @@ deriving Repr
 
 #### A value
 
-```text
+```lean
 #eval ({ x := 1, y := 2 } : Point)
 -- { x := 1, y := 2 }
 ```
@@ -235,7 +251,7 @@ See: [Structures and Records](https://lean-lang.org/theorem_proving_in_lean4/Str
 
 #### The type
 
-```text
+```lean
 inductive Color where
   | red
   | green
@@ -246,7 +262,7 @@ deriving Repr
 
 #### A value
 
-```text
+```lean
 #eval Color.red
 -- Color.red
 ```
@@ -264,14 +280,14 @@ See: [Inductive Types](https://lean-lang.org/theorem_proving_in_lean4/Inductive-
 
 #### A proof is a value
 
-```text
+```lean
 example (p : Prop) (hp : p) : p := hp
 ```
 <!-- {: data-highlight="Prop"} -->
 
 #### A proof term
 
-```text
+```lean
 theorem one_eq_one' : 1 = 1 := Eq.refl 1
 ```
 <!-- {: data-highlight="Eq.refl"} -->
@@ -287,7 +303,7 @@ See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Pr
 
 #### Replace a with b
 
-```text
+```lean
 example (a b : Nat) (h : a = b) :
     a + 1 = b + 1 := by
   rw [h]
@@ -296,7 +312,7 @@ example (a b : Nat) (h : a = b) :
 
 #### Replace b with a
 
-```text
+```lean
 example (a b : Nat) (h : a = b) :
     a + 1 = b + 1 := by
   rw [← h]
@@ -312,7 +328,7 @@ See: [Quantifiers and Equality](https://lean-lang.org/theorem_proving_in_lean4/Q
 ![The hypothesis h2 : x + 1 = 4 becomes h2 : y + 1 = 4 after rw [h] at h2, while the goal y + 1 = 4 stays the same](/assets/illustrations/lean-rewrite-at.svg)
 <!-- {: .-figure } -->
 
-```text
+```lean
 example (x y : Nat) (h : x = y) (h2 : x + 1 = 4) :
     y + 1 = 4 := by
   rw [h] at h2
@@ -329,7 +345,7 @@ See: [Quantifiers and Equality](https://lean-lang.org/theorem_proving_in_lean4/Q
 ![The goal n + 0 = n becomes no goals after simp](/assets/illustrations/lean-simp.svg "simp rewrites until the goal closes.")
 <!-- {: .-figure } -->
 
-```text
+```lean
 theorem add_zero (n : Nat) : n + 0 = n := by
   simp
 ```
@@ -344,7 +360,7 @@ See: [The Simplifier](https://lean-lang.org/doc/reference/latest/The-Simplifier/
 ![The goal splits into a nil case and a cons case with ih, the claim for xs](/assets/illustrations/lean-induction.svg "One goal becomes a base case and a step with an induction hypothesis.")
 <!-- {: .-figure } -->
 
-```text
+```lean
 theorem len_append (xs ys : List Nat) :
     (xs ++ ys).length =
       xs.length + ys.length := by
@@ -362,7 +378,7 @@ See: [Induction and Recursion](https://lean-lang.org/theorem_proving_in_lean4/In
 
 ### Do arithmetic
 
-```text
+```lean
 example (n : Nat) : n + 2 = 2 + n := by
   omega
 ```
@@ -379,7 +395,7 @@ See: [Tactic reference](https://lean-lang.org/doc/reference/latest/Tactic-Proofs
 ![The goal p → r gains hp : p after intro hp, and the goal becomes r](/assets/illustrations/lean-intro.svg "intro moves the left side of an arrow into the context.")
 <!-- {: .-figure } -->
 
-```text
+```lean
 example (p q r : Prop) (h1 : p → q)
     (h2 : q → r) : p → r := by
   intro hp
@@ -396,7 +412,7 @@ See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Pr
 ![The hypothesis h : p ∧ q becomes hp : p and hq : q after cases h with](/assets/illustrations/lean-unpack.svg "cases h with splits a hypothesis into its parts.")
 <!-- {: .-figure } -->
 
-```text
+```lean
 example (p q : Prop) (h : p ∧ q) : q := by
   cases h with
   | intro hp hq => exact hq
@@ -412,7 +428,7 @@ See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Pr
 ![The goal p ∧ q splits into two goals p and q after constructor](/assets/illustrations/lean-conjunction.svg "constructor splits a conjunction into one goal per side.")
 <!-- {: .-figure } -->
 
-```text
+```lean
 example (p q : Prop) (hp : p) (hq : q) :
     p ∧ q := by
   constructor
@@ -430,7 +446,7 @@ See: [Propositions and Proofs](https://lean-lang.org/theorem_proving_in_lean4/Pr
 ![A chain a = b, then b = c, therefore a = c](/assets/illustrations/lean-calc.svg "Each step is justified by its own proof.")
 <!-- {: .-figure } -->
 
-```text
+```lean
 example (a b c : Nat) (h1 : a = b)
     (h2 : b = c) : a = c := by
   calc
@@ -459,7 +475,7 @@ See: [Lean projects](https://leanprover-community.github.io/install/project.html
 
 ### Import Mathlib
 
-```text
+```lean
 import Mathlib
 
 example : 2 + 2 = 4 := by

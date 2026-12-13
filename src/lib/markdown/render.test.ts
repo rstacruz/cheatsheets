@@ -167,8 +167,7 @@ describe('intro card', () => {
     })
     expect(html).toMatchInlineSnapshot(`
       "<section class="h2-section"><div class="body h3-section-list"><section class="h3-section -intro"><h3 class="-intro" id="introduction">Introduction</h3><div class="body -intro"><p>Hello</p></div></section>
-      <section class="h3-section"><div class="body"><pre class="language-js"><code class="language-js"><span class="token function">x</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-      </code></pre>
+      <section class="h3-section"><div class="body"><pre class="shiki devhints"><code class="language-js"><span class="line"><span style="color:var(--link-bright)">x</span><span style="color:var(--heading)">()</span></span></code></pre>
       </div></section><section class="h3-section"><h3 id="one">One</h3><div class="body">
       <p>x</p></div></section></div></section>"
     `)
@@ -273,7 +272,7 @@ describe('inline highlights', () => {
     )
   })
 
-  it('pads only the outer fragments of a match crossing Prism tokens', async () => {
+  it('pads only the outer fragments of a match crossing Shiki tokens', async () => {
     const { html } = await render(
       fenced(['driver.save_screenshot("page.png")'], 'driver.save_screenshot')
     )
@@ -365,6 +364,68 @@ describe('inline highlights', () => {
     expect(findMatches('merge one merge two', ['merge'])).toEqual([
       { start: 0, end: 5 }
     ])
+  })
+})
+
+describe('shiki highlighting', () => {
+  it('keeps -setup and data-highlight on the pre Shiki replaces', async () => {
+    const { html } = await render(
+      [
+        '### One',
+        '',
+        '```python',
+        'driver.save_screenshot("page.png")',
+        '```',
+        '<!-- {: .-setup data-highlight="save_screenshot"} -->'
+      ].join('\n')
+    )
+    expect(html).toContain('class="shiki devhints -setup"')
+    expect(html).toContain('data-highlight="save_screenshot"')
+    expect(html).toContain('inline-highlight')
+    expect(html).not.toContain('tabindex=')
+    expect(html).not.toContain('style="background-color')
+  })
+
+  it('highlights jinja2 fences through the langAlias', async () => {
+    const { html } = await render(
+      ['### One', '', '```jinja2', '{% if x %}y{% endif %}', '```'].join('\n')
+    )
+    expect(html).toContain('language-jinja2')
+    expect(html).toContain('color:var(--link)')
+  })
+
+  it('renders textile and nohighlight fences plain via the fallback', async () => {
+    const { html } = await render(
+      [
+        '### One',
+        '',
+        '```textile',
+        'h1. Hello *bold*',
+        '```',
+        '',
+        '```nohighlight',
+        'some output',
+        '```'
+      ].join('\n')
+    )
+    expect(html).toContain('h1. Hello *bold*')
+    expect(html).toContain('some output')
+    expect(html).not.toContain('color:var(--')
+  })
+
+  it('keeps TOML section headers inline in a plain span', async () => {
+    const { html } = await render(
+      ['### One', '', '```toml', '[keys]', 'name = "x"', '```'].join('\n')
+    )
+    expect(html.replace(/<[^>]+>/g, '')).toContain('[keys]')
+    expect(html).not.toContain('class="token')
+    expect(html).not.toContain('display: table')
+  })
+
+  it('leaves untagged fences alone', async () => {
+    const { html } = await render('### One\n\n```\nplain output\n```')
+    expect(html).toContain('plain output')
+    expect(html).not.toContain('shiki')
   })
 })
 

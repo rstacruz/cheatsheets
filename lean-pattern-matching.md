@@ -8,7 +8,7 @@ parent: /lean
 category: Others
 logo: { set: icon-park-outline, name: check-one }
 created_at: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-13
 last_verified_with: "Lean 4.35.0."
 links:
   - title: Getting to Know Lean
@@ -23,7 +23,7 @@ links:
 ### Match numbers
 <!-- {: .-snippet} -->
 
-```text
+```lean
 def isZero : Nat → Bool
   | 0 => true
   | _ + 1 => false
@@ -35,7 +35,7 @@ def isZero : Nat → Bool
 ### Match a list
 <!-- {: .-snippet} -->
 
-```text
+```lean
 def headOrZero : List Nat → Nat
   | [] => 0
   | x :: _ => x
@@ -50,7 +50,7 @@ def headOrZero : List Nat → Nat
 ### Match inside a function
 <!-- {: .-snippet} -->
 
-```text
+```lean
 def describe (n : Nat) : String :=
   match n with
   | 0 => "zero"

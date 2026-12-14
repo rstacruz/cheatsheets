@@ -1,6 +1,6 @@
 ---
 title: How to call the World Monitor REST API
-link_title: World Monitor REST API
+link_title: Call the World Monitor API
 subtitle: Call the API with curl
 description: 'Send `X-WorldMonitor-Key: wm_…` to `https://api.worldmonitor.app/api/<service>/v1/<rpc-name>`, or use `worldmonitor get` and `worldmonitor list`.'
 logo: { set: icon-park-outline, name: dashboard }
@@ -37,6 +37,7 @@ curl -s "$API/market/v1/get-fear-greed-index" \
 ```bash
 worldmonitor list cyber
 ```
+<!-- {: data-highlight="worldmonitor list cyber"} -->
 
 #### Output
 

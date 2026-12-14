@@ -110,7 +110,7 @@ See: [Authentication](https://www.worldmonitor.app/docs/usage-auth)
 worldmonitor world
 worldmonitor country IR
 ```
-<!-- {: data-highlight="country IR"} -->
+<!-- {: data-highlight="worldmonitor world; country IR"} -->
 
 `world` is the live global brief; `country` takes an ISO alpha-2 code for an AI strategic brief.
 
@@ -141,23 +141,13 @@ See: [CLI documentation](https://www.worldmonitor.app/docs/cli)
 
 ### Call any MCP tool
 
-#### Any tool
-
 ```bash
 worldmonitor call \
   get_cyber_threats --min_severity 7
 ```
 <!-- {: data-highlight="get_cyber_threats"} -->
 
-#### Typed arguments
-
-```bash
-worldmonitor call get_market_data \
-  --args '{"symbols":["AAPL"]}'
-```
-<!-- {: data-highlight="get_market_data"} -->
-
-Use `--args '<json>'` for typed values; plain `--key value` pairs stay strings.
+Every registered tool is reachable this way; unrecognised `--key value` pairs become string arguments.
 
 See: [CLI documentation](https://www.worldmonitor.app/docs/cli)
 
@@ -343,6 +333,7 @@ See: [API reference](https://www.worldmonitor.app/docs/api-reference)
 ```bash
 worldmonitor list cyber
 ```
+<!-- {: data-highlight="worldmonitor list cyber"} -->
 
 #### Output
 

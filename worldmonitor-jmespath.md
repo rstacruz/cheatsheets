@@ -1,8 +1,8 @@
 ---
 title: How to shrink a World Monitor response with JMESPath
-link_title: World Monitor JMESPath
+link_title: Shrink a World Monitor response
 subtitle: Project MCP and REST responses
-description: 'Run `worldmonitor call get_sources --jmespath summary.providerCount` to project a response server-side and cut its size by 80–95%.'
+description: 'Run `worldmonitor call get_sources --view summary --jmespath summary.providerCount` to project a response server-side and cut its size by 80–95%.'
 logo: { set: icon-park-outline, name: dashboard }
 category: Apps
 layout: snippet

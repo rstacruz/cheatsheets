@@ -8,8 +8,8 @@ layout: snippet
 parent: /droidspaces
 description: "Run `sudo droidspaces check` to probe the kernel; every `[MUST HAVE]` line must pass before a container will boot."
 last_verified_with: "Droidspaces 7.4.0."
-created_at: 2026-12-14
-updated: 2026-12-14
+created_at: 2026-12-15
+updated: 2026-12-15
 links:
   - title: Command line reference
     url: https://www.droidspaces.org/docs/linux-cli.html

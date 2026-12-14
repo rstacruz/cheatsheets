@@ -8,8 +8,8 @@ layout: snippet
 parent: /droidspaces
 description: "Run `sudo droidspaces --json show` for every running container as one JSON line, with OS, addresses and usage."
 last_verified_with: "Droidspaces 7.4.0."
-created_at: 2026-12-14
-updated: 2026-12-14
+created_at: 2026-12-15
+updated: 2026-12-15
 links:
   - title: Command line reference
     url: https://www.droidspaces.org/docs/linux-cli.html

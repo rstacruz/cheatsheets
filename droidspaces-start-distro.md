@@ -8,8 +8,8 @@ layout: snippet
 parent: /droidspaces
 description: "Start with `sudo droidspaces --name=web --rootfs=/srv/ubuntu start`; later starts need only `--name=web`."
 last_verified_with: "Droidspaces 7.4.0."
-created_at: 2026-12-14
-updated: 2026-12-14
+created_at: 2026-12-15
+updated: 2026-12-15
 links:
   - title: Command line reference
     url: https://www.droidspaces.org/docs/linux-cli.html

@@ -8,8 +8,8 @@ layout: snippet
 parent: /droidspaces
 description: "Run `sudo droidspaces --name=ubuntu --net=macvlan --macvlan-parent=eth0 start` to give a container its own LAN address."
 last_verified_with: "Droidspaces 7.4.0."
-created_at: 2026-12-14
-updated: 2026-12-14
+created_at: 2026-12-15
+updated: 2026-12-15
 links:
   - title: Container settings
     url: https://www.droidspaces.org/docs/features.html

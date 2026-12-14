@@ -346,7 +346,28 @@ ls ~/.shannon/workspaces/q1-audit/report.sarif
 ```
 <!-- {: data-highlight="report.sarif"} -->
 
-Exploit runs emit SARIF 2.1.0 by default for GitHub code scanning and other consumers.
+#### Output
+
+```text
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/routes/downloads.go"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 2
+                }
+              },
+              "message": {
+                "text": "Validated SAST source location (CWE-89)"
+              }
+            }
+          ],
+```
+
+Exploit runs emit SARIF 2.1.0 by default, one result per proven finding — ids like `INJ-01`, status `exploited`. Excerpt from Shannon's published Photoview benchmark scan.
 
 See: [Configuration](https://keygraph.io/docs/how-to/configuration/)
 

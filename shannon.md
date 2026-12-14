@@ -55,7 +55,7 @@ links:
 npx @keygraph/shannon@latest
 ```
 
-Needs Docker and Node.js 22+, plus a model-provider key. The launcher guides setup and your first pentest.
+Needs Docker and Node.js 22+, plus a model-provider key. The launcher guides setup and your first pentest. Staging only — scans attack the target live.
 
 See: [Quick start](https://keygraph.io/docs/tutorials/quick-start/)
 
@@ -71,7 +71,7 @@ npx @keygraph/shannon@latest \
 ```
 <!-- {: data-highlight="start -u"} -->
 
-Shannon mounts the repo read-only and attacks the running URL across injection, XSS, SSRF, authentication, and authorization. Test only apps you own — staging, never production.
+Never production. Shannon mounts the repo read-only and attacks the running URL across injection, XSS, SSRF, authentication, and authorization. Staging or local apps you own only.
 
 See: [CLI commands](https://keygraph.io/docs/reference/cli/)
 

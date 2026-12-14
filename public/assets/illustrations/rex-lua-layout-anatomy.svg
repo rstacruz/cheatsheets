@@ -1,0 +1,34 @@
+<svg class="rex-lua-figure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="rex.layout.horizontal(0.5, shell, htop) split side by side with shell first">
+  <style>
+    .rex-lua-figure .code-bg { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .rex-lua-figure .code { fill: var(--foreground); font-family: var(--font-mono); font-size: 14px; }
+    .rex-lua-figure .badge { fill: var(--primary); }
+    .rex-lua-figure .badge-num { fill: var(--card); font-family: var(--font-body); font-size: 11px; font-weight: 700; }
+    .rex-lua-figure .window { fill: var(--card); stroke: var(--border); stroke-width: 1.25; }
+    .rex-lua-figure .divider { stroke: var(--border); stroke-width: 1.25; }
+    .rex-lua-figure .pane { fill: var(--foreground); font-family: var(--font-mono); font-size: 12px; }
+    .rex-lua-figure .legend { fill: var(--muted-foreground); font-family: var(--font-body); font-size: 11px; }
+    .rex-lua-figure .legend-num { fill: var(--primary); font-weight: 700; }
+  </style>
+
+  <!-- Numbered callouts, centred over the segment each names -->
+  <circle class="badge" cx="131" cy="30" r="10" />
+  <circle class="badge" cx="245" cy="30" r="10" />
+  <circle class="badge" cx="324" cy="30" r="10" />
+  <text class="badge-num" x="131" y="34" text-anchor="middle">1</text>
+  <text class="badge-num" x="245" y="34" text-anchor="middle">2</text>
+  <text class="badge-num" x="324" y="34" text-anchor="middle">3</text>
+
+  <!-- The one code line -->
+  <rect class="code-bg" x="20" y="47" width="380" height="32" rx="8" />
+  <text class="code" x="40" y="68" textLength="340" lengthAdjust="spacing">rex.layout.horizontal(0.5, shell, htop)</text>
+
+  <!-- The resulting window: two panes side by side, first taking half -->
+  <rect class="window" x="110" y="98" width="200" height="60" rx="8" />
+  <line class="divider" x1="210" y1="98" x2="210" y2="158" />
+  <text class="pane" x="160" y="133" text-anchor="middle">shell</text>
+  <text class="pane" x="260" y="133" text-anchor="middle">htop</text>
+
+  <!-- Legend, in reading order -->
+  <text class="legend" x="210" y="186" text-anchor="middle"><tspan class="legend-num">1</tspan> side-by-side layout · <tspan class="legend-num">2</tspan> first pane’s share · <tspan class="legend-num">3</tspan> blocks, in order</text>
+</svg>

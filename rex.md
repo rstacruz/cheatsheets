@@ -1,7 +1,7 @@
 ---
 title: Rex
 subtitle: Terminal multiplexer for agents
-logo: { set: icon-park-outline, name: layout-one }
+logo: { src: /assets/logos/rex.png }
 category: Terminal
 keywords:
   - Rex
@@ -67,6 +67,124 @@ rex server status    # version, sessions, listeners
 The first `rex` command autostarts a missing local server, so `rex server install` is only for boot persistence.
 
 See: [Installing on Linux](https://www.superlogical.com/rex/docs/linux/installation)
+
+## Sessions and blocks
+
+### Create and list sessions
+
+![The work session stays on the Rex server while a Mac and an iPhone attach to it and a closed laptop disconnects](/assets/illustrations/rex-server-sessions.svg "Sessions live on the server; clients attach and leave.")
+<!-- {: .-figure } -->
+
+```bash
+rex new work                       # shell session, prints its ID
+rex new build --cwd ~/src/app -- make
+rex ls                             # list sessions
+rex kill work                      # end a session and its programs
+```
+<!-- {: data-highlight="rex new; rex ls; rex kill"} -->
+
+Sessions keep running on the server after you disconnect; any client that connects picks them up.
+
+See: [CLI commands](https://www.superlogical.com/rex/docs/reference/cli)
+
+### Split and place blocks
+
+![A Rex window with sessions in the sidebar and an editor pane split above a tests pane](/assets/illustrations/rex-split-panes.svg "A session holds windows; each window splits into blocks (panes).")
+<!-- {: .-figure } -->
+
+```bash
+rex split --split=below --ratio 30 -- tail -f app.log
+rex run -s work --label logs --focus=false -- make
+```
+<!-- {: data-highlight="rex split"} -->
+
+`rex split` puts the new block beside an existing one; without `--split`, plain `rex run` opens a new window instead.
+
+See: [Building a layout](https://www.superlogical.com/rex/docs/automate/shell-scripting#building-a-layout)
+
+### Target a session, window or block
+
+```bash
+block=$(rex split --json -- make test | jq -r '.block_ids[0]')
+rex capture -b "$block" --trim
+```
+<!-- {: data-highlight=".block_ids[0]"} -->
+
+#### Target flags
+
+| Flag | Chooses |
+| --- | --- |
+| `-s, --session` | A session |
+| `-w, --window` | A window; positions count from 1 |
+| `-b, --block` | A block by label or ID |
+| `-C, --client` | A client app (`REX_CLIENT` defaults it) |
+| `-S, --server` | A server or host label (`REX_SERVER` defaults it) |
+
+<!-- {: .-headers} -->
+
+Labels are handy interactively but can change or collide; an ambiguous target exits 3 and changes nothing.
+
+See: [Command targets](https://www.superlogical.com/rex/docs/automate/cli#command-targets)
+
+### Focus and zoom
+
+```bash
+rex focus left
+rex focus -s work logs   # focus block "logs" in session "work"
+rex zoom -b logs --on
+```
+<!-- {: data-highlight="rex focus; rex zoom"} -->
+
+`rex focus` moves by direction or target; `rex zoom` changes only the display, not the underlying layout.
+
+See: [CLI commands](https://www.superlogical.com/rex/docs/reference/cli)
+
+## Keyboard shortcuts
+
+### Everyday chords on Mac
+
+| Shortcut | Action |
+| --- | --- |
+| `cmd+n` | New session |
+| `cmd+k` | Change session… |
+| `cmd+t` | New tab |
+| `cmd+1` to `cmd+9` | Go to tab |
+| --- | --- |
+| `cmd+d` | Split pane right |
+| `shift+cmd+d` | Split pane down |
+| `cmd+]` / `cmd+[` | Next / previous pane |
+| `alt+cmd+arrow` | Focus pane by direction |
+| `shift+cmd+enter` | Zoom pane |
+| --- | --- |
+| `cmd+p` | Go to anything… |
+| `shift+cmd+p` | Command palette |
+| `cmd+f` | Find in scrollback |
+| `shift+cmd+c` | Copy mode |
+| `cmd+w` | Close pane, tab or window |
+
+<!-- {: .-shortcuts} -->
+
+Defaults shown are the Mac client's; other clients differ. `rex keymap` lists what your server loaded.
+
+See: [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions)
+
+### Copy mode
+
+| Keys | Action |
+| --- | --- |
+| `shift+cmd+c` | Enter copy mode |
+| `v` | Start character selection |
+| `shift+v` / `ctrl+v` | Select line / rectangular selection |
+| `y` or `enter` | Yank selection and exit |
+| `/` | Search scrollback |
+| `n` / `shift+n` | Next / previous match |
+| `esc` or `q` | Exit copy mode |
+
+<!-- {: .-shortcuts} -->
+
+Copy mode moves by character, word, line, page and paragraph, with an optional count prefix typed first.
+
+See: [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions)
 
 ## Everyday automation
 <!-- {: .-three-column} -->
@@ -144,121 +262,6 @@ rex send-key -b logs ctrl+c
 
 See: [Typing into a terminal](https://www.superlogical.com/rex/docs/automate/shell-scripting#typing-into-a-terminal)
 
-## Keyboard shortcuts
-
-### Everyday chords on Mac
-
-| Shortcut | Action |
-| --- | --- |
-| `cmd+n` | New session |
-| `cmd+k` | Change session… |
-| `cmd+t` | New tab |
-| `cmd+1` to `cmd+9` | Go to tab |
-| --- | --- |
-| `cmd+d` | Split pane right |
-| `shift+cmd+d` | Split pane down |
-| `cmd+]` / `cmd+[` | Next / previous pane |
-| `alt+cmd+arrow` | Focus pane by direction |
-| `shift+cmd+enter` | Zoom pane |
-| --- | --- |
-| `cmd+p` | Go to anything… |
-| `shift+cmd+p` | Command palette |
-| `cmd+f` | Find in scrollback |
-| `shift+cmd+c` | Copy mode |
-| `cmd+w` | Close pane, tab or window |
-
-<!-- {: .-shortcuts} -->
-
-Defaults shown are the Mac client's; other clients differ. `rex keymap` lists what your server loaded.
-
-See: [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions)
-
-### Copy mode
-
-| Keys | Action |
-| --- | --- |
-| `shift+cmd+c` | Enter copy mode |
-| `v` | Start character selection |
-| `shift+v` / `ctrl+v` | Select line / rectangular selection |
-| `y` or `enter` | Yank selection and exit |
-| `/` | Search scrollback |
-| `n` / `shift+n` | Next / previous match |
-| `esc` or `q` | Exit copy mode |
-
-<!-- {: .-shortcuts} -->
-
-Copy mode moves by character, word, line, page and paragraph, with an optional count prefix typed first.
-
-See: [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions)
-
-## Sessions and blocks
-
-### Create and list sessions
-
-```bash
-rex new work                       # shell session, prints its ID
-rex new build --cwd ~/src/app -- make
-rex ls                             # list sessions
-rex kill work                      # end a session and its programs
-```
-<!-- {: data-highlight="rex new; rex ls; rex kill"} -->
-
-Sessions keep running on the server after you disconnect; any client that connects picks them up.
-
-See: [CLI commands](https://www.superlogical.com/rex/docs/reference/cli)
-
-### Split and place blocks
-
-![A Rex window with sessions in the sidebar and an editor pane split above a tests pane](/assets/illustrations/rex-split-panes.svg "A session holds windows; each window splits into blocks (panes).")
-<!-- {: .-figure } -->
-
-```bash
-rex split --split=below --ratio 30 -- tail -f app.log
-rex run -s work --label logs --focus=false -- make
-```
-<!-- {: data-highlight="rex split"} -->
-
-`rex split` puts the new block beside an existing one; without `--split`, plain `rex run` opens a new window instead.
-
-See: [Building a layout](https://www.superlogical.com/rex/docs/automate/shell-scripting#building-a-layout)
-
-### Target a session, window or block
-
-```bash
-block=$(rex split --json -- make test | jq -r '.block_ids[0]')
-rex capture -b "$block" --trim
-```
-<!-- {: data-highlight=".block_ids[0]"} -->
-
-#### Target flags
-
-| Flag | Chooses |
-| --- | --- |
-| `-s, --session` | A session |
-| `-w, --window` | A window; positions count from 1 |
-| `-b, --block` | A block by label or ID |
-| `-C, --client` | A client app (`REX_CLIENT` defaults it) |
-| `-S, --server` | A server or host label (`REX_SERVER` defaults it) |
-
-<!-- {: .-headers} -->
-
-Labels are handy interactively but can change or collide; an ambiguous target exits 3 and changes nothing.
-
-See: [Command targets](https://www.superlogical.com/rex/docs/automate/cli#command-targets)
-
-### Focus and zoom
-
-```bash
-rex focus left
-rex focus -s work logs   # focus block "logs" in session "work"
-rex zoom -b logs --on
-```
-<!-- {: data-highlight="rex focus; rex zoom"} -->
-
-`rex focus` moves by direction or target; `rex zoom` changes only the display, not the underlying layout.
-
-See: [CLI commands](https://www.superlogical.com/rex/docs/reference/cli)
-
 ## Scripting with Lua
 
 ### Run a script with rex do
@@ -280,6 +283,9 @@ An argument's type follows how it's written (`n=2` is a number); `--args` keeps 
 See: [Lua scripts](https://www.superlogical.com/rex/docs/automate/lua-scripts)
 
 ### Open a layout in Lua
+
+![Numbered callouts over rex.layout.horizontal, 0.5, and shell with htop, above a window split into shell and htop panes](/assets/illustrations/rex-lua-layout-anatomy.svg "horizontal splits side by side; 0.5 gives the first block half.")
+<!-- {: .-figure } -->
 
 ```lua
 local shell = "com.superlogical.terminal.shell"

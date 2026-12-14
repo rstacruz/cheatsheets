@@ -12,11 +12,9 @@ export function getLogoDataUri(logo: SheetLogo | null) {
   if (!logo) return null
 
   const resolved = resolveLogo(logo)
-  const svg =
-    resolved.kind === 'img'
-      ? readSrcLogo(logo, resolved.src)
-      : readSetLogo(resolved)
+  if (resolved.kind === 'img') return readSrcLogo(logo, resolved.src)
 
+  const svg = readSetLogo(resolved)
   return `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`
 }
 
@@ -29,9 +27,24 @@ export function getWordmarkDataUri() {
   return `data:image/svg+xml;base64,${Buffer.from(paintWhite(svg)).toString('base64')}`
 }
 
+const RASTER_MIME: Record<string, string> = {
+  '.png': 'image/png',
+  '.webp': 'image/webp'
+}
+
+/** Raster marks (press-kit PNGs) inline as-is; SVG marks base64 as SVG. */
+
 function readSrcLogo(logo: SheetLogo, src: string) {
-  const svg = readFileSync(join(process.cwd(), 'public', src), 'utf8')
-  return logo.mono ? invertMono(svg) : paintWhite(svg)
+  const path = join(process.cwd(), 'public', src)
+  const mime = RASTER_MIME[src.slice(src.lastIndexOf('.'))]
+
+  if (mime) {
+    return `data:${mime};base64,${readFileSync(path).toString('base64')}`
+  }
+
+  const svg = readFileSync(path, 'utf8')
+  const painted = logo.mono ? invertMono(svg) : paintWhite(svg)
+  return `data:image/svg+xml;base64,${Buffer.from(painted).toString('base64')}`
 }
 
 function readSetLogo(resolved: ResolvedLogo) {

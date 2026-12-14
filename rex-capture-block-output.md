@@ -3,7 +3,7 @@ title: How to capture a Rex block's output
 link_title: Capture Rex block output
 subtitle: Read a block's screen text
 description: 'Run `rex capture -b tests --trim` to read the screen and scrollback of a Rex block as text, or `--format=html` for styling.'
-logo: { set: icon-park-outline, name: layout-one }
+logo: { src: /assets/logos/rex.png }
 category: Terminal
 layout: snippet
 parent: /rex

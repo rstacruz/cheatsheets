@@ -3,7 +3,7 @@ title: How to run a labelled split command in Rex
 link_title: Run a labelled Rex split
 subtitle: Labelled split command
 description: 'Run `rex run --label tests --split=below -- make test` to start a command in a labelled split below the focused block.'
-logo: { set: icon-park-outline, name: layout-one }
+logo: { src: /assets/logos/rex.png }
 category: Terminal
 layout: snippet
 parent: /rex

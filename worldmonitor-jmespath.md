@@ -65,7 +65,7 @@ worldmonitor markets \
 worldmonitor conflicts --jmespath \
   'data."ucdp-events".events[?deathsBest > `0`]'
 ```
-<!-- {: data-highlight="deathsBest"} -->
+<!-- {: data-highlight="`0`"} -->
 
 **Backticks make numbers literal.** Without them `0` parses as an identifier, evaluates to `null`, and the filter returns nothing. See [JMESPath guide](https://www.worldmonitor.app/docs/mcp-jmespath).
 

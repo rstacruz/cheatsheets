@@ -1,6 +1,6 @@
 ---
 title: How to add World Monitor as an MCP server
-link_title: World Monitor MCP setup
+link_title: Add World Monitor MCP server
 subtitle: Connect Claude, Codex, or Cursor
 description: 'Add `https://worldmonitor.app/mcp` to Claude Code, Codex, or Cursor, then sign in with OAuth; no API key to paste.'
 logo: { set: icon-park-outline, name: dashboard }

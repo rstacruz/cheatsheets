@@ -78,7 +78,7 @@ See: [CLI commands](https://keygraph.io/docs/reference/cli/)
 
 ### Run a pentest
 
-![A wide funnel of audit candidates narrowed by exploitation to a few proven findings](/assets/illustrations/shannon-funnel.svg "Only proven exploits reach the report.")
+![Shannon reads the source repo read-only while attacking the running staging app, and reports proven findings tied back to code locations](/assets/illustrations/shannon-staging-source.svg "Reads your code, attacks staging — proven findings only.")
 <!-- {: .-figure } -->
 
 ```bash

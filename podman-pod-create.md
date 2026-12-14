@@ -8,8 +8,8 @@ layout: snippet
 parent: /podman
 description: "Create a pod with `podman pod create -p 8080:80`, then run containers with `podman run --pod webpod`; they share localhost."
 last_verified_with: "Podman 6.2.1."
-created_at: 2026-12-14
-updated: 2026-12-14
+created_at: 2026-12-15
+updated: 2026-12-15
 links:
   - title: podman pod create
     url: https://docs.podman.io/en/latest/markdown/podman-pod-create.1.html

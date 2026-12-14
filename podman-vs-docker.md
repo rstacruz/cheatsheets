@@ -8,8 +8,8 @@ layout: snippet
 parent: /podman
 description: "Run `podman run` with no daemon, pull with `podman pull docker.io/library/nginx`, or build with `podman build --manifest`."
 last_verified_with: "Podman 6.2.1."
-created_at: 2026-12-14
-updated: 2026-12-14
+created_at: 2026-12-15
+updated: 2026-12-15
 links:
   - title: Podman documentation
     url: https://docs.podman.io/

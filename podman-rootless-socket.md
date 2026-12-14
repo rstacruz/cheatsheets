@@ -8,8 +8,8 @@ layout: snippet
 parent: /podman
 description: "Enable `podman.socket`, set `DOCKER_HOST` to the Podman socket, and drive rootless Podman with Docker tools."
 last_verified_with: "Podman 6.2.1."
-created_at: 2026-12-14
-updated: 2026-12-14
+created_at: 2026-12-15
+updated: 2026-12-15
 links:
   - title: podman system service
     url: https://docs.podman.io/en/latest/markdown/podman-system-service.1.html

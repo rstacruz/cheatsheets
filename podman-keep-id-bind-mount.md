@@ -8,8 +8,8 @@ layout: snippet
 parent: /podman
 description: "Use `podman run --userns=keep-id` so bind-mounted files keep your UID instead of mapping to a subuid."
 last_verified_with: "Podman 6.2.1."
-created_at: 2026-12-14
-updated: 2026-12-14
+created_at: 2026-12-15
+updated: 2026-12-15
 links:
   - title: podman run gets --userns flag
     url: https://docs.podman.io/en/latest/markdown/podman-run.1.html

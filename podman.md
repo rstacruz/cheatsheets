@@ -21,9 +21,9 @@ fragments:
   - ".container"
   - "podman volume ls"
   - "podman rmi"
-created_at: 2026-12-14
-updated: 2026-12-14
-last_verified_at: 2026-12-14
+created_at: 2026-12-15
+updated: 2026-12-15
+last_verified_at: 2026-12-15
 keywords:
   - podman run
   - podman compose

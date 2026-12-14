@@ -8,8 +8,8 @@ layout: snippet
 parent: /podman
 description: "Run `podman compose up -d` to start a Compose file; Podman delegates to podman-compose or docker-compose."
 last_verified_with: "Podman 6.2.1."
-created_at: 2026-12-14
-updated: 2026-12-14
+created_at: 2026-12-15
+updated: 2026-12-15
 links:
   - title: podman compose
     url: https://docs.podman.io/en/latest/markdown/podman-compose.1.html

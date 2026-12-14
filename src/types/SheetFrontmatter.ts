@@ -26,10 +26,10 @@ export const SheetLogoSchema = z.union([
   z.object({
     src: z
       .string()
-      .regex(/^\/assets\/logos\/[a-z0-9-]+\.svg$/, {
-        message: 'Logo src must be an SVG under /assets/logos/'
+      .regex(/^\/assets\/logos\/[a-z0-9-]+\.(?:svg|png|webp)$/, {
+        message: 'Logo src must be an SVG, PNG or WebP under /assets/logos/'
       })
-      .describe('SVG path under `/assets/logos/`.'),
+      .describe('Image path under `/assets/logos/`.'),
     mono: z
       .boolean()
       .optional()
@@ -67,7 +67,7 @@ export const SheetFrontmatterSchema = z
       .describe('One-line description shown under the title (max 5 words).'),
 
     logo: SheetLogoSchema.optional().describe(
-      'Square mark shown on homepage cards. Use `{ set, name }` for an Iconify mark or `{ src }` for an SVG under `/assets/logos/`; add `mono: true` for fixed-dark artwork.'
+      'Square mark shown on homepage cards. Use `{ set, name }` for an Iconify mark or `{ src }` for an image under `/assets/logos/`; add `mono: true` for fixed-dark artwork.'
     ),
 
     category: z

@@ -34,6 +34,8 @@ podman compose ps
 
 <!-- {: .-snippet} -->
 
+#### `~/.config/containers/containers.conf`
+
 ```ini
 [engine]
 compose_providers = ["podman-compose"]

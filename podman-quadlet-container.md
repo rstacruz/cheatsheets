@@ -70,4 +70,4 @@ Volume=data.volume:/data
 [Volume]
 ```
 
-**References companion units by filename.** A `.volume` file with an empty `[Volume]` section creates the named volume Quadlet substitutes into the mount. See [volume units](https://docs.podman.io/en/latest/markdown/podman-volume.unit.5.html).
+**Empty section creates it.** Reference `data.volume` from the `.container` file, then `systemctl --user daemon-reload` activates both units. See [volume units](https://docs.podman.io/en/latest/markdown/podman-volume.unit.5.html).

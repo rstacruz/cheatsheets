@@ -240,7 +240,15 @@ podman volume inspect data
 ```
 <!-- {: data-highlight="podman volume"} -->
 
-Add `:U` to a volume mount to chown it to the container's user, or `:Z` to relabel it for one container on SELinux hosts.
+#### Mount with ownership options
+
+```bash
+podman run -d --name db \
+  -v data:/var/lib/db:U docker.io/library/postgres:17
+```
+<!-- {: data-highlight="data:/var/lib/db:U"} -->
+
+`:U` chowns the volume to the container user; `:Z` relabels it privately for one container on SELinux hosts.
 
 See: [podman volume](https://docs.podman.io/en/latest/markdown/podman-volume.1.html)
 
@@ -270,11 +278,11 @@ podman pod stop webpod
 ```
 <!-- {: data-highlight="podman pod"} -->
 
-Containers in a pod share one network namespace, so they reach each other at `localhost` and share the pod's published ports.
+Ports belong to the pod, so publish once at `pod create`. Containers in a pod share `localhost` and the infra container's namespace.
 
 See: [podman pod](https://docs.podman.io/en/latest/markdown/podman-pod.1.html)
 
-## Podman specifics
+## Rootless by default
 
 ### `--userns=keep-id` - Fix bind-mount permissions
 

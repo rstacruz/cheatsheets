@@ -11,7 +11,7 @@ keywords:
   - shannon config
 created_at: 2026-12-14
 updated: 2026-12-14
-tier: t2
+tier: t3
 last_verified_at: 2026-12-14
 last_verified_with: "Shannon CLI 3.7.0."
 fragments:
@@ -349,22 +349,15 @@ ls ~/.shannon/workspaces/q1-audit/report.sarif
 #### Output
 
 ```text
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "api/routes/downloads.go"
-                },
-                "region": {
-                  "startLine": 25,
-                  "startColumn": 2
-                }
-              },
-              "message": {
-                "text": "Validated SAST source location (CWE-89)"
-              }
-            }
-          ],
+"locations": [
+  {
+    "physicalLocation": {
+      "artifactLocation": { "uri": "api/routes/downloads.go" },
+      "region": { "startLine": 25, "startColumn": 2 }
+    },
+    "message": { "text": "Validated SAST source location (CWE-89)" }
+  }
+],
 ```
 
 Exploit runs emit SARIF 2.1.0 by default, one result per proven finding — ids like `INJ-01`, status `exploited`. Excerpt from Shannon's published Photoview benchmark scan.

@@ -66,12 +66,12 @@ See: [Quick start](https://keygraph.io/docs/tutorials/quick-start/)
 
 ```bash
 npx @keygraph/shannon@latest \
-  start -u https://example.com \
-  -r /path/to/repo
+  start -u https://staging.example.com \
+  -r ./my-app
 ```
 <!-- {: data-highlight="start -u"} -->
 
-Never production. Shannon mounts the repo read-only and attacks the running URL across injection, XSS, SSRF, authentication, and authorization. Staging or local apps you own only.
+Never production. Point `-u` at your staging app and `-r` at its source — mounted read-only. Shannon attacks the URL across injection, XSS, SSRF, authentication, and authorization.
 
 See: [CLI commands](https://keygraph.io/docs/reference/cli/)
 
@@ -95,11 +95,11 @@ See: [AI providers](https://keygraph.io/docs/how-to/ai-providers/)
 npx @keygraph/shannon@latest \
   start \
   -u http://host.docker.internal:3000 \
-  -r /path/to/repo
+  -r ./my-app
 ```
 <!-- {: data-highlight="host.docker.internal"} -->
 
-Docker can't reach your host's localhost, so use `host.docker.internal` for apps on your own machine.
+For a locally running app, `-u` uses `host.docker.internal` (Docker can't reach your localhost) and `-r` is still its source tree.
 
 See: [Testing local applications](https://keygraph.io/docs/how-to/platforms/#testing-local-applications)
 

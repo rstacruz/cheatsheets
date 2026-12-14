@@ -80,7 +80,7 @@ Bare, it opens the full-screen dashboard — no API key needed. In a pipe it pri
 
 See: [Terminal dashboard](https://www.worldmonitor.app/docs/cli-dashboard)
 
-### List every MCP tool
+### Count every MCP tool
 
 ```bash
 worldmonitor tools | jq '.tools | length'
@@ -88,11 +88,11 @@ worldmonitor tools | jq '.tools | length'
 ```
 <!-- {: data-highlight="worldmonitor tools"} -->
 
-Lists the whole registry as JSON; public and key-free, unlike data calls.
+Prints the tool count; plain `worldmonitor tools` lists the full registry as JSON — public and key-free.
 
 See: [MCP tools reference](https://www.worldmonitor.app/docs/mcp-tools-reference)
 
-### Authenticate once
+### Authenticate in this shell
 
 ```bash
 export WORLDMONITOR_API_KEY=wm_xxxxxxxx
@@ -100,7 +100,7 @@ worldmonitor risk IR
 ```
 <!-- {: data-highlight="WORLDMONITOR_API_KEY"} -->
 
-Data commands need a `wm_…` key from worldmonitor.app/pro, sent as `X-WorldMonitor-Key`; without one the CLI exits 1.
+Data commands need a `wm_…` key (worldmonitor.app/pro), sent as `X-WorldMonitor-Key`. The export lasts one shell; `--api-key wm_…` works per command.
 
 See: [Authentication](https://www.worldmonitor.app/docs/usage-auth)
 
@@ -134,8 +134,6 @@ worldmonitor conflicts \
   --limit 5
 ```
 <!-- {: data-highlight="--country IR"} -->
-
-Any unrecognised `--key value` pair becomes a tool argument, so filters need no extra wiring.
 
 See: [CLI documentation](https://www.worldmonitor.app/docs/cli)
 
@@ -216,8 +214,6 @@ See: [Terminal dashboard](https://www.worldmonitor.app/docs/cli-dashboard)
 | `forecasts`       | `get_forecast_predictions` | `--domain`, `--region`            |
 | `maritime <ISO>`  | `get_maritime_activity`    | Port and vessel activity          |
 <!-- {: .-headers} -->
-
-Positional arguments and `--key value` pairs flow straight through as tool arguments.
 
 See: [CLI documentation](https://www.worldmonitor.app/docs/cli)
 
@@ -324,11 +320,11 @@ curl -s \
 ```
 <!-- {: data-highlight="X-WorldMonitor-Key"} -->
 
-Every service follows `/api/<service>/v1/<rpc-name>`; the same key as the CLI authenticates all of them.
+Every service follows `/api/<service>/v1/<rpc-name>` and takes the same key as the CLI. In curl a space after the colon is fine; `mcp-remote` is strict about it.
 
 See: [API reference](https://www.worldmonitor.app/docs/api-reference)
 
-### Use the CLI escape hatch
+### Discover operations from the CLI
 
 ```bash
 worldmonitor list cyber

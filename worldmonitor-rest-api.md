@@ -29,7 +29,7 @@ curl -s "$API/market/v1/get-fear-greed-index" \
 ```
 <!-- {: data-highlight="X-WorldMonitor-Key"} -->
 
-**Header carries the key.** Every service follows `/api/<service>/v1/<rpc-name>`; `$API` holds the base. See [API reference](https://www.worldmonitor.app/docs/api-reference).
+**Header carries the key.** Every service follows `/api/<service>/v1/<rpc-name>`; `$API` holds the base, and a space after the header colon is fine here. See [API reference](https://www.worldmonitor.app/docs/api-reference).
 
 ### Discover operations from the CLI
 <!-- {: .-snippet} -->

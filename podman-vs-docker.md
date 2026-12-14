@@ -36,7 +36,7 @@ podman run -d --name web docker.io/library/nginx
 ```bash
 podman pull docker.io/library/nginx
 ```
-<!-- {: data-highlight="podman pull"} -->
+<!-- {: data-highlight="docker.io/library/nginx"} -->
 
 **Names the registry explicitly.** `nginx` alone does not resolve unless a short-name alias exists in `registries.conf`. See [podman pull](https://docs.podman.io/en/latest/markdown/podman-pull.1.html).
 
@@ -45,7 +45,8 @@ podman pull docker.io/library/nginx
 <!-- {: .-snippet} -->
 
 ```bash
-podman build --platform linux/arm64 \
+podman build \
+  --platform linux/amd64,linux/arm64 \
   --manifest me/app:1.0 .
 podman manifest push me/app:1.0
 ```

@@ -40,7 +40,7 @@ compose_providers = ["podman-compose"]
 ```
 <!-- {: data-highlight="compose_providers"} -->
 
-**Selects the provider binary.** Set `compose_providers` in `~/.config/containers/containers.conf` when `podman compose` picks the wrong tool. See [containers.conf](https://docs.podman.io/en/latest/markdown/podman-compose.1.html).
+**Selects the provider binary.** Set `compose_providers` in `~/.config/containers/containers.conf` when `podman compose` picks the wrong tool. See [podman compose](https://docs.podman.io/en/latest/markdown/podman-compose.1.html).
 
 ### Tear it down
 

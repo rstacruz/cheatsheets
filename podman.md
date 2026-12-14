@@ -90,12 +90,14 @@ podman ps
 ```bash
 podman ps -a
 ```
+<!-- {: data-highlight="podman ps"} -->
 
 #### IDs only
 
 ```bash
 podman ps -q
 ```
+<!-- {: data-highlight="podman ps"} -->
 
 See: [podman ps](https://docs.podman.io/en/latest/markdown/podman-ps.1.html)
 
@@ -113,12 +115,14 @@ podman logs -f web
 ```bash
 podman logs --tail 100 web
 ```
+<!-- {: data-highlight="podman logs"} -->
 
 #### Since a duration
 
 ```bash
 podman logs --since 10m web
 ```
+<!-- {: data-highlight="podman logs"} -->
 
 See: [podman logs](https://docs.podman.io/en/latest/markdown/podman-logs.1.html)
 
@@ -179,7 +183,8 @@ See: [podman pull](https://docs.podman.io/en/latest/markdown/podman-pull.1.html)
 ```bash
 podman build -t myapp:1.0 .
 podman build --build-arg APP_HOME=/app -t myapp:1.0 .
-podman build --platform linux/amd64 --manifest myapp:1.0 .
+podman build --platform linux/amd64,linux/arm64 \
+  --manifest myapp:1.0 .
 ```
 <!-- {: data-highlight="podman build"} -->
 
@@ -275,7 +280,8 @@ See: [podman pod](https://docs.podman.io/en/latest/markdown/podman-pod.1.html)
 
 ```bash
 podman run -it --userns=keep-id \
-  -v "$PWD":/app -w /app node:24 npm test
+  -v "$PWD":/app -w /app \
+  docker.io/library/node:24 npm test
 ```
 <!-- {: data-highlight="--userns=keep-id"} -->
 
@@ -332,7 +338,7 @@ Restart=always
 [Install]
 WantedBy=default.target
 ```
-<!-- {: data-highlight="Image="} -->
+<!-- {: data-highlight="[Container]"} -->
 
 #### Start it
 

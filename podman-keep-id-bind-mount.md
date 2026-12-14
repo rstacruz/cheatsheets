@@ -41,7 +41,7 @@ podman run -it \
   -v "$PWD":/app -w /app \
   docker.io/library/node:24 npm test
 ```
-<!-- {: data-highlight="uid=1000"} -->
+<!-- {: data-highlight="uid=1000; gid=1000"} -->
 
 **Matches a fixed container UID.** Add `uid=` and `gid=` when the image runs as a specific user that must own the mounted files. See [podman run](https://docs.podman.io/en/latest/markdown/podman-run.1.html#--userns-mode).
 

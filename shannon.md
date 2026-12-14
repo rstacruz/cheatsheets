@@ -55,11 +55,14 @@ links:
 npx @keygraph/shannon@latest
 ```
 
-The interactive launcher guides first-time setup and the first pentest.
+Needs Docker and Node.js 22+, plus a model-provider key. The launcher guides setup and your first pentest.
 
 See: [Quick start](https://keygraph.io/docs/tutorials/quick-start/)
 
 ### Run a pentest
+
+![A wide funnel of audit candidates narrowed by exploitation to a few proven findings](/assets/illustrations/shannon-funnel.svg "Only proven exploits reach the report.")
+<!-- {: .-figure } -->
 
 ```bash
 npx @keygraph/shannon@latest \
@@ -68,7 +71,7 @@ npx @keygraph/shannon@latest \
 ```
 <!-- {: data-highlight="start -u"} -->
 
-Shannon mounts the repo read-only in a worker container and attacks the running URL.
+Shannon mounts the repo read-only and attacks the running URL across injection, XSS, SSRF, authentication, and authorization. Test only apps you own — staging, never production.
 
 See: [CLI commands](https://keygraph.io/docs/reference/cli/)
 
@@ -79,9 +82,26 @@ npx @keygraph/shannon@latest setup
 ```
 <!-- {: data-highlight="setup"} -->
 
-The wizard saves provider keys to `~/.shannon/config.toml`; environment variables win over saved values.
+The wizard saves provider keys to `~/.shannon/config.toml`; environment variables override them. Clear your provider's cyber safeguards first — Anthropic and OpenAI can interrupt a scan mid-run.
 
 See: [AI providers](https://keygraph.io/docs/how-to/ai-providers/)
+
+### Scan a local app
+
+![Localhost reaches only the Shannon container, while host.docker.internal reaches the app running on your machine](/assets/illustrations/shannon-local-app.svg "Use host.docker.internal for apps on your own machine.")
+<!-- {: .-figure } -->
+
+```bash
+npx @keygraph/shannon@latest \
+  start \
+  -u http://host.docker.internal:3000 \
+  -r /path/to/repo
+```
+<!-- {: data-highlight="host.docker.internal"} -->
+
+Docker can't reach your host's localhost, so use `host.docker.internal` for apps on your own machine.
+
+See: [Testing local applications](https://keygraph.io/docs/how-to/platforms/#testing-local-applications)
 
 ## Everyday commands
 <!-- {: .-three-column} -->
@@ -93,7 +113,7 @@ npx @keygraph/shannon status q1-audit
 ```
 <!-- {: data-highlight="shannon status"} -->
 
-Shows live phase-by-phase progress; add `--json` for a machine-readable snapshot.
+Shows live phase-by-phase progress for the running scan (or one named workspace); add `--json` for a snapshot.
 
 See: [CLI commands](https://keygraph.io/docs/reference/cli/)
 
@@ -126,7 +146,7 @@ npx @keygraph/shannon stop q1-audit
 ```
 <!-- {: data-highlight="shannon stop"} -->
 
-Stops one scan after confirmation; add `--yes` to skip the prompt.
+Stops one scan after confirmation; `--yes` skips the prompt, `--all` stops every scan.
 
 See: [CLI commands](https://keygraph.io/docs/reference/cli/)
 
@@ -143,7 +163,7 @@ Reusing the name skips completed agents; the URL must match the original workspa
 
 See: [Workspaces and resuming](https://keygraph.io/docs/how-to/workspaces/)
 
-### Follow in CI
+### Follow a scan
 
 ```bash
 npx @keygraph/shannon@latest \
@@ -152,7 +172,7 @@ npx @keygraph/shannon@latest \
 ```
 <!-- {: data-highlight="--follow"} -->
 
-Streams the log, then exits 0 on a completed or partial run and 1 on failure.
+Streams the log until the scan ends, then exits 0 (a partial run counts) or 1 on failure. Findings don't affect the exit code.
 
 See: [CLI commands](https://keygraph.io/docs/reference/cli/)
 

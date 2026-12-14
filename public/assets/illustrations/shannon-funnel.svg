@@ -1,0 +1,49 @@
+<svg class="shannon-funnel-figure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .shannon-funnel-figure .sh-funnel { fill: var(--card); stroke: var(--border); }
+    .shannon-funnel-figure .sh-dot-mute { fill: var(--muted-foreground); }
+    .shannon-funnel-figure .sh-dot { fill: var(--primary); }
+    .shannon-funnel-figure .sh-ink { fill: var(--foreground); }
+    .shannon-funnel-figure .sh-mute { fill: var(--muted-foreground); }
+    .shannon-funnel-figure text { font-family: var(--font-body); font-size: 11px; }
+    .shannon-funnel-figure .sh-small { font-size: 9.5px; }
+  </style>
+
+  <!-- Wide mouth of candidates, narrowing to the exploitation neck -->
+  <path class="sh-funnel" d="M70 22 H290 L206 118 V132 H154 V118 Z" stroke-width="1.2" />
+
+  <!-- Candidate dots inside the funnel -->
+  <circle class="sh-dot-mute" cx="106" cy="40" r="3.5" />
+  <circle class="sh-dot-mute" cx="136" cy="40" r="3.5" />
+  <circle class="sh-dot-mute" cx="166" cy="40" r="3.5" />
+  <circle class="sh-dot-mute" cx="196" cy="40" r="3.5" />
+  <circle class="sh-dot-mute" cx="226" cy="40" r="3.5" />
+  <circle class="sh-dot-mute" cx="254" cy="40" r="3.5" />
+  <circle class="sh-dot-mute" cx="128" cy="60" r="3.5" />
+  <circle class="sh-dot-mute" cx="156" cy="60" r="3.5" />
+  <circle class="sh-dot-mute" cx="184" cy="60" r="3.5" />
+  <circle class="sh-dot-mute" cx="212" cy="60" r="3.5" />
+  <circle class="sh-dot-mute" cx="238" cy="60" r="3.5" />
+  <circle class="sh-dot-mute" cx="144" cy="80" r="3.5" />
+  <circle class="sh-dot-mute" cx="168" cy="80" r="3.5" />
+  <circle class="sh-dot-mute" cx="192" cy="80" r="3.5" />
+  <circle class="sh-dot-mute" cx="216" cy="80" r="3.5" />
+  <circle class="sh-dot-mute" cx="160" cy="100" r="3.5" />
+  <circle class="sh-dot-mute" cx="184" cy="100" r="3.5" />
+  <circle class="sh-dot-mute" cx="206" cy="100" r="3.5" />
+
+  <!-- The few proven findings that pass the neck -->
+  <circle class="sh-dot" cx="166" cy="152" r="4" />
+  <circle class="sh-dot" cx="188" cy="164" r="4" />
+  <circle class="sh-dot" cx="176" cy="182" r="4" />
+
+  <!-- Stage labels beside each height of the funnel -->
+  <text class="sh-ink" x="306" y="44">Many candidates</text>
+  <text class="sh-mute sh-small" x="306" y="59">recon + code analysis</text>
+
+  <text class="sh-ink" x="306" y="116">Exploit or discard</text>
+  <text class="sh-mute sh-small" x="306" y="131">the rest is dropped</text>
+
+  <text class="sh-ink" x="306" y="170">Proven only</text>
+  <text class="sh-mute sh-small" x="306" y="185">goes into the report</text>
+</svg>

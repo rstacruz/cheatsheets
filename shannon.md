@@ -59,6 +59,23 @@ Needs Docker and Node.js 22+, plus a model-provider key. The launcher guides set
 
 See: [Quick start](https://keygraph.io/docs/tutorials/quick-start/)
 
+### Check the version
+
+```bash
+npx @keygraph/shannon@latest version
+```
+<!-- {: data-highlight="version"} -->
+
+#### Output
+
+```text
+shannon 3.7.0
+```
+
+Prints the installed CLI version; this sheet targets 3.7.0.
+
+See: [CLI commands](https://keygraph.io/docs/reference/cli/)
+
 ### Run a pentest
 
 ![A wide funnel of audit candidates narrowed by exploitation to a few proven findings](/assets/illustrations/shannon-funnel.svg "Only proven exploits reach the report.")

@@ -7,10 +7,10 @@ category: Build tools
 layout: snippet
 parent: /rollup
 description: 'Pass an object to `input`, like `{ app: ''src/main.js'' }`, with `output.dir` to emit one named chunk per entry point.'
-last_verified_with: 'Rollup 4.69.1.'
+last_verified_with: 'Rollup 4.71.0.'
 created_at: 2026-12-01
 updated: 2026-12-01
-last_verified_at: 2026-12-01
+last_verified_at: 2026-12-14
 fragments:
   - "entryFileNames"
   - "app:"

@@ -7,10 +7,10 @@ logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet
 parent: /orca-cli
-last_verified_with: "Orca 1.4.282."
+last_verified_with: "Orca 1.4.310."
 created_at: 2026-11-29
 updated: 2026-11-29
-last_verified_at: 2026-11-29
+last_verified_at: 2026-12-15
 links:
   - title: Scheduled automations
     url: https://orca.dev/docs/cli/automations

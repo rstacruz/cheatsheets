@@ -6,9 +6,10 @@ category: Git
 parent: /git
 intro: |
   Quick reference to some utilities in the [git-extras](https://github.com/tj/git-extras) utilities.
-last_verified_with: "git-extras 7.5."
+last_verified_at: 2026-12-15
+last_verified_with: "git-extras 7.5.0."
 created_at: 2014-09-05
-updated: 2026-11-25
+updated: 2026-12-15
 tier: t4
 links:
   - title: git-extras
@@ -21,13 +22,13 @@ links:
 
 ```sh
 $ git feature myfeature
-  switched to branch 'feature/rofl'
+  switched to branch 'feature/myfeature'
 
 $ ...
 $ git checkout develop
 $ git feature finish myfeature
-  merging 'feature/rofl' into develop
-  deleted branch 'feature/rofl'
+  merging 'feature/myfeature' into develop
+  deleted branch 'feature/myfeature'
 ```
 
 Also `git-bug` and `git-refactor`.
@@ -38,7 +39,6 @@ See: [git-feature](https://github.com/tj/git-extras/blob/master/man/git-feature.
 
 ```sh
 $ git delete-merged-branches
-  # hint: do `git remote prune origin` after
 
 $ git create-branch development
 $ git delete-branch development
@@ -65,8 +65,6 @@ See: [git-summary](https://github.com/tj/git-extras/blob/master/man/git-summary.
 ```sh
 $ git fork strongloop/express
 # sync your fork with the original repository:
-$ git remote add upstream \
-  https://github.com/ORIGINAL_OWNER/ORIGINAL_REPOSITORY.git
 $ git fetch upstream; git merge upstream/master
 ```
 

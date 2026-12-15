@@ -1,0 +1,372 @@
+---
+title: ARTEX
+subtitle: Autonomous penetration testing platform
+logo: { src: /assets/logos/artex.svg }
+category: Security
+keywords:
+  - ARTEX
+  - ARTEX pentest
+  - autonomous penetration testing
+  - artex docker
+  - artex install
+created_at: 2026-12-15
+updated: 2026-12-15
+tier: t1
+last_verified_at: 2026-12-15
+last_verified_with: "ARTEX 0.7.2."
+fragments:
+  - "127.0.0.1:8787"
+  - "localhost:8787"
+  - "docker compose"
+  - "Setup token"
+  - "/api/health"
+  - "ghcr.io/baarai"
+  - "RUNNER_TOKEN"
+  - "artex-runner"
+  - ":8788"
+  - "ARTEX_SANDBOX"
+  - "ARTEX_BIND_ADDR"
+  - "prove_goal"
+  - "backup.sh"
+  - "install.sh"
+intro: |
+  [ARTEX](https://github.com/BaaRai/ARTEX) is a self-hosted, model-agnostic AI pentesting system whose findings stay bound to captured HTTP evidence.
+links:
+  - title: Install guide
+    url: https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md
+  - title: GitHub repository
+    url: https://github.com/BaaRai/ARTEX
+  - title: Releases
+    url: https://github.com/BaaRai/ARTEX/releases
+  - title: Operations
+    url: https://github.com/BaaRai/ARTEX/blob/main/docs/OPS.md
+---
+
+## Quick start
+
+### Install with the script
+
+```bash
+git clone https://github.com/BaaRai/ARTEX.git
+cd ARTEX
+./install.sh
+```
+
+Choose all-Docker; the script installs Docker when missing, writes `.env`, and builds the panel, runner and sandbox images.
+
+See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
+
+### Install with Docker Compose
+
+```bash
+cp .env.example .env
+docker compose build artex artex-runner
+docker compose --profile build-only build \
+  artex-worker artex-egress-proxy
+docker compose up -d
+```
+
+Set `POSTGRES_PASSWORD` and `ARTEX_RUNNER_TOKEN` (`openssl rand -hex 32`) in `.env` first; both build commands are required.
+
+See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
+
+### Get the setup token
+
+```bash
+docker compose logs artex | grep "Setup token"
+```
+<!-- {: data-highlight="Setup token"} -->
+
+Open http://localhost:8787, paste the token at `/setup`, and choose the console password.
+
+See: [Quick start](https://github.com/BaaRai/ARTEX/blob/main/README.md#quick-start)
+
+### Check the stack
+
+```bash
+docker compose ps
+curl -sS http://127.0.0.1:8787/api/health
+```
+<!-- {: data-highlight="/api/health"} -->
+
+`/api/health` answers without a session; `postgres` and `artex` must show running, not restarting.
+
+See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
+
+### Configure an LLM provider
+
+#### In the UI
+
+- Open **System → LLM** and add a profile: Anthropic, OpenAI-compatible, Bedrock gateway, or keyless Ollama
+- Test the connection, then pick the profile when creating a task
+
+#### In .env
+
+```bash
+ANTHROPIC_API_KEY=sk-...
+OPENAI_API_KEY=sk-...
+```
+<!-- {: data-highlight="ANTHROPIC_API_KEY"} -->
+
+Anthropic base URLs omit `/v1`; OpenAI-compatible base URLs end in `/v1`. Local Ollama needs its exact `host:port` in `ARTEX_LLM_PRIVATE_ENDPOINTS`.
+
+See: [Configuration](https://github.com/BaaRai/ARTEX/blob/main/README.md#configuration)
+
+### What the stack runs
+
+![The panel talks to PostgreSQL while the runner spawns a worker and egress proxy per task](/assets/illustrations/artex-stack.svg "One panel, one database, sandboxed workers per task.")
+<!-- {: .-figure } -->
+
+| Service | Role |
+| --- | --- |
+| `postgres` | Asset and exploration graphs |
+| `artex` | Console/API :8787, recording proxy :8788 |
+| `artex-runner` | Spawns per-task workers |
+| `artex-worker` | Sandboxed agent execution |
+| `artex-egress-proxy` | Task egress and scope checks |
+<!-- {: .-headers} -->
+
+Worker and egress images are build-only: the runner creates them per task, so a plain `up --build` misses them.
+
+See: [Sandbox](https://github.com/BaaRai/ARTEX/blob/main/docs/SANDBOX.md)
+
+## Run a pentest
+
+### Create a task
+
+- Link a company or assets, then set **scope** rows for the target
+- Write the goal; the planner decomposes it into intents
+- Pick an LLM profile (or chain) and start the task
+
+Assets outside the declared scope are not explored; the target gate can also refuse unapproved declared targets.
+
+See: [How it works](https://github.com/BaaRai/ARTEX/blob/main/README.md#how-it-works), [Shannon cheatsheet](./shannon)
+
+### Approve tool calls
+
+| Decision | Meaning |
+| --- | --- |
+| `human` | Operator clicked approve or deny |
+| `rule` | String, regex, or argv-prefix rule matched |
+| `turbo` | Auto-approved while Turbo mode is on |
+<!-- {: .-headers} -->
+
+Turbo never overrides a deny rule; deny-rule approvals still wait for an operator.
+
+See: [Control without slowing down](https://github.com/BaaRai/ARTEX/blob/main/README.md#control-without-slowing-down)
+
+### Review findings and evidence
+
+- Open a finding to see its bound request/response capture
+- A finding is `verified` only with proof and verbatim evidence quotes
+- Run **retest** to re-check a fix: `Still reproducible`, `Fixed`, or `Cannot confirm`
+
+Original evidence and reports stay attached after a retest, so a fixed finding keeps its proof trail.
+
+See: [Evidence, not chat logs](https://github.com/BaaRai/ARTEX/blob/main/README.md#evidence-not-chat-logs)
+
+### Capture authenticated traffic
+
+- Load the unpacked extension from `extension/` (Developer Mode → Load unpacked)
+- Set the ARTEX URL and token, then **Start capture** on the tab
+- Browse normally; press **Stop** when done
+
+Log in yourself (captcha, OTP, 2FA included); text traffic batches to `POST /api/traffic/ingest` locally.
+
+See: [Browser extension](https://github.com/BaaRai/ARTEX/blob/main/README.md#evidence-not-chat-logs)
+
+## Configure ARTEX
+
+### Set the database connection
+
+| Variable | Purpose |
+| --- | --- |
+| `ARTEX_PG_DSN` | Full connection URL; overrides parts |
+| `ARTEX_PG_HOST` / `ARTEX_PG_PORT` | Host and port (5432) |
+| `ARTEX_PG_USER` / `ARTEX_PG_PASSWORD` | Login; password raw, not URL-encoded |
+| `ARTEX_PG_DBNAME` / `ARTEX_PG_SSLMODE` | Database and TLS mode |
+<!-- {: .-headers} -->
+
+Prefer the parts over a DSN when the password contains `/`, `?`, `%`, `@`, `:` or spaces.
+
+See: [External PostgreSQL](https://github.com/BaaRai/ARTEX/blob/main/README.md#external-postgresql)
+
+### Cap run budgets
+
+| Variable | Caps |
+| --- | --- |
+| `ARTEX_TASK_BUDGET_TOKENS` | Task spend in tokens |
+| `ARTEX_TASK_BUDGET_TURNS` | Task spend in turns |
+| `ARTEX_INTENT_BUDGET_TOKENS` | One worker run, tokens |
+| `ARTEX_INTENT_BUDGET_TURNS` | One worker run, turns |
+<!-- {: .-headers} -->
+
+Unset or `0` is unlimited; below 50,000 tokens no worker starts, so budget well above 70,000.
+
+See: [Configuration](https://github.com/BaaRai/ARTEX/blob/main/README.md#configuration)
+
+### Pace target requests
+
+| `ARTEX_NOISE_PROFILE` | Rate per host |
+| --- | --- |
+| `quiet` | 2 req/s, burst 4 |
+| `balanced` | 5 req/s, burst 10 |
+| `aggressive` | 20 req/s, burst 40 |
+<!-- {: .-headers} -->
+
+A profile adds jitter, backs off on 429/503, and caches identical GETs briefly; raw scanners like nmap are not paced.
+
+See: [Configuration](https://github.com/BaaRai/ARTEX/blob/main/README.md#configuration)
+
+### Require sandbox workers
+
+```bash
+ARTEX_SANDBOX=required
+```
+<!-- {: data-highlight="ARTEX_SANDBOX=required"} -->
+
+Default since the sandbox change: agents run in disposable per-task containers; no runner means no task starts.
+
+See: [Sandbox](https://github.com/BaaRai/ARTEX/blob/main/docs/SANDBOX.md)
+
+### Reach the console remotely
+
+#### Tunnel (keeps loopback)
+
+```bash
+ssh -L 8787:127.0.0.1:8787 user@server
+```
+<!-- {: data-highlight="8787:127.0.0.1:8787"} -->
+
+#### Expose the bind address
+
+```bash
+ARTEX_BIND_ADDR=0.0.0.0
+docker compose up -d
+```
+<!-- {: data-highlight="ARTEX_BIND_ADDR=0.0.0.0"} -->
+
+Loopback is the default; only expose the bind address behind a firewall or reverse proxy.
+
+See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
+
+## Install variants
+
+### Run the prebuilt GHCR stack
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/BaaRai/ARTEX/main/\
+docker-compose.ghcr.yml
+curl -fsSLO https://raw.githubusercontent.com/BaaRai/ARTEX/main/\
+.env.example
+docker compose -f docker-compose.ghcr.yml --profile build-only pull
+docker compose -f docker-compose.ghcr.yml up -d
+```
+
+Pulls `ghcr.io/baarai/artex` (pinned by `ARTEX_IMAGE_TAG`); the build-only pull fetches worker and egress images too.
+
+See: [Compose stack from the prebuilt image](https://github.com/BaaRai/ARTEX/blob/main/README.md#compose-stack-from-the-prebuilt-image)
+
+### Run on Docker Desktop
+
+```bash
+docker compose -f docker-compose.yml \
+  -f docker-compose.desktop.yml up -d
+```
+
+Windows/macOS bind mounts defeat the isolation self-test and crash-loop the panel; named volumes fix it. Build the images first.
+
+See: [Docker Desktop on Windows and macOS](https://github.com/BaaRai/ARTEX/blob/main/README.md#docker-desktop-on-windows-and-macos)
+
+### Run a release binary
+
+```bash
+cp config.example.json config.json
+./start.sh
+```
+<!-- {: data-highlight="./start.sh"} -->
+
+Fill the PostgreSQL connection in `config.json`; start via `start.sh`, not `./artex` — it restarts the daemon.
+
+See: [Prebuilt binaries](https://github.com/BaaRai/ARTEX/blob/main/README.md#option-3-prebuilt-binaries-releases)
+
+### Verify a release download
+
+```bash
+sha256sum -c SHA256SUMS
+gh attestation verify artex-0.7.2-linux-amd64.zip \
+  --repo BaaRai/ARTEX
+```
+<!-- {: data-highlight="SHA256SUMS; attestation verify"} -->
+
+Each release ships `SHA256SUMS`, a CycloneDX SBOM, and a build attestation; add `--ignore-missing` for partial downloads.
+
+See: [Verifying a release](https://github.com/BaaRai/ARTEX/blob/main/README.md#verifying-a-release)
+
+### Build from source
+
+```bash
+cd web && npm ci && npm run build:static && cd ..
+cp -r web/out server/webui/dist
+CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex
+```
+
+Needs Node 20.9+ (22 LTS recommended) and Go; only `-tags embedui` embeds the frontend.
+
+See: [Build from source](https://github.com/BaaRai/ARTEX/blob/main/README.md#option-4-build-the-single-binary-from-source)
+
+## Maintain the stack
+
+### Update a Docker stack
+
+#### From a checkout
+
+```bash
+./update.sh
+```
+
+#### From prebuilt images
+
+```bash
+docker compose -f docker-compose.ghcr.yml \
+  --profile build-only pull
+docker compose -f docker-compose.ghcr.yml up -d
+```
+<!-- {: data-highlight="--profile build-only pull"} -->
+
+Upgrading swaps the program only: `pgdata`, `./data`, `./keys` and `./skills` survive; back up first.
+
+See: [Updating and upgrading](https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading)
+
+### Back up and restore
+
+#### Back up
+
+```bash
+scripts/backup.sh --with-data
+```
+<!-- {: data-highlight="backup.sh"} -->
+
+#### Restore the database
+
+```bash
+gunzip -c backups/artex-db-<timestamp>.sql.gz \
+  | docker compose exec -T postgres \
+  sh -c 'exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+```
+
+A database dump without `keys/secret.key` cannot restore encrypted secrets — back up `keys/` separately.
+
+See: [Backups](https://github.com/BaaRai/ARTEX/blob/main/README.md#backups)
+
+### Rotate the encryption key
+
+```bash
+ARTEX_PG_DSN="$ARTEX_PG_DSN" scripts/rotate-secrets.sh \
+  --key-dir ./keys
+```
+<!-- {: data-highlight="rotate-secrets.sh"} -->
+
+Re-encrypts sealed secrets under a fresh key and invalidates sessions; plan a maintenance window.
+
+See: [Operations](https://github.com/BaaRai/ARTEX/blob/main/docs/OPS.md)

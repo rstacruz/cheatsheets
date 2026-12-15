@@ -3,7 +3,7 @@ title: How to run a command with Infisical secrets
 link_title: Infisical run
 subtitle: Inject secrets into a process
 logo: { src: /assets/logos/infisical.svg }
-category: Devops
+category: Security
 layout: snippet
 parent: /infisical
 description: 'Run `infisical secrets-manager run -- npm run dev` to inject Infisical secrets as environment variables; the env and path flags pick the scope.'

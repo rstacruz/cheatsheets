@@ -3,7 +3,7 @@ title: How to inject Infisical secrets into Docker
 link_title: Infisical Docker secrets
 subtitle: Fetch secrets at startup
 logo: { src: /assets/logos/infisical.svg }
-category: Devops
+category: Security
 layout: snippet
 parent: /infisical
 description: 'Use `infisical sm run --projectId=<project-id> -- npm start` as the Dockerfile CMD to fetch secrets at container startup, not at build time.'

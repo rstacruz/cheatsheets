@@ -5,7 +5,7 @@ subtitle: Restore from a secret key
 description: 'Run `minisign -R -p minisign2.pub` to recreate a lost public key file from the secret key; add `-R -E` for Ed25519.'
 layout: snippet
 parent: /minisign
-category: Devops
+category: Security
 logo: { set: icon-park-outline, name: shield }
 created_at: 2026-12-07
 updated: 2026-12-07

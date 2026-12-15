@@ -3,7 +3,7 @@ title: How to log in to Infisical as a machine identity
 link_title: Infisical machine identity
 subtitle: Token login for automation
 logo: { src: /assets/logos/infisical.svg }
-category: Devops
+category: Security
 layout: snippet
 parent: /infisical
 description: 'Log in with `infisical login --method=universal-auth`, store the token in `INFISICAL_TOKEN`, and pass the project ID to fetch secrets in CI.'

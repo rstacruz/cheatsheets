@@ -4,7 +4,7 @@ link_title: Resume a Shannon scan
 subtitle: Resume with its workspace name
 description: 'Run `npx @keygraph/shannon@latest start -u URL -r /path/to/repo -w q1-audit` to resume a workspace and skip finished agents.'
 layout: snippet
-category: Devops
+category: Security
 parent: /shannon
 last_verified_with: "Shannon CLI 3.7.0."
 created_at: 2026-12-14

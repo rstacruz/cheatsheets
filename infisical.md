@@ -2,7 +2,7 @@
 title: Infisical
 subtitle: Secrets and certificate platform
 logo: { src: /assets/logos/infisical.svg }
-category: Devops
+category: Security
 tier: t2
 created_at: 2026-12-13
 updated: 2026-12-13

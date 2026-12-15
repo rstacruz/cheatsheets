@@ -2,7 +2,7 @@
 title: Minisign
 subtitle: File signing tool
 logo: { set: icon-park-outline, name: shield }
-category: Devops
+category: Security
 tier: t2
 created_at: 2026-12-07
 updated: 2026-12-07

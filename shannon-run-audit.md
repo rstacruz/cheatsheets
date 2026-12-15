@@ -4,7 +4,7 @@ link_title: Run a Shannon pentest
 subtitle: Pentest a running web app
 description: 'Run `npx @keygraph/shannon@latest start -u URL -r /path/to/repo` to attack a running app with its source; only confirmed exploits reach the report.'
 layout: snippet
-category: Devops
+category: Security
 parent: /shannon
 last_verified_with: "Shannon CLI 3.7.0."
 created_at: 2026-12-14

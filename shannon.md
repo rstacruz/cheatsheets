@@ -2,7 +2,7 @@
 title: Shannon
 subtitle: AI pentester for web apps
 logo: { set: icon-park-outline, name: lock }
-category: Devops
+category: Security
 keywords:
   - Shannon pentest
   - Keygraph Shannon

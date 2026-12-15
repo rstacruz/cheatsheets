@@ -1,0 +1,41 @@
+---
+title: How to find the ARTEX setup token and log in
+link_title: Find the ARTEX setup token
+subtitle: First-login console claim token
+description: 'Run `docker compose logs artex | grep "Setup token"` for the one-time token, then open http://localhost:8787/setup and set the console password.'
+layout: snippet
+category: Security
+parent: /artex
+last_verified_with: "ARTEX 0.7.2."
+created_at: 2026-12-15
+updated: 2026-12-15
+last_verified_at: 2026-12-15
+links:
+  - title: Install guide
+    url: https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md
+  - title: Quick start
+    url: https://github.com/BaaRai/ARTEX/blob/main/README.md#quick-start
+---
+
+## First login
+<!-- {: .-snippets} -->
+
+### Get the setup token
+<!-- {: .-snippet} -->
+
+```bash
+docker compose logs artex | grep "Setup token"
+```
+<!-- {: data-highlight="Setup token"} -->
+
+**Prints the one-time token.** It appears only at startup, so remove that log line before sharing startup logs or screenshots. See [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md).
+
+### Claim the console
+<!-- {: .-snippet} -->
+
+```bash
+curl -sS http://127.0.0.1:8787/api/health
+```
+<!-- {: data-highlight="/api/health"} -->
+
+**Confirms the panel answers.** Open http://localhost:8787/setup, paste the token, and choose the console password; health needs no session and returns `{"ok":true}`. See [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md).

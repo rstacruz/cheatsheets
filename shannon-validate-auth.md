@@ -4,7 +4,7 @@ link_title: Check a Shannon login
 subtitle: Validate the login flow
 description: 'Run `npx @keygraph/shannon@latest start -u URL -r /path/to/repo -c config.yaml --validate-auth` to test the login and stop.'
 layout: snippet
-category: Devops
+category: Security
 parent: /shannon
 last_verified_with: "Shannon CLI 3.7.0."
 created_at: 2026-12-14

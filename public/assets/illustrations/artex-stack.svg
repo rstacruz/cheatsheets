@@ -1,0 +1,77 @@
+<svg class="artex-stack-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 252">
+  <style>
+    .artex-stack-fig .fig-host { fill: var(--card); stroke: var(--primary); }
+    .artex-stack-fig .fig-box { fill: var(--card); stroke: var(--border); }
+    .artex-stack-fig .fig-ink { fill: var(--foreground); }
+    .artex-stack-fig .fig-mute { fill: var(--muted-foreground); }
+    .artex-stack-fig .fig-accent { stroke: var(--primary); fill: none; }
+    .artex-stack-fig .fig-dashed { stroke: var(--muted-foreground); fill: none; stroke-dasharray: 4 3; }
+    .artex-stack-fig .fig-head { fill: var(--primary); }
+    .artex-stack-fig .fig-head-dash { fill: var(--muted-foreground); }
+    .artex-stack-fig text { font-family: var(--font-body); font-size: 9px; }
+    .artex-stack-fig .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- browser, outside the host at top-left -->
+  <rect class="fig-box" x="8" y="12" width="58" height="30" rx="6" />
+  <text class="fig-ink" x="37" y="31" text-anchor="middle" font-size="10">browser</text>
+
+  <!-- Docker host / Compose stack boundary -->
+  <rect class="fig-host" x="74" y="36" width="262" height="208" rx="10" stroke-width="1.5" />
+  <text class="fig-mute" x="322" y="54" text-anchor="end" font-size="10">Docker host · Compose stack</text>
+
+  <!-- panel and its database -->
+  <rect class="fig-box" x="90" y="68" width="114" height="44" rx="8" />
+  <text class="fig-ink mono" x="147" y="84" text-anchor="middle" font-size="11">artex</text>
+  <text class="fig-mute" x="147" y="97" text-anchor="middle">console/API <tspan class="mono">:8787</tspan></text>
+  <text class="fig-mute" x="147" y="109" text-anchor="middle" font-size="8">recording proxy <tspan class="mono">:8788</tspan></text>
+
+  <rect class="fig-box" x="220" y="68" width="100" height="44" rx="8" />
+  <text class="fig-ink mono" x="270" y="88" text-anchor="middle" font-size="11">postgres</text>
+  <text class="fig-mute" x="270" y="102" text-anchor="middle">graphs database</text>
+
+  <!-- runner and the per-task containers it spawns -->
+  <rect class="fig-box" x="90" y="128" width="114" height="44" rx="8" />
+  <text class="fig-ink mono" x="147" y="148" text-anchor="middle" font-size="11">artex-runner</text>
+  <text class="fig-mute" x="147" y="162" text-anchor="middle">spawns per task</text>
+
+  <rect class="fig-box" x="220" y="128" width="100" height="44" rx="8" />
+  <text class="fig-ink mono" x="270" y="148" text-anchor="middle" font-size="11">artex-worker</text>
+  <text class="fig-mute" x="270" y="162" text-anchor="middle">sandboxed agents</text>
+
+  <rect class="fig-box" x="220" y="188" width="100" height="30" rx="8" />
+  <text class="fig-ink mono" x="270" y="207" text-anchor="middle" font-size="8">artex-egress-proxy</text>
+
+  <!-- authorized target, outside the host -->
+  <rect class="fig-box" x="352" y="181" width="60" height="44" rx="8" />
+  <text class="fig-ink mono" x="382" y="197" text-anchor="middle" font-size="10">target</text>
+  <text class="fig-mute" x="382" y="209" text-anchor="middle" font-size="8">authorized</text>
+  <text class="fig-mute" x="382" y="220" text-anchor="middle" font-size="8">target only</text>
+
+  <!-- browser into the panel top, one elbow onto its centreline -->
+  <path class="fig-accent" d="M66 27H147V62" stroke-width="1.5" />
+  <path class="fig-head" d="M141 62h12l-6 6z" />
+  <text class="fig-mute mono" x="106" y="21" text-anchor="middle" font-size="8">:8787</text>
+
+  <!-- panel to postgres, and panel down to the runner -->
+  <path class="fig-accent" d="M204 90h10" stroke-width="1.5" />
+  <path class="fig-head" d="M214 85l6 5-6 5z" />
+  <path class="fig-accent" d="M147 112v10" stroke-width="1.5" />
+  <path class="fig-head" d="M141 122h12l-6 6z" />
+
+  <!-- runner spawns worker (dashed, elbow onto its centreline) -->
+  <path class="fig-dashed" d="M204 138h8V120h58v2" stroke-width="1.5" />
+  <path class="fig-head-dash" d="M264 122h12l-6 6z" />
+  <!-- runner spawns egress proxy (dashed, elbow onto its centreline) -->
+  <path class="fig-dashed" d="M204 162h8v18h58v2" stroke-width="1.5" />
+  <path class="fig-head-dash" d="M264 182h12l-6 6z" />
+
+  <!-- egress out to the target, through the host boundary -->
+  <path class="fig-accent" d="M320 203h26" stroke-width="1.5" />
+  <path class="fig-head" d="M346 198l6 5-6 5z" />
+
+  <!-- capture back from the egress proxy to the recording proxy on the panel -->
+  <path class="fig-dashed" d="M270 218v12H82V90h2" stroke-width="1.5" />
+  <path class="fig-head-dash" d="M84 85l6 5-6 5z" />
+  <text class="fig-mute" x="176" y="224" text-anchor="middle" font-size="8">capture</text>
+</svg>

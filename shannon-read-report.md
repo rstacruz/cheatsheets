@@ -4,7 +4,7 @@ link_title: Find Shannon reports
 subtitle: Locate Shannon scan reports
 description: 'Find `Security-Assessment-Report.md` and `report.sarif` at the workspace root; only exploits Shannon reproduced appear in a pentest report.'
 layout: snippet
-category: Devops
+category: Security
 parent: /shannon
 last_verified_with: "Shannon CLI 3.7.0."
 created_at: 2026-12-14

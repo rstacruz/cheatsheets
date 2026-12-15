@@ -5,7 +5,7 @@ subtitle: Verification and output
 description: 'Run `minisign -V -o -m file.txt -p minisign2.pub` to verify the signature and print exactly the verified content.'
 layout: snippet
 parent: /minisign
-category: Devops
+category: Security
 logo: { set: icon-park-outline, name: shield }
 created_at: 2026-12-07
 updated: 2026-12-07

@@ -3,7 +3,7 @@ title: How to export Infisical secrets to a file
 link_title: Infisical secrets export
 subtitle: Write .env, JSON, or YAML
 logo: { src: /assets/logos/infisical.svg }
-category: Devops
+category: Security
 layout: snippet
 parent: /infisical
 description: 'Run `infisical secrets-manager secrets export --output-file=./.env` to write Infisical secrets as dotenv, JSON, YAML, or CSV.'

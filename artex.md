@@ -26,7 +26,7 @@ fragments:
   - ":8788"
   - "ARTEX_SANDBOX"
   - "ARTEX_BIND_ADDR"
-  - "prove_goal"
+  - "artex-worker"
   - "backup.sh"
   - "install.sh"
 intro: |

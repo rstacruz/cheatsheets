@@ -36,7 +36,7 @@ scripts/backup.sh --with-data
 ```bash
 tar -czf backups/artex-keys.tar.gz keys
 ```
-<!-- {: data-highlight="artex-keys"} -->
+<!-- {: data-highlight="artex-keys.tar.gz"} -->
 
 **Protects the sealing key.** Without `keys/secret.key`, the JWTs and encrypted secrets in a database dump cannot be verified or decrypted. See [Operations](https://github.com/BaaRai/ARTEX/blob/main/docs/OPS.md).
 

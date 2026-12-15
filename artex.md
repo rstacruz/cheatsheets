@@ -93,6 +93,29 @@ curl -sS http://127.0.0.1:8787/api/health
 
 See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
 
+### Create a task
+
+- Link a company or assets, then set **scope** rows for the target
+- Write the goal; the planner splits it into *intents* — one planned step each, claimed by one worker
+- Pick an LLM profile (or chain) and start the task
+
+Assets outside the declared scope are not explored; the target gate can also refuse unapproved declared targets.
+
+See: [How it works](https://github.com/BaaRai/ARTEX/blob/main/README.md#how-it-works), [Shannon cheatsheet](./shannon)
+
+### Approve tool calls
+
+| Decision | Meaning |
+| --- | --- |
+| `human` | Operator clicked approve or deny |
+| `rule` | String, regex, or argv-prefix rule matched |
+| `turbo` | Auto-approved while Turbo mode is on |
+<!-- {: .-headers} -->
+
+Turbo never overrides a deny rule; deny-rule approvals still wait for an operator.
+
+See: [Control without slowing down](https://github.com/BaaRai/ARTEX/blob/main/README.md#control-without-slowing-down)
+
 ### Configure an LLM provider
 
 #### In the UI
@@ -106,7 +129,7 @@ See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
 ANTHROPIC_API_KEY=sk-...
 OPENAI_API_KEY=sk-...
 ```
-<!-- {: data-highlight="ANTHROPIC_API_KEY"} -->
+<!-- {: data-highlight="ANTHROPIC_API_KEY; OPENAI_API_KEY"} -->
 
 Anthropic base URLs omit `/v1`; OpenAI-compatible base URLs end in `/v1`. Local Ollama needs its exact `host:port` in `ARTEX_LLM_PRIVATE_ENDPOINTS`.
 
@@ -131,29 +154,6 @@ Worker and egress images are build-only: the runner creates them per task, so a 
 See: [Sandbox](https://github.com/BaaRai/ARTEX/blob/main/docs/SANDBOX.md)
 
 ## Run a pentest
-
-### Create a task
-
-- Link a company or assets, then set **scope** rows for the target
-- Write the goal; the planner decomposes it into intents
-- Pick an LLM profile (or chain) and start the task
-
-Assets outside the declared scope are not explored; the target gate can also refuse unapproved declared targets.
-
-See: [How it works](https://github.com/BaaRai/ARTEX/blob/main/README.md#how-it-works), [Shannon cheatsheet](./shannon)
-
-### Approve tool calls
-
-| Decision | Meaning |
-| --- | --- |
-| `human` | Operator clicked approve or deny |
-| `rule` | String, regex, or argv-prefix rule matched |
-| `turbo` | Auto-approved while Turbo mode is on |
-<!-- {: .-headers} -->
-
-Turbo never overrides a deny rule; deny-rule approvals still wait for an operator.
-
-See: [Control without slowing down](https://github.com/BaaRai/ARTEX/blob/main/README.md#control-without-slowing-down)
 
 ### Review findings and evidence
 
@@ -241,8 +241,7 @@ ssh -L 8787:127.0.0.1:8787 user@server
 #### Expose the bind address
 
 ```bash
-ARTEX_BIND_ADDR=0.0.0.0
-docker compose up -d
+ARTEX_BIND_ADDR=0.0.0.0 docker compose up -d artex
 ```
 <!-- {: data-highlight="ARTEX_BIND_ADDR=0.0.0.0"} -->
 
@@ -270,11 +269,14 @@ See: [Compose stack from the prebuilt image](https://github.com/BaaRai/ARTEX/blo
 ### Run on Docker Desktop
 
 ```bash
+docker compose build artex artex-runner
+docker compose --profile build-only build \
+  artex-worker artex-egress-proxy
 docker compose -f docker-compose.yml \
   -f docker-compose.desktop.yml up -d
 ```
 
-Windows/macOS bind mounts defeat the isolation self-test and crash-loop the panel; named volumes fix it. Build the images first.
+Windows/macOS bind mounts defeat the isolation self-test and crash-loop the panel; named volumes fix it.
 
 See: [Docker Desktop on Windows and macOS](https://github.com/BaaRai/ARTEX/blob/main/README.md#docker-desktop-on-windows-and-macos)
 

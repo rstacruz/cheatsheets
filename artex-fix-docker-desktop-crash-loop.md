@@ -1,6 +1,6 @@
 ---
 title: How to fix ARTEX crash-looping on Docker Desktop
-link_title: Fix ARTEX Docker Desktop crash loop
+link_title: Fix the Desktop crash loop
 subtitle: Isolation self-test fails on binds
 description: 'Start with `docker compose -f docker-compose.yml -f docker-compose.desktop.yml up -d` so data and keys live in named volumes Docker can lock down.'
 layout: snippet
@@ -34,7 +34,7 @@ docker compose -f docker-compose.yml \
 
 **Swaps binds for named volumes.** Desktop mounts defeat the isolation self-test (`self-test failed` in the logs); volumes inside the VM pass it. See [Docker Desktop overlay](https://github.com/BaaRai/ARTEX/blob/main/README.md#docker-desktop-on-windows-and-macos).
 
-### Seed an existing keys directory
+### Migrate an existing install
 <!-- {: .-snippet} -->
 
 ```bash
@@ -44,7 +44,10 @@ docker compose -f docker-compose.yml \
 docker compose -f docker-compose.yml \
   -f docker-compose.desktop.yml \
   cp ./keys/. artex:/app/keys
+docker compose -f docker-compose.yml \
+  -f docker-compose.desktop.yml \
+  cp ./data/. artex:/app/data
 ```
-<!-- {: data-highlight="cp ./keys/."} -->
+<!-- {: data-highlight="cp ./keys/.; cp ./data/."} -->
 
-**Copies secrets into the volume.** Seed `keys` and `data` before the first `up`, or a database holding sealed secrets refuses to start. See [Docker Desktop overlay](https://github.com/BaaRai/ARTEX/blob/main/README.md#docker-desktop-on-windows-and-macos).
+**Seeds keys and data volumes.** Seed `keys` and `data` before the first `up`, or a database holding sealed secrets refuses to start. See [Docker Desktop overlay](https://github.com/BaaRai/ARTEX/blob/main/README.md#docker-desktop-on-windows-and-macos).

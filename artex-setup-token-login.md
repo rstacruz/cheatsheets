@@ -30,7 +30,7 @@ docker compose logs artex | grep "Setup token"
 
 **Prints the one-time token.** It appears only at startup, so remove that log line before sharing startup logs or screenshots. See [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md).
 
-### Claim the console
+### Verify the panel answers
 <!-- {: .-snippet} -->
 
 ```bash

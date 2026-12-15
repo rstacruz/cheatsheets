@@ -26,7 +26,8 @@ describe('logo frontmatter', () => {
     { set: 'logos', name: 'react' },
     { set: 'icon-park-outline', name: 'layers' },
     { set: 'logos', name: 'codex', mono: true },
-    { src: '/assets/logos/herdr.svg', mono: true }
+    { src: '/assets/logos/herdr.svg', mono: true },
+    { src: '/assets/logos/rex.png' }
   ])('accepts %j', (logo) => {
     expect(SheetFrontmatterSchema.parse({ ...CREATED, logo }).logo).toEqual(
       logo
@@ -143,6 +144,22 @@ test('no mark appears on more than three cheatsheets', async () => {
   }
 })
 
+// SVG marks size by viewBox; raster marks (press-kit PNGs) by pixel dimensions.
+// PNG: width/height are big-endian 32-bit ints in IHDR. WebP (VP8X):
+// width/height minus one as 24-bit little-endian ints.
+const rasterDimensions = (bytes: Buffer): [number, number] | undefined => {
+  if (bytes[0] === 0x89 && bytes[1] === 0x50) {
+    return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)]
+  }
+  if (
+    bytes.toString('ascii', 0, 4) === 'RIFF' &&
+    bytes.toString('ascii', 12, 16) === 'VP8X'
+  ) {
+    return [1 + bytes.readUIntLE(24, 3), 1 + bytes.readUIntLE(27, 3)]
+  }
+  return undefined
+}
+
 test('all logo marks are square', async () => {
   for (const page of await pagesWithLogos()) {
     const logo = page.frontmatter.logo!
@@ -150,18 +167,37 @@ test('all logo marks are square', async () => {
     expect(resolved, `${page.slug} did not resolve`).not.toBeNull()
     if (!resolved) continue
 
-    const viewBox =
-      resolved.kind === 'svg'
-        ? resolved.attributes.viewBox
-        : readFileSync(
-            join(process.cwd(), 'public', resolved.src.replace(/^\//, '')),
-            'utf8'
-          ).match(/viewBox="([^"]+)"/)?.[1]
+    let width: number | undefined
+    let height: number | undefined
+    if (resolved.kind === 'svg') {
+      const parts = resolved.attributes.viewBox.split(/[ ,]+/).map(Number)
+      width = parts[2]
+      height = parts[3]
+    } else {
+      const path = join(
+        process.cwd(),
+        'public',
+        resolved.src.replace(/^\//, '')
+      )
+      const bytes = readFileSync(path)
+      const raster = rasterDimensions(bytes)
+      if (raster) {
+        ;[width, height] = raster
+      } else {
+        const viewBox = bytes.toString('utf8').match(/viewBox="([^"]+)"/)?.[1]
+        if (viewBox) {
+          const parts = viewBox.split(/[ ,]+/).map(Number)
+          width = parts[2]
+          height = parts[3]
+        }
+      }
+    }
 
-    expect(viewBox, `${page.slug} has no viewBox`).toBeDefined()
-    if (!viewBox) continue
-
-    const [, , width, height] = viewBox.split(/[ ,]+/).map(Number)
+    expect(
+      width,
+      `${page.slug} logo has no readable dimensions (viewBox or PNG/WebP size)`
+    ).toBeDefined()
+    if (!width || !height) continue
     const ratio = width / height
 
     expect(ratio, `${page.slug} is ${width}x${height}`).toBeGreaterThanOrEqual(

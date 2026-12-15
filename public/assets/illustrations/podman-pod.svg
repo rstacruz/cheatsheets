@@ -1,0 +1,42 @@
+<svg class="podman-pod-fig" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .podman-pod-fig .pod-out { fill: var(--card); stroke: var(--primary); }
+    .podman-pod-fig .pod-box { fill: var(--card); stroke: var(--border); }
+    .podman-pod-fig .pod-ink { fill: var(--foreground); }
+    .podman-pod-fig .pod-mute { fill: var(--muted-foreground); }
+    .podman-pod-fig .pod-accent { stroke: var(--primary); fill: none; }
+    .podman-pod-fig .pod-accent-fill { fill: var(--primary); }
+    .podman-pod-fig text { font-family: var(--font-body); font-size: 9px; }
+    .podman-pod-fig .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- pod boundary -->
+  <rect class="pod-out" x="92" y="22" width="320" height="156" rx="10" stroke-width="1.5" />
+  <text class="pod-mute" x="108" y="41">pod · shared network namespace</text>
+  <text class="pod-ink mono" x="396" y="41" text-anchor="end" font-size="9">webpod</text>
+
+  <!-- infra container: owns the shared namespace -->
+  <rect class="pod-box" x="108" y="50" width="288" height="26" rx="6" />
+  <text class="pod-ink mono" x="118" y="67" font-size="9">infra</text>
+  <text class="pod-mute" x="386" y="67" text-anchor="end" font-size="8">owns the network namespace</text>
+
+  <!-- app containers sharing that namespace -->
+  <rect class="pod-box" x="108" y="100" width="110" height="54" rx="8" />
+  <text class="pod-ink mono" x="163" y="124" text-anchor="middle" font-size="9">app</text>
+  <text class="pod-mute mono" x="163" y="142" text-anchor="middle" font-size="8">:80</text>
+
+  <rect class="pod-box" x="286" y="100" width="110" height="54" rx="8" />
+  <text class="pod-ink mono" x="341" y="124" text-anchor="middle" font-size="9">sidecar</text>
+
+  <!-- localhost between containers in the pod -->
+  <path class="pod-accent" d="M222 127h60" stroke-width="1.5" />
+  <path class="pod-accent-fill" d="m218 122 6 5-6 5z" />
+  <path class="pod-accent-fill" d="m286 122-6 5 6 5z" />
+  <text class="pod-mute mono" x="252" y="117" text-anchor="middle" font-size="8">localhost</text>
+
+  <!-- published port on the pod boundary -->
+  <text class="pod-mute" x="8" y="114" font-size="8">host</text>
+  <path class="pod-accent" d="M34 127h52" stroke-width="1.5" />
+  <path class="pod-accent-fill" d="m86 122 6 5-6 5z" />
+  <text class="pod-mute mono" x="60" y="117" text-anchor="middle" font-size="8">8080:80</text>
+</svg>

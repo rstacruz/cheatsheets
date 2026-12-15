@@ -3,7 +3,7 @@ title: How to wait for a Rex block to finish
 link_title: Wait for a Rex block
 subtitle: Block until a command exits
 description: 'Use `rex wait tests` to block until a labelled Rex block exits and return its exit status, or add `--for 10m` to time out.'
-logo: { set: icon-park-outline, name: layout-one }
+logo: { src: /assets/logos/rex.png }
 category: Terminal
 layout: snippet
 parent: /rex

@@ -4,9 +4,10 @@ subtitle: Revision syntax reference
 logo: { set: icon-park-outline, name: list }
 category: Git
 parent: /git
-last_verified_with: "Git 2.56.0."
+last_verified_at: 2026-12-15
+last_verified_with: "Git 2.56.1."
 created_at: 2015-09-10
-updated: 2026-11-22
+updated: 2026-12-15
 tier: t4
 description: ""
 intro: |
@@ -87,6 +88,7 @@ See: [Specifying revisions](https://git-scm.com/docs/gitrevisions#_specifying_re
 | _`git checkout`_ `master@{yesterday}` | also *1 day ago*, etc                    |
 | _`git checkout`_ `master@{2}`         | 2nd prior value                          |
 | _`git checkout`_ `master@{push}`      | where *master* would push to             |
+| _`git checkout`_ `master@{upstream}`  | upstream of *master*, alias `@{u}`        |
 | ---                                   | ---                                      |
 | _`git checkout`_ `master^`            | parent commit                            |
 | _`git checkout`_ `master^2`           | 2nd parent, eg, what it merged           |
@@ -123,7 +125,7 @@ See: [Specifying revisions](https://git-scm.com/docs/gitrevisions#_specifying_re
 | _`git log`_ `master...fix` | reachable from *fix* and *master*, but not both |
 | _`git log`_ `HEAD^@`       | parents of *HEAD*                               |
 | _`git log`_ `HEAD^!`       | *HEAD*, then excluding parents's ancestors      |
-| _`git log`_ `HEAD^{:/fix}` | search previous *HEAD*s matching criteria       |
+| _`git log`_ `HEAD^{:/fix}` | youngest reachable commit whose message matches  |
 
 <!-- {: .-mute-em} -->
 
@@ -154,5 +156,5 @@ See: [Specifying ranges](https://git-scm.com/docs/gitrevisions#_specifying_range
 
 ## References
 
-* [Git Tools - Revision Selection](https://www.kernel.org/pub/software/scm/git/docs/gitrevisions.html) _(git-scm.com)_
+* [Git Tools - Revision Selection](https://git-scm.com/docs/gitrevisions) _(git-scm.com)_
 * [gitrevisions(7)](https://www.kernel.org/pub/software/scm/git/docs/gitrevisions.html) _(kernel.org)_

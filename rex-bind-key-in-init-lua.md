@@ -3,7 +3,7 @@ title: How to bind a key in Rex init.lua
 link_title: Bind a key in Rex
 subtitle: Map keys with rex.bind
 description: 'Add `rex.bind("cmd+d", "pane.split", { direction = "right" })` to `~/.config/rex/init.lua`, then run `rex config reload`.'
-logo: { set: icon-park-outline, name: layout-one }
+logo: { src: /assets/logos/rex.png }
 category: Terminal
 layout: snippet
 parent: /rex

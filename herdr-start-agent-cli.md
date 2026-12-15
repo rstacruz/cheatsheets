@@ -9,8 +9,8 @@ category: Agent IDEs
 logo: { src: /assets/logos/herdr.svg, mono: true }
 created_at: 2026-12-04
 updated: 2026-12-04
-last_verified_at: 2026-12-04
-last_verified_with: "Herdr app 0.1.18."
+last_verified_at: 2026-12-15
+last_verified_with: "Herdr app 0.1.21."
 links:
   - title: Herdr app commands
     url: https://github.com/herdrdev/herdr-app/blob/master/docs/commands.md

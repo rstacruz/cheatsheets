@@ -7,10 +7,10 @@ category: Build tools
 layout: snippet
 parent: /rollup
 description: 'Install `@rollup/plugin-typescript` and `tslib`, add the plugin to `plugins`, and enable `declaration` in tsconfig to emit `.d.ts` files.'
-last_verified_with: 'Rollup 4.69.1, @rollup/plugin-typescript 12.3.1, TypeScript 5.9.3.'
+last_verified_with: 'Rollup 4.71.0, @rollup/plugin-typescript 12.4.0, TypeScript 6.0.3.'
 created_at: 2026-12-01
-updated: 2026-12-01
-last_verified_at: 2026-12-01
+updated: 2026-12-14
+last_verified_at: 2026-12-14
 fragments:
   - "rollup -c"
   - "tslib"
@@ -41,11 +41,11 @@ links:
 
 ```bash
 npm install --save-dev rollup \
-  @rollup/plugin-typescript tslib typescript
+  @rollup/plugin-typescript tslib typescript@6
 ```
 <!-- {: data-highlight="@rollup/plugin-typescript"} -->
 
-**Needs peer packages.** `tslib` and `typescript` are required alongside the plugin. See [plugin installation](https://github.com/rollup/plugins/tree/master/packages/typescript).
+**Needs peer packages.** `tslib` and `typescript@6` are required alongside the plugin; stay on TypeScript 6 until the plugin supports 7. See [plugin installation](https://github.com/rollup/plugins/tree/master/packages/typescript).
 
 ### Add the plugin
 <!-- {: .-snippet} -->
@@ -78,13 +78,14 @@ export default {
     "moduleResolution": "bundler",
     "declaration": true,
     "declarationDir": "dist/types",
+    "rootDir": "src",
     "strict": true
   }
 }
 ```
 <!-- {: data-highlight="declaration"} -->
 
-**Emits type declarations.** `declarationDir` keeps generated `.d.ts` files separate from the bundle. See [declaration](https://www.typescriptlang.org/tsconfig/#declaration).
+**Emits type declarations.** `declarationDir` keeps generated `.d.ts` files separate from the bundle, and `rootDir` stops them nesting under `src/`. See [declaration](https://www.typescriptlang.org/tsconfig/#declaration).
 
 ### Build the bundle
 <!-- {: .-snippet} -->

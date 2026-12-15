@@ -52,7 +52,7 @@ cd ARTEX
 ./install.sh
 ```
 
-Choose all-Docker; the script installs Docker when missing, writes `.env`, and builds the panel, runner and sandbox images.
+Choose all-Docker; the script installs Docker when missing, writes `.env`, and builds the console, runner and sandbox images.
 
 See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
 
@@ -70,7 +70,7 @@ Set `POSTGRES_PASSWORD` and `ARTEX_RUNNER_TOKEN` (`openssl rand -hex 32`) in `.e
 
 See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
 
-### Get the setup token
+### Get the setup token and log in
 
 ```bash
 docker compose logs artex | grep "Setup token"
@@ -93,29 +93,6 @@ curl -sS http://127.0.0.1:8787/api/health
 
 See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
 
-### Create a task
-
-- Link a company or assets, then set **scope** rows for the target
-- Write the goal; the planner splits it into *intents* — one planned step each, claimed by one worker
-- Pick an LLM profile (or chain) and start the task
-
-Assets outside the declared scope are not explored; the target gate can also refuse unapproved declared targets.
-
-See: [How it works](https://github.com/BaaRai/ARTEX/blob/main/README.md#how-it-works), [Shannon cheatsheet](./shannon)
-
-### Approve tool calls
-
-| Decision | Meaning |
-| --- | --- |
-| `human` | Operator clicked approve or deny |
-| `rule` | String, regex, or argv-prefix rule matched |
-| `turbo` | Auto-approved while Turbo mode is on |
-<!-- {: .-headers} -->
-
-Turbo never overrides a deny rule; deny-rule approvals still wait for an operator.
-
-See: [Control without slowing down](https://github.com/BaaRai/ARTEX/blob/main/README.md#control-without-slowing-down)
-
 ### Configure an LLM provider
 
 #### In the UI
@@ -131,27 +108,32 @@ OPENAI_API_KEY=sk-...
 ```
 <!-- {: data-highlight="ANTHROPIC_API_KEY; OPENAI_API_KEY"} -->
 
-Anthropic base URLs omit `/v1`; OpenAI-compatible base URLs end in `/v1`. Local Ollama needs its exact `host:port` in `ARTEX_LLM_PRIVATE_ENDPOINTS`.
+In an LLM profile, Anthropic base URLs omit `/v1`; OpenAI-compatible ones end in `/v1`. Local Ollama needs its exact `host:port` in `ARTEX_LLM_PRIVATE_ENDPOINTS`.
 
 See: [Configuration](https://github.com/BaaRai/ARTEX/blob/main/README.md#configuration)
 
-### What the stack runs
+### Create a task
 
-![The panel talks to PostgreSQL while the runner spawns a worker and egress proxy per task](/assets/illustrations/artex-stack.svg "One panel, one database, sandboxed workers per task.")
-<!-- {: .-figure } -->
+- Link a company or assets, then set **scope** rows for the target
+- Write the goal; the planner splits it into *intents* — one planned step each, claimed by one worker
+- Pick an LLM profile (or chain) and start the task
 
-| Service | Role |
+Assets outside the declared scope are not explored; the target gate can also refuse unapproved declared targets.
+
+See: [How it works](https://github.com/BaaRai/ARTEX/blob/main/README.md#how-it-works), [Shannon cheatsheet](./shannon)
+
+### Approve tool calls
+
+| Decided by | Meaning |
 | --- | --- |
-| `postgres` | Asset and exploration graphs |
-| `artex` | Console/API :8787, recording proxy :8788 |
-| `artex-runner` | Spawns per-task workers |
-| `artex-worker` | Sandboxed agent execution |
-| `artex-egress-proxy` | Task egress and scope checks |
+| `human` | Operator clicked approve or deny |
+| `rule` | String, regex, or argv-prefix rule matched |
+| `turbo` | Auto-approved while Turbo mode is on |
 <!-- {: .-headers} -->
 
-Worker and egress images are build-only: the runner creates them per task, so a plain `up --build` misses them.
+Turbo never overrides a deny rule; deny-rule approvals still wait for an operator.
 
-See: [Sandbox](https://github.com/BaaRai/ARTEX/blob/main/docs/SANDBOX.md)
+See: [Control without slowing down](https://github.com/BaaRai/ARTEX/blob/main/README.md#control-without-slowing-down)
 
 ## Run a pentest
 
@@ -174,6 +156,24 @@ See: [Evidence, not chat logs](https://github.com/BaaRai/ARTEX/blob/main/README.
 Log in yourself (captcha, OTP, 2FA included); text traffic batches to `POST /api/traffic/ingest` locally.
 
 See: [Browser extension](https://github.com/BaaRai/ARTEX/blob/main/README.md#evidence-not-chat-logs)
+
+### What the stack runs
+
+![The console talks to PostgreSQL while the runner spawns a worker and egress proxy per task](/assets/illustrations/artex-stack.svg "One console, one database, sandboxed workers per task.")
+<!-- {: .-figure } -->
+
+| Service | Role |
+| --- | --- |
+| `postgres` | Asset and exploration graphs |
+| `artex` | Console/API :8787, recording proxy :8788 |
+| `artex-runner` | Spawns per-task workers |
+| `artex-worker` | Sandboxed agent execution |
+| `artex-egress-proxy` | Task egress and scope checks |
+<!-- {: .-headers} -->
+
+Worker and egress services are build-only: the runner starts one of each per task, so a plain `up --build` never builds their images.
+
+See: [Sandbox](https://github.com/BaaRai/ARTEX/blob/main/docs/SANDBOX.md)
 
 ## Configure ARTEX
 
@@ -201,7 +201,7 @@ See: [External PostgreSQL](https://github.com/BaaRai/ARTEX/blob/main/README.md#e
 | `ARTEX_INTENT_BUDGET_TURNS` | One worker run, turns |
 <!-- {: .-headers} -->
 
-Unset or `0` is unlimited; below 50,000 tokens no worker starts, so budget well above 70,000.
+Leave unset or `0` for no cap; a set budget under 50,000 tokens stops workers from starting, so stay above 70,000.
 
 See: [Configuration](https://github.com/BaaRai/ARTEX/blob/main/README.md#configuration)
 
@@ -225,7 +225,7 @@ ARTEX_SANDBOX=required
 ```
 <!-- {: data-highlight="ARTEX_SANDBOX=required"} -->
 
-Default since the sandbox change: agents run in disposable per-task containers; no runner means no task starts.
+On by default: agents run in disposable per-task containers; without a runner, no task starts.
 
 See: [Sandbox](https://github.com/BaaRai/ARTEX/blob/main/docs/SANDBOX.md)
 
@@ -276,7 +276,7 @@ docker compose -f docker-compose.yml \
   -f docker-compose.desktop.yml up -d
 ```
 
-Windows/macOS bind mounts defeat the isolation self-test and crash-loop the panel; named volumes fix it.
+Windows/macOS bind mounts defeat the isolation self-test and crash-loop the console; named volumes fix it.
 
 See: [Docker Desktop on Windows and macOS](https://github.com/BaaRai/ARTEX/blob/main/README.md#docker-desktop-on-windows-and-macos)
 

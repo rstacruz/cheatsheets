@@ -31,7 +31,7 @@ docker compose up -d
 ```
 <!-- {: data-highlight="--profile build-only"} -->
 
-**Builds images the runner spawns.** Worker and egress images are build-only services the runner creates per task, so a plain `up --build` skips them. See [Sandbox](https://github.com/BaaRai/ARTEX/blob/main/docs/SANDBOX.md).
+**Builds the build-only images.** Worker and egress services are build-only: the runner starts one of each per task, so a plain `up --build` skips them. See [Sandbox](https://github.com/BaaRai/ARTEX/blob/main/docs/SANDBOX.md).
 
 ### Pull the prebuilt images
 <!-- {: .-snippet} -->

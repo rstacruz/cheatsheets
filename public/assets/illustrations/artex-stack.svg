@@ -20,7 +20,7 @@
   <rect class="fig-host" x="74" y="36" width="262" height="208" rx="10" stroke-width="1.5" />
   <text class="fig-mute" x="322" y="54" text-anchor="end" font-size="10">Docker host · Compose stack</text>
 
-  <!-- panel and its database -->
+  <!-- console and its database -->
   <rect class="fig-box" x="90" y="68" width="114" height="44" rx="8" />
   <text class="fig-ink mono" x="147" y="84" text-anchor="middle" font-size="11">artex</text>
   <text class="fig-mute" x="147" y="97" text-anchor="middle">console/API <tspan class="mono">:8787</tspan></text>
@@ -48,12 +48,12 @@
   <text class="fig-mute" x="382" y="209" text-anchor="middle" font-size="8">authorized</text>
   <text class="fig-mute" x="382" y="220" text-anchor="middle" font-size="8">target only</text>
 
-  <!-- browser into the panel top, one elbow onto its centreline -->
+  <!-- browser into the console top, one elbow onto its centreline -->
   <path class="fig-accent" d="M66 27H147V62" stroke-width="1.5" />
   <path class="fig-head" d="M141 62h12l-6 6z" />
   <text class="fig-mute mono" x="106" y="21" text-anchor="middle" font-size="8">:8787</text>
 
-  <!-- panel to postgres, and panel down to the runner -->
+  <!-- console to postgres, and console down to the runner -->
   <path class="fig-accent" d="M204 90h10" stroke-width="1.5" />
   <path class="fig-head" d="M214 85l6 5-6 5z" />
   <path class="fig-accent" d="M147 112v10" stroke-width="1.5" />
@@ -70,7 +70,7 @@
   <path class="fig-accent" d="M320 203h26" stroke-width="1.5" />
   <path class="fig-head" d="M346 198l6 5-6 5z" />
 
-  <!-- capture back from the egress proxy to the recording proxy on the panel -->
+  <!-- capture back from the egress proxy to the recording proxy on the console -->
   <path class="fig-dashed" d="M270 218v12H82V90h2" stroke-width="1.5" />
   <path class="fig-head-dash" d="M84 85l6 5-6 5z" />
   <text class="fig-mute" x="176" y="224" text-anchor="middle" font-size="8">capture</text>

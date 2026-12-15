@@ -30,7 +30,7 @@ docker compose logs artex | grep "Setup token"
 
 **Prints the one-time token.** It appears only at startup, so remove that log line before sharing startup logs or screenshots. See [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md).
 
-### Verify the panel answers
+### Verify health, then log in
 <!-- {: .-snippet} -->
 
 ```bash
@@ -38,4 +38,4 @@ curl -sS http://127.0.0.1:8787/api/health
 ```
 <!-- {: data-highlight="/api/health"} -->
 
-**Confirms the panel answers.** Open http://localhost:8787/setup, paste the token, and choose the console password; health needs no session and returns `{"ok":true}`. See [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md).
+**Confirms the console answers.** Open http://localhost:8787/setup, paste the token, and choose the console password; health needs no session and returns `{"ok":true}`. See [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md).

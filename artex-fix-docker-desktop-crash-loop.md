@@ -20,20 +20,6 @@ links:
 ## Docker Desktop crash loop
 <!-- {: .-snippets} -->
 
-### Start with the Desktop overlay
-<!-- {: .-snippet} -->
-
-```bash
-docker compose build artex artex-runner
-docker compose --profile build-only build \
-  artex-worker artex-egress-proxy
-docker compose -f docker-compose.yml \
-  -f docker-compose.desktop.yml up -d
-```
-<!-- {: data-highlight="docker-compose.desktop.yml"} -->
-
-**Swaps binds for named volumes.** Desktop mounts defeat the isolation self-test (`self-test failed` in the logs); volumes inside the VM pass it. See [Docker Desktop overlay](https://github.com/BaaRai/ARTEX/blob/main/README.md#docker-desktop-on-windows-and-macos).
-
 ### Migrate an existing install
 <!-- {: .-snippet} -->
 
@@ -51,3 +37,17 @@ docker compose -f docker-compose.yml \
 <!-- {: data-highlight="cp ./keys/.; cp ./data/."} -->
 
 **Seeds keys and data volumes.** Seed `keys` and `data` before the first `up`, or a database holding sealed secrets refuses to start. See [Docker Desktop overlay](https://github.com/BaaRai/ARTEX/blob/main/README.md#docker-desktop-on-windows-and-macos).
+
+### Start with the Desktop overlay
+<!-- {: .-snippet} -->
+
+```bash
+docker compose build artex artex-runner
+docker compose --profile build-only build \
+  artex-worker artex-egress-proxy
+docker compose -f docker-compose.yml \
+  -f docker-compose.desktop.yml up -d
+```
+<!-- {: data-highlight="docker-compose.desktop.yml"} -->
+
+**Swaps binds for named volumes.** Desktop mounts defeat the isolation self-test (`self-test failed` in the logs); volumes inside the VM pass it. See [Docker Desktop overlay](https://github.com/BaaRai/ARTEX/blob/main/README.md#docker-desktop-on-windows-and-macos).

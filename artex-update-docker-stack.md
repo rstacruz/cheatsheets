@@ -28,7 +28,7 @@ scripts/backup.sh --with-data
 ```
 <!-- {: data-highlight="--with-data"} -->
 
-**Takes a pre-upgrade dump.** Migrations are forward-only, so the dump is the only way back to the previous release. See [Updating and upgrading](https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading).
+**Takes a pre-upgrade dump.** Migrations are forward-only, so this dump is the only way back; copy `keys/` separately too. See [Updating and upgrading](https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading).
 
 ### Update from a checkout
 <!-- {: .-snippet} -->
@@ -38,7 +38,7 @@ scripts/backup.sh --with-data
 ```
 <!-- {: data-highlight="./update.sh"} -->
 
-**Rebuilds panel, runner and sandbox.** The script optionally pulls, then rebuilds all images so per-task worker and egress images stay current. See [Updating and upgrading](https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading).
+**Rebuilds console, runner and sandbox.** The script optionally pulls, then rebuilds all images so per-task worker and egress images stay current. See [Updating and upgrading](https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading).
 
 ### Update the prebuilt stack
 <!-- {: .-snippet} -->

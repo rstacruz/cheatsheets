@@ -5,9 +5,10 @@ logo: { set: icon-park-outline, name: history }
 category: Git
 parent: /git
 created_at: 2015-11-23
-updated: 2026-11-23
+updated: 2026-12-15
 tier: t4
-last_verified_with: "Git 2.56.0."
+last_verified_at: 2026-12-15
+last_verified_with: "Git 2.56.1."
 intro: |
   Inspect commit history with git log using revision ranges, filters, searches, and formatting.
 links:
@@ -97,6 +98,7 @@ See: [Commit limiting](https://git-scm.com/docs/git-log#_commit_limiting)
     --branches="feature/*"
     --tags="v*"
     --remotes="origin"
+    --all
 ```
 
 See: [Commit limiting](https://git-scm.com/docs/git-log#_commit_limiting)
@@ -127,6 +129,7 @@ See: [Commit ordering](https://git-scm.com/docs/git-log#_commit_ordering)
     --abbrev-commit
     --oneline
     --graph
+    -p, --patch
 ```
 
 See: [Commit formatting](https://git-scm.com/docs/git-log#_commit_formatting)

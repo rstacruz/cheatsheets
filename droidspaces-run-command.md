@@ -8,8 +8,8 @@ layout: snippet
 parent: /droidspaces
 description: "Run `sudo droidspaces --name=web run uptime` for one command, or `enter` for a shell in the container."
 last_verified_with: "Droidspaces 7.4.0."
-created_at: 2026-12-15
-updated: 2026-12-15
+created_at: 2026-12-16
+updated: 2026-12-16
 links:
   - title: Command line reference
     url: https://www.droidspaces.org/docs/linux-cli.html

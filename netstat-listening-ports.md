@@ -22,7 +22,7 @@ links:
 <!-- {: .-snippet} -->
 
 ```sh
-netstat -tln
+netstat -tln  # tcp only
 ```
 <!-- {: data-highlight="-tln"} -->
 
@@ -32,7 +32,7 @@ netstat -tln
 Proto Local Foreign State
 tcp 0.0.0.0:18080 0.0.0.0:* LISTEN
 ```
-<!-- {: data-highlight="LISTEN"} -->
+<!-- {: data-highlight="LISTEN; 18080"} -->
 
 **Lists TCP listening sockets.** `-n` skips name lookups, keeping addresses and ports numeric. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 

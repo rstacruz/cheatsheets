@@ -43,7 +43,7 @@ onflag {
 ```
 <!-- {: data-highlight="onflag"} -->
 
-**Adds a green-flag script.** Put it in `main.gs`; each top-level `.gs` file is a sprite. See [Sprites](https://aspiz.uk/goboscript/docs/language/sprites.html).
+**Adds a green-flag script.** Put it in `main.gs`; each top-level `.gs` file other than `stage.gs` is a sprite. See [Sprites](https://aspiz.uk/goboscript/docs/language/sprites.html).
 
 ### Build the project
 <!-- {: .-snippet} -->
@@ -54,4 +54,4 @@ goboscript build
 ```
 <!-- {: data-highlight="goboscript build"} -->
 
-**Compiles Scratch blocks.** Open the `.sb3` in Scratch or TurboWarp; `goboscript b` is the short form. See [Getting started](https://aspiz.uk/goboscript/docs/getting-started/).
+**Compiles the project.** Open the `.sb3` in Scratch or TurboWarp; `goboscript b` is the short form. See [Getting started](https://aspiz.uk/goboscript/docs/getting-started/).

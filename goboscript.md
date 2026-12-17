@@ -92,7 +92,7 @@ See: [Getting started](https://aspiz.uk/goboscript/docs/getting-started/)
 | `goboscript.toml` | Project and TurboWarp options |
 <!-- {: .-headers} -->
 
-Top-level `.gs` files become sprites; subfolders hold shared headers included with `%include`.
+Top-level `.gs` files other than `stage.gs` become sprites; subfolders hold shared headers included with `%include`.
 
 See: [Sprites](https://aspiz.uk/goboscript/docs/language/sprites.html), [Configuration](https://aspiz.uk/goboscript/docs/configuration.html)
 
@@ -179,9 +179,12 @@ onflag {
 ```
 <!-- {: data-highlight="func; return"} -->
 
-`func` returns a value. Call it from a `proc` or another function, since functions run without screen refresh.
+`func` returns a value. Call it from a plain `proc` or another function, since functions run without screen refresh.
 
 See: [Functions](https://aspiz.uk/goboscript/docs/language/functions.html)
+
+## Data and macros
+<!-- {: .-three-column} -->
 
 ### Lists
 

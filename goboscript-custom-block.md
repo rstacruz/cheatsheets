@@ -38,7 +38,7 @@ onflag {
 ```
 <!-- {: data-highlight="func; return"} -->
 
-**Returns a value.** Call functions from a `proc` or another function; they run without screen refresh. See [Functions](https://aspiz.uk/goboscript/docs/language/functions.html).
+**Returns a value.** Call functions from a plain `proc` or another function; they run without screen refresh. See [Functions](https://aspiz.uk/goboscript/docs/language/functions.html).
 
 ### Define a procedure
 <!-- {: .-snippet} -->

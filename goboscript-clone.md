@@ -6,7 +6,7 @@ logo: { src: /assets/logos/goboscript.svg }
 category: C-like
 layout: snippet
 parent: /goboscript
-description: "Call `clone;` to copy the current sprite, run clone-only code in `onclone { ... }`, and remove each clone with `delete_this_clone;`."
+description: "Call `clone` to copy the current sprite, run clone-only code in `onclone { ... }`, and remove each clone with `delete_this_clone`."
 created_at: 2026-12-18
 updated: 2026-12-18
 last_verified_with: "goboscript 3.3.0 (6b93056)."

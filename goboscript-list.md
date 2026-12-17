@@ -6,7 +6,7 @@ logo: { src: /assets/logos/goboscript.svg }
 category: C-like
 layout: snippet
 parent: /goboscript
-description: "Declare `list items = [1, 2, 3];`, then use `add 4 to items;`, `items[2]`, `length items`, and `delete items[1];` with 1-based indexes."
+description: "Declare `list items = [1, 2, 3]` and `add 4 to items`; `items[1]` is the first item, and `delete items[1]` removes it."
 created_at: 2026-12-18
 updated: 2026-12-18
 last_verified_with: "goboscript 3.3.0 (6b93056)."

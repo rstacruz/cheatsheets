@@ -6,7 +6,7 @@ logo: { src: /assets/logos/goboscript.svg }
 category: C-like
 layout: snippet
 parent: /goboscript
-description: "Define `struct Point { x, y }`, create `Point p = Point { x: 1, y: 2 };`, and read fields with `p.x` or `points[1].y`."
+description: "Define `struct Point { x, y }`, create `Point p = Point { x: 1, y: 2 }`, and read fields with `p.x` or `points[1].y`."
 created_at: 2026-12-18
 updated: 2026-12-18
 last_verified_with: "goboscript 3.3.0 (6b93056)."

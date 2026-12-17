@@ -148,7 +148,7 @@ See: [CLI guide](https://docs.orgo.ai/guides/cli)
 - **Network** Public HTTPS URLs for ports your app listens on at `0.0.0.0`.
 <!-- {: .-term-tiles} -->
 
-A computer is a full VM, not a container: its disk survives a stop, and its UUID is the handle that outlives moves.
+A computer is a full VM, not a container: its disk survives a stop, and its UUID (`$ID`) is the handle that outlives moves.
 
 See: [Introduction](https://docs.orgo.ai/introduction)
 
@@ -217,7 +217,7 @@ curl -X POST https://www.orgo.ai/api/computers/$ID/bash \
 ```
 <!-- {: data-highlight="https://www.orgo.ai/api"} -->
 
-Every surface (CLI, SDK, MCP, agent) calls `https://www.orgo.ai/api` with a Bearer key. The OpenAI-compatible endpoint lives at `/api/v1`; `$ID` is a computer `id`.
+Every surface (CLI, SDK, MCP, agent) calls `https://www.orgo.ai/api` with a Bearer key. The OpenAI-compatible endpoint lives at `/api/v1`.
 
 See: [API reference](https://docs.orgo.ai/api-reference/introduction)
 

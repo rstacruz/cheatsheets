@@ -59,7 +59,7 @@ curl "$URL" \
 
 **Runs an agent on request.** The endpoint is OpenAI-compatible and drives the computer with `computer_id`; omit `model` for `orgo-agent` (`claude-sonnet-5` on Android). See [Create chat completion](https://docs.orgo.ai/api-reference/chat/completions).
 
-### Saved sessions
+### Resume a session
 <!-- {: .-snippet} -->
 
 ```bash

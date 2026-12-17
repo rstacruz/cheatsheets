@@ -56,7 +56,7 @@ See: [nc man page](https://man.openbsd.org/nc.1)
 ```bash
 nc -w 5 example.com 80
 ```
-<!-- {: data-highlight="-w 5"} -->
+<!-- {: data-highlight="nc"} -->
 
 Typing sends lines and replies print until EOF (Ctrl+D). `-N` closes the socket at EOF, which some servers require.
 
@@ -87,6 +87,7 @@ Many services greet first (SMTP, SSH). Connect and read the greeting; `-w` bound
 See: [nc man page](https://man.openbsd.org/nc.1)
 
 ## Listening
+<!-- {: .-three-column} -->
 
 ### Listen for a connection
 
@@ -113,11 +114,11 @@ See: [nc man page](https://man.openbsd.org/nc.1)
 ### Listen over UDP
 
 ```bash
-nc -luv 1234
+nc -lukv 1234
 ```
-<!-- {: data-highlight="-luv"} -->
+<!-- {: data-highlight="-luk"} -->
 
-UDP has no connection to accept; datagrams from any sender print as they arrive. `-k` keeps the listener bound between senders.
+UDP has no handshake; without `-k` the socket locks to the first sender. With `-k`, datagrams from any sender print as they arrive.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
@@ -136,7 +137,7 @@ nc -zvn -w 1 127.0.0.1 20-30
 Connection to 127.0.0.1 22 port [tcp/*] succeeded!
 ```
 
-`-n` skips DNS lookups, so service names print as `*`. Refusals print on standard error; only successes print this line.
+`-n` skips DNS so names print as `*`. Refusals go to standard error; only successes print this line, and the scan exits 0 if any port answered.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
@@ -144,12 +145,12 @@ See: [nc man page](https://man.openbsd.org/nc.1)
 
 ```bash
 for port in 22 80 443; do
-  nc -zn -w 1 example.com $port
+  nc -z -w 1 example.com $port
 done
 ```
 <!-- {: data-highlight="for port in 22 80 443"} -->
 
-OpenBSD `nc` takes one port or one range, so loop over individual ports. Exit status is 0 if any port answers.
+OpenBSD `nc` takes one port or one range, so loop over individual ports. Each run exits 0 only when its port answers.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
@@ -216,22 +217,22 @@ See: [nc man page](https://man.openbsd.org/nc.1)
 | --- | --- |
 | `-i sec` | Pause between scanned ports or lines |
 | `-r` | Randomize port order in a range |
-| `-x addr` | Connect through a SOCKS or HTTP proxy |
+| `-x addr` | Proxy address (SOCKS5 unless `-X` selects HTTP) |
 | `-c` | Negotiate TLS (OpenBSD builds) |
 <!-- {: .-headers} -->
 
-Every flag here is OpenBSD `nc`; GNU netcat and Ncat reuse some letters with different meanings.
+Every flag here is OpenBSD `nc`; Traditional netcat and Ncat reuse some letters with different meanings.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
 ### Variants
 
 - **OpenBSD nc** macOS, BSDs, and Debian/Ubuntu `netcat-openbsd`: `-l` takes the port directly (`nc -l 1234`), and `-e` checks a TLS peer name.
-- **GNU netcat** Traditional Linux `nc`: `-lp port` listens, `-e` runs a program, and `-q` waits after EOF instead of closing.
+- **Traditional netcat** Hobbit's `nc` (Debian `netcat-traditional`): `-lp port` listens, `-e` runs a program, and `-q` waits after EOF instead of closing.
 - **Ncat** Ships with Nmap: `--ssl` encrypts, `--exec` runs a program, and `--chat` brokers clients that cannot reach each other.
 <!-- {: .-term-tiles} -->
 
-Same name, different flags: `nc -e /bin/bash` runs a shell on GNU/Ncat but fails on OpenBSD. Check `nc -h` before scripting flags.
+Same name, different flags: `nc -e /bin/bash` runs a shell on Traditional nc and Ncat but fails on OpenBSD. Check `nc -h` first.
 
 See: [Ncat guide](https://nmap.org/ncat/guide/), [nc man page](https://man.openbsd.org/nc.1)
 

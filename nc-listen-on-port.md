@@ -42,8 +42,8 @@ nc -lkv 1234
 <!-- {: .-snippet} -->
 
 ```bash
-nc -luv 1234
+nc -lukv 1234
 ```
-<!-- {: data-highlight="-luv"} -->
+<!-- {: data-highlight="-lukv"} -->
 
-**Listens for datagrams.** There is no connection to accept, so packets from any sender print as they arrive. See [nc](https://man.openbsd.org/nc.1).
+**Listens for datagrams.** `-k` leaves the socket unconnected, so packets from any sender print as they arrive. See [nc](https://man.openbsd.org/nc.1).

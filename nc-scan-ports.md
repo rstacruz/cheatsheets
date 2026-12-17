@@ -22,18 +22,18 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-nc -zvn -w 1 example.com 20-30
+nc -zv -w 1 example.com 20-30
 ```
 <!-- {: data-highlight="20-30"} -->
 
-**Scans a small range.** `-z` sends nothing, `-n` skips DNS, and `-w 1` keeps filtered ports from stalling the sweep. See [nc](https://man.openbsd.org/nc.1).
+**Scans a small range.** `-z` sends nothing and `-w 1` keeps filtered ports from stalling the sweep. See [nc](https://man.openbsd.org/nc.1).
 
 ### Scan specific ports
 <!-- {: .-snippet} -->
 
 ```bash
 for port in 22 80 443 8080; do
-  nc -zn -w 1 example.com $port
+  nc -z -w 1 example.com $port
 done
 ```
 <!-- {: data-highlight="for port in 22 80 443 8080"} -->
@@ -44,7 +44,7 @@ done
 <!-- {: .-snippet} -->
 
 ```bash
-nc -zvn -w 1 -i 1 -r example.com 20-30
+nc -zv -w 1 -i 1 -r example.com 20-30
 ```
 <!-- {: data-highlight="-i 1; -r"} -->
 

@@ -29,7 +29,7 @@ keywords:
   - netcat listen
   - netcat file transfer
 intro: |
-  [OpenBSD netcat](https://man.openbsd.org/nc.1) opens arbitrary TCP and UDP connections and listens. This reference covers connecting, listening, scanning, and file transfer.
+  [OpenBSD netcat](https://man.openbsd.org/nc.1) opens arbitrary TCP and UDP connections and listens for incoming ones. This reference covers connecting, listening, scanning, and file transfer.
 links:
   - title: nc man page
     url: https://man.openbsd.org/nc.1
@@ -47,7 +47,7 @@ nc -zv -w 2 example.com 443
 ```
 <!-- {: data-highlight="-zv"} -->
 
-`-z` sends nothing and `-v` reports the outcome. Exit 0 means open; 1 means closed or timed out.
+`-z` sends nothing and `-v` reports the outcome. Exit 0 means open; 1 means refused or timed out.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
@@ -58,22 +58,11 @@ nc -w 5 example.com 80
 ```
 <!-- {: data-highlight="nc"} -->
 
-Typing sends lines and replies print until EOF (Ctrl+D). `-N` closes the socket at EOF, which some servers require.
+Typing sends lines and replies print until EOF (Ctrl+D). Add `-N` when a server waits for EOF; it half-closes your side so the server can still reply.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
 ## Talking to servers
-
-### Send a raw request
-
-```bash
-printf "GET / HTTP/1.0\r\n\r\n" | nc -N example.com 80
-```
-<!-- {: data-highlight="GET / HTTP/1.0"} -->
-
-Headers print with the body. `-N` half-closes after stdin ends so the server knows the request is complete.
-
-See: [nc man page](https://man.openbsd.org/nc.1)
 
 ### Read a banner
 
@@ -83,6 +72,17 @@ nc -w 2 example.com 25
 <!-- {: data-highlight="-w 2"} -->
 
 Many services greet first (SMTP, SSH). Connect and read the greeting; `-w` bounds the wait when a service stays silent.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+### Send a raw request
+
+```bash
+printf "GET / HTTP/1.0\r\n\r\n" | nc -N example.com 80
+```
+<!-- {: data-highlight="GET / HTTP/1.0"} -->
+
+Headers print with the body. `-N` half-closes after stdin ends so the server knows the request is complete.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
@@ -118,7 +118,7 @@ nc -lukv 1234
 ```
 <!-- {: data-highlight="-luk"} -->
 
-UDP has no handshake; without `-k` the socket locks to the first sender. With `-k`, datagrams from any sender print as they arrive.
+UDP has no handshake; without `-k` it stays connected to the first sender. With `-k` it stays unconnected, so datagrams from any sender print as they arrive.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
@@ -172,17 +172,11 @@ nc -N example.com 1234 < file.in
 ```
 <!-- {: data-highlight="-N"} -->
 
-Start the receiver first; the sender connects to it. `-N` closes the socket at end of file so the receiver exits.
+Start the receiver first; the sender connects to it. `-N` half-closes the socket at end of file so the receiver exits.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
 ### Transfer a directory
-
-#### Sender
-
-```bash
-tar -cf - mydir | nc -N example.com 1234
-```
 
 #### Receiver
 
@@ -190,7 +184,13 @@ tar -cf - mydir | nc -N example.com 1234
 nc -l 1234 | tar -xvf -
 ```
 
-`tar` streams the tree over the socket; no temporary archive lands on either machine. Run the receiver first.
+#### Sender
+
+```bash
+tar -cf - mydir | nc -N example.com 1234
+```
+
+`tar` streams the tree over the socket; no temporary file is created on either side. Run the receiver first.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
@@ -207,7 +207,7 @@ See: [nc man page](https://man.openbsd.org/nc.1)
 | `-k` | Keep listening after each connection |
 | `-u` | Use UDP instead of TCP |
 | `-w timeout` | Connect and idle timeout; listener wait untimed |
-| `-N` | Shut down socket after EOF on stdin |
+| `-N` | Half-close the socket after EOF on stdin |
 | --- | --- |
 | `-n` | Skip DNS resolution (IP addresses only) |
 | `-4` | Use IPv4 only |

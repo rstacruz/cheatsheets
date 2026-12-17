@@ -26,7 +26,7 @@ nc -zv -w 1 example.com 20-30
 ```
 <!-- {: data-highlight="20-30"} -->
 
-**Scans a small range.** `-z` sends nothing and `-w 1` keeps filtered ports from stalling the sweep. See [nc](https://man.openbsd.org/nc.1).
+**Scans a small range.** `-z` sends nothing and `-w 1` keeps filtered ports from stalling the scan. See [nc](https://man.openbsd.org/nc.1).
 
 ### Scan specific ports
 <!-- {: .-snippet} -->
@@ -38,9 +38,9 @@ done
 ```
 <!-- {: data-highlight="for port in 22 80 443 8080"} -->
 
-**Scans a shortlist.** OpenBSD `nc` accepts one range, so loop over the ports you care about instead of sweeping everything. See [nc](https://man.openbsd.org/nc.1).
+**Scans a shortlist.** Loop over individual ports (`nc` takes one range); each run exits 0 only when it answers. Add `-v` to print successes. See [nc](https://man.openbsd.org/nc.1).
 
-### Tune the sweep
+### Pace and shuffle a scan
 <!-- {: .-snippet} -->
 
 ```bash
@@ -48,4 +48,4 @@ nc -zv -w 1 -i 1 -r example.com 20-30
 ```
 <!-- {: data-highlight="-i 1; -r"} -->
 
-**Paces and shuffles probes.** `-i` waits between ports and `-r` randomizes order, which softens bursts against rate-limited targets. See [nc](https://man.openbsd.org/nc.1).
+**Paces and shuffles probes.** `-i` waits between ports and `-r` randomizes order, which avoids bursts that trip rate limits. See [nc](https://man.openbsd.org/nc.1).

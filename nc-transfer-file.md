@@ -36,10 +36,16 @@ nc -N example.com 1234 < file.in
 ```
 <!-- {: data-highlight="-N"} -->
 
-**Sends a file.** `-N` shuts the socket down at end of file, which tells the receiver that the transfer is complete. See [nc](https://man.openbsd.org/nc.1).
+**Half-close marks the end.** `-N` half-closes at end of file, which tells the receiver that the transfer is complete. See [nc](https://man.openbsd.org/nc.1).
 
 ### Transfer a directory
 <!-- {: .-snippet} -->
+
+#### Receiver
+
+```bash
+nc -l 1234 | tar -xvf -
+```
 
 #### Sender
 
@@ -48,10 +54,4 @@ tar -cf - mydir | nc -N example.com 1234
 ```
 <!-- {: data-highlight="tar -cf -"} -->
 
-#### Receiver
-
-```bash
-nc -l 1234 | tar -xvf -
-```
-
-**Streams a directory.** `tar` writes the archive straight to the socket, so no temporary file is created on either side. See [nc](https://man.openbsd.org/nc.1).
+**Streams a directory.** Run the receiver first; `tar` writes the archive straight to the socket, so no temporary file is created on either side. See [nc](https://man.openbsd.org/nc.1).

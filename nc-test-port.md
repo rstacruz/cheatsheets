@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: network-tree }
 category: Networking
 layout: snippet
 parent: /nc
-description: "Run `nc -zv -w 2 host port` to test a port: exit 0 means it accepted a connection, 1 means closed or filtered."
+description: "Run `nc -zv -w 2 host port` to test a port: exit 0 means it accepted a connection, 1 means refused or timed out."
 last_verified_with: "OpenBSD nc (LibreSSL 4.4.1)."
 created_at: 2026-12-17
 updated: 2026-12-17
@@ -26,7 +26,7 @@ nc -zv -w 2 example.com 443
 ```
 <!-- {: data-highlight="-zv"} -->
 
-**Tests a TCP port.** `-z` sends nothing and `-v` reports the outcome instead of silence. See [nc](https://man.openbsd.org/nc.1).
+**`-z` probes without sending.** `-v` reports the outcome instead of silence. See [nc](https://man.openbsd.org/nc.1).
 
 ### Branch on the exit status
 <!-- {: .-snippet} -->
@@ -36,7 +36,7 @@ nc -zw 2 example.com 443 \
   && echo open || echo closed
 ```
 
-**Branches on the result.** Exit 0 means a connection succeeded; refusals and timeouts exit 1, so scripts can gate on it. See [nc](https://man.openbsd.org/nc.1).
+**Gate scripts on exit 0.** Exit 0 means a connection succeeded; refusals and timeouts exit 1. See [nc](https://man.openbsd.org/nc.1).
 
 ### Test a UDP port
 <!-- {: .-snippet} -->
@@ -54,4 +54,4 @@ printf 'hello\n' | nc -u -w 2 example.com 1234
 ```
 <!-- {: data-highlight="-u"} -->
 
-**Sends a UDP packet.** A reply is the signal: UDP has no handshake, so `-zv` alone cannot prove a remote listener exists. See [nc](https://man.openbsd.org/nc.1).
+**Start the listener, then send.** A reply is the signal: UDP has no handshake, so `-zv` alone cannot prove a remote listener exists. See [nc](https://man.openbsd.org/nc.1).

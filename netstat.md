@@ -41,6 +41,7 @@ links:
 <!-- {: .-prime} -->
 
 ```sh
+# legacy Linux (netstat)
 netstat -tln   # tcp only
 netstat -tuln  # tcp + udp
 ```
@@ -67,19 +68,19 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 ### All connections
 
 ```sh
-# TCP, listening included
+# TCP, listening included (netstat)
 netstat -tan
 ```
 <!-- {: data-highlight="-tan"} -->
 
 ```sh
-# UDP, listening included
+# UDP, listening included (netstat)
 netstat -uan
 ```
 <!-- {: data-highlight="-uan"} -->
 
 ```sh
-# filter to ESTABLISHED only
+# filter to ESTABLISHED only (netstat)
 netstat -a | grep ESTABLISHED
 ```
 <!-- {: data-highlight="-a"} -->
@@ -105,12 +106,13 @@ netstat -c -tln
 
 See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 
-## Routing, interfaces, and protocol statistics
+## Routing, interfaces, stats
 <!-- {: .-three-column} -->
 
 ### Routing table
 
 ```sh
+# legacy Linux (netstat)
 netstat -rn
 netstat -r
 ```
@@ -129,6 +131,7 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 ### Interface statistics
 
 ```sh
+# legacy Linux (netstat)
 netstat -i
 netstat -ie
 ```
@@ -147,6 +150,7 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 ### Protocol statistics
 
 ```sh
+# legacy Linux (netstat)
 netstat -s
 netstat -st
 netstat -su
@@ -165,10 +169,29 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 
 ## Linux replacements and helpers
 
+### Use iproute2 instead
+
+| netstat | Replacement |
+| --- | --- |
+| `netstat -tlnp` | `ss -tlnp` |
+| `netstat -rn` | `ip route` |
+| `netstat -i` | `ip -s link` |
+| `netstat -g` | `ip maddr` |
+| `netstat -s` | `nstat` |
+
+The Linux man page calls netstat 'mostly obsolete': net-tools is unmaintained and often absent. BSD and macOS still ship netstat.
+
+See: [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html)
+
 ### Multicast groups
 
 ```sh
+# legacy Linux (netstat)
 netstat -g
+```
+
+```sh
+# modern Linux (iproute2)
 ip maddr
 ```
 <!-- {: data-highlight="ip maddr"} -->
@@ -180,14 +203,20 @@ See: [ip(8)](https://man7.org/linux/man-pages/man8/ip.8.html)
 ### Owning process
 
 ```sh
+# legacy Linux (netstat)
 sudo netstat -tlnp
+```
+<!-- {: data-highlight="-tlnp"} -->
+
+```sh
+# any platform
 sudo lsof -nP -iTCP -sTCP:LISTEN
 ```
-<!-- {: data-highlight="-tlnp; lsof"} -->
+<!-- {: data-highlight="lsof"} -->
 
 `lsof -i` lists sockets by process on any platform.
 
-See: `man lsof`
+See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 
 ### Test a port
 
@@ -198,7 +227,7 @@ nc -vz example.com 443
 
 `nc -vz` probes one host and port without opening shell input.
 
-See: `man nc`
+See: [nc(1)](https://man.openbsd.org/nc.1)
 
 ## Options
 

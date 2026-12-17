@@ -243,5 +243,6 @@ See: [Ncat guide](https://nmap.org/ncat/guide/), [nc man page](https://man.openb
 [nc test port cheatsheet](./nc-test-port)
 <!-- {: .-crosslink} -->
 
+- [Netstat cheatsheet](./netstat)
 - [SSH cheatsheet](./ssh)
 - [SCP cheatsheet](./scp)

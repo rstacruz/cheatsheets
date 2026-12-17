@@ -2,7 +2,7 @@
 title: Next.js
 subtitle: React framework for the web
 logo: { src: /assets/logos/nextjs.svg, mono: true }
-category: JavaScript frameworks
+category: React ecosystem
 tier: t2
 created_at: 2026-11-27
 updated: 2026-11-27

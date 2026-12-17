@@ -3,7 +3,7 @@ title: How to load route data in TanStack Router
 link_title: TanStack Router loaders
 subtitle: Route data loading
 logo: { set: simple-icons, name: tanstack }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-router
 description: "Set `loader: async ({ params }) => fetchPost(params.postId)` on a file route, then read it with `Route.useLoaderData()`."

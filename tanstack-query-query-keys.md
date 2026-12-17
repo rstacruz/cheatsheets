@@ -3,7 +3,7 @@ title: How to structure TanStack Query keys
 link_title: TanStack Query keys
 subtitle: Name cached queries reliably
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-query
 description: "Use `queryKey: ['todo', todoId]` so each item caches separately and `['todos']` still invalidates by prefix."

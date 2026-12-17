@@ -3,7 +3,7 @@ title: How to update data without navigating in React Router
 link_title: React Router fetchers
 subtitle: In-place mutations
 logo: { set: icon-park-outline, name: router }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-router
 description: 'Use `useFetcher()` with `<fetcher.Form>` to submit data and revalidate loaders without changing the URL.'

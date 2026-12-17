@@ -3,7 +3,7 @@ title: Orgo
 subtitle: Cloud computers for AI agents
 logo: { src: /assets/logos/orgo.svg, mono: true }
 category: API
-tier: t1
+tier: t2
 created_at: 2026-12-18
 updated: 2026-12-18
 last_verified_at: 2026-12-18

@@ -96,6 +96,12 @@ nc -lv 1234
 ```
 <!-- {: data-highlight="-lv"} -->
 
+#### Output
+
+```text
+Listening on 0.0.0.0 1234
+```
+
 Incoming text prints here and stdin goes back. `-v` reports the bind and each connection on standard error.
 
 See: [nc man page](https://man.openbsd.org/nc.1)

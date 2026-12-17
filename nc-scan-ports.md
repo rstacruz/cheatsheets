@@ -22,11 +22,17 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-nc -zv -w 1 example.com 20-30
+nc -zvn -w 1 ::1 20-30
 ```
 <!-- {: data-highlight="20-30"} -->
 
-**Scans a small range.** `-z` sends nothing and `-w 1` keeps filtered ports from stalling the scan. See [nc](https://man.openbsd.org/nc.1).
+#### Output
+
+```text
+Connection to ::1 22 port [tcp/*] succeeded!
+```
+
+**Scans a small range.** `-z` sends nothing, `-n` skips DNS (IP literals only), and `-w 1` keeps filtered ports from stalling the scan. See [nc](https://man.openbsd.org/nc.1).
 
 ### Scan specific ports
 <!-- {: .-snippet} -->

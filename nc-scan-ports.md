@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: network-tree }
 category: Networking
 layout: snippet
 parent: /nc
-description: "Run `nc -zvn -w 1 host 20-30` to scan a port range: open ports print a succeeded line and closed ones print errors."
+description: "Run `nc -zv -w 1 host 20-30` to scan a port range: open ports print a succeeded line and closed ones print errors."
 last_verified_with: "OpenBSD nc (LibreSSL 4.4.1)."
 created_at: 2026-12-17
 updated: 2026-12-17

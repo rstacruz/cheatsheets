@@ -206,7 +206,7 @@ See: [nc man page](https://man.openbsd.org/nc.1)
 | `-l` | Listen for inbound connections |
 | `-k` | Keep listening after each connection |
 | `-u` | Use UDP instead of TCP |
-| `-w timeout` | Connect and idle timeout; ignored with `-l` |
+| `-w timeout` | Connect and idle timeout; listener wait untimed |
 | `-N` | Shut down socket after EOF on stdin |
 | --- | --- |
 | `-n` | Skip DNS resolution (IP addresses only) |

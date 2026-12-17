@@ -49,10 +49,11 @@ lsof /tmp/app.log
 ```
 <!-- {: data-highlight="lsof /tmp/app.log"} -->
 
-#### Output
+#### Output (simplified)
 
 ```text
-python3 1299 rsc 4u REG 0,43 9 52779 /tmp/app.log
+COMMAND PID USER FD TYPE NAME
+python3 1299 rsc 4u REG /tmp/app.log
 ```
 
 **Shows who holds a path.** Every process with that file open appears, whatever its working directory. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).

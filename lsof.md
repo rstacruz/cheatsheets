@@ -152,11 +152,11 @@ lsof +L1
 ```
 <!-- {: data-highlight="+L1"} -->
 
-#### Output
+#### Output (simplified)
 
 ```text
-COMMAND PID USER FD TYPE DEVICE SIZE/OFF NLINK NODE NAME
-python3 2481 rsc 5u REG 0,43 7 0 5277930 /tmp/gone.log (deleted)
+COMMAND PID USER FD TYPE NLINK NAME
+python3 2481 rsc 5u REG 0 /tmp/gone.log (deleted)
 ```
 
 Shows unlinked files still held open, with `NLINK` 0. Their space frees only when the holder closes them.

@@ -28,10 +28,11 @@ lsof +L1
 ```
 <!-- {: data-highlight="+L1"} -->
 
-#### Output
+#### Output (simplified)
 
 ```text
-node 90 ana 5 REG 0,1 7 0 72 /tmp/x.log (deleted)
+COMMAND PID USER FD TYPE NLINK NAME
+node 90 ana 5 REG 0 /tmp/x.log (deleted)
 ```
 
 **Finds unfreeable space.** `NLINK` 0 means unlinked; the holder keeps the bytes until it closes the file. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).

@@ -28,10 +28,11 @@ lsof -iTCP -sTCP:LISTEN -nP
 ```
 <!-- {: data-highlight="-sTCP:LISTEN"} -->
 
-#### Output
+#### Output (simplified)
 
 ```text
-sshd 71 root 3u IPv4 712 0t0 TCP *:22 (LISTEN)
+COMMAND PID USER TYPE NAME
+sshd 71 root IPv4 *:22 (LISTEN)
 ```
 
 **Lists every TCP listener.** `-sTCP:LISTEN` drops established and outbound sockets; `-nP` keeps numbers numeric. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).

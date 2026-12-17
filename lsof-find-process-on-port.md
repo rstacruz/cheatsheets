@@ -28,10 +28,11 @@ lsof -i :3000 -nP
 ```
 <!-- {: data-highlight="-i :3000"} -->
 
-#### Output
+#### Output (simplified)
 
 ```text
-node 481 ana 5u IPv4 7712 0t0 TCP *:3000 (LISTEN)
+COMMAND PID USER NAME
+node 481 ana *:3000 (LISTEN)
 ```
 
 **Names the port's holder.** `PID` and `USER` columns say who owns it and what to stop. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).

@@ -1,0 +1,49 @@
+---
+title: How to show interface statistics with netstat
+link_title: Netstat interface statistics
+subtitle: Packets and errors per interface
+logo: { set: icon-park-outline, name: radar-two }
+category: Networking
+layout: snippet
+parent: /netstat
+description: "Run `netstat -i` to show per-interface packet counts and errors; add -e for extended counters and -s for protocol totals."
+last_verified_with: "net-tools 2.10."
+created_at: 2026-12-17
+updated: 2026-12-17
+links:
+  - title: netstat(8) manual
+    url: https://man7.org/linux/man-pages/man8/netstat.8.html
+---
+
+## Interface statistics
+<!-- {: .-snippets} -->
+
+### Interface table
+<!-- {: .-snippet} -->
+
+```sh
+netstat -i
+```
+<!-- {: data-highlight="-i"} -->
+
+**Lists interfaces with counters.** RX/TX columns count packets and bytes; ERR and DRP flag loss worth investigating. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
+
+### Extended counters
+<!-- {: .-snippet} -->
+
+```sh
+netstat -ie
+```
+<!-- {: data-highlight="-ie"} -->
+
+**Extends the interface table.** `-e` adds addresses and detailed counters (the MAC address on Linux); repeat `-e` for maximum detail. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
+
+### Protocol totals
+<!-- {: .-snippet} -->
+
+```sh
+netstat -s
+```
+<!-- {: data-highlight="-s"} -->
+
+**Summarises all protocols.** `-s` prints kernel-wide TCP, UDP and IP counters; add `-t` or `-u` to narrow it. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).

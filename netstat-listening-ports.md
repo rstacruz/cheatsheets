@@ -1,0 +1,50 @@
+---
+title: How to list listening ports with netstat
+link_title: Netstat listening ports
+subtitle: TCP, UDP and Unix listeners
+logo: { set: icon-park-outline, name: radar-two }
+category: Networking
+layout: snippet
+parent: /netstat
+description: "Run `netstat -tln` to list TCP listening ports numerically; add -u for UDP and -p under sudo to name the owning process."
+last_verified_with: "net-tools 2.10."
+created_at: 2026-12-17
+updated: 2026-12-17
+links:
+  - title: netstat(8) manual
+    url: https://man7.org/linux/man-pages/man8/netstat.8.html
+---
+
+## Listening ports
+<!-- {: .-snippets} -->
+
+### TCP ports
+<!-- {: .-snippet} -->
+
+```sh
+netstat -tln
+```
+<!-- {: data-highlight="-tln"} -->
+
+**Lists TCP listening sockets.** `-n` keeps addresses and ports numeric, so no DNS delay. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
+
+### UDP and Unix ports
+<!-- {: .-snippet} -->
+
+```sh
+netstat -uln
+netstat -x
+```
+<!-- {: data-highlight="-uln; -x"} -->
+
+**Covers UDP and Unix sockets.** `-u` swaps TCP for UDP; `-x` lists Unix-domain sockets instead. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
+
+### Owning process
+<!-- {: .-snippet} -->
+
+```sh
+sudo netstat -tlnp
+```
+<!-- {: data-highlight="-tlnp"} -->
+
+**Adds the owning process.** `-p` appends PID and program on Linux; `sudo` reveals processes owned by other users. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).

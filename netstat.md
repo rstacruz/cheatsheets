@@ -1,0 +1,195 @@
+---
+title: Netstat
+subtitle: Show network connections and statistics
+logo: { set: icon-park-outline, name: radar-two }
+category: Networking
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
+last_verified_with: "net-tools 2.10, iproute2 7.3.0."
+tier: t3
+fragments:
+  - "netstat -an"
+  - "netstat -tln"
+  - "-tulnp"
+  - "-rn"
+  - "-i"
+  - "-ie"
+  - "-s"
+  - "-st"
+  - "LISTEN"
+  - "-c"
+  - "-x"
+  - "-g"
+  - "-4 / -6"
+  - "ss -tlnp"
+intro: |
+  [netstat](https://man7.org/linux/man-pages/man8/netstat.8.html) prints network connections, routing tables, and interface statistics. On Linux, `ss` supersedes it.
+links:
+  - title: netstat(8) manual
+    url: https://man7.org/linux/man-pages/man8/netstat.8.html
+  - title: FreeBSD netstat(8)
+    url: https://www.freebsd.org/cgi/man.cgi?query=netstat&sektion=8
+  - title: ss(8) manual
+    url: https://man7.org/linux/man-pages/man8/ss.8.html
+---
+
+## Daily use
+
+### Listening ports
+<!-- {: .-prime} -->
+
+```sh
+netstat -tln
+netstat -tuln
+netstat -an | grep LISTEN
+```
+<!-- {: data-highlight="-tln; -tuln; -an"} -->
+
+Rows with State `LISTEN` accept connections. `-n` keeps hosts and ports numeric; without it, names are resolved.
+
+See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
+
+### All connections
+
+```sh
+netstat -tan
+netstat -uan
+netstat -a | grep ESTABLISHED
+```
+<!-- {: data-highlight="-tan; -uan; -a"} -->
+
+`-a` adds listening sockets to the connected ones. Filter on `State` (`ESTABLISHED`, `TIME_WAIT`, `LISTEN`) to isolate one kind.
+
+See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
+
+### Continuous view
+
+```sh
+netstat -c -tln
+```
+<!-- {: data-highlight="-c"} -->
+
+`-c` reprints the table every second; stop it with Ctrl+C. Works with any view, such as `-i` or `-r`.
+
+See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
+
+## Routing and interfaces
+
+### Routing table
+
+```sh
+netstat -rn
+netstat -r
+```
+<!-- {: data-highlight="-rn; -r"} -->
+
+`-n` skips name lookups so the table prints instantly. `U` is a direct route; `G` goes through a gateway.
+
+See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
+
+### Interface statistics
+
+```sh
+netstat -i
+netstat -ie
+```
+<!-- {: data-highlight="-i; -ie"} -->
+
+RX/TX ERR and DRP counters flag loss per interface. `-e` extends the table (on Linux, twice for maximum detail).
+
+See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
+
+### Protocol statistics
+
+```sh
+netstat -s
+netstat -st
+netstat -su
+```
+<!-- {: data-highlight="-s; -st; -su"} -->
+
+Kernel-wide counters: retransmissions, dropped packets, failed connections. Narrow to one protocol with `-t` or `-u`.
+
+See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
+
+## Options
+
+### Common options
+<!-- {: .-full-width} -->
+
+| Flag | Description |
+| --- | --- |
+| `-a` | All sockets, including listening |
+| `-l` | Listening sockets only |
+| `-n` | Numeric addresses and ports |
+| `-t` | TCP sockets |
+| `-u` | UDP sockets |
+| `-x` | Unix-domain sockets |
+| `-p` | Owning process (Linux) |
+| --- | --- |
+| `-r` | Routing table |
+| `-i` | Interface statistics |
+| `-s` | Protocol statistics |
+| `-g` | Multicast group memberships |
+| `-c` | Repeat every second |
+| `-e` | Extended information |
+| `-o` | TCP timers (Linux) |
+| --- | --- |
+| `-4`, `-6` | IPv4 or IPv6 only |
+| `-f` | Address family (BSD/macOS) |
+| `-v` | Verbose output |
+
+Combine flags freely: `netstat -tulnp` shows every listener with its process (Linux). Most flags stack in any order.
+
+See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html), [FreeBSD netstat(8)](https://www.freebsd.org/cgi/man.cgi?query=netstat&sektion=8)
+
+### Address families
+
+```sh
+netstat -4 -tln
+netstat -6 -tln
+netstat -x
+```
+<!-- {: data-highlight="-4; -6; -x"} -->
+
+Default shows all configured families. BSD and macOS select IPv6 with `-f inet6` instead of `-6`.
+
+See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
+
+## On Linux
+
+### Use ss instead
+
+| netstat | Replacement |
+| --- | --- |
+| `netstat -tlnp` | `ss -tlnp` |
+| `netstat -rn` | `ip route` |
+| `netstat -i` | `ip -s link` |
+| `netstat -g` | `ip maddr` |
+| `netstat -s` | `ss -s` |
+
+The Linux man page calls netstat 'mostly obsolete': net-tools is unmaintained and often absent. BSD and macOS still ship netstat.
+
+See: [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html)
+
+### Neighbour tools
+
+#### Owning process
+
+```sh
+sudo netstat -tlnp
+lsof -nP -iTCP -sTCP:LISTEN
+```
+<!-- {: data-highlight="-tlnp; lsof"} -->
+
+#### Port test
+
+```sh
+nc -vz example.com 443
+```
+<!-- {: data-highlight="-vz"} -->
+
+`lsof -i` lists sockets by process on any platform; `nc -vz` probes one host and port without opening shell input.
+
+See: `man lsof`, `man nc`

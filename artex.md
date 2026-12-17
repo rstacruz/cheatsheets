@@ -9,10 +9,10 @@ keywords:
   - autonomous penetration testing
   - artex docker
   - artex install
-created_at: 2026-12-15
-updated: 2026-12-15
+created_at: 2026-12-17
+updated: 2026-12-17
 tier: t1
-last_verified_at: 2026-12-15
+last_verified_at: 2026-12-17
 last_verified_with: "ARTEX 0.7.2."
 fragments:
   - "127.0.0.1:8787"
@@ -52,7 +52,7 @@ cd ARTEX
 ./install.sh
 ```
 
-Choose all-Docker; the script installs Docker when missing, writes `.env`, and builds the console, runner and sandbox images.
+Choose all-Docker; on Linux the script installs Docker when missing, writes `.env`, and builds the console, runner and sandbox images.
 
 See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
 
@@ -66,7 +66,7 @@ docker compose --profile build-only build \
 docker compose up -d
 ```
 
-Set `POSTGRES_PASSWORD` and `ARTEX_RUNNER_TOKEN` (`openssl rand -hex 32`) in `.env` first; both build commands are required.
+Set `POSTGRES_PASSWORD`, and set `ARTEX_RUNNER_TOKEN` to the output of `openssl rand -hex 32`, in `.env`; both build commands are required.
 
 See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
 
@@ -128,10 +128,12 @@ See: [How it works](https://github.com/BaaRai/ARTEX/blob/main/README.md#how-it-w
 | --- | --- |
 | `human` | Operator clicked approve or deny |
 | `rule` | String, regex, or argv-prefix rule matched |
-| `turbo` | Auto-approved while Turbo mode is on |
+| `model` | Review model approved or denied |
+| `system` | Timed out or cancelled |
+| `turbo` | Auto-approved by the task's Turbo mode |
 <!-- {: .-headers} -->
 
-Turbo never overrides a deny rule; deny-rule approvals still wait for an operator.
+Turbo is a per-task switch (default off, set at creation or overview); deny rules still wait for an operator, as do custom tools, MCP servers, and skills.
 
 See: [Control without slowing down](https://github.com/BaaRai/ARTEX/blob/main/README.md#control-without-slowing-down)
 
@@ -141,7 +143,7 @@ See: [Control without slowing down](https://github.com/BaaRai/ARTEX/blob/main/RE
 
 - Open a finding to see its bound request/response capture
 - A finding is `verified` only with proof and verbatim evidence quotes
-- Run **retest** to re-check a fix: `Still reproducible`, `Fixed`, or `Cannot confirm`
+- Run **retest** to re-check a fix: `Still reproducible`, `Fixed`, or `Inconclusive`
 
 Original evidence and reports stay attached after a retest, so a fixed finding keeps its proof trail.
 
@@ -258,11 +260,15 @@ curl -fsSLO https://raw.githubusercontent.com/BaaRai/ARTEX/main/\
 docker-compose.ghcr.yml
 curl -fsSLO https://raw.githubusercontent.com/BaaRai/ARTEX/main/\
 .env.example
+cp .env.example .env
+# set POSTGRES_PASSWORD and ARTEX_RUNNER_TOKEN
+# (ARTEX_RUNNER_TOKEN: openssl rand -hex 32)
+# pin ARTEX_IMAGE_TAG=v0.7.2; the file defaults to 0.7.1
 docker compose -f docker-compose.ghcr.yml --profile build-only pull
 docker compose -f docker-compose.ghcr.yml up -d
 ```
 
-Pulls `ghcr.io/baarai/artex` (pinned by `ARTEX_IMAGE_TAG`); the build-only pull fetches worker and egress images too.
+Pulls `ghcr.io/baarai/artex`; the build-only pull fetches worker and egress images too. Add `-f docker-compose.ghcr.yml` to later `docker compose` commands.
 
 See: [Compose stack from the prebuilt image](https://github.com/BaaRai/ARTEX/blob/main/README.md#compose-stack-from-the-prebuilt-image)
 
@@ -326,17 +332,19 @@ See: [Build from source](https://github.com/BaaRai/ARTEX/blob/main/README.md#opt
 ```bash
 ./update.sh
 ```
+<!-- {: data-highlight="./update.sh"} -->
 
 #### From prebuilt images
 
 ```bash
+export ARTEX_IMAGE_TAG=v0.7.2
 docker compose -f docker-compose.ghcr.yml \
   --profile build-only pull
 docker compose -f docker-compose.ghcr.yml up -d
 ```
-<!-- {: data-highlight="--profile build-only pull"} -->
+<!-- {: data-highlight="ARTEX_IMAGE_TAG; --profile build-only pull"} -->
 
-Upgrading swaps the program only: `pgdata`, `./data`, `./keys` and `./skills` survive; back up first.
+Upgrading swaps the program only: `pgdata`, `./data` and `./keys` survive; back up first. GHCR stacks pin `ARTEX_IMAGE_TAG` and build built-in skills into the image.
 
 See: [Updating and upgrading](https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading)
 
@@ -352,23 +360,30 @@ scripts/backup.sh --with-data
 #### Restore the database
 
 ```bash
+docker compose stop artex
+docker compose exec -T postgres sh -c \
+  'dropdb -U $POSTGRES_USER --force $POSTGRES_DB'
+docker compose exec -T postgres sh -c \
+  'createdb -U $POSTGRES_USER $POSTGRES_DB'
 gunzip -c backups/artex-db-<timestamp>.sql.gz \
   | docker compose exec -T postgres \
   sh -c 'exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
+<!-- {: data-highlight="gunzip -c"} -->
 
-A database dump without `keys/secret.key` cannot restore encrypted secrets — back up `keys/` separately.
+Restore only into an empty database; dumps need the whole `keys/` directory. On Docker Desktop, copy named volumes out first — see [back up and restore](./artex-backup-and-restore).
 
 See: [Backups](https://github.com/BaaRai/ARTEX/blob/main/README.md#backups)
 
 ### Rotate the encryption key
 
 ```bash
-ARTEX_PG_DSN="$ARTEX_PG_DSN" scripts/rotate-secrets.sh \
-  --key-dir ./keys
+# on the host, from a checkout, with ARTEX_PG_DSN set
+scripts/rotate-secrets.sh --key-dir ./keys
+docker compose restart artex
 ```
 <!-- {: data-highlight="rotate-secrets.sh"} -->
 
-Re-encrypts sealed secrets under a fresh key and invalidates sessions; plan a maintenance window.
+Re-encrypts sealed DB secrets and rotates `jwt.key` and `secret.key`, invalidating sessions; needs Go or an installed `artex` binary. Plan a maintenance window.
 
 See: [Operations](https://github.com/BaaRai/ARTEX/blob/main/docs/OPS.md)

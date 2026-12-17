@@ -9,10 +9,10 @@ keywords:
   - AI pentester
   - shannon start
   - shannon config
-created_at: 2026-12-14
-updated: 2026-12-14
+created_at: 2026-12-17
+updated: 2026-12-17
 tier: t3
-last_verified_at: 2026-12-14
+last_verified_at: 2026-12-17
 last_verified_with: "Shannon CLI 3.7.0."
 fragments:
   - "npx @keygraph"
@@ -152,7 +152,7 @@ npx @keygraph/shannon scans
 ```
 <!-- {: data-highlight="shannon scans"} -->
 
-Lists running and completed scans with the path to each report.
+Lists running scans and completed workspaces with a report (state, date, duration, workspace); `--json` adds each `reportPath`.
 
 See: [CLI commands](https://keygraph.io/docs/reference/cli/)
 
@@ -330,6 +330,7 @@ See: [AI providers](https://keygraph.io/docs/how-to/ai-providers/)
 ~/.shannon/workspaces/q1-audit/
   Security-Assessment-Report.pdf
   Security-Assessment-Report.md
+  report.sarif
   .shannon/deliverables/
   .shannon/workflow.log
 ```
@@ -346,7 +347,7 @@ ls ~/.shannon/workspaces/q1-audit/report.sarif
 ```
 <!-- {: data-highlight="report.sarif"} -->
 
-#### Output
+#### Excerpt
 
 ```text
 "locations": [

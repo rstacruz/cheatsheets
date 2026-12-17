@@ -7,9 +7,9 @@ layout: snippet
 category: Security
 parent: /shannon
 last_verified_with: "Shannon CLI 3.7.0."
-created_at: 2026-12-14
-updated: 2026-12-14
-last_verified_at: 2026-12-14
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
 links:
   - title: Source build and CLI commands
     url: https://keygraph.io/docs/how-to/source-build/

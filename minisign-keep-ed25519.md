@@ -7,8 +7,8 @@ layout: snippet
 parent: /minisign
 category: Security
 logo: { set: icon-park-outline, name: shield }
-created_at: 2026-12-07
-updated: 2026-12-07
+created_at: 2026-12-17
+updated: 2026-12-17
 last_verified_with: "minisign 2.0.0."
 links:
   - title: Minisign documentation

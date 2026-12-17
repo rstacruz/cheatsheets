@@ -8,8 +8,8 @@ layout: snippet
 parent: /infisical
 description: 'Use `infisical sm run --projectId=<project-id> -- npm start` as the Dockerfile CMD to fetch secrets at container startup, not at build time.'
 last_verified_with: "Infisical CLI 0.45.21."
-created_at: 2026-12-13
-updated: 2026-12-13
+created_at: 2026-12-17
+updated: 2026-12-17
 links:
   - title: Inject secrets into a Docker container
     url: https://infisical.com/docs/integrations/platforms/docker
@@ -62,9 +62,10 @@ docker run --rm --env INFISICAL_TOKEN \
 # bash or zsh (process substitution)
 docker run --rm \
   --env-file <(infisical secrets-manager \
-    secrets export --env=dev) \
+    secrets export --env=dev --format=json |
+    jq -r '.[] | "\(.key)=\(.value)"') \
   orders-service
 ```
 <!-- {: data-highlight="--env-file"} -->
 
-**Exports without rebuilding.** For an existing image, stream dotenv from the host via process substitution (bash/zsh); `--env-file` can't carry multiline values. See [Docker](https://infisical.com/docs/integrations/platforms/docker).
+**Streams unquoted env lines.** Default `dotenv` output wraps values in `'...'`, which Docker keeps literally; JSON piped through `jq` avoids that. Multiline values still fail. See [Docker](https://infisical.com/docs/integrations/platforms/docker).

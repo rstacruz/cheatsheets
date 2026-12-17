@@ -7,9 +7,9 @@ layout: snippet
 category: Security
 parent: /artex
 last_verified_with: "ARTEX 0.7.2."
-created_at: 2026-12-15
-updated: 2026-12-15
-last_verified_at: 2026-12-15
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
 links:
   - title: Backups
     url: https://github.com/BaaRai/ARTEX/blob/main/README.md#backups
@@ -38,7 +38,37 @@ tar -czf backups/artex-keys.tar.gz keys
 ```
 <!-- {: data-highlight="artex-keys.tar.gz"} -->
 
-**Protects the sealing key.** Without `keys/secret.key`, the JWTs and encrypted secrets in a database dump cannot be verified or decrypted. See [Operations](https://github.com/BaaRai/ARTEX/blob/main/docs/OPS.md).
+**Protects keys for SQL.** Without `keys/jwt.key` and `keys/secret.key`, sessions and encrypted secrets in a dump cannot be restored. See [Operations](https://github.com/BaaRai/ARTEX/blob/main/docs/OPS.md).
+
+### Copy Desktop volumes first
+<!-- {: .-snippet} -->
+
+```bash
+# GHCR: swap in -f docker-compose.ghcr.yml
+docker compose -f docker-compose.yml \
+  -f docker-compose.desktop.yml cp \
+  artex:/app/data ./data
+docker compose -f docker-compose.yml \
+  -f docker-compose.desktop.yml cp \
+  artex:/app/keys ./keys
+```
+<!-- {: data-highlight="cp"} -->
+
+**Copies named volumes first.** On Docker Desktop, `./data` and `./keys` are named volumes; copy them out before `backup.sh` or `tar`. See [Docker Desktop](https://github.com/BaaRai/ARTEX/blob/main/README.md#docker-desktop-on-windows-and-macos).
+
+### Empty the database first
+<!-- {: .-snippet} -->
+
+```bash
+docker compose stop artex
+docker compose exec -T postgres sh -c \
+  'dropdb -U $POSTGRES_USER --force $POSTGRES_DB'
+docker compose exec -T postgres sh -c \
+  'createdb -U $POSTGRES_USER $POSTGRES_DB'
+```
+<!-- {: data-highlight="dropdb; createdb"} -->
+
+**Recreates an empty database.** Stops `artex` and recreates the database so restore does not collide with existing schema objects. See [Backups](https://github.com/BaaRai/ARTEX/blob/main/README.md#backups).
 
 ### Restore into an empty database
 <!-- {: .-snippet} -->
@@ -50,4 +80,4 @@ gunzip -c backups/artex-db-<timestamp>.sql.gz \
 ```
 <!-- {: data-highlight="gunzip -c"} -->
 
-**Restores one timestamped dump.** Migrations are forward-only, so rolling back means restoring a pre-upgrade dump into an empty database. See [Backups](https://github.com/BaaRai/ARTEX/blob/main/README.md#backups).
+**Restores one timestamped dump.** Migrations are forward-only, so reset the database first and restore a pre-upgrade dump. See [Backups](https://github.com/BaaRai/ARTEX/blob/main/README.md#backups).

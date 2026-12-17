@@ -7,9 +7,9 @@ layout: snippet
 category: Security
 parent: /artex
 last_verified_with: "ARTEX 0.7.2."
-created_at: 2026-12-15
-updated: 2026-12-15
-last_verified_at: 2026-12-15
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
 links:
   - title: Install guide
     url: https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md
@@ -28,7 +28,7 @@ docker compose logs artex | grep "Setup token"
 ```
 <!-- {: data-highlight="Setup token"} -->
 
-**Prints the one-time token.** It appears only at startup, so remove that log line before sharing startup logs or screenshots. See [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md).
+**Prints the one-time token.** It appears only at startup; remove it before sharing logs. GHCR stacks add `-f docker-compose.ghcr.yml`. See [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md).
 
 ### Verify health, then log in
 <!-- {: .-snippet} -->

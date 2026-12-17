@@ -7,9 +7,9 @@ layout: snippet
 category: Security
 parent: /artex
 last_verified_with: "ARTEX 0.7.2."
-created_at: 2026-12-15
-updated: 2026-12-15
-last_verified_at: 2026-12-15
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
 links:
   - title: Sandbox
     url: https://github.com/BaaRai/ARTEX/blob/main/docs/SANDBOX.md

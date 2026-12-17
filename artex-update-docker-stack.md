@@ -7,9 +7,9 @@ layout: snippet
 category: Security
 parent: /artex
 last_verified_with: "ARTEX 0.7.2."
-created_at: 2026-12-15
-updated: 2026-12-15
-last_verified_at: 2026-12-15
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
 links:
   - title: Updating and upgrading
     url: https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading
@@ -28,7 +28,7 @@ scripts/backup.sh --with-data
 ```
 <!-- {: data-highlight="--with-data"} -->
 
-**Takes a pre-upgrade dump.** Migrations are forward-only, so this dump is the only way back; copy `keys/` separately too. See [Updating and upgrading](https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading).
+**Takes a pre-upgrade dump.** Needs a checkout; copy `keys/` too, and copy `data/` on Docker Desktop (it lives in a named volume). See [Updating and upgrading](https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading).
 
 ### Update from a checkout
 <!-- {: .-snippet} -->
@@ -44,10 +44,11 @@ scripts/backup.sh --with-data
 <!-- {: .-snippet} -->
 
 ```bash
+export ARTEX_IMAGE_TAG=v0.7.2
 docker compose -f docker-compose.ghcr.yml \
   --profile build-only pull
 docker compose -f docker-compose.ghcr.yml up -d
 ```
-<!-- {: data-highlight="build-only pull"} -->
+<!-- {: data-highlight="ARTEX_IMAGE_TAG; build-only pull"} -->
 
-**Pulls program and sandbox images.** `pgdata`, `./data`, `./keys` and `./skills` are untouched; restarting applies the embedded migrations. See [Updating and upgrading](https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading).
+**Updates tag and sandbox images.** Set `ARTEX_IMAGE_TAG` first; it defaults to `0.7.1`. `pgdata`, `./data` and `./keys` survive; restarting applies embedded migrations. See [Updating and upgrading](https://github.com/BaaRai/ARTEX/blob/main/README.md#updating-and-upgrading).

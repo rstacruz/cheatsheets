@@ -3,89 +3,124 @@ import cx from 'clsx'
 import HeroLineArt from './HeroLineArt.astro'
 import type { HeroLineArtKind } from './HeroLineArt.astro'
 
-type HeroIcon = { kind: HeroLineArtKind; class: string }
+type HeroIcon = { kind: HeroLineArtKind; class: string; from: [number, number] }
 
 // Positions follow the 1440×580 hero composition. On desktop the hero
 // extends 64px up behind the top nav, so the orbit canvas is taller there.
+// `from` is the offset towards the centre each icon starts at as it bursts out.
 const desktopIcons: HeroIcon[] = [
-  {
-    kind: 'terminal',
-    class:
-      'left-[6.53%] top-[17.59%] size-[42px] text-foreground min-[1024px]:size-[52px]'
-  },
   {
     kind: 'code',
     class:
-      'left-[19.24%] top-[5.69%] size-[34px] text-link min-[1024px]:size-[42px]'
-  },
-  {
-    kind: 'command',
-    class:
-      'left-[4.72%] top-[50.69%] size-[32px] text-primary min-[1024px]:size-[40px]'
-  },
-  {
-    kind: 'git',
-    class:
-      'left-[12.08%] top-[75.17%] size-[38px] text-[color:var(--highlight-text)] min-[1024px]:size-[48px]'
+      'left-[19.24%] top-[5.69%] size-[34px] text-link min-[1024px]:size-[42px]',
+    from: [34, 54]
   },
   {
     kind: 'bug',
     class:
-      'left-[76.25%] top-[4.14%] size-[32px] text-[color:var(--highlight-text)] min-[1024px]:size-[40px]'
+      'left-[76.25%] top-[4.14%] size-[32px] text-[color:var(--highlight-text)] min-[1024px]:size-[40px]',
+    from: [-38, 58]
+  },
+  {
+    kind: 'terminal',
+    class:
+      'left-[6.53%] top-[17.59%] size-[42px] text-foreground min-[1024px]:size-[52px]',
+    from: [48, 24]
   },
   {
     kind: 'book',
     class:
-      'left-[89.31%] top-[14.83%] size-[42px] text-primary min-[1024px]:size-[52px]'
+      'left-[89.31%] top-[14.83%] size-[42px] text-primary min-[1024px]:size-[52px]',
+    from: [-58, 38]
+  },
+  {
+    kind: 'command',
+    class:
+      'left-[4.72%] top-[50.69%] size-[32px] text-primary min-[1024px]:size-[40px]',
+    from: [58, 6]
   },
   {
     kind: 'layers',
     class:
-      'left-[93.82%] top-[48.79%] size-[34px] text-link min-[1024px]:size-[42px]'
-  },
-  {
-    kind: 'keyboard',
-    class:
-      'left-[85.28%] top-[73.1%] size-[42px] text-muted-foreground min-[1024px]:size-[52px]'
-  }
-]
-
-const mobileIcons: HeroIcon[] = [
-  { kind: 'code', class: 'left-[7%] top-[5%] size-[30px] text-link' },
-  {
-    kind: 'bug',
-    class: 'right-[7%] top-[5%] size-[30px] text-[color:var(--highlight-text)]'
+      'left-[93.82%] top-[48.79%] size-[34px] text-link min-[1024px]:size-[42px]',
+    from: [-68, -4]
   },
   {
     kind: 'git',
     class:
-      'left-[8%] bottom-[5%] size-[32px] text-[color:var(--highlight-text)]'
+      'left-[12.08%] top-[75.17%] size-[38px] text-[color:var(--highlight-text)] min-[1024px]:size-[48px]',
+    from: [44, -44]
   },
-  { kind: 'book', class: 'right-[8%] bottom-[5%] size-[36px] text-primary' }
+  {
+    kind: 'keyboard',
+    class:
+      'left-[85.28%] top-[73.1%] size-[42px] text-muted-foreground min-[1024px]:size-[52px]',
+    from: [-52, -46]
+  }
+]
+
+const mobileIcons: HeroIcon[] = [
+  {
+    kind: 'code',
+    class: 'left-[7%] top-[5%] size-[30px] text-link',
+    from: [28, 28]
+  },
+  {
+    kind: 'bug',
+    class: 'right-[7%] top-[5%] size-[30px] text-[color:var(--highlight-text)]',
+    from: [-28, 28]
+  },
+  {
+    kind: 'git',
+    class:
+      'left-[8%] bottom-[5%] size-[32px] text-[color:var(--highlight-text)]',
+    from: [26, -32]
+  },
+  {
+    kind: 'book',
+    class: 'right-[8%] bottom-[5%] size-[36px] text-primary',
+    from: [-28, -32]
+  }
 ]
 
 const blurredIcons: HeroIcon[] = [
   {
     kind: 'database',
-    class:
-      'left-[2%] top-[8%] size-[76px] text-primary opacity-[0.16] blur-[5px]'
+    class: 'left-[2%] top-[8%] size-[76px] text-primary blur-[5px]',
+    from: [76, 46]
   },
   {
     kind: 'cloud',
     class:
-      'right-[2%] top-[6%] size-[84px] text-[color:var(--highlight-text)] opacity-[0.15] blur-[5px]'
+      'hidden right-[12%] top-[4%] size-[72px] text-[color:var(--highlight-text)] blur-[5px] min-[1024px]:block min-[1280px]:size-[84px]',
+    from: [-58, 42]
+  },
+  {
+    kind: 'rocket',
+    class:
+      'left-[11%] top-[43%] size-[64px] text-[color:var(--highlight-text)] blur-[5px] min-[1024px]:left-[11.5%] min-[1024px]:top-[44%] min-[1024px]:size-[76px]',
+    from: [56, 8]
+  },
+  {
+    kind: 'flask',
+    class:
+      'hidden right-[13%] top-[44%] size-[72px] text-link blur-[5px] min-[1024px]:block',
+    from: [-64, 10]
   },
   {
     kind: 'shield',
-    class:
-      'left-[2%] bottom-[12%] size-[88px] text-link opacity-[0.16] blur-[5px]'
+    class: 'left-[2%] bottom-[12%] size-[88px] text-link blur-[5px]',
+    from: [80, -52]
   },
   {
     kind: 'braces',
-    class:
-      'right-[2%] bottom-[12%] size-[80px] text-primary opacity-[0.15] blur-[5px]'
+    class: 'right-[2%] bottom-[12%] size-[80px] text-primary blur-[5px]',
+    from: [-78, -46]
   }
 ]
+
+const iconStyle = (icon: HeroIcon, index: number) =>
+  `--icon-index:${index};--from-x:${icon.from[0]}px;--from-y:${icon.from[1]}px`
 
 const styles = {
   root: 'HomePage__heroArt pointer-events-none absolute inset-0 overflow-hidden',
@@ -105,8 +140,12 @@ const styles = {
 <div class={styles.root} aria-hidden="true">
   <div class={styles.canvas}>
     <div class={styles.blurredIcons}>
-      {blurredIcons.map((icon) => (
-        <HeroLineArt kind={icon.kind} class={cx(styles.blurIcon, icon.class)} />
+      {blurredIcons.map((icon, index) => (
+        <HeroLineArt
+          kind={icon.kind}
+          class={cx(styles.blurIcon, icon.class)}
+          style={iconStyle(icon, index)}
+        />
       ))}
     </div>
     <svg
@@ -115,103 +154,107 @@ const styles = {
       preserveAspectRatio="xMidYMid slice"
       fill="none"
     >
-      <g class="text-primary">
-        <circle
-          cx="660"
-          cy="300"
-          r="152"
-          stroke="currentColor"
-          opacity="0.16"
-        />
-        <circle
-          cx="660"
-          cy="300"
-          r="236"
-          stroke="currentColor"
-          stroke-dasharray="2 10"
-          opacity="0.38"
-        />
-        <circle
-          cx="660"
-          cy="300"
-          r="236"
-          class="stroke-[color:var(--highlight-text)]"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          pathLength="360"
-          stroke-dasharray="44 316"
-          transform="rotate(-128 660 300)"
-          opacity="0.8"
-        />
-        <circle
-          cx="660"
-          cy="300"
-          r="322"
-          class="stroke-border-strong"
-          opacity="0.8"
-        />
-        <circle
-          cx="660"
-          cy="300"
-          r="322"
-          stroke="currentColor"
-          stroke-width="6"
-          stroke-dasharray="1 16"
-          opacity="0.28"
-        />
-        <circle
-          cx="660"
-          cy="300"
-          r="420"
-          stroke="currentColor"
-          opacity="0.15"
-        />
-        <ellipse
-          cx="660"
-          cy="300"
-          rx="590"
-          ry="222"
-          stroke="currentColor"
-          stroke-dasharray="5 12"
-          opacity="0.2"
-          transform="rotate(-17 660 300)"
-        />
-        <ellipse
-          cx="660"
-          cy="300"
-          rx="520"
-          ry="170"
-          class="stroke-border-strong"
-          opacity="0.55"
-          transform="rotate(24 660 300)"
-        />
+      <g class="HomePage__heroOrbitLines">
+        <g class="text-primary">
+          <circle
+            cx="660"
+            cy="300"
+            r="152"
+            stroke="currentColor"
+            opacity="0.16"
+          />
+          <circle
+            cx="660"
+            cy="300"
+            r="236"
+            stroke="currentColor"
+            stroke-dasharray="2 10"
+            opacity="0.38"
+          />
+          <circle
+            cx="660"
+            cy="300"
+            r="236"
+            class="stroke-[color:var(--highlight-text)]"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            pathLength="360"
+            stroke-dasharray="44 316"
+            transform="rotate(-128 660 300)"
+            opacity="0.8"
+          />
+          <circle
+            cx="660"
+            cy="300"
+            r="322"
+            class="stroke-border-strong"
+            opacity="0.8"
+          />
+          <circle
+            cx="660"
+            cy="300"
+            r="322"
+            stroke="currentColor"
+            stroke-width="6"
+            stroke-dasharray="1 16"
+            opacity="0.28"
+          />
+          <circle
+            cx="660"
+            cy="300"
+            r="420"
+            stroke="currentColor"
+            opacity="0.15"
+          />
+          <ellipse
+            cx="660"
+            cy="300"
+            rx="590"
+            ry="222"
+            stroke="currentColor"
+            stroke-dasharray="5 12"
+            opacity="0.2"
+            transform="rotate(-17 660 300)"
+          />
+          <ellipse
+            cx="660"
+            cy="300"
+            rx="520"
+            ry="170"
+            class="stroke-border-strong"
+            opacity="0.55"
+            transform="rotate(24 660 300)"
+          />
+        </g>
       </g>
 
-      <g class="text-primary" stroke="currentColor" opacity="0.35">
-        <path d="M212 108h12M218 102v12" />
-        <path d="M1088 82h12M1094 76v12" />
-        <path d="M968 512h12M974 506v12" />
-        <path d="M352 478h12M358 472v12" />
-      </g>
+      <g class="HomePage__heroOrbitMarks">
+        <g class="text-primary" stroke="currentColor" opacity="0.35">
+          <path d="M212 108h12M218 102v12" />
+          <path d="M1088 82h12M1094 76v12" />
+          <path d="M968 512h12M974 506v12" />
+          <path d="M352 478h12M358 472v12" />
+        </g>
 
-      <circle
-        cx="896"
-        cy="300"
-        r="4.5"
-        class="text-primary"
-        fill="var(--background)"
-        stroke="currentColor"
-        stroke-width="1.5"
-        opacity="0.7"
-      />
-      <circle
-        cx="424"
-        cy="300"
-        r="3"
-        class="text-primary"
-        fill="currentColor"
-        opacity="0.45"
-      />
+        <circle
+          cx="896"
+          cy="300"
+          r="4.5"
+          class="text-primary"
+          fill="var(--background)"
+          stroke="currentColor"
+          stroke-width="1.5"
+          opacity="0.7"
+        />
+        <circle
+          cx="424"
+          cy="300"
+          r="3"
+          class="text-primary"
+          fill="currentColor"
+          opacity="0.45"
+        />
+      </g>
     </svg>
 
     <div class={styles.desktopIcons}>
@@ -219,7 +262,7 @@ const styles = {
         <HeroLineArt
           kind={icon.kind}
           class={cx(styles.icon, icon.class)}
-          style={`--icon-index:${index}`}
+          style={iconStyle(icon, index)}
         />
       ))}
     </div>
@@ -229,7 +272,7 @@ const styles = {
         <HeroLineArt
           kind={icon.kind}
           class={cx(styles.icon, icon.class)}
-          style={`--icon-index:${index}`}
+          style={iconStyle(icon, index)}
         />
       ))}
     </div>
@@ -238,18 +281,63 @@ const styles = {
 </div>
 
 <style is:global>
+  .HomePage__heroOrbitLines,
+  .HomePage__heroOrbitMarks {
+    transform-box: view-box;
+    transform-origin: 660px 300px;
+  }
+
+  .HomePage__heroBlurIcon {
+    --hero-blur-opacity: 0.16;
+
+    opacity: var(--hero-blur-opacity);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .HomePage__heroBlurIcon {
+      --hero-blur-opacity: 0.26;
+    }
+  }
+
+  :root[data-theme='dark'] .HomePage__heroBlurIcon {
+    --hero-blur-opacity: 0.26;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .HomePage__heroOrbits {
-      animation: home-hero-orbits-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    .HomePage__heroOrbitLines {
+      animation: home-hero-orbits-in 1400ms cubic-bezier(0.16, 1, 0.3, 1) 20ms
+        both;
+    }
+
+    .HomePage__heroOrbitMarks {
+      animation: home-hero-orbit-marks-in 900ms cubic-bezier(0.16, 1, 0.3, 1)
+        300ms both;
+    }
+
+    .HomePage__heroBlurIcon {
+      animation: home-hero-blur-in 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: calc(var(--icon-index, 0) * 55ms + 20ms);
     }
 
     .HomePage__heroIcon {
-      animation: home-hero-icon-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-      animation-delay: calc(var(--icon-index, 0) * 70ms + 200ms);
+      animation: home-hero-icon-in 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: calc(var(--icon-index, 0) * 52ms + 130ms);
     }
   }
 
   @keyframes home-hero-orbits-in {
+    from {
+      opacity: 0;
+      transform: rotate(-18deg) scale(0.94);
+    }
+
+    to {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes home-hero-orbit-marks-in {
     from {
       opacity: 0;
       transform: scale(0.96);
@@ -261,10 +349,22 @@ const styles = {
     }
   }
 
+  @keyframes home-hero-blur-in {
+    from {
+      opacity: 0;
+      transform: translate3d(var(--from-x, 0), var(--from-y, 0), 0) scale(0.52);
+    }
+
+    to {
+      opacity: var(--hero-blur-opacity);
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
   @keyframes home-hero-icon-in {
     from {
       opacity: 0;
-      transform: translate3d(0, 8px, 0) scale(0.92);
+      transform: translate3d(var(--from-x, 0), var(--from-y, 0), 0) scale(0.64);
     }
 
     to {

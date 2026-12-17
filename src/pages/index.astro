@@ -96,13 +96,13 @@ const styles = {
   heroContent:
     'HomePage__heroContent flex w-full max-w-[960px] flex-col items-center',
   title: cx(
-    'SiteHeading__h1',
+    'SiteHeading__h1 HomePage__heroTitle',
     typeStyles.manrope,
     'text-balance text-6xl text-heading'
   ),
   titleEmphasis: 'font-playfair font-medium italic tracking-[-0.01em]',
   tagline:
-    'SiteHeading__tagline mt-5 max-w-[544px] text-balance text-base text-foreground md:text-lg',
+    'SiteHeading__tagline HomePage__heroTagline mt-5 max-w-[544px] text-balance text-base text-foreground md:text-lg',
   search: 'HomePage__heroSearch mt-8 w-full max-w-[620px]',
   quickLinks:
     'HomePage__quickLinks mt-6 flex flex-wrap items-center justify-center gap-2',
@@ -173,6 +173,56 @@ const styles = {
             grid-template-rows 220ms ease-out,
             visibility 0s 0s;
         }
+        .HomePage__heroTitle {
+          animation: home-hero-copy-in 760ms cubic-bezier(0.16, 1, 0.3, 1) 150ms
+            both;
+        }
+        .HomePage__heroTagline {
+          animation: home-hero-copy-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 260ms
+            both;
+        }
+        .HomePage__heroSearch {
+          animation: home-hero-search-in 780ms cubic-bezier(0.16, 1, 0.3, 1)
+            370ms both;
+        }
+        .HomePage__quickLinksLabel {
+          animation: home-hero-copy-in 560ms cubic-bezier(0.16, 1, 0.3, 1) 500ms
+            both;
+        }
+        .HomePage__quickLink {
+          animation: home-hero-chip-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+          animation-delay: calc(var(--quick-link-index, 0) * 45ms + 540ms);
+        }
+      }
+      @keyframes home-hero-copy-in {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 14px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+      @keyframes home-hero-search-in {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 16px, 0) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+      }
+      @keyframes home-hero-chip-in {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 10px, 0) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1);
+        }
       }
       [data-nav-group-list] {
         grid-template-rows: 0fr;
@@ -227,11 +277,12 @@ const styles = {
         </div>
         <nav class={styles.quickLinks} aria-label="Popular cheatsheets">
           <span class={styles.quickLinksLabel}>{t.popular}</span>
-          {quickLinks.map((page) => (
+          {quickLinks.map((page, index) => (
             <a
               class={styles.quickLink}
               href={`/${page.slug}`}
               title={page.frontmatter.title ?? page.slug}
+              style={`--quick-link-index:${index}`}
             >
               <span aria-hidden="true">/</span>
               {page.slug}

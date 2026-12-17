@@ -12,6 +12,8 @@ export type HeroLineArtKind =
   | 'cloud'
   | 'braces'
   | 'shield'
+  | 'rocket'
+  | 'flask'
 
 export type Props = {
   kind: HeroLineArtKind
@@ -115,6 +117,19 @@ const { kind, class: className, style } = Astro.props as Props
     <>
       <path d="M24 5 39 11v11c0 9-6 16-15 21C15 38 9 31 9 22V11L24 5Z" />
       <path d="m17 24 5 5 9-10" />
+    </>
+  )}
+  {kind === 'rocket' && (
+    <>
+      <path d="M24 4c8 6 11 15 9 25H15C13 19 16 10 24 4Z" />
+      <circle cx="24" cy="18" r="4" />
+      <path d="m15 21-6 8 7-2m17-6 6 8-7-2M20 29l-2 9 6-4 6 4-2-9" />
+    </>
+  )}
+  {kind === 'flask' && (
+    <>
+      <path d="M19 4h10M21 4v12L12 36a5 5 0 0 0 4.5 7h15A5 5 0 0 0 36 36L27 16V4" />
+      <path d="M17 28h14" />
     </>
   )}
 </svg>

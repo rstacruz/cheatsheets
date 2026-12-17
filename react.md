@@ -50,7 +50,6 @@ links:
 ```sh
 npm install react react-dom
 ```
-<!-- {: data-highlight="react react-dom"} -->
 
 TypeScript projects also need `@types/react` and `@types/react-dom`.
 
@@ -62,7 +61,7 @@ See: [Installation](https://react.dev/learn/installation)
 import { createRoot } from 'react-dom/client'
 createRoot(document.getElementById('root')).render(<App />)
 ```
-<!-- {: data-highlight="createRoot"} -->
+<!-- {: data-highlight="createRoot("} -->
 
 The automatic JSX runtime (v17+) means no `import React`. See: [createRoot](https://react.dev/reference/react-dom/client/createRoot)
 
@@ -93,7 +92,7 @@ function Hello({ name }) {
 }
 ```
 
-<!-- {: data-highlight='"greeting"'} -->
+<!-- {: data-highlight="function Hello"} -->
 
 Capitalised functions that return JSX. See: [Your first component](https://react.dev/learn/your-first-component)
 
@@ -114,7 +113,7 @@ Capitalised functions that return JSX. See: [Your first component](https://react
 </>
 ```
 
-<!-- {: data-highlight="LoginButton"} -->
+<!-- {: data-highlight="isLoggedIn ?; unread > 0 &&"} -->
 
 `{}` embeds expressions, attributes are camelCase and `<>…</>` is a fragment; `null` and booleans render nothing. See: [Writing markup with JSX](https://react.dev/learn/writing-markup-with-jsx)
 
@@ -138,7 +137,7 @@ function Avatar({ src, alt, size = 64 }) {
 />
 ```
 
-<!-- {: data-highlight="Avatar"} -->
+<!-- {: data-highlight="{ src, alt, size = 64 }"} -->
 
 Defaults come from parameters (v19 dropped function defaultProps; classes keep theirs); spread extras with `{...props}`. See: [Passing props](https://react.dev/learn/passing-props-to-a-component)
 
@@ -172,7 +171,7 @@ Keys must be stable and unique among siblings. See: [Rendering lists](https://re
 </form>
 ```
 
-<!-- {: data-highlight="e.preventDefault"} -->
+<!-- {: data-highlight="e.preventDefault()"} -->
 
 Pass the handler, not a call, and wrap arguments in an arrow; call `e.preventDefault()` to stop browser defaults. See: [Responding to events](https://react.dev/learn/responding-to-events)
 
@@ -218,7 +217,7 @@ function Parent() {
   return <Search value={query} onChange={setQuery} />
 }
 ```
-<!-- {: data-highlight="onChange={setQuery}"} -->
+<!-- {: data-highlight="value={query}; onChange={setQuery}"} -->
 
 Move shared state to the closest common parent and pass value + setter down. See: [Sharing state](https://react.dev/learn/sharing-state-between-components)
 
@@ -267,7 +266,7 @@ function Submit() {
   return <button disabled={pending}>Save</button>
 }
 ```
-<!-- {: data-highlight="useFormStatus"} -->
+<!-- {: data-highlight="useFormStatus()"} -->
 
 An action prop takes a function (sync or async) that React runs in a Transition; `useOptimistic` shows an optimistic result. See: [useActionState](https://react.dev/reference/react/useActionState)
 
@@ -304,7 +303,7 @@ useEffect(() => {
 }, [roomId])  // re-runs when roomId changes
 ```
 
-<!-- {: data-highlight="connection.disconnect"} -->
+<!-- {: data-highlight="connection.disconnect()"} -->
 
 #### Interval
 
@@ -334,7 +333,7 @@ useEffect(() => {
 }, [id])
 ```
 
-<!-- {: data-highlight="controller.abort"} -->
+<!-- {: data-highlight="controller.abort()"} -->
 
 Abort in the cleanup to drop stale responses, ignoring the expected `AbortError`. See: [Fetching data](https://react.dev/reference/react/useEffect#fetching-data-with-effects)
 
@@ -368,7 +367,7 @@ useEffect(() => {
 })
 ```
 
-<!-- {: data-highlight="setFullName"} -->
+<!-- {: data-highlight="const fullName = first + ' ' + last"} -->
 
 Don't use effects to transform data or to react to events. See: [You might not need an effect](https://react.dev/learn/you-might-not-need-an-effect)
 
@@ -382,7 +381,7 @@ import { Activity } from 'react'
   <Sidebar />
 </Activity>
 ```
-<!-- {: data-highlight="Activity"} -->
+<!-- {: data-highlight="<Activity"} -->
 
 Hides children with `display: none`, unmounts effects, and keeps their state and DOM. See: [Activity](https://react.dev/reference/react/Activity)
 
@@ -394,7 +393,7 @@ import { ViewTransition } from 'react'
   <Page />
 </ViewTransition>
 ```
-<!-- {: data-highlight="ViewTransition"} -->
+<!-- {: data-highlight="<ViewTransition"} -->
 
 Animates enter, exit, update and share for transitions and Suspense reveals. See: [ViewTransition](https://react.dev/reference/react/ViewTransition) · [addTransitionType](https://react.dev/reference/react/addTransitionType)
 
@@ -421,7 +420,7 @@ return <input ref={inputRef} />
   }}
 />
 ```
-<!-- {: data-highlight="node.blur"} -->
+<!-- {: data-highlight="node.blur()"} -->
 
 A mutable `.current` box that persists without re-rendering. See: [useRef](https://react.dev/reference/react/useRef)
 
@@ -469,7 +468,7 @@ Exposes a custom imperative API instead of the DOM node; rarely needed. See: [us
 import { createPortal } from 'react-dom'
 createPortal(<Modal />, document.getElementById('modal-root'))
 ```
-<!-- {: data-highlight="createPortal"} -->
+<!-- {: data-highlight="createPortal("} -->
 
 #### Inner HTML
 
@@ -494,7 +493,7 @@ function Toolbar() {
 }
 ```
 
-<!-- {: data-highlight="useContext"} -->
+<!-- {: data-highlight="createContext; useContext"} -->
 
 Context passes data down without prop drilling; v19 renders `<Context>` itself as the provider. See: [useContext](https://react.dev/reference/react/useContext)
 
@@ -508,7 +507,7 @@ function useTheme() {
 }
 ```
 
-<!-- {: data-highlight="'useTheme needs a provider'"} -->
+<!-- {: data-highlight="useTheme"} -->
 
 Wrapping `useContext` names the value and fails loudly outside a provider. See: [useContext](https://react.dev/reference/react/useContext)
 
@@ -539,11 +538,11 @@ function useOnlineStatus() {
 }
 ```
 
-<!-- {: data-highlight="online"} -->
+<!-- {: data-highlight="useOnlineStatus"} -->
 
 A custom hook is just a function that calls other hooks. See: [Custom hooks](https://react.dev/learn/reusing-logic-with-custom-hooks)
 
-### useId and useDebugValue
+### useId
 
 ```jsx
 const id = useId()
@@ -552,7 +551,7 @@ const id = useId()
 ```
 <!-- {: data-highlight="useId"} -->
 
-`useId` gives SSR-safe ids for accessibility; `useDebugValue(label)` labels a hook in DevTools. See: [useId](https://react.dev/reference/react/useId)
+`useId` gives SSR-safe ids for accessibility. See: [useId](https://react.dev/reference/react/useId)
 
 [React hooks cheatsheet](./react-hooks)
 <!-- {: .-crosslink} -->
@@ -569,7 +568,7 @@ const visible = useMemo(() => filter(items, query), [items, query])
 const onSelect = useCallback(id => setSelected(id), [])
 ```
 
-<!-- {: data-highlight="useMemo"} -->
+<!-- {: data-highlight="memo; useMemo; useCallback"} -->
 
 Cache components and values only when measurement shows a need — [React Compiler 1.0](https://react.dev/blog/2025/10/07/react-compiler-1) (stable since Oct 2025) auto-memoises, removing most manual calls. See: [memo](https://react.dev/reference/react/memo)
 
@@ -646,7 +645,7 @@ hydrateRoot(
 )
 ```
 
-<!-- {: data-highlight="document.getElementById"} -->
+<!-- {: data-highlight="hydrateRoot"} -->
 
 Hydration markup must match the client render. See: [Client APIs](https://react.dev/reference/react-dom/client)
 
@@ -658,7 +657,7 @@ Hydration markup must match the client render. See: [Client APIs](https://react.
 import { renderToString } from 'react-dom/server'
 const html = renderToString(<App />)  // sync, no streaming
 ```
-<!-- {: data-highlight="renderToString"} -->
+<!-- {: data-highlight="renderToString("} -->
 
 #### Streaming and prerendering
 
@@ -666,7 +665,7 @@ const html = renderToString(<App />)  // sync, no streaming
 import { prerender } from 'react-dom/static'
 const { prelude } = await prerender(<App />)
 ```
-<!-- {: data-highlight="prerender"} -->
+<!-- {: data-highlight="prerender("} -->
 
 `renderToPipeableStream` (Node) and `renderToReadableStream` (web) stream with Suspense.
 
@@ -701,7 +700,7 @@ import { preload, prefetchDNS } from 'react-dom'
 preload('/font.woff2', { as: 'font' })
 prefetchDNS('https://cdn.example.com')
 ```
-<!-- {: data-highlight="preload; prefetchDNS"} -->
+<!-- {: data-highlight="preload(; prefetchDNS("} -->
 
 React hoists metadata tags to `<head>`; `preload`, `preinit`, `preconnect` and `prefetchDNS` emit resource hints.
 

@@ -202,13 +202,13 @@ See: [OPTIONAL MATCH](https://neo4j.com/docs/cypher-manual/current/clauses/optio
 ```cypher
 MATCH (p:Person)
 WHERE NOT EXISTS {
-  MATCH (p)-[:WORKS_AT]->(:Company)
+  MATCH (p)--()
 }
 RETURN p.name
 ```
 <!-- {: data-highlight="NOT EXISTS"} -->
 
-`NOT EXISTS { ... }` keeps nodes with no matching pattern; the inner `MATCH` is not returned.
+`NOT EXISTS { ... }` keeps nodes with no matching pattern; `(p)--()` checks any relationship in either direction.
 
 See: [EXISTS subqueries](https://neo4j.com/docs/cypher-manual/current/subqueries/existential/)
 

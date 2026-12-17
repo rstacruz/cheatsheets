@@ -39,7 +39,7 @@ MATCH (:Person {name: 'Ada'})-[r:WORKS_AT]->
   (:Company {name: 'Acme'})
 DELETE r
 ```
-<!-- {: data-highlight="(:Company {name: 'Acme'})"} -->
+<!-- {: data-highlight="(:Person {name: 'Ada'});(:Company {name: 'Acme'})"} -->
 
 **Targets both endpoints.** Bind both nodes and the relationship type when only one specific connection should go. See [DELETE](https://neo4j.com/docs/cypher-manual/current/clauses/delete/).
 

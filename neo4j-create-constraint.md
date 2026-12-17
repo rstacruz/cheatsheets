@@ -47,7 +47,7 @@ REQUIRE r.order IS UNIQUE
 ```
 <!-- {: data-highlight="()-[r:WORKS_AT]-()"} -->
 
-**Constrains relationship properties.** Relationship uniqueness uses `()-[r:TYPE]-()` around the pattern and requires one type and property. See [Create constraints](https://neo4j.com/docs/cypher-manual/current/schema/constraints/create-constraints/).
+**Constrains relationship properties.** Relationship uniqueness uses `()-[r:TYPE]-()` around the pattern and accepts one property or a composite list. See [Create constraints](https://neo4j.com/docs/cypher-manual/current/schema/constraints/create-constraints/).
 
 ### Require composite unique
 <!-- {: .-snippet} -->

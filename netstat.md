@@ -127,14 +127,14 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 | `-n` | Numeric addresses and ports |
 | `-t` | TCP sockets |
 | `-u` | UDP sockets |
-| `-x` | Unix-domain sockets |
+| `-x` | Unix-domain sockets (Linux) |
 | `-p` | Owning process (Linux) |
 | --- | --- |
 | `-r` | Routing table |
 | `-i` | Interface statistics |
 | `-s` | Protocol statistics |
 | `-g` | Multicast group memberships |
-| `-c` | Repeat every second |
+| `-c` | Repeat every second (Linux) |
 | `-e` | Extended information (Linux) |
 | `-o` | TCP timers (Linux) |
 | --- | --- |
@@ -179,7 +179,7 @@ See: [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html)
 
 ```sh
 sudo netstat -tlnp
-lsof -nP -iTCP -sTCP:LISTEN
+sudo lsof -nP -iTCP -sTCP:LISTEN
 ```
 <!-- {: data-highlight="-tlnp; lsof"} -->
 

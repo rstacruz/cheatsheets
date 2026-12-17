@@ -26,7 +26,7 @@ netstat -i
 ```
 <!-- {: data-highlight="-i"} -->
 
-**Lists interfaces with counters.** RX/TX columns count packets and bytes; ERR and DRP flag loss worth investigating. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
+**Lists interfaces with counters.** RX/TX OK columns count packets; ERR and DRP flag loss worth investigating. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 
 ### Extended counters
 <!-- {: .-snippet} -->

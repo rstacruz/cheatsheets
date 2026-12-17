@@ -24,11 +24,11 @@ links:
 <!-- {: .-snippet} -->
 
 ```sh
-ss -tlnp
+sudo ss -tlnp
 ```
 <!-- {: data-highlight="-tlnp"} -->
 
-**Lists listeners with processes.** `ss` shows the same sockets, including PID and program, without the net-tools package. See [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html).
+**Lists listeners with processes.** `ss` shows the same sockets, including PID and program under sudo, without the net-tools package. See [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html).
 
 ### Routing table
 <!-- {: .-snippet} -->

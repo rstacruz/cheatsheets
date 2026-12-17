@@ -1,0 +1,246 @@
+---
+title: Netcat (nc)
+subtitle: TCP/UDP socket tool
+logo: { set: icon-park-outline, name: network-tree }
+category: Networking
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
+last_verified_with: "OpenBSD nc (LibreSSL 4.4.1)."
+tier: t2
+fragments:
+  - "nc -zv"
+  - "nc -l 1234"
+  - "nc -lk"
+  - "-w 2"
+  - "-u"
+  - "-v"
+  - "-N"
+  - "-n"
+  - "-4"
+  - "-p 31337"
+  - "-s addr"
+  - "20-30"
+  - "-x proxy"
+  - "nc -c"
+keywords:
+  - nc test port
+  - netcat port scan
+  - netcat listen
+  - netcat file transfer
+intro: |
+  [OpenBSD netcat](https://man.openbsd.org/nc.1) opens arbitrary TCP and UDP connections and listens. This reference covers connecting, listening, scanning, and file transfer.
+links:
+  - title: nc man page
+    url: https://man.openbsd.org/nc.1
+  - title: Ncat user guide
+    url: https://nmap.org/ncat/guide/
+---
+
+## Getting started
+
+### Test a port
+<!-- {: .-prime} -->
+
+```bash
+nc -zv -w 2 example.com 443
+```
+<!-- {: data-highlight="-zv"} -->
+
+`-z` sends nothing and `-v` reports the outcome. Exit 0 means open; 1 means closed or timed out.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+### Connect to a server
+
+```bash
+nc -w 5 example.com 80
+```
+<!-- {: data-highlight="-w 5"} -->
+
+Typing sends lines and replies print until EOF (Ctrl+D). `-N` closes the socket at EOF, which some servers require.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+## Talking to servers
+
+### Send a raw request
+
+```bash
+printf "GET / HTTP/1.0\r\n\r\n" | nc -N example.com 80
+```
+<!-- {: data-highlight="GET / HTTP/1.0"} -->
+
+Headers print with the body. `-N` half-closes after stdin ends so the server knows the request is complete.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+### Read a banner
+
+```bash
+nc -w 2 example.com 25
+```
+<!-- {: data-highlight="-w 2"} -->
+
+Many services greet first (SMTP, SSH). Connect and read the greeting; `-w` bounds the wait when a service stays silent.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+## Listening
+
+### Listen for a connection
+
+```bash
+nc -lv 1234
+```
+<!-- {: data-highlight="-lv"} -->
+
+Senders' text prints here and stdin goes back. `-v` reports the bind and each connection on standard error.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+### Keep listening
+
+```bash
+nc -lkv 1234
+```
+<!-- {: data-highlight="-lk"} -->
+
+Without `-k` the listener exits after one connection. With it, `nc` accepts the next connection on the same port.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+### Listen over UDP
+
+```bash
+nc -luv 1234
+```
+<!-- {: data-highlight="-luv"} -->
+
+UDP has no connection to accept; datagrams from any sender print as they arrive. `-k` keeps the listener bound between senders.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+## Scanning
+
+### Scan a port range
+
+```bash
+nc -zvn -w 1 127.0.0.1 20-30
+```
+<!-- {: data-highlight="20-30"} -->
+
+#### Output
+
+```text
+Connection to 127.0.0.1 22 port [tcp/*] succeeded!
+```
+
+`-n` skips DNS lookups, so service names print as `*`. Refusals print on standard error; only successes print this line.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+### Scan individual ports
+
+```bash
+for port in 22 80 443; do
+  nc -zn -w 1 example.com $port
+done
+```
+<!-- {: data-highlight="for port in 22 80 443"} -->
+
+OpenBSD `nc` takes one port or one range, so loop over individual ports. Exit status is 0 if any port answers.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+## Transferring files
+
+### Transfer a file
+
+#### Receiver
+
+```bash
+nc -l 1234 > file.out
+```
+<!-- {: data-highlight="-l 1234"} -->
+
+#### Sender
+
+```bash
+nc -N example.com 1234 < file.in
+```
+<!-- {: data-highlight="-N"} -->
+
+Start the receiver first; the sender connects to it. `-N` closes the socket at end of file so the receiver exits.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+### Transfer a directory
+
+#### Sender
+
+```bash
+tar -cf - mydir | nc -N example.com 1234
+```
+
+#### Receiver
+
+```bash
+nc -l 1234 | tar -xvf -
+```
+
+`tar` streams the tree over the socket; no temporary archive lands on either machine. Run the receiver first.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+## Options and variants
+
+### Common options
+<!-- {: .-full-width} -->
+
+| Flag | Description |
+| --- | --- |
+| `-v` | Verbose reporting on standard error |
+| `-z` | Scan only: connect, report, send nothing |
+| `-l` | Listen for inbound connections |
+| `-k` | Keep listening after each connection |
+| `-u` | Use UDP instead of TCP |
+| `-w timeout` | Timeout for connects and idle reads |
+| `-N` | Shut down socket after EOF on stdin |
+| --- | --- |
+| `-n` | Skip DNS resolution (IP addresses only) |
+| `-4` | Use IPv4 only |
+| `-6` | Use IPv6 only |
+| `-s addr` | Bind to a local source address |
+| `-p port` | Bind to a local source port |
+| --- | --- |
+| `-i sec` | Pause between scanned ports or lines |
+| `-r` | Randomize port order in a range |
+| `-x addr` | Connect through a SOCKS or HTTP proxy |
+| `-c` | Negotiate TLS (OpenBSD builds) |
+<!-- {: .-headers} -->
+
+Every flag here is OpenBSD `nc`; GNU netcat and Ncat reuse some letters with different meanings.
+
+See: [nc man page](https://man.openbsd.org/nc.1)
+
+### Variants
+
+- **OpenBSD nc** macOS, BSDs, and Debian/Ubuntu `netcat-openbsd`: `-l` takes the port directly (`nc -l 1234`), and `-e` checks a TLS peer name.
+- **GNU netcat** Traditional Linux `nc`: `-lp port` listens, `-e` runs a program, and `-q` waits after EOF instead of closing.
+- **Ncat** Ships with Nmap: `--ssl` encrypts, `--exec` runs a program, and `--chat` brokers clients that cannot reach each other.
+<!-- {: .-term-tiles} -->
+
+Same name, different flags: `nc -e /bin/bash` runs a shell on GNU/Ncat but fails on OpenBSD. Check `nc -h` before scripting flags.
+
+See: [Ncat guide](https://nmap.org/ncat/guide/), [nc man page](https://man.openbsd.org/nc.1)
+
+## Also see
+
+### Related tools
+
+[How to test a port with nc cheatsheet](./nc-test-port)
+<!-- {: .-crosslink} -->
+
+- [SSH cheatsheet](./ssh)
+- [SCP cheatsheet](./scp)

@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: radar-two }
 category: Networking
 layout: snippet
 parent: /netstat
-description: "Run `netstat -i` to show per-interface packet counts and errors; add -e for extended counters and -s for protocol totals."
+description: "Run `netstat -i` to show per-interface packet counts and errors; add -e for extended counters and -s for protocol statistics."
 last_verified_with: "net-tools 2.10."
 created_at: 2026-12-17
 updated: 2026-12-17
@@ -38,7 +38,7 @@ netstat -ie
 
 **Extends the interface table.** `-e` adds addresses and detailed counters (the MAC address on Linux); repeat `-e` for maximum detail. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 
-### Protocol totals
+### Protocol statistics
 <!-- {: .-snippet} -->
 
 ```sh

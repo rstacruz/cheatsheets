@@ -28,7 +28,7 @@ netstat -rn
 ```
 <!-- {: data-highlight="-rn"} -->
 
-**Prints the IPv4 routing table.** `-n` skips DNS lookups. `U` marks a direct route and `G` a route via a gateway. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
+**Prints the IPv4 routing table.** `-n` skips name lookups. `U` marks a direct route and `G` a route via a gateway. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 
 ### IPv6 routes
 <!-- {: .-snippet} -->
@@ -49,4 +49,4 @@ netstat -r
 ```
 <!-- {: data-highlight="-r"} -->
 
-**Resolves host and service names.** Without `-n`, netstat looks names up, which is slower but readable on a trusted LAN. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
+**Resolves host and service names.** Without `-n`, netstat resolves names, which is slower but easier to read. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).

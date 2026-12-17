@@ -9,7 +9,7 @@ last_verified_at: 2026-12-17
 last_verified_with: "net-tools 2.10, iproute2 7.3.0."
 tier: t3
 fragments:
-  - "netstat -an"
+  - "netstat -tan"
   - "netstat -tln"
   - "-tulnp"
   - "-rn"
@@ -43,11 +43,10 @@ links:
 ```sh
 netstat -tln
 netstat -tuln
-netstat -an | grep LISTEN
 ```
-<!-- {: data-highlight="-tln; -tuln; -an"} -->
+<!-- {: data-highlight="-tln; -tuln"} -->
 
-Rows with State `LISTEN` accept connections. `-n` keeps hosts and ports numeric; without it, names are resolved.
+Rows with State `LISTEN` accept connections. `-n` skips name lookups. On Linux, add `-p` under `sudo` to name the owning process.
 
 See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 
@@ -75,7 +74,7 @@ netstat -c -tln
 
 See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 
-## Routing and interfaces
+## Routing, interfaces, and protocol statistics
 <!-- {: .-three-column} -->
 
 ### Routing table
@@ -146,7 +145,7 @@ Combine flags freely: `netstat -tulnp` shows every listener with its process (Li
 
 See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html), [FreeBSD netstat(8)](https://www.freebsd.org/cgi/man.cgi?query=netstat&sektion=8)
 
-### Address families
+### Address families and Unix sockets
 
 ```sh
 netstat -4 -tln
@@ -159,9 +158,9 @@ Default shows all configured families. macOS selects IPv6 with `-f inet6`; Linux
 
 See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 
-## On Linux
+## Linux replacements and helpers
 
-### Use ss instead
+### Use iproute2 instead
 
 | netstat | Replacement |
 | --- | --- |

@@ -26,7 +26,7 @@ netstat -tln
 ```
 <!-- {: data-highlight="-tln"} -->
 
-**Lists TCP listening sockets.** `-n` keeps addresses and ports numeric, so no DNS delay. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
+**Lists TCP listening sockets.** `-n` skips name lookups, keeping addresses and ports numeric. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 
 ### UDP and Unix ports
 <!-- {: .-snippet} -->

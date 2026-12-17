@@ -1,6 +1,6 @@
 ---
-title: How to replace netstat with ss on Linux
-link_title: Replace netstat with ss
+title: How to replace netstat with iproute2 on Linux
+link_title: Replace netstat with iproute2
 subtitle: iproute2 commands for common views
 logo: { set: icon-park-outline, name: radar-two }
 category: Networking
@@ -49,3 +49,23 @@ ip -s link
 <!-- {: data-highlight="-s"} -->
 
 **Shows interface counters.** `-s` adds RX/TX packet and error counters to each interface. See [ip-link(8)](https://man7.org/linux/man-pages/man8/ip-link.8.html).
+
+### Multicast groups
+<!-- {: .-snippet} -->
+
+```sh
+ip maddr
+```
+<!-- {: data-highlight="ip maddr"} -->
+
+**Lists multicast memberships.** `ip maddr` replaces `netstat -g`, showing groups per interface. See [ip(8)](https://man7.org/linux/man-pages/man8/ip.8.html).
+
+### Protocol statistics
+<!-- {: .-snippet} -->
+
+```sh
+nstat
+```
+<!-- {: data-highlight="nstat"} -->
+
+**Prints protocol statistics.** `nstat` shows the kernel counters behind `netstat -s`; `ss -s` only counts sockets. See [nstat(8)](https://man7.org/linux/man-pages/man8/nstat.8.html).

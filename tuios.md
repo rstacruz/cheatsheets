@@ -7,7 +7,7 @@ created_at: 2026-12-18
 updated: 2026-12-18
 last_verified_at: 2026-12-18
 last_verified_with: "tuios 0.13.3."
-tier: t1
+tier: t2
 fragments:
   - "tuios"
   - "tuios new work"
@@ -49,24 +49,6 @@ links:
 ---
 
 ## Getting started
-
-### Install
-
-#### Homebrew
-
-```bash
-brew install tuios
-```
-
-#### Go
-
-```bash
-go install github.com/Gaurav-Gosain/tuios/cmd/tuios@latest
-```
-
-Also on AUR (`tuios-bin`), Nix, Docker and the release archives; `tuios --version` prints the version and emulator backend.
-
-See: [Install](https://tuios.dev/docs/getting-started#install)
 
 ### Start and attach
 <!-- {: .-prime} -->
@@ -132,7 +114,7 @@ See: [Default keys](https://tuios.dev/docs/default-keys#window-mode)
 | --- | --- |
 | `t` or `Ctrl+B Space` | Toggle tiling |
 | `-` or `Ctrl+B -` | Split below |
-| `\|` or `Ctrl+B \|` | Split right |
+| `|` or `Ctrl+B |` | Split right |
 | `H J K L` | Swap with neighbour |
 | `=` or `Ctrl+B =` | Equalize splits |
 | `z` | Zoom the focused window |

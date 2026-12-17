@@ -156,6 +156,7 @@ MERGE (p)-[:WORKS_AT]->(c)
 See: [MERGE](https://neo4j.com/docs/cypher-manual/current/clauses/merge/)
 
 ## Shape results
+<!-- {: .-three-column} -->
 
 ### Sort and limit
 
@@ -175,7 +176,8 @@ See: [ORDER BY](https://neo4j.com/docs/cypher-manual/current/clauses/order-by/),
 
 ```cypher
 MATCH (p:Person)-[:WORKS_AT]->(c:Company)
-RETURN c.name AS company, count(*) AS people
+RETURN c.name AS company,
+  count(*) AS people
 ORDER BY people DESC
 ```
 <!-- {: data-highlight="count(*)"} -->
@@ -188,7 +190,8 @@ See: [Aggregating functions](https://neo4j.com/docs/cypher-manual/current/functi
 
 ```cypher
 MATCH (p:Person)
-OPTIONAL MATCH (p)-[:WORKS_AT]->(c:Company)
+OPTIONAL MATCH (p)-[:WORKS_AT]->
+  (c:Company)
 RETURN p.name, c.name AS company
 ```
 <!-- {: data-highlight="OPTIONAL MATCH"} -->
@@ -213,11 +216,14 @@ RETURN p.name
 See: [EXISTS subqueries](https://neo4j.com/docs/cypher-manual/current/subqueries/existential/)
 
 ## Change data
+<!-- {: .-three-column} -->
 
 ### Set properties
 
 ```cypher
-MATCH (p:Person {email: 'ada@example.com'})
+MATCH (p:Person {
+  email: 'ada@example.com'
+})
 SET p.age = 37, p:Employee
 RETURN p
 ```
@@ -230,7 +236,9 @@ See: [SET](https://neo4j.com/docs/cypher-manual/current/clauses/set/)
 ### Remove properties and labels
 
 ```cypher
-MATCH (p:Person {email: 'ada@example.com'})
+MATCH (p:Person {
+  email: 'ada@example.com'
+})
 REMOVE p.seenAt, p:Employee
 RETURN p
 ```
@@ -256,7 +264,9 @@ See: [DELETE](https://neo4j.com/docs/cypher-manual/current/clauses/delete/)
 ### Detach delete nodes
 
 ```cypher
-MATCH (p:Person {email: 'ada@example.com'})
+MATCH (p:Person {
+  email: 'ada@example.com'
+})
 DETACH DELETE p
 ```
 <!-- {: data-highlight="DETACH DELETE"} -->
@@ -304,14 +314,18 @@ FOR (n:Person) ON EACH [n.name, n.bio]
 #### Query
 
 ```cypher
-CALL db.index.fulltext.queryNodes(
-  'person_search', 'Ada'
-) YIELD node, score
-RETURN node.name, score
+MATCH (n:Person)
+  SEARCH n IN (
+    FULLTEXT INDEX person_search
+    FOR 'Ada'
+    LIMIT 5
+  )
+  SCORE AS score
+RETURN n.name, score
 ```
-<!-- {: data-highlight="db.index.fulltext.queryNodes("} -->
+<!-- {: data-highlight="SEARCH"} -->
 
-Full-text indexes find terms across text properties and return a relevance score.
+Full-text indexes find terms across text properties and return a relevance score. The `SEARCH` clause requires Cypher 25 and Neo4j 2026.09 or later.
 
 See: [Full-text indexes](https://neo4j.com/docs/cypher-manual/current/indexes/search-indexes/full-text-indexes/)
 

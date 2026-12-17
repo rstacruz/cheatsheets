@@ -60,6 +60,8 @@ FOR ()-[r:WORKS_AT]-() ON (r.since)
 ### Create a full-text index
 <!-- {: .-snippet} -->
 
+#### Index
+
 ```cypher
 CREATE FULLTEXT INDEX person_search
   IF NOT EXISTS
@@ -67,7 +69,21 @@ CREATE FULLTEXT INDEX person_search
 ```
 <!-- {: data-highlight="FULLTEXT INDEX"} -->
 
-**Searches text with relevance.** Use `db.index.fulltext.queryNodes('person_search', 'Ada')` to query the index and get a score. See [Full-text indexes](https://neo4j.com/docs/cypher-manual/current/indexes/search-indexes/full-text-indexes/).
+#### Query
+
+```cypher
+MATCH (n:Person)
+  SEARCH n IN (
+    FULLTEXT INDEX person_search
+    FOR 'Ada'
+    LIMIT 5
+  )
+  SCORE AS score
+RETURN n.name, score
+```
+<!-- {: data-highlight="SEARCH"} -->
+
+**Searches text with relevance.** Query the index with the `SEARCH ... FULLTEXT INDEX` clause; results include a relevance score. See [Full-text indexes](https://neo4j.com/docs/cypher-manual/current/indexes/search-indexes/full-text-indexes/).
 
 ### Check index state
 <!-- {: .-snippet} -->

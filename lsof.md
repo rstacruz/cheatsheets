@@ -88,7 +88,7 @@ lsof /tmp/app.log
 ```
 <!-- {: data-highlight="lsof /tmp/app.log"} -->
 
-Names every process with that path open: the first check when a file cannot be deleted or replaced.
+Names every process with that path open: the first check when a file cannot be replaced, or its space will not free.
 
 See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 
@@ -178,7 +178,8 @@ See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 | `DEVICE`  | Device or socket inode      |
 | ---       | ---                         |
 | `SIZE/OFF` | File size or offset        |
-| `NODE`    | Inode or protocol number    |
+| `NLINK`   | Hard link count, with `+L`  |
+| `NODE`    | Inode or protocol name      |
 | `NAME`    | Path or socket address      |
 
 `NAME` is last and can contain spaces. Split rows from the left, or switch to `-F` fields below.

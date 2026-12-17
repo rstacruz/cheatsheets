@@ -52,7 +52,7 @@ lsof /tmp/app.log
 #### Output
 
 ```text
-python3 481 rsc 4u REG 0,43 9 527792 /tmp/app.log
+python3 1299 rsc 4u REG 0,43 9 52779 /tmp/app.log
 ```
 
 **Shows who holds a path.** Every process with that file open appears, whatever its working directory. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).

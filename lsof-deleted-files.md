@@ -31,7 +31,7 @@ lsof +L1
 #### Output
 
 ```text
-node 481 ana 5u REG 0,43 7 0 712 x.log (deleted)
+node 902 ana 5u REG 0,43 7 0 712 x.log (deleted)
 ```
 
 **Finds unfreeable space.** `NLINK` 0 means unlinked; the holder keeps the bytes until it closes the file. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).
@@ -54,4 +54,4 @@ kill 1234
 ```
 <!-- {: data-highlight="kill 1234"} -->
 
-**Closes the holder's files.** Check the PID column first; then close or restart that process to release the space. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).
+**Closes the holder's files.** Check the PID column first, then `kill 1234` (TERM) or restart that process to release the space. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).

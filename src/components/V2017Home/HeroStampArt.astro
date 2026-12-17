@@ -1,0 +1,117 @@
+---
+export type HeroStampKind = 'terminal' | 'git' | 'notebook' | 'keycap' | 'code'
+
+export type Props = {
+  kind: HeroStampKind
+  strokeWidth?: number
+}
+
+const { kind, strokeWidth = 1.9 } = Astro.props as Props
+---
+
+<svg
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  {kind === 'terminal' && (
+    <>
+      <rect x="5" y="9" width="38" height="30" rx="4" />
+      <path d="M5 17h38" />
+      <circle cx="10" cy="13" r="0.8" fill="currentColor" stroke="none" />
+      <circle cx="14" cy="13" r="0.8" fill="currentColor" stroke="none" />
+      <path d="M11 24l4.5 4-4.5 4" />
+      <path d="M19.5 32h8" />
+      <path d="M29 23h9M29 27h5" stroke-width="1.3" opacity="0.7" />
+      <path d="M30 36l7-6M34 37l6-5" stroke-width="1.1" opacity="0.5" />
+    </>
+  )}
+  {kind === 'git' && (
+    <>
+      <circle cx="14" cy="12" r="3.6" fill="currentColor" fill-opacity="0.18" />
+      <circle cx="14" cy="36" r="3.6" fill="currentColor" fill-opacity="0.18" />
+      <circle cx="34" cy="20" r="3.6" fill="currentColor" fill-opacity="0.18" />
+      <path d="M14 15.6v16.8" />
+      <path d="M17.6 13.6c6.2.9 9.4 2.8 12.9 4.7" />
+      <path d="M31.3 23.5c-2.2 7.2-8.2 10.6-14.2 11.2" />
+      <path d="M11.2 34l2.6 2M14 32.2l2.6 2" stroke-width="1" opacity="0.55" />
+      <path
+        d="M31.4 18l2.6-1.7M32.2 21l2.6-1.7"
+        stroke-width="1"
+        opacity="0.55"
+      />
+    </>
+  )}
+  {kind === 'notebook' && (
+    <>
+      <path
+        d="M24 14c-5-3-11-3.4-16-2.4v23.6c5-1 11-.6 16 2.4V14z"
+        fill="currentColor"
+        fill-opacity="0.1"
+      />
+      <path
+        d="M24 14c5-3 11-3.4 16-2.4v23.6c-5-1-11-.6-16 2.4V14z"
+        fill="currentColor"
+        fill-opacity="0.18"
+      />
+      <path d="M24 14v23.6" />
+      <path
+        d="M11.5 19c3.2-.3 6.2 0 8.8 1M11.5 24c3.2-.3 6.2 0 8.8 1M11.5 29c3.2-.3 6.2 0 8.8 1"
+        stroke-width="1.2"
+        opacity="0.7"
+      />
+      <path d="M31 20v8l2.2-1.6L35.4 28v-8" stroke-width="1.4" />
+      <path d="M33 35.5l4-2M34 37l4-2" stroke-width="1" opacity="0.55" />
+    </>
+  )}
+  {kind === 'keycap' && (
+    <>
+      <rect
+        x="7"
+        y="12"
+        width="34"
+        height="27"
+        rx="5.5"
+        fill="currentColor"
+        fill-opacity="0.06"
+      />
+      <rect
+        x="11.5"
+        y="16.5"
+        width="25"
+        height="18"
+        rx="3"
+        stroke-width="1.3"
+      />
+      <text
+        x="24"
+        y="28.5"
+        text-anchor="middle"
+        font-family="Iosevka, Cousine, monospace"
+        font-size="9.5"
+        font-weight="700"
+        fill="currentColor"
+        stroke="none"
+      >
+        Esc
+      </text>
+      {strokeWidth < 2 && (
+        <path
+          d="M12 36.5l3-1.4M18 36.5l3-1.4M24 36.5l3-1.4M30 36.5l3-1.4"
+          stroke-width="1"
+          opacity="0.5"
+        />
+      )}
+    </>
+  )}
+  {kind === 'code' && (
+    <>
+      <path d="M17 13l-9 11 9 11" />
+      <path d="M31 13l9 11-9 11" />
+      <path d="M27 9l-6 30" opacity="0.55" />
+    </>
+  )}
+</svg>

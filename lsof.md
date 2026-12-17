@@ -100,7 +100,7 @@ lsof -i :3000 -nP
 ```
 <!-- {: data-highlight="-i :3000"} -->
 
-`-n` skips host lookups and `-P` keeps port numbers, so output stays fast, numeric, and script-friendly.
+`-n` skips host lookups and `-P` keeps port numbers; add `-nP` when output must stay fast, numeric, and script-friendly.
 
 See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 
@@ -125,10 +125,21 @@ lsof -t -i :3000
 #### Output
 
 ```text
-1238363
+2481
 ```
 
 `-t` prints PIDs only, one per line. Pipe it to `kill` or `xargs` instead of parsing columns.
+
+See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
+
+### Search a directory tree
+
+```bash
+lsof +D /var/log
+```
+<!-- {: data-highlight="+D /var/log"} -->
+
+Searches the whole tree under the path. It is slow on large trees; name an exact file when you can.
 
 See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 
@@ -152,14 +163,14 @@ Shows unlinked files still held open, with `NLINK` 0. Their space frees only whe
 
 See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 
-### Files under a directory
+### Check one process
 
 ```bash
-lsof +D /var/log
+lsof -p 2481 | grep deleted
 ```
-<!-- {: data-highlight="+D /var/log"} -->
+<!-- {: data-highlight="-p 2481"} -->
 
-Searches the whole tree under the path. It is slow on large trees; name an exact file when you can.
+`(deleted)` at the end of `NAME` marks files opened before unlinking. Space frees when they close.
 
 See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 
@@ -195,7 +206,6 @@ See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 | `cwd`      | Working directory              |
 | `txt`      | Running program file           |
 | `mem`      | Memory-mapped file             |
-| `r`, `w`, `u` | Read, write, read/write suffix |
 
 The trailing letter is access: `r` read, `w` write, `u` both. `cwd`, `txt`, and `mem` name special descriptors instead of numbers.
 
@@ -265,7 +275,7 @@ lsof -F pc -i :3000
 #### Output
 
 ```text
-p1238363
+p2481
 cpython3
 f3
 ```

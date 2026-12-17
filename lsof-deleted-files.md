@@ -31,7 +31,7 @@ lsof +L1
 #### Output
 
 ```text
-node 902 ana 5u REG 0,43 7 0 712 x.log (deleted)
+node 90 ana 5 REG 0,1 7 0 72 /tmp/x.log (deleted)
 ```
 
 **Finds unfreeable space.** `NLINK` 0 means unlinked; the holder keeps the bytes until it closes the file. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).
@@ -40,9 +40,9 @@ node 902 ana 5u REG 0,43 7 0 712 x.log (deleted)
 <!-- {: .-snippet} -->
 
 ```bash
-lsof -p 902 | grep deleted
+lsof -p 90 | grep deleted
 ```
-<!-- {: data-highlight="-p 902"} -->
+<!-- {: data-highlight="-p 90"} -->
 
 **Checks one process.** `(deleted)` in NAME marks files it opened before they were unlinked from the directory. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).
 
@@ -50,8 +50,8 @@ lsof -p 902 | grep deleted
 <!-- {: .-snippet} -->
 
 ```bash
-kill 902
+kill 90
 ```
-<!-- {: data-highlight="kill 902"} -->
+<!-- {: data-highlight="kill 90"} -->
 
-**Closes the holder's files.** Check the PID column first — the holder above is 902 — then `kill 902` sends TERM and releases the space. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).
+**Closes the holder's files.** Check the PID column first — the holder above is 90 — then `kill 90` sends TERM and releases the space. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).

@@ -70,4 +70,4 @@ kill "$pid"
 ```
 <!-- {: data-highlight="kill"} -->
 
-**Stops that process.** The variable holds that PID; if more than one prints, stop. Otherwise `kill` sends TERM for a clean exit. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).
+**Stops that process.** `pid` holds the PID from `echo` above; if it printed several, pick one first instead of killing. `kill` sends TERM. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).

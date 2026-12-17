@@ -1,7 +1,7 @@
 ---
 title: How to list open files with lsof
 link_title: lsof open files
-subtitle: Open files by process, user
+subtitle: Files open by process, path
 logo: { set: icon-park-outline, name: folder-open }
 category: Shell
 layout: snippet
@@ -28,7 +28,7 @@ lsof -p 1234
 ```
 <!-- {: data-highlight="-p 1234"} -->
 
-**Lists one process's files.** Swap in any PID; `lsof -c python` matches by command name instead. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).
+**Lists one process's files.** Swap in any PID; `lsof -c python3` matches by command name instead. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).
 
 ### By user
 <!-- {: .-snippet} -->

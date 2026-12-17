@@ -5,8 +5,8 @@ import type { HeroLineArtKind } from './HeroLineArt.astro'
 
 type HeroIcon = { kind: HeroLineArtKind; class: string }
 
-// Positions follow the 1440×580 hero composition (icon top offsets are
-// relative to the hero, after the 64px header).
+// Positions follow the 1440×580 hero composition. On desktop the hero
+// extends 64px up behind the top nav, so the orbit canvas is taller there.
 const desktopIcons: HeroIcon[] = [
   {
     kind: 'terminal',
@@ -64,19 +64,51 @@ const mobileIcons: HeroIcon[] = [
   { kind: 'book', class: 'right-[8%] bottom-[5%] size-[36px] text-primary' }
 ]
 
+const blurredIcons: HeroIcon[] = [
+  {
+    kind: 'database',
+    class:
+      'left-[2%] top-[8%] size-[76px] text-primary opacity-[0.16] blur-[5px]'
+  },
+  {
+    kind: 'cloud',
+    class:
+      'right-[2%] top-[6%] size-[84px] text-[color:var(--highlight-text)] opacity-[0.15] blur-[5px]'
+  },
+  {
+    kind: 'shield',
+    class:
+      'left-[2%] bottom-[12%] size-[88px] text-link opacity-[0.16] blur-[5px]'
+  },
+  {
+    kind: 'braces',
+    class:
+      'right-[2%] bottom-[12%] size-[80px] text-primary opacity-[0.15] blur-[5px]'
+  }
+]
+
 const styles = {
   root: 'HomePage__heroArt pointer-events-none absolute inset-0 overflow-hidden',
+  fade: 'HomePage__heroFade pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-b from-transparent via-background/60 to-background min-[1024px]:h-40',
   canvas:
     'HomePage__heroArtCanvas absolute left-1/2 top-0 h-full w-full max-w-[1440px] -translate-x-1/2',
   orbits: 'HomePage__heroOrbits absolute inset-0 size-full',
   desktopIcons: 'HomePage__heroIcons absolute inset-0 hidden min-[768px]:block',
+  blurredIcons:
+    'HomePage__heroBlurIcons absolute inset-0 hidden min-[768px]:block',
   mobileIcons: 'HomePage__heroIcons absolute inset-0 min-[768px]:hidden',
-  icon: 'HomePage__heroIcon absolute'
+  icon: 'HomePage__heroIcon absolute',
+  blurIcon: 'HomePage__heroBlurIcon absolute'
 }
 ---
 
 <div class={styles.root} aria-hidden="true">
   <div class={styles.canvas}>
+    <div class={styles.blurredIcons}>
+      {blurredIcons.map((icon) => (
+        <HeroLineArt kind={icon.kind} class={cx(styles.blurIcon, icon.class)} />
+      ))}
+    </div>
     <svg
       class={styles.orbits}
       viewBox="0 0 1320 600"
@@ -202,6 +234,7 @@ const styles = {
       ))}
     </div>
   </div>
+  <div class={styles.fade}></div>
 </div>
 
 <style is:global>

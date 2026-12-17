@@ -70,7 +70,8 @@ const navGroups = groupedCategories.map((group) => ({
 const seoProps = getSEOPropsForHome()
 const quickLinks = featuredPages.slice(0, 6)
 const t = {
-  title: 'Understand it in one page.',
+  titleLead: 'Understand it in',
+  titleEmphasis: 'one page.',
   popular: 'Popular',
   trending: 'Trending',
   allTrending: 'See all',
@@ -86,7 +87,7 @@ const styles = {
   body: 'V2017Sheet__body max-w-none p-6 md:px-8 lg:pl-0',
   pagesList:
     'HomePage__pagesList pages-list grid grid-cols-2 gap-[16px] min-[481px]:grid-cols-[repeat(auto-fill,minmax(220px,1fr))] lg:w-full lg:max-w-[1024px] lg:mx-auto',
-  hero: 'HomePage__hero relative isolate w-full overflow-hidden',
+  hero: 'HomePage__hero relative isolate w-full overflow-hidden min-[768px]:-mt-16 min-[768px]:pt-16',
   heroInner: cx(
     'HomePage__heroInner',
     'relative z-10 mx-auto flex min-h-[500px] w-full max-w-[1304px] flex-col items-center justify-center px-6 py-10 text-center',
@@ -99,6 +100,7 @@ const styles = {
     typeStyles.manrope,
     'text-balance text-6xl text-heading'
   ),
+  titleEmphasis: 'font-playfair font-medium italic tracking-[-0.01em]',
   tagline:
     'SiteHeading__tagline mt-5 max-w-[544px] text-balance text-base text-foreground md:text-lg',
   search: 'HomePage__heroSearch mt-8 w-full max-w-[620px]',
@@ -205,11 +207,18 @@ const styles = {
     <div class={styles.heroInner}>
       <div class={styles.heroContent}>
         <h1 id="home-hero-title" class={styles.title}>
-          {t.title}
+          {t.titleLead}{' '}
+          <span class={styles.titleEmphasis}>{t.titleEmphasis}</span>
         </h1>
         <p class={styles.tagline}>
-          I'm <a href="https://ricostacruz.com">@rstacruz</a> and these are the
-          cheatsheets
+          I'm{' '}
+          <a
+            href="https://ricostacruz.com"
+            class="font-mono font-bold tracking-code"
+          >
+            @rstacruz
+          </a>{' '}
+          and these are the cheatsheets
           <br class="hidden min-[640px]:inline" /> I maintain to understand
           things at a glance.
         </p>

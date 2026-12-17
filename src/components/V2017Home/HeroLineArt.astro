@@ -8,6 +8,10 @@ export type HeroLineArtKind =
   | 'bug'
   | 'layers'
   | 'keyboard'
+  | 'database'
+  | 'cloud'
+  | 'braces'
+  | 'shield'
 
 export type Props = {
   kind: HeroLineArtKind
@@ -89,6 +93,28 @@ const { kind, class: className, style } = Astro.props as Props
         <circle cx="38" cy="24" r="2" />
       </g>
       <path d="M17 36h14m2-18v-4.875a1 1 0 0 1 1-1h5a1 1 0 0 0 1-1V6" />
+    </>
+  )}
+  {kind === 'database' && (
+    <>
+      <ellipse cx="24" cy="11" rx="16" ry="6" />
+      <path d="M8 11v12c0 3.314 7.163 6 16 6s16-2.686 16-6V11" />
+      <path d="M8 23v12c0 3.314 7.163 6 16 6s16-2.686 16-6V23" />
+    </>
+  )}
+  {kind === 'cloud' && (
+    <path d="M35 38H18a14 14 0 1 1 13.42-18H35a9 9 0 1 1 0 18Z" />
+  )}
+  {kind === 'braces' && (
+    <>
+      <path d="M18 6c-5 0-6 3-6 7v5c0 3-2 5-5 6 3 1 5 3 5 6v5c0 4 1 7 6 7" />
+      <path d="M30 6c5 0 6 3 6 7v5c0 3 2 5 5 6-3 1-5 3-5 6v5c0 4-1 7-6 7" />
+    </>
+  )}
+  {kind === 'shield' && (
+    <>
+      <path d="M24 5 39 11v11c0 9-6 16-15 21C15 38 9 31 9 22V11L24 5Z" />
+      <path d="m17 24 5 5 9-10" />
     </>
   )}
 </svg>

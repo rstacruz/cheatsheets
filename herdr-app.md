@@ -4,9 +4,9 @@ subtitle: Desktop app for coding agents
 logo: { set: icon-park-outline, name: monitor }
 category: Agent IDEs
 created_at: 2026-12-04
-updated: 2026-12-04
-last_verified_at: 2026-12-04
-last_verified_with: "Herdr app 0.1.18, herdr-core 0.1.19."
+updated: 2026-12-15
+last_verified_at: 2026-12-15
+last_verified_with: "Herdr app 0.1.21, herdr-core 0.1.23."
 tier: t1
 fragments:
   - "herdr-app"
@@ -89,7 +89,7 @@ flowchart LR
 | **Pane** | A terminal or a mod panel |
 | **Agent** | A terminal that reports its status |
 
-Closing or updating the app leaves every terminal running in herdr-core. Closing a pane, tab, or space ends its terminals. After a reboot, kept panes return with a shell; agents do not resume.
+Closing the app leaves terminals running; closing a pane, tab, or space ends them. After a reboot, kept panes return in their folders; OSC 7577 programs resume.
 
 See: [herdr-core](https://herdr.dev/core/)
 
@@ -225,6 +225,7 @@ See: [Keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGE
 ├── AGENTS.md
 ├── settings.json
 ├── keys.json
+├── programs.json
 ├── layouts/
 ├── mods/
 └── themes/
@@ -236,6 +237,7 @@ See: [Keys guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGE
 | --- | --- |
 | `layouts/<name>.json` | The whole window |
 | `keys.json` | Keys and actions |
+| `programs.json` | How programs show (name, icon, tile) |
 | `settings.json` | Fonts, theme, sounds |
 | `mods/<name>/main.js` | A panel |
 | `themes/<name>.json` | Terminal colors |
@@ -470,7 +472,8 @@ hc run --on vps --cwd /srv/app cargo test
 <!-- {: data-highlight="--on"} -->
 
 ```bash
-# run without a terminal
+# run without a terminal; ends after 60 s
+# (--timeout raises it, at most 600)
 hc exec --on vps --cwd /srv/app git status
 ```
 
@@ -519,7 +522,7 @@ hc update
 ```
 <!-- {: data-highlight="hc update"} -->
 
-`server stop` parks kept terminals; the next core start gives them shells. `hc update` keeps running terminals and restarts an older core.
+`server stop` parks kept terminals; the next start resumes OSC 7577 programs or opens shells. `hc update` keeps running terminals and restarts an older core.
 
 See: [hc manual](https://herdr.dev/core/)
 

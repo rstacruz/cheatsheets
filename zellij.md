@@ -4,9 +4,9 @@ subtitle: Terminal workspace with panes
 logo: { src: /assets/logos/zellij.svg }
 category: Terminal
 created_at: 2026-11-21
-updated: 2026-11-21
-last_verified_at: 2026-11-22
-last_verified_with: "zellij 0.46.0."
+updated: 2026-12-15
+last_verified_at: 2026-12-15
+last_verified_with: "zellij 0.46.1."
 tier: t2
 fragments:
   - "C-p"
@@ -133,6 +133,20 @@ See: [Documentation](https://zellij.dev/documentation/)
 zellij k work
 ```
 <!-- {: data-highlight="zellij k"} -->
+
+```bash
+# kill all sessions
+zellij ka
+```
+<!-- {: data-highlight="zellij ka"} -->
+
+```bash
+# delete a saved session so it cannot resurrect
+zellij d work
+```
+<!-- {: data-highlight="zellij d"} -->
+
+`d` deletes the saved session; add `-f` to delete a running one.
 
 See: [Documentation](https://zellij.dev/documentation/)
 
@@ -372,7 +386,7 @@ layout {
 ```
 <!-- {: data-highlight="compact-bar"} -->
 
-No built-in `stacked` layout in 0.46.0; use `C-p s` or `zellij run --stacked`.
+No built-in `stacked` layout; use `C-p s` or `zellij run --stacked`.
 
 See: [Layouts](https://zellij.dev/documentation/layouts)
 
@@ -465,6 +479,12 @@ zellij run --stacked -- tail -f log
 ```
 <!-- {: data-highlight="-d down; --stacked"} -->
 
+```bash
+# open a file in $EDITOR in a new pane
+zellij edit notes.md
+```
+<!-- {: data-highlight="zellij edit"} -->
+
 `run` returns a pane ID; `-d` takes `down`, `right`, `left`, or `up`.
 
 See: [Documentation](https://zellij.dev/documentation/)
@@ -539,7 +559,12 @@ See: [Configuration](https://zellij.dev/documentation/configuration)
 | --- | --- |
 | `-s, --session <NAME>` | Name a new session |
 | `-l, --layout <LAYOUT>` | Start with a layout |
+| `--layout-string <LAYOUT_STRING>` | Start with a raw KDL layout string |
+| `-n, --new-session-with-layout <LAYOUT>` | Always start a new session with this layout |
+| --- | --- |
 | `-c, --config <FILE>` | Use another config file |
+| `--config-dir <DIR>` | Use another config directory |
+| `--data-dir <DIR>` | Change where zellij looks for plugins |
 | `--max-panes <N>` | Cap visible panes |
 | `-d, --debug` | Emit debug output |
 

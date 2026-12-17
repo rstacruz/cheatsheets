@@ -6,9 +6,9 @@ subtitle: Agent IDE command line
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 created_at: 2026-11-29
-updated: 2026-11-30
-last_verified_at: 2026-11-30
-last_verified_with: "Orca 1.4.282."
+updated: 2026-12-15
+last_verified_at: 2026-12-15
+last_verified_with: "Orca 1.4.310."
 tier: t1
 fragments:
   - "orca"
@@ -46,7 +46,7 @@ links:
 ### Install
 
 ```bash
-# macOS; AppImage and .deb on GitHub Releases
+# macOS; AppImage, .deb and .rpm on GitHub Releases
 brew install --cask stablyai/orca/orca
 command -v orca          # CLI path, once registered
 orca status --json       # fails until the app runs
@@ -66,11 +66,11 @@ orca status --json
 <!-- {: data-highlight="orca status" } -->
 
 ```bash
-# brings the window forward; use only when closed
+# starts Orca without taking focus; no-op if already open
 orca open --json
 ```
 
-`status` must reach a running Orca before any other runtime command works. Use `open` only when Orca is closed; it brings the desktop window forward.
+`status` must reach a running Orca before other runtime commands work. Use `open` only when closed; it starts without taking focus, no-ops if already open.
 
 See: [CLI reference](https://orca.dev/docs/cli/reference#verify-the-runtime)
 
@@ -208,7 +208,8 @@ orca agent installed --json
 <!-- {: data-highlight="orca agent installed" } -->
 
 ```bash
-# running and sleeping sessions
+# running and sleeping; finished terminal agents stay
+# done asleep, but mid-turn sleepers are unlisted
 orca agent list --json
 ```
 
@@ -217,9 +218,9 @@ orca agent list --json
 orca agent show <id> --json
 ```
 
-`installed` lists ids valid for `--agent`, including the default agent. `list` covers running and sleeping sessions on this host, with `orcaSessionId`, kind, state, and last reply.
+`installed` lists ids valid for `--agent`, incl. the default. `list` covers this host's agents, with `orcaSessionId`, kind, state, and last reply.
 
-See: [Agents by ID](https://raw.githubusercontent.com/stablyai/orca/main/skill-guides/orca-cli.md)
+See: [Agents by ID](https://raw.githubusercontent.com/stablyai/orca/main/src/cli/skills/guides/orca-cli.md)
 
 ### Read a session
 
@@ -273,7 +274,7 @@ orca terminal send --terminal <handle> \
 
 `accepted: true` proves the input was accepted, not that a turn started. `--wait-submit` waits for submission proof without resending the prompt.
 
-See: [Terminal rules](https://raw.githubusercontent.com/stablyai/orca/main/skill-guides/orca-cli.md)
+See: [Terminal rules](https://raw.githubusercontent.com/stablyai/orca/main/src/cli/skills/guides/orca-cli.md)
 
 ### Wait for idle
 
@@ -385,7 +386,7 @@ orca worktree ps --environment <server-name> --json
 ```
 <!-- {: data-highlight="--environment <server-name>" } -->
 
-`--host` targets this machine or an SSH target; `--environment` routes the command to a paired server. Remote scripts should use full server-side selectors.
+`--host` targets this machine or an SSH target (id or `host list` name); `--environment` routes to a paired server. Remote scripts: use full server-side selectors.
 
 See: [Choose a host](https://orca.dev/docs/cli/reference#choose-a-host)
 
@@ -430,7 +431,7 @@ orca skills install --skill orca-cli --skill orchestration
 orca skills update --all
 ```
 
-`skills get` prints the version-matched guide from the running binary; `install` and `update` wrap `npx skills` and need no runtime. Prefer `--json` only for listing commands.
+`skills get` prints the guide bundled with this CLI build; run it without `--json` to keep Markdown. `install`/`update` run locally, no runtime or `npx` needed.
 
 See: [Skills registry](https://orca.dev/docs/cli/skills)
 
@@ -442,7 +443,7 @@ See: [Skills registry](https://orca.dev/docs/cli/skills)
 | --- | --- |
 | `--json` | Machine-readable output |
 | `--worktree <selector>` | Target a workspace |
-| `--host <host>` | `local` or `ssh:<id>` |
+| `--host <host>` | `local`, `ssh:<id>`, or a host-list name |
 | `--environment <name>` | Route to a paired runtime |
 | --- | --- |
 | `--terminal <handle>` | Target a terminal |

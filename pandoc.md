@@ -3,9 +3,9 @@ title: Pandoc
 subtitle: Universal document converter
 category: Markup
 created_at: 2026-12-06
-updated: 2026-12-07
-last_verified_at: 2026-12-07
-last_verified_with: "Pandoc 3.14, Weavon 0.3.0."
+updated: 2026-12-13
+last_verified_at: 2026-12-13
+last_verified_with: "Pandoc 3.14, Weavon 0.3.1."
 tier: t2
 logo: { set: icon-park-outline, name: file-text }
 fragments:
@@ -230,7 +230,7 @@ curl -fsSL https://weavon.org/install.sh |
   sh -s -- --as-pandoc
 ```
 
-The installer links `pandoc` into `~/.local/bin`; put it on `$PATH`.
+The installer links `pandoc` into `~/.local/bin` and adds that folder to `$PATH`.
 
 See: [Weavon install](https://weavon.org/install.html)
 

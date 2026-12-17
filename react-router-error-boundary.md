@@ -3,7 +3,7 @@ title: How to handle route errors in React Router
 link_title: React Router error boundaries
 subtitle: Catch loader failures
 logo: { set: icon-park-outline, name: router }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-router
 description: 'Set `errorElement` on a route and read the thrown value with `useRouteError()` or `isRouteErrorResponse()`.'

@@ -3,7 +3,7 @@ title: How to isolate Jotai atoms with Provider and createStore
 link_title: Jotai Provider store
 subtitle: Isolated atom values
 logo: { set: icon-park-outline, name: layers }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /jotai
 description: 'Pass `createStore()` to `<Provider store={store}>` to give a subtree its own atom values, apart from the default store.'

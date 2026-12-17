@@ -3,7 +3,7 @@ title: How to use Redux DevTools with Zustand
 link_title: Inspect state in DevTools
 subtitle: Inspect store changes visually
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /zustand
 description: 'Wrap the creator with `devtools` from `zustand/middleware` after installing `@redux-devtools/extension` to inspect and time-travel store changes.'

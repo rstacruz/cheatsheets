@@ -3,7 +3,7 @@ title: How to use Immer middleware in Zustand
 link_title: Mutate drafts with Immer
 subtitle: Mutate drafts, stay immutable
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /zustand
 description: 'Wrap the creator with `immer` from `zustand/middleware/immer` so `set` receives a draft you can mutate instead of copying nested state by hand.'

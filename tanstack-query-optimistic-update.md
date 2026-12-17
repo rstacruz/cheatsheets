@@ -3,7 +3,7 @@ title: How to roll back an optimistic update in TanStack Query
 link_title: TanStack Query optimistic rollback
 subtitle: Restore cached data on failure
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-query
 description: 'Use `onMutate` to snapshot the cache and `onError` to restore it when a mutation fails.'

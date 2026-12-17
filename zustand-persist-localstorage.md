@@ -3,7 +3,7 @@ title: How to persist Zustand state to localStorage
 link_title: Persist state to localStorage
 subtitle: Save state across reloads
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /zustand
 description: 'Wrap the store creator with `persist` and a unique `name` to save state to localStorage and rehydrate it on load.'

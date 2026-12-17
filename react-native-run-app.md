@@ -3,7 +3,7 @@ title: How to run a React Native app
 link_title: Run a React Native app
 subtitle: Devices and simulators
 logo: { set: icon-park-outline, name: connection }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-native
 description: "Run `npx expo run:android` to build and install the app on a connected Android device or emulator."

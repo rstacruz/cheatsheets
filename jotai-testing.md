@@ -3,7 +3,7 @@ title: How to test Jotai atoms and components
 link_title: Jotai testing
 subtitle: Stores in tests
 logo: { set: icon-park-outline, name: test-tube }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /jotai
 description: 'Test through the UI with Testing Library, or seed a `createStore()` into `<Provider>` so each test starts isolated.'

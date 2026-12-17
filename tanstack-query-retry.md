@@ -3,7 +3,7 @@ title: How to disable retries in TanStack Query
 link_title: TanStack Query retries
 subtitle: Control failed query retries
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-query
 description: 'Set `retry: false` on `useQuery` to stop automatic retries; queries retry three times by default.'

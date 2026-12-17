@@ -3,7 +3,7 @@ title: How to set up React Navigation
 link_title: Set up React Navigation
 subtitle: Install and define screens
 logo: { set: icon-park-outline, name: deeplink }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-native
 description: "Run `npx expo install @react-navigation/native` plus the native stack, screens, and safe-area packages to set up navigation."

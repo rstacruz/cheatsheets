@@ -3,7 +3,7 @@ title: How to navigate programmatically in React Router
 link_title: React Router navigation
 subtitle: useNavigate recipes
 logo: { set: icon-park-outline, name: router }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-router
 description: 'Call `useNavigate()` after an event; use `navigate(-1)` to go back and `{ replace: true }` to skip a history entry.'

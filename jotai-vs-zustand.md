@@ -3,7 +3,7 @@ title: Jotai vs Zustand — how to choose
 link_title: Jotai vs Zustand
 subtitle: Atoms vs a single store
 logo: { set: icon-park-outline, name: contrast }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /jotai
 description: 'Pick Jotai for many small derivable atoms, each read where used; pick Zustand for one flat store with actions beside the data.'

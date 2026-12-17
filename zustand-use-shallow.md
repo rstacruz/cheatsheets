@@ -3,7 +3,7 @@ title: How to avoid Zustand re-renders with useShallow
 link_title: Stop re-renders with useShallow
 subtitle: Prevent unnecessary re-renders
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /zustand
 description: 'Wrap object or array selectors with `useShallow` from `zustand/react/shallow` so shallowly equal results stop triggering re-renders.'

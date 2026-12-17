@@ -2,7 +2,7 @@
 title: TanStack Router
 subtitle: Type-safe React routing
 logo: { set: simple-icons, name: tanstack }
-category: JavaScript frameworks
+category: React ecosystem
 created_at: 2026-12-01
 updated: 2026-12-01
 last_verified_at: 2026-12-01

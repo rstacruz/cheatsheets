@@ -24,7 +24,12 @@ links:
 ```sh
 netstat -i
 ```
-<!-- {: data-highlight="-i"} -->
+
+```sh
+# modern Linux (iproute2)
+ip -s link
+```
+<!-- {: data-highlight="ip -s link"} -->
 
 #### Output (simplified)
 
@@ -42,7 +47,12 @@ wlp0s20f3 1500 0 0 0 0
 ```sh
 netstat -ie
 ```
-<!-- {: data-highlight="-ie"} -->
+
+```sh
+# modern Linux (iproute2)
+ip -d link
+```
+<!-- {: data-highlight="ip -d link"} -->
 
 **Extends the interface table.** `-e` adds addresses and detailed counters (the MAC address on Linux); repeat `-e` for maximum detail. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 
@@ -52,6 +62,11 @@ netstat -ie
 ```sh
 netstat -s
 ```
-<!-- {: data-highlight="-s"} -->
+
+```sh
+# modern Linux (iproute2)
+nstat
+```
+<!-- {: data-highlight="nstat"} -->
 
 **Summarises all protocols.** `-s` prints kernel-wide TCP, UDP and IP counters; add `-t` or `-u` to narrow it. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).

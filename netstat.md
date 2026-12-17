@@ -45,7 +45,6 @@ links:
 netstat -tln   # tcp only
 netstat -tuln  # tcp + udp
 ```
-<!-- {: data-highlight="-tln; -tuln"} -->
 
 ```sh
 # modern Linux (iproute2)
@@ -71,19 +70,16 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 # TCP, listening included (netstat)
 netstat -tan
 ```
-<!-- {: data-highlight="-tan"} -->
 
 ```sh
 # UDP, listening included (netstat)
 netstat -uan
 ```
-<!-- {: data-highlight="-uan"} -->
 
 ```sh
 # filter to ESTABLISHED only (netstat)
 netstat -a | grep ESTABLISHED
 ```
-<!-- {: data-highlight="-a"} -->
 
 ```sh
 # modern Linux (iproute2)
@@ -100,7 +96,6 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 ```sh
 netstat -c -tln
 ```
-<!-- {: data-highlight="-c"} -->
 
 `-c` reprints the table every second; stop it with Ctrl+C. Works with any view, such as `-i` or `-r`.
 
@@ -116,7 +111,6 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 netstat -rn
 netstat -r
 ```
-<!-- {: data-highlight="-rn; -r"} -->
 
 ```sh
 # modern Linux (iproute2)
@@ -135,7 +129,6 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 netstat -i
 netstat -ie
 ```
-<!-- {: data-highlight="-i; -ie"} -->
 
 ```sh
 # modern Linux (iproute2)
@@ -155,7 +148,6 @@ netstat -s
 netstat -st
 netstat -su
 ```
-<!-- {: data-highlight="-s; -st; -su"} -->
 
 ```sh
 # modern Linux (iproute2)
@@ -171,13 +163,13 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 
 ### Use iproute2 instead
 
-| netstat | Replacement |
-| --- | --- |
-| `netstat -tlnp` | `ss -tlnp` |
-| `netstat -rn` | `ip route` |
-| `netstat -i` | `ip -s link` |
-| `netstat -g` | `ip maddr` |
-| `netstat -s` | `nstat` |
+| netstat | Replacement | Description |
+| --- | --- | --- |
+| `netstat -tlnp` | `ss -tlnp` | Listening ports with processes |
+| `netstat -rn` | `ip route` | Routing table |
+| `netstat -i` | `ip -s link` | Interface statistics |
+| `netstat -g` | `ip maddr` | Multicast group memberships |
+| `netstat -s` | `nstat` | Protocol statistics |
 
 The Linux man page calls netstat 'mostly obsolete': net-tools is unmaintained and often absent. BSD and macOS still ship netstat.
 
@@ -206,13 +198,11 @@ See: [ip(8)](https://man7.org/linux/man-pages/man8/ip.8.html)
 # legacy Linux (netstat)
 sudo netstat -tlnp
 ```
-<!-- {: data-highlight="-tlnp"} -->
 
 ```sh
 # any platform
 sudo lsof -nP -iTCP -sTCP:LISTEN
 ```
-<!-- {: data-highlight="lsof"} -->
 
 `lsof -i` lists sockets by process on any platform.
 
@@ -223,7 +213,6 @@ See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 ```sh
 nc -vz example.com 443
 ```
-<!-- {: data-highlight="-vz"} -->
 
 `nc -vz` probes one host and port without opening shell input.
 
@@ -272,7 +261,6 @@ netstat -4 -tln
 netstat -6 -tln
 netstat -x
 ```
-<!-- {: data-highlight="-4; -6; -x"} -->
 
 Default shows all configured families. macOS selects IPv6 with `-f inet6`; Linux and FreeBSD accept `-6` as shorthand.
 

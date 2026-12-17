@@ -24,7 +24,12 @@ links:
 ```sh
 netstat -tln  # tcp only
 ```
-<!-- {: data-highlight="-tln"} -->
+
+```sh
+# modern Linux (iproute2)
+ss -tln
+```
+<!-- {: data-highlight="ss -tln"} -->
 
 #### Output (simplified)
 
@@ -43,7 +48,13 @@ tcp 0.0.0.0:18080 0.0.0.0:* LISTEN
 netstat -uln
 netstat -xl
 ```
-<!-- {: data-highlight="-uln; -xl"} -->
+
+```sh
+# modern Linux (iproute2)
+ss -uln
+ss -xl
+```
+<!-- {: data-highlight="ss -uln; ss -xl"} -->
 
 **Covers UDP and Unix sockets.** `-u` swaps TCP for UDP; `-xl` adds listening Unix-domain sockets. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 
@@ -53,6 +64,11 @@ netstat -xl
 ```sh
 sudo netstat -tlnp
 ```
-<!-- {: data-highlight="-tlnp"} -->
+
+```sh
+# modern Linux (iproute2)
+sudo ss -tlnp
+```
+<!-- {: data-highlight="sudo ss -tlnp"} -->
 
 **Adds the owning process.** `-p` appends PID and program on Linux; `sudo` reveals processes owned by other users. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).

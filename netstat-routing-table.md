@@ -26,7 +26,12 @@ links:
 ```sh
 netstat -rn
 ```
-<!-- {: data-highlight="-rn"} -->
+
+```sh
+# modern Linux (iproute2)
+ip route
+```
+<!-- {: data-highlight="ip route"} -->
 
 #### Output (simplified)
 
@@ -46,7 +51,12 @@ Destination Gateway Flags Iface
 netstat -6rn
 netstat -f inet6 -r
 ```
-<!-- {: data-highlight="-6rn; -f inet6"} -->
+
+```sh
+# modern Linux (iproute2)
+ip -6 route
+```
+<!-- {: data-highlight="ip -6 route"} -->
 
 **Prints the IPv6 routing table.** Linux and FreeBSD use `-6`; macOS selects the family with `-f inet6`. See [FreeBSD netstat(8)](https://www.freebsd.org/cgi/man.cgi?query=netstat&sektion=8).
 
@@ -56,6 +66,5 @@ netstat -f inet6 -r
 ```sh
 netstat -r
 ```
-<!-- {: data-highlight="-r"} -->
 
 **Resolves host and service names.** Without `-n`, netstat resolves names, which is slower but easier to read. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).

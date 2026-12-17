@@ -95,7 +95,7 @@ nc -lv 1234
 ```
 <!-- {: data-highlight="-lv"} -->
 
-Senders' text prints here and stdin goes back. `-v` reports the bind and each connection on standard error.
+Incoming text prints here and stdin goes back. `-v` reports the bind and each connection on standard error.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
 
@@ -205,7 +205,7 @@ See: [nc man page](https://man.openbsd.org/nc.1)
 | `-l` | Listen for inbound connections |
 | `-k` | Keep listening after each connection |
 | `-u` | Use UDP instead of TCP |
-| `-w timeout` | Timeout for connects and idle reads |
+| `-w timeout` | Connect and idle timeout; ignored with `-l` |
 | `-N` | Shut down socket after EOF on stdin |
 | --- | --- |
 | `-n` | Skip DNS resolution (IP addresses only) |
@@ -239,7 +239,7 @@ See: [Ncat guide](https://nmap.org/ncat/guide/), [nc man page](https://man.openb
 
 ### Related tools
 
-[How to test a port with nc cheatsheet](./nc-test-port)
+[nc test port cheatsheet](./nc-test-port)
 <!-- {: .-crosslink} -->
 
 - [SSH cheatsheet](./ssh)

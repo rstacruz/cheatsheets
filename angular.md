@@ -827,7 +827,7 @@ loginForm = form(this.model, (path) => {
 ```
 <!-- {: data-highlight="required(; email(path.email)"} -->
 
-Schemas run reactively; show errors when touched, list `field().errors()`, and disable submit on `loginForm().invalid()`.
+Schemas run reactively; show errors when `field().touched() && field().invalid()`, list `field().errors()`, and disable submit on `loginForm().invalid()`.
 
 See: [Validation](https://angular.dev/guide/forms/signals/validation)
 
@@ -967,7 +967,7 @@ export class Users {
 ```
 <!-- {: data-highlight="this.http.get<User[]>; this.http.post<User>"} -->
 
-`HttpClient` is injectable by default in v21+; requests are cold observables, so subscribe or call `firstValueFrom()`.
+`HttpClient` is injectable by default in Angular 21+; requests are cold observables, so subscribe or call `firstValueFrom()`.
 
 See: [HTTP setup](https://angular.dev/guide/http/setup)
 

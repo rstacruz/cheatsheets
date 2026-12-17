@@ -103,4 +103,4 @@ form.reset()
 ```
 <!-- {: data-highlight="form.reset()"} -->
 
-**Updates the model.** `patchValue()` merges fields; `reset()` clears values and validation state. See [Reactive forms](https://angular.dev/guide/forms/reactive-forms).
+**Updates or resets the model.** `patchValue()` merges fields; `reset()` clears values and validation state. See [Reactive forms](https://angular.dev/guide/forms/reactive-forms).

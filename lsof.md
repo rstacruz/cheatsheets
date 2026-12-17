@@ -268,9 +268,9 @@ See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 ### Machine-readable fields
 
 ```bash
-lsof -F pc -i :3000
+lsof -Fpcn -nP -i :3000
 ```
-<!-- {: data-highlight="-F pc"} -->
+<!-- {: data-highlight="-Fpcn"} -->
 
 #### Output
 
@@ -278,14 +278,16 @@ lsof -F pc -i :3000
 p2481
 cpython3
 f3
+n127.0.0.1:3000
 ```
 
-Each line is a field letter plus its value. `-F` stays stable to parse when column spacing changes.
+Each line is a field letter plus its value. Pick only the fields you need — `p`, `c`, `n` — skipping the other columns.
 
 See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 
 ## Also see
 
+- [Netstat cheatsheet](./netstat)
 - [Bash scripting cheatsheet](./bash)
 - [bat cheatsheet](./bat)
 - [ripgrep cheatsheet](./ripgrep)

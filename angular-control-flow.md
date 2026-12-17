@@ -65,13 +65,3 @@ links:
 
 **Matches with strict equality.** There is no fallthrough, and `@default` handles unmatched values. See [Control flow](https://angular.dev/guide/templates/control-flow).
 
-### Cache a template value
-<!-- {: .-snippet} -->
-
-```html
-@let total = subtotal() + tax();
-<p>Total: {{ total }}</p>
-```
-<!-- {: data-highlight="@let"} -->
-
-**Declares a local value.** `@let` recomputes with its dependencies and cannot be reassigned. See [Variables](https://angular.dev/guide/templates/variables).

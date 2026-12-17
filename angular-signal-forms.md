@@ -101,7 +101,7 @@ export class Contact {
 ```
 <!-- {: data-highlight="[formRoot]; action: async"} -->
 
-**Submits only when valid.** `FormRoot` marks fields touched and runs `action` only after validation passes, while `submitting()` stays true. See [Form submission](https://angular.dev/guide/forms/signals/form-submission).
+**Submits only when valid.** `FormRoot` marks fields touched and runs `action` only after validation passes; `submitting()` stays true while the action runs. See [Form submission](https://angular.dev/guide/forms/signals/form-submission).
 
 ### Update values in code
 <!-- {: .-snippet} -->

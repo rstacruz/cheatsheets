@@ -51,7 +51,7 @@ export class User {
 ```
 <!-- {: data-highlight="id = input.required<string>()"} -->
 
-**Maps route data to inputs.** With `withComponentInputBinding()`, `/users/42` sets `id` to `'42'` and updates on navigation. See [Read route state](https://angular.dev/guide/routing/read-route-state).
+**Maps route params to inputs.** With `withComponentInputBinding()`, `/users/42` sets `id` to `'42'` and updates on navigation. See [Read route state](https://angular.dev/guide/routing/read-route-state).
 
 ### Read a snapshot
 <!-- {: .-snippet} -->
@@ -93,4 +93,4 @@ export class List {
 ```
 <!-- {: data-highlight=".queryParamMap.get('sort')"} -->
 
-**Reads query strings.** `queryParamMap` is keyed by query parameter names such as `?sort=price`. See [Read route state](https://angular.dev/guide/routing/read-route-state).
+**Reads query strings.** `queryParamMap` is keyed by parameter names such as `sort` in `?sort=price`. See [Read route state](https://angular.dev/guide/routing/read-route-state).

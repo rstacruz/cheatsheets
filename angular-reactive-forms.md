@@ -89,10 +89,18 @@ export class Profile {
 ### Update and reset values
 <!-- {: .-snippet} -->
 
+#### Update
+
 ```ts
 form.patchValue({ email: 'ada@example.com' })
+```
+<!-- {: data-highlight="form.patchValue({ email: 'ada@example.com' })"} -->
+
+#### Reset
+
+```ts
 form.reset()
 ```
-<!-- {: data-highlight="form.patchValue({ email: 'ada@example.com' }); form.reset()"} -->
+<!-- {: data-highlight="form.reset()"} -->
 
 **Updates the model.** `patchValue()` merges fields; `reset()` clears values and validation state. See [Reactive forms](https://angular.dev/guide/forms/reactive-forms).

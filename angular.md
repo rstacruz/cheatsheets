@@ -75,7 +75,7 @@ See: [Installation](https://angular.dev/installation)
 | `ng update` | Upgrade packages and migrations |
 | `ng add @angular/material` | Add a library schematic |
 
-`ng serve` is `npm start`; add `--dry-run` to generators to preview files.
+Add `--dry-run` to generators to preview the files they create.
 
 See: [CLI reference](https://angular.dev/tools/cli)
 
@@ -90,7 +90,7 @@ bootstrapApplication(App, appConfig)
 ```
 <!-- {: data-highlight="bootstrapApplication(App, appConfig)"} -->
 
-`app.config.ts` supplies root providers; `bootstrapApplication` replaces `platformBrowserDynamic().bootstrapModule`.
+`app.config.ts` supplies the root providers passed to `bootstrapApplication`.
 
 See: [bootstrapApplication](https://angular.dev/api/platform-browser/bootstrapApplication)
 
@@ -253,6 +253,7 @@ Styles are scoped to the component; `:host` targets its host element, and `style
 See: [Styling](https://angular.dev/guide/components/styling)
 
 ## Templates
+<!-- {: .-three-column} -->
 
 ### Text and property binding
 
@@ -286,7 +287,9 @@ See: [Binding](https://angular.dev/guide/templates/binding)
 ```html
 <button (click)="save()">Save</button>
 <input (keyup.enter)="search($event)">
-<form (submit)="onSubmit($event)">...</form>
+<form (submit)="onSubmit($event)">
+  ...
+</form>
 ```
 <!-- {: data-highlight="(click); (keyup.enter); (submit)"} -->
 
@@ -345,11 +348,13 @@ See: [Control flow](https://angular.dev/guide/templates/control-flow)
 
 ```html
 <input #email>
-<button (click)="send(email.value)">Send</button>
+<button (click)="send(email.value)">
+  Send
+</button>
 ```
 <!-- {: data-highlight="#email"} -->
 
-`@let` caches a template expression without reassignment; `#ref` points to a DOM element or component instance.
+`@let` declares a local value that recomputes with its dependencies and cannot be reassigned; `#email` references the input element.
 
 See: [Variables](https://angular.dev/guide/templates/variables)
 
@@ -402,6 +407,7 @@ See: [Deferred loading](https://angular.dev/guide/templates/defer)
 See: [Error boundaries](https://angular.dev/guide/templates/error-boundaries)
 
 ## Signals
+<!-- {: .-three-column} -->
 
 ### Writable signals
 
@@ -544,18 +550,23 @@ Call `toSignal()` in an injection context; it unsubscribes on destroy, while `to
 See: [RxJS interop](https://angular.dev/ecosystem/rxjs-interop)
 
 ## Dependency injection
+<!-- {: .-three-column} -->
 
 ### Create a service
 
 ```ts
-import { Service, signal } from '@angular/core'
+import {
+  Service, signal,
+} from '@angular/core'
 
 @Service()
 export class Cart {
   items = signal<string[]>([])
 
   add(item: string) {
-    this.items.update((all) => [...all, item])
+    this.items.update((all) => [
+      ...all, item,
+    ])
   }
 }
 ```
@@ -568,7 +579,9 @@ See: [Creating services](https://angular.dev/guide/di/creating-and-using-service
 ### Inject dependencies
 
 ```ts
-import { Component, inject } from '@angular/core'
+import {
+  Component, inject,
+} from '@angular/core'
 import { Cart } from './cart'
 
 @Component({
@@ -592,15 +605,19 @@ See: [Dependency injection](https://angular.dev/guide/di)
 ### Provide tokens
 
 ```ts
-import { InjectionToken } from '@angular/core'
+import {
+  InjectionToken,
+} from '@angular/core'
 
-export const API_URL = new InjectionToken<string>(
-  'api.url',
-  {
-    providedIn: 'root',
-    factory: () => 'https://api.example.com',
-  },
-)
+export const API_URL =
+  new InjectionToken<string>(
+    'api.url',
+    {
+      providedIn: 'root',
+      factory: () =>
+        'https://api.example.com',
+    },
+  )
 ```
 <!-- {: data-highlight="new InjectionToken<string>("} -->
 
@@ -612,7 +629,9 @@ See: [Defining providers](https://angular.dev/guide/di/defining-dependency-provi
 
 ```ts
 import { Component } from '@angular/core'
-import { PanelState } from './panel-state'
+import {
+  PanelState,
+} from './panel-state'
 
 @Component({
   selector: 'app-panel',
@@ -628,6 +647,7 @@ Component and route providers create local instances; child injectors see parent
 See: [Hierarchical injectors](https://angular.dev/guide/di/hierarchical-dependency-injection)
 
 ## Routing
+<!-- {: .-three-column} -->
 
 ### Define routes
 
@@ -640,14 +660,15 @@ export const routes: Routes = [
   {
     path: 'users/:id',
     loadComponent: () =>
-      import('./user').then((m) => m.User),
+      import('./user')
+        .then((m) => m.User),
   },
   { path: '**', redirectTo: '' },
 ]
 ```
 <!-- {: data-highlight="loadComponent: () =>"} -->
 
-The first matching route wins; `loadComponent` and `loadChildren` lazy-load chunks, and `**` catches unknown paths. A default export lets `import()` stand alone.
+The first matching route wins; `loadComponent` and `loadChildren` lazy-load chunks, and `**` catches unknown paths. Export the route component as default to load it with `import('./user')` directly.
 
 See: [Define routes](https://angular.dev/guide/routing/define-routes)
 
@@ -655,10 +676,15 @@ See: [Define routes](https://angular.dev/guide/routing/define-routes)
 
 ```html
 <nav>
-  <a routerLink="/users" routerLinkActive="active">
+  <a
+    routerLink="/users"
+    routerLinkActive="active"
+  >
     Users
   </a>
-  <a [routerLink]="['/users', id()]">Me</a>
+  <a [routerLink]="['/users', id()]">
+    Me
+  </a>
 </nav>
 <router-outlet />
 ```
@@ -685,7 +711,9 @@ providers: [
 #### user.ts
 
 ```ts
-import { Component, input } from '@angular/core'
+import {
+  Component, input,
+} from '@angular/core'
 
 @Component({
   selector: 'app-user',
@@ -704,7 +732,9 @@ See: [Read route state](https://angular.dev/guide/routing/read-route-state)
 ### Navigate in code
 
 ```ts
-import { Component, inject } from '@angular/core'
+import {
+  Component, inject,
+} from '@angular/core'
 import { Router } from '@angular/router'
 
 @Component({
@@ -729,13 +759,17 @@ See: [Navigate to routes](https://angular.dev/guide/routing/navigate-to-routes)
 
 ```ts
 import { inject } from '@angular/core'
-import { CanActivateFn, Router } from '@angular/router'
+import {
+  CanActivateFn, Router,
+} from '@angular/router'
 import { Auth } from './auth'
 
-export const authGuard: CanActivateFn = () => {
-  return inject(Auth).ok() ||
-    inject(Router).createUrlTree(['/login'])
-}
+export const authGuard:
+  CanActivateFn = () => {
+    const router = inject(Router)
+    return inject(Auth).ok() ||
+      router.createUrlTree(['/login'])
+  }
 ```
 <!-- {: data-highlight="createUrlTree(['/login'])"} -->
 
@@ -744,18 +778,25 @@ Attach as `canActivate: [authGuard]`; return a `UrlTree` to redirect instead of 
 See: [Route guards](https://angular.dev/guide/routing/route-guards)
 
 ## Forms
+<!-- {: .-three-column} -->
 
 ### Signal forms
 
 ```ts
-import { Component, signal } from '@angular/core'
-import { form, FormField } from '@angular/forms/signals'
+import {
+  Component, signal,
+} from '@angular/core'
+import {
+  form, FormField,
+} from '@angular/forms/signals'
 
 @Component({
   selector: 'app-login',
   imports: [FormField],
   template: `
-    <input [formField]="loginForm.email" />
+    <input
+      [formField]="loginForm.email"
+    />
     <p>{{ loginForm.email().value() }}</p>
   `,
 })
@@ -773,7 +814,9 @@ See: [Signal forms](https://angular.dev/essentials/signal-forms)
 ### Validate signal forms
 
 ```ts
-import { email, form, required } from '@angular/forms/signals'
+import {
+  email, form, required,
+} from '@angular/forms/signals'
 
 loginForm = form(this.model, (path) => {
   required(path.email, {
@@ -791,7 +834,9 @@ See: [Validation](https://angular.dev/guide/forms/signals/validation)
 ### Submit a signal form
 
 ```ts
-import { Component, signal } from '@angular/core'
+import {
+  Component, signal,
+} from '@angular/core'
 import {
   form, FormField, FormRoot, required,
 } from '@angular/forms/signals'
@@ -801,7 +846,9 @@ import {
   imports: [FormField, FormRoot],
   template: `
     <form [formRoot]="contactForm">
-      <input [formField]="contactForm.name" />
+      <input
+        [formField]="contactForm.name"
+      />
       <button type="submit">Send</button>
     </form>
   `,
@@ -864,7 +911,9 @@ See: [Reactive forms](https://angular.dev/guide/forms/reactive-forms)
 
 ```ts
 import { Component } from '@angular/core'
-import { FormsModule } from '@angular/forms'
+import {
+  FormsModule,
+} from '@angular/forms'
 
 @Component({
   selector: 'app-signup',
@@ -887,23 +936,32 @@ export class Signup {
 See: [Template-driven forms](https://angular.dev/guide/forms/template-driven-forms)
 
 ## HTTP
+<!-- {: .-three-column} -->
 
 ### HttpClient
 
 ```ts
-import { Service, inject } from '@angular/core'
-import { HttpClient } from '@angular/common/http'
+import {
+  Service, inject,
+} from '@angular/core'
+import {
+  HttpClient,
+} from '@angular/common/http'
 
 @Service()
 export class Users {
   private http = inject(HttpClient)
 
   list() {
-    return this.http.get<User[]>('/api/users')
+    return this.http.get<User[]>(
+      '/api/users',
+    )
   }
 
   create(user: NewUser) {
-    return this.http.post<User>('/api/users', user)
+    return this.http.post<User>(
+      '/api/users', user,
+    )
   }
 }
 ```
@@ -916,8 +974,12 @@ See: [HTTP setup](https://angular.dev/guide/http/setup)
 ### Reactive GETs
 
 ```ts
-import { Component, input } from '@angular/core'
-import { httpResource } from '@angular/common/http'
+import {
+  Component, input,
+} from '@angular/core'
+import {
+  httpResource,
+} from '@angular/common/http'
 
 @Component({
   selector: 'app-user',
@@ -929,7 +991,8 @@ import { httpResource } from '@angular/common/http'
 })
 export class UserView {
   id = input.required<string>()
-  user = httpResource<User>(() => '/api/users/' + this.id())
+  user = httpResource<User>(() =>
+    '/api/users/' + this.id())
 }
 ```
 <!-- {: data-highlight="httpResource<User>("} -->

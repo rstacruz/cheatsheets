@@ -18,7 +18,7 @@ links:
     url: ./angular
 ---
 
-## Reactive HTTP
+## Reactive GETs
 <!-- {: .-snippets} -->
 
 ### Fetch a user
@@ -104,4 +104,4 @@ export class UserView {
 ```
 <!-- {: data-highlight="user.reload(); parse: parseUser"} -->
 
-**Reloads or validates.** `reload()` refetches the current URL; `parse` transforms raw JSON before it reaches `value()`. See [httpResource](https://angular.dev/guide/http/http-resource).
+**Reloads or parses.** `reload()` refetches the current URL; `parse` transforms raw JSON before it reaches `value()`. See [httpResource](https://angular.dev/guide/http/http-resource).

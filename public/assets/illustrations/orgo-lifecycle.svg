@@ -1,0 +1,68 @@
+<svg class="orgo-lifecycle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="A computer moves from creating to running; stop leaves it frozen with disk only, start cold-boots it, suspend keeps memory, resume wakes it, and delete ends it">
+  <style>
+    .orgo-lifecycle .box { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .orgo-lifecycle .running { stroke: var(--primary); stroke-width: 1.4; }
+    .orgo-lifecycle .deleted { stroke: var(--muted-foreground); stroke-dasharray: 3 2.5; }
+    .orgo-lifecycle .state { font-family: var(--font-mono); font-size: 10.5px; fill: var(--foreground); }
+    .orgo-lifecycle .state-muted { font-family: var(--font-mono); font-size: 10.5px; fill: var(--muted-foreground); }
+    .orgo-lifecycle .cmd { font-family: var(--font-mono); font-size: 9.5px; fill: var(--foreground); }
+    .orgo-lifecycle .status { font-family: var(--font-mono); font-size: 9px; fill: var(--muted-foreground); }
+    .orgo-lifecycle .note { font-family: var(--font-body); font-size: 8.8px; fill: var(--muted-foreground); }
+    .orgo-lifecycle .flow { stroke: var(--muted-foreground); stroke-width: 1.3; fill: none; }
+    .orgo-lifecycle .flow-head { fill: var(--muted-foreground); }
+    .orgo-lifecycle .keep { stroke: var(--primary); stroke-width: 1.4; fill: none; }
+    .orgo-lifecycle .keep-head { fill: var(--primary); }
+    .orgo-lifecycle .halo { fill: var(--card); }
+  </style>
+
+  <!-- Nodes -->
+  <rect class="box" x="174" y="10" width="72" height="24" rx="6" />
+  <text class="state-muted" x="210" y="26" text-anchor="middle">creating</text>
+
+  <rect class="box" x="20" y="68" width="92" height="32" rx="6" />
+  <text class="state" x="66" y="88" text-anchor="middle">frozen</text>
+
+  <rect class="box running" x="168" y="68" width="84" height="32" rx="6" />
+  <text class="state" x="210" y="88" text-anchor="middle">running</text>
+
+  <rect class="box" x="308" y="68" width="92" height="32" rx="6" />
+  <text class="state" x="354" y="88" text-anchor="middle">suspended</text>
+
+  <rect class="box deleted" x="168" y="158" width="84" height="24" rx="6" />
+  <text class="state-muted" x="210" y="174" text-anchor="middle">deleted</text>
+
+  <!-- Creating to running -->
+  <line class="flow" x1="210" y1="34" x2="210" y2="61" />
+  <polygon class="flow-head" points="210,68 206.2,61 213.8,61" />
+  <rect class="halo" x="191" y="43" width="38" height="12" rx="2" />
+  <text class="status" x="210" y="52" text-anchor="middle">create</text>
+
+  <!-- Stop / start: disk only -->
+  <line class="flow" x1="168" y1="77" x2="119" y2="77" />
+  <polygon class="flow-head" points="112,77 119,73.5 119,80.5" />
+  <text class="cmd" x="140" y="70" text-anchor="middle">stop</text>
+
+  <line class="flow" x1="112" y1="91" x2="161" y2="91" />
+  <polygon class="flow-head" points="168,91 161,87.5 161,94.5" />
+  <text class="cmd" x="140" y="104" text-anchor="middle">start</text>
+  <text class="note" x="140" y="115" text-anchor="middle">new instance_id</text>
+
+  <text class="note" x="66" y="130" text-anchor="middle">disk kept · memory lost</text>
+
+  <!-- Suspend / resume: memory kept -->
+  <line class="keep" x1="252" y1="77" x2="301" y2="77" />
+  <polygon class="keep-head" points="308,77 301,73.5 301,80.5" />
+  <text class="cmd" x="280" y="70" text-anchor="middle">suspend</text>
+
+  <line class="keep" x1="308" y1="91" x2="259" y2="91" />
+  <polygon class="keep-head" points="252,91 259,87.5 259,94.5" />
+  <text class="cmd" x="280" y="104" text-anchor="middle">resume</text>
+
+  <text class="note" x="354" y="130" text-anchor="middle">memory + disk kept</text>
+
+  <!-- Delete -->
+  <line class="flow" x1="210" y1="100" x2="210" y2="151" />
+  <polygon class="flow-head" points="210,158 206.2,151 213.8,151" />
+  <rect class="halo" x="171" y="121" width="78" height="13" rx="2" />
+  <text class="cmd" x="210" y="131" text-anchor="middle">delete / end</text>
+</svg>

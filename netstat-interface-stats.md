@@ -26,6 +26,14 @@ netstat -i
 ```
 <!-- {: data-highlight="-i"} -->
 
+#### Output (simplified)
+
+```text
+Iface MTU RX-OK RX-ERR TX-OK TX-ERR
+wlp0s20f3 1500 0 0 0 0
+```
+<!-- {: data-highlight="RX-OK; TX-OK"} -->
+
 **Lists interfaces with counters.** RX/TX OK columns count packets; ERR and DRP flag loss worth investigating. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 
 ### Extended counters

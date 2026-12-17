@@ -46,6 +46,14 @@ netstat -tuln
 ```
 <!-- {: data-highlight="-tln; -tuln"} -->
 
+#### Output (simplified)
+
+```text
+Proto Local Foreign State
+tcp 0.0.0.0:18080 0.0.0.0:* LISTEN
+```
+<!-- {: data-highlight="LISTEN"} -->
+
 Rows with State `LISTEN` accept connections. `-n` skips name lookups. On Linux, add `-p` under `sudo` to name the owning process.
 
 See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)

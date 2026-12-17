@@ -26,6 +26,14 @@ netstat -tln
 ```
 <!-- {: data-highlight="-tln"} -->
 
+#### Output (simplified)
+
+```text
+Proto Local Foreign State
+tcp 0.0.0.0:18080 0.0.0.0:* LISTEN
+```
+<!-- {: data-highlight="LISTEN"} -->
+
 **Lists TCP listening sockets.** `-n` skips name lookups, keeping addresses and ports numeric. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 
 ### UDP and Unix ports

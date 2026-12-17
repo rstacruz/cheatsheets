@@ -28,6 +28,15 @@ netstat -rn
 ```
 <!-- {: data-highlight="-rn"} -->
 
+#### Output (simplified)
+
+```text
+Destination Gateway Flags Iface
+0.0.0.0 192.168.1.1 UG wlp0s20f3
+192.168.1.0 0.0.0.0 U wlp0s20f3
+```
+<!-- {: data-highlight="UG"} -->
+
 **Prints the IPv4 routing table.** `-n` skips name lookups. `U` marks a direct route and `G` a route via a gateway. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 
 ### IPv6 routes

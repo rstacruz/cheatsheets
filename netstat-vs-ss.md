@@ -28,6 +28,13 @@ sudo ss -tlnp
 ```
 <!-- {: data-highlight="-tlnp"} -->
 
+#### Output (simplified)
+
+```text
+LISTEN 0.0.0.0:443 users:(("node",pid=42))
+```
+<!-- {: data-highlight='users:(("node",pid=42))'} -->
+
 **Lists listeners with processes.** `ss` shows the same sockets, including PID and program under sudo, without the net-tools package. See [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html).
 
 ### Routing table

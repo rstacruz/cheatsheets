@@ -88,7 +88,7 @@ lsof /tmp/app.log
 ```
 <!-- {: data-highlight="lsof /tmp/app.log"} -->
 
-Names every process with that path open: the first check when a file cannot be replaced, or its space will not free.
+Names every process with that path open: the first check when disk space will not free after deleting a file.
 
 See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 
@@ -212,7 +212,7 @@ See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 | `IPv4`, `IPv6` | Internet socket   |
 | `unix`        | Unix domain socket |
 
-`TYPE` tells you how to read `NAME`: a path for files, an `address:port` for sockets, `pipe` for a `FIFO`.
+`TYPE` says what `NAME` is: a path for files and named pipes, `address:port` for sockets, `pipe` for an anonymous pipe.
 
 See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 

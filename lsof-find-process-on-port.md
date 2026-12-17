@@ -59,6 +59,7 @@ lsof -t -i :3000
 
 ```bash
 pid=$(lsof -t -i :3000)
+echo "$pid"
 ```
 <!-- {: data-highlight="lsof -t -i :3000"} -->
 
@@ -69,4 +70,4 @@ kill "$pid"
 ```
 <!-- {: data-highlight="kill"} -->
 
-**Stops that process.** The variable holds the PID from the first card; check it, then `kill` sends TERM so the process exits cleanly. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).
+**Stops that process.** The variable holds that PID; if more than one prints, stop. Otherwise `kill` sends TERM for a clean exit. See [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html).

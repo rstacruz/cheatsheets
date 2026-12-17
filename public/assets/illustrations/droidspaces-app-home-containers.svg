@@ -1,11 +1,16 @@
-<svg class="ill-droid-hc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380">
+<svg class="ill-droid-hc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 394">
   <style>
     .ill-droid-hc .phone { fill: var(--card); stroke: var(--border-strong); stroke-width: 1.6; }
     .ill-droid-hc .card { fill: var(--card); stroke: var(--border); stroke-width: 1; }
     .ill-droid-hc .chip { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
     .ill-droid-hc .btn { fill: var(--muted); stroke: var(--border-strong); stroke-width: 1; }
-    .ill-droid-hc .btn-off { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
     .ill-droid-hc .pill { fill: var(--muted); stroke: var(--primary); stroke-width: 1; }
+    .ill-droid-hc .tab-on { fill: var(--muted); stroke: var(--primary); stroke-width: 1; }
+    .ill-droid-hc .icon { fill: none; stroke: var(--muted-foreground); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-droid-hc .icon-on { fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-droid-hc .gear { fill: none; stroke: var(--foreground); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-droid-hc .fab { fill: var(--primary); }
+    .ill-droid-hc .fab-plus { fill: none; stroke: var(--card); stroke-width: 1.8; stroke-linecap: round; }
     .ill-droid-hc .rule { stroke: var(--border); stroke-width: 1; }
     .ill-droid-hc .ink { fill: var(--foreground); }
     .ill-droid-hc .mute { fill: var(--muted-foreground); }
@@ -18,9 +23,12 @@
   </style>
 
   <!-- LEFT PHONE : Home -->
-  <rect class="phone" x="16" y="10" width="328" height="360" rx="26" />
+  <rect class="phone" x="16" y="10" width="328" height="376" rx="26" />
   <text class="ink" x="36" y="46" font-size="17" font-weight="600">Home</text>
-  <circle class="prim" cx="314" cy="40" r="3" />
+  <g class="gear" transform="translate(314 41) scale(0.55) translate(-12 -12)">
+    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+    <circle cx="12" cy="12" r="3" />
+  </g>
 
   <!-- Backend status card -->
   <rect class="card" x="32" y="58" width="296" height="66" rx="10" />
@@ -58,18 +66,30 @@
 
   <!-- Tab bar : Home active -->
   <line class="rule" x1="16" y1="342" x2="344" y2="342" />
-  <rect class="prim" x="70" y="352" width="20" height="4" rx="2" />
-  <text class="prim small" x="80" y="368" text-anchor="middle" font-weight="600">Home</text>
-  <circle class="mute" cx="180" cy="354" r="4" fill="none" />
-  <text class="mute small" x="180" y="368" text-anchor="middle">Containers</text>
-  <rect class="prim-stroke" x="272" y="350" width="16" height="10" rx="2" stroke-width="1.4" />
-  <text class="mute small" x="280" y="368" text-anchor="middle">Panel</text>
+  <rect class="tab-on" x="41" y="346" width="78" height="32" rx="10" />
+  <g class="icon-on" transform="translate(80 355)">
+    <path d="M-6 1L0 -5.5L6 1M-4 0V6H4V0" />
+  </g>
+  <text class="prim small" x="80" y="372" text-anchor="middle" font-weight="600">Home</text>
+  <g class="icon" transform="translate(180 355)">
+    <path d="M-6 -4h.01M-3 -4h9M-6 0h.01M-3 0h9M-6 4h.01M-3 4h9" />
+  </g>
+  <text class="mute small" x="180" y="372" text-anchor="middle">Containers</text>
+  <g class="icon" transform="translate(280 355)">
+    <rect x="-6" y="-6" width="4.5" height="4.5" rx="1" />
+    <rect x="1.5" y="-6" width="4.5" height="4.5" rx="1" />
+    <rect x="-6" y="1.5" width="4.5" height="4.5" rx="1" />
+    <rect x="1.5" y="1.5" width="4.5" height="4.5" rx="1" />
+  </g>
+  <text class="mute small" x="280" y="372" text-anchor="middle">Panel</text>
 
   <!-- RIGHT PHONE : Containers -->
-  <rect class="phone" x="376" y="10" width="328" height="360" rx="26" />
+  <rect class="phone" x="376" y="10" width="328" height="376" rx="26" />
   <text class="ink" x="396" y="46" font-size="17" font-weight="600">Containers</text>
-  <rect class="chip" x="656" y="26" width="30" height="30" rx="8" />
-  <text class="ink" x="671" y="48" text-anchor="middle" font-size="17">+</text>
+  <g class="gear" transform="translate(674 41) scale(0.55) translate(-12 -12)">
+    <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+    <circle cx="12" cy="12" r="3" />
+  </g>
 
   <!-- Running container card -->
   <rect class="card" x="392" y="62" width="296" height="182" rx="10" />
@@ -88,14 +108,12 @@
   <text class="mute pill-t" x="444" y="188" text-anchor="middle">systemd</text>
   <rect class="chip" x="486" y="176" width="44" height="18" rx="9" />
   <text class="mute pill-t" x="508" y="188" text-anchor="middle">SSH</text>
-  <rect class="btn-off" x="408" y="202" width="64" height="30" rx="8" />
-  <text class="mute" x="440" y="221" text-anchor="middle">Start</text>
-  <rect class="btn" x="480" y="202" width="64" height="30" rx="8" />
-  <text class="ink" x="512" y="221" text-anchor="middle">Stop</text>
-  <rect class="btn" x="552" y="202" width="82" height="30" rx="8" />
-  <text class="ink" x="593" y="221" text-anchor="middle">Restart</text>
-  <rect class="btn" x="642" y="202" width="30" height="30" rx="8" />
-  <path class="prim-stroke" d="M652 213h10M652 218h10M652 223h6" stroke-width="1.4" stroke-linecap="round" />
+  <rect class="btn" x="408" y="202" width="104" height="30" rx="8" />
+  <text class="ink" x="460" y="221" text-anchor="middle">Stop</text>
+  <rect class="btn" x="520" y="202" width="104" height="30" rx="8" />
+  <text class="ink" x="572" y="221" text-anchor="middle">Restart</text>
+  <rect class="btn" x="632" y="202" width="40" height="30" rx="8" />
+  <path class="prim-stroke" d="M647 213h10M647 218h10M647 223h10" stroke-width="1.4" stroke-linecap="round" />
 
   <!-- Stopped container card -->
   <rect class="card" x="392" y="254" width="296" height="76" rx="10" />
@@ -103,15 +121,29 @@
   <text class="mute" x="420" y="285" font-size="14" font-weight="600">debian</text>
   <rect class="chip" x="596" y="270" width="66" height="18" rx="9" />
   <text class="mute pill-t" x="629" y="282" text-anchor="middle">STOPPED</text>
-  <rect class="btn" x="608" y="298" width="64" height="22" rx="7" />
-  <text class="ink small" x="640" y="313" text-anchor="middle">Start</text>
+  <rect class="btn" x="556" y="298" width="64" height="22" rx="7" />
+  <text class="ink small" x="588" y="313" text-anchor="middle">Start</text>
+
+  <!-- Floating add button -->
+  <circle class="fab" cx="660" cy="314" r="15" />
+  <path class="fab-plus" d="M653 314h14M660 307v14" />
 
   <!-- Tab bar : Containers active -->
   <line class="rule" x1="376" y1="342" x2="704" y2="342" />
-  <circle class="mute" cx="440" cy="354" r="4" fill="none" />
-  <text class="mute small" x="440" y="368" text-anchor="middle">Home</text>
-  <rect class="prim" x="530" y="352" width="20" height="4" rx="2" />
-  <text class="prim small" x="540" y="368" text-anchor="middle" font-weight="600">Containers</text>
-  <rect class="prim-stroke" x="632" y="350" width="16" height="10" rx="2" stroke-width="1.4" />
-  <text class="mute small" x="640" y="368" text-anchor="middle">Panel</text>
+  <rect class="tab-on" x="501" y="346" width="78" height="32" rx="10" />
+  <g class="icon" transform="translate(440 355)">
+    <path d="M-6 1L0 -5.5L6 1M-4 0V6H4V0" />
+  </g>
+  <text class="mute small" x="440" y="372" text-anchor="middle">Home</text>
+  <g class="icon-on" transform="translate(540 355)">
+    <path d="M-6 -4h.01M-3 -4h9M-6 0h.01M-3 0h9M-6 4h.01M-3 4h9" />
+  </g>
+  <text class="prim small" x="540" y="372" text-anchor="middle" font-weight="600">Containers</text>
+  <g class="icon" transform="translate(640 355)">
+    <rect x="-6" y="-6" width="4.5" height="4.5" rx="1" />
+    <rect x="1.5" y="-6" width="4.5" height="4.5" rx="1" />
+    <rect x="-6" y="1.5" width="4.5" height="4.5" rx="1" />
+    <rect x="1.5" y="1.5" width="4.5" height="4.5" rx="1" />
+  </g>
+  <text class="mute small" x="640" y="372" text-anchor="middle">Panel</text>
 </svg>

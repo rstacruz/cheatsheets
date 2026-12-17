@@ -80,14 +80,12 @@ See: [Command line reference](https://www.droidspaces.org/docs/linux-cli.html)
 ### Home and Containers tabs
 <!-- {: .-full-width} -->
 
-![Home shows the backend status and device details, while Containers lists each container with Start, Stop and Restart buttons](/assets/illustrations/droidspaces-app-home-containers.svg "Home at a glance, Containers to run them")
+![Home shows backend status and device details; Containers lists a running container with Stop and Restart and a stopped one with Start](/assets/illustrations/droidspaces-app-home-containers.svg "Home at a glance, Containers to run them")
 <!-- {: .-figure } -->
 
-- **Home** status card (**Backend: Installed** with a **DAEMON**/**DIRECT** pill; **Update available** or **Action required** tap through to install), container counts, Kernel/SELinux/Android/Architecture rows; pull to refresh
-- **Containers** one card per container (state, PID, hostname, mode, size, limits, options on); Start/Stop/Restart open a live log, **View logs** reopens the last one; tap a running card for details, press-and-hold (or tap a stopped card) for the menu
-<!-- {: .-term-tiles} -->
-
-Backend updates keep containers running. **Backend: Action required** means the backend or boot module is missing — tap to install.
+- **Home** tap the status card to install an offered update; **Action required** means the backend or boot module is missing. Pull down to refresh; updates keep containers running.
+- **Containers** **Start**, **Stop** and **Restart** open a live log; **View logs** reopens the last one.
+- Tap a running card for details; tap a stopped card, or press and hold any card, for its menu.
 
 See: [Android app guide](https://www.droidspaces.org/docs/usage-android-app.html)
 

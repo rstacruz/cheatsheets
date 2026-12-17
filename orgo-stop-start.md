@@ -1,7 +1,7 @@
 ---
 title: How to stop, start, or delete an Orgo computer
 link_title: Orgo stop, start, delete
-subtitle: Disk-preserving lifecycle commands
+subtitle: Lifecycle commands for one computer
 logo: { src: /assets/logos/orgo.svg, mono: true }
 category: API
 layout: snippet

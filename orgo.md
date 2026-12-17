@@ -142,7 +142,7 @@ See: [CLI guide](https://docs.orgo.ai/guides/cli)
 ![An Orgo computer is a full desktop: a screen you screenshot and click, a shell for bash and Python, and a disk that survives stops](/assets/illustrations/orgo-computer.svg "A desktop VM you drive over the API, not a container.")
 <!-- {: .-figure } -->
 
-- **Desktop** A live display (`1280x720x24` by default) driven by screenshot, click, type, and key calls.
+- **Desktop** A live display (`1280x720x24`; macOS `1920x1080x24`) driven by screenshot, click, type, and key calls.
 - **Shell** One-shot `bash` and Python `exec` endpoints, plus `orgo ssh`.
 - **Disk** Files and installed apps survive stop, start, resize, and clone.
 - **Network** Public HTTPS URLs for ports your app listens on at `0.0.0.0`.
@@ -178,7 +178,7 @@ orgo computers restart agent-1
 ```
 <!-- {: data-highlight="orgo computers restart"} -->
 
-`stop` archives the disk; `start` cold-boots with a new `instance_id`; `restart` reboots in place. `suspend` (below) saves memory too; `delete` is permanent.
+`stop` archives the disk; `start` cold-boots with a new `instance_id`; `restart` reboots in place. `suspend` (below) saves memory too on plan Linux computers; `delete` is permanent.
 
 See: [Stop](https://docs.orgo.ai/api-reference/computers/stop), [Start](https://docs.orgo.ai/api-reference/computers/start), [Restart](https://docs.orgo.ai/api-reference/computers/restart), [Delete](https://docs.orgo.ai/api-reference/computers/delete)
 
@@ -217,7 +217,7 @@ curl -X POST https://www.orgo.ai/api/computers/$ID/resume \
 ```
 <!-- {: data-highlight="/resume"} -->
 
-`suspend` saves memory and disk, so open windows survive; `resume` wakes in seconds or about a minute from storage. Both can return `202`; poll `/computers/{id}/suspension`.
+`suspend` saves memory and disk, so windows survive; `resume` wakes in seconds or ~1 minute from storage. Linux without GPU, plan only; hourly answer `409 HOURLY_USE_STOP`.
 
 See: [Suspend](https://docs.orgo.ai/api-reference/computers/suspend), [Resume](https://docs.orgo.ai/api-reference/computers/resume)
 

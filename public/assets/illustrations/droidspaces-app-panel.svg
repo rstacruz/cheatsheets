@@ -1,0 +1,86 @@
+<svg class="ill-droid-panel" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 562">
+  <style>
+    .ill-droid-panel .phone { fill: var(--card); stroke: var(--border-strong); stroke-width: 1.6; }
+    .ill-droid-panel .card { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .ill-droid-panel .chip { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+    .ill-droid-panel .btn-prim { fill: var(--primary); stroke: var(--primary); stroke-width: 1; }
+    .ill-droid-panel .btn { fill: var(--muted); stroke: var(--border-strong); stroke-width: 1; }
+    .ill-droid-panel .bar-bg { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+    .ill-droid-panel .bar-fill { fill: var(--primary); }
+    .ill-droid-panel .rule { stroke: var(--border); stroke-width: 1; }
+    .ill-droid-panel .ink { fill: var(--foreground); }
+    .ill-droid-panel .mute { fill: var(--muted-foreground); }
+    .ill-droid-panel .prim { fill: var(--primary); }
+    .ill-droid-panel .on-prim { fill: var(--card); }
+    .ill-droid-panel .tab-on { fill: var(--muted); stroke: var(--primary); stroke-width: 1; }
+    .ill-droid-panel .icon { fill: none; stroke: var(--muted-foreground); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-droid-panel .icon-on { fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-droid-panel text { font-family: var(--font-body); font-size: 13px; }
+    .ill-droid-panel .mono { font-family: var(--font-mono); font-size: 12px; }
+    .ill-droid-panel .small { font-size: 11px; }
+    .ill-droid-panel .pill-t { font-size: 10px; font-weight: 700; letter-spacing: 0.6px; }
+  </style>
+
+  <rect class="phone" x="30" y="16" width="360" height="538" rx="28" />
+  <text class="ink" x="54" y="56" font-size="18" font-weight="600">Panel</text>
+  <text class="mute small" x="366" y="56" text-anchor="end">running container</text>
+
+  <!-- Running container card -->
+  <rect class="card" x="48" y="70" width="324" height="252" rx="12" />
+  <circle class="prim" cx="66" cy="94" r="5" />
+  <text class="ink" x="80" y="100" font-size="16" font-weight="600">ubuntu</text>
+  <rect class="chip" x="286" y="82" width="70" height="20" rx="10" />
+  <text class="prim pill-t" x="321" y="96" text-anchor="middle">RUNNING</text>
+
+  <text class="mute small" x="66" y="126">Uptime</text>
+  <text class="ink mono" x="356" y="126" text-anchor="end">2h 14m</text>
+  <text class="mute small" x="66" y="146">IP address</text>
+  <text class="ink mono" x="356" y="146" text-anchor="end">172.28.0.2</text>
+
+  <text class="mute small" x="66" y="176">CPU</text>
+  <text class="ink mono" x="356" y="176" text-anchor="end">12%</text>
+  <rect class="bar-bg" x="66" y="184" width="290" height="10" rx="5" />
+  <rect class="bar-fill" x="66" y="184" width="35" height="10" rx="5" />
+
+  <text class="mute small" x="66" y="220">Memory</text>
+  <text class="ink mono" x="356" y="220" text-anchor="end">1.1 GB / 2 GB</text>
+  <rect class="bar-bg" x="66" y="228" width="290" height="10" rx="5" />
+  <rect class="bar-fill" x="66" y="228" width="160" height="10" rx="5" />
+
+  <rect class="btn-prim" x="66" y="258" width="290" height="38" rx="9" />
+  <text class="on-prim" x="211" y="282" text-anchor="middle" font-weight="600">Terminal</text>
+
+  <!-- Detail rows -->
+  <rect class="card" x="48" y="336" width="324" height="158" rx="12" />
+  <text class="mute small" x="66" y="362">Disk Usage</text>
+  <text class="ink mono" x="356" y="362" text-anchor="end">4.2 GB</text>
+  <line class="rule" x1="66" y1="374" x2="356" y2="374" />
+  <text class="ink" x="66" y="400">Available Users</text>
+  <text class="prim" x="356" y="400" text-anchor="end">Copy login →</text>
+  <line class="rule" x1="66" y1="412" x2="356" y2="412" />
+  <text class="ink" x="66" y="434">Terminal</text>
+  <text class="prim" x="356" y="434" text-anchor="end">Open →</text>
+  <line class="rule" x1="66" y1="444" x2="356" y2="444" />
+  <text class="ink" x="66" y="464">Init</text>
+  <text class="mute mono" x="356" y="464" text-anchor="end">systemd</text>
+  <text class="prim" x="356" y="482" text-anchor="end" font-size="12">Manage →</text>
+
+  <!-- Tab bar : Panel active -->
+  <line class="rule" x1="30" y1="508" x2="390" y2="508" />
+  <rect class="tab-on" x="291" y="514" width="78" height="32" rx="10" />
+  <g class="icon" transform="translate(90 523)">
+    <path d="M-6 1L0 -5.5L6 1M-4 0V6H4V0" />
+  </g>
+  <text class="mute small" x="90" y="540" text-anchor="middle">Home</text>
+  <g class="icon" transform="translate(210 523)">
+    <path d="M-6 -4h.01M-3 -4h9M-6 0h.01M-3 0h9M-6 4h.01M-3 4h9" />
+  </g>
+  <text class="mute small" x="210" y="540" text-anchor="middle">Containers</text>
+  <g class="icon-on" transform="translate(330 523)">
+    <rect x="-6" y="-6" width="4.5" height="4.5" rx="1" />
+    <rect x="1.5" y="-6" width="4.5" height="4.5" rx="1" />
+    <rect x="-6" y="1.5" width="4.5" height="4.5" rx="1" />
+    <rect x="1.5" y="1.5" width="4.5" height="4.5" rx="1" />
+  </g>
+  <text class="prim small" x="330" y="540" text-anchor="middle" font-weight="600">Panel</text>
+</svg>

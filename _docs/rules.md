@@ -1059,6 +1059,12 @@ Duration.fromObject({ hours: 2, minutes: 30 })
 
 Two H2 or H3 headings with the same title in one sheet produce the same anchor, so the second link jumps to the first. Rename the later card, usually with the topic it belongs to, instead of repeating the word.
 
+### headings/max-length
+
+🤖 Check: `headings/max-length`.
+
+H2 and H3 headings stay within 33 characters. Long titles wrap in card headers and crowd out the content; shorten the title, or move the detail into the card.
+
 ### frontmatter/h3-links
 
 🤖 Check: `frontmatter/h3-links`.
@@ -1081,6 +1087,18 @@ If no authoritative page covers the section, use a linkless `See:` line instead 
 ````md
 See: [get](/get), [post](/post), [patch](/patch)
 See: `:help motion.txt`
+````
+
+Linkless is fine except for man pages; see `prose/see-man-link`.
+
+### prose/see-man-link
+
+🤖 Check: `prose/see-man-link`.
+
+A `See:` line that names a man page links it; never leave a bare `` `man <page>` `` command for the reader to run. Link the man7.org page for Linux man pages, or the upstream project's man site otherwise (OpenBSD for `nc(1)`).
+
+````md
+See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 ````
 
 ### crosslinks/directly-related

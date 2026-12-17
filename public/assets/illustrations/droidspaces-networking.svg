@@ -1,0 +1,60 @@
+<svg class="ill-droidnet" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280">
+  <style>
+    .ill-droidnet .ill-frame { fill: var(--card); stroke: var(--border-strong); }
+    .ill-droidnet .ill-chip { fill: var(--muted); stroke: var(--border); }
+    .ill-droidnet .ill-ink { fill: var(--foreground); }
+    .ill-droidnet .ill-mute { fill: var(--muted-foreground); }
+    .ill-droidnet .ill-primary { fill: var(--primary); }
+    .ill-droidnet .ill-accent { stroke: var(--primary); fill: none; }
+    .ill-droidnet .ill-accent-fill { fill: var(--primary); }
+    .ill-droidnet text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+    .ill-droidnet .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- NAT: container inside host, out via host, --port back in -->
+  <text class="ill-ink" x="16" y="53" font-size="10">NAT</text>
+  <rect class="ill-frame" x="108" y="16" width="370" height="68" rx="8" />
+  <text class="ill-mute" x="120" y="31">Host</text>
+  <rect class="ill-chip" x="124" y="36" width="150" height="28" rx="6" />
+  <text class="ill-ink" x="199" y="53" text-anchor="middle">Container</text>
+  <rect class="ill-frame" x="536" y="16" width="168" height="68" rx="8" />
+  <text class="ill-ink" x="620" y="53" text-anchor="middle">Internet</text>
+  <path class="ill-accent" d="M478 42h52" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m530 37 6 5-6 5z" />
+  <text class="ill-mute" x="507" y="34" text-anchor="middle" font-size="8">outbound</text>
+  <path class="ill-accent" d="M536 58H274" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m274 53-6 5 6 5z" />
+  <text class="ill-primary mono" x="507" y="72" text-anchor="middle" font-size="8">--port</text>
+
+  <!-- macvlan: host and container peers on same LAN segment -->
+  <text class="ill-ink" x="16" y="145" font-size="10">macvlan</text>
+  <rect class="ill-frame" x="108" y="108" width="370" height="68" rx="8" />
+  <text class="ill-mute" x="120" y="122">LAN</text>
+  <rect class="ill-chip" x="124" y="128" width="140" height="28" rx="6" />
+  <text class="ill-ink" x="194" y="145" text-anchor="middle">Host</text>
+  <rect class="ill-chip" x="292" y="128" width="170" height="28" rx="6" />
+  <text class="ill-ink" x="377" y="145" text-anchor="middle">Container</text>
+  <path class="ill-accent" d="M270 142h16" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m270 137-6 5 6 5z" />
+  <path class="ill-accent-fill" d="m286 137 6 5-6 5z" />
+  <rect class="ill-frame" x="536" y="108" width="168" height="68" rx="8" />
+  <text class="ill-ink" x="620" y="145" text-anchor="middle">Internet</text>
+  <path class="ill-accent" d="M462 142h68" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m530 137 6 5-6 5z" />
+
+  <!-- gateway: client container via router container -->
+  <text class="ill-ink" x="16" y="237" font-size="10">gateway</text>
+  <rect class="ill-chip" x="108" y="200" width="150" height="68" rx="8" />
+  <text class="ill-ink" x="183" y="237" text-anchor="middle">Container</text>
+  <rect class="ill-chip" x="308" y="200" width="170" height="68" rx="8" />
+  <text class="ill-ink" x="393" y="237" text-anchor="middle">Router container</text>
+  <rect class="ill-frame" x="536" y="200" width="168" height="68" rx="8" />
+  <text class="ill-ink" x="620" y="237" text-anchor="middle">Internet</text>
+  <path class="ill-accent" d="M258 234h44" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m302 229 6 5-6 5z" />
+  <path class="ill-accent" d="M478 234h52" stroke-width="1.5" />
+  <path class="ill-accent-fill" d="m530 229 6 5-6 5z" />
+</svg>

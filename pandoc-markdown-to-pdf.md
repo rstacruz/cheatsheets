@@ -6,10 +6,10 @@ category: Markup
 layout: snippet
 parent: /pandoc
 description: 'Run `pandoc notes.md -o notes.pdf` to write a PDF; choose an engine or use the Weavon embedded engine.'
-last_verified_with: "Pandoc 3.14, Weavon 0.3.0."
+last_verified_with: "Pandoc 3.14, Weavon 0.3.1."
 created_at: 2026-12-06
-updated: 2026-12-07
-last_verified_at: 2026-12-07
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 links:
   - title: PDF output in the Pandoc manual
     url: https://pandoc.org/MANUAL.html#option--pdf-engine

@@ -8,8 +8,8 @@ layout: snippet
 parent: /droidspaces
 description: "Run `sudo droidspaces --name=web --port=8080:80 start` to publish container port 80 on host port 8080 over TCP."
 last_verified_with: "Droidspaces 7.4.0."
-created_at: 2026-12-16
-updated: 2026-12-16
+created_at: 2026-12-17
+updated: 2026-12-17
 links:
   - title: Command line reference
     url: https://www.droidspaces.org/docs/linux-cli.html

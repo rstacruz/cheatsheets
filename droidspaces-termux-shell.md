@@ -8,8 +8,8 @@ layout: snippet
 parent: /droidspaces
 description: "In the app, open Panel → container → Available Users → Copy login, then paste `droidspaces --name=web enter alice` in a Termux root shell."
 last_verified_with: "Droidspaces 7.4.0."
-created_at: 2026-12-16
-updated: 2026-12-16
+created_at: 2026-12-17
+updated: 2026-12-17
 links:
   - title: Android app guide
     url: https://www.droidspaces.org/docs/usage-android-app.html

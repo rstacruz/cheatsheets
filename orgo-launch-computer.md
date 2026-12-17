@@ -29,7 +29,7 @@ orgo init
 ```
 <!-- {: data-highlight="orgo init"} -->
 
-**Signs in and launches.** Runs a Medium Linux computer (2 vCPU, 8 GB) by the hour from credit or on your plan. See [Quickstart](https://docs.orgo.ai/quickstart).
+**Signs in and launches.** Runs a Medium Linux computer (2 vCPU, 8 GB) by the hour from account credit or your paid plan. See [Quickstart](https://docs.orgo.ai/quickstart).
 
 ### Create with flags
 <!-- {: .-snippet} -->

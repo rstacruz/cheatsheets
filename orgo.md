@@ -28,7 +28,7 @@ fragments:
   - "orgo login"
 keywords: [Orgo, Orgo CLI, Orgo API, cloud computer, AI agents, computer use]
 intro: |
-  [Orgo](https://www.orgo.ai/) gives AI agents their own cloud computers — Linux, Windows, macOS, Android, or iPhone — driven by CLI, HTTP API, or MCP.
+  [Orgo](https://www.orgo.ai/) gives AI agents cloud computers (Linux, Windows, macOS, Android, or iPhone) driven by CLI, HTTP API, or MCP (Model Context Protocol).
 links:
   - title: Orgo documentation
     url: https://docs.orgo.ai/
@@ -61,7 +61,7 @@ orgo init
 ```
 <!-- {: data-highlight="orgo init"} -->
 
-Signs in, picks a workspace, and launches a Medium Linux computer hourly from credit or on your plan. `--trial` deletes it after an hour.
+Signs in, picks a workspace, and launches a Medium Linux computer billed hourly from account credit or your paid plan. `--trial` deletes it after an hour.
 
 See: [Quickstart](https://docs.orgo.ai/quickstart)
 
@@ -148,7 +148,7 @@ See: [CLI guide](https://docs.orgo.ai/guides/cli)
 - **Network** Public HTTPS URLs for ports your app listens on at `0.0.0.0`.
 <!-- {: .-term-tiles} -->
 
-A computer is a full VM, not a container: its disk survives a stop, and its UUID (`$ID`) is the handle that outlives moves.
+Its UUID (`$ID`) is the handle that outlives stops, moves, and resizes.
 
 See: [Introduction](https://docs.orgo.ai/introduction)
 
@@ -178,16 +178,17 @@ orgo computers restart agent-1
 ```
 <!-- {: data-highlight="orgo computers restart"} -->
 
-`stop` archives the disk; `start` cold-boots with a new `instance_id`; `restart` reboots in place. `suspend` (below) saves memory too on plan Linux computers; `delete` is permanent.
+`stop` archives the disk; `start` cold-boots with a new `instance_id`; `restart` reboots in place. `suspend` (below) saves memory too on paid-plan Linux computers; `delete` is permanent.
 
 See: [Stop](https://docs.orgo.ai/api-reference/computers/stop), [Start](https://docs.orgo.ai/api-reference/computers/start), [Restart](https://docs.orgo.ai/api-reference/computers/restart), [Delete](https://docs.orgo.ai/api-reference/computers/delete)
 
 ### How a request flows
 
-![CLI, API, and MCP clients all call the Orgo API, which runs actions on the computer and returns their result](/assets/illustrations/orgo-request-flow.svg "Every client speaks the same API; the computer does the work.")
+![CLI, SDK, and MCP clients all call the Orgo API, which runs actions on the computer and returns their result](/assets/illustrations/orgo-request-flow.svg "Every client speaks the same API; the computer does the work.")
 <!-- {: .-figure } -->
 
 ```bash
+ID=your-computer-id
 curl -X POST https://www.orgo.ai/api/computers/$ID/bash \
   -H "Authorization: Bearer $ORGO_API_KEY" \
   -H "Content-Type: application/json" \
@@ -195,7 +196,7 @@ curl -X POST https://www.orgo.ai/api/computers/$ID/bash \
 ```
 <!-- {: data-highlight="https://www.orgo.ai/api"} -->
 
-Every surface (CLI, SDK, MCP, agent) calls `https://www.orgo.ai/api` with a Bearer key. The OpenAI-compatible endpoint lives at `/api/v1`.
+Every client (CLI, SDK, MCP) calls `https://www.orgo.ai/api` with a Bearer key. Export `ORGO_API_KEY` first (see [API keys](#api-keys)); `/api/v1` is the OpenAI-compatible agent endpoint.
 
 See: [API reference](https://docs.orgo.ai/api-reference/introduction)
 
@@ -217,7 +218,7 @@ curl -X POST https://www.orgo.ai/api/computers/$ID/resume \
 ```
 <!-- {: data-highlight="/resume"} -->
 
-`suspend` saves memory and disk, so windows survive; `resume` wakes in seconds or ~1 minute from storage. Linux without GPU, plan only; hourly answer `409 HOURLY_USE_STOP`.
+`suspend` saves memory and disk, so windows survive; `resume` wakes in seconds or ~1 minute from storage. Paid-plan Linux without GPU; hourly computers answer `409 HOURLY_USE_STOP`.
 
 See: [Suspend](https://docs.orgo.ai/api-reference/computers/suspend), [Resume](https://docs.orgo.ai/api-reference/computers/resume)
 
@@ -270,7 +271,7 @@ See: [Click](https://docs.orgo.ai/api-reference/computers/click), [Type](https:/
 
 ### Key names
 
-| Key | Presses |
+| Key | Action |
 | --- | --- |
 | `Return` | Enter |
 | `Tab` | Tab |
@@ -362,7 +363,7 @@ curl https://www.orgo.ai/api/v1/chat/completions \
 ```
 <!-- {: data-highlight="computer_id"} -->
 
-Send a task and a `computer_id`; the agent screenshots, clicks, types, and runs commands until done. Omit `model` for `orgo-agent` (or `claude-sonnet-5` on Android).
+Send a task and a `computer_id`; the agent screenshots, clicks, types, and runs commands until done. Omit `model` for the default.
 
 See: [Create chat completion](https://docs.orgo.ai/api-reference/chat/completions)
 
@@ -450,7 +451,7 @@ orgo handoff start --computer agent-1 \
 ```
 <!-- {: data-highlight="orgo handoff start"} -->
 
-It keeps working after exit. `status <id>` checks progress, `cancel <id>` stops it; `--read-only` reports without changing anything. `--spend-cap` caps one item, `--spend-run-cap` the run.
+The job keeps running after exit. `status <id>` checks progress, `cancel <id>` stops it; `--read-only` reports without changes. `--spend-cap` caps spend per item, `--spend-run-cap` the run.
 
 See: [CLI guide](https://docs.orgo.ai/guides/cli#hand-off-a-job)
 
@@ -525,6 +526,7 @@ See: [CLI guide](https://docs.orgo.ai/guides/cli#environment)
 ### Create with the API
 
 ```bash
+WS=your-workspace-id
 curl -X POST https://www.orgo.ai/api/computers \
   -H "Authorization: Bearer $ORGO_API_KEY" \
   -H "Content-Type: application/json" \
@@ -532,7 +534,7 @@ curl -X POST https://www.orgo.ai/api/computers \
 ```
 <!-- {: data-highlight="/api/computers"} -->
 
-Answers `201` with `status: running`; poll `GET /computers/{id}` if `creating`. Body options: `ram`, `cpu`, `os`, `region`, `template_ref`, `ends_in_hours`; `$WS` is a workspace `id`.
+Returns `201` with `status: running`; poll `GET /computers/{id}` if `creating`. Body fields: `ram`, `cpu`, `os` (`windows`, `macos`, `android`, `ios`), `region`, `template_ref`, `ends_in_hours`.
 
 See: [Create computer](https://docs.orgo.ai/api-reference/computers/create)
 
@@ -559,7 +561,7 @@ See: [Create computer](https://docs.orgo.ai/api-reference/computers/create)
 | `lon`, `syd`, `nyc` | One city by code |
 <!-- {: .-headers} -->
 
-Omitting `ram`/`cpu` gives 4 GB and 1 vCPU via API, or a Medium for `orgo init` and hourly. `--os` takes `windows`, `macos`, `android`, or `ios`.
+`orgo init` and hourly launches default to Medium; API creates omitting `ram` and `cpu` get 4 GB and 1 vCPU. Free accounts get one Medium hourly.
 
 See: [Computer sizes](https://docs.orgo.ai/guides/instance-types), [Locations](https://docs.orgo.ai/guides/computer-locations)
 
@@ -582,7 +584,7 @@ curl -X PATCH https://www.orgo.ai/api/computers/$ID \
 ```
 <!-- {: data-highlight="ends_at"} -->
 
-Ends run 1–720 hours (Linux and Windows only); at the end the computer is deleted, running or stopped. Send `ends_at: null` to keep it.
+A computer with an end time runs 1–720 hours (Linux and Windows only), then is deleted whether running or stopped. Send `ends_at: null` to keep it.
 
 See: [End times](https://docs.orgo.ai/guides/computer-ends)
 
@@ -602,7 +604,7 @@ orgo workspaces use project-x
 ```
 <!-- {: data-highlight="orgo workspaces use"} -->
 
-`current` prints the active workspace. Workspaces group computers, secrets, and keys; computer commands work across all workspaces, and `use` sets the default that `--workspace` overrides.
+`orgo workspaces current` prints the active one. Workspaces group computers, secrets, and keys. Computer commands work across all workspaces; `use` sets the default `--workspace` overrides.
 
 See: [Workspaces](https://docs.orgo.ai/guides/workspaces-and-clients)
 
@@ -620,7 +622,7 @@ See: [Authentication](https://docs.orgo.ai/api-reference/authentication)
 
 ## Remote access
 
-### Direct SSH
+### SSH from your terminal (Linux)
 
 ```bash
 curl -X POST https://www.orgo.ai/api/computers/$ID/ssh \
@@ -630,7 +632,7 @@ curl -X POST https://www.orgo.ai/api/computers/$ID/ssh \
 ```
 <!-- {: data-highlight="/ssh"} -->
 
-`GET` the same path for `ssh_command`, `ipv4_host`, `ipv4_port`, and `ssh_user` (`root`); connect on the reported port, never 22. Restart once if it says `requires_restart`. Linux only.
+Unlike `orgo ssh`'s WebSocket, this is a real SSH server: `GET` returns `ipv4_host`, `ipv4_port`, and `ssh_user` (`root`); connect on that port, never 22. Restart if `requires_restart`.
 
 See: [SSH guide](https://docs.orgo.ai/guides/ssh)
 

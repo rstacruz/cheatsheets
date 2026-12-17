@@ -49,4 +49,4 @@ orgo computers delete agent-1 --yes
 ```
 <!-- {: data-highlight="orgo computers delete"} -->
 
-**Deletes the computer and disk.** An `ends_in_hours` end deletes it when it expires, just like a manual delete; deleted computers cannot be recovered. See [Delete](https://docs.orgo.ai/api-reference/computers/delete).
+**Deletes the computer and disk.** A computer with `ends_in_hours` is deleted when it expires, just like a manual delete; deleted computers cannot be recovered. See [Delete](https://docs.orgo.ai/api-reference/computers/delete).

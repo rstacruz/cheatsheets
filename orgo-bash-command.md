@@ -21,7 +21,7 @@ links:
 ## Run commands
 <!-- {: .-snippets} -->
 
-### From the CLI
+### Bash from the CLI
 <!-- {: .-snippet} -->
 
 ```bash
@@ -30,7 +30,18 @@ orgo computers bash agent-1 \
 ```
 <!-- {: data-highlight="orgo computers bash"} -->
 
-**Runs a shell command remotely.** `bash` pipes via stdin when `-c` is omitted; `exec` runs Python with `--code` or `--file`. See [CLI guide](https://docs.orgo.ai/guides/cli).
+**Runs a shell command remotely.** `-c` passes the command; pipe it via stdin for longer scripts. See [CLI guide](https://docs.orgo.ai/guides/cli).
+
+### Python from the CLI
+<!-- {: .-snippet} -->
+
+```bash
+orgo computers exec agent-1 \
+  --code "print(2+2)"
+```
+<!-- {: data-highlight="orgo computers exec"} -->
+
+**Starts a fresh Python interpreter.** Each `exec` call shares nothing with the last; pass `--timeout` to raise the default 10-second limit. See [Python exec](https://docs.orgo.ai/api-reference/computers/exec).
 
 ### Over HTTP
 <!-- {: .-snippet} -->
@@ -46,14 +57,3 @@ curl -X POST \
 <!-- {: data-highlight="/bash"} -->
 
 **Returns output and exit status.** The response carries `output`, `exit_code`, and `success`; `timeout` defaults to 200 seconds and caps at 300. See [Bash](https://docs.orgo.ai/api-reference/computers/bash).
-
-### Run Python
-<!-- {: .-snippet} -->
-
-```bash
-orgo computers exec agent-1 \
-  --code "print(2+2)"
-```
-<!-- {: data-highlight="orgo computers exec"} -->
-
-**Starts a fresh Python interpreter.** Each `exec` call shares nothing with the last; pass `--timeout` to raise the default 10-second limit. See [Python exec](https://docs.orgo.ai/api-reference/computers/exec).

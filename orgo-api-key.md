@@ -32,17 +32,6 @@ orgo api-keys create --name ci \
 
 **Prints the key once.** `--workspace` scopes it to one workspace; omit it for an account-wide key that reaches every workspace. See [API keys](https://docs.orgo.ai/api-reference/authentication).
 
-### Use the key
-<!-- {: .-snippet} -->
-
-```bash
-curl https://www.orgo.ai/api/workspaces \
-  -H "Authorization: Bearer $ORGO_API_KEY"
-```
-<!-- {: data-highlight="ORGO_API_KEY"} -->
-
-**Requests use a Bearer token.** The CLI reads `ORGO_API_KEY` before `~/.orgo/credentials.json`, so scripts never need `orgo login`. See [Authentication](https://docs.orgo.ai/api-reference/authentication).
-
 ### Create over HTTP
 <!-- {: .-snippet} -->
 
@@ -56,4 +45,15 @@ curl -X POST https://www.orgo.ai/api/keys \
 ```
 <!-- {: data-highlight="/api/keys"} -->
 
-**Mints a workspace-scoped key.** Add `workspace_id` to the body to scope it, or omit it for account-wide; the response carries the plaintext as `key`. See [Authentication](https://docs.orgo.ai/api-reference/authentication).
+**Mints a key over HTTP.** `workspace_id` scopes it to one workspace; omit it for account-wide. The response carries the plaintext as `key`. See [Authentication](https://docs.orgo.ai/api-reference/authentication).
+
+### Use the key
+<!-- {: .-snippet} -->
+
+```bash
+curl https://www.orgo.ai/api/workspaces \
+  -H "Authorization: Bearer $ORGO_API_KEY"
+```
+<!-- {: data-highlight="ORGO_API_KEY"} -->
+
+**Requests use a Bearer token.** The CLI reads `ORGO_API_KEY` before `~/.orgo/credentials.json`, so scripts never need `orgo login`. See [Authentication](https://docs.orgo.ai/api-reference/authentication).

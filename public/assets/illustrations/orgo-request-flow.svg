@@ -1,4 +1,4 @@
-<svg class="orgo-request-flow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="CLI, API, and MCP clients all call the Orgo API, which runs actions on the computer and returns their result">
+<svg class="orgo-request-flow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="CLI, SDK, and MCP clients all call the Orgo API, which runs actions on the computer and returns their result">
   <style>
     .orgo-request-flow .panel { fill: var(--card); stroke: var(--border); stroke-width: 1; }
     .orgo-request-flow .api { fill: var(--card); stroke: var(--primary); stroke-width: 1.2; }

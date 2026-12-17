@@ -34,8 +34,8 @@
   <!-- Creating to running -->
   <line class="flow" x1="210" y1="34" x2="210" y2="61" />
   <polygon class="flow-head" points="210,68 206.2,61 213.8,61" />
-  <rect class="halo" x="198" y="43" width="24" height="12" rx="2" />
-  <text class="status" x="210" y="52" text-anchor="middle">201</text>
+  <rect class="halo" x="191" y="43" width="38" height="12" rx="2" />
+  <text class="status" x="210" y="52" text-anchor="middle">create</text>
 
   <!-- Stop / start: disk only -->
   <line class="flow" x1="168" y1="77" x2="119" y2="77" />

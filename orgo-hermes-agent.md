@@ -30,7 +30,7 @@ orgo computers create \
 ```
 <!-- {: data-highlight="--template hermes-agent"} -->
 
-**Boots a configured Hermes computer.** The template includes Hermes installed with its gateway supervised, and runs on 2 vCPU with 8 GB of RAM. See [Hermes Agent](https://docs.orgo.ai/guides/hermes).
+**Boots a configured Hermes computer.** Hermes and its messaging Gateway are already installed and kept running on 2 vCPU and 8 GB RAM. See [Hermes Agent](https://docs.orgo.ai/guides/hermes).
 
 ### Give Hermes a model
 <!-- {: .-snippet} -->
@@ -50,4 +50,4 @@ supervisorctl restart hermes-gateway
 ```
 <!-- {: data-highlight="supervisorctl restart hermes-gateway"} -->
 
-**Picks up messaging settings.** Run `hermes gateway setup` in the computer's terminal, then restart the supervised gateway so the template keeps it running. See [Hermes Agent](https://docs.orgo.ai/guides/hermes).
+**Picks up messaging settings.** Run `hermes gateway setup` in the computer's terminal, then restart the gateway so the template keeps it running. See [Hermes Agent](https://docs.orgo.ai/guides/hermes).

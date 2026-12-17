@@ -39,7 +39,7 @@ codex mcp add orgo \
 ```
 <!-- {: data-highlight="codex mcp add orgo"} -->
 
-**Uses the hosted URL.** Clients without a CLI add it as a remote server; Codex then runs `codex mcp login orgo` to approve. See [MCP](https://docs.orgo.ai/guides/mcp).
+**Codex uses the hosted URL.** Other clients add `https://www.orgo.ai/mcp` as a remote HTTP server; then run `codex mcp login orgo` to approve. See [MCP](https://docs.orgo.ai/guides/mcp).
 
 ### Local server with a key
 <!-- {: .-snippet} -->

@@ -54,4 +54,4 @@ orgo computers view agent-1
 ```
 <!-- {: data-highlight="orgo computers view"} -->
 
-**Renders the screen as text.** `view` draws the desktop in your terminal, and `--width` sets the render width in columns. See [CLI guide](https://docs.orgo.ai/guides/cli).
+**Draws the desktop in-terminal.** `view` renders the screen and `--width` sets the width in columns. See [CLI guide](https://docs.orgo.ai/guides/cli).

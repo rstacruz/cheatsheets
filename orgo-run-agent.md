@@ -31,6 +31,16 @@ orgo agent --computer agent-1
 
 **Opens a multi-turn agent TUI.** The agent drives the computer while you steer; `/model`, `/computer`, and `/resume` switch context mid-session. See [CLI guide](https://docs.orgo.ai/guides/cli#agent-tui).
 
+### Resume a session
+<!-- {: .-snippet} -->
+
+```bash
+orgo resume
+```
+<!-- {: data-highlight="orgo resume"} -->
+
+**Reopens a saved session.** Sessions persist in `~/.orgo/sessions/`; `orgo sessions` lists them. See [CLI guide](https://docs.orgo.ai/guides/cli#agent-tui).
+
 ### One-shot run
 <!-- {: .-snippet} -->
 
@@ -58,13 +68,3 @@ curl "$URL" \
 <!-- {: data-highlight="/v1/chat/completions"} -->
 
 **Runs an agent on request.** The endpoint is OpenAI-compatible and drives the computer with `computer_id`; omit `model` for `orgo-agent` (`claude-sonnet-5` on Android). See [Create chat completion](https://docs.orgo.ai/api-reference/chat/completions).
-
-### Resume a session
-<!-- {: .-snippet} -->
-
-```bash
-orgo resume
-```
-<!-- {: data-highlight="orgo resume"} -->
-
-**Reopens a saved session.** Sessions persist in `~/.orgo/sessions/`; `orgo sessions` lists them and `orgo resume` reopens one with history intact. See [CLI guide](https://docs.orgo.ai/guides/cli#agent-tui).

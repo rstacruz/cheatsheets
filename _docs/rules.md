@@ -22,25 +22,63 @@ CLI flags and slash commands get a plain table. `.-shortcuts` is for keypress co
 
 🤖 Check: `tables/flag-reference`.
 
-A fenced block listing flags one per line (usually with `#` comments) is reference material: put each flag in a table's first column with its description beside it.
+A fenced block that lists flags one per line, usually with `#` comments, is reference material. Put each flag in the first column of a table and its description beside it.
+
+````md
+| Flag | Description |
+| --- | --- |
+| `-z, --compress` | Compress file data |
+| `-n, --dry-run` | Show what would transfer |
+````
 
 ### tables/command-first
 
 🤖 Check: `tables/command-first`.
 
-In a table where a row has a cell made only of backticked code, that code goes in the first column, description after it. Commands, flags, values and paths count; code mentioned inside a description does not.
+In a table where a row has a cell made only of backticked code, put that code in the first column and its description after it. Commands, flags, values and paths all count.
+
+Code mentioned inside a description does not count as a code column.
+
+````md
+| Command | Situation |
+| --- | --- |
+| `/grill-me` | Idea is fuzzy, no repo |
+````
+
+Do not put the command in a later column:
+
+````md
+| Situation | Command |
+| --- | --- |
+| Idea is fuzzy, no repo | `/grill-me` |
+````
 
 ### tables/shortcut-keys
 
 🤖 Check: `tables/shortcut-keys`.
 
-Keypress columns get `.-shortcuts`, or `.-shortcuts-right` when the key column is last.
+Keypress columns get `.-shortcuts`. Use `.-shortcuts-right` when the key column is last.
+
+````md
+| Shortcut | Description   |
+| -------- | ------------- |
+| `Ctrl+C` | Interrupt     |
+| `Esc`    | Close dialogs |
+
+<!-- {: .-shortcuts} -->
+````
 
 ### code/wrap-long-lines
 
 🤖 Check: `code/wrap-long-lines`.
 
-Code lines stay under 70 characters (42 in `.-three-column`): wrap rather than overflow, use `.-wrap` when a line still overflows, and break arrow bodies as `=> (` … `)`.
+Code lines stay under 70 characters (42 in `.-three-column` sections). Wrap onto more lines rather than exceed the limit; add `.-wrap` when a line still overflows, and break arrow bodies as `=> (` … `)`. Wrapping is never a reason to avoid `.-three-column`.
+
+````js
+const fraction = (options) => (
+  options.numerator / options.denominator
+)
+````
 
 ### code/mermaid-fences
 
@@ -166,7 +204,15 @@ void main() {
 
 🤖 Check: `code/no-install-highlight`.
 
-An H3 titled `Install` carries no `data-highlight`. Steps teaching a named option belong in a separate card.
+An H3 titled `Install` carries no `data-highlight`. The commands in that card are the whole message; tinting a URL, flag or package name adds noise. Installation steps that teach a named option belong in a separate card.
+
+````md
+### Install
+
+```bash
+curl -fsSL https://bun.com/install | bash
+```
+````
 
 ### code/highlight-the-token
 
@@ -212,13 +258,28 @@ A flag-first card keeps its flag: "Print a range" tints `-r 2:4`, and "Watch CI 
 
 🤖 Check: `code/highlight-limit`.
 
-At most four `data-highlight` tokens per block; split the card or drop incidental tokens beyond that.
+At most four `data-highlight` tokens per block. Highlight sibling methods together when they carry the card's point; split the card or drop incidental tokens when the list grows.
+
+````md
+### Select lists
+
+```python
+select.select_by_value("volvo")
+select.select_by_visible_text("Saab")
+select.select_by_index(2)
+```
+<!-- {: data-highlight="select_by_value; select_by_visible_text; select_by_index"} -->
+````
 
 ### code/vary-highlights
 
 🤖 Check: `code/vary-highlights`.
 
-Don't repeat the same highlight token across cards in a sheet (a define/use pair in one card may repeat the full API name).
+Don't repeat the same highlight token across cards in a sheet: a tint that keeps landing on `sort` stops marking what makes a card different. A define/use pair inside one card may repeat the full API name, since both blocks teach that same subject. Keep the command highlight on the card where the command is the lesson, then use flags or values on the rest.
+
+**Good:** the "Sort lines" card tints `sort`; the field cards tint `-k2,2n` and `-k3,3`.
+
+**Bad:** every sort card tints `sort`, so the tint says nothing about the card being read.
 
 ### content/omit-deprecated-apis
 
@@ -282,19 +343,51 @@ When an H3 names several operations, tint each one: "Start and end of unit" mark
 
 🤖 Check: `code/highlight-call-site`.
 
-Tint the call, not the import (`helper(` or `.helper(`, never bare `helper`), and don't let a `#`/`//` caption steal the tint when the token also appears in code; comment-only tokens are fine.
+A bare-identifier highlight should land on the call, not the import. When a block imports a helper, tint `helper(` or `.helper(` rather than `helper`, or the tint stops on the setup line. A block that only imports has no call site and is left alone.
+
+````md
+```js
+import { isBetween } from 'dayjs/plugin/isBetween'
+
+d.isBetween(start, end)
+```
+<!-- {: data-highlight=".isBetween("} -->
+````
+
+The same rule applies to comments: if a token also appears in code, don't let a `#` or `//` caption take the tint. Use an H4 label for the caption instead. Tokens that appear only in a comment, such as `# type: ignore`, are fine.
 
 ### code/data-highlight-in-block
 
 🤖 Check: `code/data-highlight-in-block`.
 
-Every `data-highlight` token must appear literally in its fenced block.
+Every `data-highlight` token must appear literally in its fenced block. The check catches typos that would otherwise render nothing.
+
+````md
+```bash
+bat -r 2:4 hello.py
+```
+<!-- {: data-highlight="-r 2:4"} -->
+````
 
 ### code/split-setup-and-use
 
 🤖 Check: `code/split-setup-and-use`.
 
-Build the value in one block and call it in another, each under its own H4 label.
+Build the value in one pre block and call it in another, each with its own H4 label; a long `const f = (x) => new Thing(x)` one-liner is hard to scan and does not wrap in narrow cards.
+
+````md
+#### Formatter
+
+```js
+const format = (value) => value.trim()
+```
+
+#### Output
+
+```js
+format(' hi ') // 'hi'
+```
+````
 
 ### cards/split-all-options
 
@@ -308,13 +401,47 @@ Do not add an `### Updates` or `### Upgrading` card for generic install or updat
 
 🤖 Check: `cards/short-trailing-prose`.
 
-Prose after the last block stays within 27 words; split the H3 instead of stretching it.
+Prose after the last block stays within 27 words; a single sentence usually suffices. If a card needs more explanation than fits, split the H3 into two cards instead of stretching the prose.
+
+````markdown
+### Errors
+
+```js
+parse('4.2') // → { ok: true, value: 4.2 }
+```
+
+Invalid input returns an error object.
+````
 
 ### cards/needs-non-paragraph
 
 🤖 Check: `cards/needs-non-paragraph`.
 
-An H3 card needs at least one block besides paragraphs (list, table, code, or blockquote); the closing `See:` line does not count.
+An H3 card needs at least one block besides paragraphs: a list, table, code block, or blockquote. A card of prose alone reads as a wall and hides the reference. The closing `See:` line does not count.
+
+**Good:** an H4 labels the list, followed by one closing note.
+
+````markdown
+### Create a bot
+
+#### Steps
+
+1. Select **+** → **New bot**.
+2. Name it and pick a computer.
+3. Select **Create**.
+
+A bot stays on the computer you pick.
+````
+
+**Bad:** only paragraphs.
+
+````markdown
+### Create a bot
+
+Select **+** → **New bot**, name it, then select **Create**.
+
+A bot stays on the computer you pick.
+````
 
 ### cards/size-limits
 
@@ -344,7 +471,24 @@ curl -fsSL https://example.com/config \
 
 🤖 Check: `cards/full-width-first`.
 
-A `.-full-width` card must open its H2, before the narrower cards.
+A `.-full-width` card spans every column, so it must open its H2. Put the wide table before the narrower cards instead of between them.
+
+````md
+## Reference
+
+### All flags
+<!-- {: .-full-width} -->
+
+| Flag | Meaning |
+| --- | --- |
+| `-a` | Append |
+
+### Details
+
+```sh
+command -a
+```
+````
 
 ### workflow/verify-output-against-runtime
 
@@ -433,7 +577,22 @@ These are the basic data types in Elixir.
 
 🤖 Check: `lists/enumeration-items`.
 
-Use a list (2+ items, ≤8 words each, no punctuation or nesting) with `<!-- {: .-enum} -->` for enumerable values needing no description, default, or link; commands go in a code block instead.
+Use a list, not a table, for enumerable values — flags, file types, modes, names — when no item needs a description, default, or link. Write commands in a code block instead.
+
+- Two or more items; one term or short phrase each, at most 8 words.
+- No sentence punctuation, nested lists, or extra blocks.
+- Add `<!-- {: .-enum} -->` after the list; the check flags qualifying lists that omit it.
+- Link lists and lists with descriptions belong in a table, not a grid.
+
+````md
+- `rust`
+- `js`
+- `py`
+- `go`
+- `rb`
+- `java`
+<!-- {: .-enum} -->
+````
 
 ### lists/term-tiles
 
@@ -455,7 +614,18 @@ Use a two-column table for short mappings and reference values (dependencies, fi
 
 🤖 Check: `lists/enumeration-width`.
 
-Longest item ≤13 chars: `.-enum` (or `.-enum-lines`); ≥14 chars: `.-enum-wide`.
+Choose the class from the longest item; the check enforces the boundary.
+
+- 13 characters or fewer: `.-enum`. There is no `.-enum-small`; `.-enum` is the short form.
+- 14 characters or more: `.-enum-wide`, capped at two columns; at least one item must be that long.
+- `.-enum-lines` shares the 13-character limit and swaps tiles for horizontal rules.
+
+````md
+- `article:published_time`
+- `article:modified_time`
+- `article:tag`
+<!-- {: .-enum-wide} -->
+````
 
 ### code/inline-comments
 
@@ -511,13 +681,31 @@ A created file is not command output: don't add an `#### Output` block for it, a
 
 🤖 Check: `frontmatter/created-at`.
 
-`created_at` is required on every sheet, `YYYY-MM-DD`, and must not be after `updated` or `last_verified_at`.
+Set `created_at` to the `YYYY-MM-DD` date the sheet was first added. It is required on every sheet and must not be after `updated` or `last_verified_at`.
+
+````yaml
+created_at: 2012-03-16
+updated: 2026-11-24
+````
 
 ### frontmatter/introduction
 
 🤖 Check: `frontmatter/introduction`.
 
-Ordinary sheets require `intro` (one paragraph, under 25 words) and 1–4 first-party `links`; snippets skip `intro`, archived sheets skip both. Never write an `### Introduction` card by hand.
+`intro` and `links` are required on ordinary sheets; the schema rejects a page without them. Snippet pages skip `intro`, and archived sheets skip both. Write one paragraph under 25 words, with links to at most four first-party sources. The card is generated from these fields.
+
+````yaml
+intro: |
+  [Claude Code](https://code.claude.com/docs) is Anthropic's AI coding assistant for the terminal. This reference covers the most commonly used commands, flags, and settings.
+
+links:
+  - title: Claude Code documentation
+    url: https://code.claude.com/docs
+  - title: GitHub repository
+    url: https://github.com/anthropics/claude-code
+````
+
+Never write an `### Introduction` card by hand.
 
 ### tables/headers
 
@@ -537,25 +725,107 @@ Table headers are hidden by default. Add `.-headers` after the table when the co
 
 🤖 Check: `tables/separating`.
 
-Separate tables of 8+ rows with H4 groups or `| --- |` separator rows.
+Separate tables of 8+ rows with H4 groups or `| --- |` rows.
+
+#### H4 groups
+
+````markdown
+### Examples
+
+#### Date
+
+| Example                   | Output                 |
+| ------------------------- | ---------------------- |
+| `YYYY-MM-DD`              | 2014-01-01             |
+| `dddd [the] Do [of] MMMM` | Friday the 16th of May |
+
+#### Time
+
+| Example   | Output   |
+| --------- | -------- |
+| `hh:mm a` | 12:30 pm |
+````
+
+#### Separator rows
+
+````markdown
+| Example | Output                           |
+| ------- | -------------------------------- |
+| `LT`    | 8:30 PM                          |
+| `LTS`   | 8:30:25 PM                       |
+| ---     | ---                              |
+| `LL`    | August 2 1985                    |
+| `ll`    | Aug 2 1985                       |
+| ---     | ---                              |
+| `LLLL`  | Thursday, August 2 1985 08:30 PM |
+| `llll`  | Thu, Aug 2 1985 08:30 PM         |
+````
 
 ### tables/row-limit
 
 🤖 Check: `tables/row-limit`.
 
-Keep a card's tables to 20 data rows total; split by subject into more H3s or a new H2 past that.
+Keep a card's tables to 20 data rows in total. A reference table past that reads as a wall; split it into several H3 cards by subject, or start a new H2.
+
+````markdown
+### Date tokens
+
+| Token  | Output |
+| ------ | ------ |
+| `yyyy` | `2014`  |
+
+### Time tokens
+
+| Token | Output |
+| ----- | ------ |
+| `HH`  | `09`   |
+````
 
 ### tables/inline-formatting
 
 🤖 Check: `tables/inline-formatting`.
 
-Every table needs inline formatting (code, bold, italics, or a link) in at least one body cell; header formatting does not count.
+Every table needs inline formatting in at least one body cell: code, bold, italics, or a link. A plain-text table reads as a wall and hides the column that carries the answer. Bold the term a row is about, or put commands and values in code. Formatting in the header row does not count.
+
+**Good:** the mode is bold, so each row scans by its name.
+
+````markdown
+| Mode | Behaviour |
+| --- | --- |
+| **Ask for approval** | Stops before it acts |
+| **Full access** | Runs without stopping |
+````
+
+**Bad:** every cell is plain prose.
+
+````markdown
+| Mode | Behaviour |
+| --- | --- |
+| Ask for approval | Stops before it acts |
+| Full access | Runs without stopping |
+````
 
 ### tables/label-multiple
 
 🤖 Check: `tables/label-multiple`.
 
-With two or more tables in a card, give each an H4 label above it.
+When a card holds two or more tables, give each one an H4 label above it. A reader who lands mid-card should know which table they are reading without counting from the top.
+
+````markdown
+### Tokens
+
+#### Date
+
+| Token  | Meaning |
+| ------ | ------- |
+| `yyyy` | Year    |
+
+#### Time
+
+| Token | Meaning |
+| ----- | ------- |
+| `HH`  | Hour    |
+````
 
 ### prose/omit-redundant
 
@@ -698,7 +968,20 @@ const date = new Date(Date.UTC(2012, 11, 20, 3, 0, 0))
 
 🤖 Check: `tables/options-after-code`.
 
-Show the code example first; label its reference table with an H4 such as `#### Options`.
+Show the code example first, then label its reference table with an H4 such as `#### Options`.
+
+````md
+```sh
+wget --quiet --output-document=out.html https://example.com
+```
+
+#### Options
+
+| Flag                    | Description     |
+| ----------------------- | --------------- |
+| `--quiet`               | Suppress output |
+| `-O, --output-document` | Write to a file |
+````
 
 ### cards/two-h3-per-h2
 
@@ -746,7 +1029,29 @@ A comment should say what the command changes, not restate it: `# switch to a br
 
 🤖 Check: `code/space-between-examples`.
 
-Separate statement-and-result groups with a blank line; results go on their own line unless call+result fits in 40 characters.
+Separate statement-and-result groups with a blank line. Keep result comments on their own line, and leave a blank line before the next statement so the block reads as a sequence of examples instead of one run-on transcript.
+
+A call and its result may share a line when the combined line stays under 40 characters; longer results go on their own line.
+
+````md
+```js
+nth(1)   // → '1st'
+nth(2)   // → '2nd'
+nth(11)  // → '11th'
+nth(23)  // → '23rd'
+```
+````
+
+````md
+```js
+Duration.fromObject({ hours: 2, minutes: 30 }).toHuman()
+// "2 hours, 30 minutes"
+
+Duration.fromObject({ hours: 2, minutes: 30 })
+  .toHuman({ listStyle: 'long' })
+// "2 hours and 30 minutes"
+```
+````
 
 ### headings/unique
 
@@ -758,7 +1063,7 @@ Two H2 or H3 headings with the same title in one sheet produce the same anchor, 
 
 🤖 Check: `headings/max-length`.
 
-H2 and H3 headings stay within 33 characters; shorten the title or move detail into the card.
+H2 and H3 headings stay within 33 characters. Long titles wrap in card headers and crowd out the content; shorten the title, or move the detail into the card.
 
 ### frontmatter/h3-links
 
@@ -777,13 +1082,24 @@ If no authoritative page covers the section, use a linkless `See:` line instead 
 
 🤖 Check: `frontmatter/h3-links`.
 
-`See:` starts at column 0 and begins a paragraph (`See also:`/mid-paragraph do not count). Only inline links `[text](url)` count — no autolinks, bare URLs, reference links, images, code links, or absolute devhints.io links; other-sheet links do. Linkless is fine except for man pages; see `prose/see-man-link`.
+`See:` must start at column 0 and begin a paragraph; `See also:` and mid-paragraph `See:` do not count. The line may be linkless, and multiple references may share one line separated by commas. Only inline links `[text](url)` count; autolinks, bare URLs, reference-style links, images, links in code, and absolute `devhints.io` links do not, but links to other sheets do.
+
+````md
+See: [get](/get), [post](/post), [patch](/patch)
+See: `:help motion.txt`
+````
+
+Linkless is fine except for man pages; see `prose/see-man-link`.
 
 ### prose/see-man-link
 
 🤖 Check: `prose/see-man-link`.
 
-A `See:` line naming a man page links it (man7.org for Linux pages, upstream man site otherwise, e.g. OpenBSD for `nc(1)`); never a bare `` `man <page>` ``.
+A `See:` line that names a man page links it; never leave a bare `` `man <page>` `` command for the reader to run. Link the man7.org page for Linux man pages, or the upstream project's man site otherwise (OpenBSD for `nc(1)`).
+
+````md
+See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
+````
 
 ### crosslinks/directly-related
 
@@ -849,37 +1165,64 @@ Keep a snippet to six H3 cards at most. Split a larger topic into another snippe
 
 🤖 Check: `snippet/code-line-length`.
 
-Snippet code lines stay ≤49 characters; wrap long commands with `\` continuations.
+Keep snippet code lines to 49 characters or fewer. The left column is narrower than a full sheet, so wrap long commands with `\` continuations instead of relying on horizontal scrolling.
+
+```bash
+claude -p "list failing tests" \
+  --output-format json
+```
 
 ### snippet/bold-summary
 
 🤖 Check: `snippet/bold-summary`.
 
-Start each explanation with a bold summary, then detail, ending `See [link](url)`.
+Start each explanation paragraph with a bold summary of at most five words, then add detail and a `See [link](url)`.
+
+```md
+**Creates a scheduled task.** `--every` compiles to cron, and schedules default to UTC. See [schedules](https://paseo.sh/docs/schedules-cli#create).
+```
 
 ### snippet/bold-summary-words
 
 🤖 Check: `snippet/bold-summary-words`.
 
-The bold lead is five words or fewer.
+Keep the bold lead to five words or fewer. Move longer summaries into the expounding text instead.
+
+```md
+**Renders in place.** Sharing the caller's context. See [Include](https://jinja.palletsprojects.com/en/stable/templates/#include).
+```
 
 ### snippet/bold-summary-period
 
 🤖 Check: `snippet/bold-summary-period`.
 
-End the bold summary with a period, not a comma.
+End the bold summary with a period, not a comma. Move the detail into the non-bold text that follows.
+
+```md
+**Renders in place.** Sharing the caller's context. See [Include](https://jinja.palletsprojects.com/en/stable/templates/#include).
+```
+
+Avoid `**Renders in place,** sharing the caller's context.`
 
 ### snippet/summary-expounds
 
 🤖 Check: `snippet/summary-expounds`.
 
-Follow the bold lead with non-bold text before the `See` link.
+Follow the bold lead with non-bold text before the `See` link. A bare `See [link]` is not an explanation.
+
+```md
+**Renders in place.** Sharing the caller's context. See [Include](https://jinja.palletsprojects.com/en/stable/templates/#include).
+```
 
 ### snippet/see-link
 
 🤖 Check: `snippet/see-link`.
 
-End the paragraph with `See [label](url)` (inline link); `See the`/`See also`/lowercase `see` count, a link without `See` does not.
+End the paragraph with `See [label](url)`, using an inline Markdown link. `See the`, `See also`, and lowercase `see` count; a link without `See` does not.
+
+```md
+**Renders in place.** Sharing the caller's context. See [Include](https://jinja.palletsprojects.com/en/stable/templates/#include).
+```
 
 ### skill-packs/prompt-card
 
@@ -903,7 +1246,13 @@ Review the RSS feed branch before merging.
 
 🤖 Check: `skill-packs/single-invocation`.
 
-A skill-pack sheet shows one invocation form per workflow card; alternate harness forms go in the reference table.
+A skill-pack sheet shows one invocation form per workflow card. Put alternate harness forms in the reference table, not beside the example. The check scans `Agent skills` sheets for the same skill invoked in more than one fenced block.
+
+```md
+### Brainstorm an idea
+
+superpowers:brainstorming add an RSS feed
+```
 
 ## Checks
 

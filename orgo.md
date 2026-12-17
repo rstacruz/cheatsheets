@@ -182,6 +182,23 @@ orgo computers restart agent-1
 
 See: [Stop](https://docs.orgo.ai/api-reference/computers/stop), [Start](https://docs.orgo.ai/api-reference/computers/start), [Restart](https://docs.orgo.ai/api-reference/computers/restart), [Delete](https://docs.orgo.ai/api-reference/computers/delete)
 
+### How a request flows
+
+![CLI, API, and MCP clients all call the Orgo API, which runs actions on the computer and returns their result](/assets/illustrations/orgo-request-flow.svg "Every client speaks the same API; the computer does the work.")
+<!-- {: .-figure } -->
+
+```bash
+curl -X POST https://www.orgo.ai/api/computers/$ID/bash \
+  -H "Authorization: Bearer $ORGO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"command": "uname -a"}'
+```
+<!-- {: data-highlight="https://www.orgo.ai/api"} -->
+
+Every surface (CLI, SDK, MCP, agent) calls `https://www.orgo.ai/api` with a Bearer key. The OpenAI-compatible endpoint lives at `/api/v1`.
+
+See: [API reference](https://docs.orgo.ai/api-reference/introduction)
+
 ### Suspend and resume
 
 #### Suspend
@@ -203,23 +220,6 @@ curl -X POST https://www.orgo.ai/api/computers/$ID/resume \
 `suspend` saves memory and disk, so open windows survive; `resume` wakes in seconds or about a minute from storage. Both can return `202`; poll `/computers/{id}/suspension`.
 
 See: [Suspend](https://docs.orgo.ai/api-reference/computers/suspend), [Resume](https://docs.orgo.ai/api-reference/computers/resume)
-
-### How a request flows
-
-![CLI, API, and MCP clients all call the Orgo API, which runs actions on the computer and returns their result](/assets/illustrations/orgo-request-flow.svg "Every client speaks the same API; the computer does the work.")
-<!-- {: .-figure } -->
-
-```bash
-curl -X POST https://www.orgo.ai/api/computers/$ID/bash \
-  -H "Authorization: Bearer $ORGO_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"command": "uname -a"}'
-```
-<!-- {: data-highlight="https://www.orgo.ai/api"} -->
-
-Every surface (CLI, SDK, MCP, agent) calls `https://www.orgo.ai/api` with a Bearer key. The OpenAI-compatible endpoint lives at `/api/v1`.
-
-See: [API reference](https://docs.orgo.ai/api-reference/introduction)
 
 ## Drive the screen
 
@@ -471,7 +471,7 @@ orgo computers create --name app \
 ```
 <!-- {: data-highlight="--template"} -->
 
-`orgo templates list` shows your templates. A template bakes setup into a golden snapshot; curated ones live under `system/`, and your own need a Scale plan.
+`orgo templates list` shows yours and curated ones. Templates bake setup into a golden snapshot; publishing or building your own needs a Scale plan.
 
 See: [Templates](https://docs.orgo.ai/guides/templates/introduction)
 
@@ -656,7 +656,7 @@ claude mcp add --transport http orgo \
 ```
 <!-- {: data-highlight="https://www.orgo.ai/mcp"} -->
 
-OAuth opens in your browser and picks a workspace. Codex uses `codex mcp add orgo --url https://www.orgo.ai/mcp`; scripts can run `npx -y orgo-mcp-server` with `ORGO_API_KEY`.
+MCP exposes Orgo computers as tools to any AI client. OAuth opens in your browser; for scripts, run `npx -y orgo-mcp-server` with `ORGO_API_KEY`.
 
 See: [MCP](https://docs.orgo.ai/guides/mcp)
 

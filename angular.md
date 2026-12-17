@@ -262,7 +262,7 @@ See: [Styling](https://angular.dev/guide/components/styling)
 <button [disabled]="busy()">Save</button>
 <p [attr.role]="role()">{{ text() }}</p>
 ```
-<!-- {: data-highlight="[src]; [disabled]; [attr.role]"} -->
+<!-- {: data-highlight="{{ title() }}; [src]; [disabled]; [attr.role]"} -->
 
 `{{ }}` renders text; `[]` binds DOM properties, and `[attr.*]` sets attributes such as `aria-*`.
 
@@ -277,7 +277,7 @@ See: [Binding](https://angular.dev/guide/templates/binding)
 ```
 <!-- {: data-highlight="[class.active]; [class]; [style.width.px]"} -->
 
-Class and style bindings accept strings, arrays, or objects; `[style.width.px]` appends a unit, while `[style.width]` takes a string.
+`[class]` accepts a string, array, or object; `[style]` accepts a string or object, and `[style.width.px]` adds a unit to a number.
 
 See: [Binding](https://angular.dev/guide/templates/binding)
 
@@ -325,7 +325,7 @@ See: [Control flow](https://angular.dev/guide/templates/control-flow)
   }
 </ul>
 ```
-<!-- {: data-highlight="@for; track item.id; @empty"} -->
+<!-- {: data-highlight="@for; track item.id"} -->
 
 `track` preserves row identity; `$index`, `$first`, `$last`, `$even`, `$odd`, and `$count` are in scope.
 
@@ -414,7 +414,7 @@ count.set(3)
 count.update((n) => n + 1)
 console.log(count()) // 4
 ```
-<!-- {: data-highlight="signal(0); .set(3); .update("} -->
+<!-- {: data-highlight="signal(0); count.set(3); count.update((n) => n + 1)"} -->
 
 `signal()` returns a getter function; `.set()` replaces the value and `.update()` derives from the previous one.
 
@@ -455,8 +455,9 @@ export class Counter {
 
   constructor() {
     effect((onCleanup) => {
+      const value = this.count()
       const timer = setTimeout(
-        () => console.log(this.count()), 500,
+        () => console.log(value), 500,
       )
       onCleanup(() => clearTimeout(timer))
     })
@@ -772,7 +773,7 @@ See: [Signal forms](https://angular.dev/essentials/signal-forms)
 ### Validate signal forms
 
 ```ts
-import { email, required } from '@angular/forms/signals'
+import { email, form, required } from '@angular/forms/signals'
 
 loginForm = form(this.model, (path) => {
   required(path.email, {
@@ -781,9 +782,9 @@ loginForm = form(this.model, (path) => {
   email(path.email)
 })
 ```
-<!-- {: data-highlight="required(path.email; email(path.email)"} -->
+<!-- {: data-highlight="required(; email(path.email)"} -->
 
-Schemas run reactively; show errors when touched, list `field().errors()`, and disable submit on `form().invalid()`.
+Schemas run reactively; show errors when touched, list `field().errors()`, and disable submit on `loginForm().invalid()`.
 
 See: [Validation](https://angular.dev/guide/forms/signals/validation)
 
@@ -928,8 +929,7 @@ import { httpResource } from '@angular/common/http'
 })
 export class UserView {
   id = input.required<string>()
-  user = httpResource<User>(() =>
-    `/api/users/${this.id()}`)
+  user = httpResource<User>(() => '/api/users/' + this.id())
 }
 ```
 <!-- {: data-highlight="httpResource<User>("} -->

@@ -67,6 +67,9 @@ export class CartView {
 <!-- {: .-snippet} -->
 
 ```ts
+import { Component, inject } from '@angular/core'
+import { PanelState } from './panel-state'
+
 @Component({
   selector: 'app-panel',
   providers: [PanelState],

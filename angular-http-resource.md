@@ -6,7 +6,7 @@ logo: { src: /assets/logos/angular.svg }
 category: JavaScript frameworks
 layout: snippet
 parent: /angular
-description: "Call `httpResource<User>(() => '/api/user/' + id())` to fetch JSON as signals and read `isLoading()`, `error()`, and `reload()`."
+description: "Call `httpResource<User>(() => '/api/users/' + this.id())` to fetch JSON as signals and read `isLoading()`, `error()`, and `reload()`."
 last_verified_with: "Angular 22.3."
 created_at: 2026-12-18
 updated: 2026-12-18
@@ -37,7 +37,7 @@ import {
 export class UserView {
   id = input.required<string>()
   user = httpResource<User>(() =>
-    `/api/users/${this.id()}`)
+    '/api/users/' + this.id())
 }
 ```
 <!-- {: data-highlight="httpResource<User>("} -->
@@ -93,7 +93,7 @@ import {
 export class UserView {
   id = signal(1)
   user = httpResource<User>(
-    () => `/api/users/${this.id()}`,
+    () => '/api/users/' + this.id(),
     { parse: parseUser },
   )
 

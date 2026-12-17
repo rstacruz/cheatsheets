@@ -33,7 +33,7 @@ count.set(3)
 count.update((n) => n + 1)
 console.log(count()) // 4
 ```
-<!-- {: data-highlight="signal(0)"} -->
+<!-- {: data-highlight="signal(0); count.set(3); count.update((n) => n + 1)"} -->
 
 **Creates writable state.** Call the signal to read it; use `.set()` for a new value and `.update()` for the previous one. See [Signals](https://angular.dev/guide/signals).
 
@@ -41,6 +41,10 @@ console.log(count()) // 4
 <!-- {: .-snippet} -->
 
 ```ts
+import {
+  computed, signal,
+} from '@angular/core'
+
 const first = signal('Ada')
 const last = signal('Lovelace')
 const full = computed(
@@ -68,8 +72,9 @@ export class Counter {
 
   constructor() {
     effect((onCleanup) => {
+      const value = this.count()
       const timer = setTimeout(
-        () => console.log(this.count()),
+        () => console.log(value),
         500,
       )
       onCleanup(() => clearTimeout(timer))
@@ -85,6 +90,10 @@ export class Counter {
 <!-- {: .-snippet} -->
 
 ```ts
+import {
+  linkedSignal, signal,
+} from '@angular/core'
+
 const options = signal(['Ground', 'Air'])
 const selected = linkedSignal(() =>
   options()[0])

@@ -51,7 +51,7 @@ export class Login {
 
 ```ts
 import {
-  email, required,
+  email, form, required,
 } from '@angular/forms/signals'
 
 loginForm = form(this.model, (path) => {
@@ -61,45 +61,47 @@ loginForm = form(this.model, (path) => {
   email(path.email)
 })
 ```
-<!-- {: data-highlight="required(path.email; email(path.email)"} -->
+<!-- {: data-highlight="required(; email(path.email)"} -->
 
 **Runs schema checks.** Show errors when `field().touched() && field().invalid()`, and list `field().errors()`. See [Validation](https://angular.dev/guide/forms/signals/validation).
 
 ### Submit the form
 <!-- {: .-snippet} -->
 
-#### contact.html
-
-```html
-<form [formRoot]="contactForm">
-  <input [formField]="contactForm.email" />
-  <button type="submit">Send</button>
-</form>
-```
-<!-- {: data-highlight="[formRoot]"} -->
-
-#### contact.ts
-
 ```ts
+import { Component, signal } from '@angular/core'
 import {
-  required,
+  FormField, FormRoot, form, required,
 } from '@angular/forms/signals'
 
-contactForm = form(
-  this.model,
-  (path) => required(path.email),
-  {
-    submission: {
-      action: async (field) => {
-        await save(field().value())
+@Component({
+  selector: 'app-contact',
+  imports: [FormField, FormRoot],
+  template: `
+    <form [formRoot]="contactForm">
+      <input [formField]="contactForm.email" />
+      <button type="submit">Send</button>
+    </form>
+  `,
+})
+export class Contact {
+  model = signal({ email: '' })
+  contactForm = form(
+    this.model,
+    (path) => required(path.email),
+    {
+      submission: {
+        action: async (field) => {
+          await save(field().value())
+        },
       },
     },
-  },
-)
+  )
+}
 ```
-<!-- {: data-highlight="action: async"} -->
+<!-- {: data-highlight="[formRoot]; action: async"} -->
 
-**Submits only when valid.** Import `FormRoot` with `FormField`; it marks fields touched and runs `action` only after validation passes, while `submitting()` stays true. See [Form submission](https://angular.dev/guide/forms/signals/form-submission).
+**Submits only when valid.** `FormRoot` marks fields touched and runs `action` only after validation passes, while `submitting()` stays true. See [Form submission](https://angular.dev/guide/forms/signals/form-submission).
 
 ### Update values in code
 <!-- {: .-snippet} -->
@@ -108,6 +110,6 @@ contactForm = form(
 loginForm.email().value.set('ada@example.com')
 console.log(loginForm.email().value())
 ```
-<!-- {: data-highlight=".value.set("} -->
+<!-- {: data-highlight="loginForm.email().value.set('ada@example.com')"} -->
 
 **Writes through the field.** Setting the field updates both the field tree and the underlying model signal. See [Form models](https://angular.dev/guide/forms/signals/models).

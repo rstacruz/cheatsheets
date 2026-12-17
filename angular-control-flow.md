@@ -47,7 +47,7 @@ links:
   }
 </ul>
 ```
-<!-- {: data-highlight="track item.id; @empty"} -->
+<!-- {: data-highlight="@for; track item.id"} -->
 
 **Loops with identity.** `track` preserves DOM nodes; `$index`, `$first`, `$last`, and `$count` are available. See [Control flow](https://angular.dev/guide/templates/control-flow).
 

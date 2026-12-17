@@ -24,17 +24,21 @@ links:
 ### Create the form model
 <!-- {: .-snippet} -->
 
+#### profile-form.ts
+
 ```ts
 import {
   FormControl, FormGroup, Validators,
 } from '@angular/forms'
 
-export const profileForm = new FormGroup({
-  email: new FormControl('', [
-    Validators.required,
-    Validators.email,
-  ]),
-})
+export function createProfileForm() {
+  return new FormGroup({
+    email: new FormControl('', [
+      Validators.required,
+      Validators.email,
+    ]),
+  })
+}
 ```
 <!-- {: data-highlight="new FormGroup({"} -->
 
@@ -48,6 +52,9 @@ import { Component } from '@angular/core'
 import {
   ReactiveFormsModule,
 } from '@angular/forms'
+import {
+  createProfileForm,
+} from './profile-form'
 
 @Component({
   selector: 'app-profile',
@@ -59,12 +66,12 @@ import {
   `,
 })
 export class Profile {
-  form = profileForm
+  form = createProfileForm()
 }
 ```
 <!-- {: data-highlight="[formGroup]; formControlName"} -->
 
-**Connects model to inputs.** `ReactiveFormsModule` is standalone and must be added to the component `imports`. See [Reactive forms](https://angular.dev/guide/forms/reactive-forms).
+**Connects model to inputs.** `ReactiveFormsModule` is an `NgModule`; add it to the component `imports` and bind inputs by name. See [Reactive forms](https://angular.dev/guide/forms/reactive-forms).
 
 ### Show validation errors
 <!-- {: .-snippet} -->

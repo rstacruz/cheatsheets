@@ -14,17 +14,17 @@ fragments:
   - "onflag {"
   - "onkey \"space\""
   - "onclone {"
-  - "costumes"
-  - "say \"Hello!\""
+  - "switch_costume"
+  - "say \"Ready!\""
   - "var score = 0;"
   - "repeat 10 {"
-  - "if x > 0 {"
+  - "if ready {"
   - "proc greet"
   - "func plus(a, b)"
-  - "$arg"
+  - "$name"
   - "struct Point"
-  - "list items;"
-  - "add 1 to items;"
+  - "list items"
+  - "say items[2];"
   - "broadcast \"go\";"
   - "stop_this_script"
   - "%include std/"
@@ -54,7 +54,7 @@ links:
 cargo install --git https://github.com/aspizu/goboscript --locked
 ```
 
-Requires Git and Rust. Release binaries are on [GitHub releases](https://github.com/aspizu/goboscript/releases).
+Requires Git and Rust. Build from source for the current version.
 
 See: [Install](https://aspiz.uk/goboscript/docs/install.html)
 
@@ -82,20 +82,6 @@ Compiles the project into one `.sb3` file named after its folder. `goboscript b`
 
 See: [Getting started](https://aspiz.uk/goboscript/docs/getting-started/)
 
-### Project layout
-
-| Path | Role |
-| --- | --- |
-| `main.gs` | Main sprite code and costumes |
-| `stage.gs` | Stage code and global variables |
-| `assets/` | Costumes, sounds, and blank SVG |
-| `goboscript.toml` | Project and TurboWarp options |
-<!-- {: .-headers} -->
-
-Top-level `.gs` files other than `stage.gs` become sprites; subfolders hold shared headers included with `%include`.
-
-See: [Sprites](https://aspiz.uk/goboscript/docs/language/sprites.html), [Configuration](https://aspiz.uk/goboscript/docs/configuration.html)
-
 ## Core syntax
 <!-- {: .-three-column} -->
 
@@ -108,7 +94,7 @@ onflag {
 ```
 <!-- {: data-highlight="onflag"} -->
 
-`onflag` runs on green flag. Other hats: `onkey`, `onclick`, `onclone`, `onbackdrop`, and `on "name"` for messages.
+`onflag` runs on green flag. Other event blocks (hats): `onkey`, `onclick`, `onclone`, `onbackdrop`, `onloudness > 100`, `ontimer > 100`, and `on "name"`.
 
 See: [Hat blocks](https://aspiz.uk/goboscript/docs/language/hat-blocks.html)
 
@@ -141,7 +127,7 @@ onflag {
 ```
 <!-- {: data-highlight="repeat; if"} -->
 
-`repeat`, `until`, and `forever` loop; `if`, `elif`, and `else` branch. `stop_this_script` exits the current script.
+Use `repeat` for a fixed count; `until` stops on a condition and `forever` loops indefinitely. `if`/`elif`/`else` branch; `stop_this_script` ends only this script.
 
 See: [Control flow](https://aspiz.uk/goboscript/docs/language/control-flow.html)
 
@@ -158,7 +144,7 @@ onflag {
 ```
 <!-- {: data-highlight="proc"} -->
 
-Custom blocks take arguments without parentheses and read them with `$name`. Procedures run without screen refresh unless prefixed with `nowarp`.
+Custom blocks take arguments without parentheses and read them with `$name`. Procedures run without screen refresh (one frame) unless prefixed with `nowarp`.
 
 See: [Custom blocks](https://aspiz.uk/goboscript/docs/language/custom-blocks.html)
 
@@ -179,7 +165,7 @@ onflag {
 ```
 <!-- {: data-highlight="func; return"} -->
 
-`func` returns a value. Call it from a plain `proc` or another function, since functions run without screen refresh.
+`func` returns a value and must end with `return`. Call it from a `proc` without `nowarp` or another function; functions run without screen refresh.
 
 See: [Functions](https://aspiz.uk/goboscript/docs/language/functions.html)
 
@@ -198,7 +184,7 @@ onflag {
 ```
 <!-- {: data-highlight="list; add"} -->
 
-Lists are 1-based: `items[2]` is the second item. Use `delete`, `insert`, `length`, and `items["random"]`.
+Lists are 1-based: `items[2]` is the second item. `delete items[1]`, `insert "x" at items[1]`, `length items`, and `items["random"]` work directly.
 
 See: [Lists](https://aspiz.uk/goboscript/docs/language/lists.html)
 
@@ -225,6 +211,24 @@ Structs group named fields; enums assign values from 0. Read fields with `p.x` a
 
 See: [Structs](https://aspiz.uk/goboscript/docs/language/structs.html), [Enums](https://aspiz.uk/goboscript/docs/language/enums.html)
 
+### Operators
+
+```goboscript
+onflag {
+    half = 7 // 2;
+    name = "Ada" & " Lovelace";
+    ok = half > 2 and not (half == 0);
+    say length name;
+    say random(1, 6);
+    say contains(name, "Ada");
+}
+```
+<!-- {: data-highlight="//; &; and; not"} -->
+
+`//` is floor division and `&` joins strings. `and`, `or`, `not`, `length`, `random`, and `contains` map to Scratch operators.
+
+See: [Operators](https://aspiz.uk/goboscript/docs/language/operators.html)
+
 ### Macros and includes
 
 ```goboscript
@@ -233,12 +237,12 @@ See: [Structs](https://aspiz.uk/goboscript/docs/language/structs.html), [Enums](
 %define double(x) ((x) * 2)
 
 onflag {
-    say double(21);
+    say double(MAX(2, 5));
 }
 ```
 <!-- {: data-highlight="%include; %define"} -->
 
-Directives start at column 0. `%include` loads a header; paths under `std/` use the standard library. `%define` expands macros.
+Directives start at column 0. `%include` loads a header such as `std/math`; `%define` adds local macros.
 
 See: [Macros](https://aspiz.uk/goboscript/docs/language/macros.html), [Standard library](https://aspiz.uk/goboscript/docs/standard-library.html)
 
@@ -255,6 +259,9 @@ See: [Macros](https://aspiz.uk/goboscript/docs/language/macros.html), [Standard 
 | --- | --- |
 | `onclone { ... }` | When I start as a clone |
 | `on "go" { ... }` | When I receive message |
+| `onloudness > 100 { ... }` | When loudness > 100 |
+| `ontimer > 100 { ... }` | When timer > 100 |
+| --- | --- |
 | `broadcast "go";` | Broadcast message |
 | `broadcast_and_wait "go";` | Broadcast and wait |
 <!-- {: .-headers} -->
@@ -320,14 +327,14 @@ See: [Looks blocks](https://aspiz.uk/goboscript/docs/language/blocks/looks.html)
 | --- | --- |
 | `wait 1;` | Wait seconds |
 | `repeat 10 { ... }` | Repeat times |
-| `until done { ... }` | Repeat until true |
+| `until done { ... }` | Repeat until condition |
 | `forever { ... }` | Forever loop |
 | `if ready { ... }` | If condition |
 | `if ready { ... } else { ... }` | If else |
 | --- | --- |
 | `stop_all;` | Stop all |
 | `stop_this_script;` | Stop this script |
-| `stop_other_scripts;` | Stop other scripts |
+| `stop_other_scripts;` | Stop other scripts in sprite |
 | `clone;` | Create clone of myself |
 | `clone "Bullet";` | Create clone of sprite |
 | `delete_this_clone;` | Delete this clone |
@@ -368,7 +375,7 @@ See: [Sensing blocks](https://aspiz.uk/goboscript/docs/language/blocks/sensing.h
 | `erase_all;` | Erase all |
 | `pen_down;` | Pen down |
 | `pen_up;` | Pen up |
-| `set_pen_color 0xff0000;` | Set pen color |
+| `set_pen_color "#ff0000";` | Set pen color |
 | `set_pen_size 4;` | Set pen size |
 | --- | --- |
 | `change_pen_size 2;` | Change pen size |
@@ -468,3 +475,33 @@ onclone {
 `clone` copies the sprite; each clone runs `onclone`. Use `delete_this_clone` to remove a clone.
 
 See: [Control blocks](https://aspiz.uk/goboscript/docs/language/blocks/control.html), [Hat blocks](https://aspiz.uk/goboscript/docs/language/hat-blocks.html)
+
+## Project files
+
+### Project layout
+
+| Path | Role |
+| --- | --- |
+| `main.gs` | Main sprite code and costumes |
+| `stage.gs` | Stage code and global variables |
+| `assets/` | Costumes, sounds, and blank SVG |
+| `goboscript.toml` | Project and TurboWarp options |
+<!-- {: .-headers} -->
+
+Top-level `.gs` files other than `stage.gs` become sprites; subfolders hold shared headers included with `%include`.
+
+See: [Sprites](https://aspiz.uk/goboscript/docs/language/sprites.html)
+
+### Configuration
+
+```toml
+std = "2.1.0"
+frame_rate = 60
+max_clones = 300
+bitmap_resolution = 2
+```
+<!-- {: data-highlight="std; frame_rate; max_clones; bitmap_resolution"} -->
+
+`std` picks the standard library version. `frame_rate`, `max_clones`, and `bitmap_resolution` override timing, limits, and bitmap scaling.
+
+See: [Configuration](https://aspiz.uk/goboscript/docs/configuration.html)

@@ -1,6 +1,6 @@
 ---
 title: How to make a Scratch project with Goboscript
-link_title: Goboscript to Scratch
+link_title: Make a Scratch project
 subtitle: Compile text to Scratch
 logo: { src: /assets/logos/goboscript.svg }
 category: C-like

@@ -1,6 +1,6 @@
 ---
 title: How to use lists in Goboscript
-link_title: Goboscript lists
+link_title: Use Goboscript lists
 subtitle: List declarations and operations
 logo: { src: /assets/logos/goboscript.svg }
 category: C-like

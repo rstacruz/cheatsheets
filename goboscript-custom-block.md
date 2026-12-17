@@ -1,6 +1,6 @@
 ---
-title: How to define a function in Goboscript
-link_title: Goboscript function
+title: How to define custom blocks in Goboscript
+link_title: Define Goboscript blocks
 subtitle: Functions and procedures
 logo: { src: /assets/logos/goboscript.svg }
 category: C-like
@@ -20,6 +20,22 @@ links:
 ## Custom blocks
 <!-- {: .-snippets} -->
 
+### Define a procedure
+<!-- {: .-snippet} -->
+
+```goboscript
+proc greet name {
+    say "Hello, " & $name;
+}
+
+onflag {
+    greet "Scratch";
+}
+```
+<!-- {: data-highlight="proc"} -->
+
+**Declares a custom block.** Call it without parentheses and read the argument with `$name`. See [Custom blocks](https://aspiz.uk/goboscript/docs/language/custom-blocks.html).
+
 ### Define a function
 <!-- {: .-snippet} -->
 
@@ -38,23 +54,7 @@ onflag {
 ```
 <!-- {: data-highlight="func; return"} -->
 
-**Returns a value.** Call functions from a plain `proc` or another function; they run without screen refresh. See [Functions](https://aspiz.uk/goboscript/docs/language/functions.html).
-
-### Define a procedure
-<!-- {: .-snippet} -->
-
-```goboscript
-proc greet name {
-    say "Hello, " & $name;
-}
-
-onflag {
-    greet "Scratch";
-}
-```
-<!-- {: data-highlight="proc"} -->
-
-**Declares a custom block.** Call it without parentheses and read the argument with `$name`. See [Custom blocks](https://aspiz.uk/goboscript/docs/language/custom-blocks.html).
+**Returns a value.** Call functions from a `proc` without `nowarp` or another function; they run without screen refresh. See [Functions](https://aspiz.uk/goboscript/docs/language/functions.html).
 
 ### Add defaults and keywords
 <!-- {: .-snippet} -->

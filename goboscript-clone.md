@@ -1,6 +1,6 @@
 ---
 title: How to create clones in Goboscript
-link_title: Goboscript clones
+link_title: Create Goboscript clones
 subtitle: Clone sprites and remove them
 logo: { src: /assets/logos/goboscript.svg }
 category: C-like

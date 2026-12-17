@@ -1,6 +1,6 @@
 ---
-title: How to group values with structs in Goboscript
-link_title: Goboscript structs
+title: How to group values with structs and enums in Goboscript
+link_title: Group values with structs
 subtitle: Structs and enums
 logo: { src: /assets/logos/goboscript.svg }
 category: C-like
@@ -71,6 +71,6 @@ onflag {
     say dir;
 }
 ```
-<!-- {: data-highlight="enum"} -->
+<!-- {: data-highlight="Direction.East"} -->
 
 **Assigns constant values.** Variants start at 0 unless given explicit values such as `North = "N"`. See [Enums](https://aspiz.uk/goboscript/docs/language/enums.html).

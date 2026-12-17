@@ -22,14 +22,14 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-nc -zv -w 2 ::1 22
+nc -zv -w 2 host 22
 ```
 <!-- {: data-highlight="-zv"} -->
 
 #### Output
 
 ```text
-Connection to ::1 22 port [tcp/ssh] succeeded!
+Connection to host 22 port [tcp/ssh] succeeded!
 ```
 
 **`-z` probes without sending.** `-v` reports the outcome instead of silence. See [nc](https://man.openbsd.org/nc.1).

@@ -47,6 +47,12 @@ nc -zv -w 2 example.com 443
 ```
 <!-- {: data-highlight="-zv"} -->
 
+#### Output
+
+```text
+Connection to example.com 443 port [tcp/https] succeeded!
+```
+
 `-z` sends nothing and `-v` reports the outcome. Exit 0 means open; 1 means refused or timed out.
 
 See: [nc man page](https://man.openbsd.org/nc.1)
@@ -155,6 +161,12 @@ for port in 22 80 443; do
 done
 ```
 <!-- {: data-highlight="for port in 22 80 443"} -->
+
+#### Output
+
+```text
+Connection to example.com 22 port [tcp/ssh] succeeded!
+```
 
 OpenBSD `nc` takes one port or one range, so loop over individual ports. Each run exits 0 only when its port answers.
 

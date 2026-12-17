@@ -26,6 +26,12 @@ nc -lv 1234
 ```
 <!-- {: data-highlight="-lv"} -->
 
+#### Output
+
+```text
+Listening on 0.0.0.0 1234
+```
+
 **Listens for one connection.** Everything the client sends prints here, and anything you type goes back to the client. See [nc](https://man.openbsd.org/nc.1).
 
 ### Keep listening

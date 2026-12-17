@@ -95,6 +95,9 @@ See: [Install guide](https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md)
 
 ### Configure an LLM provider
 
+![System → LLM lists provider profiles, with Pool settings and Create at the top](/assets/illustrations/artex-llm-profiles.png "Cropped from ARTEX screenshots · © BaaRai/ARTEX contributors · AGPL-3.0.")
+<!-- {: .-figure } -->
+
 #### In the UI
 
 - Open **System → LLM** and add a profile: Anthropic, OpenAI-compatible, Bedrock gateway, or keyless Ollama
@@ -114,6 +117,9 @@ See: [Configuration](https://github.com/BaaRai/ARTEX/blob/main/README.md#configu
 
 ### Create a task
 
+![Current tasks shows each goal with status, progress, findings, and the New task button](/assets/illustrations/artex-tasks.png "Cropped from ARTEX screenshots · © BaaRai/ARTEX contributors · AGPL-3.0.")
+<!-- {: .-figure } -->
+
 - Link a company or assets, then set **scope** rows for the target
 - Write the goal; the planner splits it into *intents* — one planned step each, claimed by one worker
 - Pick an LLM profile (or chain) and start the task
@@ -123,6 +129,9 @@ Assets outside the declared scope are not explored; the target gate can also ref
 See: [How it works](https://github.com/BaaRai/ARTEX/blob/main/README.md#how-it-works), [Shannon cheatsheet](./shannon)
 
 ### Approve tool calls
+
+![Approval records shows pending and decided calls with matched rules, status, and who decided each one](/assets/illustrations/artex-approval-records.png "Cropped from ARTEX screenshots · © BaaRai/ARTEX contributors · AGPL-3.0.")
+<!-- {: .-figure } -->
 
 | Decided by | Meaning |
 | --- | --- |
@@ -141,6 +150,9 @@ See: [Control without slowing down](https://github.com/BaaRai/ARTEX/blob/main/RE
 
 ### Review findings and evidence
 
+![Findings table shows severity, evidence counts, status, and Retest and Deepen actions](/assets/illustrations/artex-findings.png "Cropped from ARTEX screenshots · © BaaRai/ARTEX contributors · AGPL-3.0.")
+<!-- {: .-figure } -->
+
 - Open a finding to see its bound request/response capture
 - A finding is `verified` only with proof and verbatim evidence quotes
 - Run **retest** to re-check a fix: `Still reproducible`, `Fixed`, or `Inconclusive`
@@ -150,6 +162,9 @@ Original evidence and reports stay attached after a retest, so a fixed finding k
 See: [Evidence, not chat logs](https://github.com/BaaRai/ARTEX/blob/main/README.md#evidence-not-chat-logs)
 
 ### Capture authenticated traffic
+
+![Traffic lists captured requests with host, method, status, type, and response size](/assets/illustrations/artex-traffic.png "Cropped from ARTEX screenshots · © BaaRai/ARTEX contributors · AGPL-3.0.")
+<!-- {: .-figure } -->
 
 - Load the unpacked extension from `extension/` (Developer Mode → Load unpacked)
 - Set the ARTEX URL and token, then **Start capture** on the tab

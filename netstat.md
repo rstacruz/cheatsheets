@@ -1,6 +1,6 @@
 ---
 title: Netstat
-subtitle: Show network connections and statistics
+subtitle: Shows network connections and statistics
 logo: { set: icon-park-outline, name: radar-two }
 category: Networking
 created_at: 2026-12-17
@@ -35,6 +35,7 @@ links:
 ---
 
 ## Daily use
+<!-- {: .-three-column} -->
 
 ### Listening ports
 <!-- {: .-prime} -->
@@ -75,6 +76,7 @@ netstat -c -tln
 See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 
 ## Routing and interfaces
+<!-- {: .-three-column} -->
 
 ### Routing table
 
@@ -133,7 +135,7 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 | `-s` | Protocol statistics |
 | `-g` | Multicast group memberships |
 | `-c` | Repeat every second |
-| `-e` | Extended information |
+| `-e` | Extended information (Linux) |
 | `-o` | TCP timers (Linux) |
 | --- | --- |
 | `-4`, `-6` | IPv4 or IPv6 only |
@@ -153,7 +155,7 @@ netstat -x
 ```
 <!-- {: data-highlight="-4; -6; -x"} -->
 
-Default shows all configured families. BSD and macOS select IPv6 with `-f inet6` instead of `-6`.
+Default shows all configured families. macOS selects IPv6 with `-f inet6`; Linux and FreeBSD accept `-6` as shorthand.
 
 See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 
@@ -167,15 +169,13 @@ See: [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html)
 | `netstat -rn` | `ip route` |
 | `netstat -i` | `ip -s link` |
 | `netstat -g` | `ip maddr` |
-| `netstat -s` | `ss -s` |
+| `netstat -s` | `nstat` |
 
 The Linux man page calls netstat 'mostly obsolete': net-tools is unmaintained and often absent. BSD and macOS still ship netstat.
 
 See: [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html)
 
-### Neighbour tools
-
-#### Owning process
+### Owning process
 
 ```sh
 sudo netstat -tlnp
@@ -183,13 +183,17 @@ lsof -nP -iTCP -sTCP:LISTEN
 ```
 <!-- {: data-highlight="-tlnp; lsof"} -->
 
-#### Port test
+`lsof -i` lists sockets by process on any platform.
+
+See: `man lsof`
+
+### Test a port
 
 ```sh
 nc -vz example.com 443
 ```
 <!-- {: data-highlight="-vz"} -->
 
-`lsof -i` lists sockets by process on any platform; `nc -vz` probes one host and port without opening shell input.
+`nc -vz` probes one host and port without opening shell input.
 
-See: `man lsof`, `man nc`
+See: `man nc`

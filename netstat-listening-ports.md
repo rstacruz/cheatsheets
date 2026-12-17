@@ -33,11 +33,11 @@ netstat -tln
 
 ```sh
 netstat -uln
-netstat -x
+netstat -xl
 ```
-<!-- {: data-highlight="-uln; -x"} -->
+<!-- {: data-highlight="-uln; -xl"} -->
 
-**Covers UDP and Unix sockets.** `-u` swaps TCP for UDP; `-x` lists Unix-domain sockets instead. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
+**Covers UDP and Unix sockets.** `-u` swaps TCP for UDP; `-xl` adds listening Unix-domain sockets. See [netstat(8)](https://man7.org/linux/man-pages/man8/netstat.8.html).
 
 ### Owning process
 <!-- {: .-snippet} -->

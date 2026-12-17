@@ -39,7 +39,7 @@ netstat -f inet6 -r
 ```
 <!-- {: data-highlight="-6rn; -f inet6"} -->
 
-**Prints the IPv6 routing table.** Linux uses `-6`; BSD and macOS select the family with `-f inet6`. See [FreeBSD netstat(8)](https://www.freebsd.org/cgi/man.cgi?query=netstat&sektion=8).
+**Prints the IPv6 routing table.** Linux and FreeBSD use `-6`; macOS selects the family with `-f inet6`. See [FreeBSD netstat(8)](https://www.freebsd.org/cgi/man.cgi?query=netstat&sektion=8).
 
 ### Resolved names
 <!-- {: .-snippet} -->

@@ -5,10 +5,10 @@ subtitle: Verification and output
 description: 'Run `minisign -V -o -m file.txt -p minisign2.pub` to verify the signature and print exactly the verified content.'
 layout: snippet
 parent: /minisign
-category: Devops
+category: Security
 logo: { set: icon-park-outline, name: shield }
-created_at: 2026-12-07
-updated: 2026-12-07
+created_at: 2026-12-17
+updated: 2026-12-17
 last_verified_with: "minisign 2.0.0."
 links:
   - title: Minisign documentation
@@ -35,7 +35,7 @@ minisign -V -o -m message.txt \
 hello minisign
 ```
 
-**Prints verified bytes.** Since 2.0.0, `-o` writes only the verified content to stdout; piped input is not allowed and the file must not be writable by untrusted users. See [Usage](https://jedisct1.github.io/minisign/#usage).
+**Prints verified bytes.** Since 2.0.0, `-o` prints just the verified content and rejects piped input; the file must not be writable by untrusted users. See [Usage](https://jedisct1.github.io/minisign/#usage).
 
 ### Print the trusted comment
 <!-- {: .-snippet} -->

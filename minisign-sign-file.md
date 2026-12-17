@@ -5,10 +5,10 @@ subtitle: Signatures and comments
 description: 'Run `minisign -S -m file.txt` to write file.txt.minisig2; `-t "version 2.0.0"` adds a trusted comment and `-E -S -m file.txt` selects Ed25519.'
 layout: snippet
 parent: /minisign
-category: Devops
+category: Security
 logo: { set: icon-park-outline, name: shield }
-created_at: 2026-12-07
-updated: 2026-12-07
+created_at: 2026-12-17
+updated: 2026-12-17
 last_verified_with: "minisign 2.0.0."
 links:
   - title: Minisign documentation

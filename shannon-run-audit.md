@@ -4,12 +4,12 @@ link_title: Run a Shannon pentest
 subtitle: Pentest a running web app
 description: 'Run `npx @keygraph/shannon@latest start -u URL -r /path/to/repo` to attack a running app with its source; only confirmed exploits reach the report.'
 layout: snippet
-category: Devops
+category: Security
 parent: /shannon
 last_verified_with: "Shannon CLI 3.7.0."
-created_at: 2026-12-14
-updated: 2026-12-14
-last_verified_at: 2026-12-14
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
 links:
   - title: CLI commands
     url: https://keygraph.io/docs/reference/cli/
@@ -44,7 +44,7 @@ npx @keygraph/shannon@latest \
 
 **Adds auth and scope rules.** A config enables authenticated testing, focus areas, and report filters. See [Configuration](https://keygraph.io/docs/how-to/configuration/).
 
-### Scope the scan
+### Guide the scan
 <!-- {: .-snippet} -->
 
 ```yaml
@@ -60,7 +60,7 @@ rules:
 ```
 <!-- {: data-highlight="rules:"} -->
 
-**Keeps testing in scope.** `focus` narrows testing; `avoid` excludes paths or code paths. See [Configuration](https://keygraph.io/docs/how-to/configuration/).
+**Guides testing scope.** `focus` prompts extra attention and `avoid` URL rules are not hard blocks; only `code_path` avoids are enforced. See [Configuration](https://keygraph.io/docs/how-to/configuration/).
 
 ### Stream progress in CI
 <!-- {: .-snippet} -->

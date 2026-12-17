@@ -4,12 +4,12 @@ link_title: Configure Shannon auth
 subtitle: Configure form login and TOTP
 description: 'Add an `authentication` block with `login_type`, `credentials` and `login_flow` to test behind a login; add `totp_secret` for 2FA.'
 layout: snippet
-category: Devops
+category: Security
 parent: /shannon
 last_verified_with: "Shannon CLI 3.7.0."
-created_at: 2026-12-14
-updated: 2026-12-14
-last_verified_at: 2026-12-14
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
 links:
   - title: Configuration
     url: https://keygraph.io/docs/how-to/configuration/

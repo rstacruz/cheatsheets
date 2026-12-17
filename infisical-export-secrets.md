@@ -3,13 +3,13 @@ title: How to export Infisical secrets to a file
 link_title: Infisical secrets export
 subtitle: Write .env, JSON, or YAML
 logo: { src: /assets/logos/infisical.svg }
-category: Devops
+category: Security
 layout: snippet
 parent: /infisical
 description: 'Run `infisical secrets-manager secrets export --output-file=./.env` to write Infisical secrets as dotenv, JSON, YAML, or CSV.'
 last_verified_with: "Infisical CLI 0.45.21."
-created_at: 2026-12-13
-updated: 2026-12-13
+created_at: 2026-12-17
+updated: 2026-12-17
 links:
   - title: secrets export
     url: https://infisical.com/docs/cli/reference#secrets-manager-secrets-export
@@ -26,10 +26,11 @@ links:
 ```bash
 infisical secrets-manager secrets export \
   --output-file=./.env
+chmod 600 ./.env
 ```
 <!-- {: data-highlight="--output-file"} -->
 
-**Writes dotenv by default.** From `dev` at `/`. Gitignore the file and regenerate it on change, never edit by hand. See [secrets export](https://infisical.com/docs/cli/reference#secrets-manager-secrets-export).
+**Write dotenv, then restrict it.** Uses linked `dev` at `/`; `--output-file` creates mode `0644`. Gitignore it, run `chmod 600`, and regenerate instead of editing. See [secrets export](https://infisical.com/docs/cli/reference#secrets-manager-secrets-export).
 
 ### Export as JSON
 <!-- {: .-snippet} -->

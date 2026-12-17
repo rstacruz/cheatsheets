@@ -96,6 +96,7 @@ export const categoryGroups: CategoryGroup[] = [
       'API',
       'Networking',
       'Devops',
+      'Security',
       'Containers',
       'Ansible',
       'Linux'

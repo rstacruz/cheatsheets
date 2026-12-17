@@ -293,6 +293,19 @@ Don't add GitHub Actions workflow YAML to a sheet unless the sheet is about GitH
 
 **Bad:** the same sheet embeds a 30-line `deploy.yml` for GitHub Pages.
 
+### content/necessity-test
+
+A card earns its place only if it passes at least one test:
+
+- **Newcomer:** without it, a first-time reader cannot understand the tool's core model or get to a first working result.
+- **Regular:** during normal work, a regular reader would look it up or rely on it often enough to stay on the sheet.
+
+If it fails both, cut it. "True", "central to the tool", "useful someday", and "interesting" do not earn a place; link upstream instead. A flagship feature still belongs only where the reader meets it, not automatically in Quick start.
+
+**Good:** first task, core concepts, common failures, everyday commands and flags.
+
+**Bad:** per-setting catalogs, internal mechanics, edge cases, and `decided_by` taxonomies before anyone has a pending call.
+
 ### content/muscle-memory-first
 
 A reference sheet is read by someone returning to the tool, not only by a newcomer. Name the five things a regular user should remember tomorrow: the default command, keybindings, execution modes, resume, and review steps. Put those cards in the first screenful, before setup detail, reference tables, configuration, and comparisons.

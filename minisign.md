@@ -2,11 +2,11 @@
 title: Minisign
 subtitle: File signing tool
 logo: { set: icon-park-outline, name: shield }
-category: Devops
+category: Security
 tier: t2
-created_at: 2026-12-07
-updated: 2026-12-07
-last_verified_at: 2026-12-07
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
 last_verified_with: "minisign 2.0.0."
 fragments:
   - "minisign -G"
@@ -48,7 +48,7 @@ minisign -G
 ```
 <!-- {: data-highlight="minisign -G"} -->
 
-The secret key is password-protected; use `-W` only for unattended keys without a password.
+SLH-DSA is the post-quantum default; Minisign 0.12 cannot verify `minisign2` keys, so pick Ed25519 for old verifiers. The secret key is password-protected (`-W` skips it).
 
 See: [Creating a key pair](https://jedisct1.github.io/minisign/#creating-a-key-pair)
 
@@ -198,11 +198,13 @@ See: [Usage](https://jedisct1.github.io/minisign/#usage)
 # SLH-DSA signature
 minisign -S -m release.zip
 ```
+<!-- {: data-highlight="-S -m release.zip"} -->
 
 ```bash
 # Ed25519 signature
 minisign -E -S -m release.zip
 ```
+<!-- {: data-highlight="-E -S -m release.zip"} -->
 
 One file gets `release.zip.minisig2` and `release.zip.minisig`, as official releases do. Minisign has no threshold rule: verify both when a policy requires both.
 
@@ -215,12 +217,14 @@ See: [Release 2.0.0](https://github.com/jedisct1/minisign/releases/tag/2.0.0)
 minisign -V -m release.zip \
   -p minisign2.pub
 ```
+<!-- {: data-highlight="-p minisign2.pub"} -->
 
 ```bash
 # Ed25519 signature
 minisign -V -m release.zip \
   -p minisign.pub
 ```
+<!-- {: data-highlight="-p minisign.pub"} -->
 
 `-p` selects the public key, whose type picks `.minisig2` or `.minisig`; use `-x` for another signature file. With no `-p`, `minisign2.pub` is used, or `minisign.pub` if absent.
 

@@ -7,8 +7,8 @@ parent: /git
 tier: t3
 created_at: 2026-11-21
 updated: 2026-11-30
-last_verified_at: 2026-11-30
-last_verified_with: "Git."
+last_verified_at: 2026-12-15
+last_verified_with: "Git 2.56.1."
 fragments:
   - "bisect start"
   - "bisect bad"

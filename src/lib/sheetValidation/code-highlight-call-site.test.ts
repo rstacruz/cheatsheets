@@ -60,7 +60,11 @@ export function findHighlightsOnImports(source: string): Finding[] {
       if (!SETUP_LINE.test(fence.code[index]?.trim() ?? '')) continue
 
       // An import-only block has no call site to prefer
-      if (!new RegExp(`\\b${token}\\s*\\(`).test(fence.code.join('\n'))) {
+      if (
+        !new RegExp(`\\b${token}\\s*\\(|<${token}\\b`).test(
+          fence.code.join('\n')
+        )
+      ) {
         continue
       }
 
@@ -142,6 +146,26 @@ describe('findHighlightsOnImports()', () => {
     expect(findHighlightsOnImports(input)).toEqual([])
   })
 
+  test('flags a bare highlight that first matches an import in JSX', () => {
+    const input = body(
+      ["import { Activity } from 'react'", '<Activity mode="visible" />'],
+      'Activity'
+    )
+    expect(findHighlightsOnImports(input)).toEqual([
+      { line: 4, token: 'Activity' }
+    ])
+  })
+
+  test('allows a bare highlight that first matches a JSX use', () => {
+    const input = body(['<Activity mode="visible" />'], 'Activity')
+    expect(findHighlightsOnImports(input)).toEqual([])
+  })
+
+  test('ignores an import-only JSX block', () => {
+    const input = body(["import { Activity } from 'react'"], 'Activity')
+    expect(findHighlightsOnImports(input)).toEqual([])
+  })
+
   test('allows a token that includes the call syntax', () => {
     const input = body(
       [
@@ -149,6 +173,14 @@ describe('findHighlightsOnImports()', () => {
         'd.isBetween(a, b)'
       ],
       '.isBetween('
+    )
+    expect(findHighlightsOnImports(input)).toEqual([])
+  })
+
+  test('allows a token that includes the JSX tag', () => {
+    const input = body(
+      ["import { Activity } from 'react'", '<Activity mode="visible" />'],
+      '<Activity'
     )
     expect(findHighlightsOnImports(input)).toEqual([])
   })

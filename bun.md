@@ -4,8 +4,8 @@ subtitle: JavaScript runtime and toolkit
 logo: { src: /assets/logos/bun-v2.svg }
 category: Node.js
 created_at: 2026-12-03
-updated: 2026-12-03
-last_verified_at: 2026-12-03
+updated: 2026-12-15
+last_verified_at: 2026-12-15
 last_verified_with: "Bun 1.4.5."
 tier: t1
 fragments:
@@ -31,8 +31,8 @@ intro: |
 links:
   - title: Bun documentation
     url: https://bun.com/docs
-  - title: Bun CLI reference
-    url: https://bun.com/docs/runtime/index
+  - title: Bun runtime
+    url: https://bun.com/docs/runtime
 ---
 
 ## Get started
@@ -85,7 +85,7 @@ bun upgrade
 ```
 <!-- {: data-highlight="bun upgrade"} -->
 
-See: [bun upgrade](https://bun.com/docs/guides/util/upgrade)
+See: [bun upgrade](https://bun.com/guides/util/upgrade)
 
 ## Run code
 
@@ -99,7 +99,7 @@ bun run index.ts
 
 `run` is optional. TypeScript and JSX work without a transpiler config.
 
-See: [bun run](https://bun.com/docs/cli/run)
+See: [bun run](https://bun.com/docs/runtime)
 
 ### Run a package.json script
 
@@ -111,7 +111,7 @@ bun run build
 
 Scripts come from the `scripts` field in `package.json`.
 
-See: [package.json scripts](https://bun.com/docs/runtime/index)
+See: [package.json scripts](https://bun.com/docs/runtime)
 
 ### Watch for changes
 
@@ -155,10 +155,11 @@ See: [Environment variables](https://bun.com/docs/runtime/environment-variables)
 ```bash
 bun install
 bun install --frozen-lockfile
+bun install --production
 ```
 <!-- {: data-highlight="bun install"} -->
 
-Installs write a text-based `bun.lock`; `--frozen-lockfile` rejects drift in CI.
+Installs write a text-based `bun.lock`; `--frozen-lockfile` rejects drift in CI. `--production` skips devDependencies and implies `--frozen-lockfile`.
 
 See: [bun install](https://bun.com/docs/pm/cli/install)
 
@@ -395,7 +396,13 @@ coverage = true
 ```
 <!-- {: data-highlight="[test]"} -->
 
-`[test] coverage = true` turns on coverage without a CLI flag.
+```bash
+# or pass the flag
+bun test --coverage
+```
+<!-- {: data-highlight="--coverage"} -->
+
+`[test] coverage = true` or `bun test --coverage` turns on coverage.
 
 See: [Test configuration](https://bun.com/docs/test/configuration)
 

@@ -4,9 +4,9 @@ subtitle: AI teammates inside Orca
 logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs
 created_at: 2026-11-29
-updated: 2026-11-30
-last_verified_at: 2026-11-30
-last_verified_with: "Orca 1.4.282."
+updated: 2026-12-15
+last_verified_at: 2026-12-15
+last_verified_with: "Orca 1.4.310."
 tier: t1
 fragments:
   - "orca bot"
@@ -30,7 +30,7 @@ keywords:
   - GitHub bot
   - agent automations
 intro: |
-  [Orca Bots](https://orca.dev/docs/bots) are AI teammates that run your own Claude Code or Codex on your computer, reached from Slack, GitHub, Linear, chat or a schedule.
+  [Orca Bots](https://orca.dev/docs/bots) are AI teammates that run your own Claude Code, Codex or another supported agent on your computer, reached from Slack, GitHub, Linear, chat or a schedule.
 links:
   - title: Bots quickstart
     url: https://orca.dev/docs/bots
@@ -53,7 +53,7 @@ links:
 2. Name it, describe its job in one sentence, and check the computer and agent it runs on.
 3. Select **Create**. A template arrives with a purpose; its schedules start off.
 
-- **It lives on your computer:** it runs your own Claude Code or Codex, on that plan.
+- **It lives on your computer:** it runs your own Claude Code, Codex or another supported agent, on that plan.
 - **That machine must be awake:** Slack, GitHub and Linear requests wait up to a day if it is asleep.
 - **No Bots section?** turn on **Settings → Bots → Enable bots**.
 
@@ -124,7 +124,7 @@ orca automations create --bot scout \
 
 Schedules take `hourly`, `daily`, `weekdays`, `weekly`, cron or RRULE. A schedule runs only while the bot's computer is awake and online.
 
-See: [Scheduled automations](https://orca.dev/docs/cli/automations#bot-automations-and-events)
+See: [Bot automations and events](https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md#bot-automations-and-events)
 
 ### Start on an event
 
@@ -138,7 +138,7 @@ orca automations create --bot scout \
 
 `--on` replaces `--trigger` and repeats for more events; schedules need a second automation. For a one-off wait, use [watch a PR](./orca-bot-watch-pr).
 
-See: [Bot automations and events](https://orca.dev/docs/cli/automations#bot-automations-and-events)
+See: [Bot automations and events](https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md#bot-automations-and-events)
 
 ### Triggers
 
@@ -155,8 +155,8 @@ See: [Bot automations and events](https://orca.dev/docs/cli/automations#bot-auto
 
 ### Background runs
 
-- **Look around:** reads Slack, Linear, GitHub and your projects a few times a day; lists **Suggestions** and cannot write or send.
-- **Memory upkeep:** after a day with new chats, tidies memory after 3 AM; reviewable, with **Undo** when available.
+- **Look around:** a Claude Code or Codex bot reads Slack, Linear, GitHub and your projects a few times a day; lists **Suggestions** and cannot write or send.
+- **Memory upkeep:** a Claude Code or Codex bot, after a day with new chats, tidies memory after 3 AM; reviewable, with **Undo** when available.
 - **Control:** change the cadence or turn both off under the bot's settings.
 
 See: [What runs without you asking](https://orca.dev/docs/bots#what-runs-without-you-asking)
@@ -170,7 +170,7 @@ See: [What runs without you asking](https://orca.dev/docs/bots#what-runs-without
 ```
 <!-- {: data-highlight="#eng"} -->
 
-Each bot is its own Slack app. The first one needs a Slack **App Configuration Token** (`xoxe-`), and an admin may need to approve it.
+Each bot is its own Slack app. The first bot in a workspace needs a Slack **App Configuration Token** (`xoxe-`); an admin may approve it.
 
 See: [Slack](https://orca.dev/docs/bots/connectors#slack)
 
@@ -202,7 +202,7 @@ See: [Other apps and tools](https://orca.dev/docs/bots/connectors#other-apps-and
 
 - **Default:** only you can ask; add teammates under **Who can ask** to let them ask from Slack, GitHub or Linear.
 - **Your access:** their requests run on your computer with your credentials, so add only people you trust at your keyboard.
-- **Take access back:** use **Keep only me**, turn off Google or a connector, or turn bots off in **Settings → Bots**.
+- **Take access back:** use **Keep only me** (event automations and webhooks still run; pause those separately), turn off Google or a connector, or turn bots off in **Settings → Bots**.
 
 See: [Who can ask](https://orca.dev/docs/bots/security#who-can-ask)
 
@@ -211,6 +211,7 @@ See: [Who can ask](https://orca.dev/docs/bots/security#who-can-ask)
 | Command | Purpose |
 | --- | --- |
 | `orca bot list` | Bots, purposes and addresses |
+| `orca bot set --bot scout --model <id> --effort <level>` | Set the bot's model or reasoning effort |
 | `orca bot chats --bot scout` | Chats and their IDs |
 | `orca bot new-chat --bot scout` | Start a fresh Home Chat |
 | `orca bot memory forget --fact "…"` | Remove a memory fact |

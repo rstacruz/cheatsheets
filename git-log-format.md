@@ -5,9 +5,10 @@ logo: { set: icon-park-outline, name: format }
 category: Git
 parent: /git
 created_at: 2014-10-07
-updated: 2026-11-23
+updated: 2026-12-15
 tier: t4
-last_verified_with: "Git 2.56.0."
+last_verified_at: 2026-12-15
+last_verified_with: "Git 2.56.1."
 weight: -1
 keywords:
   - "git log --pretty=format:%H"
@@ -98,6 +99,7 @@ See: [Pretty formats](https://git-scm.com/docs/git-log#_pretty_formats)
 
 | Variable | Description |
 | --- | --- |
+| `%ad` | author date, format respects --date |
 | `%aD` | author date (rfc2822) |
 | `%ar` | author date (relative) |
 | `%at` | author date (unix timestamp) |
@@ -126,6 +128,7 @@ See: [Pretty formats](https://git-scm.com/docs/git-log#_pretty_formats)
 
 | Variable | Description |
 | --- | --- |
+| `%cd` | committer date, format respects --date |
 | `%cD` | committer date (rfc2822) |
 | `%cr` | committer date (relative) |
 | `%ct` | committer date (unix timestamp) |

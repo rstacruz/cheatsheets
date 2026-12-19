@@ -24,8 +24,8 @@ fragments:
   - "--unreachable"
 created_at: 2026-11-27
 updated: 2026-11-27
-last_verified_at: 2026-11-27
-last_verified_with: "git 2.56.0."
+last_verified_at: 2026-12-15
+last_verified_with: "git 2.56.1."
 intro: |
   `git stash` shelves uncommitted changes so you can switch tasks, then restores them later. This reference covers saving, inspecting, restoring, and recovering stashes.
 links:

@@ -1,0 +1,49 @@
+<svg class="shannon-local-figure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .shannon-local-figure .sh-box { fill: var(--card); stroke: var(--border); }
+    .shannon-local-figure .sh-ink { fill: var(--foreground); }
+    .shannon-local-figure .sh-mute { fill: var(--muted-foreground); }
+    .shannon-local-figure .sh-div { stroke: var(--border); stroke-width: 1; }
+    .shannon-local-figure .sh-wire-faded { stroke: var(--muted-foreground); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    .shannon-local-figure .sh-wire { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .shannon-local-figure .sh-head { fill: var(--primary); }
+    .shannon-local-figure .sh-x { stroke: var(--foreground); stroke-width: 2; stroke-linecap: round; }
+    .shannon-local-figure .sh-check { stroke: var(--primary); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .shannon-local-figure text { font-family: var(--font-body); font-size: 11px; }
+    .shannon-local-figure .sh-small { font-size: 10px; }
+    .shannon-local-figure .sh-mono { font-family: var(--font-mono); font-size: 11px; }
+  </style>
+
+  <!-- Divider between the blocked and working forms -->
+  <path class="sh-div" d="M210 16 V168" />
+
+  <!-- localhost: the container reaches only itself -->
+  <text class="sh-ink sh-mono" x="105" y="30" text-anchor="middle">localhost:3000</text>
+
+  <rect class="sh-box" x="25" y="44" width="160" height="36" rx="6" stroke-width="1.2" />
+  <text class="sh-ink" x="105" y="66" text-anchor="middle">Shannon container</text>
+
+  <path class="sh-wire-faded" d="M105 80 V128" />
+  <path class="sh-x" d="M99 98 L111 110" />
+  <path class="sh-x" d="M111 98 L99 110" />
+
+  <rect class="sh-box" x="25" y="128" width="160" height="36" rx="6" stroke-width="1.2" />
+  <text class="sh-ink" x="105" y="150" text-anchor="middle">Your app</text>
+
+  <text class="sh-mute sh-small" x="105" y="184" text-anchor="middle">reaches only the container</text>
+
+  <!-- host.docker.internal: the container reaches your machine -->
+  <text class="sh-ink sh-mono" x="315" y="30" text-anchor="middle">host.docker.internal:3000</text>
+
+  <rect class="sh-box" x="235" y="44" width="160" height="36" rx="6" stroke-width="1.2" />
+  <text class="sh-ink" x="315" y="66" text-anchor="middle">Shannon container</text>
+
+  <path class="sh-wire" d="M315 80 V119" />
+  <polygon class="sh-head" points="315,128 309.5,119 320.5,119" />
+  <polyline class="sh-check" points="327,101 335,109 347,95" />
+
+  <rect class="sh-box" x="235" y="128" width="160" height="36" rx="6" stroke-width="1.2" />
+  <text class="sh-ink" x="315" y="150" text-anchor="middle">Your app</text>
+
+  <text class="sh-mute sh-small" x="315" y="184" text-anchor="middle">reaches your machine</text>
+</svg>

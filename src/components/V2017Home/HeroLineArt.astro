@@ -1,0 +1,138 @@
+---
+// The shortcut icons are inlined from @iconify-json/icon-park-outline so the
+// hero set renders as one uniform 48×48 family; the six depth icons
+// (database, cloud, braces, shield, rocket, flask) are custom.
+export type HeroLineArtKind =
+  | 'terminal'
+  | 'code'
+  | 'command'
+  | 'git'
+  | 'book'
+  | 'bug'
+  | 'layers'
+  | 'keyboard'
+  | 'database'
+  | 'cloud'
+  | 'braces'
+  | 'shield'
+  | 'rocket'
+  | 'flask'
+
+export type Props = {
+  kind: HeroLineArtKind
+  class?: string
+  style?: string
+}
+
+const { kind, class: className, style } = Astro.props as Props
+---
+
+<svg
+  class={className}
+  style={style}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="4"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {kind === 'terminal' && (
+    <>
+      <rect x="4" y="8" width="40" height="32" rx="2" />
+      <path d="m12 18l7 6l-7 6m11 2h13" />
+    </>
+  )}
+  {kind === 'code' && (
+    <>
+      <path d="M16 13L4 25.432L16 37m16-24l12 12.432L32 37" />
+      <path d="m28 4l-7 40" />
+    </>
+  )}
+  {kind === 'command' && (
+    <>
+      <path d="M9.455 14.91h5.454V9.454a5.455 5.455 0 1 0-5.454 5.454Zm0 18.18h5.454v5.455a5.455 5.455 0 1 1-5.454-5.454Z" />
+      <path d="M14.909 14.909h18.182v18.182H14.909z" />
+      <path d="M38.545 14.91h-5.454V9.454a5.455 5.455 0 1 1 5.454 5.454Zm0 18.18a5.455 5.455 0 1 1-5.454 5.455v-5.454z" />
+    </>
+  )}
+  {kind === 'git' && (
+    <>
+      <path d="M40 28a4 4 0 1 0 0-8a4 4 0 0 0 0 8ZM9 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8Zm0 32a4 4 0 1 0 0-8a4 4 0 0 0 0 8Z" />
+      <path d="M9 12v24v-11.992h27" />
+    </>
+  )}
+  {kind === 'book' && (
+    <>
+      <path d="M7 37V11a6 6 0 0 1 6-6h22v26H13c-3.3 0-6 2.684-6 6Z" />
+      <path d="M35 31H13a6 6 0 0 0 0 12h28V7M14 37h20" />
+    </>
+  )}
+  {kind === 'bug' && (
+    <>
+      <path d="M24 42c12 0 14-10.468 14-14V14H10v14c0 3.45 2 14 14 14Z" />
+      <path d="m4 8l6 6m34-6l-6 6M4 27h6m34 0h-6M7 44l6-6m28 6l-6-6m-11 4V14m-9.08 25.04C17.002 40.784 19.924 42 24 42c4.111 0 7.049-1.229 9.134-2.986" />
+      <path d="M32 12.333C32 7.731 28.418 4 24 4s-8 3.731-8 8.333V14h16z" />
+    </>
+  )}
+  {kind === 'layers' && (
+    <>
+      <path d="M4 11.914L24 19l20-7.086L24 5z" />
+      <path d="m4 20l20 7l20-7M4 28l20 7l20-7M4 36l20 7l20-7" />
+    </>
+  )}
+  {kind === 'keyboard' && (
+    <>
+      <rect x="4" y="18" width="40" height="24" rx="2" />
+      <g fill="currentColor" stroke="none">
+        <circle cx="14" cy="24" r="2" />
+        <circle cx="16" cy="30" r="2" />
+        <circle cx="10" cy="30" r="2" />
+        <circle cx="20" cy="24" r="2" />
+        <circle cx="22" cy="30" r="2" />
+        <circle cx="26" cy="24" r="2" />
+        <circle cx="28" cy="30" r="2" />
+        <circle cx="32" cy="24" r="2" />
+        <circle cx="34" cy="30" r="2" />
+        <circle cx="38" cy="24" r="2" />
+      </g>
+      <path d="M17 36h14m2-18v-4.875a1 1 0 0 1 1-1h5a1 1 0 0 0 1-1V6" />
+    </>
+  )}
+  {kind === 'database' && (
+    <>
+      <ellipse cx="24" cy="11" rx="16" ry="6" />
+      <path d="M8 11v12c0 3.314 7.163 6 16 6s16-2.686 16-6V11" />
+      <path d="M8 23v12c0 3.314 7.163 6 16 6s16-2.686 16-6V23" />
+    </>
+  )}
+  {kind === 'cloud' && (
+    <path d="M35 38H18a14 14 0 1 1 13.42-18H35a9 9 0 1 1 0 18Z" />
+  )}
+  {kind === 'braces' && (
+    <>
+      <path d="M18 6c-5 0-6 3-6 7v5c0 3-2 5-5 6 3 1 5 3 5 6v5c0 4 1 7 6 7" />
+      <path d="M30 6c5 0 6 3 6 7v5c0 3 2 5 5 6-3 1-5 3-5 6v5c0 4-1 7-6 7" />
+    </>
+  )}
+  {kind === 'shield' && (
+    <>
+      <path d="M24 5 39 11v11c0 9-6 16-15 21C15 38 9 31 9 22V11L24 5Z" />
+      <path d="m17 24 5 5 9-10" />
+    </>
+  )}
+  {kind === 'rocket' && (
+    <>
+      <path d="M24 4c8 6 11 15 9 25H15C13 19 16 10 24 4Z" />
+      <circle cx="24" cy="18" r="4" />
+      <path d="m15 21-6 8 7-2m17-6 6 8-7-2M20 29l-2 9 6-4 6 4-2-9" />
+    </>
+  )}
+  {kind === 'flask' && (
+    <>
+      <path d="M19 4h10M21 4v12L12 36a5 5 0 0 0 4.5 7h15A5 5 0 0 0 36 36L27 16V4" />
+      <path d="M17 28h14" />
+    </>
+  )}
+</svg>

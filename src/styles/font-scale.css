@@ -23,6 +23,7 @@
   --text-3xl: 1.875rem;
   --text-4xl: 40px;
   --text-5xl: 42px;
+  --text-6xl: clamp(34px, calc(2.286vw + 25px), 60px);
 
   --text-xs--line-height: 1.5;
   --text-sm--line-height: 1.6;
@@ -33,4 +34,5 @@
   --text-3xl--line-height: 1.2;
   --text-4xl--line-height: 1.2;
   --text-5xl--line-height: 1.2;
+  --text-6xl--line-height: 1.05;
 }

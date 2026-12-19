@@ -101,6 +101,15 @@ Every `data-highlight` token must illustrate the card's main message. Tint the f
 
 **Anchor on the keyword the card is named after.** Start with the clause or command that gives the card its title: `WHERE` on "Filter rows", `ORDER BY` and `LIMIT` on "Sort and limit", `CREATE TABLE` on "Create table". A narrower option such as `DISTINCT`, `OFFSET`, or `PRIMARY KEY` is a bad default; tint it only when that option is the card's subject.
 
+**Tint the lesson, not the sample.** Never highlight incidental values from an example:
+
+- quoted literals or CSS classes (`"greeting"`, `'useTheme needs a provider'`, `online`)
+- placeholder or component names (`LoginButton`, `Avatar`)
+- DOM boilerplate (`document.getElementById`)
+- an anti-pattern the card warns against — tint the recommended code (`const fullName = …`)
+
+If nothing carries the lesson, leave the block unhighlighted. A token converted from a legacy `data-line` is not an author decision; check it against the title and prose.
+
 For CLI sheets, an H3 that names an everyday operation (`Upload`, `List`, `Delete`, `Presigned URLs`) takes the command that performs it; a flag explained in the prose is still secondary.
 
 **Good:** the card is about creating a table, so the command is tinted.
@@ -204,7 +213,9 @@ void main() {
 
 🤖 Check: `code/no-install-highlight`.
 
-An H3 titled `Install` carries no `data-highlight`. The commands in that card are the whole message; tinting a URL, flag or package name adds noise. Installation steps that teach a named option belong in a separate card.
+- An H3 titled `Install` carries no `data-highlight`: the commands are the whole message, so tinting a URL, flag or package name adds noise.
+- Installation steps that teach a named option belong in a separate card.
+- On other install cards (`Installing React`, `Install a package`), tint the taught command or option — never a trailing package list as one token (`react react-dom`).
 
 ````md
 ### Install
@@ -218,7 +229,13 @@ curl -fsSL https://bun.com/install | bash
 
 🤖 Check: `code/data-highlight-in-block`.
 
-Give every code block whose subject is named in its H3 a highlight: if the card is "Select lists", tint the `select_by_*` methods; if it is "Print a range", tint `-r 2:4`. Highlight what changes behaviour; tint the command name only when the command itself is the lesson. Tint the complete token the card teaches (`caps-type()`, `border-radius`), never a half token (`caps`, `-radius`). One token is usually enough; a card about sibling methods can tint up to four, semicolon-separated. Skip blocks that are a whole workflow or whose subject has no named token.
+Give every code block whose subject is named in its H3 a highlight.
+
+- "Select lists" → tint the `select_by_*` methods; "Print a range" → tint `-r 2:4`.
+- Highlight what changes behaviour; tint the command name only when the command itself is the lesson.
+- Tint the complete token (`caps-type()`, `border-radius`), never a half token (`caps`, `-radius`). Prefer full call syntax (`e.preventDefault()`, `connection.disconnect()`, `node.blur()`).
+- One token is usually enough; sibling methods can tint up to four, semicolon-separated (`code/highlight-limit`).
+- Skip whole-workflow blocks or blocks whose subject has no named token (`code/highlight-parallel-set`).
 
 ````md
 ```python
@@ -337,13 +354,23 @@ Reference lists with no single lesson need no highlight — long tables of flags
 
 ### code/highlight-card-title
 
-When an H3 names several operations, tint each one: "Start and end of unit" marks `startOf` and `endOf`; "Min and max" marks both helpers. The title is the reader's checklist, so a method named there should be visible in the block. This is the title-driven case of `code/highlight-parallel-set`.
+When an H3 names several operations, tint each one: "Start and end of unit" marks `startOf` and `endOf`; "Min and max" marks both helpers. The title is the reader's checklist.
+
+- Tint every named API present in the block (`createContext; useContext`, `memo; useMemo; useCallback`).
+- If a named API is missing (`useDebugValue` under "useId and useDebugValue"), show it or split/retitle the card — don't tint an unrelated token.
+- If an earlier card already claims that API (`createRoot`), tint this card's own API (`hydrateRoot`) — see `code/vary-highlights`.
+
+This is the title-driven case of `code/highlight-parallel-set`.
 
 ### code/highlight-call-site
 
 🤖 Check: `code/highlight-call-site`.
 
-A bare-identifier highlight should land on the call, not the import. When a block imports a helper, tint `helper(` or `.helper(` rather than `helper`, or the tint stops on the setup line. A block that only imports has no call site and is left alone.
+A bare-identifier highlight must land on a use, not an import or setup line. A block that only imports has no call site and is left alone.
+
+- When a block imports a helper, include call syntax: `helper(`, `.helper(`, `createRoot(`, `preload(`, `renderToString(`, `prerender(`, `createPortal(`.
+- For JSX components include the tag: `<Activity`, `<ViewTransition`.
+- Don't let the first match land in a comment (`# mypy`) or quoted string (`online` inside `'online'`). Use an H4 label for a caption; tokens that appear only in a comment (`# type: ignore`) are fine.
 
 ````md
 ```js
@@ -353,8 +380,6 @@ d.isBetween(start, end)
 ```
 <!-- {: data-highlight=".isBetween("} -->
 ````
-
-The same rule applies to comments: if a token also appears in code, don't let a `#` or `//` caption take the tint. Use an H4 label for the caption instead. Tokens that appear only in a comment, such as `# type: ignore`, are fine.
 
 ### code/data-highlight-in-block
 

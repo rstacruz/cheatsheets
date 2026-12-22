@@ -4,7 +4,7 @@ subtitle: JavaScript test runner
 logo: { src: /assets/logos/jest.svg, mono: true }
 category: JavaScript testing
 created_at: 2017-03-14
-updated: 2026-11-25
+updated: 2026-12-22
 last_verified_with: "Jest 30.5.2."
 tier: t4
 weight: -3
@@ -165,7 +165,7 @@ See: [Inline snapshots](https://jestjs.io/docs/snapshot-testing#inline-snapshots
 ### Errors
 
 ```js
-expect(value)
+expect(fn)
   .toThrow(error)
   .toThrowErrorMatchingSnapshot()
 ```

@@ -231,13 +231,13 @@ for x in mut xs { x *= 2 }
 ```
 <!-- {: data-highlight="for x in mut xs"} -->
 
-**Borrow or edit.** `for x in xs` reads by borrow, `for x in mut xs` edits in place, and `for x in move xs` consumes.
+**Borrow or edit.** `for x in xs` borrows to read, `mut xs` edits in place, `move xs` consumes; `1..=5` includes 5.
 
 See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
 
 ### Stateful loops
 
-![Each loop pass checks i > 4; continue feeds (i + 1, s + i) back to the header, while break s returns the accumulated value.](/assets/illustrations/blood-loop.svg "State rides on the header; continue loops back and break returns s.")
+![Starting at (i, s) = (0, 0), each pass checks i > 4: yes breaks with s, no feeds (i + 1, s + i) back into the loop state.](/assets/illustrations/blood-loop.svg "continue carries the next state into another pass; break returns a value.")
 <!-- {: .-figure } -->
 
 ```blood
@@ -272,7 +272,7 @@ let bad = check(500) ?? 0
 ```
 <!-- {: data-highlight="fail TooBig.Limit(n)"} -->
 
-**Failures are typed.** Declare them in `fails`; `?` propagates, `??` supplies a default, and `try`/`catch` handles named variants.
+**Failures are typed.** Declare them in `fails`; `?` passes the failure to `catch`, `??` supplies a default, and `catch` matches named variants.
 
 See: [Effects](https://github.com/anomalyco/blood/blob/dev/docs/guide/effects.md)
 

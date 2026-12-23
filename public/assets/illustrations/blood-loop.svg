@@ -41,5 +41,5 @@
   <text class="ill-mute ill-small" x="122" y="153">no</text>
   <path class="ill-wire" d="M142 136 V174 H46 V51 H89" />
   <polygon class="ill-head" points="96,51 89,47.5 89,54.5" />
-  <text class="ill-ink mono" x="174" y="190" text-anchor="middle">continue(i + 1, s + i)</text>
+  <text class="ill-ink mono" x="94" y="190" text-anchor="middle">continue(i + 1, s + i)</text>
 </svg>

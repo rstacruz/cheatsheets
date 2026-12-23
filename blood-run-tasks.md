@@ -1,0 +1,85 @@
+---
+title: How to run tasks concurrently in Blood
+link_title: Concurrent tasks in Blood
+subtitle: Scoped tasks and races
+logo: { src: /assets/logos/blood.svg }
+category: C-like
+layout: snippet
+parent: /blood
+description: "Use `all` to join tasks, `race` for the first result, and `with_timeout` to cap a block; tests provide `std.tasks.Tasks.Deterministic`."
+last_verified_with: "Blood 0.0.19."
+created_at: 2026-12-23
+updated: 2026-12-23
+links:
+  - title: Concurrency guide
+    url: https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md
+  - title: Tasks source
+    url: https://github.com/anomalyco/blood/blob/dev/std/tasks.blood
+---
+
+## Run tasks concurrently
+<!-- {: .-snippets} -->
+
+### Join with all
+<!-- {: .-snippet} -->
+
+```blood
+test "all joins two arms" {
+    provide { std.tasks.Tasks.Deterministic } {
+        let (a, b) = all { 2u64 * 3, 4u64 + 5 }
+        assert a + b == 15
+    }
+}
+```
+
+**Runs and joins every arm.** `all` waits for each arm and returns their results as a tuple; a failure cancels the siblings. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
+
+### Race two arms
+<!-- {: .-snippet} -->
+
+```blood
+test "faster replica wins" {
+    provide { std.tasks.Tasks.Deterministic } {
+        let d1 = std.time.millis(40)
+        let d2 = std.time.millis(10)
+        let w = race {
+            {
+                std.tasks.sleep(d1)?
+                "slow"
+            },
+            {
+                std.tasks.sleep(d2)?
+                "fast"
+            },
+        }
+        assert w == "fast"
+    }
+}
+```
+
+**Keeps the first result.** `race` returns the first arm's value, cancels the others, and joins them before returning. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
+
+### Cap with with_timeout
+<!-- {: .-snippet} -->
+
+```blood
+fn quick() -> u64 needs { std.tasks.Tasks } {
+    try {
+        with_timeout(std.time.seconds(1)) {
+            std.tasks.sleep(std.time.millis(10))?
+            42u64
+        }
+    } catch {
+        std.tasks.Timeout {} => 0,
+        std.tasks.Cancelled {} => 0,
+    }
+}
+
+test "returns before timeout" {
+    provide { std.tasks.Tasks.Deterministic } {
+        assert quick() == 42
+    }
+}
+```
+
+**Caps the block's wall time.** `with_timeout` cancels and joins the block, then fails `std.tasks.Timeout`; catch it like any other failure. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).

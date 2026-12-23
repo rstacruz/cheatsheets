@@ -23,6 +23,8 @@ links:
 ### Use an in-memory file system
 <!-- {: .-snippet} -->
 
+#### config_tests.blood
+
 ```blood
 fn config() -> str needs { std.sys.Fs } {
     std.sys.Fs.read_text(
@@ -42,6 +44,8 @@ test "reads config" {
 
 ### Pin the clock
 <!-- {: .-snippet} -->
+
+#### clock_tests.blood
 
 ```blood
 test "fixed clock starts at zero" {

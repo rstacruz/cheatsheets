@@ -23,6 +23,8 @@ links:
 ### Encode a struct
 <!-- {: .-snippet} -->
 
+#### encode_tests.blood
+
 ```blood
 @derive(std.Json)
 pub struct User { id: i64, name: str = "Ada" }
@@ -40,6 +42,8 @@ test "encodes a user" {
 ### Decode into a struct
 <!-- {: .-snippet} -->
 
+#### decode_tests.blood
+
 ```blood
 @derive(std.Json)
 pub struct User { id: i64, name: str = "Ada" }
@@ -56,6 +60,8 @@ test "decodes a user" {
 
 ### Skip unknown keys
 <!-- {: .-snippet} -->
+
+#### skip_tests.blood
 
 ```blood
 @derive(std.Json)

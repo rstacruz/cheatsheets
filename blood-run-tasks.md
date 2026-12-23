@@ -23,6 +23,8 @@ links:
 ### Join with all
 <!-- {: .-snippet} -->
 
+#### all_tests.blood
+
 ```blood
 test "all joins two arms" {
     provide { std.tasks.Tasks.Deterministic } {
@@ -37,6 +39,8 @@ test "all joins two arms" {
 
 ### Race two arms
 <!-- {: .-snippet} -->
+
+#### race_tests.blood
 
 ```blood
 test "faster replica wins" {
@@ -63,6 +67,8 @@ test "faster replica wins" {
 
 ### Set a timeout
 <!-- {: .-snippet} -->
+
+#### timeout_tests.blood
 
 ```blood
 fn quick() -> u64 needs { std.tasks.Tasks } {

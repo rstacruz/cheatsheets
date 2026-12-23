@@ -35,6 +35,8 @@ blood pkg add sql.sqlite \
 ### Query rows
 <!-- {: .-snippet} -->
 
+#### orders_tests.blood
+
 ```blood
 @derive(sql.Row)
 pub struct Order {
@@ -67,6 +69,6 @@ test "orders over 100" {
     }
 }
 ```
-<!-- {: data-highlight="sql.query_as<Order>"} -->
+<!-- {: data-highlight="sql.exec_script(; sql.exec(; sql.query_as<Order>("} -->
 
 **Decodes rows into structs.** `@derive(sql.Row)` maps columns by field name; `sql.sqlite.Memory` gives a fresh database per `provide`. See [SQL package](https://github.com/anomalyco/blood/blob/dev/pkg/sql/README.md).

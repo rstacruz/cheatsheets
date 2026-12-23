@@ -248,7 +248,7 @@ See: [Effects](https://github.com/anomalyco/blood/blob/dev/docs/guide/effects.md
 
 ## Memory and effects
 
-### Ownership and views
+### Copy values
 
 ```blood
 @derive(Copy)
@@ -256,15 +256,10 @@ pub struct Point { x: i64, y: i64 }
 
 let p = Point { x: 3, y: 4 }
 let q = p
-
-let text = "hello"
-let part: view str = text[0..3]
 ```
-<!-- {: data-highlight="view str"} -->
+<!-- {: data-highlight="@derive(Copy)"} -->
 
-One owner per heap value; read parameters borrow. `view` lends storage without keeping its owner alive, and `@derive(Copy)` copies bitwise.
-
-See: [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
+**Copies simple structs.** Copyable structs contain only simple fields; `let q = p` copies their bits, so both `p` and `q` stay usable. See [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
 
 ### Move and clone
 
@@ -283,9 +278,20 @@ let msg = greet(move name)
 ```
 <!-- {: data-highlight="greet(move name); .clone()"} -->
 
-Parameters borrow unless marked `mut` or `move`; repeat `mut`/`move` at call sites. `.clone()` makes an independent owner.
+**One owner.** A value has one owner; read parameters borrow, `mut` permits writes, `move` transfers ownership. `.clone()` creates a second owner. See [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
 
-See: [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
+### Read with a view
+
+![A view str borrows a read-only window into text's bytes; the owner keeps the storage alive and no copy is made.](/assets/illustrations/blood-views.svg "A view is a window into its owner's storage; text keeps hello alive for part.")
+<!-- {: .-figure } -->
+
+```blood
+let text = "hello"
+let part: view str = text[0..3]
+```
+<!-- {: data-highlight="view str"} -->
+
+**A view borrows.** `view str` is a read-only window into `text`'s bytes; no copy is made, and `text` must outlive `part`. See [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
 
 ### Defer cleanup
 
@@ -323,6 +329,8 @@ See: [Effects](https://github.com/anomalyco/blood/blob/dev/docs/guide/effects.md
 
 ### Write tests
 
+#### double_tests.blood
+
 ```blood
 pub fn double(n: u64) -> u64 { n * 2 }
 
@@ -337,6 +345,8 @@ Tests live in `*_tests.blood` files or inline `test` blocks; `?` in a test body 
 See: [Testing](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md)
 
 ### Mock services
+
+#### config_tests.blood
 
 ```blood
 fn config() -> str needs { std.sys.Fs } {
@@ -377,6 +387,8 @@ See: [Testing](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md
 
 ### Property tests
 
+#### page_count_tests.blood
+
 ```blood
 fn page_count(rows: u64) -> u64 {
     (rows + 24) / 25
@@ -396,6 +408,8 @@ See: [Testing](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md
 ## Concurrency
 
 ### Scoped tasks
+
+#### tasks_tests.blood
 
 ```blood
 test "scope joins tasks" {
@@ -417,6 +431,8 @@ See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concur
 
 ![Inside one scope, all joins every arm into a tuple while race returns the fastest arm and cancels the slower arm before the scope exits.](/assets/illustrations/blood-scopes.svg "The scope cannot exit until every arm has joined or been cancelled.")
 <!-- {: .-figure } -->
+
+#### all_race_tests.blood
 
 ```blood
 test "all and race" {
@@ -459,6 +475,9 @@ fn quick() -> u64 needs { std.tasks.Tasks } {
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
 ### Channels and locks
+
+![A Channel FIFO queue buffers one value from send until recv; any sender and receiver can share it, while new(0) is unbounded.](/assets/illustrations/blood-channels.svg "Any sender and receiver share a FIFO queue; one slot buffers until recv.")
+<!-- {: .-figure } -->
 
 ```blood
 let ch: std.sync.Channel<u64> = std.sync.Channel.new(1)
@@ -556,6 +575,8 @@ See: [Packages](https://github.com/anomalyco/blood/tree/dev/pkg)
 
 ### Derive JSON
 
+#### derive_json_tests.blood
+
 ```blood
 @derive(std.Json)
 pub struct User { id: i64, name: str = "Ada" }
@@ -633,6 +654,8 @@ See: [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.
 
 ### Query SQL
 
+#### orders_tests.blood
+
 ```blood
 @derive(sql.Row)
 pub struct Order { customer: str, total: i64 }
@@ -652,7 +675,7 @@ test "orders over 100" {
     }
 }
 ```
-<!-- {: data-highlight="sql.query_as<Order>"} -->
+<!-- {: data-highlight="sql.exec_script(; sql.exec(; sql.query_as<Order>("} -->
 
 `@derive(sql.Row)` maps columns by field name; swap `sql.sqlite.Memory` for `sql.sqlite.Open(path, options)` or `sql.pg.Open(config)`. Add `sql` and `sql.sqlite` first.
 

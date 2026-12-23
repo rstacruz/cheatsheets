@@ -23,6 +23,8 @@ links:
 ### Add a property test
 <!-- {: .-snippet} -->
 
+#### page_count_tests.blood
+
 ```blood
 fn page_count(rows: u64) -> u64 {
     (rows + 24) / 25
@@ -39,6 +41,8 @@ test "fits" (seed: u64, mut random: std.Tape) {
 
 ### Shrink a failure
 <!-- {: .-snippet} -->
+
+#### shrink_tests.blood
 
 ```blood
 fn page_count(rows: u64) -> u64 { rows / 25 }

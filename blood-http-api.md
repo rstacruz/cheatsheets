@@ -51,6 +51,8 @@ service Users {
 ### Implement and call it
 <!-- {: .-snippet} -->
 
+#### users_tests.blood
+
 ```blood
 @derive(std.Json)
 pub struct User { id: i64, name: str }

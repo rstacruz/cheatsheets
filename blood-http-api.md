@@ -20,6 +20,18 @@ links:
 ## Define a typed HTTP service
 <!-- {: .-snippets} -->
 
+### Add the package
+<!-- {: .-snippet} -->
+
+```sh
+blood pkg add http \
+  --caps Clock,Fs,Net,Process,Random,Scheduler
+blood pkg lock
+```
+<!-- {: data-highlight="blood pkg add http"} -->
+
+**Adds the HTTP package.** The first `http` add prints `Grant` lines to paste into `package.blood`; rerun with the caps above, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
+
 ### Declare the service
 <!-- {: .-snippet} -->
 
@@ -33,26 +45,29 @@ service Users {
     fn get(id: i64) -> User
 }
 ```
+<!-- {: data-highlight="@derive(http.Api)"} -->
 
 **Generates a router and client.** `@derive(http.Api)` turns service operations into typed routes; `@http.get` declares the method and path. See [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.md).
 
-### Implement the layer
+### Implement and call it
 <!-- {: .-snippet} -->
 
 ```blood
+@derive(std.Json)
+pub struct User { id: i64, name: str }
+
+@derive(http.Api)
+service Users {
+    @http.get(path: "/users/{id}")
+    fn get(id: i64) -> User
+}
+
 layer UsersLive: Users {
     fn get(id: i64) -> User {
         User { id, name: "Ada" }
     }
 }
-```
 
-**Implements the service.** A `layer` supplies each operation; `Users.Client` can then call the same service signature over HTTP. See [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.md).
-
-### Test through loopback
-<!-- {: .-snippet} -->
-
-```blood
 test "get a user" {
     provide {
         UsersLive,
@@ -66,5 +81,6 @@ test "get a user" {
     }
 }
 ```
+<!-- {: data-highlight="http.Call.Loopback"} -->
 
-**Calls the API in-process.** `http.Call.Loopback` wires the generated client to the router without opening a socket. See [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.md).
+**Calls the API in-process.** A `layer` implements the service, and `http.Call.Loopback` wires `Users.Client` to the generated router without a socket. See [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.md).

@@ -6,7 +6,7 @@ logo: { src: /assets/logos/blood.svg }
 category: C-like
 layout: snippet
 parent: /blood
-description: "Build a package `main` with `blood build app.main --target wasm32-unknown-unknown -o app.wasm`; `wasm-ld` must be on `PATH`."
+description: "Build the `app.main` entry with `blood build app.main --target wasm32-unknown-unknown -o app.wasm`; `wasm-ld` must be on `PATH`."
 last_verified_with: "Blood 0.0.19."
 created_at: 2026-12-23
 updated: 2026-12-23
@@ -32,8 +32,9 @@ pub fn main() -> u8 {
     if total == 55 { 0 } else { 1 }
 }
 ```
+<!-- {: data-highlight="main()"} -->
 
-**Returns a wasm-friendly entry.** `main` takes no parameters and returns a `u8` exit status; a parameterless `main` is the build entry. See [FFI and WebAssembly](https://github.com/anomalyco/blood/blob/dev/docs/guide/ffi.md).
+**Returns a wasm-friendly entry.** `main` takes no parameters and returns `()` or a `u8` exit status; `package.blood` names the `<package>.<function>` entry. See [FFI and WebAssembly](https://github.com/anomalyco/blood/blob/dev/docs/guide/ffi.md).
 
 ### Build the module
 <!-- {: .-snippet} -->
@@ -43,6 +44,7 @@ blood build app.main \
   --target wasm32-unknown-unknown \
   -o app.wasm
 ```
+<!-- {: data-highlight="blood build app.main"} -->
 
 #### Output
 

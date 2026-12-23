@@ -29,8 +29,9 @@ blood pkg add sql.sqlite \
   --caps Clock,Fs,Stdio
 blood pkg lock
 ```
+<!-- {: data-highlight="blood pkg add sql; blood pkg add sql.sqlite"} -->
 
-**Wires the database packages.** `blood pkg add` prints `Dep` and `Grant` lines to paste into `package.blood`; rerun it after adding the grant, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
+**Wires the database packages.** The first `sql.sqlite` add prints a `Grant` line to paste into `package.blood`; add it, rerun, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
 
 ### Query rows
 <!-- {: .-snippet} -->
@@ -60,5 +61,6 @@ test "orders over 100" {
     }
 }
 ```
+<!-- {: data-highlight="sql.query_as<Order>"} -->
 
 **Decodes rows into structs.** `@derive(sql.Row)` maps columns by field name; `sql.sqlite.Memory` gives a fresh database per `provide`. See [SQL package](https://github.com/anomalyco/blood/blob/dev/pkg/sql/README.md).

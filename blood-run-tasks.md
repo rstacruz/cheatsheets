@@ -31,6 +31,7 @@ test "all joins two arms" {
     }
 }
 ```
+<!-- {: data-highlight="all {"} -->
 
 **Runs and joins every arm.** `all` waits for each arm and returns their results as a tuple; a failure cancels the siblings. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
 
@@ -56,6 +57,7 @@ test "faster replica wins" {
     }
 }
 ```
+<!-- {: data-highlight="race {"} -->
 
 **Keeps the first result.** `race` returns the first arm's value, cancels the others, and joins them before returning. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
 
@@ -81,5 +83,6 @@ test "returns before timeout" {
     }
 }
 ```
+<!-- {: data-highlight="with_timeout("} -->
 
 **Caps the block's wall time.** `with_timeout` cancels and joins the block, then fails `std.tasks.Timeout`; catch it like any other failure. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).

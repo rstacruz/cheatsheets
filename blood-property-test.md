@@ -33,6 +33,7 @@ test "fits" (seed: u64, mut random: std.Tape) {
     assert page_count(rows) * 25 >= rows
 }
 ```
+<!-- {: data-highlight="random.pick(1000)"} -->
 
 **Runs multiple seeds.** `random.pick(1000)` draws a `u64` below 1000; `blood test` runs the seeded test over several seeds. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
 
@@ -47,5 +48,6 @@ test "fits" (seed: u64, mut random: std.Tape) {
     assert page_count(rows) * 25 >= rows
 }
 ```
+<!-- {: data-highlight="rows / 25"} -->
 
 **Shrinks the failing input.** A failed assertion shrinks the case to a small input and prints a replay command. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).

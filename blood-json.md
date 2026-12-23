@@ -33,6 +33,7 @@ test "encodes a user" {
     assert text == "{\"id\":42,\"name\":\"Ada\"}"
 }
 ```
+<!-- {: data-highlight="std.json.encode(u)"} -->
 
 **Writes a JSON object.** `@derive(std.Json)` emits fields by name; `std.json.encode` returns compact JSON text. See [JSON source](https://github.com/anomalyco/blood/blob/dev/std/json.blood).
 
@@ -40,12 +41,16 @@ test "encodes a user" {
 <!-- {: .-snippet} -->
 
 ```blood
+@derive(std.Json)
+pub struct User { id: i64, name: str = "Ada" }
+
 test "decodes a user" {
     let text = "{\"id\":7,\"name\":\"Bo\"}"
     let u: User = std.json.decode<User>(text)?
     assert u.name == "Bo"
 }
 ```
+<!-- {: data-highlight="std.json.decode<User>"} -->
 
 **Reads JSON into a value.** `std.json.decode<User>` validates the text and fails `std.json.Bad` on malformed input or a wrong field type. See [JSON source](https://github.com/anomalyco/blood/blob/dev/std/json.blood).
 
@@ -53,6 +58,9 @@ test "decodes a user" {
 <!-- {: .-snippet} -->
 
 ```blood
+@derive(std.Json)
+pub struct User { id: i64, name: str = "Ada" }
+
 test "skips unknown keys" {
     let text = "{\"id\":7,\"x\":1}"
     let u: User = std.json.decode<User>(text)?
@@ -60,5 +68,6 @@ test "skips unknown keys" {
     assert u.name == "Ada"
 }
 ```
+<!-- {: data-highlight='u.name == "Ada"'} -->
 
 **Skips unknown keys.** Unknown JSON keys are ignored, and a missing field uses its declared default. See [JSON source](https://github.com/anomalyco/blood/blob/dev/std/json.blood).

@@ -32,6 +32,7 @@ pub struct Greet {
     names: Vec<str>,
 }
 ```
+<!-- {: data-highlight="@derive(cli.Command)"} -->
 
 **Derives flags and positionals.** A struct field becomes an option with `@cli.Command`, or a positional argument when marked `positional: true`. See [CLI example](https://github.com/anomalyco/blood/blob/dev/skills/blood/examples/cli/main.blood).
 
@@ -39,6 +40,14 @@ pub struct Greet {
 <!-- {: .-snippet} -->
 
 ```blood
+@derive(cli.Command)
+pub struct Greet {
+    @cli.Command(short: "n", default: "1")
+    count: u64,
+    @cli.Command(positional: true)
+    names: Vec<str>,
+}
+
 pub fn main() -> u8
     needs { std.sys.Env, std.sys.Stdio } {
     try {
@@ -57,5 +66,6 @@ pub fn main() -> u8
     }
 }
 ```
+<!-- {: data-highlight="cli.parse<Greet>"} -->
 
 **Parses argv and handles usage.** `cli.parse` reads the command struct from `std.os.args()`; `cli.report` prints the generated help or error and returns an exit code. See [CLI example](https://github.com/anomalyco/blood/blob/dev/skills/blood/examples/cli/main.blood).

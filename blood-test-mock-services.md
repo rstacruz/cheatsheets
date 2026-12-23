@@ -37,8 +37,9 @@ test "reads config" {
     }
 }
 ```
+<!-- {: data-highlight="provide { std.sys.MemFs }; std.sys.write_text"} -->
 
-**Replaces the file system.** `std.sys.MemFs` serves `std.sys.Fs.read_text` and `write_text` in memory, and each `provide` block starts fresh. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
+**Replaces the file system.** `std.sys.MemFs` serves `std.sys.Fs.read_text` and `std.sys.write_text` in memory, and each `provide` block starts fresh. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
 
 ### Pin the clock
 <!-- {: .-snippet} -->
@@ -50,5 +51,6 @@ test "fixed clock starts at zero" {
     }
 }
 ```
+<!-- {: data-highlight="std.sys.Clock.Fixed"} -->
 
 **Pins time to zero.** `Clock.Fixed` answers `std.sys.Clock.now()` without host calls, so time-dependent tests run deterministically. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).

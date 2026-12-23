@@ -15,14 +15,14 @@ fragments:
   - "blood check"
   - "blood lint --fix"
   - "blood build"
-  - "blood guide std"
+  - "blood guide"
   - "blood pkg add"
   - "fn main() -> u8"
   - "std.sys.Fs"
   - "TooBig"
-  - "let x: u64 = 0"
+  - "let n: u64 = 0"
   - ".Some(v)"
-  - "provide { ... }"
+  - "std.sys.MemFs"
   - "scope {"
   - "race {"
   - "std.Json"
@@ -38,7 +38,7 @@ keywords:
   - structured concurrency
   - webassembly
 intro: |
-  [Blood](https://github.com/anomalyco/blood) is a systems language with compile-time ownership, typed effects, and structured concurrency that compiles to native code and WebAssembly.
+  [Blood](https://github.com/anomalyco/blood) is a systems language with compile-time ownership, typed effects, and structured concurrency. It compiles to native code and WebAssembly.
 links:
   - title: GitHub repository
     url: https://github.com/anomalyco/blood
@@ -61,7 +61,7 @@ sh install.sh
 export PATH="$HOME/.blood/bin:$PATH"
 ```
 
-Installs `blood` and its precompiled `std-store` into `~/.blood`; macOS arm64 and Linux x86-64 or arm64 need Clang 16+ to build native binaries.
+Installs `blood` and its `std-store` into `~/.blood`; native builds need Clang 16+ on Linux x86-64/arm64 or macOS 15+ arm64. Windows is experimental.
 
 See: [Get started](https://github.com/anomalyco/blood#get-started)
 
@@ -81,8 +81,9 @@ blood new hello && cd hello
 blood test
 blood run
 ```
+<!-- {: data-highlight="blood test; blood run"} -->
 
-`blood new` writes `package.blood` and `main.blood`; `blood test` runs unchanged-skipping tests and `blood run` builds and runs `main`.
+`blood new` writes `package.blood` and `main.blood`; `blood test` skips tests whose inputs cannot change, and `blood run` builds and runs `main`.
 
 See: [Get started](https://github.com/anomalyco/blood#get-started)
 
@@ -112,13 +113,13 @@ See: [CLI guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/README.m
 
 ```blood
 let count: u64 = 3
-let ratio = 0.5
+let ratio: f64 = 0.5
 let name = "Ada"
 let text = "hi $name (${count + 1})"
 let xs: Vec<u64> = [1, 2, 3]
 let found: Option<u64> = .Some(7)
 ```
-<!-- {: data-highlight="${count + 1}"} -->
+<!-- {: data-highlight="$name; ${count + 1}"} -->
 
 `let` is mutable; annotate a type only when nothing else fixes it. Strings interpolate `$name` and `${expr}`.
 
@@ -180,9 +181,9 @@ pub enum Shape {
 let p = Point { x: 3, y: 4 }
 let moved = Point { x: 10, ..p }
 ```
-<!-- {: data-highlight="..p"} -->
+<!-- {: data-highlight="pub struct Point; pub enum Shape"} -->
 
-Fields may have defaults; `..p` copies the remaining fields. Derives generate `==`, ordering, and `Show` implementations.
+Fields may have defaults; `..p` copies the remaining fields. Derives generate `==` and `Show` implementations; add `Ord` for comparisons.
 
 See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
 
@@ -191,6 +192,12 @@ See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.
 #### Match on a value
 
 ```blood
+pub enum Shape {
+    Circle { r: u64 },
+    Rect { w: u64, h: u64 },
+    Empty,
+}
+
 pub fn area(s: Shape) -> u64 {
     match s {
         .Circle(r) => 3 * r * r,
@@ -271,7 +278,7 @@ let copy = name.clone()
 name.push("!")
 let msg = greet(move name)
 ```
-<!-- {: data-highlight="greet(move name)"} -->
+<!-- {: data-highlight="greet(move name); .clone()"} -->
 
 Parameters borrow unless marked `mut` or `move`; repeat `mut`/`move` at call sites. `.clone()` makes an independent owner.
 
@@ -302,7 +309,7 @@ fn config() -> str needs { std.sys.Fs } {
 ```
 <!-- {: data-highlight="needs { std.sys.Fs }"} -->
 
-Anything outside the program is a service named in `needs`; the compiler wires host services for `main` and tests.
+Anything outside the program is a service named in `needs`; `main` wires its own host layers, while tests supply layers with `provide`.
 
 See: [Effects](https://github.com/anomalyco/blood/blob/dev/docs/guide/effects.md)
 
@@ -319,7 +326,7 @@ test "doubles" {
 ```
 <!-- {: data-highlight='test "doubles"'} -->
 
-Tests live in `*_tests.blood` files or beside code; `?` works in a test body and turns a failure into a test failure.
+Tests live in `*_tests.blood` files or inline `test` blocks; `?` in a test body turns a failure into a test failure.
 
 See: [Testing](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md)
 
@@ -352,7 +359,7 @@ See: [Testing](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md
 | `-k TEXT` | Filter tests by name |
 | `--list` | List matching tests |
 | `--seed S` | Run one property seed |
-| `--seeds N` | Sweep generated inputs |
+| `--seeds N` | Sweep a range of seeds |
 | `--fuzz N` | Search new generated inputs |
 | `--replay TOKEN` | Replay a shrunk failure |
 | --- | --- |
@@ -439,7 +446,7 @@ fn quick() -> u64 needs { std.tasks.Tasks } {
 ```
 <!-- {: data-highlight="with_timeout(std.time.seconds(1))"} -->
 
-`with_timeout` cancels and joins its block, then fails `std.tasks.Timeout`; `Tasks.Deterministic` and `SimClock` make time virtual in tests.
+`with_timeout` cancels and joins its block, then fails `std.tasks.Timeout`; `Tasks.Deterministic` runs fibers, and `SimClock` makes time virtual.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
@@ -457,7 +464,7 @@ assert m.into_inner() == 1
 ```
 <!-- {: data-highlight="std.sync.Channel.new(1); std.sync.Mutex.new(0u64)"} -->
 
-`Channel` is a bounded MPMC queue released when done; `Mutex` is an inline zero-heap lock, and `Atomic` covers scalars.
+`Channel` is a multi-producer, multi-consumer FIFO queue (`new(0)` is unbounded); `Mutex` is an inline zero-heap lock, and `Atomic` covers scalars.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
@@ -487,7 +494,7 @@ blood pkg lock
 ```
 <!-- {: data-highlight="blood pkg add"} -->
 
-`blood pkg add` fetches a package and prints any `Dep` or `Grant` lines to paste into the manifest before locking.
+`blood pkg add` writes the `Dep` line; capability-gated packages print the flags and `Grant` lines to paste, then rerun before locking.
 
 See: [Packages](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md)
 
@@ -550,7 +557,7 @@ test "encodes a user" {
 ```
 <!-- {: data-highlight="@derive(std.Json)"} -->
 
-`@derive(std.Json)` writes an encoder and decoder; unknown keys are skipped and missing keys use field defaults. Raw field names are camel-cased only when renamed.
+`@derive(std.Json)` writes an encoder and decoder; field names are verbatim unless `rename` or `rename_all` is set. Unknown keys are skipped, and missing fields use declared defaults.
 
 See: [std/json.blood](https://github.com/anomalyco/blood/blob/dev/std/json.blood)
 
@@ -609,7 +616,7 @@ layer UsersLive: Users {
 ```
 <!-- {: data-highlight="@derive(http.Api)"} -->
 
-`@derive(http.Api)` generates a server router and client from one service; tests can drive it through `http.Call.Loopback`.
+`@derive(http.Api)` generates a server router and client from one service; tests can drive it through `http.Call.Loopback`. Add the `http` package first.
 
 See: [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.md)
 
@@ -636,7 +643,7 @@ test "orders over 100" {
 ```
 <!-- {: data-highlight="sql.query_as<Order>"} -->
 
-`@derive(sql.Row)` maps columns by field name; swap `sql.sqlite.Memory` for `sql.sqlite.Open` or `sql.pg` without changing queries.
+`@derive(sql.Row)` maps columns by field name; swap `sql.sqlite.Memory` for `sql.sqlite.Open(path, options)` or `sql.pg.Open(config)`.
 
 See: [SQL package](https://github.com/anomalyco/blood/blob/dev/pkg/sql/README.md)
 
@@ -658,6 +665,6 @@ blood build app.main \
 ```
 <!-- {: data-highlight="--target wasm32-unknown-unknown"} -->
 
-`blood build` defaults to a native executable; `--emit cdylib` or `staticlib` builds a library. WebAssembly needs `wasm-ld` on `PATH`.
+`blood build` defaults to a native executable from the `<package>.<function>` entry, such as `hello.main`. `--emit cdylib` or `--emit staticlib` builds a library; WebAssembly needs `wasm-ld`.
 
 See: [FFI and WebAssembly](https://github.com/anomalyco/blood/blob/dev/docs/guide/ffi.md)

@@ -1,0 +1,73 @@
+<svg class="ill-blood-scopes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-blood-scopes .ill-scope { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-blood-scopes .ill-arm { fill: var(--background); stroke: var(--border); stroke-width: 1.5; }
+    .ill-blood-scopes .ill-arm-slow { fill: none; stroke: var(--muted-foreground); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ill-blood-scopes .ill-result { fill: var(--background); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-blood-scopes .ill-bar { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+    .ill-blood-scopes .ill-wire { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+    .ill-blood-scopes .ill-wire-slow { stroke: var(--muted-foreground); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-dasharray: 4 3; }
+    .ill-blood-scopes .ill-head { fill: var(--primary); }
+    .ill-blood-scopes .ill-x { stroke: var(--muted-foreground); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+    .ill-blood-scopes .ill-ink { fill: var(--foreground); }
+    .ill-blood-scopes .ill-mute { fill: var(--muted-foreground); }
+    .ill-blood-scopes .ill-accent { fill: var(--primary); }
+    .ill-blood-scopes text { font-family: var(--font-body); font-size: 10px; }
+    .ill-blood-scopes .mono { font-family: var(--font-mono); font-size: 10px; }
+    .ill-blood-scopes .ill-title { font-size: 11px; }
+    .ill-blood-scopes .ill-small { font-size: 9px; }
+  </style>
+
+  <!-- scope boundary: nothing leaves until every arm is joined or cancelled -->
+  <rect class="ill-scope" x="10" y="4" width="400" height="172" rx="10" />
+  <text class="ill-accent mono ill-title" x="24" y="26">scope {</text>
+
+  <!-- all: fork -->
+  <text class="ill-ink mono ill-title" x="108" y="48" text-anchor="middle">all</text>
+  <path class="ill-bar" d="M108 54 V64 M66 64 H150" />
+  <path class="ill-wire" d="M66 64 V75 M150 64 V75" />
+  <polygon class="ill-head" points="66,82 62.5,75 69.5,75" />
+  <polygon class="ill-head" points="150,82 146.5,75 153.5,75" />
+
+  <!-- all: arms -->
+  <rect class="ill-arm" x="32" y="82" width="68" height="28" rx="6" />
+  <text class="ill-ink" x="66" y="100" text-anchor="middle">arm 1</text>
+  <rect class="ill-arm" x="116" y="82" width="68" height="28" rx="6" />
+  <text class="ill-ink" x="150" y="100" text-anchor="middle">arm 2</text>
+
+  <!-- all: join every arm, then produce the tuple -->
+  <path class="ill-bar" d="M66 110 V126 M150 110 V126 M66 126 H150" />
+  <path class="ill-wire" d="M108 126 V135" />
+  <polygon class="ill-head" points="108,142 104.5,135 111.5,135" />
+  <rect class="ill-result" x="74" y="142" width="68" height="24" rx="6" />
+  <text class="ill-ink mono" x="108" y="158" text-anchor="middle">(a, b)</text>
+
+  <!-- race: fork -->
+  <text class="ill-ink mono ill-title" x="308" y="48" text-anchor="middle">race</text>
+  <path class="ill-bar" d="M308 54 V64 M266 64 H350" />
+  <path class="ill-wire" d="M266 64 V75 M350 64 V75" />
+  <polygon class="ill-head" points="266,82 262.5,75 269.5,75" />
+  <polygon class="ill-head" points="350,82 346.5,75 353.5,75" />
+
+  <!-- race: fast and slow arms -->
+  <rect class="ill-arm" x="232" y="82" width="68" height="28" rx="6" />
+  <text class="ill-ink" x="266" y="100" text-anchor="middle">fast</text>
+  <rect class="ill-arm-slow" x="316" y="82" width="68" height="28" rx="6" />
+  <text class="ill-mute" x="350" y="100" text-anchor="middle">slow</text>
+
+  <!-- race: cancel and join the slow arm, then return the fast one -->
+  <path class="ill-wire" d="M266 110 V126" />
+  <path class="ill-wire-slow" d="M350 110 V126" />
+  <path class="ill-x" d="m345 113 10 10 M355 113 345 123" />
+  <text class="ill-mute ill-small" x="358" y="119">cancel</text>
+  <path class="ill-bar" d="M266 126 H350" />
+  <path class="ill-wire" d="M308 126 V135" />
+  <polygon class="ill-head" points="308,142 304.5,135 311.5,135" />
+  <rect class="ill-result" x="274" y="142" width="68" height="24" rx="6" />
+  <text class="ill-ink mono" x="308" y="158" text-anchor="middle">"fast"</text>
+
+  <!-- scope exit, only after the arms above settle -->
+  <path class="ill-wire" d="M210 176 V187" />
+  <polygon class="ill-head" points="210,194 206.5,187 213.5,187" />
+  <text class="ill-mute" x="222" y="191">exit</text>
+</svg>

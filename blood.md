@@ -268,6 +268,9 @@ See: [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownershi
 
 ### Move and clone
 
+![Calling greet(move name) empties the caller's slot and transfers the heap string to greet, while name.clone() gives copy its own owner.](/assets/illustrations/blood-ownership.svg "move transfers ownership; .clone() creates a second owner.")
+<!-- {: .-figure } -->
+
 ```blood
 pub fn greet(move name: str) -> str {
     "hi $name"
@@ -300,6 +303,9 @@ fn save(p: str) needs { std.sys.Fs } fails { std.sys.IoError } {
 See: [Effects](https://github.com/anomalyco/blood/blob/dev/docs/guide/effects.md)
 
 ### Services and needs
+
+![A config function exposes one Fs requirement; main wires it to the host file system while a test provides a fresh in-memory file system.](/assets/illustrations/blood-services.svg "The same needs { Fs } port connects to host disk in main or fresh memory in a test.")
+<!-- {: .-figure } -->
 
 ```blood
 fn config() -> str needs { std.sys.Fs } {
@@ -408,6 +414,9 @@ test "scope joins tasks" {
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
 ### All and race
+
+![Inside one scope, all joins every arm into a tuple while race returns the fastest arm and cancels the slower arm before the scope exits.](/assets/illustrations/blood-scopes.svg "The scope cannot exit until every arm has joined or been cancelled.")
+<!-- {: .-figure } -->
 
 ```blood
 test "all and race" {

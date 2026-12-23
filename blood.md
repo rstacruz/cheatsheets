@@ -143,28 +143,6 @@ p.norm2()
 
 See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
 
-### Control flow
-
-```blood
-let n: u64 = 0
-let s = if n == 0 { "zero" } else { "no" }
-
-let squares = [x * x for x in 1..=5]
-
-let xs: Vec<u64> = [1, 2, 3]
-for x in mut xs { x *= 2 }
-
-let t = loop (i: u64 = 0, s: u64 = 0) {
-    if i > 4 { break s }
-    continue(i + 1, s + i)
-}
-```
-<!-- {: data-highlight="if n == 0; for x in mut xs; loop"} -->
-
-`if` and `match` are expressions; `for x in mut xs` edits in place. `loop` carries state: `continue` passes next state, `break` returns a value. `1..=5` is inclusive.
-
-See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
-
 ### Structs and enums
 
 ```blood
@@ -222,6 +200,58 @@ pub fn first(x: Option<u64>) -> u64 {
 
 See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
 
+## Control flow
+
+### Conditionals
+
+```blood
+let n: u64 = 0
+let label = if n == 0 { "zero" } else { "no" }
+```
+<!-- {: data-highlight="if n == 0"} -->
+
+**`if` returns a value.** Both branches produce the same type, and `else` is required when the value is used.
+
+See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
+
+### Loops
+
+#### Collect
+
+```blood
+let squares = [x * x for x in 1..=5]
+```
+<!-- {: data-highlight="for x in 1..=5"} -->
+
+#### Edit in place
+
+```blood
+let xs: Vec<u64> = [1, 2, 3]
+for x in mut xs { x *= 2 }
+```
+<!-- {: data-highlight="for x in mut xs"} -->
+
+**Borrow or edit.** `for x in xs` reads by borrow, `for x in mut xs` edits in place, and `for x in move xs` consumes.
+
+See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
+
+### Stateful loops
+
+![Each loop pass checks i > 4; continue feeds (i + 1, s + i) back to the header, while break s returns the accumulated value.](/assets/illustrations/blood-loop.svg "State rides on the header; continue loops back and break returns s.")
+<!-- {: .-figure } -->
+
+```blood
+let total = loop (i: u64 = 0, s: u64 = 0) {
+    if i > 4 { break s }
+    continue(i + 1, s + i)
+}
+```
+<!-- {: data-highlight="loop (; continue(; break s"} -->
+
+**State rides on the loop.** The header holds `(i, s)`; each pass calls `continue(...)` with the next state or `break value` to exit.
+
+See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
+
 ### Failures and defaults
 
 ```blood
@@ -242,7 +272,7 @@ let bad = check(500) ?? 0
 ```
 <!-- {: data-highlight="fail TooBig.Limit(n)"} -->
 
-Declare failures in `fails`; `?` propagates, `??` supplies a default, and `try`/`catch` handles named variants.
+**Failures are typed.** Declare them in `fails`; `?` propagates, `??` supplies a default, and `try`/`catch` handles named variants.
 
 See: [Effects](https://github.com/anomalyco/blood/blob/dev/docs/guide/effects.md)
 

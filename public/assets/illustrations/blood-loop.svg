@@ -1,0 +1,45 @@
+<svg class="ill-blood-loop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-blood-loop .ill-box { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-blood-loop .ill-state { fill: var(--background); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-blood-loop .ill-result { fill: var(--background); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-blood-loop .ill-wire { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-blood-loop .ill-head { fill: var(--primary); }
+    .ill-blood-loop .ill-ink { fill: var(--foreground); }
+    .ill-blood-loop .ill-mute { fill: var(--muted-foreground); }
+    .ill-blood-loop .ill-accent { fill: var(--primary); }
+    .ill-blood-loop text { font-family: var(--font-body); font-size: 10px; }
+    .ill-blood-loop .mono { font-family: var(--font-mono); font-size: 10px; }
+    .ill-blood-loop .ill-title { font-size: 11px; }
+    .ill-blood-loop .ill-small { font-size: 9px; }
+  </style>
+
+  <!-- entry into the loop state -->
+  <path class="ill-wire" d="M192 9 V22" />
+  <polygon class="ill-head" points="192,30 188.5,23 195.5,23" />
+  <text class="ill-mute ill-small" x="202" y="19">enter</text>
+
+  <!-- loop state tuple -->
+  <rect class="ill-state" x="96" y="30" width="192" height="42" rx="8" />
+  <text class="ill-ink mono" x="192" y="56" text-anchor="middle">loop (i = 0, s = 0)</text>
+
+  <!-- each pass checks the guard -->
+  <path class="ill-wire" d="M192 72 V84" />
+  <polygon class="ill-head" points="192,92 188.5,85 195.5,85" />
+  <text class="ill-mute ill-small" x="202" y="84">pass</text>
+  <rect class="ill-box" x="96" y="92" width="192" height="44" rx="8" />
+  <text class="ill-ink mono" x="192" y="118" text-anchor="middle">if i &gt; 4</text>
+
+  <!-- yes: break returns the state's value -->
+  <text class="ill-mute ill-small" x="316" y="107" text-anchor="middle">yes</text>
+  <path class="ill-wire" d="M288 114 H333" />
+  <polygon class="ill-head" points="341,114 334,110.5 334,117.5" />
+  <rect class="ill-result" x="341" y="92" width="68" height="44" rx="8" />
+  <text class="ill-ink mono" x="375" y="118" text-anchor="middle">break s</text>
+
+  <!-- no: continue feeds the next state back to the loop header -->
+  <text class="ill-mute ill-small" x="122" y="153">no</text>
+  <path class="ill-wire" d="M142 136 V174 H46 V51 H89" />
+  <polygon class="ill-head" points="96,51 89,47.5 89,54.5" />
+  <text class="ill-ink mono" x="174" y="190" text-anchor="middle">continue(i + 1, s + i)</text>
+</svg>

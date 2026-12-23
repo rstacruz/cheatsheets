@@ -1,0 +1,47 @@
+<svg class="ill-blood-channels" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-blood-channels .ill-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-blood-channels .ill-ghost { fill: none; stroke: var(--muted-foreground); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ill-blood-channels .ill-slot { fill: var(--background); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-blood-channels .ill-wire { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+    .ill-blood-channels .ill-head { fill: var(--primary); }
+    .ill-blood-channels .ill-ink { fill: var(--foreground); }
+    .ill-blood-channels .ill-mute { fill: var(--muted-foreground); }
+    .ill-blood-channels .ill-accent { fill: var(--primary); }
+    .ill-blood-channels text { font-family: var(--font-body); font-size: 10px; }
+    .ill-blood-channels .mono { font-family: var(--font-mono); font-size: 10px; }
+    .ill-blood-channels .ill-small { font-size: 9px; }
+    .ill-blood-channels .ill-value { font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+  </style>
+
+  <!-- senders: multiple can share the channel, so stack cards behind -->
+  <rect class="ill-ghost" x="6" y="68" width="88" height="48" rx="8" />
+  <rect class="ill-frame" x="12" y="76" width="88" height="48" rx="8" />
+  <text class="ill-mute ill-small" x="56" y="95" text-anchor="middle">any sender</text>
+  <text class="ill-ink mono" x="56" y="112" text-anchor="middle">send(7)</text>
+
+  <!-- sender fills the bounded queue -->
+  <path class="ill-wire" d="M100 100 H141" />
+  <polygon class="ill-head" points="148,100 141,96.5 141,103.5" />
+
+  <!-- channel: capacity-1 FIFO buffer holding 7 -->
+  <rect class="ill-frame" x="148" y="34" width="124" height="132" rx="10" />
+  <text class="ill-ink mono" x="210" y="54" text-anchor="middle">Channel&lt;u64&gt;</text>
+  <rect class="ill-slot" x="162" y="82" width="96" height="36" rx="6" />
+  <text class="ill-accent ill-value" x="210" y="106" text-anchor="middle">7</text>
+  <text class="ill-accent mono" x="210" y="134" text-anchor="middle">new(1)</text>
+  <text class="ill-mute ill-small" x="210" y="151" text-anchor="middle">FIFO</text>
+
+  <!-- receiver takes the buffered value -->
+  <path class="ill-wire" d="M272 100 H313" />
+  <polygon class="ill-head" points="320,100 313,96.5 313,103.5" />
+
+  <!-- receivers: multiple can share the channel, so stack cards behind -->
+  <rect class="ill-ghost" x="326" y="68" width="88" height="48" rx="8" />
+  <rect class="ill-frame" x="320" y="76" width="88" height="48" rx="8" />
+  <text class="ill-mute ill-small" x="364" y="95" text-anchor="middle">any receiver</text>
+  <text class="ill-ink mono" x="364" y="112" text-anchor="middle">recv() -&gt; 7</text>
+
+  <!-- capacity 0 removes the bound -->
+  <text class="ill-mute ill-small" x="210" y="190" text-anchor="middle"><tspan class="mono">new(0)</tspan> is unbounded</text>
+</svg>

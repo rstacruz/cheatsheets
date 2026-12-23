@@ -14,6 +14,7 @@ import { plugin as rehypeSectionize } from '@rstacruz/rehype-sectionize'
 const SHIKI_CONFIG = {
   theme: devhintsTheme,
   langAlias: {
+    blood: 'rust',
     dosini: 'ini',
     jinja2: 'jinja',
     'splunk-spl': 'splunk'

@@ -1,0 +1,58 @@
+<svg class="ill-blood-views" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-blood-views .ill-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-blood-views .ill-cell { fill: var(--background); stroke: var(--border); stroke-width: 1.5; }
+    .ill-blood-views .ill-window { fill: var(--background); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-blood-views .ill-wire { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+    .ill-blood-views .ill-head { fill: var(--primary); }
+    .ill-blood-views .ill-ink { fill: var(--foreground); }
+    .ill-blood-views .ill-mute { fill: var(--muted-foreground); }
+    .ill-blood-views .ill-accent { fill: var(--primary); }
+    .ill-blood-views text { font-family: var(--font-body); font-size: 10px; }
+    .ill-blood-views .mono { font-family: var(--font-mono); font-size: 10px; }
+    .ill-blood-views .ill-title { font-size: 11px; }
+    .ill-blood-views .ill-small { font-size: 9px; }
+    .ill-blood-views .ill-index { font-size: 8px; }
+    .ill-blood-views .ill-value { font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+  </style>
+
+  <!-- owner: text keeps the storage (five bytes) alive -->
+  <rect class="ill-frame" x="48" y="12" width="324" height="88" rx="8" />
+  <text class="ill-ink mono ill-title" x="62" y="35">text</text>
+  <text class="ill-mute ill-small" x="358" y="35" text-anchor="end">keeps storage alive</text>
+
+  <!-- the storage bytes of "hello"; the first three are the window -->
+  <rect class="ill-window" x="79" y="46" width="46" height="34" rx="6" />
+  <text class="ill-accent ill-value" x="102" y="68" text-anchor="middle">h</text>
+  <rect class="ill-window" x="133" y="46" width="46" height="34" rx="6" />
+  <text class="ill-accent ill-value" x="156" y="68" text-anchor="middle">e</text>
+  <rect class="ill-window" x="187" y="46" width="46" height="34" rx="6" />
+  <text class="ill-accent ill-value" x="210" y="68" text-anchor="middle">l</text>
+  <rect class="ill-cell" x="241" y="46" width="46" height="34" rx="6" />
+  <text class="ill-mute ill-value" x="264" y="68" text-anchor="middle">l</text>
+  <rect class="ill-cell" x="295" y="46" width="46" height="34" rx="6" />
+  <text class="ill-mute ill-value" x="318" y="68" text-anchor="middle">o</text>
+
+  <!-- byte indices so [0..3] visibly lines up -->
+  <text class="ill-mute ill-index" x="102" y="92" text-anchor="middle">0</text>
+  <text class="ill-mute ill-index" x="156" y="92" text-anchor="middle">1</text>
+  <text class="ill-mute ill-index" x="210" y="92" text-anchor="middle">2</text>
+  <text class="ill-mute ill-index" x="264" y="92" text-anchor="middle">3</text>
+  <text class="ill-mute ill-index" x="318" y="92" text-anchor="middle">4</text>
+
+  <!-- view: read-only window pointing back into the owner's storage -->
+  <rect class="ill-window" x="79" y="124" width="154" height="64" rx="8" />
+  <text class="ill-ink mono" x="156" y="143" text-anchor="middle">part: view str</text>
+  <text class="ill-accent mono" x="133" y="160" text-anchor="middle">[0..3]</text>
+  <text class="ill-accent mono" x="182" y="160" text-anchor="middle">"hel"</text>
+  <text class="ill-mute ill-small" x="156" y="177" text-anchor="middle">read-only window</text>
+
+  <!-- reads through to the storage, no copy made -->
+  <path class="ill-wire" d="M156 124 V86" />
+  <polygon class="ill-head" points="156,80 152.5,87 159.5,87" />
+  <text class="ill-ink ill-small" x="166" y="115">reads, no copy</text>
+
+  <!-- the owner has to outlive the view -->
+  <text class="ill-ink" x="247" y="152">owner must outlive</text>
+  <text class="ill-ink" x="247" y="166">the view</text>
+</svg>

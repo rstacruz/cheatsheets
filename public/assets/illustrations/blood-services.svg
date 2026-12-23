@@ -1,0 +1,49 @@
+<svg class="ill-blood-services" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-blood-services .ill-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-blood-services .ill-provider { fill: var(--background); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-blood-services .ill-disk { fill: var(--background); stroke: var(--border); stroke-width: 1.5; }
+    .ill-blood-services .ill-port { fill: var(--background); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-blood-services .ill-wire { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-blood-services .ill-head { fill: var(--primary); }
+    .ill-blood-services .ill-ink { fill: var(--foreground); }
+    .ill-blood-services .ill-mute { fill: var(--muted-foreground); }
+    .ill-blood-services .ill-accent { fill: var(--primary); }
+    .ill-blood-services text { font-family: var(--font-body); font-size: 10px; }
+    .ill-blood-services .mono { font-family: var(--font-mono); font-size: 10px; }
+    .ill-blood-services .ill-small { font-size: 9px; }
+  </style>
+
+  <!-- config function with its Fs socket -->
+  <rect class="ill-frame" x="16" y="58" width="120" height="84" rx="8" />
+  <text class="ill-ink mono" x="30" y="86" font-size="11">config()</text>
+  <text class="ill-accent mono" x="30" y="112">needs { Fs }</text>
+  <circle class="ill-port" cx="136" cy="98" r="5" />
+  <circle class="ill-accent" cx="136" cy="98" r="1.5" />
+
+  <!-- socket wires into whichever host supplies it -->
+  <path class="ill-wire" d="M141 98 H154 M154 52 V148 M154 52 H161 M154 148 H161" />
+  <polygon class="ill-head" points="168,52 161,48.5 161,55.5" />
+  <polygon class="ill-head" points="168,148 161,144.5 161,151.5" />
+
+  <!-- main: wires Fs to the host disk -->
+  <rect class="ill-frame" x="168" y="12" width="236" height="80" rx="8" />
+  <text class="ill-ink mono" x="180" y="30" font-size="11">main</text>
+  <rect class="ill-provider" x="180" y="42" width="94" height="34" rx="6" />
+  <text class="ill-ink mono" x="227" y="63" text-anchor="middle">std.sys.Fs</text>
+  <path class="ill-wire" d="M274 59 H287" />
+  <polygon class="ill-head" points="294,59 287,55.5 287,62.5" />
+  <rect class="ill-disk" x="294" y="40" width="98" height="38" rx="6" />
+  <text class="ill-mute" x="343" y="63" text-anchor="middle">host disk</text>
+
+  <!-- test: provides MemFs, fresh per provide block -->
+  <rect class="ill-frame" x="168" y="108" width="236" height="80" rx="8" />
+  <text class="ill-ink mono" x="180" y="126" font-size="11">test</text>
+  <rect class="ill-provider" x="180" y="138" width="94" height="34" rx="6" />
+  <text class="ill-ink mono" x="227" y="159" text-anchor="middle">std.sys.MemFs</text>
+  <path class="ill-wire" d="M274 155 H287" />
+  <polygon class="ill-head" points="294,155 287,151.5 287,158.5" />
+  <rect class="ill-disk" x="294" y="136" width="98" height="38" rx="6" />
+  <text class="ill-mute" x="343" y="150" text-anchor="middle">fresh memory</text>
+  <text class="ill-mute ill-small" x="343" y="164" text-anchor="middle">each provide</text>
+</svg>

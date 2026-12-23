@@ -394,6 +394,14 @@ describe('shiki highlighting', () => {
     expect(html).toContain('color:var(--link)')
   })
 
+  it('highlights blood fences as Rust through the langAlias', async () => {
+    const { html } = await render(
+      ['### One', '', '```blood', 'fn main() -> u8 { 0 }', '```'].join('\n')
+    )
+    expect(html).toContain('language-blood')
+    expect(html).toContain('color:var(--')
+  })
+
   it('renders textile and nohighlight fences plain via the fallback', async () => {
     const { html } = await render(
       [

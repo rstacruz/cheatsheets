@@ -63,7 +63,7 @@ test "faster replica wins" {
 ```
 <!-- {: data-highlight="race {"} -->
 
-**First result wins.** `std.tasks.Tasks.Deterministic` runs VM fibers, sleeps are virtual, and `?` propagates failures; `race` returns the fast arm, cancels others, and joins them. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
+**First wins.** `std.tasks.Tasks.Deterministic` runs lightweight tasks (fibers) in Blood's VM (interpreter); sleeps are virtual, `?` propagates failures; `race` returns one arm and cancels others. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
 
 ### Set a timeout
 <!-- {: .-snippet} -->

@@ -327,7 +327,7 @@ fn config() -> str needs { std.sys.Fs } {
 ```
 <!-- {: data-highlight="needs { std.sys.Fs }"} -->
 
-**Effects are what a function needs beyond its types:** services in `needs` (host capabilities) and failures in `fails`. `main` wires host layers; tests supply them with `provide`.
+**Effects are host needs and failures.** A function lists services in `needs` and failure types in `fails`; `main` wires host layers, while tests supply them with `provide`.
 
 See: [Effects](https://github.com/anomalyco/blood/blob/dev/docs/guide/effects.md)
 

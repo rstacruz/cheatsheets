@@ -29,7 +29,7 @@ blood pkg add http \
 ```
 <!-- {: data-highlight="blood pkg add http"} -->
 
-**Adds HTTP and capabilities.** `--caps` lists allowed host services (the flags above). Paste the `Grant` lines the first add prints, rerun, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
+**Adds HTTP and capabilities.** `--caps` allows only these host services. Paste the `Grant` permission lines the first add prints, rerun, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
 
 ### Declare the service
 <!-- {: .-snippet} -->

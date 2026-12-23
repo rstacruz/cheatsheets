@@ -30,7 +30,7 @@ blood pkg add sql.sqlite \
 ```
 <!-- {: data-highlight="blood pkg add sql; blood pkg add sql.sqlite"} -->
 
-**Adds SQLite and capabilities.** `--caps` lists allowed host services (the flags above). Paste the `Grant` line the first add prints, rerun, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
+**Adds SQLite and capabilities.** `--caps` allows only these host services. Paste the `Grant` permission line the first add prints, rerun, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
 
 ### Query rows
 <!-- {: .-snippet} -->

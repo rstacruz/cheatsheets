@@ -70,4 +70,4 @@ blood test \
   --engine vm
 ```
 
-**Shrinks the failing input.** A failing case reduces to a smaller input and prints a `rerun: blood test --replay` command. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
+**Shrinks the failing input.** A failing case reduces to a smaller input and prints a `--replay` command; `--engine vm` runs Blood's interpreter. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).

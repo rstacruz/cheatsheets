@@ -61,7 +61,7 @@ sh install.sh
 export PATH="$HOME/.blood/bin:$PATH"
 ```
 
-Installs `blood` and its `std-store` into `~/.blood`; native builds need Clang 16+ on Linux x86-64/arm64 or macOS 15+ arm64. Windows is experimental.
+Installs `blood` and its bundled standard-library store into `~/.blood`; native builds need Clang 16+ on Linux x86-64/arm64 or macOS 15+ arm64. Windows is experimental.
 
 See: [Get started](https://github.com/anomalyco/blood#get-started)
 
@@ -445,7 +445,7 @@ fn quick() -> u64 needs { std.tasks.Tasks } {
 ```
 <!-- {: data-highlight="with_timeout(std.time.seconds(1))"} -->
 
-`with_timeout` cancels and joins its block, then fails `std.tasks.Timeout`; `std.tasks.Tasks.Deterministic` runs fibers, and `std.tasks.SimClock` makes time virtual.
+`with_timeout` cancels and joins its block, then fails `std.tasks.Timeout`; `Cancelled` comes from a parent scope. `std.tasks.Tasks.Deterministic` runs fibers, and `std.tasks.SimClock` makes time virtual.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
@@ -645,7 +645,7 @@ test "orders over 100" {
 ```
 <!-- {: data-highlight="sql.query_as<Order>"} -->
 
-`@derive(sql.Row)` maps columns by field name; swap `sql.sqlite.Memory` for `sql.sqlite.Open(path, options)` or `sql.pg.Open(config)`.
+`@derive(sql.Row)` maps columns by field name; swap `sql.sqlite.Memory` for `sql.sqlite.Open(path, options)` or `sql.pg.Open(config)`. Add `sql` and `sql.sqlite` first.
 
 See: [SQL package](https://github.com/anomalyco/blood/blob/dev/pkg/sql/README.md)
 

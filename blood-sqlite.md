@@ -30,7 +30,7 @@ blood pkg add sql.sqlite \
 ```
 <!-- {: data-highlight="blood pkg add sql; blood pkg add sql.sqlite"} -->
 
-**Wires the database packages.** The first `sql.sqlite` add prints a `Grant` line to paste into `package.blood`; add it, rerun, then run `blood pkg lock`. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
+**Wires the database packages.** First `sql.sqlite` add prints a `Grant` line to paste into `package.blood`; add it, rerun the add, then `blood pkg lock`. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
 
 ### Query rows
 <!-- {: .-snippet} -->

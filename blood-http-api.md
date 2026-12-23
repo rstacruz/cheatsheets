@@ -29,7 +29,7 @@ blood pkg add http \
 ```
 <!-- {: data-highlight="blood pkg add http"} -->
 
-**Adds the HTTP package.** The first `http` add prints `Grant` lines to paste into `package.blood`; rerun with the caps above, then `blood pkg lock`. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
+**Adds the HTTP package.** First `http` add prints `Grant` lines to paste into `package.blood`; add them, rerun the add, then `blood pkg lock`. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
 
 ### Declare the service
 <!-- {: .-snippet} -->

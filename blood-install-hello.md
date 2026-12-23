@@ -31,7 +31,7 @@ sh install.sh
 export PATH="$HOME/.blood/bin:$PATH"
 ```
 
-**Installs Blood and its std-store.** Downloads the installer, places `blood` in `~/.blood/bin`, then exposes it on `PATH`. See [Get started](https://github.com/anomalyco/blood#get-started).
+**Installs Blood and its libraries.** Downloads the installer, places `blood` and its bundled standard-library store in `~/.blood`, then exposes `blood` on `PATH`. See [Get started](https://github.com/anomalyco/blood#get-started).
 
 ### Create a project
 <!-- {: .-snippet} -->

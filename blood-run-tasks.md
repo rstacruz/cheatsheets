@@ -85,4 +85,4 @@ test "returns before timeout" {
 ```
 <!-- {: data-highlight="with_timeout("} -->
 
-**Caps the block's wall time.** `with_timeout` cancels and joins the block, then fails `std.tasks.Timeout`; catch it like any other failure. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
+**Caps the block's wall time.** `with_timeout` cancels and joins the block, then fails `std.tasks.Timeout`; `Cancelled` comes from a parent scope. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).

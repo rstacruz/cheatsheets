@@ -427,9 +427,9 @@ test "scope joins tasks" {
     }
 }
 ```
-<!-- {: data-highlight="scope {"} -->
+<!-- {: data-highlight="scope {; fork"} -->
 
-`scope` waits for every child before returning; `fork` returns a linear `Task` joined with `Task.join` or `Task.join_ok`.
+`scope` waits for every child before returning; `fork` starts a child and returns a linear `Task` joined with `Task.join` or `Task.join_ok`.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
@@ -480,7 +480,7 @@ fn quick() -> u64 needs { std.tasks.Tasks } {
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
-### Channels and locks
+### Channels
 
 ![A Channel FIFO queue buffers one value from send until recv; any sender and receiver can share it, while new(0) is unbounded.](/assets/illustrations/blood-channels.svg "Any sender and receiver share a FIFO queue; one slot buffers until recv.")
 <!-- {: .-figure } -->
@@ -490,14 +490,23 @@ let ch: std.sync.Channel<u64> = std.sync.Channel.new(1)
 match ch.send(7) { .Ok(_) => (), .Err(_) => () }
 assert (ch.recv() ?? 0) == 7
 std.sync.Channel.release(move ch)
+```
+<!-- {: data-highlight="std.sync.Channel.new(1)"} -->
 
+`Channel` is a multi-producer, multi-consumer FIFO queue (`new(0)` is unbounded).
+
+See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
+
+### Mutexes
+
+```blood
 let m = std.sync.Mutex.new(0u64)
 m.with { mut v => v += 1 }
 assert m.into_inner() == 1
 ```
-<!-- {: data-highlight="std.sync.Channel.new(1); std.sync.Mutex.new(0u64)"} -->
+<!-- {: data-highlight="std.sync.Mutex.new(0u64)"} -->
 
-`Channel` is a multi-producer, multi-consumer FIFO queue (`new(0)` is unbounded); `Mutex` is an inline zero-heap lock, and `Atomic` covers scalars.
+`Mutex` is an inline zero-heap lock; `with` mutates through a borrow and releases on exit. `Atomic` covers scalar counters.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 

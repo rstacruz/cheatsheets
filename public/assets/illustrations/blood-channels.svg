@@ -40,8 +40,8 @@
   <rect class="ill-ghost" x="326" y="68" width="88" height="48" rx="8" />
   <rect class="ill-frame" x="320" y="76" width="88" height="48" rx="8" />
   <text class="ill-mute ill-small" x="364" y="95" text-anchor="middle">any receiver</text>
-  <text class="ill-ink mono" x="364" y="112" text-anchor="middle">recv() == 7</text>
+  <text class="ill-ink mono" x="364" y="112" text-anchor="middle">recv() -&gt; 7</text>
 
   <!-- capacity 0 removes the bound -->
-  <text class="ill-mute mono" x="210" y="190" text-anchor="middle">new(0) is unbounded</text>
+  <text class="ill-mute ill-small" x="210" y="190" text-anchor="middle"><tspan class="mono">new(0)</tspan> is unbounded</text>
 </svg>

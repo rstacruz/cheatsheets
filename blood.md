@@ -259,7 +259,9 @@ let q = p
 ```
 <!-- {: data-highlight="@derive(Copy)"} -->
 
-**Copies simple structs.** Copyable structs contain only simple fields; `let q = p` copies their bits, so both `p` and `q` stay usable. See [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
+**Copyable structs.** `@derive(Copy)` marks a struct whose fields are numbers, booleans, or other Copy structs; `let q = p` duplicates the bits, so both stay usable.
+
+See: [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
 
 ### Move and clone
 
@@ -278,7 +280,9 @@ let msg = greet(move name)
 ```
 <!-- {: data-highlight="greet(move name); .clone()"} -->
 
-**One owner.** A value has one owner; read parameters borrow, `mut` permits writes, `move` transfers ownership. `.clone()` creates a second owner. See [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
+**One owner.** Owned values have one owner; parameters borrow unless `mut` or `move`; repeat `mut` or `move` at call sites. `.clone()` creates a second owner.
+
+See: [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
 
 ### Read with a view
 
@@ -291,7 +295,9 @@ let part: view str = text[0..3]
 ```
 <!-- {: data-highlight="view str"} -->
 
-**A view borrows.** `view str` is a read-only window into `text`'s bytes; no copy is made, and `text` must outlive `part`. See [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
+**A view borrows.** `view str` is a read-only window into `text`'s bytes; no copy is made, and `text` must outlive `part`.
+
+See: [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
 
 ### Defer cleanup
 

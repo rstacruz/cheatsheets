@@ -42,14 +42,14 @@
 
   <!-- view: read-only window pointing back into the owner's storage -->
   <rect class="ill-window" x="79" y="124" width="154" height="64" rx="8" />
-  <text class="ill-ink mono" x="156" y="143" text-anchor="middle">view str part</text>
+  <text class="ill-ink mono" x="156" y="143" text-anchor="middle">part: view str</text>
   <text class="ill-accent mono" x="133" y="160" text-anchor="middle">[0..3]</text>
   <text class="ill-accent mono" x="182" y="160" text-anchor="middle">"hel"</text>
   <text class="ill-mute ill-small" x="156" y="177" text-anchor="middle">read-only window</text>
 
   <!-- reads through to the storage, no copy made -->
-  <path class="ill-wire" d="M156 124 V107" />
-  <polygon class="ill-head" points="156,100 152.5,107 159.5,107" />
+  <path class="ill-wire" d="M156 124 V86" />
+  <polygon class="ill-head" points="156,80 152.5,87 159.5,87" />
   <text class="ill-ink ill-small" x="166" y="115">reads, no copy</text>
 
   <!-- the owner has to outlive the view -->

@@ -34,7 +34,7 @@ pub fn main() -> u8 {
 ```
 <!-- {: data-highlight="main()"} -->
 
-**Defines a wasm entry point.** `main` takes no parameters and returns `()` or a `u8` exit status; `package.blood` names the `<package>.<function>` entry. See [FFI and WebAssembly](https://github.com/anomalyco/blood/blob/dev/docs/guide/ffi.md).
+**Wasm entry point.** `main` takes no parameters and returns no value or a `u8` exit status. With `namespace app`, `package.blood` sets `entry: "app.main"`. See [FFI and WebAssembly](https://github.com/anomalyco/blood/blob/dev/docs/guide/ffi.md).
 
 ### Build the module
 <!-- {: .-snippet} -->

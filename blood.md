@@ -102,7 +102,7 @@ See: [Get started](https://github.com/anomalyco/blood#get-started)
 | `blood show --sig` | Inspect one symbol |
 | `blood pkg add` | Add a package dependency |
 
-`blood test` is the inner loop; finish with `blood check` and `blood lint`. Tests can opt into the VM with `--engine vm`.
+`blood test` is the inner loop; finish with `blood check` and `blood lint`. Tests can run on Blood's VM (interpreter) with `--engine vm`.
 
 See: [CLI guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/README.md)
 
@@ -137,7 +137,7 @@ pub fn Point.norm2(p: Point) -> i64 {
 let p = Point { x: 3, y: 4 }
 p.norm2()
 ```
-<!-- {: data-highlight="p.norm2()"} -->
+<!-- {: data-highlight="Point.norm2"} -->
 
 `Type.method` with a `Type` first parameter defines a method, called as `p.norm2()`. `pub` exports items and fields; `priv` hides them.
 
@@ -161,7 +161,7 @@ let t = loop (i: u64 = 0, s: u64 = 0) {
 ```
 <!-- {: data-highlight="if n == 0; for x in mut xs; loop"} -->
 
-`if`, `match`, and blocks are expressions. Comprehensions filter and map; a stateful `loop` passes its next state to `continue`.
+`if` and `match` are expressions; `for x in mut xs` edits in place. `loop` carries state: `continue` passes next state, `break` returns a value. `1..=5` is inclusive.
 
 See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
 
@@ -183,7 +183,7 @@ let moved = Point { x: 10, ..p }
 ```
 <!-- {: data-highlight="pub struct Point; pub enum Shape"} -->
 
-Fields may have defaults; `..p` copies the remaining fields. Derives generate `==` and `Show` implementations; add `Ord` for comparisons.
+Fields may have defaults; `..p` copies the remaining fields. `@derive` asks the compiler to generate method implementations; here `==` and `Show` (add `Ord` for comparisons).
 
 See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
 
@@ -218,7 +218,7 @@ pub fn first(x: Option<u64>) -> u64 {
 ```
 <!-- {: data-highlight="let .Some(v)"} -->
 
-`match` is exhaustive and supports guards. Write `.Some(v)` where the type is known, or `Option.Some(v)` otherwise.
+`Option<T>` holds a value or `.None`. `match` is exhaustive and supports guards. Write `.Some(v)` where the type is known, or `Option.Some(v)` otherwise.
 
 See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
 
@@ -265,7 +265,7 @@ See: [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownershi
 
 ### Move and clone
 
-![Calling greet(move name) empties the caller's slot and transfers the heap string to greet, while name.clone() gives copy its own owner.](/assets/illustrations/blood-ownership.svg "move transfers ownership; .clone() creates a second owner.")
+![Calling greet(move name) empties the caller's slot and transfers the string storage to greet, while name.clone() gives copy its own owner.](/assets/illustrations/blood-ownership.svg "move transfers ownership; .clone() creates a second owner.")
 <!-- {: .-figure } -->
 
 ```blood
@@ -280,7 +280,7 @@ let msg = greet(move name)
 ```
 <!-- {: data-highlight="greet(move name); .clone()"} -->
 
-**One owner.** Owned values have one owner; parameters borrow unless `mut` or `move`; repeat `mut` or `move` at call sites. `.clone()` creates a second owner.
+**One owner.** An owner holds a value's storage; a parameter borrows it (`mut` writes, `move` transfers; repeat `mut`/`move` at call sites), and `.clone()` makes a separate copy.
 
 See: [Ownership](https://github.com/anomalyco/blood/blob/dev/docs/guide/ownership.md)
 
@@ -310,7 +310,7 @@ fn save(p: str) needs { std.sys.Fs } fails { std.sys.IoError } {
 ```
 <!-- {: data-highlight="defer std.sys.Fs.close_quiet(move fd)"} -->
 
-`defer` runs in reverse on return, `?`, `fail`, `break`, or `continue`; `errdefer` runs only on failure. Traps skip both.
+`defer` runs in reverse on return, `?`, `fail`, `break`, or `continue`; `errdefer` runs only on failure. A trap (an unrecoverable runtime abort) skips both.
 
 See: [Effects](https://github.com/anomalyco/blood/blob/dev/docs/guide/effects.md)
 
@@ -327,7 +327,7 @@ fn config() -> str needs { std.sys.Fs } {
 ```
 <!-- {: data-highlight="needs { std.sys.Fs }"} -->
 
-Anything outside the program is a service named in `needs`; `main` wires its own host layers, while tests supply layers with `provide`.
+**Effects are what a function needs beyond its types:** services in `needs` (host capabilities) and failures in `fails`. `main` wires host layers; tests supply them with `provide`.
 
 See: [Effects](https://github.com/anomalyco/blood/blob/dev/docs/guide/effects.md)
 
@@ -405,9 +405,9 @@ test "fits" (seed: u64, mut random: std.Tape) {
     assert page_count(rows) * 25 >= rows
 }
 ```
-<!-- {: data-highlight="random.pick(1000)"} -->
+<!-- {: data-highlight="(seed: u64, mut random: std.Tape)"} -->
 
-A test taking `(seed: u64, mut random: std.Tape)` runs multiple seeds; a failing case shrinks to a small input and prints a replay token.
+`std.Tape` is a deterministic stream; a test taking `(seed, mut random)` checks a property. `blood test` sweeps seeds, shrinks failures, and `--replay` reruns the token.
 
 See: [Testing](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md)
 
@@ -429,7 +429,7 @@ test "scope joins tasks" {
 ```
 <!-- {: data-highlight="scope {; fork"} -->
 
-`scope` waits for every child before returning; `fork` starts a child and returns a linear `Task` joined with `Task.join` or `Task.join_ok`.
+`scope` waits for all children. `fork` starts a child and returns a linear `Task`, which must be joined or cancelled, with `Task.join` or `Task.join_ok`.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
@@ -455,7 +455,7 @@ test "all and race" {
 ```
 <!-- {: data-highlight="all {; race {"} -->
 
-`all` joins arms into a tuple; `race` takes the first result and cancels siblings. `race_ok` takes the first success.
+`all` joins its arms (each branch) into a tuple; `race` takes the first result and cancels siblings; `race_ok` takes the first success.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
@@ -476,7 +476,7 @@ fn quick() -> u64 needs { std.tasks.Tasks } {
 ```
 <!-- {: data-highlight="with_timeout(std.time.seconds(1))"} -->
 
-`with_timeout` cancels and joins its block, then fails `std.tasks.Timeout`; `Cancelled` comes from a parent scope. `std.tasks.Tasks.Deterministic` runs fibers, and `std.tasks.SimClock` makes time virtual.
+`with_timeout` cancels and joins its block, then fails `std.tasks.Timeout`; `Cancelled` comes from a parent scope. `std.tasks.Tasks.Deterministic` runs lightweight cooperative fibers, while `std.tasks.SimClock` makes time virtual.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
@@ -493,7 +493,7 @@ std.sync.Channel.release(move ch)
 ```
 <!-- {: data-highlight="std.sync.Channel.new(1)"} -->
 
-`Channel` is a multi-producer, multi-consumer FIFO queue (`new(0)` is unbounded).
+`Channel` is a multi-producer, multi-consumer FIFO queue (`new(0)` is unbounded); call `release` to consume the handle when done.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
@@ -504,9 +504,9 @@ let m = std.sync.Mutex.new(0u64)
 m.with { mut v => v += 1 }
 assert m.into_inner() == 1
 ```
-<!-- {: data-highlight="std.sync.Mutex.new(0u64)"} -->
+<!-- {: data-highlight="std.sync.Mutex.new(0u64); m.with"} -->
 
-`Mutex` is an inline zero-heap lock; `with` mutates through a borrow and releases on exit. `Atomic` covers scalar counters.
+`Mutex` is an inline lock stored without heap allocation; `with` mutates through a borrow and releases on exit. `Atomic` covers scalar counters.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
@@ -521,7 +521,7 @@ Package {
     deps: [Dep { name: "regex", source: .Blood }]
 }
 ```
-<!-- {: data-highlight='Dep { name: "regex", source: .Blood }'} -->
+<!-- {: data-highlight="Package {"} -->
 
 `package.blood` names the package, entry, and dependencies. `.Blood` fetches one of Blood's own packages at the compiler's version.
 
@@ -540,7 +540,7 @@ blood pkg add regex
 blood pkg lock
 ```
 
-`blood pkg add` writes the `Dep` line; capability-gated packages print the flags and `Grant` lines to paste, then rerun before locking.
+Capabilities let a package use host services (files, clocks, network); `--caps` narrows them. `blood pkg add` prints `Dep`/`Grant` lines to paste; rerun, then lock.
 
 See: [Packages](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md)
 
@@ -590,7 +590,7 @@ See: [Packages](https://github.com/anomalyco/blood/tree/dev/pkg)
 
 ### Derive JSON
 
-#### derive_json_tests.blood
+#### encode_tests.blood
 
 ```blood
 @derive(std.Json)
@@ -639,7 +639,7 @@ pub fn main() -> u8
 ```
 <!-- {: data-highlight="@derive(cli.Command)"} -->
 
-`@derive(cli.Command)` turns struct fields into flags and positionals; `cli.report` prints usage and returns an exit code.
+`@derive(cli.Command)` turns struct fields into flags and positionals; `cli.report` prints usage and returns an exit code, and `u => cli.report(u)` handles usage errors.
 
 See: [CLI example](https://github.com/anomalyco/blood/blob/dev/skills/blood/examples/cli/main.blood)
 
@@ -663,7 +663,7 @@ layer UsersLive: Users {
 ```
 <!-- {: data-highlight="@derive(http.Api)"} -->
 
-`@derive(http.Api)` generates a server router and client from one service; tests can drive it through `http.Call.Loopback`. Add the `http` package first.
+`service` declares typed operations; `@derive(http.Api)` generates a router and client. A `layer` implements it; tests drive `http.Call.Loopback` without sockets. Add the `http` package first.
 
 See: [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.md)
 
@@ -677,14 +677,21 @@ pub struct Order { customer: str, total: i64 }
 
 test "orders over 100" {
     provide { std.sys.Clock.Live, sql.sqlite.Memory } {
-        sql.exec_script("CREATE TABLE o(customer TEXT, total INT)")?
+        let ddl = "CREATE TABLE orders("
+        ddl.push("customer TEXT, total INT)")
+        sql.exec_script(ddl)?
+        let insert = "INSERT INTO orders"
+        insert.push(" VALUES(?, ?), (?, ?)")
         let _ = sql.exec(
-            "INSERT INTO o VALUES(?, ?), (?, ?)",
+            insert,
             [sql.text("Acme"), sql.int(45),
              sql.text("Beacon"), sql.int(180)],
         )?
-        let q = "SELECT customer, total FROM o WHERE total > ?"
-        let rows = sql.query_as<Order>(q, [sql.int(100)])?
+        let q = "SELECT customer, total"
+        q.push(" FROM orders WHERE total > ?")
+        let rows = sql.query_as<Order>(
+            q, [sql.int(100)],
+        )?
         assert rows.len() == 1
         assert rows[0].customer == "Beacon"
     }

@@ -40,7 +40,7 @@ test "reads config" {
 ```
 <!-- {: data-highlight="provide { std.sys.MemFs }"} -->
 
-**Replaces the file system.** `std.sys.MemFs` serves `std.sys.Fs.read_text` and `std.sys.write_text` in memory, and each `provide` block starts fresh. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
+**Replaces the file system.** `needs` declares the `std.sys.Fs` service; `provide` swaps in a fresh `std.sys.MemFs` layer per block (`?` propagates, `??` defaults). See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
 
 ### Pin the clock
 <!-- {: .-snippet} -->

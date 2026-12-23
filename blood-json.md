@@ -56,7 +56,7 @@ test "decodes a user" {
 ```
 <!-- {: data-highlight="std.json.decode<User>"} -->
 
-**Reads JSON into a value.** `std.json.decode<User>` validates the text and fails `std.json.Bad` on malformed input or a wrong field type. See [JSON source](https://github.com/anomalyco/blood/blob/dev/std/json.blood).
+**Reads JSON into a value.** `std.json.decode<User>` validates the text and fails `std.json.Bad` on malformed input or a wrong field type; `?` propagates the failure. See [JSON source](https://github.com/anomalyco/blood/blob/dev/std/json.blood).
 
 ### Skip unknown keys
 <!-- {: .-snippet} -->

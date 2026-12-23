@@ -30,7 +30,7 @@ blood pkg add sql.sqlite \
 ```
 <!-- {: data-highlight="blood pkg add sql; blood pkg add sql.sqlite"} -->
 
-**Wires the database packages.** First `sql.sqlite` add prints a `Grant` line to paste into `package.blood`; add it, rerun the add, then `blood pkg lock`. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
+**Adds SQLite and capabilities.** `--caps` lists allowed host services (the flags above). Paste the `Grant` line the first add prints, rerun, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
 
 ### Query rows
 <!-- {: .-snippet} -->
@@ -71,4 +71,4 @@ test "orders over 100" {
 ```
 <!-- {: data-highlight="sql.exec_script(; sql.exec(; sql.query_as<Order>("} -->
 
-**Decodes rows into structs.** `@derive(sql.Row)` maps columns by field name; `sql.sqlite.Memory` gives a fresh database per `provide`. See [SQL package](https://github.com/anomalyco/blood/blob/dev/pkg/sql/README.md).
+**Decodes rows into structs.** `@derive(sql.Row)` maps columns by field name; `sql.sqlite.Memory` gives a fresh database per `provide`; `?` propagates SQL failures. See [SQL package](https://github.com/anomalyco/blood/blob/dev/pkg/sql/README.md).

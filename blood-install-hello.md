@@ -31,7 +31,7 @@ sh install.sh
 export PATH="$HOME/.blood/bin:$PATH"
 ```
 
-**Installs Blood and its libraries.** Downloads the installer, places `blood` and its bundled standard-library store in `~/.blood`, then exposes `blood` on `PATH`. See [Get started](https://github.com/anomalyco/blood#get-started).
+**Installs Blood.** Places `blood` and its library in `~/.blood`, and `~/.blood/bin` on `PATH`; native builds need Clang 16+ (Linux x86-64/arm64, macOS 15+ arm64). See [Get started](https://github.com/anomalyco/blood#get-started).
 
 ### Create a project
 <!-- {: .-snippet} -->
@@ -63,4 +63,4 @@ blood lint --fix
 ```
 <!-- {: data-highlight="blood check; blood lint --fix"} -->
 
-**Checks types and fixes lints.** `blood check` verifies types, ownership, and capabilities; `blood lint --fix` applies safe lints. See [CLI guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/README.md).
+**Checks types and fixes lints.** `blood check` verifies types, ownership, and allowed host services (capabilities); `blood lint --fix` applies safe lints. See [CLI guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/README.md).

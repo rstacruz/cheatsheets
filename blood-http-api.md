@@ -29,7 +29,7 @@ blood pkg add http \
 ```
 <!-- {: data-highlight="blood pkg add http"} -->
 
-**Adds the HTTP package.** First `http` add prints `Grant` lines to paste into `package.blood`; add them, rerun the add, then `blood pkg lock`. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
+**Adds HTTP and capabilities.** `--caps` lists allowed host services (the flags above). Paste the `Grant` lines the first add prints, rerun, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
 
 ### Declare the service
 <!-- {: .-snippet} -->
@@ -46,7 +46,7 @@ service Users {
 ```
 <!-- {: data-highlight="@derive(http.Api)"} -->
 
-**Generates a router and client.** `@derive(http.Api)` turns service operations into typed routes; `@http.get` declares the method and path. See [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.md).
+**Declares a typed HTTP service.** `service` groups operations (here `GET /users/{id}`), and `@derive(http.Api)` generates a router, `Users.Client`, and helpers from it. See [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.md).
 
 ### Implement and call it
 <!-- {: .-snippet} -->
@@ -84,4 +84,4 @@ test "get a user" {
 ```
 <!-- {: data-highlight="http.Call.Loopback"} -->
 
-**Calls the API in-process.** A `layer` implements the service, and `http.Call.Loopback` wires `Users.Client` to the generated router without a socket. See [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.md).
+**In-process calls.** `provide` wires layers; `?` propagates errors. `UsersLive` is the `Users` layer; generated `Users.App` adapts `Users` to `http.App`; `http.Call.Loopback` wires `Users.Client` without sockets. See [HTTP package](https://github.com/anomalyco/blood/blob/dev/pkg/http/README.md).

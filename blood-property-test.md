@@ -35,9 +35,9 @@ test "fits" (seed: u64, mut random: std.Tape) {
     assert page_count(rows) * 25 >= rows
 }
 ```
-<!-- {: data-highlight="random.pick(1000)"} -->
+<!-- {: data-highlight="(seed: u64, mut random: std.Tape)"} -->
 
-**Runs multiple seeds.** `random.pick(1000)` draws a `u64` below 1000; `blood test` runs the seeded test over several seeds. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
+**Checks a rule over inputs.** Each `seed` starts a deterministic stream (`std.Tape`); `random.pick(1000)` generates values below 1000, and `blood test` sweeps seeds. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
 
 ### Shrink a failure
 <!-- {: .-snippet} -->
@@ -53,4 +53,21 @@ test "fits" (seed: u64, mut random: std.Tape) {
 }
 ```
 
-**Shrinks the failing input.** A failed assertion shrinks the case to a small input and prints a replay token. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
+#### Output
+
+```text
+fits (depth 0, Direct) vm
+  original: bt1_4_fits_0_535
+  shrink: 14/192 probes
+  reduced: bt1_4_fits_0_1
+```
+
+#### Replay
+
+```sh
+blood test \
+  --replay bt1_4_fits_0_535 \
+  --engine vm
+```
+
+**Shrinks the failing input.** A failing case reduces to a smaller input and prints a `rerun: blood test --replay` command. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).

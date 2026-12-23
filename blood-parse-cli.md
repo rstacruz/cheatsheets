@@ -68,4 +68,4 @@ pub fn main() -> u8
 ```
 <!-- {: data-highlight="cli.parse<Greet>"} -->
 
-**Parses argv and handles usage.** `cli.parse` reads the command struct from `std.os.args()`; `cli.report` prints the generated help or error and returns an exit code. See [CLI example](https://github.com/anomalyco/blood/blob/dev/skills/blood/examples/cli/main.blood).
+**Parses argv and handles usage.** `cli.parse` reads `Greet` from `std.os.args()`; the catch-all `u => cli.report(u)` prints usage for errors and returns an exit code. See [CLI example](https://github.com/anomalyco/blood/blob/dev/skills/blood/examples/cli/main.blood).

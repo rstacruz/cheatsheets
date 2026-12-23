@@ -35,7 +35,7 @@ test "all joins two arms" {
 ```
 <!-- {: data-highlight="all {"} -->
 
-**Runs and joins every arm.** `all` waits for each arm and returns their results as a tuple; a failure cancels the siblings. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
+**Joins every arm.** `provide` installs `std.tasks.Tasks.Deterministic`, so tests avoid real scheduling; `all` joins each arm (branch) into a tuple, cancelling siblings on failure. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
 
 ### Race two arms
 <!-- {: .-snippet} -->
@@ -63,7 +63,7 @@ test "faster replica wins" {
 ```
 <!-- {: data-highlight="race {"} -->
 
-**Keeps the first result.** `race` returns the first arm's value, cancels the others, and joins them before returning. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
+**First result wins.** `std.tasks.Tasks.Deterministic` runs VM fibers, sleeps are virtual, and `?` propagates failures; `race` returns the fast arm, cancels others, and joins them. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
 
 ### Set a timeout
 <!-- {: .-snippet} -->
@@ -89,6 +89,6 @@ test "returns before timeout" {
     }
 }
 ```
-<!-- {: data-highlight="with_timeout("} -->
+<!-- {: data-highlight="with_timeout(std.time.seconds(1))"} -->
 
-**Caps the block's wall time.** `with_timeout` cancels and joins the block, then fails `std.tasks.Timeout`; `Cancelled` comes from a parent scope. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
+**Caps time.** `needs { std.tasks.Tasks }` declares the task service; `with_timeout` cancels and joins the block, failing `std.tasks.Timeout`; `Cancelled` comes from a parent scope. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).

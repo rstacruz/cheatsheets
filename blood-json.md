@@ -68,6 +68,5 @@ test "skips unknown keys" {
     assert u.name == "Ada"
 }
 ```
-<!-- {: data-highlight='u.name == "Ada"'} -->
 
 **Skips unknown keys.** Unknown JSON keys are ignored, and a missing field uses its declared default. See [JSON source](https://github.com/anomalyco/blood/blob/dev/std/json.blood).

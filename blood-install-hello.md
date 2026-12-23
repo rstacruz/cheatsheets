@@ -1,7 +1,7 @@
 ---
 title: How to install Blood and run hello world
 link_title: Install Blood
-subtitle: Install and first project
+subtitle: Install and hello world
 logo: { src: /assets/logos/blood.svg }
 category: C-like
 layout: snippet

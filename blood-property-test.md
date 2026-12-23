@@ -48,6 +48,5 @@ test "fits" (seed: u64, mut random: std.Tape) {
     assert page_count(rows) * 25 >= rows
 }
 ```
-<!-- {: data-highlight="rows / 25"} -->
 
-**Shrinks the failing input.** A failed assertion shrinks the case to a small input and prints a replay command. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
+**Shrinks the failing input.** A failed assertion shrinks the case to a small input and prints a replay token. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).

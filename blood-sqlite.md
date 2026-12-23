@@ -27,37 +27,43 @@ links:
 blood pkg add sql --caps Clock
 blood pkg add sql.sqlite \
   --caps Clock,Fs,Stdio
-blood pkg lock
 ```
 <!-- {: data-highlight="blood pkg add sql; blood pkg add sql.sqlite"} -->
 
-**Wires the database packages.** The first `sql.sqlite` add prints a `Grant` line to paste into `package.blood`; add it, rerun, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
+**Wires the database packages.** The first `sql.sqlite` add prints a `Grant` line to paste into `package.blood`; add it, rerun, then run `blood pkg lock`. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
 
 ### Query rows
 <!-- {: .-snippet} -->
 
 ```blood
 @derive(sql.Row)
-pub struct Order { c: str, n: i64 }
+pub struct Order {
+    customer: str
+    total: i64
+}
 
 test "orders over 100" {
     provide {
         std.sys.Clock.Live,
         sql.sqlite.Memory,
     } {
-        sql.exec_script(
-            "CREATE TABLE o(c TEXT, n INT)")?
+        let ddl = "CREATE TABLE orders("
+        ddl.push("customer TEXT, total INT)")
+        sql.exec_script(ddl)?
+        let insert = "INSERT INTO orders"
+        insert.push(" VALUES(?, ?), (?, ?)")
         let _ = sql.exec(
-            "INSERT INTO o VALUES(?, ?), (?, ?)",
+            insert,
             [sql.text("Acme"), sql.int(45),
              sql.text("Beacon"), sql.int(180)],
         )?
+        let q = "SELECT customer, total"
+        q.push(" FROM orders WHERE total > ?")
         let rows = sql.query_as<Order>(
-            "SELECT c, n FROM o WHERE n>?",
-            [sql.int(100)],
+            q, [sql.int(100)],
         )?
         assert rows.len() == 1
-        assert rows[0].c == "Beacon"
+        assert rows[0].customer == "Beacon"
     }
 }
 ```

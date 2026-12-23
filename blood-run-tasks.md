@@ -6,7 +6,7 @@ logo: { src: /assets/logos/blood.svg }
 category: C-like
 layout: snippet
 parent: /blood
-description: "Use `all` to join tasks, `race` for the first result, and `with_timeout` to cap a block; tests provide `std.tasks.Tasks.Deterministic`."
+description: "`all { 2u64 * 3, 4u64 + 5 }` joins tasks, `race { ... }` takes the first result, and `with_timeout(...)` caps a block."
 last_verified_with: "Blood 0.0.19."
 created_at: 2026-12-23
 updated: 2026-12-23
@@ -61,7 +61,7 @@ test "faster replica wins" {
 
 **Keeps the first result.** `race` returns the first arm's value, cancels the others, and joins them before returning. See [Concurrency guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md).
 
-### Cap with with_timeout
+### Set a timeout
 <!-- {: .-snippet} -->
 
 ```blood

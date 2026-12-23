@@ -25,9 +25,8 @@ links:
 
 ```blood
 fn config() -> str needs { std.sys.Fs } {
-    let text = std.sys.Fs.read_text(
+    std.sys.Fs.read_text(
         "config.txt") ?? "default"
-    text
 }
 
 test "reads config" {
@@ -37,7 +36,7 @@ test "reads config" {
     }
 }
 ```
-<!-- {: data-highlight="provide { std.sys.MemFs }; std.sys.write_text"} -->
+<!-- {: data-highlight="provide { std.sys.MemFs }"} -->
 
 **Replaces the file system.** `std.sys.MemFs` serves `std.sys.Fs.read_text` and `std.sys.write_text` in memory, and each `provide` block starts fresh. See [Testing guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md).
 

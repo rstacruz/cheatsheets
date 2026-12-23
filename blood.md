@@ -139,7 +139,7 @@ p.norm2()
 ```
 <!-- {: data-highlight="p.norm2()"} -->
 
-A function whose first parameter is a type becomes a method. `pub` exports items and fields; `priv` hides them.
+`Type.method` with a `Type` first parameter defines a method, called as `p.norm2()`. `pub` exports items and fields; `priv` hides them.
 
 See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
 
@@ -222,7 +222,7 @@ pub fn first(x: Option<u64>) -> u64 {
 
 See: [Language](https://github.com/anomalyco/blood/blob/dev/docs/guide/language.md)
 
-### Options and failures
+### Failures and defaults
 
 ```blood
 pub enum TooBig { Limit { n: u64 } }
@@ -334,9 +334,8 @@ See: [Testing](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md
 
 ```blood
 fn config() -> str needs { std.sys.Fs } {
-    let text = std.sys.Fs.read_text(
+    std.sys.Fs.read_text(
         "config.txt") ?? "default"
-    text
 }
 
 test "reads config" {
@@ -348,7 +347,7 @@ test "reads config" {
 ```
 <!-- {: data-highlight="provide { std.sys.MemFs }"} -->
 
-`provide` swaps a service for an in-memory layer; each block starts fresh state, so `MemFs` writes never touch disk.
+`provide` swaps a service for an in-memory layer; each block starts with fresh state, so `MemFs` writes never touch disk.
 
 See: [Testing](https://github.com/anomalyco/blood/blob/dev/docs/guide/testing.md)
 
@@ -446,7 +445,7 @@ fn quick() -> u64 needs { std.tasks.Tasks } {
 ```
 <!-- {: data-highlight="with_timeout(std.time.seconds(1))"} -->
 
-`with_timeout` cancels and joins its block, then fails `std.tasks.Timeout`; `Tasks.Deterministic` runs fibers, and `SimClock` makes time virtual.
+`with_timeout` cancels and joins its block, then fails `std.tasks.Timeout`; `std.tasks.Tasks.Deterministic` runs fibers, and `std.tasks.SimClock` makes time virtual.
 
 See: [Concurrency](https://github.com/anomalyco/blood/blob/dev/docs/guide/concurrency.md)
 
@@ -490,9 +489,13 @@ See: [Packages](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.
 ```sh
 # add a first-party package
 blood pkg add regex
-blood pkg lock
 ```
 <!-- {: data-highlight="blood pkg add"} -->
+
+```sh
+# lock the manifest
+blood pkg lock
+```
 
 `blood pkg add` writes the `Dep` line; capability-gated packages print the flags and `Grant` lines to paste, then rerun before locking.
 
@@ -520,7 +523,6 @@ let n = std.num.parse_u64("42") ?? 0
 let b = std.bytes.Bytes.new()
 b.push_str("hi")
 ```
-<!-- {: data-highlight="std.text.join"} -->
 
 `std.sys` holds host services; `std.text`, `std.bytes`, `std.num`, `std.json`, and `std.tasks` cover everyday types.
 

@@ -1,6 +1,6 @@
 ---
-title: How to expose an HTTP API in Blood
-link_title: Define an HTTP API
+title: How to define and test a typed HTTP API in Blood
+link_title: Define a typed HTTP API
 subtitle: Typed HTTP services
 logo: { src: /assets/logos/blood.svg }
 category: C-like
@@ -26,11 +26,10 @@ links:
 ```sh
 blood pkg add http \
   --caps Clock,Fs,Net,Process,Random,Scheduler
-blood pkg lock
 ```
 <!-- {: data-highlight="blood pkg add http"} -->
 
-**Adds the HTTP package.** The first `http` add prints `Grant` lines to paste into `package.blood`; rerun with the caps above, then lock. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
+**Adds the HTTP package.** The first `http` add prints `Grant` lines to paste into `package.blood`; rerun with the caps above, then `blood pkg lock`. See [Packages guide](https://github.com/anomalyco/blood/blob/dev/docs/guide/packages.md).
 
 ### Declare the service
 <!-- {: .-snippet} -->

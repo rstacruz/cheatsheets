@@ -20,17 +20,6 @@ links:
 ## Build and run
 <!-- {: .-snippets} -->
 
-### Check requirements
-<!-- {: .-snippet} -->
-
-```text
-x86-64 Linux, AVX2, 16 GiB RAM
-gcc, Bazelisk as bazel, rustup
-32 GiB RAM and 10 GB disk to build
-```
-
-**Prepare an x86-64 Linux host.** The bootstrap needs Bash 4.4+, GNU coreutils 8.31+, `rustup`, and the `x86-model` folder beside `rattle/`. See [Get started](https://github.com/anthropics/rattle#getting-started).
-
 ### Bootstrap the compiler
 <!-- {: .-snippet} -->
 
@@ -42,6 +31,17 @@ gcc, Bazelisk as bazel, rustup
 <!-- {: data-highlight="./bootstrap.sh"} -->
 
 **Build `build/rattle` once.** The five-stage self-host takes 4–6 hours on 12 cores and ends by comparing two O3 builds byte for byte. See [Building from source](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source).
+
+### Check requirements
+<!-- {: .-snippet} -->
+
+```text
+x86-64 Linux, AVX2, 16 GiB RAM
+network access, gcc, Bazelisk, rustup
+32 GiB RAM and 10 GB disk to build
+```
+
+**Prepare an x86-64 Linux host.** The bootstrap needs Bash 4.4+, GNU coreutils 8.31+, `rustup`, network access, and the `x86-model` folder beside `rattle/`. See [Get started](https://github.com/anthropics/rattle#getting-started).
 
 ### Run hello
 <!-- {: .-snippet} -->
@@ -59,6 +59,6 @@ echo hello | bazel run //tests/programs/cat
 ```sh
 bazel test //tests/runner/stack:stack_test
 ```
-<!-- {: data-highlight="stack_test"} -->
+<!-- {: data-highlight="bazel test"} -->
 
 **Run one crate's tests.** The `rattle_test` rule proves each test in its own process; the stack example reports `4 passed, 0 failed`. See [Running tests](https://github.com/anthropics/rattle/blob/main/rattle/tests/runner/README.md).

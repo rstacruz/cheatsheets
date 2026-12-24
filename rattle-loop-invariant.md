@@ -93,8 +93,8 @@ find = record {
 <!-- {: .-snippet} -->
 
 ```sh
-bazel run //sift:small.dev
+bazel run //sift:sift.dev
 ```
-<!-- {: data-highlight="small.dev"} -->
+<!-- {: data-highlight="sift.dev"} -->
 
 **Use `.dev` while proving.** It rechecks only what changed and prints open goals; a normal `bazel build` is needed for a verdict. See [Rattle skill](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md#the-loop).

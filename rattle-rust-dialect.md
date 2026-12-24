@@ -74,5 +74,6 @@ fn first(xs: &[u8]) -> u8 {
 src/lib.rs  Rust dialect, no contracts
 src/lib.rt  #![dialect(Rust)] + contracts
 ```
+<!-- {: data-highlight=".rs; .rt"} -->
 
 **Rename to add clauses.** Change the extension to `.rt` and add the attribute before writing `requires`, `ensures`, or stateful clauses; `.rs` roots are unconfined. See [Rust dialect](https://github.com/anthropics/rattle/blob/main/rattle/tests/dialect/README.md).

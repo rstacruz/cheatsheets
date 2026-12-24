@@ -39,10 +39,10 @@ rattle_binary(
 <!-- {: .-snippet} -->
 
 ```sh
-bazel run //sift:small.dev
-bazel run //sift:small.dev -- --only small
+bazel run //sift:sift.dev
+bazel run //sift:sift.dev -- --only small
 ```
-<!-- {: data-highlight="--only small"} -->
+<!-- {: data-highlight="bazel run //sift:sift.dev"} -->
 
 **Use `.dev` while editing.** It rechecks changed items, prints goals, and skips tests; `--only` narrows to one function. A normal build gives the verdict. See [Guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#setting-up-a-crate).
 
@@ -62,7 +62,7 @@ bazel run //sift:small.dev -- --only small
 <!-- {: .-snippet} -->
 
 ```sh
-bazel build //sift:small
+bazel build //sift:sift
 ```
 <!-- {: data-highlight="bazel build"} -->
 

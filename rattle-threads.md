@@ -33,7 +33,7 @@ let (left, right) = thread::join(
 ```
 <!-- {: data-highlight="thread::join"} -->
 
-**Join returns both values.** A spawned closure is `Send + 'static`, its result `Drop + Send`; dropping a `JoinHandle` detaches the thread. See [Threads guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#threads).
+**Join returns both values.** `thread::join` runs two closures and returns their results; closures may borrow. Dropping a `JoinHandle` detaches the thread. See [Threads guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#threads).
 
 ### Create a leveled lock
 <!-- {: .-snippet} -->

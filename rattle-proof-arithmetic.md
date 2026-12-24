@@ -6,7 +6,7 @@ category: C-like
 layout: snippet
 parent: /rattle
 logo: { set: icon-park-outline, name: rattle }
-description: "Rattle turns overflow, division, shifts, indices, casts, and float operations into proof goals; add `requires` bounds or use `wrapping_add` and `MaybeNan`."
+description: "Add `requires` bounds or use `wrapping_add` and `MaybeNan` to discharge Rattle's overflow, division, index, cast, and float proof goals."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
 updated: 2026-12-24
@@ -67,6 +67,8 @@ pub fn ratio(a: u8, b: u8) -> u8
 use core::num::MaybeNan;
 
 let a = MaybeNan::new(a);
+let b = MaybeNan::new(b);
+let c = MaybeNan::new(c);
 let d = b * b - MaybeNan::new(4.0) * a * c;
 ```
 <!-- {: data-highlight="MaybeNan::new"} -->

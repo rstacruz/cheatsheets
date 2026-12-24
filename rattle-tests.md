@@ -61,7 +61,7 @@ fn panics() {
 ```
 <!-- {: data-highlight="#[should_panic]"} -->
 
-**Expect a failure.** `#[should_panic]` passes only if the test panics; add `(expected = "text")` in an unconfined crate. `#[ignore]` proves without running. See [Running tests](https://github.com/anthropics/rattle/blob/main/rattle/tests/runner/README.md).
+**Expect a failure.** `#[should_panic]` passes only if the test panics; add `expected = "text"` in an unconfined crate. `#[ignore]` proves without running. See [Running tests](https://github.com/anthropics/rattle/blob/main/rattle/tests/runner/README.md).
 
 ### Test IO
 <!-- {: .-snippet} -->

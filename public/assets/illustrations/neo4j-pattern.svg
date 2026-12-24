@@ -1,0 +1,38 @@
+<svg class="ill-neo4j-pattern" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-neo4j-pattern .ill-node { fill: var(--card); stroke: var(--border-strong); }
+    .ill-neo4j-pattern .ill-rule { stroke: var(--border-strong); }
+    .ill-neo4j-pattern .ill-rel { stroke: var(--primary); fill: none; }
+    .ill-neo4j-pattern .ill-rel-head { fill: var(--primary); }
+    .ill-neo4j-pattern .ill-prop { fill: var(--primary-surface); stroke: var(--primary); }
+    .ill-neo4j-pattern .ill-ink { fill: var(--foreground); }
+    .ill-neo4j-pattern .ill-mute { fill: var(--muted-foreground); }
+    .ill-neo4j-pattern .ill-primary { fill: var(--primary); }
+    .ill-neo4j-pattern text {
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .ill-neo4j-pattern .mono { font-family: var(--font-mono); }
+    .ill-neo4j-pattern .label { font-size: 12px; font-weight: 600; }
+  </style>
+
+  <!-- Person node -->
+  <rect class="ill-node" x="16" y="42" width="128" height="116" rx="10" stroke-width="1.5" />
+  <text class="mono ill-primary label" x="80" y="67" text-anchor="middle">:Person</text>
+  <path class="ill-rule" d="M32 79h96" stroke-width="1" />
+  <text class="mono ill-ink" x="32" y="101">name<tspan class="ill-mute">: </tspan>'Ada'</text>
+  <text class="mono ill-ink" x="32" y="123">age<tspan class="ill-mute">: </tspan>36</text>
+
+  <!-- Relationship: type above the arrow, property badge below -->
+  <path class="ill-rel" d="M144 100h124" stroke-width="1.5" />
+  <path class="ill-rel-head" d="M276 100l-11-5v10z" />
+  <text class="mono ill-primary" x="210" y="82" text-anchor="middle">WORKS_AT</text>
+  <rect class="ill-prop" x="160" y="112" width="100" height="26" rx="13" stroke-width="1.2" />
+  <text class="mono ill-ink" x="210" y="129" text-anchor="middle">since: 2020</text>
+
+  <!-- Company node -->
+  <rect class="ill-node" x="276" y="42" width="128" height="116" rx="10" stroke-width="1.5" />
+  <text class="mono ill-primary label" x="340" y="67" text-anchor="middle">:Company</text>
+  <path class="ill-rule" d="M292 79h96" stroke-width="1" />
+  <text class="mono ill-ink" x="292" y="101">name<tspan class="ill-mute">: </tspan>'Acme'</text>
+</svg>

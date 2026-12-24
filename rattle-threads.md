@@ -56,9 +56,7 @@ guard.unlock();
 ```text
 held lock → every call must be total
 main #[total] → proves deadlock freedom
-JoinHandle drop → detaches the thread
-Relaxed atomic → acquire or release
 ```
 <!-- {: data-highlight="must be total"} -->
 
-**Know the lock rules.** A held leveled guard requires total calls; only a total `main` proves deadlock freedom. Dropping a `JoinHandle` detaches the thread. See [Reference: threads](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#threads).
+**Keep calls total.** A held leveled guard requires total calls; only a total `main` proves deadlock freedom. Unlock the guard when done. See [Reference: threads](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#threads).

@@ -380,6 +380,47 @@ max = record { returns = λ known.
 
 See: [Guide: proofs](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs)
 
+### Inline facts with prove!
+
+```rattle
+let (left, right) = (a / 2, b / 2);
+prove! { left + right < 256 };
+left + right
+```
+<!-- {: data-highlight="prove! { left + right < 256 }"} -->
+
+**State a shared fact once.** `prove!` adds a goal named `prove`; later goals use it as `known.prove`. It never runs.
+
+See: [Guide: prove!](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs)
+
+### Rulesets and lemmas
+
+```antt
+from Rattle.core.specs.Lemmas.Auto use auto
+from std.List use append-nil, append_assoc
+
+pub ruleset default_tactic = (auto, append-nil, append_assoc)
+```
+<!-- {: data-highlight="append-nil; append_assoc"} -->
+
+**Add lemmas to the tactic.** `grind` does no induction, so prove recursive lemmas by cases and add them to the ruleset.
+
+See: [Lemma reference](https://github.com/anthropics/rattle/blob/main/skills/rattle/references/lemmas.md)
+
+### Open goals and holes
+
+- `?` leaves a hole; the build prints the goal and the facts to paste.
+- `{! e !}` is a probe: it checks whether `e` fits and reports why not.
+- `.dev` gives no verdict; a normal `bazel build` does.
+- Long output can be filtered with `grep -E '^error|^    goal'`.
+- Never weaken a contract or add `proved = False` just to get a pass.
+
+Open goals are normal: first make the invariant and contracts strong enough, then add lemmas or answer the goal directly.
+
+See: [Errors and open goals](https://github.com/anthropics/rattle/blob/main/skills/rattle/references/errors.md)
+
+## Loop proofs
+
 ### Loop invariants
 
 #### proofs/Invariants.antt
@@ -427,42 +468,6 @@ find = record {
 **Termination needs a decreasing measure.** Total `while` and `loop` need `LOOP-measure`; `for` usually needs none. Label a loop (`'scan: while`) to name it.
 
 See: [Reference: loop measures](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop)
-
-### Inline facts with prove!
-
-```rattle
-let (left, right) = (a / 2, b / 2);
-prove! { left + right < 256 };
-left + right
-```
-<!-- {: data-highlight="prove! { left + right < 256 }"} -->
-
-**State a shared fact once.** `prove!` adds a goal named `prove`; later goals use it as `known.prove`. It never runs.
-
-See: [Guide: prove!](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs)
-
-### Rulesets and lemmas
-
-```antt
-pub ruleset default_tactic = (auto, append-nil, append_assoc)
-```
-<!-- {: data-highlight="append-nil; append_assoc"} -->
-
-**Add lemmas to the tactic.** `grind` does no induction, so prove recursive lemmas by cases and add them to the ruleset.
-
-See: [Lemma reference](https://github.com/anthropics/rattle/blob/main/skills/rattle/references/lemmas.md)
-
-### Open goals and holes
-
-- `?` leaves a hole; the build prints the goal and the facts to paste.
-- `{! e !}` is a probe: it checks whether `e` fits and reports why not.
-- `.dev` gives no verdict; a normal `bazel build` does.
-- Long output can be filtered with `grep -E '^error|^    goal'`.
-- Never weaken a contract or add `proved = False` just to get a pass.
-
-Open goals are normal: first make the invariant and contracts strong enough, then add lemmas or answer the goal directly.
-
-See: [Errors and open goals](https://github.com/anthropics/rattle/blob/main/skills/rattle/references/errors.md)
 
 ## Language and types
 
@@ -513,6 +518,19 @@ pub struct Pause {
 **Linear is the default.** Linear values must be consumed once; `Drop` types leave scope and run destructors; `Copy` duplicates by `memcpy`. Panics abort with `SIGILL`, no unwinding.
 
 See: [Reference: linear types](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-type-is-linear-unless-it-has-drop)
+
+### Named impls
+
+- `impl Ord for Point as ByX` adds a named order beside the default.
+- Call `ByX::cmp`, `max::<ByX>(a, b)`, or import `ByX`.
+- A bound plus `#[keyed_by(Ord)]` makes a type hold its chosen impl.
+- A written `PartialEq` or `Ord` must also prove its laws in `proofs/Impls.antt`.
+
+Named impls let one type have several orders; a type used with one needs both the bound and the keyed-by attribute.
+
+See: [Named impls](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/orders/README.md)
+
+## Operators and hardware
 
 ### Operators need proofs
 
@@ -585,17 +603,6 @@ asm fn same(x: u8) -> u8
 
 See: [Assembly guide](https://github.com/anthropics/rattle/blob/main/rattle/logic/assembly/README.md)
 
-### Named impls
-
-- `impl Ord for Point as ByX` adds a named order beside the default.
-- Call `ByX::cmp`, `max::<ByX>(a, b)`, or import `ByX`.
-- A bound plus `#[keyed_by(Ord)]` makes a type hold its chosen impl.
-- A written `PartialEq` or `Ord` must also prove its laws in `proofs/Impls.antt`.
-
-Named impls let one type have several orders; a type used with one needs both the bound and the keyed-by attribute.
-
-See: [Named impls](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/orders/README.md)
-
 ## Threads and async
 
 ### Join threads
@@ -621,7 +628,8 @@ See: [Guide: threads](https://github.com/anthropics/rattle/blob/main/rattle/docs
 | `Mutex<T>` | Safe, but may deadlock |
 | `Mutex<T, Leveled>` | Carries a numeric lock level |
 | `Mutex::with_level` | Creates a leveled mutex |
-| `guard.unlock()` | Releases the lock and pays its debt |
+| `guard.unlock()` | Releases the lock |
+| `Relaxed` atomics | Treated as acquire or release |
 | `#[total] main` | Required to prove deadlock freedom |
 <!-- {: .-headers} -->
 
@@ -676,7 +684,7 @@ fn adds() {
 ```
 <!-- {: data-highlight="#[test]"} -->
 
-**Tests are proved too.** A `#[test]` passes if it returns; each runs in its own process, so an abort fails only that test.
+**Tests are proved too.** A `#[test]` passes if it returns; a false `assert!` fails at runtime. Each runs in its own process.
 
 See: [Running tests](https://github.com/anthropics/rattle/blob/main/rattle/tests/runner/README.md)
 
@@ -708,7 +716,7 @@ fn panics() {
 ```
 <!-- {: data-highlight="#[should_panic]"} -->
 
-**Expect a panic.** `#[should_panic]` passes only if the test panics; add `(expected = "text")` in an unconfined crate. `#[ignore]` compiles and proves a test without running it.
+**Expect a panic.** `#[should_panic]` passes only if the test panics; add `expected = "text"` in an unconfined crate. `#[ignore]` proves without running.
 
 See: [Running tests](https://github.com/anthropics/rattle/blob/main/rattle/tests/runner/README.md)
 
@@ -826,7 +834,7 @@ rattle_binary(
 ```
 <!-- {: data-highlight="whole_program = True"} -->
 
-**Speed after the proof.** `o3` and `whole_program` produce the fastest code; `rattle build --unproved` skips proofs. Unproved builds guarantee nothing, even for safe code.
+**Speed after the proof.** `o3` and `whole_program` produce the fastest code; `build/rattle build --unproved` skips proofs. Unproved builds guarantee nothing, even for safe code.
 
 See: [Building without proofs](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-without-proofs)
 
@@ -839,7 +847,7 @@ See: [Building without proofs](https://github.com/anthropics/rattle/blob/main/ra
 | `--watch` | Rebuild on file change |
 <!-- {: .-headers} -->
 
-`--incremental` and `--watch` keep a `rattle build` process alive and reuse work; pass the crate and library arguments shown in the README.
+`--incremental` and `--watch` keep a `build/rattle build` process alive and reuse work; pass the crate and library arguments shown in the README.
 
 See: [Building without proofs](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-without-proofs)
 

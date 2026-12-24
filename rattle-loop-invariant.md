@@ -53,10 +53,12 @@ below lim (x ∷ rest) =
 ```
 <!-- {: data-highlight="abbrev pub below"} -->
 
-**Write a recursive spec.** An AnTT `abbrev` lets tactics unfold it; `cond`, `ltb`, `List`, and `ℕ` come from the logic imports. See [Lemmas reference](https://github.com/anthropics/rattle/blob/main/skills/rattle/references/lemmas.md).
+**Write a recursive spec.** Import `ℕ` (`Prim.Native.Nat`), `ltb` (`native.Bool`), `cond` (`std.Bool`), and `List` (`std.List`); an AnTT `abbrev` lets tactics unfold it. See [Lemmas reference](https://github.com/anthropics/rattle/blob/main/skills/rattle/references/lemmas.md).
 
 ### State the invariant
 <!-- {: .-snippet} -->
+
+#### proofs/Invariants.antt
 
 ```antt
 from RattleGenerated.Prelude use ThisTarget
@@ -79,6 +81,8 @@ small = record {
 ### Add a measure
 <!-- {: .-snippet} -->
 
+#### proofs/Invariants.antt
+
 ```antt
 from RattleGenerated.Prelude use ThisTarget
 mod invariants ⦃this_target : ThisTarget⦄ where
@@ -97,7 +101,7 @@ find = record {
 ```
 <!-- {: data-highlight="loop-i-measure"} -->
 
-**`while` needs a decreasing measure.** Total `while` and `loop` need `LOOP-measure`; `for` loops rarely do. Label a loop (`'scan: while`) to name it. See [Loop reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop).
+**`while` needs a decreasing measure.** `find` scans `items`; total `while` and `loop` need `LOOP-measure`; `for` rarely does. Label loops (`'scan: while`) to name them. See [Loop reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop).
 
 ### Check the goal
 <!-- {: .-snippet} -->

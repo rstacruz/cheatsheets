@@ -6,7 +6,7 @@ category: C-like
 layout: snippet
 parent: /rattle
 logo: { set: icon-park-outline, name: rattle }
-description: "Set `proved = False` in a Bazel target or run `rattle build --unproved` to skip proofs; use `.dev` targets for the fast edit loop."
+description: "Set `proved = False` in a Bazel target to skip proofs, use `.dev` targets to recheck changed items, and run a normal build for the final verdict."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
 updated: 2026-12-24

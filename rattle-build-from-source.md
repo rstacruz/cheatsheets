@@ -38,10 +38,10 @@ links:
 ```text
 x86-64 Linux, AVX2, 16 GiB RAM
 network access, gcc, Bazelisk, rustup
-32 GiB RAM and 10 GB disk to build
+build needs 32 GiB RAM and 10 GB disk
 ```
 
-**Prepare an x86-64 Linux host.** The bootstrap needs Bash 4.4+, GNU coreutils 8.31+, `rustup`, network access, and the `x86-model` folder beside `rattle/`. See [Get started](https://github.com/anthropics/rattle#getting-started).
+**Prepare an x86-64 Linux host.** Also needs Bash 4.4+, GNU coreutils 8.31+, and the `x86-model` folder beside `rattle/`. See [Get started](https://github.com/anthropics/rattle#getting-started).
 
 ### Run hello
 <!-- {: .-snippet} -->

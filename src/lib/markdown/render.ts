@@ -17,6 +17,7 @@ const SHIKI_CONFIG = {
     blood: 'rust',
     dosini: 'ini',
     jinja2: 'jinja',
+    rattle: 'rust',
     'splunk-spl': 'splunk'
   },
   // Tags with no Shiki grammar fall back to plain text

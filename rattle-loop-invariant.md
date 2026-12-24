@@ -1,0 +1,100 @@
+---
+title: How to prove a loop invariant in Rattle
+link_title: Rattle loop invariant
+subtitle: Loop invariants and measures
+category: C-like
+layout: snippet
+parent: /rattle
+logo: { set: icon-park-outline, name: rattle }
+description: "State a loop invariant in `proofs/Invariants.antt`, use `now.x-iterator` for a `for` loop, and add a decreasing `loop-i-measure` for a `while`."
+last_verified_with: "Rattle research preview."
+created_at: 2026-12-24
+updated: 2026-12-24
+links:
+  - title: Loop reference
+    url: https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop
+  - title: Rattle skill
+    url: https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md
+---
+
+## Prove loops
+<!-- {: .-snippets} -->
+
+### Write the function
+<!-- {: .-snippet} -->
+
+```rattle
+#[total]
+pub fn small(xs: &[u32], lim: u32)
+    -> Vec<u32>
+    ensures { result ≡ specs.below lim xs.now }
+{
+    let mut kept = Vec::new();
+    for &x in xs {
+        if x < lim {
+            kept.push(x);
+        }
+    }
+    kept
+}
+```
+<!-- {: data-highlight="for &x in xs"} -->
+
+**Loop over the slice.** `for &x in xs` borrows the list to read; the spec says the result is every element under `lim`. See [Guide: contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts).
+
+### Define the spec
+<!-- {: .-snippet} -->
+
+```antt
+abbrev pub below : ℕ → List ℕ → List ℕ
+below _ [] = []
+below lim (x ∷ rest) =
+  cond (ltb x lim) [ x ] [] ++ below lim rest
+```
+<!-- {: data-highlight="abbrev pub below"} -->
+
+**Write a recursive spec.** An AnTT `abbrev` lets tactics unfold it; `cond`, `ltb`, `List`, and `ℕ` come from the logic imports. See [Lemmas reference](https://github.com/anthropics/rattle/blob/main/skills/rattle/references/lemmas.md).
+
+### State the invariant
+<!-- {: .-snippet} -->
+
+```antt
+from Rattle.sift.crate.given use small-given
+from Rattle.sift.specs use below
+
+abbrev pub small {𝓁} : small-given {𝓁, _}
+small = record {
+  loop-x = λ now.
+    now.kept ++ below now.lim now.x-iterator
+      ≡ below now.lim now.xs.now;
+}
+```
+<!-- {: data-highlight="loop-x"} -->
+
+**Name the loop after `x`.** `now.x-iterator` is the list left; the invariant says `kept` plus what remains below `lim` equals the spec. See [Rattle skill](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md#invariants).
+
+### Add a measure
+<!-- {: .-snippet} -->
+
+```antt
+abbrev pub find {𝓁} : find-given {𝓁, _}
+find = record {
+  loop-i = λ now. (j : ℕ) → j < now.i
+    → get_elem? now.items.now j ≢ Some now.key;
+  loop-i-measure = λ now.
+    length now.items - now.i;
+}
+```
+<!-- {: data-highlight="loop-i-measure"} -->
+
+**`while` needs a decreasing measure.** Total `while` and `loop` need `LOOP-measure`; `for` loops rarely do. Label a loop (`'scan: while`) to name it. See [Loop reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop).
+
+### Check the goal
+<!-- {: .-snippet} -->
+
+```sh
+bazel run //sift:small.dev
+```
+<!-- {: data-highlight="small.dev"} -->
+
+**Use `.dev` while proving.** It rechecks only what changed and prints open goals; a normal `bazel build` is needed for a verdict. See [Rattle skill](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md#the-loop).

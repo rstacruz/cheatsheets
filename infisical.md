@@ -2,11 +2,11 @@
 title: Infisical
 subtitle: Secrets and certificate platform
 logo: { src: /assets/logos/infisical.svg }
-category: Devops
+category: Security
 tier: t2
-created_at: 2026-12-13
-updated: 2026-12-13
-last_verified_at: 2026-12-13
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
 last_verified_with: "Infisical CLI 0.45.21, @infisical/sdk 5.3.1."
 fragments:
   - "infisical login"
@@ -104,7 +104,7 @@ infisical secrets-manager run \
 ```
 <!-- {: data-highlight="secrets-manager run"} -->
 
-`infisical run` and `infisical sm run` are short aliases. Nothing hits disk, `PATH`-like names are never injected, and `--prefer-local-env` keeps shell values.
+`run`/`sm run` are aliases; they write no plaintext, though logged-in fetches cache encrypted backups in `~/.infisical/secrets-backup`. Reserved names skipped: `PATH`, `HOME`, `XDG_*`, `LC_*`; `--prefer-local-env` keeps shell values.
 
 See: [secrets-manager run](https://infisical.com/docs/cli/reference#secrets-manager-run), [run a command](./infisical-run), [Docker](./infisical-docker)
 
@@ -122,7 +122,7 @@ API_KEY=$(infisical secrets-manager \
 ```
 <!-- {: data-highlight="secrets get"} -->
 
-Lists the linked project's `dev` environment at `/`, values masked in the table. `--output=json|yaml|dotenv` prints machine-readable output; `--plain --silent` prints only the value.
+Lists the `dev` environment at `/` unless `.infisical.yaml` sets defaults; values stay masked. `--output=json|yaml|dotenv` changes the format, and `secrets get NAME --plain --silent` prints only the value.
 
 See: [secrets-manager secrets](https://infisical.com/docs/cli/reference#secrets-manager-secrets)
 
@@ -137,7 +137,7 @@ export INFISICAL_TOKEN=$(infisical \
 ```
 <!-- {: data-highlight="--method=universal-auth"} -->
 
-For CI and scripts, `--plain --silent` prints only the token into `INFISICAL_TOKEN`. Machine-identity `run`/`secrets`/`export` ignore `.infisical.yaml` — pass `--projectId`; EU/self-hosted also needs `INFISICAL_DOMAIN`.
+For CI and scripts, `--plain --silent` prints only the token into `INFISICAL_TOKEN`. Machine-identity fetches skip `.infisical.yaml`'s project fallback — pass `--projectId`; EU/self-hosted also needs `INFISICAL_DOMAIN`.
 
 See: [Universal Auth](https://infisical.com/docs/documentation/platform/identities/universal-auth), [run in CI](./infisical-machine-identity)
 
@@ -155,6 +155,7 @@ infisical secrets-manager secrets create \
 # import a .env file; values stay out of shell history
 infisical secrets-manager secrets create --file=./.env
 ```
+<!-- {: data-highlight="--file=./.env"} -->
 
 Fails atomically if a name exists (`secret_exists`); use `update` for existing secrets. `NAME=@path` reads from a file, `--type=personal` overrides only for you, `--tag=backend` attaches a tag.
 
@@ -188,9 +189,11 @@ infisical secrets-manager secrets export \
 <!-- {: data-highlight="secrets export"} -->
 
 ```bash
-# write a .env file (gitignore it)
+# write a .env file (gitignore it, then chmod 600)
 infisical secrets-manager secrets export --output-file=./.env
+chmod 600 ./.env
 ```
+<!-- {: data-highlight="--output-file"} -->
 
 #### Formats
 
@@ -250,6 +253,7 @@ infisical secrets-manager projects get
 # create a project, then link this directory
 infisical secrets-manager projects create --name=my-app
 ```
+<!-- {: data-highlight="projects create"} -->
 
 `projects get <slug-or-id>` also shows the project's environments. `create` adds `dev`, `staging`, and `prod`, and prints the linking `init` command.
 
@@ -267,6 +271,7 @@ infisical secrets-manager environments get
 infisical secrets-manager environments create qa \
   --name="Quality Assurance"
 ```
+<!-- {: data-highlight="environments create"} -->
 
 Every secrets command takes `--env=<slug>`, defaulting to `dev`. Deleting an environment waits 14 days before permanent removal; `--force` deletes immediately.
 
@@ -287,12 +292,13 @@ secrets-management:
       - branch: main
         environment: prod
 ```
+<!-- {: data-highlight="secrets-management:"} -->
 
 Holds no secret values. Environment precedence: `--env`, `INFISICAL_ENVIRONMENT`, branch mapping (`main` → `prod` above), this file, then `dev`.
 
 See: [CLI project configuration](https://infisical.com/docs/cli/project-config)
 
-### Target EU or a self-hosted instance
+### EU or self-hosted instance
 
 ```bash
 infisical login --domain=https://your-instance.example.com

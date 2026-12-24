@@ -4,12 +4,12 @@ link_title: Resume a Shannon scan
 subtitle: Resume with its workspace name
 description: 'Run `npx @keygraph/shannon@latest start -u URL -r /path/to/repo -w q1-audit` to resume a workspace and skip finished agents.'
 layout: snippet
-category: Devops
+category: Security
 parent: /shannon
 last_verified_with: "Shannon CLI 3.7.0."
-created_at: 2026-12-14
-updated: 2026-12-14
-last_verified_at: 2026-12-14
+created_at: 2026-12-17
+updated: 2026-12-17
+last_verified_at: 2026-12-17
 links:
   - title: Workspaces and resuming
     url: https://keygraph.io/docs/how-to/workspaces/
@@ -36,11 +36,11 @@ npx @keygraph/shannon@latest \
 <!-- {: .-snippet} -->
 
 ```bash
-npx @keygraph/shannon scans
+ls ~/.shannon/workspaces
 ```
-<!-- {: data-highlight="shannon scans"} -->
+<!-- {: data-highlight="~/.shannon/workspaces"} -->
 
-**Lists every scan.** Copy the interrupted scan's workspace name into `-w`. See [CLI commands](https://keygraph.io/docs/reference/cli/).
+**Lists saved workspaces.** `scans` omits interrupted runs with no report; list the directory (`./workspaces` in source builds) and copy a name into `-w`. See [Workspaces](https://keygraph.io/docs/how-to/workspaces/).
 
 ### Stop a running scan
 <!-- {: .-snippet} -->

@@ -46,18 +46,6 @@ bazel run //sift:sift.dev -- --only small
 
 **Use `.dev` while editing.** It rechecks changed items, prints goals, and skips tests; `--only` narrows to one function. A normal build gives the verdict. See [Guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#setting-up-a-crate).
 
-### Rebuild on change
-<!-- {: .-snippet} -->
-
-```text
---unproved     skip all proofs
---incremental  rebuild after Enter
---watch        rebuild on file change
-```
-<!-- {: data-highlight="--watch"} -->
-
-**Let the driver rebuild.** `--incremental` rebuilds after Enter and `--watch` on file changes. Both need the crate and library flags shown in the README. See [README](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-without-proofs).
-
 ### Finish with a verdict
 <!-- {: .-snippet} -->
 

@@ -385,6 +385,9 @@ See: [Guide: proofs](https://github.com/anthropics/rattle/blob/main/rattle/docs/
 #### proofs/Invariants.antt
 
 ```antt
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
 from Rattle.sift.crate.given use small-given
 from Rattle.sift.specs use below
 
@@ -404,6 +407,13 @@ See: [Guide: loops](https://github.com/anthropics/rattle/blob/main/rattle/docs/R
 ### Measures and labels
 
 ```antt
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.sift.crate.given use find-given
+from Prim.Native.Nat use ℕ
+from native.List use get_elem?, length
+
 abbrev pub find {𝓁} : find-given {𝓁, _}
 find = record {
   loop-i = λ now. (j : ℕ) → j < now.i
@@ -436,7 +446,7 @@ See: [Guide: prove!](https://github.com/anthropics/rattle/blob/main/rattle/docs/
 ```antt
 pub ruleset default_tactic = (auto, append-nil, append_assoc)
 ```
-<!-- {: data-highlight="append_assoc"} -->
+<!-- {: data-highlight="append-nil; append_assoc"} -->
 
 **Add lemmas to the tactic.** `grind` does no induction, so prove recursive lemmas by cases and add them to the ruleset.
 
@@ -482,7 +492,7 @@ See: [Language guide](https://github.com/anthropics/rattle/blob/main/rattle/docs
 | `x: T` | value | Owned value |
 | `x: &T` | `x.now` | Shared loan; many readers |
 | `x: &mut T` | `x.old`, `x.new` | One writer; before and after |
-| `x: &pin mut T` | `x.reference.now` | Pinned mutable loan |
+| `x: &pin mut T` | `x.old`, `x.new` | Pinned mutable loan |
 | `Box<T>` | `T` | Owned heap value |
 <!-- {: .-headers} -->
 
@@ -817,6 +827,19 @@ rattle_binary(
 <!-- {: data-highlight="whole_program = True"} -->
 
 **Speed after the proof.** `o3` and `whole_program` produce the fastest code; `rattle build --unproved` skips proofs. Unproved builds guarantee nothing, even for safe code.
+
+See: [Building without proofs](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-without-proofs)
+
+### Rebuild flags
+
+| Flag | Effect |
+| --- | --- |
+| `--unproved` | Skip all proofs |
+| `--incremental` | Rebuild after Enter |
+| `--watch` | Rebuild on file change |
+<!-- {: .-headers} -->
+
+`--incremental` and `--watch` keep a `rattle build` process alive and reuse work; pass the crate and library arguments shown in the README.
 
 See: [Building without proofs](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-without-proofs)
 

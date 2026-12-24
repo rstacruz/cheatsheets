@@ -81,11 +81,11 @@ let d = b * b - MaybeNan::new(4.0) * a * c;
 ```rattle
 #[total]
 pub fn low(n: u16) -> u8
-    requires { n <= 255 }
+    requires { n ≤ 255 }
 {
     n as u8
 }
 ```
 <!-- {: data-highlight="n as u8"} -->
 
-**Casts must fit the target.** `n as u8` asks for a proof that `n` fits; add a `requires` bound such as `n <= 255`. See [Operators](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#operators-need-a-proof).
+**Casts must fit the target.** `n as u8` asks for a proof that `n` fits; add a `requires` bound such as `n ≤ 255`. See [Operators](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#operators-need-a-proof).

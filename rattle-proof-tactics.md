@@ -77,6 +77,9 @@ left + right
 <!-- {: .-snippet} -->
 
 ```antt
+from Rattle.core.specs.Lemmas.Auto use auto
+from std.List use append_assoc
+
 pub ruleset default_tactic = (auto, append_assoc)
 ```
 <!-- {: data-highlight="append_assoc"} -->

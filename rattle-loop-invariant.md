@@ -59,6 +59,9 @@ below lim (x ∷ rest) =
 <!-- {: .-snippet} -->
 
 ```antt
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
 from Rattle.sift.crate.given use small-given
 from Rattle.sift.specs use below
 
@@ -77,6 +80,13 @@ small = record {
 <!-- {: .-snippet} -->
 
 ```antt
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.sift.crate.given use find-given
+from Prim.Native.Nat use ℕ
+from native.List use get_elem?, length
+
 abbrev pub find {𝓁} : find-given {𝓁, _}
 find = record {
   loop-i = λ now. (j : ℕ) → j < now.i

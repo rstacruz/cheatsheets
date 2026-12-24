@@ -76,7 +76,13 @@ export const categoryGroups: CategoryGroup[] = [
   {
     title: 'Web frontend',
     icon: 'browser',
-    categories: ['JavaScript frameworks', 'HTML', 'CSS', 'Browser APIs']
+    categories: [
+      'JavaScript frameworks',
+      'React ecosystem',
+      'HTML',
+      'CSS',
+      'Browser APIs'
+    ]
   },
   {
     title: 'Languages',

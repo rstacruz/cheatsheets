@@ -3,7 +3,7 @@ title: TanStack Router vs React Router
 link_title: Router vs React Router
 subtitle: Routing model differences
 logo: { set: simple-icons, name: tanstack }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-router
 description: "Use `createRouter({ routeTree })` for a generated typed tree, versus `createBrowserRouter(routes)` for a route object tree in React Router."

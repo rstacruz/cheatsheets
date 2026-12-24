@@ -3,7 +3,7 @@ title: How to build an Android APK
 link_title: Build an Android APK
 subtitle: Expo and EAS builds
 logo: { set: icon-park-outline, name: android }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-native
 description: "Run `npx expo run:android --variant release` to compile a release APK locally for testing on a device."

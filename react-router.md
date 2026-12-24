@@ -2,7 +2,7 @@
 title: React Router
 subtitle: Routing and data loading
 logo: { set: icon-park-outline, name: router }
-category: JavaScript frameworks
+category: React ecosystem
 created_at: 2015-08-05
 updated: 2026-12-03
 last_verified_at: 2026-12-03

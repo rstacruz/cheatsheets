@@ -3,7 +3,7 @@ title: How to show TanStack Query devtools
 link_title: TanStack Query devtools
 subtitle: Inspect queries and mutations
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-query
 description: 'Install `@tanstack/react-query-devtools` and render `<ReactQueryDevtools initialIsOpen={false} />` inside the provider.'

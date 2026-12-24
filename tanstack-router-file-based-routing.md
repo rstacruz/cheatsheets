@@ -3,7 +3,7 @@ title: How to set up file routes in TanStack Router
 link_title: TanStack Router file routes
 subtitle: Routes from filenames
 logo: { set: simple-icons, name: tanstack }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-router
 description: "Call `tanstackRouter()` before `react()` in Vite, then export `Route` from files under `src/routes/`."

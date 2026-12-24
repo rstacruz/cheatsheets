@@ -3,7 +3,7 @@ title: How to control loader revalidation in React Router
 link_title: React Router revalidation
 subtitle: Refresh loader data
 logo: { set: icon-park-outline, name: router }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-router
 description: 'Call `useRevalidator().revalidate()` manually, or export `shouldRevalidate()` to skip a route loader after an action.'

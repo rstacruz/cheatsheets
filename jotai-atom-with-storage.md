@@ -3,7 +3,7 @@ title: How to persist a Jotai atom to localStorage
 link_title: Jotai atom localStorage
 subtitle: Persist atoms to localStorage
 logo: { set: icon-park-outline, name: save }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /jotai
 description: 'Persist with `atomWithStorage("dark-mode", false)` from `jotai/utils`; it JSON-serializes to localStorage and syncs tabs.'

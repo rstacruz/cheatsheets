@@ -3,7 +3,7 @@ title: How to build nested layouts in TanStack Router
 link_title: TanStack Router nested layouts
 subtitle: Shared layouts
 logo: { set: simple-icons, name: tanstack }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-router
 description: "Wrap child routes in a `route.tsx` file and render `<Outlet />`; pathless layouts use an underscore prefix, like `_authenticated.tsx`."

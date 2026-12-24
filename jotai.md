@@ -2,7 +2,7 @@
 title: Jotai
 subtitle: Atomic React state manager
 logo: { set: icon-park-outline, name: ghost }
-category: JavaScript frameworks
+category: React ecosystem
 created_at: 2026-12-13
 updated: 2026-12-13
 last_verified_at: 2026-12-13

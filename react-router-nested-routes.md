@@ -3,7 +3,7 @@ title: How to nest routes with Outlet in React Router
 link_title: React Router nested routes
 subtitle: Layouts and child routes
 logo: { set: icon-park-outline, name: router }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-router
 description: 'Add `children` to a route and render `<Outlet />` in the parent; use `index: true` for the parent URL.'

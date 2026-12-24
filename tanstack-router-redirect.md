@@ -3,7 +3,7 @@ title: How to redirect in TanStack Router
 link_title: TanStack Router redirects
 subtitle: Guards and redirects
 logo: { set: simple-icons, name: tanstack }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-router
 description: "Throw `redirect({ to: '/login', search: { redirect: location.href } })` from `beforeLoad` to guard a route and return after login."

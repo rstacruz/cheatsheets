@@ -3,7 +3,7 @@ title: How to style components with StyleSheet
 link_title: StyleSheet in React Native
 subtitle: Reusable styles and layout
 logo: { set: icon-park-outline, name: color-card }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-native
 description: "Create named styles with `StyleSheet.create`, then apply them by reference with `styles.title` on a component."

@@ -9,7 +9,7 @@ logo: { set: icon-park-outline, name: rattle }
 description: "State a loop invariant in `proofs/Invariants.antt`, use `now.x-iterator` for a `for` loop, and add a decreasing `loop-i-measure` for a `while`."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-25
 links:
   - title: Loop reference
     url: https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop
@@ -76,7 +76,7 @@ small = record {
 ```
 <!-- {: data-highlight="loop-x"} -->
 
-**Name the loop after `x`.** `now.x-iterator` is the list left; the invariant says `kept` plus what remains below `lim` equals the spec. See [Rattle skill](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md#invariants).
+**File the loop under `small`.** `proofs/Invariants.antt` keeps one record per function; `loop-x` holds the `for x in` invariant and `now.x-iterator` is what remains. See [Rattle skill](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md#invariants).
 
 ### Add a measure
 <!-- {: .-snippet} -->

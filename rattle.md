@@ -6,8 +6,8 @@ subtitle: Rust-like verified language
 logo: { set: icon-park-outline, name: rattle }
 category: C-like
 created_at: 2026-12-24
-updated: 2026-12-24
-last_verified_at: 2026-12-24
+updated: 2026-12-25
+last_verified_at: 2026-12-25
 last_verified_with: "Rattle research preview."
 tier: t1
 fragments:
@@ -65,6 +65,9 @@ links:
 See: [README](https://github.com/anthropics/rattle/blob/main/rattle/README.md)
 
 ### First project
+
+![A Rattle function has four parts: total proves it ends without panicking, the signature names inputs and result, ensures states the promise callers may assume, and the body must prove it.](/assets/illustrations/rattle-contract-anatomy.svg "The mark and contract say what main must prove; the body supplies the value.")
+<!-- {: .-figure } -->
 
 #### src/main.rt
 
@@ -158,6 +161,9 @@ See: [Rust dialect](https://github.com/anthropics/rattle/blob/main/rattle/tests/
 See: [Rust dialect rules](https://github.com/anthropics/rattle/blob/main/rattle/tests/dialect/README.md)
 
 ### Add one contract
+
+![A program in clamp.rs is memory-safe only; renamed clamp.rt with dialect(Rust) and an ensures clause, it keeps memory safety and adds a proved contract.](/assets/illustrations/rattle-dialect-step.svg "The checked-operator dialect stays; the .rt file adds the contract.")
+<!-- {: .-figure } -->
 
 ```rattle
 #![dialect(Rust)]
@@ -409,6 +415,9 @@ See: [Lemma reference](https://github.com/anthropics/rattle/blob/main/skills/rat
 
 ### Open goals and holes
 
+![A .dev run prints an open goal and its facts; when all goals close, a normal bazel build passes; if goals remain, edit and rerun.](/assets/illustrations/rattle-proof-loop.svg ".dev reports open goals; a normal build gives the verdict.")
+<!-- {: .-figure } -->
+
 - `?` leaves a hole; the build prints the goal and the facts to paste.
 - `{! e !}` is a probe: it checks whether `e` fits and reports why not.
 - `.dev` gives no verdict; a normal `bazel build` does.
@@ -422,6 +431,9 @@ See: [Errors and open goals](https://github.com/anthropics/rattle/blob/main/skil
 ## Loop proofs
 
 ### Loop invariants
+
+![Before a pass kept is [2] and x-iterator is [1, 4], with [2] ++ below 4 [1, 4] = [2, 1]; after 1 is pushed, kept is [2, 1] and x-iterator is [4], with [2, 1] ++ below 4 [4] = [2, 1].](/assets/illustrations/rattle-loop-invariant.svg "loop-x in proofs/Invariants.antt holds on every pass; moving 1 from x-iterator to kept preserves the equality.")
+<!-- {: .-figure } -->
 
 #### proofs/Invariants.antt
 
@@ -441,7 +453,18 @@ small = record {
 ```
 <!-- {: data-highlight="loop-x"} -->
 
-**Each loop keeps only its invariant.** A `for` loop is named after its variable; `now.x-iterator` is the rest. Invariants must be `abbrev pub` to unfold.
+#### Parts
+
+| Part | Role |
+| --- | --- |
+| `small` | Function record in `proofs/Invariants.antt` |
+| `loop-x` | Field for the `for x in` loop |
+| `now.x-iterator` | Elements that loop has left |
+| `loop-i-measure` | Measure for a total `while` or `loop` |
+| `abbrev pub` | Lets tactics unfold the record |
+<!-- {: .-headers} -->
+
+**Invariants are proof-side fields.** `proofs/Invariants.antt` pairs each function with one record; loop fields become the goals AnTT must preserve on every iteration.
 
 See: [Guide: loops](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop)
 

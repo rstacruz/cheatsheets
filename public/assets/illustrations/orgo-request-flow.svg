@@ -1,0 +1,67 @@
+<svg class="orgo-request-flow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="CLI, SDK, and MCP clients all call the Orgo API, which runs actions on the computer and returns their result">
+  <style>
+    .orgo-request-flow .panel { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .orgo-request-flow .api { fill: var(--card); stroke: var(--primary); stroke-width: 1.2; }
+    .orgo-request-flow .rule { stroke: var(--border); stroke-width: 1; }
+    .orgo-request-flow .header { font-family: var(--font-body); font-size: 9px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .orgo-request-flow .title { font-family: var(--font-body); font-size: 11px; font-weight: 600; fill: var(--foreground); }
+    .orgo-request-flow .mono { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .orgo-request-flow .mono-small { font-family: var(--font-mono); font-size: 8.8px; fill: var(--foreground); }
+    .orgo-request-flow .mono-mute { font-family: var(--font-mono); font-size: 8.5px; fill: var(--muted-foreground); }
+    .orgo-request-flow .mono-accent { font-family: var(--font-mono); font-size: 8.8px; fill: var(--primary); }
+    .orgo-request-flow .body { font-family: var(--font-body); font-size: 9px; fill: var(--foreground); }
+    .orgo-request-flow .label { font-family: var(--font-body); font-size: 8.5px; fill: var(--muted-foreground); }
+    .orgo-request-flow .arrow { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .orgo-request-flow .head { fill: var(--primary); }
+    .orgo-request-flow .return { stroke: var(--muted-foreground); stroke-width: 1.3; stroke-dasharray: 4 3; fill: none; }
+    .orgo-request-flow .head-return { fill: var(--muted-foreground); }
+  </style>
+
+  <!-- Client panel -->
+  <rect class="panel" x="8" y="20" width="76" height="140" rx="8" />
+  <text class="header" x="16" y="37">CLIENT</text>
+  <line class="rule" x1="10" y1="45" x2="82" y2="45" />
+  <text class="body" x="15" y="68"><tspan class="mono">orgo</tspan> CLI</text>
+  <text class="body" x="15" y="96"><tspan class="mono">MCP</tspan> client</text>
+  <text class="mono-small" x="15" y="124">HTTP / SDK</text>
+
+  <!-- Orgo API panel -->
+  <rect class="api" x="124" y="20" width="144" height="140" rx="10" />
+  <text class="title" x="196" y="38" text-anchor="middle">Orgo API</text>
+  <line class="rule" x1="136" y1="46" x2="256" y2="46" />
+  <text class="mono" x="196" y="68" text-anchor="middle">https://www.orgo.ai/api</text>
+  <text class="mono-small" x="196" y="86" text-anchor="middle">Bearer <tspan class="mono-accent">$ORGO_API_KEY</tspan></text>
+  <text class="mono-mute" x="196" y="104" text-anchor="middle">POST /computers/{id}/...</text>
+
+  <!-- Computer panel -->
+  <rect class="panel" x="296" y="20" width="116" height="140" rx="8" />
+  <text class="header" x="304" y="37">COMPUTER</text>
+  <line class="rule" x1="298" y1="45" x2="410" y2="45" />
+  <text class="mono" x="304" y="60">agent-1</text>
+  <text class="mono" x="304" y="78">screen</text>
+  <text class="mono-mute" x="304" y="89">screenshot · click</text>
+  <text class="mono" x="304" y="107">shell</text>
+  <text class="mono-mute" x="304" y="118">bash · exec</text>
+  <text class="mono" x="304" y="136">disk</text>
+  <text class="mono-mute" x="304" y="147">files</text>
+
+  <!-- Request: client to API -->
+  <line class="arrow" x1="84" y1="90" x2="117" y2="90" />
+  <polygon class="head" points="124,90 117,86.5 117,93.5" />
+  <text class="label" x="104" y="83" text-anchor="middle">request</text>
+
+  <!-- Run: API to computer -->
+  <line class="arrow" x1="268" y1="90" x2="289" y2="90" />
+  <polygon class="head" points="296,90 289,86.5 289,93.5" />
+  <text class="label" x="282" y="83" text-anchor="middle">run</text>
+
+  <!-- Result: computer to API -->
+  <line class="return" x1="296" y1="128" x2="275" y2="128" />
+  <polygon class="head-return" points="268,128 275,124.8 275,131.2" />
+  <text class="label" x="282" y="140" text-anchor="middle">result</text>
+
+  <!-- Result: API to client -->
+  <line class="return" x1="124" y1="128" x2="91" y2="128" />
+  <polygon class="head-return" points="84,128 91,124.8 91,131.2" />
+  <text class="label" x="104" y="140" text-anchor="middle">result</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg class="orgo-agent-loop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="An Orgo chat completion takes a task, screenshots the computer, lets the model decide, runs an action like click or bash, and repeats until it returns a final message">
+  <style>
+    .orgo-agent-loop .box { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .orgo-agent-loop .hub { fill: var(--card); stroke: var(--primary); stroke-width: 1.3; }
+    .orgo-agent-loop .title { font-family: var(--font-body); font-size: 10.5px; font-weight: 600; fill: var(--foreground); }
+    .orgo-agent-loop .sub { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+    .orgo-agent-loop .mono { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .orgo-agent-loop .label { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+    .orgo-agent-loop .arrow { stroke: var(--primary); stroke-width: 1.4; fill: none; stroke-linejoin: round; }
+    .orgo-agent-loop .head { fill: var(--primary); }
+    .orgo-agent-loop .exit { stroke: var(--muted-foreground); stroke-width: 1.3; fill: none; }
+    .orgo-agent-loop .head-exit { fill: var(--muted-foreground); }
+  </style>
+
+  <!-- Entry -->
+  <rect class="box" x="8" y="44" width="84" height="44" rx="8" />
+  <text class="title" x="50" y="62" text-anchor="middle">Task</text>
+  <text class="mono" x="50" y="77" text-anchor="middle">Open Chrome</text>
+
+  <!-- Screenshot -->
+  <rect class="box" x="110" y="44" width="98" height="44" rx="8" />
+  <text class="title" x="159" y="62" text-anchor="middle">Screenshot</text>
+  <text class="sub" x="159" y="77" text-anchor="middle">computer screen</text>
+
+  <!-- Model decides -->
+  <rect class="hub" x="238" y="44" width="102" height="44" rx="8" />
+  <text class="title" x="289" y="62" text-anchor="middle">Model decides</text>
+  <text class="mono" x="289" y="77" text-anchor="middle">orgo-agent</text>
+
+  <!-- Final message -->
+  <rect class="box" x="364" y="44" width="48" height="44" rx="8" />
+  <text class="title" x="388" y="62" text-anchor="middle">Final</text>
+  <text class="sub" x="388" y="77" text-anchor="middle">message</text>
+
+  <!-- Action -->
+  <rect class="box" x="210" y="132" width="158" height="44" rx="8" />
+  <text class="title" x="289" y="149" text-anchor="middle">Action</text>
+  <text class="mono" x="289" y="164" text-anchor="middle">bash, click, type, key</text>
+
+  <!-- Task -> Screenshot -->
+  <line class="arrow" x1="92" y1="66" x2="103" y2="66" />
+  <polygon class="head" points="110,66 103,62.5 103,69.5" />
+
+  <!-- Screenshot -> Model decides -->
+  <line class="arrow" x1="208" y1="66" x2="231" y2="66" />
+  <polygon class="head" points="238,66 231,62.5 231,69.5" />
+
+  <!-- Model decides -> Action -->
+  <line class="arrow" x1="289" y1="88" x2="289" y2="125" />
+  <polygon class="head" points="289,132 285.5,125 292.5,125" />
+  <text class="label" x="297" y="114">runs</text>
+
+  <!-- Action -> Screenshot (repeat) -->
+  <path class="arrow" d="M210 154 H159 V95" />
+  <polygon class="head" points="159,88 155.5,95 162.5,95" />
+  <text class="label" x="184.5" y="146" text-anchor="middle">next step</text>
+
+  <!-- Model decides -> Final message (done) -->
+  <line class="exit" x1="340" y1="66" x2="357" y2="66" />
+  <polygon class="head-exit" points="364,66 357,62.5 357,69.5" />
+  <text class="label" x="352" y="58" text-anchor="middle">done</text>
+</svg>

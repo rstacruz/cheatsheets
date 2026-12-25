@@ -60,7 +60,11 @@ links:
 ```
 <!-- {: data-highlight="./bootstrap.sh"} -->
 
-**Builds `build/rattle` in 4–6 hours.** From `rattle/`, needs x86-64 Linux, AVX2, 16 GiB RAM, network (bootstrap: 32 GiB, 10 GB disk), `gcc`, Bazelisk, rustup. Rebuild: `./bootstrap.sh build/rattle`.
+#### Requirements
+
+- **Base:** x86-64 Linux, AVX2, 16 GiB RAM, 10 GB disk, network, `gcc`, Bazelisk as `bazel`.
+- **Bootstrap:** 32 GiB RAM, `rustup`, Bash 4.4+, GNU coreutils 8.31+, sibling `../antt` and `../x86-model`.
+- **Run from `rattle/`:** `./bootstrap.sh` takes 4–6 hours; rebuild with `./bootstrap.sh build/rattle`.
 
 See: [README](https://github.com/anthropics/rattle/blob/main/rattle/README.md)
 
@@ -99,9 +103,9 @@ rattle_binary(
 | `≡` | Equality in AnTT, Rattle's proof language |
 <!-- {: .-headers} -->
 
-Root is `src/main.rt` or `src/lib.rt`. Outside the repo, load `@rattle//bazel:rules.bzl` and set `local_path_override`; inside, use `//library/std`.
+Root is `src/main.rt` or `src/lib.rt`. Outside the repo, declare `bazel_dep(name = "rattle")` and `local_path_override` in `MODULE.bazel`; use `//library/std` inside.
 
-See: [Crate setup](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#setting-up-a-crate)
+See: [Crate setup](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#setting-up-a-crate), [outside example](https://github.com/anthropics/rattle/blob/main/rattle/tests/outside)
 
 ### Daily commands
 
@@ -206,7 +210,7 @@ See: [Rust habits](https://github.com/anthropics/rattle/blob/main/skills/rattle/
 
 - Keep `.rs` files as they are; Rattle proves them memory safe with no contract.
 - Rename a file to `.rt` with `#![dialect(Rust)]` before adding contracts or marks like `#[total]`.
-- Import `std::lang::rust::native` when a proof needs an `Eq` or `Ord` impl that obeys its laws.
+- Import `std::lang::rust::native` when a proof needs an `Eq` or `Ord` impl that obeys its laws (such as transitivity).
 - A `.rs` crate root is unconfined (may exit or do any IO) and cannot hold contracts or `#[total]`.
 - Plain Rattle code needs `T: Drop` to drop a generic `T`.
 
@@ -258,10 +262,11 @@ larger x y = cond (ltb x y) y x
 | `≡`, `≢` | Equal, not equal |
 | `×`, `⊎` | And, or |
 | `→` | Function type; implies in clauses |
+| `(i : ℕ) → P` | For every natural number `i`, `P` |
 | `⊤`, `⊥` | True, false |
 <!-- {: .-headers} -->
 
-**AnTT is Rattle's proof language.** It only describes math, never runs, and lives in `specs/` and `proofs/`; functions apply by spaces, with no parentheses.
+**AnTT is Rattle's proof language.** It only describes math, never runs, and lives in `specs/` and `proofs/`; functions apply by spaces, and parentheses group arguments.
 
 See: [Guide: contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts)
 
@@ -278,7 +283,7 @@ pub fn halves(n: u8) -> (u8, u8)
 ```
 <!-- {: data-highlight="requires small; ensures sum; ensures ordered"} -->
 
-**Name a clause to cite it.** Proofs refer to goals and facts by name; callers get the promise as a fact without unfolding the body.
+**Callers prove `requires`; the function proves `ensures`.** Naming a clause lets proofs cite it, and callers use an `ensures` without unfolding the body.
 
 See: [Reference: clauses](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#each-clause)
 
@@ -297,7 +302,7 @@ See: [Guide: references](https://github.com/anthropics/rattle/blob/main/rattle/d
 ### Ghost inputs
 
 ```rattle
-pub fn below(value: u8) -> u8
+pub fn bounded(value: u8) -> u8
     ghost limit: { ℕ }
     requires { value < limit }
     ensures { result < limit }
@@ -356,7 +361,7 @@ See: [Guide: invariants](https://github.com/anthropics/rattle/blob/main/rattle/d
 | --- | --- |
 | `#[total]` | Ends, never panics, no IO |
 | `#[never_panics]` | Never panics; may run forever |
-| `#[unconfined]` | May exit or do any IO; no promises |
+| `#[unconfined]` | May exit or do any IO; memory-safe |
 | `#![total]`, `#![never_panics]` | Crate default for unmarked functions |
 <!-- {: .-headers} -->
 
@@ -370,7 +375,7 @@ See: [Guide: invariants](https://github.com/anthropics/rattle/blob/main/rattle/d
 | `canceled { Q }` | If an async future is dropped, `Q` holds |
 <!-- {: .-headers} -->
 
-**Pick the guarantee.** `#[total]` ends, never panics, and does no IO; `#[never_panics]` may run forever. Unmarked code is memory-safe and does no IO, but may panic.
+**Pick the guarantee.** `#[total]` ends and never panics; `#[never_panics]` may run forever. Unmarked code is memory-safe and does no IO, but may panic or run forever.
 
 See: [Reference: clauses](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#contracts)
 
@@ -539,7 +544,7 @@ pub fn find(items: &[u32], key: u32) -> Option<usize>
 ```
 <!-- {: data-highlight="pub fn small; pub fn find"} -->
 
-**See the code.** `small` collects items under `limit`; `find` returns the first matching index. The `ghost` import names `get_elem?` as `item_at`; loop proofs follow.
+**See the code.** `small` collects items under `limit`; `specs.below limit items.now` is that filtered list. `find` returns the first matching index; `item_at` is `get_elem?`.
 
 See: [Guide: loops](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop)
 
@@ -601,7 +606,15 @@ find = record {
 ```
 <!-- {: data-highlight="loop-i-measure"} -->
 
-**Total loops need a measure.** `for` usually needs none; `loop-i` says earlier indices miss `key`; `loop-i-measure` shrinks each pass. A label `'scan: while` names `scan` and `scan-measure`.
+#### Fields
+
+| Field | Meaning |
+| --- | --- |
+| `loop-i` | Earlier indices all miss `key` |
+| `loop-i-measure` | Elements left to scan; decreases |
+<!-- {: .-headers} -->
+
+**Total loops need a measure.** Measures see `&` parameters directly (`now.items`); invariants use `.now`. `for` usually needs none; `'scan: while` names `scan`/`scan-measure`.
 
 See: [Reference: loop measures](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop)
 
@@ -660,7 +673,7 @@ See: [Reference: linear types](https://github.com/anthropics/rattle/blob/main/ra
 - `impl Ord for Point as ByX` adds a named order beside the default.
 - Call `ByX::cmp`, `max::<ByX>(a, b)`, or import `ByX`.
 - A bound plus `#[keyed_by(Ord)]` makes a type hold its chosen impl.
-- A written `PartialEq` or `Ord` must also prove its laws in `proofs/Impls.antt`.
+- A written `PartialEq` or `Ord` states its laws in `specs/Impls.antt` and proves them in `proofs/Impls.antt`.
 
 Named impls let one type have several orders; a type used with one needs both the bound and the keyed-by attribute.
 
@@ -896,7 +909,14 @@ fn writes_it_all()
 ```
 <!-- {: data-highlight="always io { ⊤ }"} -->
 
-**Declare IO in the test.** `⊤` means true (no restriction). `rattle_test` proves `requires io`; unconfined tests with IO can't use `assert!`, so return `u8` instead.
+#### Read it
+
+| Clause | Meaning |
+| --- | --- |
+| `requires io { [] ≡ io.old }` | Test starts with no IO calls |
+| `always io { ⊤ }` | Any IO allowed; `⊤` is true |
+
+`rattle_test` proves `requires io`. Return `u8` (0 on success) in an unconfined crate, where `assert!` prints.
 
 See: [Tests that do IO](https://github.com/anthropics/rattle/blob/main/rattle/tests/runner/README.md#tests-that-do-io)
 
@@ -946,7 +966,7 @@ pub fn greet() -> Result<usize, Errno>
 ```
 <!-- {: data-highlight="requires io { io.old ≡ [] }; ensures io { length io.new ≡ 1 }"} -->
 
-**Contracts can describe system calls.** `requires io` constrains prior calls; `always io` holds after each call; `ensures io` holds on return. `Own` and `Kept` name the claim.
+**Contracts can describe system calls.** `requires io` constrains prior calls; `always io` holds after each call; `ensures io` holds on return. `Own` is the call-log predicate.
 
 See: [IO clauses example](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/cat/src/main.rt)
 

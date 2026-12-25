@@ -60,7 +60,7 @@ links:
 ```
 <!-- {: data-highlight="./bootstrap.sh"} -->
 
-**Builds `build/rattle`.** Needs x86-64 Linux, AVX2, 16 GiB RAM, `gcc`, Bazelisk, and 32 GiB RAM for the 4–6 hour bootstrap. Rebuild later with `./bootstrap.sh build/rattle`.
+**Builds `build/rattle` in 4–6 hours.** From `rattle/`, needs x86-64 Linux, AVX2, 16 GiB RAM, network (bootstrap: 32 GiB, 10 GB disk), `gcc`, Bazelisk, rustup. Rebuild: `./bootstrap.sh build/rattle`.
 
 See: [README](https://github.com/anthropics/rattle/blob/main/rattle/README.md)
 
@@ -90,7 +90,16 @@ rattle_binary(
 ```
 <!-- {: data-highlight="rattle_binary("} -->
 
-A crate's root is `src/main.rt` or `src/lib.rt`; outside the Rattle repo, load `@rattle//bazel:rules.bzl` and point `local_path_override` at your checkout. Replace `@rattle//library/std` with `//library/std` inside the repo.
+#### Read main.rt
+
+| Piece | Meaning |
+| --- | --- |
+| `#[total]` | Ends without panicking |
+| `ensures { result ≡ 0 }` | Promise: `result` (the return value) is 0 |
+| `≡` | Equality in AnTT, Rattle's proof language |
+<!-- {: .-headers} -->
+
+Root is `src/main.rt` or `src/lib.rt`. Outside the repo, load `@rattle//bazel:rules.bzl` and set `local_path_override`; inside, use `//library/std`.
 
 See: [Crate setup](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#setting-up-a-crate)
 
@@ -149,7 +158,7 @@ See: [Rust dialect](https://github.com/anthropics/rattle/blob/main/rattle/tests/
 | --- | --- | --- |
 | Overflow, index, shift | Panics | Proof goal |
 | Float arithmetic | May be NaN | Must not be NaN |
-| Declared types | Dropped like Rust | Linear unless `Drop` or `Copy` |
+| Declared types | Dropped like Rust | Linear (used once) unless `Drop` or `Copy` |
 | Contracts | Not in `.rs`; allowed in `.rt` | `requires` / `ensures` |
 <!-- {: .-headers} -->
 
@@ -173,7 +182,7 @@ pub fn clamp(x: u8) -> u8
 ```
 <!-- {: data-highlight="ensures { result ≤ x }"} -->
 
-**Mix dialect and proof.** A `.rt` file keeps Rust's checked operators while adding contracts, `#[total]`, and marks; the build proves both the guarantee and memory safety.
+**Mix dialect and proof.** A contract is an `ensures` promise; `.rt` adds contracts while keeping Rust's checked operators, and the build proves both promise and memory safety.
 
 See: [Contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts)
 
@@ -183,9 +192,9 @@ See: [Contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUID
 | --- | --- |
 | Let a struct fall out of scope | `#[derive(Drop)]` or `Copy` |
 | Assume `a + b` and `xs[i]` work | Prove no overflow and in bounds |
-| Call `println!` in verified code | `#[unconfined]`, or an IO contract |
-| Add clauses on an impl method | Put a `ghost` member on the trait |
-| Write `Some K` in a clause pattern | Write `types.K`; a name binds |
+| Call `println!` in verified code | `#[unconfined]` (may do IO) or an IO contract |
+| Add clauses on an impl method | Put a proof-only `ghost` member on the trait |
+| Write `Some K` in a clause pattern | Write `types.K` (a constant); a bare name binds |
 | Chain iterators and closures | Prefer `for` loops and `&mut` |
 <!-- {: .-headers} -->
 
@@ -196,9 +205,9 @@ See: [Rust habits](https://github.com/anthropics/rattle/blob/main/skills/rattle/
 ### Move from Rust
 
 - Keep `.rs` files as they are; Rattle proves them memory safe with no contract.
-- Rename a file to `.rt` with `#![dialect(Rust)]` before adding clauses or marks.
-- Import `std::lang::rust::native` when a proof needs lawful `Eq` or `Ord`.
-- A `.rs` crate root is unconfined and cannot hold contracts or `#[total]`.
+- Rename a file to `.rt` with `#![dialect(Rust)]` before adding contracts or marks like `#[total]`.
+- Import `std::lang::rust::native` when a proof needs an `Eq` or `Ord` impl that obeys its laws.
+- A `.rs` crate root is unconfined (may exit or do any IO) and cannot hold contracts or `#[total]`.
 - Plain Rattle code needs `T: Drop` to drop a generic `T`.
 
 See: [Dialect comparison](https://github.com/anthropics/rattle/blob/main/rattle/tests/dialect/README.md)
@@ -217,11 +226,13 @@ pub fn max(x: u8, y: u8) -> u8
 ```
 <!-- {: data-highlight="ensures { result ≡ specs.larger x y }"} -->
 
-**State the promise.** An `ensures` clause is an AnTT (Rattle's proof language) proposition: `result` is the return value. `#[total]` says it ends and never panics.
+**State the promise.** `result` is the return value, `≡` is equality, and `specs.larger` is defined next. `#[total]` says it ends without panicking.
 
 See: [Contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts)
 
 ### Define specs in AnTT
+
+#### specs/Lib.antt
 
 ```antt
 from Prim.Native.Nat use ℕ
@@ -243,9 +254,14 @@ larger x y = cond (ltb x y) y x
 | `cond b y x` | `if b then y else x` |
 | `abbrev pub larger : ℕ → ℕ → ℕ` | Public spec; proofs can unfold it |
 | `larger x y` | Called from Rattle as `specs.larger x y` |
+| --- | --- |
+| `≡`, `≢` | Equal, not equal |
+| `×`, `⊎` | And, or |
+| `→` | Function type; implies in clauses |
+| `⊤`, `⊥` | True, false |
 <!-- {: .-headers} -->
 
-**AnTT is the proof language.** It reads like Lean or Agda, never runs, and describes only the math that contracts and proofs talk about.
+**AnTT is Rattle's proof language.** It only describes math, never runs, and lives in `specs/` and `proofs/`; functions apply by spaces, with no parentheses.
 
 See: [Guide: contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts)
 
@@ -262,7 +278,7 @@ pub fn halves(n: u8) -> (u8, u8)
 ```
 <!-- {: data-highlight="requires small; ensures sum; ensures ordered"} -->
 
-**Name a clause to cite it.** Proofs refer to goals and facts by name; `≡` is equality, `×` is and, `⊎` is or, and `→` implies.
+**Name a clause to cite it.** Proofs refer to goals and facts by name; callers get the promise as a fact without unfolding the body.
 
 See: [Reference: clauses](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#each-clause)
 
@@ -274,7 +290,7 @@ pub fn push(&mut self, v: T)
 ```
 <!-- {: data-highlight="self.new ≡ self.old ++ [ v ]"} -->
 
-**Clauses see models.** A `&` parameter is `x.now`; a `&mut` is `x.old` before and `x.new` after. A `Vec` or array is a list, so `++` appends.
+**Read state as snapshots.** A `&` parameter is `x.now`; a `&mut` is `x.old` before and `x.new` after. A `Vec` is a list, so `++` appends.
 
 See: [Guide: references](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts)
 
@@ -291,7 +307,7 @@ pub fn below(value: u8) -> u8
 ```
 <!-- {: data-highlight="ghost limit: { ℕ }"} -->
 
-**Ghost parameters are for proofs only.** They never run; a caller's `Invariants.antt` supplies the value, and the caller must prove the `requires` for that value.
+**Ghost parameters are for proofs only.** They never run; a caller's `proofs/Invariants.antt` supplies the value, and the caller must prove the `requires` for it.
 
 See: [Reference: each clause](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#each-clause)
 
@@ -322,24 +338,39 @@ impl Even {
 ```
 <!-- {: data-highlight="ghost even: { n % 2 ≡ 0 }; ghost Value = { ℕ }"} -->
 
-**Prove invariants at construction.** Code making or changing an `Even` proves `even`; code receiving one may assume it. `Model` says contracts see an `Even` as a number.
+#### Reading the code
+
+- `ghost` fields exist only in proofs.
+- `ghost Value = { ℕ }` says contracts see an `Even` as a natural number.
+- `ghost Even = { λ n. n }` defines that number from the field `n`; `λ n. n` is like `|n| n`.
+
+**Prove invariants at construction.** Making an `Even` proves `even`; holding one assumes it. `Model` supplies the numeric view.
 
 See: [Guide: invariants](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#invariants-and-models)
 
-### Marks that weaken
+### Marks: total, panic, and IO
+
+#### Main marks
 
 | Mark | Meaning |
 | --- | --- |
-| `#[total]` | Ends and never panics |
-| `#[never_panics]` | May run forever, never panics |
-| `#[unconfined]` | May exit and do any IO; unconfined `main` claims nothing |
+| `#[total]` | Ends, never panics, no IO |
+| `#[never_panics]` | Never panics; may run forever |
+| `#[unconfined]` | May exit or do any IO; no promises |
+| `#![total]`, `#![never_panics]` | Crate default for unmarked functions |
+<!-- {: .-headers} -->
+
+#### Conditions and opt-outs
+
+| Mark | Meaning |
+| --- | --- |
 | `#[partial]` | Cancels a crate's `#![total]` |
 | `total_if { P }` | Ends when `P` holds |
 | `panics_only_if { P }` | If it panics, `P` holds |
 | `canceled { Q }` | If an async future is dropped, `Q` holds |
 <!-- {: .-headers} -->
 
-**Pick the guarantee.** `#[total]` ends without panicking; `#[never_panics]` may run forever. Unmarked code may still panic, and a crate defaults with `#![total]` or `#![never_panics]`.
+**Pick the guarantee.** `#[total]` ends, never panics, and does no IO; `#[never_panics]` may run forever. Unmarked code is memory-safe and does no IO, but may panic.
 
 See: [Reference: clauses](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#contracts)
 
@@ -349,41 +380,31 @@ See: [Reference: clauses](https://github.com/anthropics/rattle/blob/main/rattle/
 
 #### How a proof works
 
-- **Goals:** every promise the compiler cannot prove on its own becomes a goal.
-- **Proofs:** an AnTT proof is a `record` with one field per goal; `?` leaves a hole and prints the goal.
-- **Known facts:** `λ known.` receives the facts available at that point.
+- **Goals:** every promise, bounds check, or loop invariant the compiler cannot prove on its own.
+- **Proofs:** an AnTT proof is a `record` (like a struct) with one field per goal; `?` leaves a hole and prints the goal.
+- **Known facts:** `λ known.` (like `|known|`) receives the facts available at that point.
 - **Tactics:** `grind_qf`, `auto`, and rulesets search for a proof.
 
 #### Where files live
 
-| Path | Holds |
+| Name | Holds |
 | --- | --- |
 | `specs/Lib.antt` | Definitions contracts use |
 | `proofs/Lib.antt` | Goal proofs and default tactic |
+| `Rattle.<crate>.crate.needs` | Generated goal types proofs fill |
+| `Rattle.<crate>.crate.given` | Generated caller facts and invariants |
 | `proofs/Invariants.antt` | Loop invariants and measures |
 | `proofs/Impls.antt` | Laws for written `PartialEq` / `Ord` |
 | `lemmas/` | Proofs other crates may import |
 <!-- {: .-headers} -->
 
-A clause names `specs.NAME`; `types` holds generated type definitions. Impls with the same header are numbered in order, so a test impl comes after the crate's own.
+**Generated names are normal.** A clause names `specs.NAME`; `types` holds type definitions; `crate.needs` and `crate.given` are generated goal and fact modules.
 
 See: [Reference: crate layout](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-crate)
 
-### Default tactic
-
-```antt
-from RattleGenerated.Prelude use ThisTarget
-mod proofs ⦃this_target : ThisTarget⦄ where
-
-pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
-```
-<!-- {: data-highlight="default_tactic"} -->
-
-**Let `auto` close routine goals.** It tries every goal you have not answered; replace it with a ruleset to add list, bit, or float lemmas.
-
-See: [Guide: proofs](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs)
-
 ### Answer one goal
+
+#### proofs/Lib.antt
 
 ```antt
 from RattleGenerated.Prelude use ThisTarget
@@ -400,7 +421,34 @@ max = record { returns = λ known.
 ```
 <!-- {: data-highlight="grind_qf"} -->
 
-**A proof is a record.** Each field answers one named goal; `λ known.` receives the printed facts. `grind_qf` closes equalities and arithmetic; `?` prints an open goal.
+#### Reading the code
+
+| Piece | Meaning |
+| --- | --- |
+| `record { returns = … }` | Proof struct: one field per goal |
+| `λ known.` | Closure receiving the known facts |
+| `known.if-x-y.branch` | Which way `max`'s `if` went |
+| `elim` with `inl` / `inr` | Match on the two branches |
+| `grind_qf` | Closes equalities and arithmetic |
+<!-- {: .-headers} -->
+
+**Boilerplate repeats.** `ThisTarget`, `{𝓁}`, and `Rattle.a.crate.needs` are generated; `a` is the crate name, and this proof fills `max`'s `returns` goal.
+
+See: [Guide: proofs](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs)
+
+### Default tactic
+
+#### proofs/Lib.antt
+
+```antt
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+```
+<!-- {: data-highlight="default_tactic"} -->
+
+**Let `auto` close routine goals.** It tries every goal you have not answered; replace it with a ruleset to add list, bit, or float lemmas.
 
 See: [Guide: proofs](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs)
 
@@ -427,7 +475,7 @@ pub ruleset default_tactic = (auto, append-nil, append_assoc)
 ```
 <!-- {: data-highlight="append-nil; append_assoc"} -->
 
-**Add lemmas to the tactic.** `grind` does no induction, so prove recursive lemmas by cases and add them to the ruleset.
+**Add lemmas to the tactic.** `grind_qf` closes equalities and arithmetic; `grind` searches with lemmas, but does no induction, so prove recursive ones by cases.
 
 See: [Lemma reference](https://github.com/anthropics/rattle/blob/main/skills/rattle/references/lemmas.md)
 
@@ -447,6 +495,53 @@ Open goals are normal: first make the invariant and contracts strong enough, the
 See: [Errors and open goals](https://github.com/anthropics/rattle/blob/main/skills/rattle/references/errors.md)
 
 ## Loop proofs
+
+### Loop functions
+
+#### src/lib.rt
+
+```rattle
+ghost { from native.List use get_elem? as item_at };
+
+#[total]
+pub fn small(items: &[u32], limit: u32) -> Vec<u32>
+    ensures { result ≡ specs.below limit items.now }
+{
+    let mut kept = Vec::new();
+    for &x in items {
+        if x < limit {
+            kept.push(x);
+        }
+    }
+    kept
+}
+
+#[total]
+pub fn find(items: &[u32], key: u32) -> Option<usize>
+    ensures hit {
+        (i : ℕ) → result ≡ Some i
+            → item_at items.now i ≡ Some key
+    }
+    ensures miss {
+        result ≡ None
+            → (i : ℕ) → item_at items.now i ≢ Some key
+    }
+{
+    let mut i = 0;
+    while i < items.len() {
+        if items[i] == key {
+            return Some(i);
+        }
+        i += 1;
+    }
+    None
+}
+```
+<!-- {: data-highlight="pub fn small; pub fn find"} -->
+
+**See the code.** `small` collects items under `limit`; `find` returns the first matching index. The `ghost` import names `get_elem?` as `item_at`; loop proofs follow.
+
+See: [Guide: loops](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop)
 
 ### Loop invariants
 
@@ -475,14 +570,14 @@ small = record {
 
 | Part | Role |
 | --- | --- |
-| `small` | Function record in `proofs/Invariants.antt` |
-| `loop-x` | Field for the `for x in` loop |
-| `now.x-iterator` | Elements that loop has left |
-| `loop-i-measure` | Measure for a total `while` or `loop` |
+| `small` | Proof record for `small` |
+| `loop-x` | Invariant field for `for x in` |
+| `now.x-iterator` | Elements the loop has left |
+| `small-given` | Generated loop facts and parameters |
 | `abbrev pub` | Lets tactics unfold the record |
 <!-- {: .-headers} -->
 
-**Invariants are proof-side fields.** `proofs/Invariants.antt` pairs each function with one record; loop fields become the goals AnTT must preserve on every iteration.
+**Invariants are fields of a proof record.** `λ now.` receives the loop state: `now.kept`, remaining `now.x-iterator`, and parameters `now.limit` and `now.items.now`.
 
 See: [Guide: loops](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop)
 
@@ -506,7 +601,7 @@ find = record {
 ```
 <!-- {: data-highlight="loop-i-measure"} -->
 
-**Termination needs a decreasing measure.** Total `while` and `loop` need `LOOP-measure`; `for` usually needs none. Label a loop (`'scan: while`) to name it.
+**Total loops need a measure.** `for` usually needs none; `loop-i` says earlier indices miss `key`; `loop-i-measure` shrinks each pass. A label `'scan: while` names `scan` and `scan-measure`.
 
 See: [Reference: loop measures](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop)
 
@@ -575,17 +670,7 @@ See: [Named impls](https://github.com/anthropics/rattle/blob/main/rattle/tests/p
 
 ### Operators need proofs
 
-#### Bad
-
-```rattle
-#[total]
-pub fn add(a: u8, b: u8) -> u8 {
-    a + b
-}
-```
-<!-- {: data-highlight="a + b"} -->
-
-#### Good
+#### Good: prove the bound
 
 ```rattle
 #[total]
@@ -596,6 +681,16 @@ pub fn add(a: u8, b: u8) -> u8
 }
 ```
 <!-- {: data-highlight="requires { a + b ≤ 255 }"} -->
+
+#### Bad: open goal
+
+```rattle
+#[total]
+pub fn add(a: u8, b: u8) -> u8 {
+    a + b
+}
+```
+<!-- {: data-highlight="a + b"} -->
 
 #### What each operator needs
 
@@ -609,7 +704,7 @@ pub fn add(a: u8, b: u8) -> u8
 | `f32` / `f64` operator | Result is not NaN |
 <!-- {: .-headers} -->
 
-**No run-time checks.** Without a clause, adding can overflow, leaving an open goal; `requires` discharges it. Use `wrapping_add` to wrap and `MaybeNan<f64>` to allow NaN.
+**No run-time checks.** `requires` makes callers prove the bound; bad `a + b` may overflow and leaves an open goal. `wrapping_add` wraps; `MaybeNan<f64>` allows NaN.
 
 See: [Guide: operators need proofs](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#operators-need-proofs)
 
@@ -801,7 +896,7 @@ fn writes_it_all()
 ```
 <!-- {: data-highlight="always io { ⊤ }"} -->
 
-**Declare IO in the test.** A test calling IO code states `requires io` and `always io`; `rattle_test` proves the precondition. Unconfined crates return `u8` instead.
+**Declare IO in the test.** `⊤` means true (no restriction). `rattle_test` proves `requires io`; unconfined tests with IO can't use `assert!`, so return `u8` instead.
 
 See: [Tests that do IO](https://github.com/anthropics/rattle/blob/main/rattle/tests/runner/README.md#tests-that-do-io)
 

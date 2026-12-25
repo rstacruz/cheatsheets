@@ -25,22 +25,24 @@ links:
 
 ```rattle
 #[total]
-pub fn small(xs: &[u32], lim: u32)
+pub fn small(items: &[u32], limit: u32)
     -> Vec<u32>
-    ensures { result ≡ specs.below lim xs.now }
+    ensures {
+        result ≡ specs.below limit items.now
+    }
 {
     let mut kept = Vec::new();
-    for &x in xs {
-        if x < lim {
+    for &x in items {
+        if x < limit {
             kept.push(x);
         }
     }
     kept
 }
 ```
-<!-- {: data-highlight="for &x in xs"} -->
+<!-- {: data-highlight="for &x in items"} -->
 
-**Loop over the slice.** `for &x in xs` borrows the list to read; the spec says the result is every element under `lim`. See [Guide: contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts).
+**Loop over the slice.** `for &x in items` borrows the list to read; the spec says the result is every element under `limit`. See [Guide: contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts).
 
 ### Define the spec
 <!-- {: .-snippet} -->
@@ -70,8 +72,8 @@ from Rattle.sift.specs use below
 abbrev pub small {𝓁} : small-given {𝓁, _}
 small = record {
   loop-x = λ now.
-    now.kept ++ below now.lim now.x-iterator
-      ≡ below now.lim now.xs.now;
+    now.kept ++ below now.limit now.x-iterator
+      ≡ below now.limit now.items.now;
 }
 ```
 <!-- {: data-highlight="loop-x"} -->

@@ -14,7 +14,7 @@
 
   <rect class="frame" x="6" y="18" width="176" height="132" rx="9" />
   <text class="mute tag" x="18" y="38">BEFORE</text>
-  <text class="mute mono" x="170" y="38" text-anchor="end">lim = 4</text>
+  <text class="mute mono" x="170" y="38" text-anchor="end">limit = 4</text>
 
   <text class="mute mono" x="18" y="62">kept</text>
   <text class="ink mono" x="170" y="62" text-anchor="end">[2]</text>
@@ -32,7 +32,7 @@
 
   <rect class="frame" x="238" y="18" width="176" height="132" rx="9" />
   <text class="mute tag" x="250" y="38">AFTER</text>
-  <text class="mute mono" x="402" y="38" text-anchor="end">lim = 4</text>
+  <text class="mute mono" x="402" y="38" text-anchor="end">limit = 4</text>
 
   <text class="mute mono" x="250" y="62">kept</text>
   <text class="ink mono" x="402" y="62" text-anchor="end">[2, <tspan class="accent">1</tspan>]</text>
@@ -43,5 +43,5 @@
   <text class="mute mono" x="250" y="116">[2, 1] ++ below 4 [4]</text>
   <text class="ink mono" x="250" y="134">= [2, 1]</text>
 
-  <text class="ink mono" x="210" y="172" text-anchor="middle">loop-x: kept ++ below lim x-iterator ≡ below lim items</text>
+  <text class="ink mono" x="210" y="172" text-anchor="middle">loop-x: kept ++ below limit x-iterator ≡ below limit items</text>
 </svg>

@@ -12,26 +12,28 @@
     .ill-rattle-dialect .tag { font-size: 8.5px; }
   </style>
 
-  <rect class="frame" x="6" y="18" width="170" height="146" rx="9" />
-  <text class="ink mono" x="18" y="38">clamp.rs</text>
-  <text class="mute mono" x="18" y="62">fn clamp(x: u8) -&gt; u8 {</text>
-  <text class="ink mono" x="18" y="78">  if x &lt; 10 { x }</text>
-  <text class="ink mono" x="18" y="94">  else { 10 }</text>
-  <text class="ink mono" x="18" y="110">}</text>
-  <text class="mute tag" x="18" y="150">memory-safe only</text>
+  <rect class="frame" x="6" y="14" width="170" height="156" rx="9" />
+  <text class="ink mono" x="18" y="34">clamp.rs</text>
+  <text class="mute mono" x="18" y="56">fn clamp(x: u8) -&gt; u8 {</text>
+  <text class="ink mono" x="40" y="72">if x &lt; 10 { x }</text>
+  <text class="ink mono" x="40" y="88">else { 10 }</text>
+  <text class="ink mono" x="18" y="104">}</text>
+  <text class="mute tag" x="18" y="158">memory-safe only</text>
 
   <path class="wire" d="M178 88 H236" />
   <polygon class="head" points="242,88 235,84.5 235,91.5" />
   <text class="ink" x="210" y="76" text-anchor="middle">rename .rt</text>
   <text class="mute" x="210" y="106" text-anchor="middle">+ contract</text>
 
-  <rect class="frame" x="244" y="18" width="170" height="146" rx="9" />
-  <text class="ink mono" x="256" y="38">clamp.rt</text>
-  <text class="accent mono" x="256" y="60">#![dialect(Rust)]</text>
-  <text class="ink mono" x="256" y="76">fn clamp(x: u8) -&gt; u8</text>
-  <rect class="promise" x="252" y="80" width="154" height="17" rx="3" />
-  <text class="accent mono" x="256" y="92">  ensures { result ≤ x }</text>
-  <text class="ink mono" x="256" y="108">{ if x &lt; 10 { x }</text>
-  <text class="ink mono" x="256" y="124">  else { 10 } }</text>
-  <text class="mute tag" x="256" y="150">memory-safe + contract</text>
+  <rect class="frame" x="244" y="14" width="170" height="156" rx="9" />
+  <text class="ink mono" x="256" y="34">clamp.rt</text>
+  <text class="accent mono" x="256" y="50">#![dialect(Rust)]</text>
+  <text class="ink mono" x="256" y="64">fn clamp(x: u8) -&gt; u8</text>
+  <rect class="promise" x="270" y="67" width="136" height="15" rx="3" />
+  <text class="accent mono" x="278" y="78">ensures { result ≤ x }</text>
+  <text class="ink mono" x="256" y="92">{</text>
+  <text class="ink mono" x="278" y="106">if x &lt; 10 { x }</text>
+  <text class="ink mono" x="278" y="120">else { 10 }</text>
+  <text class="ink mono" x="256" y="134">}</text>
+  <text class="mute tag" x="256" y="158">memory-safe + contract</text>
 </svg>

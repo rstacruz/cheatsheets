@@ -66,9 +66,6 @@ See: [README](https://github.com/anthropics/rattle/blob/main/rattle/README.md)
 
 ### First project
 
-![A Rattle function has four parts: total proves it ends without panicking, the signature names inputs and result, ensures states the promise callers may assume, and the body must prove it.](/assets/illustrations/rattle-contract-anatomy.svg "The mark and contract say what main must prove; the body supplies the value.")
-<!-- {: .-figure } -->
-
 #### src/main.rt
 
 ```rattle
@@ -220,7 +217,7 @@ pub fn max(x: u8, y: u8) -> u8
 ```
 <!-- {: data-highlight="ensures { result ≡ specs.larger x y }"} -->
 
-**State the promise.** `result` is the return value; `#[total]` says the function ends and never panics. Without a mark it may panic or run forever.
+**State the promise.** An `ensures` clause is an AnTT (Rattle's proof language) proposition: `result` is the return value. `#[total]` says it ends and never panics.
 
 See: [Contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts)
 
@@ -236,7 +233,19 @@ larger x y = cond (ltb x y) y x
 ```
 <!-- {: data-highlight="abbrev pub larger"} -->
 
-**Write the vocabulary in AnTT.** Clauses call `specs.larger` from `specs/Lib.antt`; AnTT applies functions by spaces (`larger x y`), so there are no parentheses.
+#### Reading the code
+
+| Piece | Meaning |
+| --- | --- |
+| `from … use …` | Import names from a library |
+| `ℕ` | Natural numbers |
+| `ltb x y` | `x < y` |
+| `cond b y x` | `if b then y else x` |
+| `abbrev pub larger : ℕ → ℕ → ℕ` | Public spec; proofs can unfold it |
+| `larger x y` | Called from Rattle as `specs.larger x y` |
+<!-- {: .-headers} -->
+
+**AnTT is the proof language.** It reads like Lean or Agda, never runs, and describes only the math that contracts and proofs talk about.
 
 See: [Guide: contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts)
 
@@ -330,13 +339,22 @@ See: [Guide: invariants](https://github.com/anthropics/rattle/blob/main/rattle/d
 | `canceled { Q }` | If an async future is dropped, `Q` holds |
 <!-- {: .-headers} -->
 
-By default a function has no undefined behavior and does no IO, but may panic or not return. A crate can set `#![total]` or `#![never_panics]` as default.
+**Pick the guarantee.** `#[total]` ends without panicking; `#[never_panics]` may run forever. Unmarked code may still panic, and a crate defaults with `#![total]` or `#![never_panics]`.
 
 See: [Reference: clauses](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#contracts)
 
 ## Proofs
 
-### Proof files
+### Proofs at a glance
+
+#### How a proof works
+
+- **Goals:** every promise the compiler cannot prove on its own becomes a goal.
+- **Proofs:** an AnTT proof is a `record` with one field per goal; `?` leaves a hole and prints the goal.
+- **Known facts:** `λ known.` receives the facts available at that point.
+- **Tactics:** `grind_qf`, `auto`, and rulesets search for a proof.
+
+#### Where files live
 
 | Path | Holds |
 | --- | --- |
@@ -557,6 +575,30 @@ See: [Named impls](https://github.com/anthropics/rattle/blob/main/rattle/tests/p
 
 ### Operators need proofs
 
+#### Bad
+
+```rattle
+#[total]
+pub fn add(a: u8, b: u8) -> u8 {
+    a + b
+}
+```
+<!-- {: data-highlight="a + b"} -->
+
+#### Good
+
+```rattle
+#[total]
+pub fn add(a: u8, b: u8) -> u8
+    requires { a + b ≤ 255 }
+{
+    a + b
+}
+```
+<!-- {: data-highlight="requires { a + b ≤ 255 }"} -->
+
+#### What each operator needs
+
 | Expression | You prove |
 | --- | --- |
 | `a + b`, `a - b`, `a * b`, `-a` | No overflow |
@@ -567,7 +609,7 @@ See: [Named impls](https://github.com/anthropics/rattle/blob/main/rattle/tests/p
 | `f32` / `f64` operator | Result is not NaN |
 <!-- {: .-headers} -->
 
-None of these has a run-time check. Use `wrapping_add` for wrapping, `MaybeNan<f64>` to allow NaN, and `requires` to give callers bounds.
+**No run-time checks.** Without a clause, adding can overflow, leaving an open goal; `requires` discharges it. Use `wrapping_add` to wrap and `MaybeNan<f64>` to allow NaN.
 
 See: [Guide: operators need proofs](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#operators-need-proofs)
 

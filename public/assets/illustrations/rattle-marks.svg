@@ -1,0 +1,71 @@
+<svg class="ill-rattle-marks" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-rattle-marks .frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-rattle-marks .rowline { stroke: var(--border); stroke-width: 1; }
+    .ill-rattle-marks .top { fill: var(--primary); fill-opacity: .05; }
+    .ill-rattle-marks .base { fill: var(--primary); fill-opacity: .07; }
+    .ill-rattle-marks .ink { fill: var(--foreground); }
+    .ill-rattle-marks .mute { fill: var(--muted-foreground); }
+    .ill-rattle-marks .yes-bg { fill: var(--primary); fill-opacity: .14; }
+    .ill-rattle-marks .yes-mark { fill: none; stroke: var(--primary); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-rattle-marks text { font-family: var(--font-body); font-size: 9px; }
+    .ill-rattle-marks .mono { font-family: var(--font-mono); font-size: 9.2px; }
+    .ill-rattle-marks .tag { font-size: 7.6px; letter-spacing: .07em; }
+    .ill-rattle-marks .cell { font-size: 8.6px; }
+  </style>
+
+  <text class="mute tag" x="24" y="18">PROMISE</text>
+  <text class="mute tag" x="193" y="18" text-anchor="middle">ENDS</text>
+  <text class="mute tag" x="279" y="18" text-anchor="middle">NEVER PANICS</text>
+  <text class="mute tag" x="365" y="18" text-anchor="middle">NO IO</text>
+
+  <rect class="frame" x="12" y="28" width="396" height="120" rx="8" />
+  <path class="top" d="M20 29 H400 A7 7 0 0 1 407 36 V58 H13 V36 A7 7 0 0 1 20 29 Z" />
+  <path class="rowline" d="M12 58 H408 M12 88 H408 M12 118 H408" />
+
+  <text class="ink mono" x="24" y="46">#[total]</text>
+  <text class="ink mono" x="24" y="76">#[never_panics]</text>
+  <text class="mute mono" x="24" y="106">unmarked</text>
+  <text class="ink mono" x="24" y="136">#[unconfined]</text>
+
+  <g transform="translate(193,43)">
+    <circle class="yes-bg" r="7" />
+    <path class="yes-mark" d="M-3 0 l2 2 l4 -4" />
+  </g>
+  <g transform="translate(279,43)">
+    <circle class="yes-bg" r="7" />
+    <path class="yes-mark" d="M-3 0 l2 2 l4 -4" />
+  </g>
+  <g transform="translate(365,43)">
+    <circle class="yes-bg" r="7" />
+    <path class="yes-mark" d="M-3 0 l2 2 l4 -4" />
+  </g>
+
+  <text class="mute cell" x="193" y="76" text-anchor="middle">may loop</text>
+  <g transform="translate(279,73)">
+    <circle class="yes-bg" r="7" />
+    <path class="yes-mark" d="M-3 0 l2 2 l4 -4" />
+  </g>
+  <g transform="translate(365,73)">
+    <circle class="yes-bg" r="7" />
+    <path class="yes-mark" d="M-3 0 l2 2 l4 -4" />
+  </g>
+
+  <text class="mute cell" x="193" y="106" text-anchor="middle">may loop</text>
+  <text class="mute cell" x="279" y="106" text-anchor="middle">may panic</text>
+  <g transform="translate(365,103)">
+    <circle class="yes-bg" r="7" />
+    <path class="yes-mark" d="M-3 0 l2 2 l4 -4" />
+  </g>
+
+  <text class="mute cell" x="193" y="136" text-anchor="middle">may loop</text>
+  <text class="mute cell" x="279" y="136" text-anchor="middle">may panic</text>
+  <text class="mute cell" x="365" y="136" text-anchor="middle">may do IO</text>
+
+  <rect class="base" x="12" y="160" width="396" height="30" rx="8" />
+  <g transform="translate(34,175)">
+    <circle class="yes-bg" r="7" />
+    <path class="yes-mark" d="M-3 0 l2 2 l4 -4" />
+  </g>
+  <text class="ink" x="48" y="178">memory safety is always proved</text>
+</svg>

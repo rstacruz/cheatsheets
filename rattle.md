@@ -355,27 +355,32 @@ See: [Guide: invariants](https://github.com/anthropics/rattle/blob/main/rattle/d
 
 ### Marks: total, panic, and IO
 
-#### Main marks
+![Total promises an end, no panic, and no IO; never_panics promises no panic and no IO but may loop; unmarked code may panic or loop; unconfined may also do IO — and every one stays memory-safe. Unmarked code in a plain .rt crate also does no IO.](/assets/illustrations/rattle-marks.svg "All marks keep memory safety; in a plain .rt crate, unmarked code also does no IO.")
+<!-- {: .-figure } -->
 
-| Mark | Meaning |
+#### Words used here
+
+| Word | Meaning |
 | --- | --- |
-| `#[total]` | Ends, never panics, no IO |
-| `#[never_panics]` | Never panics; may run forever |
-| `#[unconfined]` | May exit or do any IO; memory-safe |
-| `#![total]`, `#![never_panics]` | Crate default for unmarked functions |
+| `panic` | Aborts the process immediately; it cannot be caught |
+| `IO` | System calls such as `println!`, files, network, or exit |
+| `ends` | Returns instead of looping forever |
+| `memory-safe` | No out-of-bounds access, use-after-free, or undefined behavior |
 <!-- {: .-headers} -->
 
-#### Conditions and opt-outs
+#### Crate defaults and opt-outs
 
 | Mark | Meaning |
 | --- | --- |
+| `#![total]`, `#![never_panics]` | Crate default for unmarked functions |
+| `.rs` root or `#![dialect(Rust)]` | Crate defaults to unconfined (may do IO or exit) |
 | `#[partial]` | Cancels a crate's `#![total]` |
 | `total_if { P }` | Ends when `P` holds |
 | `panics_only_if { P }` | If it panics, `P` holds |
 | `canceled { Q }` | If an async future is dropped, `Q` holds |
 <!-- {: .-headers} -->
 
-**Pick the guarantee.** `#[total]` ends and never panics; `#[never_panics]` may run forever. Unmarked code is memory-safe and does no IO, but may panic or run forever.
+**Pick the guarantee.** `#[total]` ends and never panics; `#[never_panics]` may loop. In plain `.rt` crates, unmarked code is memory-safe, no IO; `#[unconfined]` may do IO or exit.
 
 See: [Reference: clauses](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#contracts)
 
@@ -383,12 +388,15 @@ See: [Reference: clauses](https://github.com/anthropics/rattle/blob/main/rattle/
 
 ### Proofs at a glance
 
+![An open goal for max's returns clause shows the facts x < y and result ≡ y, and what to prove: result ≡ specs.larger x y. grind_qf closes it, leaving no goals.](/assets/illustrations/rattle-goal.svg "A goal is what remains to prove; here elim picked max's x < y branch, and grind_qf closed it.")
+<!-- {: .-figure } -->
+
 #### How a proof works
 
-- **Goals:** every promise, bounds check, or loop invariant the compiler cannot prove on its own.
-- **Proofs:** an AnTT proof is a `record` (like a struct) with one field per goal; `?` leaves a hole and prints the goal.
-- **Known facts:** `λ known.` (like `|known|`) receives the facts available at that point.
-- **Tactics:** `grind_qf`, `auto`, and rulesets search for a proof.
+- **Goal:** one fact the compiler asks you to prove, from `ensures`, an operator, or a loop invariant. The compiler names it (for example `returns`), lists what you know, then what is left to prove.
+- **Facts:** what is known at that point; `λ known.` (like `|known|`) receives them, such as `known.if-x-y.branch` (which way an `if` went).
+- **Tactic:** a proof step that closes or splits a goal. `grind_qf` closes arithmetic; `elim` splits on branches. `auto` tries goals you leave unanswered.
+- **Proof:** a `record` (like an object with one field per goal); `?` leaves a hole and prints the goal for you.
 
 #### Where files live
 
@@ -430,14 +438,18 @@ max = record { returns = λ known.
 
 | Piece | Meaning |
 | --- | --- |
-| `record { returns = … }` | Proof struct: one field per goal |
+| `needs.max-needs` | Generated type with one field per goal (`returns`) |
+| `record { returns = … }` | Proof value: fills every goal field |
 | `λ known.` | Closure receiving the known facts |
 | `known.if-x-y.branch` | Which way `max`'s `if` went |
 | `elim` with `inl` / `inr` | Match on the two branches |
 | `grind_qf` | Closes equalities and arithmetic |
+| --- | --- |
+| `Rattle.a.crate.needs` | Generated goal module; `a` is the crate name |
+| `ThisTarget`, `{𝓁}` | Generated boilerplate; copy them |
 <!-- {: .-headers} -->
 
-**Boilerplate repeats.** `ThisTarget`, `{𝓁}`, and `Rattle.a.crate.needs` are generated; `a` is the crate name, and this proof fills `max`'s `returns` goal.
+**This proves the figure's goal.** `returns` is the goal field; `elim` picks the branch, and `grind_qf` closes it.
 
 See: [Guide: proofs](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs)
 

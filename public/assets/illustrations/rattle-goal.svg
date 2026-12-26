@@ -16,22 +16,23 @@
   </style>
 
   <rect class="panel" x="12" y="12" width="396" height="130" rx="6" />
-  <text class="header" x="26" y="30">BEFORE · OPEN GOAL</text>
-  <text class="label" x="341" y="30" text-anchor="end">goal:</text>
+  <text class="header" x="26" y="30">OPEN GOAL</text>
+  <text class="label" x="341" y="30" text-anchor="end">name:</text>
   <text class="ctx" x="394" y="30" text-anchor="end">returns</text>
 
-  <text class="label" x="26" y="51">FACTS YOU KNOW</text>
+  <text class="label" x="26" y="51">FACTS · WHAT YOU KNOW</text>
   <text class="ctx" x="26" y="69">x &lt; y</text>
   <text class="ctx" x="26" y="85">result ≡ y</text>
 
   <line class="rule" x1="26" y1="97" x2="394" y2="97" />
-  <text class="label" x="26" y="113">TO PROVE</text>
+  <text class="label" x="26" y="113">GOAL · WHAT TO PROVE</text>
   <text class="goal" x="26" y="132">result ≡ specs.larger x y</text>
 
   <line class="arrow" x1="210" y1="142" x2="210" y2="174" />
   <path class="head" d="M210 181.25 l-4.5 -7.5 h9 z" />
-  <text class="tactic" x="222" y="162">grind_qf</text>
-  <text class="note" x="286" y="162">closes the goal</text>
+  <text class="label" x="222" y="151">TACTIC</text>
+  <text class="tactic" x="222" y="166">grind_qf</text>
+  <text class="note" x="290" y="166">closes the goal</text>
 
   <rect class="panel" x="12" y="182" width="396" height="50" rx="6" />
   <text class="header" x="26" y="200">AFTER</text>
@@ -40,5 +41,5 @@
     <path class="yes-mark" d="M-3.5 0 l2.3 2.3 l4.6 -4.6" />
   </g>
   <text class="done" x="198" y="220">No goals</text>
-  <text class="note" x="272" y="220">the goal is proved</text>
+  <text class="note" x="272" y="220">nothing left to prove</text>
 </svg>

@@ -1,5 +1,6 @@
 import rehypeShiki from '@shikijs/rehype'
 import rehypeParse from 'rehype-parse'
+import { bundledLanguages } from 'shiki'
 import rehypeStringify from 'rehype-stringify'
 import type { Element, ElementContent, Properties, Root } from 'hast'
 import { unified } from 'unified'
@@ -10,9 +11,16 @@ import { renderMarkdown } from './index'
 import { insertIntroCard, type IntroOptions } from './intro'
 import { devhintsTheme } from './theme'
 import { plugin as rehypeSectionize } from '@rstacruz/rehype-sectionize'
+// Official AnTT grammar from anthropics/rattle (Apache-2.0)
+import anttGrammar from './antt.tmLanguage.json'
+
+const BUNDLED_LANGUAGES = Object.keys(bundledLanguages) as Array<
+  keyof typeof bundledLanguages
+>
 
 const SHIKI_CONFIG = {
   theme: devhintsTheme,
+  langs: [...BUNDLED_LANGUAGES, anttGrammar],
   langAlias: {
     blood: 'rust',
     dosini: 'ini',

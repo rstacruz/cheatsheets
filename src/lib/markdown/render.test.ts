@@ -417,6 +417,22 @@ describe('shiki highlighting', () => {
     expect(html).toContain('color:var(--')
   })
 
+  it('highlights antt fences with the AnTT grammar', async () => {
+    const { html } = await render(
+      [
+        '### One',
+        '',
+        '```antt',
+        '-- proof',
+        'from std.Logic use inl',
+        '```'
+      ].join('\n')
+    )
+    expect(html).toContain('language-antt')
+    expect(html).toContain('color:var(--syntax-comment)')
+    expect(html).toContain('color:var(--link)')
+  })
+
   it('renders textile and nohighlight fences plain via the fallback', async () => {
     const { html } = await render(
       [

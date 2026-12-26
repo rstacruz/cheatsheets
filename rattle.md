@@ -388,14 +388,14 @@ See: [Reference: clauses](https://github.com/anthropics/rattle/blob/main/rattle/
 
 ### Proofs at a glance
 
-![An open goal for max's returns clause shows the facts x < y and result ≡ y, and what to prove: result ≡ specs.larger x y. grind_qf closes it, leaving no goals.](/assets/illustrations/rattle-goal.svg "A goal is what remains to prove; here elim picked max's x < y branch, and grind_qf closed it.")
+![An open goal for max's returns clause: facts x < y and result ≡ y, goal result ≡ specs.larger x y. The tactic grind_qf closes the goal, leaving no goals.](/assets/illustrations/rattle-goal.svg "A goal is a proof obligation; a tactic is a proof step. Here elim picked max's x < y branch, and the tactic grind_qf closed the goal from the facts.")
 <!-- {: .-figure } -->
 
 #### How a proof works
 
-- **Goal:** one fact the compiler asks you to prove, from `ensures`, an operator, or a loop invariant. The compiler names it (for example `returns`), lists what you know, then what is left to prove.
+- **Goal:** a proof obligation: given these facts, prove this proposition. It comes from `ensures`, an operator, or a loop invariant; the compiler names it (for example `returns`) and lists what you know, then what is left to prove.
 - **Facts:** what is known at that point; `λ known.` (like `|known|`) receives them, such as `known.if-x-y.branch` (which way an `if` went).
-- **Tactic:** a proof step that closes or splits a goal. `grind_qf` closes arithmetic; `elim` splits on branches. `auto` tries goals you leave unanswered.
+- **Tactic:** a proof step that fills or splits a goal. `grind_qf` is a tactic: it closes a goal when the facts alone prove it by equalities, arithmetic, and case splits; `elim` splits on branches; `auto` tries goals you leave unanswered.
 - **Proof:** a `record` (like an object with one field per goal); `?` leaves a hole and prints the goal for you.
 
 #### Where files live
@@ -442,14 +442,14 @@ max = record { returns = λ known.
 | `record { returns = … }` | Proof value: fills every goal field |
 | `λ known.` | Closure receiving the known facts |
 | `known.if-x-y.branch` | Which way `max`'s `if` went |
-| `elim` with `inl` / `inr` | Match on the two branches |
-| `grind_qf` | Closes equalities and arithmetic |
+| `elim` with `inl` / `inr` | Tactic: matches the two branches |
+| `grind_qf` | Tactic: closes equalities and arithmetic from facts alone |
 | --- | --- |
 | `Rattle.a.crate.needs` | Generated goal module; `a` is the crate name |
 | `ThisTarget`, `{𝓁}` | Generated boilerplate; copy them |
 <!-- {: .-headers} -->
 
-**This proves the figure's goal.** `returns` is the goal field; `elim` picks the branch, and `grind_qf` closes it.
+**Tactics split and close the goal.** `returns` is the goal field; `elim` splits it by branch, and `grind_qf` closes each arm from the facts.
 
 See: [Guide: proofs](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs)
 
@@ -492,7 +492,7 @@ pub ruleset default_tactic = (auto, append-nil, append_assoc)
 ```
 <!-- {: data-highlight="append-nil; append_assoc"} -->
 
-**Add lemmas to the tactic.** `grind_qf` closes equalities and arithmetic; `grind` searches with lemmas, but does no induction, so prove recursive ones by cases.
+**Add lemmas to the tactic.** `grind_qf` uses facts and arithmetic alone; `grind` also uses listed lemmas but does no induction, so prove recursive ones by cases.
 
 See: [Lemma reference](https://github.com/anthropics/rattle/blob/main/skills/rattle/references/lemmas.md)
 

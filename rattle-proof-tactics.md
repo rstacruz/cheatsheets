@@ -59,7 +59,7 @@ max = record { returns = λ known.
 ```
 <!-- {: data-highlight="elim known.if-x-y.branch"} -->
 
-**Split on a branch.** `elim` matches the branch recorded in `known`; `grind_qf` closes each arm from equalities and linear arithmetic. See [Proofs guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs).
+**Tactics split and close the goal.** `elim` matches the branch recorded in `known`; `grind_qf` closes each arm from facts, equalities, and linear arithmetic. See [Proofs guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#proofs).
 
 ### State a fact once
 <!-- {: .-snippet} -->

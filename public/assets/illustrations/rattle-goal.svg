@@ -1,0 +1,45 @@
+<svg class="ill-rattle-goal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 244">
+  <style>
+    .ill-rattle-goal .panel { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-rattle-goal .rule { stroke: var(--border); stroke-width: 1; }
+    .ill-rattle-goal .header { font-family: var(--font-body); font-size: 8px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .ill-rattle-goal .label { font-family: var(--font-body); font-size: 8px; letter-spacing: .06em; fill: var(--muted-foreground); }
+    .ill-rattle-goal .ctx { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .ill-rattle-goal .goal { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .ill-rattle-goal .tactic { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .ill-rattle-goal .arrow { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+    .ill-rattle-goal .head { fill: var(--primary); }
+    .ill-rattle-goal .done { font-family: var(--font-mono); font-size: 13px; fill: var(--primary); font-weight: 600; }
+    .ill-rattle-goal .note { font-family: var(--font-body); font-size: 8px; fill: var(--muted-foreground); }
+    .ill-rattle-goal .yes-bg { fill: var(--primary); fill-opacity: .14; }
+    .ill-rattle-goal .yes-mark { fill: none; stroke: var(--primary); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <rect class="panel" x="12" y="12" width="396" height="130" rx="6" />
+  <text class="header" x="26" y="30">OPEN GOAL</text>
+  <text class="label" x="341" y="30" text-anchor="end">name:</text>
+  <text class="ctx" x="394" y="30" text-anchor="end">returns</text>
+
+  <text class="label" x="26" y="51">FACTS · WHAT YOU KNOW</text>
+  <text class="ctx" x="26" y="69">x &lt; y</text>
+  <text class="ctx" x="26" y="85">result ≡ y</text>
+
+  <line class="rule" x1="26" y1="97" x2="394" y2="97" />
+  <text class="label" x="26" y="113">GOAL · WHAT TO PROVE</text>
+  <text class="goal" x="26" y="132">result ≡ specs.larger x y</text>
+
+  <line class="arrow" x1="210" y1="142" x2="210" y2="174" />
+  <path class="head" d="M210 181.25 l-4.5 -7.5 h9 z" />
+  <text class="label" x="222" y="151">TACTIC</text>
+  <text class="tactic" x="222" y="166">grind_qf</text>
+  <text class="note" x="290" y="166">closes the goal</text>
+
+  <rect class="panel" x="12" y="182" width="396" height="50" rx="6" />
+  <text class="header" x="26" y="200">AFTER</text>
+  <g transform="translate(181,216)">
+    <circle class="yes-bg" r="8" />
+    <path class="yes-mark" d="M-3.5 0 l2.3 2.3 l4.6 -4.6" />
+  </g>
+  <text class="done" x="198" y="220">No goals</text>
+  <text class="note" x="272" y="220">nothing left to prove</text>
+</svg>

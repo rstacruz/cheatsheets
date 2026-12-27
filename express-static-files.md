@@ -9,7 +9,8 @@ parent: /express
 description: "Serve `public` at the root with `app.use(express.static('public'))`; an `index.html` in that folder answers `/`."
 created_at: 2026-11-26
 updated: 2026-11-28
-last_verified_with: "Express 5.3.0, Node 26.13.1."
+last_verified_at: 2026-12-28
+last_verified_with: "Express 5.3.0, Node 26.15.1."
 keywords: [express static files, express.static, express public folder]
 links:
   - title: Serving static files

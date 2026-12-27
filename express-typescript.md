@@ -9,7 +9,8 @@ parent: /express
 description: "Run `npm i express` and `npm i -D typescript @types/express @types/node` to install Express with type definitions for editors."
 created_at: 2026-11-26
 updated: 2026-11-28
-last_verified_with: "Express 5.3.0, TypeScript 7.0.2, Node 26.13.1."
+last_verified_at: 2026-12-28
+last_verified_with: "Express 5.3.0, TypeScript 7.1.2, Node 26.15.1."
 keywords: [express typescript, express types, "@types/express"]
 links:
   - title: "@types/express"

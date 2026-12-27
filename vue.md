@@ -5,8 +5,8 @@ logo: { src: /assets/logos/vue.svg }
 category: JavaScript frameworks
 created_at: 2015-12-26
 updated: 2026-11-24
-last_verified_at: 2026-11-25
-last_verified_with: "Vue 3.5.46, Vue Router 5.5.1, Pinia 4.1.0."
+last_verified_at: 2026-12-28
+last_verified_with: "Vue 3.5.48, Vue Router 5.7.7, Pinia 4.1.1."
 tier: t2
 fragments:
   - "createApp"

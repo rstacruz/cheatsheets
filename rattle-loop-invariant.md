@@ -5,7 +5,7 @@ subtitle: Loop invariants and measures
 category: C-like
 layout: snippet
 parent: /rattle
-logo: { set: icon-park-outline, name: check }
+logo: { set: icon-park-outline, name: certificate }
 description: "State a loop invariant in `proofs/Invariants.antt`, use `now.x-iterator` for a `for` loop, and add a decreasing `loop-i-measure` for a `while`."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24

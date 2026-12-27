@@ -5,7 +5,7 @@ subtitle: "Proved #[test] functions"
 category: C-like
 layout: snippet
 parent: /rattle
-logo: { set: icon-park-outline, name: check }
+logo: { set: icon-park-outline, name: certificate }
 description: "Write `#[test]` functions, run them with a `rattle_test` rule, use `#[should_panic]` for failures, and add `requires io` and `always io` for IO tests."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24

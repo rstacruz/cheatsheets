@@ -5,7 +5,7 @@ subtitle: Build and run
 category: C-like
 layout: snippet
 parent: /rattle
-logo: { set: icon-park-outline, name: check }
+logo: { set: icon-park-outline, name: certificate }
 description: "Run `./bootstrap.sh` from `rattle/` to build the compiler in 4–6 hours, then `echo hello | bazel run //tests/programs/cat` to prove and run the sample."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
@@ -30,7 +30,7 @@ links:
 ```
 <!-- {: data-highlight="./bootstrap.sh"} -->
 
-**Build `build/rattle` once.** The five-stage self-host takes 4–6 hours on 12 cores and ends by comparing two O3 builds byte for byte. See [Building from source](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source).
+**Required before Bazel.** Build `build/rattle` once; the Bazel rules copy it. The self-host takes 4–6 hours and compares two O3 builds. See [Building from source](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source).
 
 ### Check requirements
 <!-- {: .-snippet} -->
@@ -51,7 +51,7 @@ echo hello | bazel run //tests/programs/cat
 ```
 <!-- {: data-highlight="bazel run"} -->
 
-**Prove and run `cat`.** From `rattle/`, this proves the program that copies stdin to stdout, then runs it; piping `hello` prints `hello`. See [README](https://github.com/anthropics/rattle/blob/main/rattle/README.md#getting-started).
+**Prove and run `cat`.** From `rattle/` after bootstrap, this proves the program that copies stdin to stdout, then runs it; piping `hello` prints `hello`. See [README](https://github.com/anthropics/rattle/blob/main/rattle/README.md#getting-started).
 
 ### Run the tests
 <!-- {: .-snippet} -->
@@ -61,4 +61,4 @@ bazel test //tests/runner/stack:stack_test
 ```
 <!-- {: data-highlight="bazel test"} -->
 
-**Run one crate's tests.** The `rattle_test` rule proves each test in its own process; the stack example reports `4 passed, 0 failed`. See [Running tests](https://github.com/anthropics/rattle/blob/main/rattle/tests/runner/README.md).
+**Run one crate's tests.** From `rattle/`, the `rattle_test` rule proves each test in its own process; the stack example reports `4 passed, 0 failed`. See [Running tests](https://github.com/anthropics/rattle/blob/main/rattle/tests/runner/README.md).

@@ -3,7 +3,7 @@ title: Rattle
 seo_title: Rattle cheatsheet — contracts, proofs, AnTT
 description: "Rattle contracts, proofs, AnTT, Rust dialect, tests, and verified x86 builds. Reference."
 subtitle: Rust-like verified language
-logo: { set: icon-park-outline, name: check }
+logo: { set: icon-park-outline, name: certificate }
 category: C-like
 created_at: 2026-12-24
 updated: 2026-12-27
@@ -59,6 +59,8 @@ links:
 ./bootstrap.sh
 ```
 <!-- {: data-highlight="./bootstrap.sh"} -->
+
+**Required for Bazel.** The `bazel` rules run `build/rattle`; run `./bootstrap.sh` once first. In-repo examples below run from `rattle/`.
 
 #### Requirements
 
@@ -202,11 +204,24 @@ See: [Contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUID
 | Chain iterators and closures | Prefer `for` loops and `&mut` |
 <!-- {: .-headers} -->
 
+```rattle
+struct Token(u8);
+
+fn make() -> u8 {
+    let t = Token(1); // error: no Drop; can't leave scope
+    0
+}
+```
+<!-- {: data-highlight="let t = Token(1);"} -->
+
 Closures that capture `&mut`, `dyn`, `Cell`, and match guards are also hard to prove; isolate them or use plain loops and generic types.
 
 See: [Rust habits](https://github.com/anthropics/rattle/blob/main/skills/rattle/SKILL.md#rust-habits-that-fail)
 
 ### Move from Rust
+
+![A clamp.rs file proves memory safety only; renamed clamp.rt with dialect(Rust) and #[total], it also proves no panics and termination.](/assets/illustrations/rattle-move-from-rust.svg "Rename to .rt and add #[total] to move beyond memory safety.")
+<!-- {: .-figure } -->
 
 - Keep `.rs` files as they are; Rattle proves them memory safe with no contract.
 - Rename a file to `.rt` with `#![dialect(Rust)]` before adding contracts or marks like `#[total]`.
@@ -257,7 +272,8 @@ larger x y = cond (ltb x y) y x
 | `ltb x y` | `x < y` |
 | `cond b y x` | `if b then y else x` |
 | `abbrev pub larger : ℕ → ℕ → ℕ` | Public spec; proofs can unfold it |
-| `larger x y` | Called from Rattle as `specs.larger x y` |
+| `specs/Lib.antt` | Exports the names clauses call as `specs.NAME` |
+| `specs.larger x y` | How a Rattle clause calls `larger` |
 | --- | --- |
 | `≡`, `≢` | Equal, not equal |
 | `×`, `⊎` | And, or |
@@ -266,7 +282,7 @@ larger x y = cond (ltb x y) y x
 | `⊤`, `⊥` | True, false |
 <!-- {: .-headers} -->
 
-**AnTT is Rattle's proof language.** It only describes math, never runs, and lives in `specs/` and `proofs/`; functions apply by spaces, and parentheses group arguments.
+**AnTT is Rattle's proof language.** It never runs; `.rt` clauses call `specs/Lib.antt` exports as `specs.larger` and import others with `ghost { from … use … };`.
 
 See: [Guide: contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#contracts)
 

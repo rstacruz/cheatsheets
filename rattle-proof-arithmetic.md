@@ -5,7 +5,7 @@ subtitle: Overflow, bounds and NaN
 category: C-like
 layout: snippet
 parent: /rattle
-logo: { set: icon-park-outline, name: check }
+logo: { set: icon-park-outline, name: certificate }
 description: "Add `requires` bounds or use `wrapping_add` and `MaybeNan` to discharge Rattle's overflow, division, index, cast, and float proof goals."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24

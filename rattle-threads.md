@@ -5,7 +5,7 @@ subtitle: Threads and leveled locks
 category: C-like
 layout: snippet
 parent: /rattle
-logo: { set: icon-park-outline, name: check }
+logo: { set: icon-park-outline, name: certificate }
 description: "Use `thread::join` for threads that return values and `Mutex<T, Leveled>` with a total `main` to prove lock ordering and lock freedom."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24

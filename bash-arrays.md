@@ -9,7 +9,8 @@ parent: /bash
 description: "Create an indexed array with `fruits=(\"apple\" \"banana\" \"cherry\")`; read one with `echo \"${fruits[0]}\"` and count with `echo \"${#fruits[@]}\"`."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24
-updated: 2026-11-28
+updated: 2026-12-28
+last_verified_at: 2026-12-28
 links:
   - title: Bash arrays
     url: https://www.gnu.org/software/bash/manual/html_node/Arrays.html
@@ -41,7 +42,7 @@ echo "${#fruits[@]}"
 ```
 <!-- {: data-highlight='${fruits[0]}; ${#fruits[@]}'} -->
 
-**Reads an element and size,** of the array. Indices start at `0`, and `${#fruits[@]}` is the number of elements. See [arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html).
+**Reads an element and size.** Indices start at `0`, and `${#fruits[@]}` is the number of elements. See [arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html).
 
 ### Append
 <!-- {: .-snippet} -->
@@ -51,7 +52,7 @@ fruits+=("date")
 ```
 <!-- {: data-highlight="+="} -->
 
-**Adds an element,** to the end. `+=` in an array context appends rather than concatenating strings. See [arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html).
+**Appends to the array.** `+=` in an array context adds an element rather than concatenating strings. See [arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html).
 
 ### Slice
 <!-- {: .-snippet} -->
@@ -73,4 +74,4 @@ echo "${colors[red]}"
 ```
 <!-- {: data-highlight="declare -A"} -->
 
-**Creates a keyed array,** with string keys. `declare -A` enables string keys; without it, subscripts are arithmetic. See [arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html).
+**Creates a keyed array.** `declare -A` enables string keys; without it, subscripts are arithmetic. See [arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html).

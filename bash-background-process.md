@@ -6,10 +6,11 @@ logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
 parent: /bash
-description: "Run `sleep 60 &` to start a job without waiting; the shell prints its number and PID, and `$!` holds the PID."
-last_verified_with: "Bash 5.3.0."
+description: "Run `sleep 60 &` to start a job without waiting; an interactive shell prints its job number and PID, and `$!` holds the PID."
+last_verified_with: "Bash 5.3.0, GNU coreutils 9.12."
 created_at: 2026-11-24
-updated: 2026-11-28
+updated: 2026-12-28
+last_verified_at: 2026-12-28
 links:
   - title: Bash job control
     url: https://www.gnu.org/software/bash/manual/html_node/Job-Control.html
@@ -38,7 +39,7 @@ jobs
 ```
 <!-- {: data-highlight="jobs"} -->
 
-**Lists this shell's jobs.** These are the background jobs; `jobs -l` adds PIDs, and `kill %1` stops job 1. See [jobs](https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html).
+**Lists this shell's jobs.** It shows background and suspended jobs; `jobs -l` adds PIDs, and `kill %1` stops job 1. See [jobs](https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html).
 
 ### Resume in foreground
 <!-- {: .-snippet} -->
@@ -68,7 +69,7 @@ nohup ./server.sh &
 ```
 <!-- {: data-highlight="nohup"} -->
 
-**Keeps jobs alive at logout.** The terminal can close without stopping them: `nohup` ignores SIGHUP and appends output to `nohup.out`. See [nohup](https://www.gnu.org/software/coreutils/manual/html_node/nohup-invocation.html).
+**Keeps jobs alive at logout.** `nohup` ignores SIGHUP and, when stdout is a terminal, appends output to `nohup.out`; stderr follows stdout. See [nohup](https://www.gnu.org/software/coreutils/manual/html_node/nohup-invocation.html).
 
 ### Wait for jobs
 <!-- {: .-snippet} -->

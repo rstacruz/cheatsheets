@@ -52,24 +52,6 @@ links:
 
 ## Getting started
 
-### Build from source
-
-```sh
-(cd ../antt && rustup target add x86_64-unknown-linux-musl)
-./bootstrap.sh
-```
-<!-- {: data-highlight="./bootstrap.sh"} -->
-
-**Required for Bazel.** The `bazel` rules run `build/rattle`; run `./bootstrap.sh` once first. In-repo examples below run from `rattle/`.
-
-#### Requirements
-
-- **Base:** x86-64 Linux, AVX2, 16 GiB RAM, 10 GB disk, network, `gcc`, Bazelisk as `bazel`.
-- **Bootstrap:** 32 GiB RAM, `rustup`, Bash 4.4+, GNU coreutils 8.31+, sibling `../antt` and `../x86-model`.
-- **Run from `rattle/`:** `./bootstrap.sh` takes 4–6 hours; rebuild with `./bootstrap.sh build/rattle`.
-
-See: [README](https://github.com/anthropics/rattle/blob/main/rattle/README.md)
-
 ### First project
 
 #### src/main.rt
@@ -137,6 +119,24 @@ chmod +x program && ./program  # prints -21
 **Runs a verified compiler.** `exprc` turns an expression into an x86 Linux executable; its contract says the emitted bytes print what the interpreter returns.
 
 See: [Verified compiler example](https://github.com/anthropics/rattle/blob/main/rattle/examples/exprc/README.md)
+
+### Build from source
+
+```sh
+(cd ../antt && rustup target add x86_64-unknown-linux-musl)
+./bootstrap.sh
+```
+<!-- {: data-highlight="./bootstrap.sh"} -->
+
+**Required for Bazel.** The `bazel` rules run `build/rattle`; run `./bootstrap.sh` once first. All `bazel` commands run from `rattle/`.
+
+#### Requirements
+
+- **Base:** x86-64 Linux, AVX2, 16 GiB RAM, 10 GB disk, network, `gcc`, Bazelisk as `bazel`.
+- **Bootstrap:** 32 GiB RAM, `rustup`, Bash 4.4+, GNU coreutils 8.31+, sibling `../antt` and `../x86-model`.
+- **Run from `rattle/`:** `./bootstrap.sh` takes 4–6 hours; rebuild with `./bootstrap.sh build/rattle`.
+
+See: [README](https://github.com/anthropics/rattle/blob/main/rattle/README.md)
 
 ## Rust dialect
 

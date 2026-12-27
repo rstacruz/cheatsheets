@@ -5,7 +5,7 @@ subtitle: Start without proofs
 category: C-like
 layout: snippet
 parent: /rattle
-logo: { set: icon-park-outline, name: rattle }
+logo: { set: icon-park-outline, name: check }
 description: "Add `#![dialect(Rust)]` or name a file `.rs` to get a memory-safety proof without contracts; rename it to `.rt` to add contracts such as `ensures`."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24

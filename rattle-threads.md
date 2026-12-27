@@ -5,7 +5,7 @@ subtitle: Threads and leveled locks
 category: C-like
 layout: snippet
 parent: /rattle
-logo: { set: icon-park-outline, name: rattle }
+logo: { set: icon-park-outline, name: check }
 description: "Use `thread::join` for threads that return values and `Mutex<T, Leveled>` with a total `main` to prove lock ordering and lock freedom."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
@@ -41,14 +41,14 @@ let (left, right) = thread::join(
 ```rattle
 use std::sync::{Leveled, Mutex};
 
-let locked = Mutex::with_level(0u64);
+let locked = Mutex::with_level(count);
 let mut guard = locked.lock();
 *guard += 1;
 guard.unlock();
 ```
 <!-- {: data-highlight="Mutex::with_level"} -->
 
-**Levels prove lock order.** `Leveled` mutexes carry a level; take locks highest to lowest and release each guard with `unlock()`. Plain `Mutex` may deadlock. See [Counter example](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/counter/src/main.rt).
+**Levels prove lock order.** `with_level(value)` takes the protected value; give its level in `Invariants.antt` as `with_level-locked-ghosts = record { level = some 0 }` (named for the local `locked`). Take locks highest to lowest and release each guard with `unlock()`. Plain `Mutex` may deadlock. See [Counter example](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/counter/src/main.rt).
 
 ### Keep calls total
 <!-- {: .-snippet} -->

@@ -3,7 +3,7 @@ title: Rattle
 seo_title: Rattle cheatsheet — contracts, proofs, AnTT
 description: "Rattle contracts, proofs, AnTT, Rust dialect, tests, and verified x86 builds. Reference."
 subtitle: Rust-like verified language
-logo: { set: icon-park-outline, name: rattle }
+logo: { set: icon-park-outline, name: check }
 category: C-like
 created_at: 2026-12-24
 updated: 2026-12-27
@@ -812,7 +812,7 @@ See: [Guide: threads](https://github.com/anthropics/rattle/blob/main/rattle/docs
 | --- | --- |
 | `Mutex<T>` | Safe, but may deadlock |
 | `Mutex<T, Leveled>` | Carries a numeric lock level |
-| `Mutex::with_level` | Creates a leveled mutex |
+| `Mutex::with_level(value)` | Wraps a value; level is a ghost argument |
 | `guard.unlock()` | Releases the lock |
 | `Relaxed` atomics | Treated as acquire or release |
 | `#[total] main` | Required to prove deadlock freedom |

@@ -5,7 +5,7 @@ subtitle: Build and run
 category: C-like
 layout: snippet
 parent: /rattle
-logo: { set: icon-park-outline, name: rattle }
+logo: { set: icon-park-outline, name: check }
 description: "Run `./bootstrap.sh` from `rattle/` to build the compiler in 4–6 hours, then `echo hello | bazel run //tests/programs/cat` to prove and run the sample."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24

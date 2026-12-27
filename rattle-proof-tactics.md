@@ -5,7 +5,7 @@ subtitle: Tactics and proofs
 category: C-like
 layout: snippet
 parent: /rattle
-logo: { set: icon-park-outline, name: rattle }
+logo: { set: icon-park-outline, name: check }
 description: "Set a default tactic in `proofs/Lib.antt`, read open goals from `?`, split branches with `elim`, and use `prove!` to state a shared fact once."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24

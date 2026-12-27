@@ -1,5 +1,6 @@
 import rehypeShiki from '@shikijs/rehype'
 import rehypeParse from 'rehype-parse'
+import { bundledLanguages } from 'shiki'
 import rehypeStringify from 'rehype-stringify'
 import type { Element, ElementContent, Properties, Root } from 'hast'
 import { unified } from 'unified'
@@ -10,13 +11,24 @@ import { renderMarkdown } from './index'
 import { insertIntroCard, type IntroOptions } from './intro'
 import { devhintsTheme } from './theme'
 import { plugin as rehypeSectionize } from '@rstacruz/rehype-sectionize'
+// AnTT grammar copied from anthropics/rattle@3237c149 (Apache-2.0).
+// See antt.tmLanguage.README.md for provenance and refresh steps.
+import anttGrammar from './antt.tmLanguage.json'
+
+// `langs` replaces rehype-shiki's bundled default, so keep every bundled
+// language here and append our own grammars.
+const BUNDLED_LANGUAGES = Object.keys(bundledLanguages) as Array<
+  keyof typeof bundledLanguages
+>
 
 const SHIKI_CONFIG = {
   theme: devhintsTheme,
+  langs: [...BUNDLED_LANGUAGES, anttGrammar],
   langAlias: {
     blood: 'rust',
     dosini: 'ini',
     jinja2: 'jinja',
+    rattle: 'rust',
     'splunk-spl': 'splunk'
   },
   // Tags with no Shiki grammar fall back to plain text

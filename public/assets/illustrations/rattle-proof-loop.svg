@@ -1,0 +1,37 @@
+<svg class="ill-rattle-proof" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-rattle-proof .frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-rattle-proof .wire { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-rattle-proof .head { fill: var(--primary); }
+    .ill-rattle-proof .ink { fill: var(--foreground); }
+    .ill-rattle-proof .mute { fill: var(--muted-foreground); }
+    .ill-rattle-proof .accent { fill: var(--primary); }
+    .ill-rattle-proof text { font-family: var(--font-body); font-size: 9px; }
+    .ill-rattle-proof .mono { font-family: var(--font-mono); font-size: 9px; }
+    .ill-rattle-proof .pass { font-family: var(--font-mono); font-size: 24px; font-weight: 600; }
+    .ill-rattle-proof .tag { font-size: 8.6px; }
+  </style>
+
+  <rect class="frame" x="12" y="20" width="166" height="126" rx="9" />
+  <text class="ink mono" x="24" y="40">bazel run //pkg:name.dev</text>
+  <text class="mute tag" x="24" y="60">prints and checks</text>
+  <text class="mute mono" x="24" y="82">goal</text>
+  <text class="ink mono" x="60" y="82">returns</text>
+  <text class="mute mono" x="24" y="100">facts</text>
+  <text class="ink mono" x="60" y="100">known…</text>
+  <text class="mute tag" x="24" y="130">open goal shown to paste</text>
+
+  <path class="wire" d="M178 78 H236" />
+  <polygon class="head" points="242,78 235,74.5 235,81.5" />
+  <text class="ink tag" x="210" y="66" text-anchor="middle">no goals</text>
+
+  <rect class="frame" x="242" y="20" width="166" height="126" rx="9" />
+  <text class="ink mono" x="254" y="40">bazel build //pkg:name</text>
+  <text class="accent pass" x="325" y="86" text-anchor="middle">PASS</text>
+  <text class="ink" x="325" y="108" text-anchor="middle">all goals closed</text>
+  <text class="mute tag" x="325" y="130" text-anchor="middle">a proof verdict</text>
+
+  <path class="wire" d="M325 146 V166 H95 V153" />
+  <polygon class="head" points="95,146 91.5,153 98.5,153" />
+  <text class="mute tag" x="210" y="184" text-anchor="middle">goals remain → edit and rerun</text>
+</svg>

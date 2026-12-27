@@ -1,0 +1,47 @@
+<svg class="ill-rattle-loop" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-rattle-loop .frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-rattle-loop .divider { stroke: var(--border); stroke-width: 1; }
+    .ill-rattle-loop .wire { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+    .ill-rattle-loop .head { fill: var(--primary); }
+    .ill-rattle-loop .ink { fill: var(--foreground); }
+    .ill-rattle-loop .mute { fill: var(--muted-foreground); }
+    .ill-rattle-loop .accent { fill: var(--primary); }
+    .ill-rattle-loop text { font-family: var(--font-body); font-size: 8px; }
+    .ill-rattle-loop .mono { font-family: var(--font-mono); font-size: 9.4px; }
+    .ill-rattle-loop .tag { letter-spacing: 0.06em; }
+  </style>
+
+  <rect class="frame" x="6" y="18" width="176" height="132" rx="9" />
+  <text class="mute tag" x="18" y="38">BEFORE</text>
+  <text class="mute mono" x="170" y="38" text-anchor="end">limit = 4</text>
+
+  <text class="mute mono" x="18" y="62">kept</text>
+  <text class="ink mono" x="170" y="62" text-anchor="end">[2]</text>
+  <text class="mute mono" x="18" y="84">x-iterator</text>
+  <text class="ink mono" x="170" y="84" text-anchor="end">[<tspan class="accent">1</tspan>, 4]</text>
+
+  <path class="divider" d="M16 96 H172" />
+  <text class="mute mono" x="18" y="116">[2] ++ below 4 [1, 4]</text>
+  <text class="ink mono" x="18" y="134">= [2, 1]</text>
+
+  <path class="wire" d="M184 84 H230" />
+  <polygon class="head" points="236,84 229,80.5 229,87.5" />
+  <text class="ink mono" x="210" y="72" text-anchor="middle">x = 1</text>
+  <text class="mute" x="210" y="99" text-anchor="middle">kept.push</text>
+
+  <rect class="frame" x="238" y="18" width="176" height="132" rx="9" />
+  <text class="mute tag" x="250" y="38">AFTER</text>
+  <text class="mute mono" x="402" y="38" text-anchor="end">limit = 4</text>
+
+  <text class="mute mono" x="250" y="62">kept</text>
+  <text class="ink mono" x="402" y="62" text-anchor="end">[2, <tspan class="accent">1</tspan>]</text>
+  <text class="mute mono" x="250" y="84">x-iterator</text>
+  <text class="ink mono" x="402" y="84" text-anchor="end">[4]</text>
+
+  <path class="divider" d="M248 96 H404" />
+  <text class="mute mono" x="250" y="116">[2, 1] ++ below 4 [4]</text>
+  <text class="ink mono" x="250" y="134">= [2, 1]</text>
+
+  <text class="ink mono" x="210" y="172" text-anchor="middle">loop-x: kept ++ below limit x-iterator ≡ below limit items</text>
+</svg>

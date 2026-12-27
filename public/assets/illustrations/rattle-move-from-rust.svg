@@ -1,0 +1,53 @@
+<svg class="ill-rattle-move" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-rattle-move .frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-rattle-move .bar { fill: var(--foreground); fill-opacity: 0.04; }
+    .ill-rattle-move .rule { stroke: var(--border); stroke-width: 1; }
+    .ill-rattle-move .dot { fill: var(--card); stroke: var(--border); stroke-width: 1.2; }
+    .ill-rattle-move .dot-on { fill: var(--primary); fill-opacity: 0.35; stroke: var(--primary); stroke-width: 1.2; }
+    .ill-rattle-move .mark { fill: var(--primary); fill-opacity: 0.08; }
+    .ill-rattle-move .wire { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+    .ill-rattle-move .head { fill: var(--primary); }
+    .ill-rattle-move .ink { fill: var(--foreground); }
+    .ill-rattle-move .mute { fill: var(--muted-foreground); }
+    .ill-rattle-move .accent { fill: var(--primary); }
+    .ill-rattle-move text { font-family: var(--font-body); font-size: 9px; }
+    .ill-rattle-move .mono { font-family: var(--font-mono); font-size: 9.4px; }
+    .ill-rattle-move .file { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .ill-rattle-move .tag { font-size: 8.5px; }
+  </style>
+
+  <rect class="frame" x="4" y="16" width="174" height="168" rx="10" />
+  <path class="bar" d="M14 16 h154 a10 10 0 0 1 10 10 v18 h-174 v-18 a10 10 0 0 1 10,-10 z" />
+  <line class="rule" x1="4" y1="44" x2="178" y2="44" />
+  <circle class="dot-on" cx="18" cy="30" r="3" />
+  <circle class="dot" cx="28" cy="30" r="3" />
+  <circle class="dot" cx="38" cy="30" r="3" />
+  <text class="file" x="50" y="33">clamp.rs</text>
+  <text class="ink mono" x="16" y="68">fn clamp(x: u8) -&gt; u8 {</text>
+  <text class="ink mono" x="30" y="86">if x &lt; 10 { x }</text>
+  <text class="ink mono" x="30" y="102">else { 10 }</text>
+  <text class="ink mono" x="16" y="120">}</text>
+  <text class="mute tag" x="16" y="170">memory-safe only</text>
+
+  <path class="wire" d="M178 100 H235" />
+  <polygon class="head" points="242,100 234,96.5 234,103.5" />
+  <text class="ink" x="210" y="86" text-anchor="middle">rename .rt</text>
+  <text class="mute" x="210" y="118" text-anchor="middle">+ #[total]</text>
+
+  <rect class="frame" x="242" y="16" width="174" height="168" rx="10" />
+  <path class="bar" d="M252 16 h154 a10 10 0 0 1 10 10 v18 h-174 v-18 a10 10 0 0 1 10,-10 z" />
+  <line class="rule" x1="242" y1="44" x2="416" y2="44" />
+  <circle class="dot-on" cx="256" cy="30" r="3" />
+  <circle class="dot" cx="266" cy="30" r="3" />
+  <circle class="dot" cx="276" cy="30" r="3" />
+  <text class="file" x="288" y="33">clamp.rt</text>
+  <text class="accent mono" x="254" y="64">#![dialect(Rust)]</text>
+  <rect class="mark" x="250" y="71" width="50" height="14" rx="3" />
+  <text class="accent mono" x="254" y="82">#[total]</text>
+  <text class="ink mono" x="254" y="100">fn clamp(x: u8) -&gt; u8 {</text>
+  <text class="ink mono" x="268" y="116">if x &lt; 10 { x }</text>
+  <text class="ink mono" x="268" y="130">else { 10 }</text>
+  <text class="ink mono" x="254" y="144">}</text>
+  <text class="mute tag" x="254" y="170">memory-safe + total</text>
+</svg>

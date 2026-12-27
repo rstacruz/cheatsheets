@@ -7,10 +7,10 @@ category: Agent IDEs
 layout: snippet
 parent: /antigravity
 description: 'Choose Antigravity for the App, `agy` CLI, and in-app artifacts; choose Claude Code for terminal-first work and live claude.ai pages.'
-last_verified_with: "Antigravity CLI 1.5.24, Claude Code 2.1.336."
+last_verified_with: "Antigravity App 2.43.1, CLI 1.6.4, Claude Code 2.1.358."
 created_at: 2026-12-05
-updated: 2026-12-05
-last_verified_at: 2026-12-05
+updated: 2026-12-28
+last_verified_at: 2026-12-28
 fragments:
   - "Antigravity"
   - "Claude Code"
@@ -65,7 +65,7 @@ Ctrl+R          # Antigravity Review
 agy -i "/browser check the layout"
 claude --chrome
 ```
-<!-- {: data-highlight="--chrome"} -->
+<!-- {: data-highlight="/browser; --chrome"} -->
 
 **Both can drive a browser.** Antigravity uses a built-in browser or Chrome DevTools MCP; Claude Code uses its extension. See [Antigravity browser](https://antigravity.google/docs/browser/).
 
@@ -88,4 +88,4 @@ App → Bring over my setup
 ```
 <!-- {: data-highlight="Bring over"} -->
 
-**Imports from other agents.** The first-launch setup can carry over MCP servers, skills, rules, and instructions. See [Migration](https://antigravity.google/docs/migration/claude-code).
+**Imports from other agents.** The App's migration imports MCP servers, skills, slash commands, subagents, rules, and instructions into a plugin. See [Migration](https://antigravity.google/docs/migration/claude-code).

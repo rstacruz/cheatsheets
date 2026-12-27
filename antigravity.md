@@ -5,9 +5,9 @@ description: Antigravity reference for the App, agy CLI, IDE panels, artifacts, 
 logo: { src: /assets/logos/antigravity.svg }
 category: Agent IDEs
 created_at: 2026-12-05
-updated: 2026-12-05
-last_verified_at: 2026-12-05
-last_verified_with: "Antigravity App 2.38.0, IDE 2.9.0, CLI 1.5.24."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "Antigravity App 2.43.1, IDE 2.10.0, CLI 1.6.4, SDK 0.1.24."
 tier: t1
 fragments:
   - "agy"
@@ -51,6 +51,7 @@ links:
 
 ```bash
 curl -fsSL https://antigravity.google/cli/install.sh | bash
+# installs ~/.local/bin/agy
 ```
 
 #### Verify
@@ -59,7 +60,7 @@ curl -fsSL https://antigravity.google/cli/install.sh | bash
 agy --version
 ```
 
-The binary lands in `~/.local/bin/agy`. On Windows, run `irm https://antigravity.google/cli/install.ps1 | iex`; there is no official npm package.
+On Windows, run `irm https://antigravity.google/cli/install.ps1 | iex`; there is no official npm package.
 
 See: [Get started](https://antigravity.google/docs/getting-started/)
 
@@ -97,6 +98,7 @@ See: [SDK overview](https://antigravity.google/docs/sdk/overview/)
 | `Cmd/Ctrl+P` | File search |
 | `Cmd/Ctrl+N` | New conversation |
 | `Cmd/Ctrl+L` | Focus message box |
+| `Cmd/Ctrl+/` | Model selector |
 | `Cmd/Ctrl+J` | Toggle terminal |
 | `Cmd/Ctrl+,` | Settings |
 <!-- {: .-shortcuts} -->
@@ -153,12 +155,14 @@ See: [CLI commands](https://antigravity.google/docs/cli/reference/)
 | `-c, --continue` | Resume the last conversation |
 | `--conversation <id>` | Resume by conversation ID |
 | --- | --- |
-| `--add-dir <path>` | Add a workspace folder |
+| `--add-dir <path>` | Add a workspace folder (repeatable) |
 | `--mode <mode>` | `accept-edits`, `auto`, `plan` |
 | `--output-format <fmt>` | `text`, `json`, `stream-json` |
 | `--json-schema <schema>` | Constrain print-mode JSON |
-| `--sandbox` | Restrict terminal commands |
-| `--project <id>` | Attach to a project |
+| `--sandbox` | Run in the terminal sandbox |
+| `--project <id>` | Attach to a project (ID or name) |
+| `--settings <json>` | Override settings (JSON or file) |
+| `--hub` | Serve the web UI on port 4400 |
 
 `--model`, `--effort`, and `--agent` select the session setup. See: [CLI commands](https://antigravity.google/docs/cli/reference/)
 
@@ -171,8 +175,12 @@ See: [CLI commands](https://antigravity.google/docs/cli/reference/)
 | `agy mcp` | Manage MCP servers |
 | `agy models` | List available models |
 | --- | --- |
+| `agy agentview` | Monitor parallel CLI sessions |
 | `agy plugin` | Manage plugins |
 | `agy remote-control` | Manage the background daemon |
+| --- | --- |
+| `agy install` | Configure paths and shell |
+| `agy login` | Sign in without the TUI |
 | `agy update` | Update the CLI |
 | `agy usage` | Show account quota |
 
@@ -216,7 +224,7 @@ Subagents run in isolated contexts, optionally in a separate worktree; `Alt+J` j
 | `auto` | Sandbox commands, auto-approve edits |
 | `plan` | Research and outline before coding |
 
-Press `Shift+Tab` to cycle modes, or set one at launch with `--mode`. `auto` needs the terminal sandbox and is unavailable for business accounts.
+Press `Shift+Tab` to cycle modes, or use `--mode`. `auto` is the default where available; it needs the sandbox and is unavailable for business or enterprise accounts.
 
 See: [Modes](https://antigravity.google/docs/cli/modes/)
 
@@ -226,10 +234,12 @@ See: [Modes](https://antigravity.google/docs/cli/modes/)
 | --- | --- |
 | `agy -c` | Continue the most recent conversation |
 | `agy --conversation <id>` | Resume by conversation ID |
+| `/resume` | Open the conversation picker |
+| `/rewind` | Rewind to an earlier message |
 | `agy conversations list` | List saved conversations |
 | `/fork` | Clone the current thread |
 
-The picker also imports conversations started in the Antigravity App. See: [Resume](https://antigravity.google/docs/cli/commands/resume/)
+The picker also imports conversations started in the Antigravity App. `/rewind` reverts later file changes too; press `Esc` twice for chat-only rewind. See: [Resume](https://antigravity.google/docs/cli/commands/resume/)
 
 ### Projects
 
@@ -239,7 +249,7 @@ The picker also imports conversations started in the Antigravity App. See: [Resu
 | `agy --new-project` | Create a project at startup |
 | `agy --add-dir ../api` | Add a workspace folder |
 
-In the App, use **New Project** → **Add Folder**. Projects group folders and can run agents in a separate Git worktree.
+In the App, use **New Project** → **Add Folder**. Projects group folders; the worktree selector runs a conversation in a new worktree.
 
 See: [Projects](https://antigravity.google/docs/projects/)
 
@@ -265,7 +275,8 @@ The plan is reviewable before the agent writes code. See: [Plan mode](https://an
 | `Ctrl+R` | Open Artifact Review |
 | `y` / `n` | Approve or reject |
 | `Shift+A` | Approve all artifacts |
-| `p` | Preview an artifact |
+| `Shift+R` | Reject all artifacts |
+| `p` | Toggle inline preview |
 <!-- {: .-shortcuts} -->
 
 `Ctrl+R` also opens the Artifact Picker when a status-bar notification appears. See: [Artifacts](https://antigravity.google/docs/cli/artifacts/)
@@ -310,7 +321,7 @@ Artifacts are mostly produced in Planning mode. See: [Artifacts](https://antigra
 ```
 <!-- {: data-highlight="/browser"} -->
 
-Personal accounts on App v2.30.0+ get a built-in browser with parallel `browser` subagents, isolated tabs, and pause-and-resume at sign-in steps.
+Personal accounts, Workspace pay-as-you-go, Gemini Team, Gemini Enterprise (admin-enabled), and connected Google Cloud pay-as-you-go projects get the built-in browser, parallel `browser` subagents, isolated tabs, and sign-in handoff.
 
 See: [Browser](https://antigravity.google/docs/browser/)
 
@@ -321,7 +332,7 @@ See: [Browser](https://antigravity.google/docs/browser/)
 | `chrome://inspect/#remote-debugging` | Allow remote debugging |
 | `/browser check the layout` | Delegate the UI check |
 
-The CLI, business accounts, and IDE extensions drive local Chrome 144+ through Chrome DevTools MCP. Approve the connection in Chrome within 60 seconds. See: [Browser](https://antigravity.google/docs/browser/)
+The CLI, IDEs, and accounts without the built-in browser drive Chrome 144+ via Chrome DevTools MCP. Approve the connection within 60 seconds. See: [Browser](https://antigravity.google/docs/browser/).
 
 ## Customize
 
@@ -333,7 +344,7 @@ The CLI, business accounts, and IDE extensions drive local Chrome 144+ through C
 | `.agents/skills/<name>/SKILL.md` | Workspace skill |
 | `~/.gemini/config/` | Global rules and skills |
 
-Skills are discovered as slash commands; modular rules in `.agents/rules/*.md` need a `trigger`, while `AGENTS.md` applies automatically. See: [Rules](https://antigravity.google/docs/rules/)
+Skills are discovered as slash commands; modular rules in `.agents/rules/*.md` need a `trigger` (`always_on`, `model_decision`, `glob`, or `manual`), while `AGENTS.md` applies automatically. See: [Rules](https://antigravity.google/docs/rules/)
 
 ### MCP servers
 

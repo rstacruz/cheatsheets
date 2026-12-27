@@ -8,9 +8,9 @@ parent: /herdr-mods
 category: Agent IDEs
 logo: { src: /assets/logos/herdr.svg, mono: true }
 created_at: 2026-12-04
-updated: 2026-12-04
-last_verified_at: 2026-12-04
-last_verified_with: "Herdr app 0.1.18."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "Herdr app 0.1.21."
 links:
   - title: Herdr mods cheatsheet
     url: ./herdr-mods
@@ -66,10 +66,19 @@ export default class Hello extends View {
 <!-- {: .-snippet} -->
 
 ```bash
+# render the view once; exit nonzero on errors
 herdr-app check ~/.config/herdr-app/mods/hello
+```
+<!-- {: data-highlight="herdr-app check"} -->
+
+```bash
+# list layout, overlays, and file/mod errors
 herdr-app status
+```
+
+```bash
+# save the real window frame as a PNG
 herdr-app shot /tmp/hello.png
 ```
-<!-- {: data-highlight="herdr-app check" } -->
 
-**Renders the mod once.** A broken save keeps the last working copy and shows the error in `herdr-app status`; `shot` shows the real frame. See [mods](https://github.com/herdrdev/herdr-app/blob/master/docs/mods.md).
+**Keeps the last good copy.** A broken save keeps the last working copy and shows the error in `herdr-app status`. See [mods](https://github.com/herdrdev/herdr-app/blob/master/docs/mods.md).

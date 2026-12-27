@@ -8,12 +8,12 @@ category: Agent IDEs
 layout: snippet
 parent: /orca
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_at: 2026-11-29
-last_verified_with: "Orca 1.4.282."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "Orca 1.4.324."
 links:
   - title: Automations reference
-    url: https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli/references/automations.md
+    url: https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md
 ---
 
 ## Pull requests
@@ -29,7 +29,7 @@ orca automations watch-pr acme/web#482 \
 ```
 <!-- {: data-highlight="watch-pr"} -->
 
-**Waits once, then deletes itself.** It fires on the next CI, conflict, review or merge event; run it again after each fix. See [watch-pr](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli/references/automations.md).
+**Waits once, then deletes itself.** It fires on the next CI, conflict, review or merge event; run it again after each fix. See [watch-pr](https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md).
 
 ### Watch by URL
 <!-- {: .-snippet} -->
@@ -39,6 +39,6 @@ orca automations watch-pr \
   https://github.com/acme/web/pull/482 \
   --bot scout --for 45m
 ```
-<!-- {: data-highlight="--for 45m"} -->
+<!-- {: data-highlight="https://github.com/acme/web/pull/482"} -->
 
-**Accepts a pull request URL.** `--for` sets the deadline; without a prompt, the run reads the PR and says what it needs next. See [watch-pr](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli/references/automations.md).
+**Accepts a pull request URL.** `--for` sets the deadline; without a prompt, the run reads the PR and says what it needs next. See [watch-pr](https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md).

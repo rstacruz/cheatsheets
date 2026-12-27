@@ -69,7 +69,7 @@ nohup ./server.sh &
 ```
 <!-- {: data-highlight="nohup"} -->
 
-**Keeps jobs alive at logout.** `nohup` ignores SIGHUP and, when stdout is a terminal, appends output to `nohup.out`; stderr follows stdout. See [nohup](https://www.gnu.org/software/coreutils/manual/html_node/nohup-invocation.html).
+**Keeps jobs alive at logout.** `nohup` ignores SIGHUP and, when stdout is a terminal, appends output to `nohup.out`; a terminal stderr is redirected to stdout. See [nohup](https://www.gnu.org/software/coreutils/manual/html_node/nohup-invocation.html).
 
 ### Wait for jobs
 <!-- {: .-snippet} -->

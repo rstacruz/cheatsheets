@@ -190,9 +190,7 @@ The key decision. ^id
 ```
 <!-- {: data-highlight="^id"} -->
 
-Put `^id` at the end of a paragraph, or on its own line after a structured block, with blank lines around it. IDs allow letters, digits, and dashes.
-
-Reference it with `[[Note#^id]]` or embed it with `![[Note#^id]]`.
+Put `^id` after a paragraph or on a separate line after a structured block, with blank lines. IDs use letters, digits, and dashes; reference with `[[Note#^id]]`.
 
 See: [Internal links](https://obsidian.md/help/links)
 

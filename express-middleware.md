@@ -9,7 +9,8 @@ parent: /express
 description: "Call `next()` in `app.use(logger)` to pass each request to the next middleware or route; otherwise the request hangs."
 created_at: 2026-11-26
 updated: 2026-11-28
-last_verified_with: "Express 5.3.0, Node 26.13.1."
+last_verified_at: 2026-12-28
+last_verified_with: "Express 5.3.0, Node 26.15.1."
 keywords: [express middleware, express auth middleware, express next]
 links:
   - title: Writing middleware guide

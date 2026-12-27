@@ -9,7 +9,8 @@ parent: /express
 description: "Run `app.use(cors())` to add `Access-Control-Allow-Origin: *` and allow cross-origin requests from every origin."
 created_at: 2026-11-26
 updated: 2026-11-26
-last_verified_with: "Express 5.3.0, cors 2.8.6, Node 26.13.1."
+last_verified_at: 2026-12-28
+last_verified_with: "Express 5.3.0, cors 2.8.6, Node 26.15.1."
 keywords: [express cors, express cors middleware, express access-control]
 links:
   - title: cors package

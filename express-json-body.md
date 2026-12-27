@@ -9,7 +9,8 @@ parent: /express
 description: "Add `app.use(express.json())` before routes to parse `application/json` into `req.body`; without it `req.body` stays `undefined`."
 created_at: 2026-11-26
 updated: 2026-11-26
-last_verified_with: "Express 5.3.0, Node 26.13.1."
+last_verified_at: 2026-12-28
+last_verified_with: "Express 5.3.0, Node 26.15.1."
 keywords: [express json body, express body parser, express req.body]
 links:
   - title: express.json() reference

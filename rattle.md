@@ -6,8 +6,8 @@ subtitle: Rust-like verified language
 logo: { set: icon-park-outline, name: rattle }
 category: C-like
 created_at: 2026-12-24
-updated: 2026-12-25
-last_verified_at: 2026-12-25
+updated: 2026-12-27
+last_verified_at: 2026-12-27
 last_verified_with: "Rattle research preview."
 tier: t1
 fragments:

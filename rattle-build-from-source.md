@@ -9,7 +9,7 @@ logo: { set: icon-park-outline, name: rattle }
 description: "Run `./bootstrap.sh` from `rattle/` to build the compiler in 4–6 hours, then `echo hello | bazel run //tests/programs/cat` to prove and run the sample."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 links:
   - title: Rattle README
     url: https://github.com/anthropics/rattle/blob/main/rattle/README.md

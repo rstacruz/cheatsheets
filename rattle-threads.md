@@ -9,7 +9,7 @@ logo: { set: icon-park-outline, name: rattle }
 description: "Use `thread::join` for threads that return values and `Mutex<T, Leveled>` with a total `main` to prove lock ordering and lock freedom."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 links:
   - title: Counter example
     url: https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/counter/src/main.rt

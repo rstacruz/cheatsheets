@@ -9,7 +9,7 @@ logo: { set: icon-park-outline, name: rattle }
 description: "Add `#![dialect(Rust)]` or name a file `.rs` to get a memory-safety proof without contracts; rename it to `.rt` to add contracts such as `ensures`."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 links:
   - title: Rust dialect rules
     url: https://github.com/anthropics/rattle/blob/main/rattle/tests/dialect/README.md

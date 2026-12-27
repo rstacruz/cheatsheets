@@ -9,7 +9,7 @@ logo: { set: icon-park-outline, name: rattle }
 description: "Set `proved = False` in a Bazel target to skip proofs, use `.dev` targets to recheck changed items, and run a normal build for the final verdict."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 links:
   - title: Building without proofs
     url: https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-without-proofs

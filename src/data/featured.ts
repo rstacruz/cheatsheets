@@ -8,7 +8,7 @@ export const featured: SheetList = [
   { slug: 'vim', date: '2026-12-06' },
   { slug: 'react', date: '2026-12-06' },
   { slug: 'blood', date: '2026-12-23' },
-  { slug: 'rattle', date: '2026-12-24' },
+  { slug: 'rattle', date: '2026-12-27' },
   { slug: 'typescript', date: '2026-12-06' },
   { slug: 'claude-code', date: '2026-12-06' },
   { slug: 'xpath', date: '2026-12-06' },

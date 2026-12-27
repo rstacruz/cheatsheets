@@ -9,7 +9,7 @@ logo: { set: icon-park-outline, name: rattle }
 description: "Write `#[test]` functions, run them with a `rattle_test` rule, use `#[should_panic]` for failures, and add `requires io` and `always io` for IO tests."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 links:
   - title: Running tests
     url: https://github.com/anthropics/rattle/blob/main/rattle/tests/runner/README.md

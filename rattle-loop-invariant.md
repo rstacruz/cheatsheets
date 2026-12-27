@@ -9,7 +9,7 @@ logo: { set: icon-park-outline, name: rattle }
 description: "State a loop invariant in `proofs/Invariants.antt`, use `now.x-iterator` for a `for` loop, and add a decreasing `loop-i-measure` for a `while`."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-27
 links:
   - title: Loop reference
     url: https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#a-loop

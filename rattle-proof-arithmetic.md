@@ -9,7 +9,7 @@ logo: { set: icon-park-outline, name: rattle }
 description: "Add `requires` bounds or use `wrapping_add` and `MaybeNan` to discharge Rattle's overflow, division, index, cast, and float proof goals."
 last_verified_with: "Rattle research preview."
 created_at: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-27
 links:
   - title: Operators guide
     url: https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md#operators-need-proofs

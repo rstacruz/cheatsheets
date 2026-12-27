@@ -5,11 +5,11 @@ subtitle: Pandoc compatibility mode
 category: Markup
 layout: snippet
 parent: /pandoc
-description: 'Run `weavon setup --as-pandoc` to make a `pandoc` link that runs Weavon in Pandoc 3.14 compatibility mode.'
-last_verified_with: "Pandoc 3.14, Weavon 0.3.1."
+description: 'Run `weavon setup pandoc` to make a `pandoc` link that runs Weavon in Pandoc 3.15 compatibility mode.'
+last_verified_with: "Pandoc 3.15, Weavon 0.3.3."
 created_at: 2026-12-06
-updated: 2026-12-13
-last_verified_at: 2026-12-13
+updated: 2026-12-27
+last_verified_at: 2026-12-27
 links:
   - title: Weavon drop-in mode
     url: https://github.com/weavon/weavon#drop-in-pandoc
@@ -24,11 +24,11 @@ links:
 <!-- {: .-snippet} -->
 
 ```bash
-weavon setup --as-pandoc
+weavon setup pandoc
 ```
-<!-- {: data-highlight="--as-pandoc"} -->
+<!-- {: data-highlight="setup pandoc"} -->
 
-**Links `pandoc` to Weavon.** An unrelated `pandoc` stays put; add `--force` to replace it. See [Drop-in Pandoc](https://github.com/weavon/weavon#drop-in-pandoc).
+**Links `pandoc` to Weavon.** Another `pandoc` in that folder is saved as `pandoc.weavon-saved`; add `--undo` to restore it. See [Drop-in Pandoc](https://github.com/weavon/weavon#drop-in-pandoc).
 
 ### Install with drop-in mode
 <!-- {: .-snippet} -->
@@ -50,8 +50,8 @@ pandoc --version
 #### Output
 
 ```text
-pandoc 3.14
-Weavon 0.3.1 (compatible with Pandoc 3.14)
+pandoc 3.15
+Weavon 0.3.3 (compatible with Pandoc 3.15)
 ```
 
 **Shows the compatibility banner.** The `pandoc` name selects compat mode. See [Drop-in Pandoc](https://github.com/weavon/weavon#drop-in-pandoc).

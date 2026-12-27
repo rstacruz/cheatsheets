@@ -3,9 +3,9 @@ title: Pandoc
 subtitle: Universal document converter
 category: Markup
 created_at: 2026-12-06
-updated: 2026-12-13
-last_verified_at: 2026-12-13
-last_verified_with: "Pandoc 3.14, Weavon 0.3.1."
+updated: 2026-12-27
+last_verified_at: 2026-12-27
+last_verified_with: "Pandoc 3.15, Weavon 0.3.3."
 tier: t2
 logo: { set: icon-park-outline, name: file-text }
 fragments:
@@ -237,21 +237,21 @@ See: [Weavon install](https://weavon.org/install.html)
 ### Enable after manual install
 
 ```bash
-weavon setup --as-pandoc
+weavon setup pandoc
 ```
-<!-- {: data-highlight="--as-pandoc"} -->
+<!-- {: data-highlight="setup pandoc"} -->
 
-A `pandoc` link runs Weavon in 3.14 compatibility mode. An unrelated `pandoc` stays put; add `--force`.
+A `pandoc` link runs Weavon in 3.15 compatibility mode. Another `pandoc` in that folder is saved as `pandoc.weavon-saved`.
 
 See: [Drop-in Pandoc](https://github.com/weavon/weavon#drop-in-pandoc)
 
 ### Select compatibility mode
 
 ```bash
-weavon --compat=pandoc-3.14 notes.md \
+weavon --compat=pandoc notes.md \
   -o notes.html
 ```
-<!-- {: data-highlight="--compat=pandoc-3.14"} -->
+<!-- {: data-highlight="--compat=pandoc"} -->
 
 `--compat` gives the same mode under any program name.
 

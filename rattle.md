@@ -194,16 +194,6 @@ See: [Contracts](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUID
 
 ### Rust habits that fail
 
-| Rust habit | Rattle instead |
-| --- | --- |
-| Let a struct fall out of scope | `#[derive(Drop)]` or `Copy` |
-| Assume `a + b` and `xs[i]` work | Prove no overflow and in bounds |
-| Call `println!` in verified code | `#[unconfined]` (may do IO) or an IO contract |
-| Add clauses on an impl method | Put a proof-only `ghost` member on the trait |
-| Write `Some K` in a clause pattern | Write `types.K` (a constant); a bare name binds |
-| Chain iterators and closures | Prefer `for` loops and `&mut` |
-<!-- {: .-headers} -->
-
 ```rattle
 struct Token(u8);
 
@@ -213,6 +203,18 @@ fn make() -> u8 {
 }
 ```
 <!-- {: data-highlight="let t = Token(1);"} -->
+
+#### Other habits
+
+| Rust habit | Rattle instead |
+| --- | --- |
+| Let a struct fall out of scope | `#[derive(Drop)]` or `Copy` |
+| Assume `a + b` and `xs[i]` work | Prove no overflow and in bounds |
+| Call `println!` in verified code | `#[unconfined]` (may do IO) or an IO contract |
+| Add clauses on an impl method | Put a proof-only `ghost` member on the trait |
+| Write `Some K` in a clause pattern | Write `types.K` (a constant); a bare name binds |
+| Chain iterators and closures | Prefer `for` loops and `&mut` |
+<!-- {: .-headers} -->
 
 Closures that capture `&mut`, `dyn`, `Cell`, and match guards are also hard to prove; isolate them or use plain loops and generic types.
 

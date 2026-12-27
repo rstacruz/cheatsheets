@@ -48,7 +48,7 @@ guard.unlock();
 ```
 <!-- {: data-highlight="Mutex::with_level"} -->
 
-**Levels prove lock order.** `with_level(value)` takes the protected value; give its level in `Invariants.antt` as `with_level-locked-ghosts = record { level = some 0 }` (named for the local `locked`). Take locks highest to lowest and release each guard with `unlock()`. Plain `Mutex` may deadlock. See [Counter example](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/counter/src/main.rt).
+**Levels prove lock order.** `with_level(value)` takes the protected value; set its level in `Invariants.antt` (`with_level-locked-ghosts`). Lock highest to lowest and unlock each guard. See [Counter example](https://github.com/anthropics/rattle/blob/main/rattle/tests/programs/counter/src/main.rt).
 
 ### Keep calls total
 <!-- {: .-snippet} -->

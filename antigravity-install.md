@@ -7,10 +7,10 @@ category: Agent IDEs
 layout: snippet
 parent: /antigravity
 description: 'Run `curl -fsSL https://antigravity.google/cli/install.sh | bash`, then check `agy --version`; the App and IDE download separately.'
-last_verified_with: "Antigravity CLI 1.5.24."
+last_verified_with: "Antigravity App 2.43.1, CLI 1.6.4."
 created_at: 2026-12-05
-updated: 2026-12-05
-last_verified_at: 2026-12-05
+updated: 2026-12-28
+last_verified_at: 2026-12-28
 fragments:
   - "agy --version"
   - "curl -fsSL"
@@ -40,10 +40,11 @@ links:
 ```bash
 url=https://antigravity.google/cli/install.sh
 curl -fsSL "$url" | bash
+# installs ~/.local/bin/agy
 ```
 <!-- {: data-highlight="curl -fsSL"} -->
 
-**Installs the official CLI.** The binary lands in `~/.local/bin/agy`. See [Get started](https://antigravity.google/docs/getting-started/).
+**Installs the official CLI.** It runs on macOS, Linux, ChromeOS, and Googlebook. See [Get started](https://antigravity.google/docs/getting-started/).
 
 ### Check the version
 <!-- {: .-snippet} -->
@@ -61,10 +62,11 @@ agy --version
 ```powershell
 irm https://antigravity.google/cli/install.ps1 `
   | iex
+# -> C:\Users\<username>\AppData\Local\agy\bin
 ```
 <!-- {: data-highlight="irm"} -->
 
-**Uses the PowerShell installer.** The default binary directory is `C:\Users\<username>\AppData\Local\agy\bin`. See [Get started](https://antigravity.google/docs/getting-started/).
+**Uses the PowerShell installer.** It installs the CLI for the current user; a CMD installer (`install.cmd`) is also available. See [Get started](https://antigravity.google/docs/getting-started/).
 
 ### Desktop app
 <!-- {: .-snippet} -->

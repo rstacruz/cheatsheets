@@ -7,10 +7,10 @@ category: Agent IDEs
 layout: snippet
 parent: /antigravity
 description: 'Press `Ctrl+R` to open Artifact Review, then `y` or `n` to approve or reject a plan; `Shift+A` approves all.'
-last_verified_with: "Antigravity CLI 1.5.24."
+last_verified_with: "Antigravity App 2.43.1, CLI 1.6.4."
 created_at: 2026-12-05
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-28
 fragments:
   - "Ctrl+R"
   - "/artifact"

@@ -5,9 +5,9 @@ logo: { set: icon-park-outline, name: robot }
 category: Agent IDEs
 parent: /orca
 created_at: 2026-12-04
-updated: 2026-12-04
-last_verified_at: 2026-12-04
-last_verified_with: "Orca 1.4.288."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "Orca 1.4.324."
 tier: t1
 fragments:
   - "trigger-options"
@@ -38,11 +38,11 @@ intro: |
   [Orca bots](https://orca.dev/docs/bots) start automations on events from GitHub, Slack, Linear, Google or a webhook. This reference lists every `--on` trigger and its filters.
 links:
   - title: Bot automations and events
-    url: https://orca.dev/docs/cli/automations#bot-automations-and-events
+    url: https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md#bot-automations-and-events
   - title: Bot connectors
     url: https://orca.dev/docs/bots/connectors
   - title: CLI automation reference
-    url: https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli/references/automations.md
+    url: https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md
 ---
 
 ## Start
@@ -60,7 +60,7 @@ orca automations create --bot scout \
 
 `--on` replaces `--trigger` and repeats for more events. A rule fires only when the bot has that connector and Orca Cloud sends the event.
 
-See: [Bot automations and events](https://orca.dev/docs/cli/automations#bot-automations-and-events)
+See: [Bot automations and events](https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md#bot-automations-and-events)
 
 ### List trigger options
 
@@ -70,9 +70,9 @@ orca automations trigger-options \
 ```
 <!-- {: data-highlight="trigger-options"} -->
 
-Run this before creating a rule: it lists only the events the bot's connectors, Orca Cloud version and Google account can deliver.
+Run this before creating a rule: it lists what the bot's connectors, Orca Cloud, and Google account can deliver; `--source` picks one source.
 
-See: [Trigger options](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli/references/automations.md)
+See: [Trigger options](https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md)
 
 ## GitHub
 
@@ -91,7 +91,7 @@ See: [Trigger options](https://github.com/stablyai/orca/blob/main/skill-guides/o
 | `review_comment` | Someone comments on a pull request's diff |
 | `review_requested` | Your review is requested |
 
-`ci_passed`, `ci_finished` and `pr_conflicted` follow one pull request, so they need `subject=`. Your own reviews, comments and pushes start nothing.
+`ci_passed`, `ci_finished` and `pr_conflicted` follow one pull request, so they need `subject=`. Your own reviews, comments, pushes, and labels start nothing.
 
 See: [GitHub connector](https://orca.dev/docs/bots/connectors#github)
 
@@ -120,7 +120,7 @@ See: [GitHub connector](https://orca.dev/docs/bots/connectors#github)
 - `workflow_finished`
 <!-- {: .-enum-wide} -->
 
-`ci_failed` fires once per commit on the first failing result; cancelled and timed-out runs count. `ci_passed` and `ci_finished` need `subject=` and report `result=`. `workflow_finished` takes `run=` and needs `--once --by`.
+`ci_failed` fires once per commit on the first non-passing result; cancelled, timed-out, and waiting-for-approval runs count. `ci_passed` and `ci_finished` need `subject=`; `ci_finished` reports `result=`. `workflow_finished` takes `run=` and `contains=` (`[conclusion=failure]` for failures), with `--once --by`.
 
 See: [GitHub connector](https://orca.dev/docs/bots/connectors#github)
 
@@ -128,7 +128,7 @@ See: [GitHub connector](https://orca.dev/docs/bots/connectors#github)
 
 | Filter | Applies to | Effect |
 | --- | --- | --- |
-| `in=owner/repo` | Every event | Limit to one repository |
+| `in=owner/repo` | Every event | Limit to these repos |
 | `subject=owner/repo#482` | One pull request or issue | Follow only that subject |
 | `from=me` | `pr_opened` | Include pull requests you open |
 | `from=@name` | Most events | Only these people |
@@ -140,7 +140,7 @@ See: [GitHub connector](https://orca.dev/docs/bots/connectors#github)
 
 `ci_passed`, `ci_finished` and `pr_conflicted` reject `from=` and `except=` because nobody "does" a pull request's state. `workflow_finished` takes only `run=` and `contains=`.
 
-See: [GitHub events](https://github.com/stablyai/orca/blob/main/skill-guides/orca-cli/references/automations.md)
+See: [GitHub events](https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md)
 
 ## Slack
 
@@ -216,7 +216,7 @@ See: [Linear connector](https://orca.dev/docs/bots/connectors#linear)
 | `label=` | A Gmail label |
 | `account=` | One Google account |
 
-Mail matches `from=` only when its domain check (DMARC) passed. Rules are checked on the bot's computer about once a minute.
+Gmail matches `from=` only when the sender passed its domain check. Rules are checked on the bot's computer about once a minute.
 
 See: [Google connector](https://orca.dev/docs/bots/connectors#google)
 
@@ -236,7 +236,7 @@ See: [Google connector](https://orca.dev/docs/bots/connectors#google)
 | `calendar=` | A calendar id; default primary |
 | `account=` | One Google account |
 
-`before=` takes 0 to 1440 minutes.
+`before=` takes 0 to 1440 minutes; all-day events and ones you declined don't fire.
 
 See: [Google connector](https://orca.dev/docs/bots/connectors#google)
 
@@ -258,7 +258,7 @@ See: [Google connector](https://orca.dev/docs/bots/connectors#google)
 | `subject-from=body.issue.id` | Fold calls with the same value |
 | `subject=` | Only calls with this subject |
 
-`where=` operators are `=`, `!=`, `in`, `contains`, `exists` and `!exists`. Copy the URL from the automation card; anyone with it can start a run.
+`where=` operators are `=`, `!=`, `in`, `contains`, `exists` and `!exists`. Copy the card's URL; anyone with it can start a run, so add a signing secret.
 
 See: [Webhooks](https://orca.dev/docs/bots/connectors#webhooks)
 

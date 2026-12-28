@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /chrome-devtools-mcp
 description: 'Pass `--browserUrl http://127.0.0.1:9222` to join a debuggable Chrome, or run `chrome-devtools start --autoConnect` with Chrome 144+.'
-last_verified_with: "chrome-devtools-mcp 1.15.0."
+last_verified_with: "chrome-devtools-mcp 1.17.0."
 created_at: 2026-12-05
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-29
 fragments:
   - "--browserUrl"
   - "9222"

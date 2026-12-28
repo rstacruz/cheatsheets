@@ -9,7 +9,8 @@ parent: /bash
 description: "Run `set -euo pipefail` to exit on errors, reject unset variables, and catch failures in pipelines."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-23
-updated: 2026-11-28
+updated: 2026-12-28
+last_verified_at: 2026-12-28
 links:
   - title: Bash set builtin
     url: https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html
@@ -49,4 +50,4 @@ IFS=$'\n\t'
 ```
 <!-- {: data-highlight="IFS"} -->
 
-**Restricts word splitting.** `IFS` is set to newlines and tabs instead of every space; see [IFS](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-IFS).
+**Restricts word splitting.** `IFS` becomes newline and tab, removing spaces from splitting. See [IFS](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-IFS).

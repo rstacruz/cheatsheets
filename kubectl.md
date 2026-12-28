@@ -4,10 +4,10 @@ subtitle: Kubernetes cluster CLI
 logo: { src: /assets/logos/kubernetes.svg }
 category: Containers
 tier: t2
-last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
+last_verified_with: "kubectl 1.38.0, Kubernetes 1.38."
 created_at: 2026-11-27
 updated: 2026-11-27
-last_verified_at: 2026-11-27
+last_verified_at: 2026-12-28
 fragments:
   - "kubectl get pods"
   - "kubectl describe"

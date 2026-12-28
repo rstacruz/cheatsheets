@@ -7,6 +7,7 @@ category: Networking
 layout: snippet
 parent: /curl
 description: "Run `curl -X POST https://api.example.com/items -H 'Content-Type: application/json' -d '{\"name\":\"Ada\"}'` to send a JSON body."
+last_verified_at: 2026-12-28
 last_verified_with: "curl 8.24.0."
 created_at: 2026-11-23
 updated: 2026-12-28

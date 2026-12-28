@@ -9,6 +9,7 @@ parent: /starlight
 description: "Set `pagefind: false` in the Starlight config to remove the search box and skip building the Pagefind index."
 created_at: 2026-11-27
 updated: 2026-11-28
+last_verified_at: 2026-12-28
 last_verified_with: "Starlight 0.43.4, Astro 7.5.3."
 links:
   - title: Site search

@@ -7,6 +7,7 @@ category: JavaScript libraries
 layout: snippet
 parent: /vuepress
 description: "Set `navbar` in `defaultTheme` with `text` and `link` entries to add links to the VuePress navbar."
+last_verified_at: 2026-12-28
 last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.144."
 created_at: 2026-11-27
 updated: 2026-12-28

@@ -7,6 +7,7 @@ category: JavaScript libraries
 layout: snippet
 parent: /vuepress
 description: "Add a `zh/` folder with translated pages so `docs/zh/README.md` serves at `/zh/` as a second language."
+last_verified_at: 2026-12-28
 last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.144."
 created_at: 2026-11-27
 updated: 2026-12-28

@@ -7,6 +7,7 @@ category: JavaScript libraries
 layout: snippet
 parent: /vitepress
 description: "Set `layout: home` in `index.md` to build a landing page; `name` and `text` form the headline and each action becomes a button."
+last_verified_at: 2026-12-28
 last_verified_with: "VitePress 1.6.4, Node 26.15.1."
 created_at: 2026-11-27
 updated: 2026-11-28

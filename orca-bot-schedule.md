@@ -8,12 +8,12 @@ category: Agent IDEs
 layout: snippet
 parent: /orca
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_at: 2026-11-29
-last_verified_with: "Orca 1.4.282."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "Orca 1.4.324."
 links:
   - title: Scheduled automations
-    url: https://orca.dev/docs/cli/automations#bot-automations-and-events
+    url: https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md#bot-automations-and-events
 ---
 
 ## Scheduling
@@ -30,7 +30,7 @@ orca automations create --bot scout \
 ```
 <!-- {: data-highlight="--trigger weekdays"} -->
 
-**Runs on the bot's computer.** Schedules are Orca automations; `--trigger` also takes `hourly`, `daily`, `weekly`, cron or RRULE, and the host must be awake. See [Scheduled automations](https://orca.dev/docs/cli/automations#bot-automations-and-events).
+**Runs on the bot's computer.** Schedules are Orca automations; `--trigger` also takes `hourly`, `daily`, `weekly`, cron or RRULE, and the host must be awake. See [Scheduled automations](https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md#bot-automations-and-events).
 
 ### One-off reminder
 <!-- {: .-snippet} -->
@@ -43,4 +43,4 @@ orca automations create --bot scout \
 ```
 <!-- {: data-highlight="--once"} -->
 
-**Runs once at a time.** With `--by` and no event, `--once` makes a reminder; the run is deleted afterwards. See [Automations](https://orca.dev/docs/cli/automations#bot-automations-and-events).
+**Runs once at a time.** With `--by` and no event, `--once` makes a reminder; the run is deleted afterwards. See [Automations](https://github.com/stablyai/orca/blob/main/src/cli/skills/guides/orca-cli/references/automations.md#bot-automations-and-events).

@@ -5,7 +5,7 @@ logo: { src: /assets/logos/react.svg }
 category: JavaScript frameworks
 created_at: 2026-11-24
 updated: 2026-11-24
-last_verified_at: 2026-11-24
+last_verified_at: 2026-12-28
 last_verified_with: "React 19.3.1."
 tier: t2
 fragments:

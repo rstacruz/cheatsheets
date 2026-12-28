@@ -9,7 +9,8 @@ parent: /express
 description: "Create `Router()` in a separate file to group related routes, then mount it with `app.use('/users', users)`."
 created_at: 2026-11-26
 updated: 2026-11-28
-last_verified_with: "Express 5.3.0, Node 26.13.1."
+last_verified_at: 2026-12-28
+last_verified_with: "Express 5.3.0, Node 26.15.1."
 keywords: [express router, express routes files, express.Router]
 links:
   - title: express.Router

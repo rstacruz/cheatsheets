@@ -7,10 +7,10 @@ category: Agent IDEs
 layout: snippet
 parent: /antigravity
 description: 'Use `/agents` to open the Agent Manager, `/swarm` for named workers, and `agy --project` to scope agents to a project.'
-last_verified_with: "Antigravity CLI 1.5.24."
+last_verified_with: "Antigravity CLI 1.6.4."
 created_at: 2026-12-05
-updated: 2026-12-05
-last_verified_at: 2026-12-05
+updated: 2026-12-28
+last_verified_at: 2026-12-28
 fragments:
   - "/agents"
   - "/swarm"
@@ -52,7 +52,7 @@ agy -i "/swarm review the auth flow"
 ```
 <!-- {: data-highlight="/swarm"} -->
 
-**Runs workers and a verifier.** The live board opens with `Alt+S`. See [Swarm](https://antigravity.google/docs/swarm/).
+**Runs workers and a verifier.** Open the live board with `Alt+S` or `/swarm board`. See [Swarm](https://antigravity.google/docs/swarm/).
 
 ### Join a project
 <!-- {: .-snippet} -->

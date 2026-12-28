@@ -7,8 +7,8 @@ parent: /javascript
 weight: -2
 created_at: 2026-11-24
 updated: 2026-11-24
-last_verified_at: 2026-11-25
-last_verified_with: "Temporal, Node 26.13, Bun 1.4.5."
+last_verified_at: 2026-12-28
+last_verified_with: "Temporal, Node 26.15.1, Bun 1.5.0."
 tier: t2
 fragments:
   - "Temporal.Now"

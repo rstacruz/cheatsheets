@@ -7,9 +7,10 @@ category: Containers
 layout: snippet
 parent: /kubectl
 description: "Run `kubectl logs --previous web-0` to read a crashed container's last logs before the restart cleared the current ones."
-last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
+last_verified_at: 2026-12-28
+last_verified_with: "kubectl 1.38.0, Kubernetes 1.38."
 created_at: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-28
 links:
   - title: kubectl logs
     url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
@@ -36,7 +37,7 @@ kubectl logs --previous -c api web-0
 ```
 <!-- {: data-highlight="-c api"} -->
 
-**Picks one container.** Without `-c`, kubectl prints that it defaulted to the pod's first container and reads that one. See [kubectl logs](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/).
+**Picks one container.** Without `-c`, kubectl uses the `kubectl.kubernetes.io/default-container` annotation if set, otherwise the first container, printing `Defaulted container ...` when it falls back. See [kubectl logs](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/).
 
 ### Whole deployment
 <!-- {: .-snippet} -->

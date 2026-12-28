@@ -7,7 +7,8 @@ category: Containers
 layout: snippet
 parent: /kubectl
 description: "Run `kubectl get pods -n staging` to target another namespace for one command without changing the default."
-last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
+last_verified_at: 2026-12-28
+last_verified_with: "kubectl 1.38.0, Kubernetes 1.38."
 created_at: 2026-11-27
 updated: 2026-11-28
 links:

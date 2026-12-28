@@ -7,7 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /svelte
 description: "Use `bind:value={name}` with a `$state` variable to keep an input and the variable in sync without a change handler."
-last_verified_with: "Svelte 5.59.2."
+last_verified_at: 2026-12-28
+last_verified_with: "Svelte 5.63.0."
 created_at: 2026-11-26
 updated: 2026-11-28
 links:

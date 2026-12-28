@@ -4,9 +4,9 @@ subtitle: Full-stack framework for Svelte
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 created_at: 2026-11-26
-updated: 2026-11-26
-last_verified_at: 2026-11-26
-last_verified_with: "SvelteKit 3.4.1, Svelte 5.59.2, Vite 8.3.8, Node 22.23.5, 26.13.1."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "SvelteKit 3.7.0, Svelte 5.63.0, Vite 8.4.6, Node 26.15.1."
 tier: t2
 fragments:
   - "+page.svelte"
@@ -374,7 +374,7 @@ export const actions = {
 ```
 <!-- {: data-highlight="use:enhance"} -->
 
-`enhance` submits in place and keeps `form` data after a failure. See: [use:enhance](https://svelte.dev/docs/kit/form-actions#Progressive-enhancement-use:enhance)
+`enhance` submits in place and keeps `form` data after a failure. See: [use:enhance](https://svelte.dev/docs/kit/form-actions#Progressive-enhancement-enhance)
 
 ### Redirect after submit
 

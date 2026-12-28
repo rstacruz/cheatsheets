@@ -6,13 +6,14 @@ logo: { src: /assets/logos/vue.svg }
 category: JavaScript libraries
 layout: snippet
 parent: /vuepress
-description: "Set `nav` in `defaultTheme` with `text` and `link` entries to add links to the VuePress navbar."
-last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.142."
+description: "Set `navbar` in `defaultTheme` with `text` and `link` entries to add links to the VuePress navbar."
+last_verified_at: 2026-12-28
+last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.144."
 created_at: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-28
 links:
   - title: Default theme config
-    url: https://ecosystem.vuejs.press/themes/default/config.html#basic-config
+    url: https://ecosystem.vuejs.press/themes/default/config.html#navbar
 ---
 
 ## Configuring the navbar
@@ -28,7 +29,7 @@ import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
   theme: defaultTheme({
-    nav: [
+    navbar: [
       { text: 'Guide', link: '/guide/' },
       { text: 'GitHub',
         link: 'https://github.com/vuepress' },
@@ -36,16 +37,16 @@ export default defineUserConfig({
   }),
 })
 ```
-<!-- {: data-highlight="nav:"} -->
+<!-- {: data-highlight="navbar:"} -->
 
-**Adds navbar links.** External links open in a new tab; add `noIcon: true` to hide the external-link icon. See [nav](https://ecosystem.vuejs.press/themes/default/config.html#basic-config).
+**Adds navbar links.** External links open in a new tab; add `noIcon: true` to hide the external-link icon. See [navbar](https://ecosystem.vuejs.press/themes/default/config.html#navbar).
 
 ### Add a dropdown
 <!-- {: .-snippet} -->
 
 ```ts
 theme: defaultTheme({
-  nav: [
+  navbar: [
     { text: 'More', items: [
       { text: 'GitHub',
         link: 'https://github.com/vuepress' },
@@ -56,17 +57,17 @@ theme: defaultTheme({
 ```
 <!-- {: data-highlight="items:"} -->
 
-**Groups links under a menu.** An item with `items` renders a dropdown; nest another `items` array to add a labelled column. See [nav items](https://ecosystem.vuejs.press/themes/default/config.html#basic-config).
+**Groups links under a menu.** An item with `items` renders a dropdown; nest another `items` array to add a labelled column. See [navbar items](https://ecosystem.vuejs.press/themes/default/config.html#navbar).
 
 ### Highlight a section
 <!-- {: .-snippet} -->
 
 ```ts
-nav: [
+navbar: [
   { text: 'Guide', link: '/guide/',
     activeMatch: '^/guide/' },
 ]
 ```
 <!-- {: data-highlight="activeMatch"} -->
 
-**Keeps the item active.** Use `activeMatch` so child pages count too; by default only an exact link match is active, and the value is a regular expression string. See [activeMatch](https://ecosystem.vuejs.press/themes/default/config.html#basic-config).
+**Keeps the item active.** `activeMatch` is a regex that overrides the default subpath activation; set `exact: true` to require an exact match. See [navbar](https://ecosystem.vuejs.press/themes/default/config.html#navbar).

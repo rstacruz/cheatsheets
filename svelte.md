@@ -4,9 +4,9 @@ subtitle: Compiled UI framework
 logo: { src: /assets/logos/svelte.svg }
 category: JavaScript frameworks
 created_at: 2026-11-26
-updated: 2026-11-26
-last_verified_at: 2026-11-26
-last_verified_with: "Svelte 5.59.2, Node 26.13.1."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "Svelte 5.63.0, Node 26.15.1."
 tier: t2
 fragments:
   - "$state"
@@ -18,7 +18,7 @@ fragments:
   - "{#snippet}"
   - "{@render}"
   - "bind:value"
-  - "class:active"
+  - "class={{ active"
   - "transition:fade"
   - "onMount"
   - "createContext"
@@ -725,23 +725,22 @@ Custom properties cross the component boundary: setting `--pad` on the component
 
 See: [Custom properties](https://svelte.dev/docs/svelte/custom-properties)
 
-### Class and style directives
+### Class and style attributes
 
 ```html
 <button
-  class="tab"
-  class:active={selected}
+  class={['tab', { active: selected }]}
   style:color={color}
   onclick={select}
 >
   {label}
 </button>
 ```
-<!-- {: data-highlight="class:active={selected}; style:color={color}"} -->
+<!-- {: data-highlight="class={['tab', { active: selected }]}; style:color={color}"} -->
 
-`class:name` toggles a class and `style:prop` sets one property without string concatenation.
+`class` takes an object or array of conditions; the legacy `class:name` directive is deprecated. `style:prop` sets one property without string concatenation.
 
-See: [Class directive](https://svelte.dev/docs/svelte/class)
+See: [Class attribute](https://svelte.dev/docs/svelte/class)
 
 ## Shared state
 

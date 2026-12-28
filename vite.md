@@ -4,9 +4,9 @@ subtitle: Frontend dev server and bundler
 logo: { src: /assets/logos/vite.svg }
 category: Build tools
 created_at: 2026-11-26
-updated: 2026-11-26
-last_verified_at: 2026-11-26
-last_verified_with: "Vite 8.3.8, Node 26.13.1."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "Vite 8.4.6, Node 26.15.1."
 tier: t2
 fragments:
   - "vite"
@@ -103,7 +103,7 @@ vite --host 0.0.0.0 --port 5174
 | `--cors` | Allow cross-origin requests |
 | `--force` | Re-bundle dependencies |
 
-`vite dev` and `vite serve` are aliases. The default port is 5173.
+`vite dev` and `vite serve` are aliases. The default port is 5173. `vite optimize` is deprecated: pre-bundling runs automatically.
 
 See: [Dev server CLI](https://vite.dev/guide/cli#dev-server)
 
@@ -148,6 +148,7 @@ See: [vite preview](https://vite.dev/guide/cli#vite-preview)
 | `-m, --mode <mode>` | Set the env mode |
 | `--base <path>` | Public base path |
 | `-l, --logLevel <level>` | `info`, `warn`, `error`, `silent` |
+| `--configLoader <loader>` | `bundle` (default, via Rolldown) or `native` |
 | `-d, --debug [feat]` | Print debug logs |
 | `--profile [name]` | Write `<name>.cpuprofile` |
 
@@ -215,7 +216,7 @@ See: [Conditional config](https://vite.dev/config/#conditional-config)
 ```ts
 export default defineConfig({
   define: {
-    __VERSION__: JSON.stringify('8.3.8'),
+    __VERSION__: JSON.stringify('8.4.6'),
   },
 })
 ```
@@ -392,7 +393,7 @@ export default defineConfig({
 ```
 <!-- {: data-highlight="allowedHosts"} -->
 
-Other hostnames are rejected in dev. `localhost` and IP addresses are always allowed, a leading dot covers subdomains, and `true` disables the DNS-rebinding check.
+Other hostnames are rejected in dev. `localhost`, `.localhost` domains and IP addresses are always allowed, a leading dot covers subdomains, and `true` disables the DNS-rebinding check.
 
 See: [server.allowedHosts](https://vite.dev/config/server-options#server-allowedhosts)
 

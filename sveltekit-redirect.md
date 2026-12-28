@@ -7,7 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /sveltekit
 description: "Call `redirect(308, '/new-page')` in a load to send visitors to a new URL before the page renders."
-last_verified_with: "SvelteKit 3.4.1."
+last_verified_at: 2026-12-28
+last_verified_with: "SvelteKit 3.7.0."
 created_at: 2026-11-26
 updated: 2026-11-28
 links:

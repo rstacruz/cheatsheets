@@ -9,7 +9,8 @@ parent: /bash
 description: "Use `while IFS= read -r line` with `< <(git ls-files)` to read command output line by line and keep spaces intact."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-28
+last_verified_at: 2026-12-28
 links:
   - title: Bash for loop cheatsheet
     url: /bash-for-loop
@@ -30,7 +31,7 @@ done < <(git ls-files)
 ```
 <!-- {: data-highlight="< <("} -->
 
-**Runs the command once,** and reads its stdout. Process substitution keeps spaces and avoids the subshell a pipe creates; See [process substitution](https://www.gnu.org/software/bash/manual/html_node/Process-Substitution.html).
+**Reads stdout line by line.** Process substitution avoids the subshell a pipe creates; `IFS=` and `-r` keep spaces and backslashes. See [process substitution](https://www.gnu.org/software/bash/manual/html_node/Process-Substitution.html).
 
 ### Keep a counter
 <!-- {: .-snippet} -->
@@ -44,7 +45,7 @@ echo "$n"    # 0
 ```
 <!-- {: data-highlight="| while read"} -->
 
-**Shows state loss,** caused by a pipe. The whole `while` runs in a subshell, so `n` stays `0`; See [pipelines](https://www.gnu.org/software/bash/manual/html_node/Pipelines.html).
+**Shows subshell state loss.** The whole `while` runs in a subshell, so `n` stays `0` in the parent shell. See [pipelines](https://www.gnu.org/software/bash/manual/html_node/Pipelines.html).
 
 ### One word per iteration
 <!-- {: .-snippet} -->

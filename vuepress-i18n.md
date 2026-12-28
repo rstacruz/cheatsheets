@@ -7,9 +7,10 @@ category: JavaScript libraries
 layout: snippet
 parent: /vuepress
 description: "Add a `zh/` folder with translated pages so `docs/zh/README.md` serves at `/zh/` as a second language."
-last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.142."
+last_verified_at: 2026-12-28
+last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.144."
 created_at: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-28
 links:
   - title: VuePress i18n
     url: https://v2.vuepress.vuejs.org/guide/i18n.html
@@ -31,7 +32,7 @@ docs/
 ```
 <!-- {: data-highlight="zh/"} -->
 
-**Mirrors pages under `zh/`.** The default pages are copied there; the folder name becomes the route prefix, so `docs/zh/README.md` serves at `/zh/`. See [site i18n](https://v2.vuepress.vuejs.org/guide/i18n.html#site-i18n-config).
+**Mirrors pages under `zh/`.** Add translated copies there; the folder name becomes the route prefix, so `docs/zh/README.md` serves at `/zh/`. See [site i18n](https://v2.vuepress.vuejs.org/guide/i18n.html#site-i18n-config).
 
 ### Configure the locales
 <!-- {: .-snippet} -->
@@ -61,4 +62,4 @@ theme: defaultTheme({
 ```
 <!-- {: data-highlight="label"} -->
 
-**Shows a language dropdown.** It sits in the navbar; the `label` is the name shown in the menu, and each entry can also override `nav`, `sidebar`, and the other theme options. See [theme i18n](https://ecosystem.vuejs.press/themes/default/locale.html).
+**Shows a language dropdown.** It sits in the navbar; the `label` is the name shown in the menu, and each entry can also override `navbar`, `sidebar`, and other per-locale theme options. See [theme i18n](https://ecosystem.vuejs.press/themes/default/locale.html).

@@ -4,7 +4,7 @@ subtitle: Wikilink, callout, and embed syntax
 logo: { src: /assets/logos/obsidian.svg }
 category: Apps
 tier: t2
-last_verified_with: "Obsidian 1.15.1."
+last_verified_with: "Obsidian 1.16.2."
 fragments:
   - "[[Note]]"
   - "> [!note]"
@@ -20,8 +20,8 @@ fragments:
   - "---"
   - "![[Note#^id]]"
 created_at: 2026-11-22
-updated: 2026-11-22
-last_verified_at: 2026-11-23
+updated: 2026-12-29
+last_verified_at: 2026-12-29
 keywords: [obsidian, obsidian markdown, wikilinks, callouts, embeds, block refs]
 intro: |
   [Obsidian](https://obsidian.md/) stores notes as Markdown files. Its flavor adds wikilinks, callouts, embeds, properties, and other syntax on top of CommonMark and GFM.
@@ -168,11 +168,12 @@ See: [Embed files](https://help.obsidian.md/embeds)
 ```md
 ![[image.png]]
 ![[image.png|320x200]]
+![[image.png#invert|320]]
 ![[Document.pdf#page=3&height=400]]
 ```
 <!-- {: data-highlight="320x200; page=3"} -->
 
-Width-only sizing keeps the aspect ratio; PDFs accept `#page=N` and `#height=N`.
+Width-only sizing keeps the aspect ratio; `#invert` adapts dark ink to dark mode; PDFs accept `#page=N` and `#height=N`.
 
 See: [Embed files](https://help.obsidian.md/embeds)
 
@@ -234,7 +235,7 @@ See: [Properties](https://help.obsidian.md/properties)
 ```
 <!-- {: data-highlight="#tag/subtag"} -->
 
-Tags allow letters, digits, `_`, `-`, and `/` (nesting), but no spaces. They are case-insensitive.
+Tags allow letters, digits, `_`, `-`, `/` (nesting), and Unicode/emoji, but no spaces; at least one character must be non-numeric. They are case-insensitive.
 
 See: [Tags](https://help.obsidian.md/tags)
 
@@ -249,7 +250,7 @@ tags:
 ```
 <!-- {: data-highlight="tags:"} -->
 
-Property tags work like inline tags; `tag:inbox` also matches nested tags.
+Property tags work like inline tags. In Search, `tag:inbox` also matches nested tags such as `#inbox/to-read`.
 
 See: [Properties](https://help.obsidian.md/properties)
 

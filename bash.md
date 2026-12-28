@@ -4,8 +4,8 @@ subtitle: Shell scripting language
 logo: { src: /assets/logos/bash.svg }
 category: Shell
 created_at: 2012-03-16
-updated: 2026-11-24
-last_verified_at: 2026-11-24
+updated: 2026-12-29
+last_verified_at: 2026-12-29
 last_verified_with: "Bash 5.3, Bash 5.3.20."
 tier: t2
 fragments:
@@ -14,7 +14,7 @@ fragments:
   - "$(pwd)"
   - "${name}"
   - "${food:-Cake}"
-  - "[[ -z \"$x\" ]]"
+  - "[[ -z STR ]]"
   - "get_name()"
   - "while true"
   - "trap traperr ERR"
@@ -718,7 +718,7 @@ Fruits=("${Fruits[@]}" "Watermelon")    # Push
 Fruits+=('Watermelon')                  # Also push
 Fruits=("${Fruits[@]/Ap*/}")            # Blank matching elements
 unset 'Fruits[2]'                       # Remove one item
-Fruits=("${Fruits[@]}")                 # Duplicate
+Fruits=("${Fruits[@]}" "${Fruits[@]}")  # Duplicate
 Fruits=("${Fruits[@]}" "${Veggies[@]}") # Concatenate
 mapfile -t lines < datafile             # One line per element
 ```
@@ -770,9 +770,9 @@ echo "${sounds[dog]}" # Dog's sound
 echo "${sounds[@]}"   # All values
 echo "${!sounds[@]}"  # All keys
 echo "${#sounds[@]}"  # Number of elements
-unset sounds[dog]     # Delete dog
+unset 'sounds[dog]'   # Delete dog
 ```
-<!-- {: data-highlight="${#sounds[@]}; unset sounds[dog]"} -->
+<!-- {: data-highlight="${#sounds[@]}; unset 'sounds[dog]'"} -->
 
 See: [Arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html)
 
@@ -1000,9 +1000,9 @@ See: [Conditional constructs](https://www.gnu.org/software/bash/manual/html_node
 ### Source relative
 
 ```bash
-source "${BASH_SOURCE[0]%/*}/../share/foo.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../share/foo.sh"
 ```
-<!-- {: data-highlight="${BASH_SOURCE[0]%/*}"} -->
+<!-- {: data-highlight="BASH_SOURCE"} -->
 
 `BASH_SOURCE` points at the file even when the script is sourced.
 
@@ -1017,10 +1017,10 @@ printf "Hello %s, I'm %s" Sven Olga
 #=> Hello Sven, I'm Olga
 
 printf "1 + 1 = %d" 2
-#=> "1 + 1 = 2"
+#=> 1 + 1 = 2
 
 printf "This is how you print a float: %f" 2
-#=> "This is how you print a float: 2.000000"
+#=> This is how you print a float: 2.000000
 
 printf '%s\n' '#!/bin/bash' 'echo hello' >file
 # format string is applied to each group of arguments

@@ -7,7 +7,7 @@ category: CLI
 layout: snippet
 parent: /bash
 description: "Use `[[ \"$a\" -eq \"$b\" ]]` to test two integers for equality; both sides are arithmetic, so `010` is octal."
-last_verified_with: "Bash 5.3.0."
+last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-24
 updated: 2026-11-24
 links:

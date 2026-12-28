@@ -7,7 +7,7 @@ category: CLI
 layout: snippet
 parent: /bash
 description: "Use `${fruits[@]}` in a `for` loop to iterate array values; quote the expansion to keep element spaces intact."
-last_verified_with: "Bash 5.3.0."
+last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-23
 updated: 2026-11-23
 links:

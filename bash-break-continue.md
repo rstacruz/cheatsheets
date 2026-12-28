@@ -7,7 +7,7 @@ category: Shell
 layout: snippet
 parent: /bash
 description: "Use `break` inside a `for` loop to exit early when a test passes; nothing after it in the body runs."
-last_verified_with: "Bash 5.3.0."
+last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-27
 updated: 2026-11-28
 links:

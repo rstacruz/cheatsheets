@@ -7,7 +7,7 @@ category: CLI
 layout: snippet
 parent: /bash
 description: "Run `sleep 60 &` to start a job without waiting; the shell prints its number and PID, and `$!` holds the PID."
-last_verified_with: "Bash 5.3.0."
+last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-24
 updated: 2026-11-28
 links:

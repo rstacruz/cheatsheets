@@ -7,7 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /nextjs
 description: "Pass `cache: 'force-cache'` to `fetch` to reuse a stored response; with no cache option, requests are not cached."
-last_verified_with: "Next.js 16.4.6."
+last_verified_at: 2026-12-28
+last_verified_with: "Next.js 16.5.3."
 created_at: 2026-11-27
 updated: 2026-11-27
 links:

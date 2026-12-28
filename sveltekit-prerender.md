@@ -7,7 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /sveltekit
 description: "Set `export const prerender = true` in `+page.ts` to write the route as static HTML at build time."
-last_verified_with: "SvelteKit 3.4.1."
+last_verified_at: 2026-12-28
+last_verified_with: "SvelteKit 3.7.0."
 created_at: 2026-11-26
 updated: 2026-11-28
 links:

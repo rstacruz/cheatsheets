@@ -10,6 +10,7 @@ description: 'Define `greet() { echo "Hello, $1"; }` to create a function; its b
 last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-24
 updated: 2026-12-29
+last_verified_at: 2026-12-29
 links:
   - title: Bash shell functions
     url: https://www.gnu.org/software/bash/manual/html_node/Shell-Functions.html

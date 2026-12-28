@@ -7,9 +7,10 @@ category: Containers
 layout: snippet
 parent: /kubectl
 description: "Run `kubectl exec -it web-0 -- sh` to open an interactive shell in a pod, or `kubectl exec web-0 -- ls /app` to run one command."
-last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
+last_verified_at: 2026-12-28
+last_verified_with: "kubectl 1.38.0, Kubernetes 1.38."
 created_at: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-28
 links:
   - title: kubectl exec
     url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/
@@ -46,7 +47,7 @@ kubectl exec -it web-0 -c api -- bash
 ```
 <!-- {: data-highlight="-c api"} -->
 
-**Targets one container,** in a multi-container pod. Without `-c`, kubectl uses the pod's first container. See [kubectl exec](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/).
+**Targets one container,** in a multi-container pod. Without `-c`, kubectl uses the `kubectl.kubernetes.io/default-container` annotation if set, otherwise the first container. See [kubectl exec](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_exec/).
 
 ### Another namespace
 <!-- {: .-snippet} -->

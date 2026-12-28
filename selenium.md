@@ -291,7 +291,7 @@ print(snapshot.to_text())
 ```
 <!-- {: data-highlight="execute_script"} -->
 
-The 4.53 snapshot returns a node whose `to_text()` gives accessibility text.
+The snapshot returns a node whose `to_text()` gives accessibility text.
 
 See: [Browser interactions](https://www.selenium.dev/documentation/webdriver/interactions/)
 
@@ -516,12 +516,12 @@ def on_request(request):
     print(request.url)
 
 driver.network.add_request_handler(
-    "before_request", on_request
+    ["**/api/**"], on_request
 )
 ```
 <!-- {: data-highlight="add_request_handler"} -->
 
-The callback receives each outgoing request; BiDi must be enabled.
+Callbacks auto-continue; call `request.fail()` to block. BiDi must be enabled.
 
 See: [Network guide](https://www.selenium.dev/documentation/guides/network/)
 
@@ -530,12 +530,12 @@ See: [Network guide](https://www.selenium.dev/documentation/guides/network/)
 ```python
 import logging
 
-logger = logging.getLogger("selenium")
-logger.addHandler(logging.StreamHandler())
-logger.setLevel(logging.DEBUG)
+log = logging.getLogger("selenium")
+log.setLevel(logging.DEBUG)
+log.addHandler(logging.StreamHandler())
 ```
 <!-- {: data-highlight="DEBUG"} -->
 
-Shows the WebDriver commands sent by the Python client.
+Logs WebDriver commands; `SE_DEBUG=1` enables driver logs too.
 
 See: [Logging Selenium commands](https://www.selenium.dev/documentation/webdriver/troubleshooting/logging/)

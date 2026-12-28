@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /chrome-devtools-mcp
 description: 'Add `chrome-devtools-mcp@latest --slim` to MCP args to expose only `navigate`, `evaluate`, and `screenshot` for basic browser tasks.'
-last_verified_with: "chrome-devtools-mcp 1.15.0."
+last_verified_with: "chrome-devtools-mcp 1.17.0."
 created_at: 2026-12-05
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-29
 fragments:
   - "--slim"
   - "navigate"

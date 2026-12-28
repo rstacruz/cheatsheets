@@ -7,9 +7,10 @@ category: Shell
 layout: snippet
 parent: /bash
 description: "Run `for _ in {1..5}; do` with a body before `done` to repeat it five times; call `seq` for a variable count."
-last_verified_with: "Bash 5.3.20."
+last_verified_with: "Bash 5.3.20, GNU coreutils 9.12."
 created_at: 2026-11-27
-updated: 2026-12-29
+updated: 2026-12-28
+last_verified_at: 2026-12-29
 links:
   - title: Bash for loop cheatsheet
     url: /bash-for-loop
@@ -58,4 +59,4 @@ done
 ```
 <!-- {: data-highlight="for ((i = 0; i < n; i++))"} -->
 
-**Counts with arithmetic.** Start, test, and step are ordinary bash arithmetic, so `n` needs no `$` prefix. See [arithmetic evaluation](https://www.gnu.org/software/bash/manual/html_node/Shell-Arithmetic.html).
+**Counts with arithmetic.** Start, test, and step are ordinary bash arithmetic, so variables such as `n` need no `$` prefix. See [arithmetic evaluation](https://www.gnu.org/software/bash/manual/html_node/Shell-Arithmetic.html).

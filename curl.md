@@ -4,9 +4,9 @@ subtitle: Command-line HTTP client
 logo: { src: /assets/logos/curl.svg, mono: true }
 category: Networking
 created_at: 2013-01-08
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "cURL 8.23.0, curl docs 8.23.1."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "cURL 8.24.0, curl docs 8.25.0."
 tier: t2
 fragments:
   - "curl -s"
@@ -29,7 +29,7 @@ keywords:
   - curl headers
   - curl download
 intro: |
-  [curl](https://curl.se/) transfers data with URLs from the command line. This reference covers common HTTP options and recipes, current through curl 8.23.
+  [curl](https://curl.se/) transfers data with URLs from the command line. This reference covers common HTTP options and recipes, current through curl 8.24.
 links:
   - title: curl documentation
     url: https://curl.se/docs/
@@ -68,7 +68,7 @@ See: [Using curl](https://ec.haxx.se/usingcurl/)
 -v            # --verbose: show request and response
 -s            # --silent: hide progress and errors
 -S            # --show-error: errors even with -s
--i            # --include: include response headers
+-i            # --show-headers: include response headers
 -I            # --head: fetch headers only
 ```
 

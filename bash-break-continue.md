@@ -10,6 +10,7 @@ description: "Use `break` inside a `for` loop to exit early when a test passes; 
 last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-27
 updated: 2026-11-28
+last_verified_at: 2026-12-29
 links:
   - title: Bash for loop cheatsheet
     url: /bash-for-loop

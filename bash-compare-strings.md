@@ -6,10 +6,11 @@ logo: { src: /assets/logos/bash.svg }
 category: CLI
 layout: snippet
 parent: /bash
-description: "Check two strings for equality with `[[ \"$a\" == \"$b\" ]] && echo \"match\"`; quote both sides so the right one is not a glob."
+description: "Check two strings for equality with `[[ \"$a\" == \"$b\" ]] && echo \"match\"`; quote the right side so it is not treated as a glob."
 last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-24
-updated: 2026-11-28
+updated: 2026-12-28
+last_verified_at: 2026-12-29
 links:
   - title: Bash conditional expressions
     url: https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html
@@ -28,7 +29,7 @@ links:
 ```
 <!-- {: data-highlight="=="} -->
 
-**Checks two strings for equality.** Quote both sides: word splitting does not happen inside `[[ ]]`, but an unquoted right side is read as a glob pattern. See [conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html).
+**Checks two strings for equality.** Quote the right side: inside `[[ ]]`, an unquoted right side is a glob pattern. See [conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html).
 
 ### Inequality
 <!-- {: .-snippet} -->
@@ -49,7 +50,7 @@ links:
 ```
 <!-- {: data-highlight="<; \<"} -->
 
-**Compares strings lexically.** `[[ ]]` uses the current locale; `[ ]` uses ASCII ordering and needs `\<` to avoid a redirection. See [conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html).
+**Compares strings lexically.** `[[ ]]` uses the current locale; `[ ]` uses ASCII ordering (unless POSIX mode) and needs `\<` to avoid a redirection. See [conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html).
 
 ### Pattern match
 <!-- {: .-snippet} -->
@@ -70,4 +71,4 @@ links:
 ```
 <!-- {: data-highlight="-z; -n"} -->
 
-**Tests for empty strings.** It also tests for non-empty ones: `-z` is true for an empty string and `-n` for a non-empty one. See [test](https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html).
+**Tests empty and non-empty strings.** `-z` is true for an empty string and `-n` for a non-empty one. See [conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html).

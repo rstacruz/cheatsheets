@@ -7,9 +7,10 @@ category: JavaScript libraries
 layout: snippet
 parent: /vitepress
 description: "Export a `defineLoader` with an async `load()` in a `.data.mts` file to fetch data once at build time."
-last_verified_with: "VitePress 1.6.4, Node 26.13.1."
+last_verified_at: 2026-12-28
+last_verified_with: "VitePress 1.6.4, Node 26.15.1."
 created_at: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-28
 links:
   - title: Build-time data loading
     url: https://vitepress.dev/guide/data-loading
@@ -80,4 +81,4 @@ export default defineLoader({
 ```
 <!-- {: data-highlight="declare const data: Post[]"} -->
 
-**Types both sides.** `defineLoader` checks the return type and the `data` declaration types the page import. See [typed data loaders](https://vitepress.dev/guide/data-loading#typed-data-loaders).
+**Types both sides.** `load(): Promise<Post[]>` types the loader and `declare const data: Post[]` types the page import. See [typed data loaders](https://vitepress.dev/guide/data-loading#typed-data-loaders).

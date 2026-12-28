@@ -7,9 +7,10 @@ category: CLI
 layout: snippet
 parent: /bash
 description: "Use `[[ \"$a\" -eq \"$b\" ]]` to test two integers for equality; both sides are arithmetic, so `010` is octal."
-last_verified_with: "Bash 5.3.0."
+last_verified_with: "Bash 5.3.0, GNU Awk 5.4.1."
 created_at: 2026-11-24
 updated: 2026-11-24
+last_verified_at: 2026-12-28
 links:
   - title: Bash conditional expressions
     url: https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html

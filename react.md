@@ -5,8 +5,8 @@ logo: { src: /assets/logos/react.svg }
 category: JavaScript frameworks
 created_at: 2014-03-22
 updated: 2026-11-24
-last_verified_at: 2026-11-24
-last_verified_with: "React 19.0–19.3 APIs."
+last_verified_at: 2026-12-28
+last_verified_with: "React 19.3.1, React Compiler 1.0."
 tier: t2
 fragments:
   - "<App />"

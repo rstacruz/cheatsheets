@@ -10,6 +10,7 @@ description: "Use `${fruits[@]}` in a `for` loop to iterate array values; quote 
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-23
 updated: 2026-11-23
+last_verified_at: 2026-12-28
 links:
   - title: Bash arrays
     url: https://www.gnu.org/software/bash/manual/html_node/Arrays.html

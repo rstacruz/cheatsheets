@@ -9,7 +9,7 @@ parent: /starlight
 description: "Set `hidden: true` under `sidebar` in frontmatter to drop a page's sidebar link while still building its URL."
 created_at: 2026-11-27
 updated: 2026-11-28
-last_verified_with: "Starlight 0.43.2, Astro 7.4.13."
+last_verified_with: "Starlight 0.43.4, Astro 7.5.3."
 links:
   - title: Sidebar frontmatter
     url: https://starlight.astro.build/reference/frontmatter/#sidebar

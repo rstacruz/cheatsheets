@@ -7,9 +7,9 @@ category: JavaScript libraries
 layout: snippet
 parent: /vitepress
 description: "Add `<Counter />` to a Markdown page and import it in `script setup` to render an interactive component above the prose."
-last_verified_with: "VitePress 1.6.4, Vue 3.5.13, Node 26.13.1."
+last_verified_with: "VitePress 1.6.4, Vue 3.5.13, Node 26.15.1."
 created_at: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-28
 links:
   - title: Using Vue in Markdown
     url: https://vitepress.dev/guide/using-vue
@@ -58,7 +58,7 @@ const count = ref(0)
 ```
 <!-- {: data-highlight='@click="count++"'} -->
 
-**Adds a client-side counter.** Code in `<script setup>` runs in the browser after hydration, so state and events work. See [using Vue in Markdown](https://vitepress.dev/guide/using-vue).
+**Adds a client-side counter.** VitePress pre-renders the component on the server and hydrates it in the browser; put browser-only APIs in `onMounted`. See [using Vue in Markdown](https://vitepress.dev/guide/using-vue).
 
 ### Register it globally
 <!-- {: .-snippet} -->

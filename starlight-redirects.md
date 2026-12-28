@@ -9,7 +9,7 @@ parent: /starlight
 description: "Add `redirects: { '/install/': '/guides/install/' }` to `defineConfig` to send a moved page to its new URL."
 created_at: 2026-11-27
 updated: 2026-11-28
-last_verified_with: "Starlight 0.43.2, Astro 7.4.13."
+last_verified_with: "Starlight 0.43.4, Astro 7.5.3."
 links:
   - title: Astro redirects
     url: https://docs.astro.build/en/guides/routing/#redirects

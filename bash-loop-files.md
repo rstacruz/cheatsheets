@@ -7,10 +7,10 @@ category: Shell
 layout: snippet
 parent: /bash
 description: "Run `for f in *.txt` to loop over matching paths; quote the variable in the body so names with spaces survive."
-last_verified_with: "Bash 5.3.0, GNU findutils 4.11.0."
+last_verified_with: "Bash 5.3.20, GNU findutils 4.11.0."
 created_at: 2026-11-27
 updated: 2026-11-28
-last_verified_at: 2026-12-28
+last_verified_at: 2026-12-29
 links:
   - title: Bash for loop cheatsheet
     url: /bash-for-loop

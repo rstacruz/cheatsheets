@@ -7,10 +7,10 @@ category: CLI
 layout: snippet
 parent: /bash
 description: "Run `set -euo pipefail` to exit on errors, reject unset variables, and catch failures in pipelines."
-last_verified_with: "Bash 5.3.0."
+last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-23
-updated: 2026-12-28
-last_verified_at: 2026-12-28
+updated: 2026-12-29
+last_verified_at: 2026-12-29
 links:
   - title: Bash set builtin
     url: https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html
@@ -50,4 +50,4 @@ IFS=$'\n\t'
 ```
 <!-- {: data-highlight="IFS"} -->
 
-**Restricts word splitting.** `IFS` becomes newline and tab, removing spaces from splitting. See [IFS](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-IFS).
+**Restricts word splitting.** `IFS` becomes newline and tab, removing spaces from splitting. See [IFS](https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Variables.html#index-IFS).

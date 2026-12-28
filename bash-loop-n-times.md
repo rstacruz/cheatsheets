@@ -7,10 +7,10 @@ category: Shell
 layout: snippet
 parent: /bash
 description: "Run `for _ in {1..5}; do` with a body before `done` to repeat it five times; call `seq` for a variable count."
-last_verified_with: "Bash 5.3.0, GNU coreutils 9.12."
+last_verified_with: "Bash 5.3.20, GNU coreutils 9.12."
 created_at: 2026-11-27
 updated: 2026-12-28
-last_verified_at: 2026-12-28
+last_verified_at: 2026-12-29
 links:
   - title: Bash for loop cheatsheet
     url: /bash-for-loop

@@ -24,8 +24,8 @@ fragments:
   - "driver.quit()"
 keywords: [WebDriver, browser automation, Python, UI testing, Selenium Manager]
 created_at: 2026-11-23
-updated: 2026-12-28
-last_verified_at: 2026-12-28
+updated: 2026-12-29
+last_verified_at: 2026-12-29
 last_verified_with: "Selenium 4.55.0 (Python bindings)."
 intro: |
   [Selenium](https://www.selenium.dev/) drives real browsers through WebDriver and WebDriver BiDi. This reference uses the Python bindings for locating elements, waiting, interacting, and capturing failures.
@@ -174,7 +174,9 @@ from selenium.webdriver.support \
 locator = rel.locate_with(
     By.TAG_NAME, "input"
 )
-field = locator.above({By.ID: "password"})
+field = driver.find_element(
+    locator.above({By.ID: "password"})
+)
 ```
 <!-- {: data-highlight="locate_with"} -->
 
@@ -485,7 +487,7 @@ pdf = driver.print_page(pp.PrintOptions())
 ```
 <!-- {: data-highlight="save_screenshot"} -->
 
-Full-page capture needs Firefox classic or WebDriver BiDi; `print_page()` returns a PDF string.
+Full-page capture needs Firefox classic or WebDriver BiDi; `print_page()` returns Base64-encoded PDF data, so decode it before writing to a file.
 
 See: [Screenshots](https://www.selenium.dev/documentation/guides/screenshots/)
 

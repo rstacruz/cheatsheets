@@ -7,10 +7,10 @@ category: CLI
 layout: snippet
 parent: /bash
 description: "Run `sleep 60 &` to start a job without waiting; an interactive shell prints its job number and PID, and `$!` holds the PID."
-last_verified_with: "Bash 5.3.0, GNU coreutils 9.12."
+last_verified_with: "Bash 5.3.20, GNU coreutils 9.12."
 created_at: 2026-11-24
 updated: 2026-12-28
-last_verified_at: 2026-12-28
+last_verified_at: 2026-12-29
 links:
   - title: Bash job control
     url: https://www.gnu.org/software/bash/manual/html_node/Job-Control.html

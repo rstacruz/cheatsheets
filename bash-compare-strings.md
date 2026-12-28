@@ -7,10 +7,10 @@ category: CLI
 layout: snippet
 parent: /bash
 description: "Check two strings for equality with `[[ \"$a\" == \"$b\" ]] && echo \"match\"`; quote the right side so it is not treated as a glob."
-last_verified_with: "Bash 5.3.0."
+last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-24
 updated: 2026-12-28
-last_verified_at: 2026-12-28
+last_verified_at: 2026-12-29
 links:
   - title: Bash conditional expressions
     url: https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html

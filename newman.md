@@ -4,8 +4,8 @@ subtitle: Postman collection runner
 logo: { src: /assets/logos/postman.svg }
 category: API
 created_at: 2026-11-23
-updated: 2026-12-28
-last_verified_at: 2026-12-28
+updated: 2026-12-29
+last_verified_at: 2026-12-29
 last_verified_with: "Newman 6.2.3."
 tier: t2
 fragments:
@@ -314,7 +314,7 @@ $ newman run collection.json -e env.json \
 ```
 <!-- {: data-highlight="--bail failure"} -->
 
-Failed assertions exit 1; `--bail failure` stops after the current test script. `--bail folder` aborts on an invalid `--folder` or general run error.
+Failed assertions exit 1; `--bail failure` stops after the current test script. `--bail folder` aborts the whole run on an invalid `--folder` or any error.
 
 See: [Newman in CI](https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman/#use-newman-in-ci)
 
@@ -415,7 +415,7 @@ See: [Docker image](https://hub.docker.com/r/postman/newman/)
 
 ```bash
 $ newman run "https://api.getpostman.com/\
-collections/$UID" \
+collections/$COLLECTION_UID" \
     --postman-api-key "$POSTMAN_API_KEY"
 ```
 <!-- {: data-highlight="--postman-api-key"} -->

@@ -7,10 +7,10 @@ category: Shell
 layout: snippet
 parent: /bash
 description: "Use `while IFS= read -r line` with `< file.txt` to read one line per iteration, preserving leading spaces and backslashes."
-last_verified_with: "Bash 5.3.0."
+last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-27
-updated: 2026-12-28
-last_verified_at: 2026-12-28
+updated: 2026-12-29
+last_verified_at: 2026-12-29
 links:
   - title: Bash for loop cheatsheet
     url: /bash-for-loop
@@ -43,7 +43,7 @@ done <<< "$text"
 ```
 <!-- {: data-highlight='<<< "$text"'} -->
 
-**Feeds lines from a string.** A here-string adds a newline, so a final line without one is still read. See [here strings](https://www.gnu.org/software/bash/manual/html_node/Here-Strings.html).
+**Feeds lines from a string.** A here-string adds a newline, so a final line without one is still read. See [here strings](https://www.gnu.org/software/bash/manual/html_node/Redirections.html#Here-Strings).
 
 ### Skip blank lines
 <!-- {: .-snippet} -->

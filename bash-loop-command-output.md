@@ -7,10 +7,10 @@ category: Shell
 layout: snippet
 parent: /bash
 description: "Use `while IFS= read -r line` with `< <(git ls-files)` to read command output line by line and keep spaces intact."
-last_verified_with: "Bash 5.3.0."
+last_verified_with: "Bash 5.3.20."
 created_at: 2026-11-27
 updated: 2026-12-28
-last_verified_at: 2026-12-28
+last_verified_at: 2026-12-29
 links:
   - title: Bash for loop cheatsheet
     url: /bash-for-loop

@@ -4,10 +4,10 @@ subtitle: CI/CD workflow automation
 logo: { src: /assets/logos/github.svg, mono: true }
 category: Devops
 tier: t1
-last_verified_with: "GitHub Actions workflow schema, actions/checkout 7.0.1, actions/setup-node 7.2.0, actions/cache 6.1.0, actions/upload-artifact 7.0.2."
+last_verified_with: "GitHub Actions workflow schema, actions/checkout 7.0.1, setup-node 7.2.0, cache 6.1.0, upload-artifact 7.0.2, download-artifact 8.0.2."
 created_at: 2026-11-27
-updated: 2026-11-30
-last_verified_at: 2026-12-05
+updated: 2026-12-30
+last_verified_at: 2026-12-30
 fragments:
   - "on: [push]"
   - "dispatch:"
@@ -139,7 +139,7 @@ on:
 
 Fires when a matching tag is pushed.
 
-See: [push tags](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushtagstags-ignore)
+See: [push tags](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onpushbranchestagsbranches-ignoretags-ignore)
 
 ### Path filters
 

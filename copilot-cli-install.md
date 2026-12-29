@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /github-copilot-cli
 description: 'Run `npm install -g @github/copilot` to install GitHub Copilot CLI; sign in with `copilot login` and upgrade with `copilot update`.'
-last_verified_with: "GitHub Copilot CLI 1.0.120."
+last_verified_with: "GitHub Copilot CLI 1.0.129."
 created_at: 2026-12-05
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-30
 fragments:
   - "npm install -g"
   - "@github/copilot"

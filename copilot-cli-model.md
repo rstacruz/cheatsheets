@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /github-copilot-cli
 description: 'Use `/model` to pick a model for one session, `/model --global` to save a default, or `copilot -p "prompt" --model NAME` to pin one in scripts.'
-last_verified_with: "GitHub Copilot CLI 1.0.120."
+last_verified_with: "GitHub Copilot CLI 1.0.129."
 created_at: 2026-12-05
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-30
 fragments:
   - "/model"
   - "/models"

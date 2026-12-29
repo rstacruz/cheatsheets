@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /github-copilot-cli
 description: 'Run `copilot -p "prompt"` for a one-shot answer, `copilot -p "prompt" -s` for clean output, and `--output-format json` for scripts.'
-last_verified_with: "GitHub Copilot CLI 1.0.120."
+last_verified_with: "GitHub Copilot CLI 1.0.129."
 created_at: 2026-12-05
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-30
 fragments:
   - "copilot -p"
   - "-s"

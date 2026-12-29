@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /chrome-devtools-mcp
 description: 'Run `npx chrome-devtools-mcp@latest --help` to test the server, add `npx -y` to client args, and inspect client logs for startup errors.'
-last_verified_with: "chrome-devtools-mcp 1.15.0."
+last_verified_with: "chrome-devtools-mcp 1.17.0."
 created_at: 2026-12-05
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-30
 fragments:
   - "--help"
   - "-y"

@@ -9,7 +9,7 @@ description: "Call `actions/setup-node@v7` with `with` to pass inputs like `node
 last_verified_with: "actions/setup-node 7.2.0, actions/checkout 7.0.1, codeql-action 4, docker/build-push-action 7.4.0."
 created_at: 2026-11-27
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-30
 links:
   - title: steps.uses
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsuses

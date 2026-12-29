@@ -4,9 +4,9 @@ subtitle: Declarative package manager
 logo: { src: /assets/logos/nixos.svg }
 category: Package managers
 created_at: 2026-11-28
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "Nix 2.35.6."
+updated: 2026-12-29
+last_verified_at: 2026-12-29
+last_verified_with: "Nix 2.35.6, NixOS 27.05."
 tier: t2
 fragments:
   - "nix run"
@@ -541,7 +541,7 @@ See: [Overlays](https://nixos.org/manual/nixpkgs/stable/#chap-overlays)
   environment.systemPackages =
     [ pkgs.git pkgs.vim ];
   services.nginx.enable = true;
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
 ```
 <!-- {: data-highlight="services.nginx.enable"} -->
@@ -640,7 +640,7 @@ See: [NixOS manual: channels](https://nixos.org/manual/nixos/stable/)
 { pkgs, ... }: {
   home.username = "alice";
   home.homeDirectory = "/home/alice";
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
   programs.git.enable = true;
 }
 ```

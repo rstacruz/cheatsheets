@@ -7,8 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /react-native
 description: "Run `npx expo run:android --variant release` to compile a release APK locally for testing on a device."
-last_verified_with: "Expo SDK 58.1.0."
-last_verified_at: 2026-11-28
+last_verified_with: "Expo SDK 58.1.5."
+last_verified_at: 2026-12-29
 created_at: 2026-11-28
 updated: 2026-11-28
 links:

@@ -9,7 +9,7 @@ description: 'Run `claude mcp add chrome-devtools --scope user npx chrome-devtoo
 last_verified_with: "chrome-devtools-mcp 1.17.0."
 created_at: 2026-12-05
 updated: 2026-12-05
-last_verified_at: 2026-12-29
+last_verified_at: 2026-12-30
 fragments:
   - "claude mcp add"
   - "--scope user"

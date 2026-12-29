@@ -5,9 +5,9 @@ logo: { set: logos, name: github-copilot }
 description: "GitHub Copilot CLI commands, flags, shortcuts, model selection, headless runs, and MCP servers."
 category: Agents
 created_at: 2026-12-05
-updated: 2026-12-05
-last_verified_at: 2026-12-05
-last_verified_with: "GitHub Copilot CLI 1.0.120."
+updated: 2026-12-30
+last_verified_at: 2026-12-30
+last_verified_with: "GitHub Copilot CLI 1.0.129."
 tier: t1
 fragments:
   - "copilot"
@@ -157,7 +157,7 @@ See: [Global shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli
 | --- | --- |
 | `Ctrl+L` | Clear the screen |
 | `Ctrl+R` | Search command history |
-| `Ctrl+X`, `/` | Run a slash command |
+| `Ctrl+X`, `/` | Press in sequence to run a slash command |
 | `Ctrl+Q` | Queue a prompt while busy |
 | `Shift+Tab` | Cycle standard, plan, autopilot |
 <!-- {: .-shortcuts} -->

@@ -7,10 +7,10 @@ category: Agents
 layout: snippet
 parent: /ollama
 description: "Run `ollama run gemma4:e2b` to open an interactive chat, then type a message; use `/bye` to exit."
-last_verified_with: "Ollama 0.40.21."
+last_verified_with: "Ollama 0.40.26."
 created_at: 2026-11-30
 updated: 2026-11-30
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-30
 links:
   - title: CLI reference
     url: https://docs.ollama.com/cli.md

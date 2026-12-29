@@ -4,9 +4,9 @@ subtitle: Event-driven agent automation
 logo: { src: /assets/logos/paseo.svg, mono: true }
 category: Agents
 created_at: 2026-11-28
-updated: 2026-11-28
-last_verified_at: 2026-12-05
-last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.19.1."
+updated: 2026-12-30
+last_verified_at: 2026-12-30
+last_verified_with: "Paseo Hub 0.12.0, Paseo CLI 0.23.0."
 tier: t1
 fragments:
   - "@getpaseo/hub"
@@ -160,7 +160,7 @@ See: [Trigger YAML reference](https://paseo.sh/docs/hub/configuration/reference)
 | `discord.mention`                      | Bot mentioned in Discord |
 | `schedule.tick`                        | Schedule fires           |
 | `webhook.received`                     | Authenticated POST       |
-| `manual.run`                           | Dispatched through API   |
+| `manual.run`                           | `paseo hub run` or API   |
 <!-- {: .-headers} -->
 
 One trigger can list several events; independent triggers do not shadow each other.
@@ -333,6 +333,7 @@ on:
 ```sh
 curl -X POST "$WEBHOOK_URL" \
   -H "Authorization: Bearer $WEBHOOK_SECRET" \
+  -H "Content-Type: application/json" \
   -H "Idempotency-Key: alert-123" \
   -d '{"alert":"Disk usage over 95%"}'
 ```
@@ -345,7 +346,7 @@ See: [Inbound webhooks](https://paseo.sh/docs/hub/triggers/webhooks)
 
 ### Activity
 
-**Activity** lists recent runs with trigger, provider, source, status, and receipt time. An accepted event can appear there without starting a run.
+**Activity** lists recent runs with trigger, provider, source, status, and receipt time. A delivery can be accepted without starting a run.
 
 See: [Hub activity](https://paseo.sh/docs/hub/activity)
 

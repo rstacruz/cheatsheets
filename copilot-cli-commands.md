@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /github-copilot-cli
 description: 'Run `copilot` for the interactive TUI, type `@file` to add context, and use `/permissions` to change approvals.'
-last_verified_with: "GitHub Copilot CLI 1.0.120."
+last_verified_with: "GitHub Copilot CLI 1.0.129."
 created_at: 2026-12-05
-updated: 2026-12-05
-last_verified_at: 2026-12-05
+updated: 2026-12-30
+last_verified_at: 2026-12-30
 fragments:
   - "copilot"
   - "-i"
@@ -77,10 +77,10 @@ Ctrl+L    clear the screen
 Ctrl+Q    queue while busy
 Ctrl+R    search command history
 ?         quick help on empty prompt
-Ctrl+X    run a slash command
+Ctrl+X /  run a slash command
 ```
 
-**Handles common keys.** `Ctrl+X` or `/` runs a slash command mid-prompt. See [keyboard shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#global-shortcuts-in-the-interactive-interface).
+**Handles common keys.** `Ctrl+X` then `/` runs a slash command mid-prompt. See [keyboard shortcuts](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference#global-shortcuts-in-the-interactive-interface).
 
 ### Switch sessions
 <!-- {: .-snippet} -->

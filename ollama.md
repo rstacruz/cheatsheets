@@ -5,8 +5,8 @@ logo: { set: icon-park-outline, name: robot }
 category: Local LLMs
 created_at: 2026-11-30
 updated: 2026-11-30
-last_verified_at: 2026-12-05
-last_verified_with: "Ollama 0.40.21."
+last_verified_at: 2026-12-30
+last_verified_with: "Ollama 0.40.26."
 tier: t1
 fragments:
   - "ollama pull"

@@ -7,7 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /nextjs
 description: "Add `'use client'` above the imports to make a component interactive with state, events, and browser APIs."
-last_verified_with: "Next.js 16.4.6, React 19.3.1."
+last_verified_at: 2026-12-28
+last_verified_with: "Next.js 16.5.3, React 19.3.1."
 created_at: 2026-11-27
 updated: 2026-11-28
 links:

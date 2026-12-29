@@ -9,7 +9,8 @@ parent: /starlight
 description: "Rename `src/content/docs/install.md` to `install.mdx` so Starlight renders component tags instead of printing them."
 created_at: 2026-11-27
 updated: 2026-11-28
-last_verified_with: "Starlight 0.43.2, Astro 7.4.13."
+last_verified_at: 2026-12-28
+last_verified_with: "Starlight 0.43.4, Astro 7.5.3."
 links:
   - title: Using components
     url: https://starlight.astro.build/components/using-components/

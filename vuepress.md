@@ -5,16 +5,16 @@ logo: { src: /assets/logos/vue.svg }
 category: JavaScript libraries
 tier: t2
 created_at: 2026-11-27
-updated: 2026-11-27
-last_verified_at: 2026-11-27
-last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.142."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.144."
 fragments:
   - "vuepress dev"
   - "vuepress build"
   - "defineUserConfig"
   - "viteBundler()"
   - "defaultTheme"
-  - "nav: ["
+  - "navbar: ["
   - "'structure'"
   - "config.ts"
   - "themePlugins"
@@ -130,7 +130,7 @@ export default defineUserConfig({
 ```
 <!-- {: data-highlight="defineUserConfig({"} -->
 
-Put it at `docs/.vuepress/config.ts`. A `vuepress.config.ts` in the working directory takes precedence. The default theme in 2.0.0-rc.142 exports `defaultTheme`; some upstream examples still show `themeDefault`.
+Put it at `docs/.vuepress/config.ts`. A `vuepress.config.ts` in the working directory takes precedence. The default theme exports `defaultTheme`.
 
 See: [Configuration](https://v2.vuepress.vuejs.org/guide/configuration.html)
 
@@ -175,7 +175,7 @@ See: [Frontmatter](https://v2.vuepress.vuejs.org/reference/frontmatter.html)
 export default defineUserConfig({
   theme: defaultTheme({
     logo: '/logo.svg',
-    nav: [
+    navbar: [
       { text: 'Guide', link: '/guide/' },
       { text: 'More', items: [
         { text: 'GitHub', link: 'https://github.com/vuepress' },
@@ -184,11 +184,11 @@ export default defineUserConfig({
   }),
 })
 ```
-<!-- {: data-highlight="nav:"} -->
+<!-- {: data-highlight="navbar:"} -->
 
-`nav` holds links or dropdowns (`items`). Add `activeMatch: '^/guide/'` to keep a section highlighted on child pages.
+`navbar` holds links or dropdowns (`items`), active on child pages by default; use `activeMatch` or `exact: true` to change that.
 
-See: [Navbar](https://ecosystem.vuejs.press/themes/default/config.html#basic-config)
+See: [Navbar](https://ecosystem.vuejs.press/themes/default/config.html#navbar)
 
 ### Sidebar
 
@@ -211,7 +211,7 @@ export default defineUserConfig({
 ```
 <!-- {: data-highlight="sidebar:"} -->
 
-The object key matches a path prefix. Use `'heading'` (the default) to build from headings, `'structure'` from the file tree, or `false` to hide it. Group items under `items`, not `children`.
+The object key matches a path prefix. Default is `false`; pass items or `'structure'` to generate from the file tree. Group items under `items`.
 
 See: [Sidebar](https://ecosystem.vuejs.press/themes/default/config.html#sidebar)
 
@@ -222,12 +222,14 @@ export default defineUserConfig({
   theme: defaultTheme({
     themePlugins: {
       copyCode: false,
-      markdownHint: false,
+    },
+    markdownPlugins: {
+      hint: false,
     },
   }),
 })
 ```
-<!-- {: data-highlight="themePlugins"} -->
+<!-- {: data-highlight="themePlugins; markdownPlugins"} -->
 
 Every non-layout feature is a plugin. Set one to `false` to drop it, or pass its options object to customize it.
 

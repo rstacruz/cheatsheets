@@ -7,7 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /svelte
 description: "Add `<!-- a note for the next editor -->` in markup to leave a note that compiles away unless `preserveComments` is on."
-last_verified_with: "Svelte 5.59.2."
+last_verified_at: 2026-12-28
+last_verified_with: "Svelte 5.63.0."
 created_at: 2026-11-26
 updated: 2026-11-28
 links:

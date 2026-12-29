@@ -24,9 +24,9 @@ fragments:
   - "driver.quit()"
 keywords: [WebDriver, browser automation, Python, UI testing, Selenium Manager]
 created_at: 2026-11-23
-updated: 2026-11-23
-last_verified_at: 2026-11-23
-last_verified_with: "Selenium 4.53.0 (Python bindings)."
+updated: 2026-12-29
+last_verified_at: 2026-12-29
+last_verified_with: "Selenium 4.55.0 (Python bindings)."
 intro: |
   [Selenium](https://www.selenium.dev/) drives real browsers through WebDriver and WebDriver BiDi. This reference uses the Python bindings for locating elements, waiting, interacting, and capturing failures.
 links:
@@ -174,7 +174,9 @@ from selenium.webdriver.support \
 locator = rel.locate_with(
     By.TAG_NAME, "input"
 )
-field = locator.above({By.ID: "password"})
+field = driver.find_element(
+    locator.above({By.ID: "password"})
+)
 ```
 <!-- {: data-highlight="locate_with"} -->
 
@@ -193,7 +195,7 @@ field = driver.find_element(
 )
 field.send_keys("Selenium")
 field.clear()
-field.send_keys("Selenium 4.53")
+field.send_keys("Selenium 4.55")
 driver.find_element(
     By.CSS_SELECTOR, "button"
 ).click()
@@ -289,7 +291,7 @@ print(snapshot.to_text())
 ```
 <!-- {: data-highlight="execute_script"} -->
 
-The 4.53 snapshot returns a node whose `to_text()` gives accessibility text.
+The snapshot returns a node whose `to_text()` gives accessibility text.
 
 See: [Browser interactions](https://www.selenium.dev/documentation/webdriver/interactions/)
 
@@ -485,7 +487,7 @@ pdf = driver.print_page(pp.PrintOptions())
 ```
 <!-- {: data-highlight="save_screenshot"} -->
 
-Full-page capture needs Firefox classic or WebDriver BiDi; `print_page()` returns a PDF string.
+Full-page capture needs Firefox classic or WebDriver BiDi; `print_page()` returns Base64-encoded PDF data, so decode it before writing to a file.
 
 See: [Screenshots](https://www.selenium.dev/documentation/guides/screenshots/)
 
@@ -514,12 +516,12 @@ def on_request(request):
     print(request.url)
 
 driver.network.add_request_handler(
-    "before_request", on_request
+    ["**/api/**"], on_request
 )
 ```
 <!-- {: data-highlight="add_request_handler"} -->
 
-The callback receives each outgoing request; BiDi must be enabled.
+Callbacks auto-continue; call `request.fail()` to block. BiDi must be enabled.
 
 See: [Network guide](https://www.selenium.dev/documentation/guides/network/)
 
@@ -528,12 +530,12 @@ See: [Network guide](https://www.selenium.dev/documentation/guides/network/)
 ```python
 import logging
 
-logging.getLogger("selenium").setLevel(
-    logging.DEBUG
-)
+log = logging.getLogger("selenium")
+log.setLevel(logging.DEBUG)
+log.addHandler(logging.StreamHandler())
 ```
 <!-- {: data-highlight="DEBUG"} -->
 
-Shows the WebDriver commands sent by the Python client.
+Logs WebDriver commands; `SE_DEBUG=1` enables driver logs too.
 
 See: [Logging Selenium commands](https://www.selenium.dev/documentation/webdriver/troubleshooting/logging/)

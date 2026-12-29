@@ -6,8 +6,8 @@ category: Containers
 weight: -1
 created_at: 2016-06-29
 updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "Docker 29.9.3, Compose 5.7.0."
+last_verified_at: 2026-12-29
+last_verified_with: "Docker 29.10.1, Compose 5.8.1."
 tier: t2
 fragments:
   - "compose up"

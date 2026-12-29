@@ -4,7 +4,7 @@ subtitle: Wikilink, callout, and embed syntax
 logo: { src: /assets/logos/obsidian.svg }
 category: Apps
 tier: t2
-last_verified_with: "Obsidian 1.15.1."
+last_verified_with: "Obsidian 1.16.2 (Help docs)."
 fragments:
   - "[[Note]]"
   - "> [!note]"
@@ -19,9 +19,10 @@ fragments:
   - "[^note]"
   - "---"
   - "![[Note#^id]]"
+  - "$$"
 created_at: 2026-11-22
-updated: 2026-11-22
-last_verified_at: 2026-11-23
+updated: 2026-12-30
+last_verified_at: 2026-12-30
 keywords: [obsidian, obsidian markdown, wikilinks, callouts, embeds, block refs]
 intro: |
   [Obsidian](https://obsidian.md/) stores notes as Markdown files. Its flavor adds wikilinks, callouts, embeds, properties, and other syntax on top of CommonMark and GFM.
@@ -70,7 +71,7 @@ See: [Internal links](https://help.obsidian.md/links)
 
 Markdown links work too; encode spaces as `%20`. An `obsidian://` URI can open a note in another vault.
 
-See: [Basic formatting syntax](https://help.obsidian.md/syntax)
+See: [Basic formatting syntax](https://help.obsidian.md/syntax), [Obsidian URI](https://help.obsidian.md/obsidian-uri)
 
 ## Callouts
 
@@ -234,7 +235,7 @@ See: [Properties](https://help.obsidian.md/properties)
 ```
 <!-- {: data-highlight="#tag/subtag"} -->
 
-Tags allow letters, digits, `_`, `-`, and `/` (nesting), but no spaces. They are case-insensitive.
+Tags allow letters, digits, `_`, `-`, `/` (nesting), and Unicode, but no spaces. They need a non-digit character and are case-insensitive.
 
 See: [Tags](https://help.obsidian.md/tags)
 
@@ -249,7 +250,7 @@ tags:
 ```
 <!-- {: data-highlight="tags:"} -->
 
-Property tags work like inline tags; `tag:inbox` also matches nested tags.
+Property tags work like inline tags; the `tag:inbox` search operator also matches nested tags.
 
 See: [Properties](https://help.obsidian.md/properties)
 
@@ -333,3 +334,20 @@ A claim with a note.^[Inline source text.]
 Inline footnotes render in Reading view only.
 
 See: [Basic formatting syntax](https://help.obsidian.md/syntax)
+
+### Math
+
+```md
+Inline $e^{2i\pi} = 1$ expression.
+
+$$
+\begin{vmatrix}a & b\\
+c & d
+\end{vmatrix}=ad-bc
+$$
+```
+<!-- {: data-highlight="$e^{2i\pi} = 1$; $$"} -->
+
+Wrap display math in `$$` and inline math in single `$`; Obsidian uses MathJax and LaTeX.
+
+See: [Advanced formatting syntax](https://help.obsidian.md/advanced-syntax)

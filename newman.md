@@ -4,8 +4,8 @@ subtitle: Postman collection runner
 logo: { src: /assets/logos/postman.svg }
 category: API
 created_at: 2026-11-23
-updated: 2026-11-23
-last_verified_at: 2026-11-23
+updated: 2026-12-30
+last_verified_at: 2026-12-30
 last_verified_with: "Newman 6.2.3."
 tier: t2
 fragments:
@@ -28,14 +28,14 @@ fragments:
   - "run.json"
   - "--color off"
 intro: |
-  [Newman](https://github.com/postmanlabs/newman) is Postman's command-line collection runner for exported v2.1 collections. Postman recommends the newer [Postman CLI](https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli/) for new scripts.
+  [Newman](https://github.com/postmanlabs/newman) is Postman's command-line collection runner for exported v2.1 collections. Postman no longer updates Newman and recommends migrating to the [Postman CLI](https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli/).
 links:
   - title: Newman README
     url: https://github.com/postmanlabs/newman
   - title: Newman CLI documentation
     url: https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman/
   - title: Collection data files
-    url: https://learning.postman.com/docs/postman/collection-runs/working-with-data-files/
+    url: https://learning.postman.com/docs/tests-and-scripts/running-collections/test-data/working-with-data-files/
   - title: Migrating to the Postman CLI
     url: https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli/
 ---
@@ -224,7 +224,7 @@ Iteration 2/2
 
 Each row supplies one iteration; `{{userId}}` reads its `userId` field.
 
-See: [Data files](https://learning.postman.com/docs/postman/collection-runs/working-with-data-files/)
+See: [Data files](https://learning.postman.com/docs/tests-and-scripts/running-collections/test-data/working-with-data-files/)
 
 ### CSV data
 
@@ -235,7 +235,7 @@ $ newman run collection.json -e env.json -d data.csv
 
 CSV headers become variable names, so each row can supply `{{userId}}` and more.
 
-See: [Data files](https://learning.postman.com/docs/postman/collection-runs/working-with-data-files/)
+See: [Data files](https://learning.postman.com/docs/tests-and-scripts/running-collections/test-data/working-with-data-files/)
 
 ## Reports and exports
 <!-- {: .-three-column} -->
@@ -314,7 +314,7 @@ $ newman run collection.json -e env.json \
 ```
 <!-- {: data-highlight="--bail failure"} -->
 
-Failed assertions exit 1; `--bail failure` stops after the current test script. `--bail folder` aborts the run when a folder is invalid.
+Failed assertions exit 1; `--bail failure` stops after the current test script. `--bail folder` aborts on setup errors such as an invalid `--folder`.
 
 See: [Newman in CI](https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman/#use-newman-in-ci)
 

@@ -4,9 +4,9 @@ subtitle: Shell scripting language
 logo: { src: /assets/logos/bash.svg }
 category: Shell
 created_at: 2012-03-16
-updated: 2026-11-24
-last_verified_at: 2026-11-24
-last_verified_with: "Bash 5.3, Bash 5.3.20."
+updated: 2026-12-30
+last_verified_at: 2026-12-30
+last_verified_with: "Bash 5.3 manual, Bash 5.3.0."
 tier: t2
 fragments:
   - "#!/usr/bin/env"
@@ -1017,10 +1017,10 @@ printf "Hello %s, I'm %s" Sven Olga
 #=> Hello Sven, I'm Olga
 
 printf "1 + 1 = %d" 2
-#=> "1 + 1 = 2"
+#=> 1 + 1 = 2
 
 printf "This is how you print a float: %f" 2
-#=> "This is how you print a float: 2.000000"
+#=> This is how you print a float: 2.000000
 
 printf '%s\n' '#!/bin/bash' 'echo hello' >file
 # format string is applied to each group of arguments
@@ -1034,7 +1034,7 @@ See: [The printf builtin](https://www.gnu.org/software/bash/manual/html_node/Bas
 
 ```bash
 echo "Welcome To Devhints" | tr '[:lower:]' '[:upper:]'
-WELCOME TO DEVHINTS
+#=> WELCOME TO DEVHINTS
 ```
 <!-- {: data-highlight="tr '[:lower:]' '[:upper:]'"} -->
 

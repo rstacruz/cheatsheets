@@ -320,6 +320,39 @@ Ask: "If a reader remembers five things from this sheet tomorrow, what are they?
 
 **Bad:** shortcuts after browser control, customization, and settings reference.
 
+### content/realistic-examples
+
+Use relatable, realistic examples even when upstream docs choose a toy one. Show a task a reader might actually write — an order, a price, a cart, a form field, a date range — instead of a math identity, `foo`/`bar`, or a placeholder. Keep the API and the claim faithful to upstream; only the scenario changes.
+
+A familiar noun is enough. Don't add setup or business rules the card isn't teaching.
+
+**Good:** the example tests a helper a reader could ship.
+
+````md
+```js
+const formatPrice = (cents) =>
+  `$${(cents / 100).toFixed(2)}`
+
+await fc.assert(
+  fc.property(fc.nat(), (cents) => {
+    expect(formatPrice(cents)).toMatch(
+      /^\$\d+\.\d{2}$/
+    )
+  })
+)
+```
+````
+
+**Bad:** the upstream quick-start toy property shows no task a reader recognises.
+
+````md
+```js
+await fc.assert(
+  fc.property(fc.integer(), (n) => n + 0 === n)
+)
+```
+````
+
 ### code/highlight-parallel-set
 
 When a block lists parallel alternatives — flags, expansion forms, quote

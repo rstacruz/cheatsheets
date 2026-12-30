@@ -245,6 +245,7 @@ shows the shape.
 - Leave out third-party trivia (eg which desktop owns a key chord); link the upstream docs instead
 - Link install and upgrade instructions rather than restating them
 - Keep marketing and competitor comparisons out of reference sheets; see `prose/no-marketing`.
+- Use relatable, realistic examples from a reader's domain (prices, orders, carts, form fields), even when upstream docs use a toy one; see `content/realistic-examples`.
 
 ### Code spacing
 

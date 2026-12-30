@@ -1,0 +1,77 @@
+---
+title: How to generate objects with fast-check
+link_title: Generate objects with fast-check
+subtitle: Records, optional keys, dictionaries
+category: JavaScript testing
+layout: snippet
+parent: /fast-check
+description: "Build structured inputs with `fc.record({ id: fc.uuid(), name: fc.string() })`; pass `requiredKeys` to make some fields optional."
+created_at: 2026-12-30
+updated: 2026-12-30
+last_verified_with: "fast-check 5.0.1."
+links:
+  - title: record()
+    url: https://fast-check.dev/docs/api/functions/record/
+  - title: Object arbitraries
+    url: https://fast-check.dev/docs/reference/arbitraries/composites/object/
+---
+
+## Objects
+<!-- {: .-snippets} -->
+
+### Record fixed fields
+<!-- {: .-snippet} -->
+
+```js
+const user = fc.record({
+  id: fc.uuid(),
+  name: fc.string({ minLength: 1 }),
+  tags: fc.array(fc.string())
+})
+```
+<!-- {: data-highlight="fc.record({"} -->
+
+**Builds a typed object.** Every key in the model is required unless you mark it optional. See [record()](https://fast-check.dev/docs/api/functions/record/).
+
+### Make fields optional
+<!-- {: .-snippet} -->
+
+```js
+const user = fc.record(
+  { id: fc.uuid(), nickname: fc.string() },
+  { requiredKeys: ['id'] }
+)
+```
+<!-- {: data-highlight="requiredKeys"} -->
+
+**Lists the always-present keys.** Other keys may be omitted. Pass `noNullPrototype: true` to keep `Object.prototype`. See [record()](https://fast-check.dev/docs/api/functions/record/).
+
+### Dictionary of many keys
+<!-- {: .-snippet} -->
+
+```js
+const counts = fc.dictionary(
+  fc.string({ minLength: 1, maxLength: 4 }),
+  fc.nat(),
+  { maxKeys: 3 }
+)
+```
+<!-- {: data-highlight="fc.dictionary("} -->
+
+**Generates key-value maps.** `maxKeys` caps the object size; keys can use any arbitrary. See [dictionary()](https://fast-check.dev/docs/api/functions/dictionary/).
+
+### Dependent fields
+<!-- {: .-snippet} -->
+
+```js
+const range = fc.nat({ max: 10 }).chain(
+  (max) =>
+    fc.record({
+      min: fc.integer({ min: 0, max }),
+      max: fc.constant(max)
+    })
+)
+```
+<!-- {: data-highlight=".chain("} -->
+
+**Derives a field from another.** `chain` reads the earlier value and builds the next arbitrary from it. See [Combiners](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#chain).

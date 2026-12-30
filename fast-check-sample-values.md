@@ -5,9 +5,9 @@ subtitle: Sample arbitraries and fake data
 category: JavaScript testing
 layout: snippet
 parent: /fast-check
-description: "Call `await fc.sample(fc.integer({ min: 1, max: 6 }), { numRuns: 5 })` to get generated values for fixtures or debugging."
+description: "Call `await fc.sample(fc.constantFrom('pending', 'paid', 'shipped'), { numRuns: 3 })` to get order statuses for fixtures or debugging."
 created_at: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 last_verified_with: "fast-check 5.0.1."
 links:
   - title: sample()
@@ -23,11 +23,15 @@ links:
 <!-- {: .-snippet} -->
 
 ```js
-const values = await fc.sample(
-  fc.integer({ min: 1, max: 6 }),
-  { numRuns: 5, seed: 42 }
+const statuses = await fc.sample(
+  fc.constantFrom(
+    'pending',
+    'paid',
+    'shipped'
+  ),
+  { numRuns: 3, seed: 42 }
 )
-// [ 6, 5, 5, 2, 5 ]
+// [ 'paid', 'shipped', 'paid' ]
 ```
 <!-- {: data-highlight="fc.sample("} -->
 
@@ -53,8 +57,12 @@ const users = await fc.sample(
 <!-- {: .-snippet} -->
 
 ```js
-const tuples = await fc.sample(
-  fc.property(fc.integer(), (n) => n >= 0),
+const inputs = await fc.sample(
+  fc.property(
+    fc.emailAddress(),
+    fc.string({ maxLength: 12 }),
+    (email, password) => password.length >= 8
+  ),
   { numRuns: 3, noPredicateExecution: true }
 )
 ```

@@ -7,7 +7,7 @@ layout: snippet
 parent: /fast-check
 description: "Annotate custom generators as `fc.Arbitrary<T>`; `fc.record` and `fc.property` infer value types from the arbitraries you pass."
 created_at: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 last_verified_with: "fast-check 5.0.1, TypeScript 7.1.2."
 links:
   - title: API reference
@@ -25,11 +25,13 @@ links:
 ```ts
 interface User {
   id: string
+  email: string
   name: string
 }
 
 const user: fc.Arbitrary<User> = fc.record({
   id: fc.uuid(),
+  email: fc.emailAddress(),
   name: fc.string({ minLength: 1 })
 })
 ```
@@ -41,27 +43,34 @@ const user: fc.Arbitrary<User> = fc.record({
 <!-- {: .-snippet} -->
 
 ```ts
+const formatPrice = (
+  cents: number,
+  currency: string
+) =>
+  `${currency} ${(cents / 100).toFixed(2)}`
+
 await fc.assert(
   fc.property(
-    fc.integer(),
-    fc.string(),
-    (n, s) => {
-      const count: number = n
-      const text: string = s
-      expect(count).toBe(n)
+    fc.nat({ max: 100_000 }),
+    fc.constantFrom('USD', 'EUR'),
+    (cents, currency) => {
+      const amount: number = cents
+      const code: string = currency
+      expect(formatPrice(amount, code))
+        .toContain(code)
     }
   )
 )
 ```
 <!-- {: data-highlight="fc.property("} -->
 
-**Arguments follow the arbitraries.** The callback receives `number` and `string` without annotations. See [property()](https://fast-check.dev/docs/api/functions/property/).
+**Arguments follow the arbitraries.** The callback receives `number` and a currency union without annotations. See [property()](https://fast-check.dev/docs/api/functions/property/).
 
 ### Type sampled values
 <!-- {: .-snippet} -->
 
 ```ts
-const rows: User[] = await fc.sample(
+const users: User[] = await fc.sample(
   user,
   { numRuns: 3 }
 )

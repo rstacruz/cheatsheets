@@ -7,7 +7,7 @@ layout: snippet
 parent: /fast-check
 description: "Compose built-ins with `.map()` and `.chain()`, or use `fc.gen()` inside a property when values depend on each other."
 created_at: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 last_verified_with: "fast-check 5.0.1."
 links:
   - title: Combiners
@@ -23,10 +23,12 @@ links:
 <!-- {: .-snippet} -->
 
 ```js
-const label = fc.integer({ min: 1 }).map(
-  (n) => `item-${n}`,
-  (s) => Number(s.replace('item-', ''))
-)
+const orderId = fc
+  .integer({ min: 1000, max: 9999 })
+  .map(
+    (n) => `order-${n}`,
+    (s) => Number(s.split('-')[1])
+  )
 ```
 <!-- {: data-highlight=".map("} -->
 
@@ -36,12 +38,12 @@ const label = fc.integer({ min: 1 }).map(
 <!-- {: .-snippet} -->
 
 ```js
-const range = fc.nat({ max: 10 }).chain(
+const priceRange = fc.nat({ max: 500 }).chain(
   (max) =>
-    fc.tuple(
-      fc.integer({ min: 0, max }),
-      fc.constant(max)
-    )
+    fc.record({
+      min: fc.integer({ min: 0, max }),
+      max: fc.constant(max)
+    })
 )
 ```
 <!-- {: data-highlight=".chain("} -->
@@ -54,15 +56,16 @@ const range = fc.nat({ max: 10 }).chain(
 ```js
 await fc.assert(
   fc.property(fc.gen(), (g) => {
-    const min = g(fc.integer, {
+    const subtotal = g(fc.integer, {
+      min: 100,
+      max: 10_000
+    })
+    const discount = g(fc.integer, {
       min: 0,
-      max: 5
+      max: subtotal
     })
-    const max = g(fc.integer, {
-      min,
-      max: 10
-    })
-    expect(max).toBeGreaterThanOrEqual(min)
+    expect(subtotal - discount)
+      .toBeGreaterThanOrEqual(0)
   })
 )
 ```

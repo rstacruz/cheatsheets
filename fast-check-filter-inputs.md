@@ -7,7 +7,7 @@ layout: snippet
 parent: /fast-check
 description: "Call `fc.pre(condition)` inside the predicate or `.filter(fn)` on an arbitrary to skip invalid values; prefer built-in constraints when they fit."
 created_at: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 last_verified_with: "fast-check 5.0.1."
 links:
   - title: Properties
@@ -23,16 +23,17 @@ links:
 <!-- {: .-snippet} -->
 
 ```js
-const prop = fc.property(
-  fc.string(),
-  fc.nat({ max: 6 }),
-  (s, n) => {
-    fc.pre(s.length >= n)
-    return s.slice(0, n).length === n
-  }
+await fc.assert(
+  fc.property(
+    fc.nat({ max: 1_000 }),
+    fc.nat({ max: 200 }),
+    (balance, amount) => {
+      fc.pre(amount <= balance)
+      const left = balance - amount
+      return left >= 0
+    }
+  )
 )
-
-await fc.assert(prop)
 ```
 <!-- {: data-highlight="fc.pre("} -->
 
@@ -42,12 +43,17 @@ await fc.assert(prop)
 <!-- {: .-snippet} -->
 
 ```js
-const even = fc.integer().filter(
-  (n) => n % 2 === 0
-)
+const isBusinessDay = (date) => {
+  const day = date.getUTCDay()
+  return day > 0 && day < 6
+}
+
+const weekday = fc.date().filter(isBusinessDay)
 
 await fc.assert(
-  fc.property(even, (n) => n % 2 === 0)
+  fc.property(weekday, (date) => {
+    expect(isBusinessDay(date)).toBe(true)
+  })
 )
 ```
 <!-- {: data-highlight=".filter("} -->
@@ -58,8 +64,11 @@ await fc.assert(
 <!-- {: .-snippet} -->
 
 ```js
-const text = fc.string({ minLength: 2 })
-const items = fc.array(fc.nat(), {
+const username = fc.string({
+  minLength: 2,
+  maxLength: 20
+})
+const cart = fc.array(fc.uuid(), {
   minLength: 1,
   maxLength: 5
 })

@@ -16,13 +16,12 @@
     .ill-fast-check-shrink .value { font-family: var(--font-mono); font-size: 13px; }
   </style>
 
-  <!-- Before: a large generated array that fails -->
-  <text class="ill-mute" x="112" y="52" text-anchor="middle">generated array</text>
+  <!-- Before: a generated coupon stack that fails -->
+  <text class="ill-mute" x="112" y="52" text-anchor="middle">generated coupon stack</text>
   <rect class="ill-failing" x="14" y="62" width="196" height="76" rx="8" stroke-width="1.5" />
-  <circle class="ill-dot" cx="28" cy="78" r="3" />
-  <text class="mono ill-ink" x="38" y="82">[-576819238, -872008521,</text>
-  <text class="mono ill-ink" x="38" y="104">-19, 4481, 7]</text>
-  <text class="ill-mute" x="38" y="124">fails the property</text>
+  <circle class="ill-dot" cx="28" cy="90" r="3" />
+  <text class="mono ill-ink" x="38" y="94">[35, 12, 80, 45]</text>
+  <text class="ill-mute" x="38" y="116">80 exceeds the 50% cap</text>
 
   <!-- Shrink from the big input to the minimal counterexample -->
   <path class="ill-arrow" d="M210 100h50" stroke-width="1.5" />
@@ -32,5 +31,5 @@
   <!-- After: the minimal counterexample -->
   <text class="ill-primary" x="338" y="60" text-anchor="middle">minimal counterexample</text>
   <rect class="ill-shrunk" x="266" y="70" width="144" height="60" rx="8" stroke-width="1.5" />
-  <text class="value ill-ink" x="338" y="104" text-anchor="middle">[2, 10]</text>
+  <text class="value ill-ink" x="338" y="104" text-anchor="middle">[51]</text>
 </svg>

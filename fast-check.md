@@ -35,8 +35,8 @@ keywords:
   - fast-check vitest
   - shrinking
 created_at: 2026-12-30
-updated: 2026-12-30
-last_verified_at: 2026-12-30
+updated: 2026-12-31
+last_verified_at: 2026-12-31
 last_verified_with: "fast-check 5.0.1, Node 26.15.1."
 intro: |
   [fast-check](https://fast-check.dev/) generates inputs and shrinks failures for property-based tests in JavaScript and TypeScript.
@@ -68,8 +68,14 @@ See: [Getting started](https://fast-check.dev/docs/get-started/)
 ```js
 import * as fc from 'fast-check'
 
+const clampPercent = (n) =>
+  Math.min(100, Math.max(0, n))
+
 await fc.assert(
-  fc.property(fc.integer(), (n) => n + 0 === n)
+  fc.property(fc.integer(), (n) => {
+    const pct = clampPercent(n)
+    return pct >= 0 && pct <= 100
+  })
 )
 ```
 <!-- {: data-highlight="fc.assert("} -->
@@ -80,14 +86,14 @@ See: [assert()](https://fast-check.dev/docs/api/functions/assert/)
 
 ### Read a failure
 
-![fast-check shrinks a large failing random array into the minimal counterexample [2, 10]](/assets/illustrations/fast-check-shrink.svg "Shrinking drops irrelevant elements and values until the input is as small as it can get.")
+![fast-check shrinks a failing coupon stack to the minimal counterexample](/assets/illustrations/fast-check-shrink.svg "Shrinking drops irrelevant coupons and values until only the failing coupon remains.")
 <!-- {: .-figure } -->
 
 ```text
-Property failed after 2 tests
-{ seed: 42, path: "1:1:1:4:5:2:5:3", endOnFailure: true }
-Counterexample: [[2,10]]
-Shrunk 7 time(s)
+Property failed after 1 tests
+{ seed: 42, path: "0:2:0:0:0:0:0", endOnFailure: true }
+Counterexample: [[51]]
+Shrunk 6 time(s)
 
 Hint: Increase the verbosity level to see more details about the run
 ```
@@ -102,7 +108,7 @@ See: [Read test reports](https://fast-check.dev/docs/get-started/quick-start/rea
 ```js
 await fc.assert(property, {
   seed: 42,
-  path: '1:1:1:4:5:2:5:3'
+  path: '0:2:0:0:0:0:0'
 })
 ```
 <!-- {: data-highlight="seed; path"} -->
@@ -132,9 +138,14 @@ See: [Parameters](https://fast-check.dev/docs/api/interfaces/Parameters/)
 ### Assertions in predicates
 
 ```js
+const formatPrice = (cents) =>
+  `$${(cents / 100).toFixed(2)}`
+
 await fc.assert(
-  fc.property(fc.nat(), (n) => {
-    expect(Math.abs(n)).toBe(n)
+  fc.property(fc.nat(), (cents) => {
+    expect(formatPrice(cents)).toMatch(
+      /^\$\d+\.\d{2}$/
+    )
   })
 )
 ```
@@ -147,16 +158,17 @@ See: [Properties](https://fast-check.dev/docs/reference/properties/)
 ### Preconditions with fc.pre
 
 ```js
-const prop = fc.property(
-  fc.string(),
-  fc.nat({ max: 6 }),
-  (s, n) => {
-    fc.pre(s.length >= n)
-    return s.slice(0, n).length === n
-  }
+await fc.assert(
+  fc.property(
+    fc.nat({ max: 1_000 }),
+    fc.nat({ max: 200 }),
+    (balance, amount) => {
+      fc.pre(amount <= balance)
+      const left = balance - amount
+      return left >= 0
+    }
+  )
 )
-
-await fc.assert(prop)
 ```
 <!-- {: data-highlight="fc.pre("} -->
 
@@ -167,13 +179,23 @@ See: [Properties](https://fast-check.dev/docs/reference/properties/)
 ### Custom examples
 
 ```js
+const normalizeEmail = (s) =>
+  s.trim().toLowerCase()
+
 const prop = fc.property(
-  fc.nat({ max: 99 }),
-  (n) => n < 100
+  fc.string(),
+  (email) => {
+    const clean = normalizeEmail(email)
+    expect(normalizeEmail(clean))
+      .toBe(clean)
+  }
 )
 
 await fc.assert(prop, {
-  examples: [[0], [99]]
+  examples: [
+    ['  Ada@Example.com  '],
+    ['USER@EXAMPLE.COM']
+  ]
 })
 ```
 <!-- {: data-highlight="examples"} -->
@@ -218,14 +240,20 @@ See: [String](https://fast-check.dev/docs/reference/arbitraries/primitives/strin
 ### Arrays
 
 ```js
-fc.array(fc.integer(), { maxLength: 5 })
-fc.uniqueArray(fc.nat(), {
+fc.array(
+  fc.integer({ min: 1, max: 100 }),
+  { maxLength: 5 }
+)
+fc.uniqueArray(fc.uuid(), {
   maxLength: 10
 })
-fc.array(fc.record({ id: fc.nat() }), {
-  minLength: 1,
-  size: 'large'
-})
+fc.array(
+  fc.record({
+    sku: fc.string(),
+    qty: fc.integer({ min: 1, max: 5 })
+  }),
+  { minLength: 1, size: 'large' }
+)
 ```
 <!-- {: data-highlight="fc.array("} -->
 
@@ -236,8 +264,11 @@ See: [Array](https://fast-check.dev/docs/reference/arbitraries/composites/array/
 ### Tuples and sets
 
 ```js
-fc.tuple(fc.string(), fc.nat())
-fc.set(fc.boolean())
+fc.tuple(
+  fc.domain(),
+  fc.integer({ min: 1, max: 65535 })
+)
+fc.set(fc.uuid())
 ```
 <!-- {: data-highlight="fc.tuple(; fc.set("} -->
 
@@ -251,11 +282,12 @@ See: [Tuple](https://fast-check.dev/docs/reference/arbitraries/composites/array/
 const user = fc.record(
   {
     id: fc.uuid({ version: 4 }),
-    name: fc.string(),
+    email: fc.emailAddress(),
+    name: fc.string({ minLength: 1 }),
     tags: fc.array(fc.string())
   },
   {
-    requiredKeys: ['id'],
+    requiredKeys: ['id', 'email'],
     noNullPrototype: true
   }
 )
@@ -269,10 +301,16 @@ See: [record()](https://fast-check.dev/docs/api/functions/record/)
 ### Choose one
 
 ```js
-fc.oneof(fc.string(), fc.integer())
-fc.option(fc.string(), { nil: undefined })
-fc.constantFrom('a', 'b', 'c')
-fc.constant(null)
+fc.oneof(fc.emailAddress(), fc.uuid())
+fc.option(fc.string({ minLength: 1 }), {
+  nil: undefined
+})
+fc.constantFrom(
+  'pending',
+  'paid',
+  'shipped'
+)
+fc.constant('guest')
 ```
 <!-- {: data-highlight="fc.oneof(; fc.option(; fc.constantFrom("} -->
 
@@ -301,27 +339,29 @@ See: [Identifier](https://fast-check.dev/docs/reference/arbitraries/fake-data/id
 ### Map values
 
 ```js
-const even = fc.integer().map(
-  (n) => n * 2,
-  (n) => n / 2
-)
+const orderId = fc
+  .integer({ min: 1000, max: 9999 })
+  .map(
+    (n) => `order-${n}`,
+    (s) => Number(s.split('-')[1])
+  )
 ```
 <!-- {: data-highlight=".map("} -->
 
-The second callback unmaps a value so custom examples still shrink.
+The second callback unmaps a value so entries passed via `examples` shrink too.
 
 See: [.map](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#map)
 
 ### Chain values
 
 ```js
-const range = fc.nat({ max: 10 }).chain(
-  (max) =>
+const priceRange = fc.nat({ max: 500 })
+  .chain((max) =>
     fc.tuple(
       fc.integer({ min: 0, max }),
       fc.constant(max)
     )
-)
+  )
 ```
 <!-- {: data-highlight=".chain("} -->
 
@@ -332,8 +372,19 @@ See: [.chain](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#c
 ### Filter values
 
 ```js
-const even = fc.integer().filter(
-  (n) => n % 2 === 0
+const isBusinessDay = (date) => {
+  const day = date.getUTCDay()
+  return day > 0 && day < 6
+}
+
+const weekday = fc
+  .date()
+  .filter(isBusinessDay)
+
+await fc.assert(
+  fc.property(weekday, (date) => {
+    expect(isBusinessDay(date)).toBe(true)
+  })
 )
 ```
 <!-- {: data-highlight=".filter("} -->
@@ -345,18 +396,19 @@ See: [.filter](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#
 ### Recursive with letrec
 
 ```js
-const tree = fc.letrec((tie) => ({
-  node: fc.record({
-    value: fc.nat(),
-    children: fc.array(tie('node'), {
+const thread = fc.letrec((tie) => ({
+  comment: fc.record({
+    author: fc.emailAddress(),
+    body: fc.string(),
+    replies: fc.array(tie('comment'), {
       maxLength: 2
     })
   })
-})).node
+})).comment
 ```
 <!-- {: data-highlight="fc.letrec("} -->
 
-`letrec` builds recursive arbitraries; `tie('node')` refers back to the record.
+`letrec` builds recursive arbitraries; `tie('comment')` refers back to the record.
 
 See: [Recursive structures](https://fast-check.dev/docs/reference/arbitraries/combiners/recursive-structure/)
 
@@ -368,11 +420,11 @@ See: [Recursive structures](https://fast-check.dev/docs/reference/arbitraries/co
 ```js
 await fc.assert(
   fc.property(
-    fc.string(),
-    async (s) => {
-      const id = await db.save(s)
-      const found = await db.load(id)
-      expect(found).toBe(s)
+    fc.emailAddress(),
+    async (email) => {
+      const id = await users.create(email)
+      const found = await users.get(id)
+      expect(found.email).toBe(email)
     }
   )
 )
@@ -431,11 +483,15 @@ See: [Global settings](https://fast-check.dev/docs/reference/configuration/globa
 ### Sample values
 
 ```js
-const values = await fc.sample(
-  fc.integer({ min: 1, max: 6 }),
-  { numRuns: 5, seed: 42 }
+const statuses = await fc.sample(
+  fc.constantFrom(
+    'pending',
+    'paid',
+    'shipped'
+  ),
+  { numRuns: 3, seed: 42 }
 )
-// [ 6, 5, 5, 2, 5 ]
+// [ 'paid', 'shipped', 'paid' ]
 ```
 <!-- {: data-highlight="fc.sample("} -->
 
@@ -446,14 +502,20 @@ See: [sample()](https://fast-check.dev/docs/api/functions/sample/)
 ### Statistics
 
 ```js
+const statuses = fc.constantFrom(
+  'pending',
+  'paid',
+  'shipped'
+)
 const stats = await fc.statistics(
-  fc.integer({ min: 1, max: 6 }),
-  (n) => (n % 2 ? 'odd' : 'even'),
+  statuses,
+  (status) => status,
   { numRuns: 100, seed: 42 }
 )
 fc.logStatistics(stats)
-// odd...53.00%
-// even..47.00%
+// paid.....37.00%
+// shipped..32.00%
+// pending..31.00%
 ```
 <!-- {: data-highlight="fc.statistics("} -->
 
@@ -464,14 +526,19 @@ See: [statistics()](https://fast-check.dev/docs/api/functions/statistics/)
 ### Model-based testing
 
 ```js
+const sku = fc.constantFrom(
+  'sku-1',
+  'sku-2'
+)
 const cmds = fc.commands([
-  fc.nat().map((v) => new Push(v)),
-  fc.constant(new Pop())
+  sku.map((s) => new AddItem(s)),
+  sku.map((s) => new RemoveItem(s)),
+  fc.constant(new CheckSize())
 ])
 
 const setup = () => ({
-  model: { length: 0 },
-  real: new List()
+  model: new Set(),
+  real: new Cart()
 })
 
 await fc.assert(
@@ -493,10 +560,13 @@ import { test } from '@fast-check/vitest'
 import * as fc from 'fast-check'
 import { expect } from 'vitest'
 
-test.prop([fc.integer(), fc.integer()])(
-  'adds commutatively',
-  (a, b) => {
-    expect(a + b).toBe(b + a)
+test.prop([fc.jsonValue()])(
+  'JSON round-trip',
+  (value) => {
+    const copy = JSON.parse(
+      JSON.stringify(value)
+    )
+    expect(copy).toEqual(value)
   }
 )
 ```

@@ -7,7 +7,7 @@ layout: snippet
 parent: /fast-check
 description: "Build structured inputs with `fc.record({ id: fc.uuid(), name: fc.string() })`; pass `requiredKeys` to make some fields optional."
 created_at: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 last_verified_with: "fast-check 5.0.1."
 links:
   - title: record()
@@ -25,6 +25,7 @@ links:
 ```js
 const user = fc.record({
   id: fc.uuid(),
+  email: fc.emailAddress(),
   name: fc.string({ minLength: 1 }),
   tags: fc.array(fc.string())
 })
@@ -50,9 +51,9 @@ const user = fc.record(
 <!-- {: .-snippet} -->
 
 ```js
-const counts = fc.dictionary(
-  fc.string({ minLength: 1, maxLength: 4 }),
-  fc.nat(),
+const stock = fc.dictionary(
+  fc.constantFrom('eu', 'us', 'apac'),
+  fc.nat({ max: 500 }),
   { maxKeys: 3 }
 )
 ```
@@ -64,7 +65,7 @@ const counts = fc.dictionary(
 <!-- {: .-snippet} -->
 
 ```js
-const range = fc.nat({ max: 10 }).chain(
+const priceRange = fc.nat({ max: 500 }).chain(
   (max) =>
     fc.record({
       min: fc.integer({ min: 0, max }),

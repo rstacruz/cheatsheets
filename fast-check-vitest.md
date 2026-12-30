@@ -5,9 +5,9 @@ subtitle: Property tests in Vitest
 category: JavaScript testing
 layout: snippet
 parent: /fast-check
-description: "Import `test` and `fc` from `@fast-check/vitest` and call `test.prop([fc.integer()])` to run a property as a Vitest test."
+description: "Import `test` and `fc` from `@fast-check/vitest` and call `test.prop([fc.jsonValue()])` to run a property as a Vitest test."
 created_at: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 last_verified_with: "fast-check 5.0.1, @fast-check/vitest 0.6.2, Vitest 5.1.2."
 links:
   - title: Vitest integration
@@ -26,10 +26,13 @@ links:
 import { test, fc } from '@fast-check/vitest'
 import { expect } from 'vitest'
 
-test.prop([fc.integer(), fc.integer()])(
-  'adds commutatively',
-  (a, b) => {
-    expect(a + b).toBe(b + a)
+test.prop([fc.jsonValue()])(
+  'JSON round-trip',
+  (value) => {
+    const copy = JSON.parse(
+      JSON.stringify(value)
+    )
+    expect(copy).toEqual(value)
   }
 )
 ```
@@ -41,12 +44,19 @@ test.prop([fc.integer(), fc.integer()])(
 <!-- {: .-snippet} -->
 
 ```js
+const formatPrice = (cents, currency) =>
+  `${currency} ${(cents / 100).toFixed(2)}`
+
 test.prop({
-  a: fc.integer(),
-  b: fc.integer()
-})('adds', ({ a, b }) => {
-  expect(a + b).toBe(b + a)
-})
+  cents: fc.nat({ max: 100_000 }),
+  currency: fc.constantFrom('USD', 'EUR')
+})(
+  'formats price',
+  ({ cents, currency }) => {
+    expect(formatPrice(cents, currency))
+      .toContain(currency)
+  }
+)
 ```
 <!-- {: data-highlight="test.prop({"} -->
 
@@ -56,13 +66,13 @@ test.prop({
 <!-- {: .-snippet} -->
 
 ```js
-test('rolls one die', ({ g }) => {
-  const n = g(fc.integer, {
-    min: 1,
-    max: 6
+test('applies a discount', ({ g }) => {
+  const percent = g(fc.integer, {
+    min: 0,
+    max: 50
   })
-  expect(n).toBeGreaterThanOrEqual(1)
-  expect(n).toBeLessThanOrEqual(6)
+  const total = 100 * (1 - percent / 100)
+  expect(total).toBeGreaterThanOrEqual(50)
 })
 ```
 <!-- {: data-highlight="g(fc.integer"} -->

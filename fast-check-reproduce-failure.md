@@ -7,7 +7,7 @@ layout: snippet
 parent: /fast-check
 description: "Copy `seed` and `path` from the failure report into `fc.assert(property, { seed, path })` to replay the exact counterexample."
 created_at: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 last_verified_with: "fast-check 5.0.1."
 links:
   - title: Read test reports
@@ -25,7 +25,7 @@ links:
 ```js
 await fc.assert(property, {
   seed: 42,
-  path: '1:1:1:4:5:2:5:3'
+  path: '0:2:0:0:0:0:0'
 })
 ```
 <!-- {: data-highlight="seed; path"} -->

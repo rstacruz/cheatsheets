@@ -30,7 +30,7 @@ const label = fc.integer({ min: 1 }).map(
 ```
 <!-- {: data-highlight=".map("} -->
 
-**Transforms generated values.** The second callback unmaps values so shrinking and custom examples still work. See [.map](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#map).
+**Transforms generated values.** The second callback unmaps values so custom examples shrink too. See [.map](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#map).
 
 ### Chain dependent values
 <!-- {: .-snippet} -->

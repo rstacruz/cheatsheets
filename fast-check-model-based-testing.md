@@ -64,7 +64,7 @@ const cmds = fc.commands([
 ```
 <!-- {: data-highlight="fc.commands("} -->
 
-**Wraps commands as an arbitrary.** `commands` generates valid action sequences and shrinks them better than `fc.array`. See [commands()](https://fast-check.dev/docs/api/functions/commands/).
+**Wraps commands as an arbitrary.** `check` gates each command at execution time; `commands` shrinks failing sequences better than `fc.array`. See [commands()](https://fast-check.dev/docs/api/functions/commands/).
 
 ### Run against real state
 <!-- {: .-snippet} -->
@@ -102,4 +102,4 @@ const cmds = fc.commands(
 ```
 <!-- {: data-highlight="replayPath"} -->
 
-**Replays the executed subset.** Failures print a `replayPath`; pass it with `seed` and `path` to replay. See [Replay model-based tests](https://fast-check.dev/docs/guides/model-based-testing/#replay-model-based-tests).
+**Replays the executed subset.** `replayPath` belongs to `fc.commands`; pass `seed` and `path` to `fc.assert` too. See [Replay model-based tests](https://fast-check.dev/docs/guides/model-based-testing/#replay-model-based-tests).

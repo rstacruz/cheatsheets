@@ -53,11 +53,11 @@ const users = await fc.sample(
 <!-- {: .-snippet} -->
 
 ```js
-const rows = await fc.sample(
+const tuples = await fc.sample(
   fc.property(fc.integer(), (n) => n >= 0),
   { numRuns: 3, noPredicateExecution: true }
 )
 ```
 <!-- {: data-highlight="noPredicateExecution"} -->
 
-**Samples without running checks.** By default `sample` runs the predicate; this flag skips it and keeps rejected inputs. See [sample()](https://fast-check.dev/docs/api/functions/sample/).
+**Samples without running checks.** Sampling a property returns argument tuples; this flag skips the predicate and keeps rejected inputs. See [sample()](https://fast-check.dev/docs/api/functions/sample/).

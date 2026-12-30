@@ -66,6 +66,6 @@ const rows: User[] = await fc.sample(
   { numRuns: 3 }
 )
 ```
-<!-- {: data-highlight="fc.sample("} -->
+<!-- {: data-highlight="User[]"} -->
 
 **`sample` returns typed arrays.** Awaiting `fc.sample(user)` gives `User[]`; no cast is needed. See [sample()](https://fast-check.dev/docs/api/functions/sample/).

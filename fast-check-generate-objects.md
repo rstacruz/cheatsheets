@@ -44,7 +44,7 @@ const user = fc.record(
 ```
 <!-- {: data-highlight="requiredKeys"} -->
 
-**Lists the always-present keys.** Other keys may be omitted. Pass `noNullPrototype: true` to keep `Object.prototype`. See [record()](https://fast-check.dev/docs/api/functions/record/).
+**Lists the always-present keys.** Other keys may be omitted. Pass `noNullPrototype: true` to force `Object.prototype` records. See [record()](https://fast-check.dev/docs/api/functions/record/).
 
 ### Dictionary of many keys
 <!-- {: .-snippet} -->
@@ -58,7 +58,7 @@ const counts = fc.dictionary(
 ```
 <!-- {: data-highlight="fc.dictionary("} -->
 
-**Generates key-value maps.** `maxKeys` caps the object size; keys can use any arbitrary. See [dictionary()](https://fast-check.dev/docs/api/functions/dictionary/).
+**Generates key-value maps.** `maxKeys` caps the object size; keys can be strings, numbers, or symbols. See [dictionary()](https://fast-check.dev/docs/api/functions/dictionary/).
 
 ### Dependent fields
 <!-- {: .-snippet} -->

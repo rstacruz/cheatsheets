@@ -67,4 +67,4 @@ test('rolls one die', ({ g }) => {
 ```
 <!-- {: data-highlight="g(fc.integer"} -->
 
-**Generates one deterministic value.** `g` takes a builder such as `fc.integer`, not a built arbitrary. See [One-time random mode](https://fast-check.dev/docs/get-started/setting-up-your-test-environment/property-based-testing-with-vitest/#one-time-random-mode).
+**Generates one replayable value.** `g` takes a builder such as `fc.integer`, not a built arbitrary. See [One-time random mode](https://fast-check.dev/docs/get-started/setting-up-your-test-environment/property-based-testing-with-vitest/#one-time-random-mode).

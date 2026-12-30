@@ -88,6 +88,8 @@ Property failed after 2 tests
 { seed: 42, path: "1:1:1:4:5:2:5:3", endOnFailure: true }
 Counterexample: [[2,10]]
 Shrunk 7 time(s)
+
+Hint: Increase the verbosity level to see more details about the run
 ```
 <!-- {: data-highlight="Counterexample"} -->
 
@@ -207,7 +209,7 @@ fc.string({ unit: 'grapheme' })
 fc.string({ unit: 'binary' })
 fc.stringMatching(/^[a-z]+$/)
 ```
-<!-- {: data-highlight="unit: 'grapheme'"} -->
+<!-- {: data-highlight="unit: 'grapheme'; unit: 'binary'; stringMatching("} -->
 
 `grapheme` keeps emoji and accents intact; `binary` generates raw code points; `stringMatching` follows a regex.
 
@@ -258,9 +260,9 @@ const user = fc.record(
   }
 )
 ```
-<!-- {: data-highlight="requiredKeys: ['id']"} -->
+<!-- {: data-highlight="fc.record("} -->
 
-`requiredKeys` marks fields that cannot be omitted; `noNullPrototype` keeps `Object.prototype`.
+`requiredKeys` marks fields that cannot be omitted; `noNullPrototype` forces plain `Object.prototype` records.
 
 See: [record()](https://fast-check.dev/docs/api/functions/record/)
 
@@ -274,7 +276,7 @@ fc.constant(null)
 ```
 <!-- {: data-highlight="fc.oneof("} -->
 
-`oneof` picks a branch; `option` adds nil with probability 1/5; `constantFrom` shrinks to its first value.
+`oneof` picks a branch; `option` adds nil with probability 1/6; `constantFrom` shrinks to its first value.
 
 See: [Combiners](https://fast-check.dev/docs/reference/arbitraries/combiners/any/), [constantFrom](https://fast-check.dev/docs/reference/arbitraries/combiners/constant/#constantfrom)
 
@@ -306,7 +308,7 @@ const even = fc.integer().map(
 ```
 <!-- {: data-highlight=".map("} -->
 
-The second callback unmaps a value so custom examples and failures still shrink.
+The second callback unmaps a value so custom examples still shrink.
 
 See: [.map](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#map)
 
@@ -406,7 +408,7 @@ await fc.assert(property, {
 ```
 <!-- {: data-highlight="fc.timeout("} -->
 
-`fc.timeout` fails runs slower than the limit; `fc.interruptAfterTimeLimit` stops the whole check.
+`fc.timeout` fails runs slower than the limit; `fc.interruptAfterTimeLimit` stops remaining runs, which pass unless `failOnInterrupt` is set.
 
 See: [Time limits](https://fast-check.dev/docs/reference/configuration/plugins/time-limits/)
 
@@ -424,6 +426,7 @@ Call once in a setup file. It replaces all global settings; spread `readConfigur
 See: [Global settings](https://fast-check.dev/docs/reference/configuration/global-settings/)
 
 ## Runners and model testing
+<!-- {: .-three-column} -->
 
 ### Sample values
 
@@ -466,9 +469,14 @@ const cmds = fc.commands([
   fc.constant(new Pop())
 ])
 
+const setup = () => ({
+  model: { length: 0 },
+  real: new List()
+})
+
 await fc.assert(
   fc.property(cmds, (cmds) => {
-    fc.modelRun(makeState, cmds)
+    fc.modelRun(setup, cmds)
   })
 )
 ```
@@ -481,7 +489,11 @@ See: [Model-based testing](https://fast-check.dev/docs/guides/model-based-testin
 ### Vitest integration
 
 ```js
-import { test, fc } from '@fast-check/vitest'
+import {
+  test,
+  fc
+} from '@fast-check/vitest'
+import { expect } from 'vitest'
 
 test.prop([fc.integer(), fc.integer()])(
   'adds commutatively',
@@ -508,7 +520,7 @@ See: [Vitest integration](https://fast-check.dev/docs/get-started/setting-up-you
 | Module | ESM only; requires Node 22.12.0 or later. |
 <!-- {: .-headers} -->
 
-The official codemod applies most renames: `npx @fast-check/codemod@latest v5/minimal .`
+The codemod covers most renames; see Upgrade steps below.
 
 See: [Migration guide](https://fast-check.dev/docs/migration-guide/from-4.x-to-5.x/)
 

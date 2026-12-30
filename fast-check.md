@@ -74,7 +74,7 @@ await fc.assert(
 ```
 <!-- {: data-highlight="fc.assert("} -->
 
-`fc.property` takes arbitraries plus a predicate; `await fc.assert()` runs it and throws on failure.
+`fc.property` takes arbitraries (generators that shrink failing inputs) plus a predicate; `await fc.assert()` runs it and throws on failure.
 
 See: [assert()](https://fast-check.dev/docs/api/functions/assert/)
 
@@ -274,7 +274,7 @@ fc.option(fc.string(), { nil: undefined })
 fc.constantFrom('a', 'b', 'c')
 fc.constant(null)
 ```
-<!-- {: data-highlight="fc.oneof("} -->
+<!-- {: data-highlight="fc.oneof(; fc.option(; fc.constantFrom("} -->
 
 `oneof` picks a branch; `option` adds nil with probability 1/6; `constantFrom` shrinks to its first value.
 

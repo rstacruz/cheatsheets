@@ -45,7 +45,7 @@ const users = await fc.sample(
   { numRuns: 3 }
 )
 ```
-<!-- {: data-highlight="fc.emailAddress()"} -->
+<!-- {: data-highlight="fc.uuid(; fc.emailAddress("} -->
 
 **Builds realistic fixtures.** Combine format-aware arbitraries with `fc.record` for one-off test data. See [Fake data](https://fast-check.dev/docs/reference/arbitraries/fake-data/).
 

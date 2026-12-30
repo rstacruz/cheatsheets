@@ -4,8 +4,8 @@ subtitle: Postman collection runner
 logo: { src: /assets/logos/postman.svg }
 category: API
 created_at: 2026-11-23
-updated: 2026-12-30
-last_verified_at: 2026-12-30
+updated: 2026-12-29
+last_verified_at: 2026-12-29
 last_verified_with: "Newman 6.2.3."
 tier: t2
 fragments:
@@ -28,7 +28,7 @@ fragments:
   - "run.json"
   - "--color off"
 intro: |
-  [Newman](https://github.com/postmanlabs/newman) is Postman's command-line collection runner for exported v2.1 collections. Postman no longer updates Newman and recommends migrating to the [Postman CLI](https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli/).
+  [Newman](https://github.com/postmanlabs/newman) is Postman's command-line collection runner for exported v2.1 collections. Postman recommends the newer [Postman CLI](https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli/); Newman won't receive updates or fixes.
 links:
   - title: Newman README
     url: https://github.com/postmanlabs/newman
@@ -314,7 +314,7 @@ $ newman run collection.json -e env.json \
 ```
 <!-- {: data-highlight="--bail failure"} -->
 
-Failed assertions exit 1; `--bail failure` stops after the current test script. `--bail folder` aborts on setup errors such as an invalid `--folder`.
+Failed assertions exit 1; `--bail failure` stops after the current test script. `--bail folder` aborts the whole run on an invalid `--folder` or any error.
 
 See: [Newman in CI](https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman/#use-newman-in-ci)
 
@@ -338,7 +338,7 @@ $ newman run collection.json -e env.json \
 ```
 <!-- {: data-highlight="--silent"} -->
 
-`--silent` hides all output; `--color off` removes ANSI colors.
+`--silent` suppresses terminal output; `--color off` removes ANSI colors.
 
 See: [Command-line options](https://github.com/postmanlabs/newman#newman-run-collection-file-source-options)
 
@@ -415,11 +415,11 @@ See: [Docker image](https://hub.docker.com/r/postman/newman/)
 
 ```bash
 $ newman run "https://api.getpostman.com/\
-collections/$UID" \
+collections/$COLLECTION_UID" \
     --postman-api-key "$POSTMAN_API_KEY"
 ```
 <!-- {: data-highlight="--postman-api-key"} -->
 
-Fetch collection and environment URLs from the Postman API; Newman accepts either as a source.
+Pass `--postman-api-key` when loading a collection or environment from the Postman API.
 
 See: [Postman API](https://github.com/postmanlabs/newman#using-newman-with-the-postman-api)

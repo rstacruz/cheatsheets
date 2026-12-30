@@ -4,7 +4,7 @@ subtitle: Wikilink, callout, and embed syntax
 logo: { src: /assets/logos/obsidian.svg }
 category: Apps
 tier: t2
-last_verified_with: "Obsidian 1.16.2 (Help docs)."
+last_verified_with: "Obsidian 1.16.2."
 fragments:
   - "[[Note]]"
   - "> [!note]"
@@ -28,9 +28,9 @@ intro: |
   [Obsidian](https://obsidian.md/) stores notes as Markdown files. Its flavor adds wikilinks, callouts, embeds, properties, and other syntax on top of CommonMark and GFM.
 links:
   - title: Obsidian Help
-    url: https://help.obsidian.md/
+    url: https://obsidian.md/help/
   - title: Obsidian Flavored Markdown
-    url: https://help.obsidian.md/obsidian-flavored-markdown
+    url: https://obsidian.md/help/obsidian-flavored-markdown
 ---
 
 ## Links
@@ -44,9 +44,9 @@ links:
 ```
 <!-- {: data-highlight="[[Note]]; [[Projects/Launch]]; [[Note|Alias]]"} -->
 
-Links resolve by file name without an extension; folder paths start at the vault root. The pipe sets the display text.
+Links resolve by file name, with or without an extension; non-Markdown files need one. Folder paths start at the vault root. The pipe sets the display text.
 
-See: [Internal links](https://help.obsidian.md/links)
+See: [Internal links](https://obsidian.md/help/links)
 
 ### Link to headings
 
@@ -59,19 +59,20 @@ See: [Internal links](https://help.obsidian.md/links)
 
 One `#` targets a heading in the current note; repeat it for each nested level.
 
-See: [Internal links](https://help.obsidian.md/links)
+See: [Internal links](https://obsidian.md/help/links)
 
 ### Markdown links and URIs
 
 ```md
 [Launch](Projects/Launch%20plan.md)
+[Launch](<Projects/Launch plan.md>)
 [Note](obsidian://open?vault=MainVault&file=Note.md)
 ```
 <!-- {: data-highlight="obsidian://"} -->
 
-Markdown links work too; encode spaces as `%20`. An `obsidian://` URI can open a note in another vault.
+Markdown links work too; encode spaces as `%20`, or wrap the destination in `< >`. An `obsidian://` URI can open a note in another vault.
 
-See: [Basic formatting syntax](https://help.obsidian.md/syntax), [Obsidian URI](https://help.obsidian.md/obsidian-uri)
+See: [Basic formatting syntax](https://obsidian.md/help/syntax)
 
 ## Callouts
 
@@ -79,14 +80,14 @@ See: [Basic formatting syntax](https://help.obsidian.md/syntax), [Obsidian URI](
 
 ```md
 > [!note] Release notes
-> Version 1.15 is out.
+> Version 1.16 is out.
 > Supports **bold** and [[Note]].
 ```
 <!-- {: data-highlight="[!note]"} -->
 
 A callout is a blockquote whose first line is `[!type]`; text after the type is the title.
 
-See: [Callouts](https://help.obsidian.md/callouts)
+See: [Callouts](https://obsidian.md/help/callouts)
 
 ### Foldable callouts
 
@@ -99,7 +100,7 @@ See: [Callouts](https://help.obsidian.md/callouts)
 ```
 <!-- {: data-highlight="> [!tip]-; > [!warning]+"} -->
 
-See: [Callouts](https://help.obsidian.md/callouts)
+See: [Callouts](https://obsidian.md/help/callouts)
 
 ### Nested callouts
 
@@ -112,7 +113,7 @@ See: [Callouts](https://help.obsidian.md/callouts)
 
 Each quote level adds one callout layer.
 
-See: [Callouts](https://help.obsidian.md/callouts)
+See: [Callouts](https://obsidian.md/help/callouts)
 
 ### Callout types
 
@@ -136,7 +137,7 @@ See: [Callouts](https://help.obsidian.md/callouts)
 
 Unknown types fall back to `note`; type names are case-insensitive.
 
-See: [Callouts](https://help.obsidian.md/callouts)
+See: [Callouts](https://obsidian.md/help/callouts)
 
 ## Embeds and blocks
 <!-- {: .-three-column} -->
@@ -150,7 +151,7 @@ See: [Callouts](https://help.obsidian.md/callouts)
 
 The `!` prefix renders the linked file inline; edits to the source show up here.
 
-See: [Embed files](https://help.obsidian.md/embeds)
+See: [Embed files](https://obsidian.md/help/embeds)
 
 ### Embed headings and blocks
 
@@ -162,20 +163,22 @@ See: [Embed files](https://help.obsidian.md/embeds)
 
 Append `#Heading` or `#^id` to embed just that section or block.
 
-See: [Embed files](https://help.obsidian.md/embeds)
+See: [Embed files](https://obsidian.md/help/embeds)
 
 ### Embed images and PDFs
 
 ```md
 ![[image.png]]
 ![[image.png|320x200]]
+![[image.png|320]]
+![[Drawing.png#invert]]
 ![[Document.pdf#page=3&height=400]]
 ```
-<!-- {: data-highlight="320x200; page=3"} -->
+<!-- {: data-highlight="320x200; #invert; page=3"} -->
 
-Width-only sizing keeps the aspect ratio; PDFs accept `#page=N` and `#height=N`.
+Width-only sizing keeps the aspect ratio; `#invert` flips images in dark mode; PDFs accept `#page=N` and `#height=N`.
 
-See: [Embed files](https://help.obsidian.md/embeds)
+See: [Embed files](https://obsidian.md/help/embeds)
 
 ### Block identifiers
 
@@ -188,11 +191,9 @@ The key decision. ^id
 ```
 <!-- {: data-highlight="^id"} -->
 
-Put `^id` at the end of a paragraph, or on its own line after a structured block. IDs allow letters, digits, and dashes.
+Put `^id` after a paragraph or on a separate line after a structured block, with blank lines. IDs use letters, digits, and dashes; reference with `[[Note#^id]]`.
 
-Reference it with `[[Note#^id]]` or embed it with `![[Note#^id]]`.
-
-See: [Internal links](https://help.obsidian.md/links)
+See: [Internal links](https://obsidian.md/help/links)
 
 ## Properties and tags
 
@@ -213,7 +214,7 @@ done: false
 
 Properties are YAML at the top of a note. Each name must be unique in that note.
 
-See: [Properties](https://help.obsidian.md/properties)
+See: [Properties](https://obsidian.md/help/properties)
 
 ### Default properties
 
@@ -226,7 +227,7 @@ See: [Properties](https://help.obsidian.md/properties)
 
 Other names get a type on first use; the type is shared vault-wide.
 
-See: [Properties](https://help.obsidian.md/properties)
+See: [Properties](https://obsidian.md/help/properties)
 
 ### Tags in text
 
@@ -235,9 +236,9 @@ See: [Properties](https://help.obsidian.md/properties)
 ```
 <!-- {: data-highlight="#tag/subtag"} -->
 
-Tags allow letters, digits, `_`, `-`, `/` (nesting), and Unicode, but no spaces. They need a non-digit character and are case-insensitive.
+Tags allow letters, digits, `_`, `-`, `/` (nesting), and Unicode or emoji, but no spaces; at least one character must be non-numeric. They are case-insensitive.
 
-See: [Tags](https://help.obsidian.md/tags)
+See: [Tags](https://obsidian.md/help/tags)
 
 ### Tags as properties
 
@@ -250,9 +251,9 @@ tags:
 ```
 <!-- {: data-highlight="tags:"} -->
 
-Property tags work like inline tags; the `tag:inbox` search operator also matches nested tags.
+Tags in properties must be a YAML list; in Search, `tag:inbox` also matches nested tags.
 
-See: [Properties](https://help.obsidian.md/properties)
+See: [Properties](https://obsidian.md/help/properties)
 
 ## Tasks
 
@@ -267,7 +268,7 @@ See: [Properties](https://help.obsidian.md/properties)
 
 List items starting with `[ ]` become checkboxes; indent to nest subtasks.
 
-See: [Basic formatting syntax](https://help.obsidian.md/syntax)
+See: [Basic formatting syntax](https://obsidian.md/help/syntax)
 
 ### Custom statuses
 
@@ -280,7 +281,7 @@ See: [Basic formatting syntax](https://help.obsidian.md/syntax)
 
 Any character inside the brackets counts as complete, while `[ ]` stays open.
 
-See: [Basic formatting syntax](https://help.obsidian.md/syntax)
+See: [Basic formatting syntax](https://obsidian.md/help/syntax)
 
 ## Formatting
 
@@ -289,13 +290,13 @@ See: [Basic formatting syntax](https://help.obsidian.md/syntax)
 ```md
 ==highlight==
 
-==🔴 Urgent==
+==🔴Urgent==
 ```
-<!-- {: data-highlight="==🔴 Urgent=="} -->
+<!-- {: data-highlight="==🔴Urgent=="} -->
 
 Six color emojis tint a highlight: 🔴 🟠 🟡 🟢 🔵 🟣; otherwise the theme color is used.
 
-See: [Basic formatting syntax](https://help.obsidian.md/syntax)
+See: [Basic formatting syntax](https://obsidian.md/help/syntax)
 
 ### Comments
 
@@ -310,7 +311,7 @@ A block comment can span lines.
 
 Comments hide in Reading view. An unclosed block comment hides the rest of the note.
 
-See: [Basic formatting syntax](https://help.obsidian.md/syntax)
+See: [Basic formatting syntax](https://obsidian.md/help/syntax)
 
 ### Footnotes
 
@@ -333,7 +334,7 @@ A claim with a note.^[Inline source text.]
 
 Inline footnotes render in Reading view only.
 
-See: [Basic formatting syntax](https://help.obsidian.md/syntax)
+See: [Basic formatting syntax](https://obsidian.md/help/syntax)
 
 ### Math
 
@@ -350,4 +351,4 @@ $$
 
 Wrap display math in `$$` and inline math in single `$`; Obsidian uses MathJax and LaTeX.
 
-See: [Advanced formatting syntax](https://help.obsidian.md/advanced-syntax)
+See: [Advanced formatting syntax](https://obsidian.md/help/advanced-syntax)

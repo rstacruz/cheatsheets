@@ -5,9 +5,9 @@ logo: { src: /assets/logos/javascript.svg }
 category: JavaScript
 weight: -10
 created_at: 2012-10-11
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "Node.js 26.13.1 (V8 14.6)."
+updated: 2026-12-29
+last_verified_at: 2026-12-29
+last_verified_with: "Node.js 26.15.1 (V8 14.6), ECMAScript 2026."
 tier: t2
 fragments:
   - "const list"
@@ -134,8 +134,10 @@ seen.add(3) // → Set {1, 2, 3}
 seen.has(2) // → true
 seen.size // → 3
 [...seen] // → [1, 2, 3]
+seen.union(new Set([4])) // → Set {1, 2, 3, 4}
+seen.difference(new Set([2])) // → Set {1, 3}
 ```
-<!-- {: data-highlight="new Set; add; has"} -->
+<!-- {: data-highlight="new Set; add; union; difference"} -->
 
 [JavaScript Map and Set cheatsheet](./js-map-set)
 
@@ -175,7 +177,7 @@ Temporal.Duration.from('P2D')
 ```
 <!-- {: data-highlight="Temporal.PlainDate.from; Temporal.Now; Temporal.Duration.from"} -->
 
-Node.js 26 provides `Temporal` globally; browser support is still limited.
+`Temporal` is built into Node.js 26 and current browsers (Chrome 144+, Firefox 139+, Safari 27.3+); check older browsers.
 
 [JavaScript Temporal cheatsheet](./js-temporal)
 

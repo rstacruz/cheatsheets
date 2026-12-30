@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /github-copilot-cli
 description: 'Add a local server with `copilot mcp add NAME -- COMMAND`, a remote one with `--transport http`, and list them with `copilot mcp list`.'
-last_verified_with: "GitHub Copilot CLI 1.0.120."
+last_verified_with: "GitHub Copilot CLI 1.0.129."
 created_at: 2026-12-05
-updated: 2026-12-05
-last_verified_at: 2026-12-05
+updated: 2026-12-30
+last_verified_at: 2026-12-30
 fragments:
   - "/mcp"
   - "/mcp list"
@@ -56,7 +56,7 @@ copilot mcp add --transport http notion \
 ```
 <!-- {: data-highlight="--transport http"} -->
 
-**Connects over HTTP.** `--transport` selects `stdio` (default) or `http`. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
+**Connects over HTTP.** `--transport` selects `stdio` (default), `http`, or `sse`. See [MCP guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
 ### Pass credentials
 <!-- {: .-snippet} -->

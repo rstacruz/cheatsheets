@@ -10,6 +10,7 @@ description: "Run `nix profile add nixpkgs#hello` to install a package into your
 last_verified_with: "Nix 2.35.6."
 created_at: 2026-11-28
 updated: 2026-11-28
+last_verified_at: 2026-12-29
 links:
   - title: nix profile
     url: https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-profile.html

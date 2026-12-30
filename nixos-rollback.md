@@ -7,9 +7,10 @@ category: Linux
 layout: snippet
 parent: /nix
 description: "Run `sudo nixos-rebuild switch --rollback` to activate the previous generation and make it the boot default."
-last_verified_with: "NixOS 26.05."
+last_verified_with: "NixOS 27.05."
 created_at: 2026-11-28
 updated: 2026-11-28
+last_verified_at: 2026-12-29
 links:
   - title: nixos-rebuild(8)
     url: https://nixos.org/manual/nixos/stable/

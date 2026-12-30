@@ -19,9 +19,10 @@ fragments:
   - "[^note]"
   - "---"
   - "![[Note#^id]]"
+  - "$$"
 created_at: 2026-11-22
-updated: 2026-12-29
-last_verified_at: 2026-12-29
+updated: 2026-12-30
+last_verified_at: 2026-12-30
 keywords: [obsidian, obsidian markdown, wikilinks, callouts, embeds, block refs]
 intro: |
   [Obsidian](https://obsidian.md/) stores notes as Markdown files. Its flavor adds wikilinks, callouts, embeds, properties, and other syntax on top of CommonMark and GFM.
@@ -334,3 +335,20 @@ A claim with a note.^[Inline source text.]
 Inline footnotes render in Reading view only.
 
 See: [Basic formatting syntax](https://obsidian.md/help/syntax)
+
+### Math
+
+```md
+Inline $e^{2i\pi} = 1$ expression.
+
+$$
+\begin{vmatrix}a & b\\
+c & d
+\end{vmatrix}=ad-bc
+$$
+```
+<!-- {: data-highlight="$e^{2i\pi} = 1$; $$"} -->
+
+Wrap display math in `$$` and inline math in single `$`; Obsidian uses MathJax and LaTeX.
+
+See: [Advanced formatting syntax](https://obsidian.md/help/advanced-syntax)

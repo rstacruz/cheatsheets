@@ -489,15 +489,15 @@ See: [Model-based testing](https://fast-check.dev/docs/guides/model-based-testin
 ### Vitest integration
 
 ```js
-import {
-  test,
-  fc
-} from '@fast-check/vitest'
+import { test } from '@fast-check/vitest'
+import * as fc from 'fast-check'
 import { expect } from 'vitest'
 
 test.prop([fc.integer(), fc.integer()])(
   'adds commutatively',
-  (a, b) => expect(a + b).toBe(b + a)
+  (a, b) => {
+    expect(a + b).toBe(b + a)
+  }
 )
 ```
 <!-- {: data-highlight="test.prop("} -->

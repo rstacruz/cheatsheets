@@ -241,7 +241,7 @@ fc.set(fc.boolean())
 ```
 <!-- {: data-highlight="fc.tuple(; fc.set("} -->
 
-`fc.set` uses `SameValueZero` uniqueness; `fc.tuple` keeps position types fixed.
+`fc.set` dedupes like a JS `Set` (`NaN` matches itself); `fc.tuple` keeps position types fixed.
 
 See: [Tuple](https://fast-check.dev/docs/reference/arbitraries/composites/array/#tuple), [Set](https://fast-check.dev/docs/reference/arbitraries/composites/object/#set)
 
@@ -262,7 +262,7 @@ const user = fc.record(
 ```
 <!-- {: data-highlight="fc.record("} -->
 
-`requiredKeys` marks fields that cannot be omitted; `noNullPrototype` forces plain `Object.prototype` records.
+`requiredKeys` marks fields that cannot be omitted; `noNullPrototype` gives records a normal `Object.prototype` instead of a null prototype.
 
 See: [record()](https://fast-check.dev/docs/api/functions/record/)
 
@@ -408,7 +408,7 @@ await fc.assert(property, {
 ```
 <!-- {: data-highlight="fc.timeout("} -->
 
-`fc.timeout` fails runs slower than the limit; `fc.interruptAfterTimeLimit` stops remaining runs, which pass unless `failOnInterrupt` is set.
+`fc.timeout` fails runs slower than the limit; `fc.interruptAfterTimeLimit` stops the run at a deadline, and interrupted properties pass unless `failOnInterrupt` is set.
 
 See: [Time limits](https://fast-check.dev/docs/reference/configuration/plugins/time-limits/)
 
@@ -502,7 +502,7 @@ test.prop([fc.integer(), fc.integer()])(
 ```
 <!-- {: data-highlight="test.prop("} -->
 
-Import `test` from `@fast-check/vitest`; `test.prop` runs the body as a property. `g(fc.integer)` generates one value inside a regular test.
+Import `test` from `@fast-check/vitest`; `test.prop` runs the body as a property. In a plain `test`, destructure `g` from the context to generate one value.
 
 See: [Vitest integration](https://fast-check.dev/docs/get-started/setting-up-your-test-environment/property-based-testing-with-vitest/)
 

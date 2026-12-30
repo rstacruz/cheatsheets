@@ -31,7 +31,7 @@ const values = await fc.sample(
 ```
 <!-- {: data-highlight="fc.sample("} -->
 
-**Returns generated values.** `sample` is async in v5 and accepts the same seed and count options. See [sample()](https://fast-check.dev/docs/api/functions/sample/).
+**Returns generated values.** `sample` is async in v5 and takes `numRuns` and `seed` options. See [sample()](https://fast-check.dev/docs/api/functions/sample/).
 
 ### Sample fake data
 <!-- {: .-snippet} -->

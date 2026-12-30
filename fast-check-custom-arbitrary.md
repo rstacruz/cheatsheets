@@ -30,7 +30,7 @@ const label = fc.integer({ min: 1 }).map(
 ```
 <!-- {: data-highlight=".map("} -->
 
-**Transforms generated values.** The second callback unmaps values so custom examples shrink too. See [.map](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#map).
+**Transforms generated values.** The second callback unmaps values so entries passed via `examples` shrink too. See [.map](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#map).
 
 ### Chain dependent values
 <!-- {: .-snippet} -->
@@ -46,7 +46,7 @@ const range = fc.nat({ max: 10 }).chain(
 ```
 <!-- {: data-highlight=".chain("} -->
 
-**Builds on earlier values.** The next arbitrary can read the value just generated, and fast-check still shrinks both parts. See [.chain](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#chain).
+**Builds on earlier values.** The next arbitrary can read the value just generated; shrinking is less thorough than with independent arbitraries. See [.chain](https://fast-check.dev/docs/reference/arbitraries/combiners/any/#chain).
 
 ### Generate inside a property
 <!-- {: .-snippet} -->

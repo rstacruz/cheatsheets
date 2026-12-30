@@ -43,7 +43,7 @@ await fc.assert(property, {
 ```
 <!-- {: data-highlight="endOnFailure"} -->
 
-**Skips the shrink pass.** Reproduces the first failing input quickly; drop it to shrink again. See [Parameters](https://fast-check.dev/docs/api/interfaces/Parameters/).
+**Skips the shrink pass.** Reproduces the first failing input quickly; remove `endOnFailure` to shrink again. See [Parameters](https://fast-check.dev/docs/api/interfaces/Parameters/).
 
 ### Print the execution tree
 <!-- {: .-snippet} -->
@@ -56,4 +56,4 @@ await fc.assert(property, {
 ```
 <!-- {: data-highlight="verbose"} -->
 
-**Prints run and shrink steps.** Verbosity `2` shows the execution summary; `1` lists failures. See [Verbosity](https://fast-check.dev/docs/extending/custom-reports/#verbosity).
+**Prints run and shrink steps.** Verbosity `2` prints the execution tree; `1` lists failures during shrinking. See [Verbosity](https://fast-check.dev/docs/extending/custom-reports/#verbosity).

@@ -35,7 +35,7 @@ await fc.assert(
 
 **Supports async predicates.** Return a promise or use `await`; `fc.property` runs both sync and async bodies. See [Properties](https://fast-check.dev/docs/reference/properties/).
 
-### Always await assert
+### Always await fc.assert
 <!-- {: .-snippet} -->
 
 ```js

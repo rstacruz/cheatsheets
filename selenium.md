@@ -24,9 +24,9 @@ fragments:
   - "driver.quit()"
 keywords: [WebDriver, browser automation, Python, UI testing, Selenium Manager]
 created_at: 2026-11-23
-updated: 2026-11-23
-last_verified_at: 2026-11-23
-last_verified_with: "Selenium 4.53.0 (Python bindings)."
+updated: 2026-12-31
+last_verified_at: 2026-12-31
+last_verified_with: "Selenium 4.55.0 (Python bindings)."
 intro: |
   [Selenium](https://www.selenium.dev/) drives real browsers through WebDriver and WebDriver BiDi. This reference uses the Python bindings for locating elements, waiting, interacting, and capturing failures.
 links:
@@ -289,7 +289,7 @@ print(snapshot.to_text())
 ```
 <!-- {: data-highlight="execute_script"} -->
 
-The 4.53 snapshot returns a node whose `to_text()` gives accessibility text.
+The snapshot returns a node whose `to_text()` gives accessibility text.
 
 See: [Browser interactions](https://www.selenium.dev/documentation/webdriver/interactions/)
 
@@ -485,7 +485,7 @@ pdf = driver.print_page(pp.PrintOptions())
 ```
 <!-- {: data-highlight="save_screenshot"} -->
 
-Full-page capture needs Firefox classic or WebDriver BiDi; `print_page()` returns a PDF string.
+Full-page capture needs Firefox classic or WebDriver BiDi; `print_page()` returns Base64 PDF data, so decode before writing.
 
 See: [Screenshots](https://www.selenium.dev/documentation/guides/screenshots/)
 

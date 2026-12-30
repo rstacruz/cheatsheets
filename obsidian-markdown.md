@@ -4,7 +4,7 @@ subtitle: Wikilink, callout, and embed syntax
 logo: { src: /assets/logos/obsidian.svg }
 category: Apps
 tier: t2
-last_verified_with: "Obsidian 1.15.1."
+last_verified_with: "Obsidian 1.16.2."
 fragments:
   - "[[Note]]"
   - "> [!note]"
@@ -20,8 +20,8 @@ fragments:
   - "---"
   - "![[Note#^id]]"
 created_at: 2026-11-22
-updated: 2026-11-22
-last_verified_at: 2026-11-23
+updated: 2026-12-31
+last_verified_at: 2026-12-31
 keywords: [obsidian, obsidian markdown, wikilinks, callouts, embeds, block refs]
 intro: |
   [Obsidian](https://obsidian.md/) stores notes as Markdown files. Its flavor adds wikilinks, callouts, embeds, properties, and other syntax on top of CommonMark and GFM.
@@ -43,7 +43,7 @@ links:
 ```
 <!-- {: data-highlight="[[Note]]; [[Projects/Launch]]; [[Note|Alias]]"} -->
 
-Links resolve by file name without an extension; folder paths start at the vault root. The pipe sets the display text.
+Links resolve by file name without an extension; non-notes need one. Folder paths start at the vault root; the pipe sets the display text.
 
 See: [Internal links](https://help.obsidian.md/links)
 
@@ -78,7 +78,7 @@ See: [Basic formatting syntax](https://help.obsidian.md/syntax)
 
 ```md
 > [!note] Release notes
-> Version 1.15 is out.
+> Version 1.16 is out.
 > Supports **bold** and [[Note]].
 ```
 <!-- {: data-highlight="[!note]"} -->
@@ -169,10 +169,11 @@ See: [Embed files](https://help.obsidian.md/embeds)
 ![[image.png]]
 ![[image.png|320x200]]
 ![[Document.pdf#page=3&height=400]]
+![[Drawing.png#invert|300]]
 ```
-<!-- {: data-highlight="320x200; page=3"} -->
+<!-- {: data-highlight="320x200; page=3; #invert"} -->
 
-Width-only sizing keeps the aspect ratio; PDFs accept `#page=N` and `#height=N`.
+Width-only sizing keeps the aspect ratio; PDFs accept `#page=N` and `#height=N`. `#invert` inverts an image in dark mode.
 
 See: [Embed files](https://help.obsidian.md/embeds)
 
@@ -187,7 +188,7 @@ The key decision. ^id
 ```
 <!-- {: data-highlight="^id"} -->
 
-Put `^id` at the end of a paragraph, or on its own line after a structured block. IDs allow letters, digits, and dashes.
+Put `^id` at a paragraph's end, or on its own line with a blank line before and after it. IDs allow letters, digits, dashes.
 
 Reference it with `[[Note#^id]]` or embed it with `![[Note#^id]]`.
 
@@ -234,7 +235,7 @@ See: [Properties](https://help.obsidian.md/properties)
 ```
 <!-- {: data-highlight="#tag/subtag"} -->
 
-Tags allow letters, digits, `_`, `-`, and `/` (nesting), but no spaces. They are case-insensitive.
+Tags allow letters, digits, `_`, `-`, `/` (nesting), and emojis, but no spaces; at least one character must be non-numerical. They are case-insensitive.
 
 See: [Tags](https://help.obsidian.md/tags)
 

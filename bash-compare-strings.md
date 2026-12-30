@@ -9,7 +9,7 @@ parent: /bash
 description: "Check two strings for equality with `[[ \"$a\" == \"$b\" ]] && echo \"match\"`; quote both sides so the right one is not a glob."
 last_verified_with: "Bash 5.3.0."
 created_at: 2026-11-24
-updated: 2026-11-28
+updated: 2026-12-31
 links:
   - title: Bash conditional expressions
     url: https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html
@@ -49,7 +49,7 @@ links:
 ```
 <!-- {: data-highlight="<; \<"} -->
 
-**Compares strings lexically.** `[[ ]]` uses the current locale; `[ ]` uses ASCII ordering and needs `\<` to avoid a redirection. See [conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html).
+**Compares strings lexically.** Both forms use the current locale's collation; `[ ]` needs `\<` to avoid a redirection. See [conditional expressions](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html).
 
 ### Pattern match
 <!-- {: .-snippet} -->

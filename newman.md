@@ -4,8 +4,8 @@ subtitle: Postman collection runner
 logo: { src: /assets/logos/postman.svg }
 category: API
 created_at: 2026-11-23
-updated: 2026-11-23
-last_verified_at: 2026-11-23
+updated: 2026-12-31
+last_verified_at: 2026-12-31
 last_verified_with: "Newman 6.2.3."
 tier: t2
 fragments:
@@ -35,7 +35,7 @@ links:
   - title: Newman CLI documentation
     url: https://learning.postman.com/docs/reference/newman-cli/command-line-integration-with-newman/
   - title: Collection data files
-    url: https://learning.postman.com/docs/postman/collection-runs/working-with-data-files/
+    url: https://learning.postman.com/docs/tests-and-scripts/running-collections/test-data/working-with-data-files/
   - title: Migrating to the Postman CLI
     url: https://learning.postman.com/docs/reference/newman-cli/migrate-to-postman-cli/
 ---
@@ -176,7 +176,7 @@ Iteration 2/2
   ✓  user has a name
 ```
 
-`-n` sets the iteration count; `--folder` narrows the output to one request.
+`-n` sets the iteration count; `--folder` runs only the named folder or request(s).
 
 See: [Command-line options](https://github.com/postmanlabs/newman#newman-run-collection-file-source-options)
 
@@ -224,7 +224,7 @@ Iteration 2/2
 
 Each row supplies one iteration; `{{userId}}` reads its `userId` field.
 
-See: [Data files](https://learning.postman.com/docs/postman/collection-runs/working-with-data-files/)
+See: [Data files](https://learning.postman.com/docs/tests-and-scripts/running-collections/test-data/working-with-data-files/)
 
 ### CSV data
 
@@ -235,7 +235,7 @@ $ newman run collection.json -e env.json -d data.csv
 
 CSV headers become variable names, so each row can supply `{{userId}}` and more.
 
-See: [Data files](https://learning.postman.com/docs/postman/collection-runs/working-with-data-files/)
+See: [Data files](https://learning.postman.com/docs/tests-and-scripts/running-collections/test-data/working-with-data-files/)
 
 ## Reports and exports
 <!-- {: .-three-column} -->

@@ -7,9 +7,10 @@ category: Date libraries
 layout: snippet
 parent: /dayjs
 description: "Call `dayjs('2014-06-09').format('YYYY-MM-DD')` to render a token-based date string."
-last_verified_with: "Day.js 1.11.23, Node 26.13.1."
+last_verified_with: "Day.js 1.11.23, Node 26.15.1."
 created_at: 2026-11-26
 updated: 2026-11-28
+last_verified_at: 2027-01-01
 links:
   - title: Day.js format
     url: https://day.js.org/docs/en/display/format

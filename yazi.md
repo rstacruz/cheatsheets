@@ -20,8 +20,8 @@ fragments:
   - "cc"
   - "<C-a>"
 created_at: 2026-11-16
-updated: 2026-11-16
-last_verified_at: 2026-11-16
+updated: 2027-01-01
+last_verified_at: 2027-01-01
 last_verified_with: "Yazi 26.9.1."
 keywords:
   - yazi
@@ -243,6 +243,7 @@ See: [spot](https://yazi-rs.github.io/docs/configuration/keymap#mgr.spot)
 
 ```sh
 set -g allow-passthrough on
+set -s input-buffer-size 104857600  # Avoid dropping large images
 set -ga update-environment TERM
 set -ga update-environment TERM_PROGRAM
 ```
@@ -321,6 +322,7 @@ See: [Helix picker example](https://yazi-rs.github.io/docs/tips#helix)
 | `yazi.toml` | General settings and openers |
 | `keymap.toml` | Keybindings |
 | `theme.toml` | Colors and flavors |
+| `vfs.toml` | Virtual filesystem providers |
 | `init.lua` | Plugin setup |
 
 Files live in `~/.config/yazi/` (`%AppData%\yazi\config\` on Windows). Set `YAZI_CONFIG_HOME` to use another directory.

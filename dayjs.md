@@ -24,9 +24,9 @@ fragments:
   - ".fromNow()"
   - ".locale('fr')"
 created_at: 2026-11-26
-updated: 2026-11-29
-last_verified_at: 2026-11-29
-last_verified_with: "Day.js 1.11.23, Node 26.13.1."
+updated: 2027-01-01
+last_verified_at: 2027-01-01
+last_verified_with: "Day.js 1.11.23, Node 26.15.1."
 intro: |
   [Day.js](https://day.js.org/) is a small date library with a Moment-compatible API. This reference covers parsing, formatting, math, time zones, locales and durations.
 links:
@@ -626,7 +626,7 @@ import relativeTime from 'dayjs/plugin/relativeTime.js'
 dayjs.extend(duration)
 dayjs.extend(relativeTime)
 
-dayjs.duration({ minutes: 90 }).humanize()   // "2 hours"
+dayjs.duration({ minutes: 100 }).humanize()  // "2 hours"
 dayjs.duration({ hours: 25 }).humanize()     // "a day"
 ```
 <!-- {: data-highlight="humanize()"} -->

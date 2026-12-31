@@ -7,9 +7,10 @@ category: Date libraries
 layout: snippet
 parent: /dayjs
 description: "Run `dayjs.extend(utc)` then `dayjs.extend(tz)` to enable UTC and IANA time zone support."
-last_verified_with: "Day.js 1.11.23, Node 26.13.1."
+last_verified_with: "Day.js 1.11.23, Node 26.15.1."
 created_at: 2026-11-26
 updated: 2026-11-28
+last_verified_at: 2027-01-01
 links:
   - title: Day.js timezone plugin
     url: https://day.js.org/docs/en/plugin/timezone

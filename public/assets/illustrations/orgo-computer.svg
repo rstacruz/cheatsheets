@@ -1,0 +1,73 @@
+<svg class="orgo-computer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="An Orgo computer is a full desktop: a screen you screenshot and click, a shell for bash and Python, and a disk that survives stops">
+  <style>
+    .orgo-computer .frame { fill: var(--card); stroke: var(--border); }
+    .orgo-computer .surface { fill: var(--background); }
+    .orgo-computer .bar { fill: var(--card); }
+    .orgo-computer .rule { stroke: var(--border); fill: none; stroke-width: 1; }
+    .orgo-computer .dot { fill: var(--muted-foreground); opacity: .55; }
+    .orgo-computer .ink { fill: var(--foreground); }
+    .orgo-computer .mute { fill: var(--muted-foreground); }
+    .orgo-computer .accent { fill: var(--primary); }
+    .orgo-computer .mute-shape { fill: var(--muted-foreground); opacity: .35; }
+    .orgo-computer .ink-shape { fill: var(--foreground); opacity: .8; }
+    .orgo-computer .title { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
+    .orgo-computer .chrome { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+    .orgo-computer .url { font-family: var(--font-mono); font-size: 8.5px; fill: var(--foreground); }
+    .orgo-computer .term { font-family: var(--font-mono); font-size: 9px; }
+    .orgo-computer .meta { font-family: var(--font-mono); font-size: 8.5px; fill: var(--muted-foreground); }
+    .orgo-computer .status { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+    .orgo-computer .nav { fill: none; stroke: var(--muted-foreground); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <!-- Desktop frame -->
+  <rect class="frame" x="8" y="8" width="404" height="184" rx="8" />
+  <path class="surface" d="M9 34h402v134H9z" />
+  <path class="bar" d="M9 168h402v15a8 8 0 0 1-8 8H17a8 8 0 0 1-8-8z" />
+
+  <!-- Desktop title bar -->
+  <circle class="dot" cx="22" cy="21" r="2.5" />
+  <circle class="dot" cx="30" cy="21" r="2.5" />
+  <circle class="dot" cx="38" cy="21" r="2.5" />
+  <text class="title" x="210" y="24.5" text-anchor="middle">agent-1</text>
+  <line class="rule" x1="8" y1="34" x2="412" y2="34" />
+
+  <!-- Browser window -->
+  <rect class="frame" x="18" y="46" width="182" height="112" rx="6" />
+  <circle class="dot" cx="27" cy="55" r="2" />
+  <circle class="dot" cx="34" cy="55" r="2" />
+  <circle class="dot" cx="41" cy="55" r="2" />
+  <text class="chrome" x="109" y="58" text-anchor="middle">Chrome</text>
+  <line class="rule" x1="18" y1="64" x2="200" y2="64" />
+
+  <path class="nav" d="M30 70.5 25.5 74.5 30 78.5" />
+  <path class="nav" d="M37 70.5 41.5 74.5 37 78.5" />
+  <rect class="surface" x="48" y="68.5" width="144" height="12" rx="3" stroke="var(--border)" stroke-width="1" />
+  <text class="url" x="55" y="77.5">orgo.ai</text>
+  <line class="rule" x1="18" y1="84" x2="200" y2="84" />
+
+  <rect class="ink-shape" x="30" y="96" width="62" height="6" rx="2" />
+  <rect class="mute-shape" x="30" y="110" width="118" height="4" rx="2" />
+  <rect class="mute-shape" x="30" y="119" width="96" height="4" rx="2" />
+  <rect class="mute-shape" x="30" y="128" width="70" height="4" rx="2" />
+  <rect class="accent" x="30" y="138" width="38" height="10" rx="3" />
+
+  <!-- Terminal window -->
+  <rect class="frame" x="218" y="62" width="184" height="100" rx="6" />
+  <circle class="dot" cx="227" cy="71" r="2" />
+  <circle class="dot" cx="234" cy="71" r="2" />
+  <circle class="dot" cx="241" cy="71" r="2" />
+  <text class="chrome" x="310" y="74" text-anchor="middle">Terminal</text>
+  <line class="rule" x1="218" y1="80" x2="402" y2="80" />
+  <path class="surface" d="M219 80h182v70a6 6 0 0 1-6 6h-170a6 6 0 0 1-6-6z" />
+
+  <text class="term" x="230" y="99"><tspan class="accent">root@agent-1:~#</tspan><tspan class="ink" dx="4">uname -a</tspan></text>
+  <text class="term mute" x="230" y="115">Linux agent-1</text>
+  <text class="term accent" x="230" y="131">root@agent-1:~#</text>
+  <rect class="accent" x="314" y="122.5" width="5" height="10" rx="1" />
+
+  <!-- Taskbar -->
+  <line class="rule" x1="8" y1="168" x2="412" y2="168" />
+  <text class="meta" x="18" y="183.5">1280×720</text>
+  <circle class="accent" cx="303" cy="181" r="2.5" />
+  <text class="status" x="402" y="184" text-anchor="end">disk · survives stop</text>
+</svg>

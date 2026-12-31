@@ -26,7 +26,6 @@
   "heroku#`git:remote` - link an existing repo",
   "heroku#`releases` - releases and rollbacks",
   "imagemagick#convert all images to another format",
-  "infisical#target eu or a self-hosted instance",
   "intl-collator-ignore-accents#strip accents for exact comparison",
   "ios-provision#building an .ipa (adhoc or appstore)",
   "jotai#families, persistence, and defaults",

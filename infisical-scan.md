@@ -3,13 +3,13 @@ title: How to scan a repo for leaked secrets
 link_title: Infisical secret scan
 subtitle: Scan git history locally
 logo: { src: /assets/logos/infisical.svg }
-category: Devops
+category: Security
 layout: snippet
 parent: /infisical
 description: 'Run `infisical scan --verbose` to scan git history for leaked secrets locally; the staged mode scans staged changes before a commit.'
 last_verified_with: "Infisical CLI 0.45.21."
-created_at: 2026-12-13
-updated: 2026-12-13
+created_at: 2026-12-17
+updated: 2026-12-17
 links:
   - title: scan
     url: https://infisical.com/docs/cli/reference#scan

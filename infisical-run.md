@@ -3,13 +3,13 @@ title: How to run a command with Infisical secrets
 link_title: Infisical run
 subtitle: Inject secrets into a process
 logo: { src: /assets/logos/infisical.svg }
-category: Devops
+category: Security
 layout: snippet
 parent: /infisical
 description: 'Run `infisical secrets-manager run -- npm run dev` to inject Infisical secrets as environment variables; the env and path flags pick the scope.'
 last_verified_with: "Infisical CLI 0.45.21."
-created_at: 2026-12-13
-updated: 2026-12-13
+created_at: 2026-12-17
+updated: 2026-12-17
 links:
   - title: secrets-manager run
     url: https://infisical.com/docs/cli/reference#secrets-manager-run
@@ -28,7 +28,7 @@ infisical secrets-manager run -- npm run dev
 ```
 <!-- {: data-highlight="secrets-manager run"} -->
 
-**Injects secrets, writes nothing.** Fetches the linked project's `dev` secrets into the command's env; `infisical run` is a short alias. See [secrets-manager run](https://infisical.com/docs/cli/reference#secrets-manager-run).
+**Injects secrets, no plaintext.** `infisical run` aliases `secrets-manager run`; linked `dev` secrets fill the command's env. Logged-in fetches cache encrypted backups in `~/.infisical/secrets-backup`. See [secrets-manager run](https://infisical.com/docs/cli/reference#secrets-manager-run).
 
 ### Pick an environment and folders
 <!-- {: .-snippet} -->

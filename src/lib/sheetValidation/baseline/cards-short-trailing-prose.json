@@ -119,7 +119,6 @@
   "lume-migrate-deno#Run the automatic migration",
   "lume-theme#Install a theme",
   "markdown#Bullet lists",
-  "minisign-verify-output#Verify and print",
   "mise#Trust",
   "mise-activate#Add an activation line",
   "mise-exec#Run tasks and sessions",

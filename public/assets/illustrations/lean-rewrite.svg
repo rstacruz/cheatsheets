@@ -33,7 +33,8 @@
   <text class="ctx" x="26" y="184">h : a = b</text>
   <line class="rule" x1="26" y1="194" x2="394" y2="194" />
   <text class="goal" x="26" y="216">⊢ b + 1 = b + 1</text>
-  <line class="underline" x1="39" y1="226" x2="72" y2="226" />
-  <line class="underline" x1="92" y1="226" x2="125" y2="226" />
-  <text class="note" x="82" y="239" text-anchor="middle">both sides identical</text>
+  <!-- Underline positions measured against the site mono font: 5.5px per char at 11px (0.5em), goal text starts x=26 -->
+  <line class="underline" x1="37" y1="226" x2="64.5" y2="226" />
+  <line class="underline" x1="81" y1="226" x2="108.5" y2="226" />
+  <text class="note" x="72.8" y="239" text-anchor="middle">both sides identical</text>
 </svg>

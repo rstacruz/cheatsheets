@@ -2,7 +2,7 @@
 title: Zustand
 subtitle: Small React state manager
 logo: { src: /assets/logos/zustand.svg, mono: true }
-category: JavaScript frameworks
+category: React ecosystem
 created_at: 2026-12-13
 updated: 2026-12-13
 last_verified_at: 2026-12-13

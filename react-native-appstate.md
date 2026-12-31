@@ -3,7 +3,7 @@ title: How to detect app backgrounding
 link_title: Detect app backgrounding
 subtitle: AppState in React Native
 logo: { set: icon-park-outline, name: data }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-native
 description: "Check `AppState.currentState` to read 'active', 'background', or iOS 'inactive' for the app's current phase."

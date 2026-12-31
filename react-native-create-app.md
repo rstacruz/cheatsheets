@@ -3,7 +3,7 @@ title: How to create a React Native app
 link_title: Create a React Native app
 subtitle: Expo or Community CLI
 logo: { set: icon-park-outline, name: box }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-native
 description: "Run `npx create-expo-app@latest my-app` then `cd my-app` to create an Expo project from the default template."

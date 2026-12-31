@@ -3,7 +3,7 @@ title: How to fetch data with an async atom in Jotai
 link_title: Jotai async atoms
 subtitle: Fetch with Suspense
 logo: { set: icon-park-outline, name: refresh }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /jotai
 description: 'Fetch inside `atom(async (get, { signal }) => ...)` and read with `useAtomValue` under `<Suspense>`; changes refetch.'

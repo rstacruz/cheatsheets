@@ -3,7 +3,7 @@ title: How to create per-id atoms with atomFamily in Jotai
 link_title: Jotai atom family
 subtitle: Atoms per id
 logo: { set: icon-park-outline, name: connect }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /jotai
 description: 'Use `atomFamily((id) => atom({ id }))` from `jotai-family` to cache one atom per id, each holding its own value.'

@@ -3,7 +3,7 @@ title: How to style active links in React Router
 link_title: React Router active links
 subtitle: NavLink states
 logo: { set: icon-park-outline, name: router }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-router
 description: 'Use `<NavLink>` with a `className` callback and `end` to mark only the exact URL as active.'

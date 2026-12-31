@@ -3,7 +3,7 @@ title: How to redirect in React Router
 link_title: React Router redirects
 subtitle: Loaders and actions
 logo: { set: icon-park-outline, name: router }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-router
 description: 'Return `redirect("/login")` from a loader or action to send a 302; use `useNavigate()` for event-driven redirects.'

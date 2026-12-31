@@ -2,7 +2,7 @@
 title: TanStack Query
 subtitle: Async state and cache management
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 created_at: 2026-12-01
 updated: 2026-12-01
 last_verified_at: 2026-12-01

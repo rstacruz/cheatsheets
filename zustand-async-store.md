@@ -3,7 +3,7 @@ title: How to fetch data with a Zustand async action
 link_title: Fetch data with Zustand
 subtitle: Fetch into the store
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /zustand
 description: 'Define an `async` action that sets `loading`, awaits `fetch`, then `set`s the result and any error back into the store.'

@@ -3,7 +3,7 @@ title: How to set staleTime in TanStack Query
 link_title: TanStack Query staleTime
 subtitle: Freshness window for queries
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-query
 description: 'Use `staleTime: 60_000` to keep TanStack Query data fresh for one minute; invalidation still refetches it.'

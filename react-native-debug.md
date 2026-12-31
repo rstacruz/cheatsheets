@@ -3,7 +3,7 @@ title: How to debug a React Native app
 link_title: Debug a React Native app
 subtitle: DevTools and native logs
 logo: { set: icon-park-outline, name: bug }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-native
 description: "Run `npx expo start`, then press `J` in that terminal to open React Native DevTools for the running app."

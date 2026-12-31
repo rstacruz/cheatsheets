@@ -3,7 +3,7 @@ title: How to render a list with FlatList
 link_title: FlatList in React Native
 subtitle: Keys, separators, pagination
 logo: { set: icon-park-outline, name: list }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-native
 description: "Use `data={items}` and `renderItem` in a `FlatList` to render a row for every item in the list."

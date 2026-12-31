@@ -3,7 +3,7 @@ title: How to reset Zustand stores between tests
 link_title: Reset Zustand stores in tests
 subtitle: Isolate every test case
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /zustand
 description: 'Reset the store with `setState(getInitialState(), true)` in `beforeEach` so each Vitest or Jest test starts from the initial state.'

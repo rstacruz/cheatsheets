@@ -2,7 +2,7 @@
 title: React Native
 subtitle: Cross-platform mobile framework
 logo: { set: icon-park-outline, name: components }
-category: JavaScript frameworks
+category: React ecosystem
 tier: t2
 last_verified_with: "React Native 0.88.2, Expo SDK 58.1.5, React Navigation 7.5.5."
 last_verified_at: 2026-12-29

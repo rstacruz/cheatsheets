@@ -3,7 +3,7 @@ title: How to create a link in TanStack Router
 link_title: TanStack Router links
 subtitle: Type-safe navigation
 logo: { set: simple-icons, name: tanstack }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-router
 description: "Use `<Link to=\"/posts/$postId\" params={{ postId: '42' }}>` to build a typed URL, and `activeProps` to style the active link."

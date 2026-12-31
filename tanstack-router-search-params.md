@@ -3,7 +3,7 @@ title: How to validate TanStack Router search params
 link_title: TanStack Router search params
 subtitle: Type-safe URL state
 logo: { set: simple-icons, name: tanstack }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-router
 description: "Use `validateSearch: Search` to parse URL state, read it with `Route.useSearch()`, and write it with `search={{ page: 2, q: 'router' }}`."

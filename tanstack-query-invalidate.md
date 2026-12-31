@@ -3,7 +3,7 @@ title: How to invalidate queries in TanStack Query
 link_title: TanStack Query invalidation
 subtitle: Refresh stale cached data
 logo: { set: icon-park-outline, name: database-code }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-query
 description: "Call `queryClient.invalidateQueries({ queryKey: ['todos'] })` to mark matching queries stale and refetch active ones."

@@ -3,7 +3,7 @@ title: How to submit a form in React Router
 link_title: React Router forms
 subtitle: Mutations with actions
 logo: { set: icon-park-outline, name: router }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-router
 description: 'Use `<Form method="post">` with an `action({ request })` function to submit data and revalidate loaders after the mutation.'

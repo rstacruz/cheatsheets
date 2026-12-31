@@ -3,7 +3,7 @@ title: How to add TanStack Router devtools
 link_title: TanStack Router devtools
 subtitle: Route inspection in dev
 logo: { set: simple-icons, name: tanstack }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /tanstack-router
 description: "Mount `<TanStackRouterDevtools />` in the root route to inspect matches, params, search and loaders during development."

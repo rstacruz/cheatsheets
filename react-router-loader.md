@@ -3,7 +3,7 @@ title: How to load route data in React Router
 link_title: React Router loaders
 subtitle: Fetch data before rendering
 logo: { set: icon-park-outline, name: router }
-category: JavaScript frameworks
+category: React ecosystem
 layout: snippet
 parent: /react-router
 description: 'Use `loader: ({ params }) => getTeam(params.teamId)` with `useLoaderData()` to fetch route data before rendering.'

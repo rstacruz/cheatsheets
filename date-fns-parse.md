@@ -8,8 +8,8 @@ layout: snippet
 parent: /date-fns
 description: "Call `parseISO('2014-06-09T09:32:00Z')` to read an ISO 8601 string into a Date with an explicit offset."
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_with: "date-fns 4.4.0, Node 26.13.1."
+updated: 2026-12-31
+last_verified_with: "date-fns 4.4.0, Node 26.15.1."
 links:
   - title: date-fns parseISO
     url: https://date-fns.org/docs/parseISO

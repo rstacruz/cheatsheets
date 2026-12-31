@@ -7,8 +7,8 @@ layout: snippet
 parent: /date-fns
 description: "Call `addDays(date, 7)` to return a new Date shifted forward; negative amounts move backward without mutating the input."
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_with: "date-fns 4.4.0, Node 26.13.1."
+updated: 2026-12-31
+last_verified_with: "date-fns 4.4.0, Node 26.15.1."
 links:
   - title: date-fns addDays
     url: https://date-fns.org/docs/addDays
@@ -25,7 +25,7 @@ links:
 ```js
 import { addDays, format } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9, 9, 32)
 
 format(addDays(date, 7), 'yyyy-MM-dd')
 // '2014-06-16'
@@ -40,7 +40,7 @@ format(addDays(date, 7), 'yyyy-MM-dd')
 ```js
 import { format, subDays } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9, 9, 32)
 
 format(subDays(date, 3), 'yyyy-MM-dd')
 // '2014-06-06'
@@ -57,7 +57,7 @@ import {
   addBusinessDays, format
 } from 'date-fns'
 
-const friday = new Date('2014-06-06T09:32:00Z')
+const friday = new Date(2014, 5, 6)
 
 format(addBusinessDays(friday, 3), 'yyyy-MM-dd')
 // '2014-06-11'
@@ -72,7 +72,7 @@ format(addBusinessDays(friday, 3), 'yyyy-MM-dd')
 ```js
 import { addMonths, format } from 'date-fns'
 
-const jan = new Date('2014-01-31')
+const jan = new Date(2014, 0, 31)
 
 format(addMonths(jan, 1), 'yyyy-MM-dd')
 // '2014-02-28'

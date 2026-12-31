@@ -8,8 +8,8 @@ layout: snippet
 parent: /date-fns
 description: "Call `format(new Date(value), 'MMM d, yyyy')` to render a date label inside a React Native `Text`."
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_with: "date-fns 4.4.0, @date-fns/tz 1.5.0, @date-fns/utc 2.1.1, Node 26.13.1."
+updated: 2026-12-31
+last_verified_with: "date-fns 4.4.0, @date-fns/tz 1.5.0, @date-fns/utc 2.1.1, Node 26.15.1."
 links:
   - title: date-fns time zones
     url: https://github.com/date-fns/tz#readme
@@ -54,7 +54,7 @@ format(tokyo, 'HH:mm') // '18:32'
 ```
 <!-- {: data-highlight="new TZDate("} -->
 
-**Uses IANA zone data.** `HH:mm` reads as Tokyo time on the device; Hermes needs Format.JS polyfills for locales. See [TZDate](https://github.com/date-fns/tz#tzdate).
+**Uses IANA zone data.** `HH:mm` reads as Tokyo time on the device; Hermes needs Format.JS polyfills for `@date-fns/tz` time-zone data. See [TZDate](https://github.com/date-fns/tz#tzdate).
 
 ### UTC calendar days
 <!-- {: .-snippet} -->

@@ -9,7 +9,8 @@ parent: /oh-my-pi
 description: 'Run `omp -c` to continue the latest session in this directory, or `omp -r` to pick one from the saved sessions.'
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_with: "omp 19.4.4."
+last_verified_at: 2027-01-01
+last_verified_with: "omp 19.8.14."
 links:
   - title: Sessions
     url: https://omp.sh/docs/sessions

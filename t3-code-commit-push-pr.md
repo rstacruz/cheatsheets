@@ -7,9 +7,9 @@ layout: snippet
 parent: /t3-code
 description: "Use a thread's Git actions to review the diff, commit, push, and open a PR; `gh pr create` links the PR back to the thread automatically."
 created_at: 2026-12-06
-updated: 2026-12-06
-last_verified_with: "T3 Code CLI 0.1.13."
-last_verified_at: 2026-12-06
+updated: 2027-01-01
+last_verified_with: "T3 Code CLI 0.1.18."
+last_verified_at: 2027-01-01
 keywords: [T3 Code pull request, git actions, commit push]
 links:
   - title: Source control
@@ -26,14 +26,14 @@ links:
 
 ```text
 Right panel → Diff
-Turn changes
+Latest turn
 Uncommitted
 Changes
 Commits
 ```
-<!-- {: data-highlight="Turn changes"} -->
+<!-- {: data-highlight="Latest turn"} -->
 
-**Opens the right-panel diff.** Select a source to see a single turn, the working tree, the branch comparison, or local commits. See [Review turn changes](https://t3.codes/docs/source-control#review-turn-changes).
+**Opens the right-panel diff.** Choose Latest turn or Turn and a number, the working tree, the base-branch comparison, or local commits. See [Review turn changes](https://t3.codes/docs/source-control#review-turn-changes).
 
 ### Commit and push
 <!-- {: .-snippet} -->
@@ -44,7 +44,7 @@ Git actions → Push
 ```
 <!-- {: data-highlight="Commit; Push"} -->
 
-**Uses the thread's Git actions.** Set the commit style in **Settings → Source control & issues**. See [Create, review, and merge pull requests](https://t3.codes/docs/source-control#create-review-and-merge-pull-requests).
+**Uses the thread's Git actions.** Enable them in **Settings → Appearance → Thread details → Git actions**. See [Create, review, and merge pull requests](https://t3.codes/docs/source-control#create-review-and-merge-pull-requests).
 
 ### Open the pull request
 <!-- {: .-snippet} -->
@@ -60,9 +60,9 @@ gh pr create
 <!-- {: .-snippet} -->
 
 ```text
-Failed checks
-New comments and reviews
-Merge-queue drops
+Checks passing or failing
+Approval requests, reviews, comments
+Conflicts, merge, or closure
 ```
 
-**Wakes the agent on events.** Ask a thread to watch the PR or toggle **Linked items**; the server polls every two minutes. See [Linked pull requests](https://t3.codes/docs/source-control#linked-pull-requests-and-watching).
+**Watches PR events.** Ask a thread to watch the PR or toggle the eye in thread details. See [Linked pull requests](https://t3.codes/docs/source-control#linked-pull-requests-and-watching).

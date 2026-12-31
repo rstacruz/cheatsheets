@@ -7,9 +7,9 @@ layout: snippet
 parent: /t3-code
 description: "Choose New worktree when starting a T3 Code thread, or run `t3 thread start . \"Fix login\" --worktree main` from the host CLI."
 created_at: 2026-12-06
-updated: 2026-12-06
-last_verified_with: "T3 Code CLI 0.1.13."
-last_verified_at: 2026-12-06
+updated: 2027-01-01
+last_verified_with: "T3 Code CLI 0.1.18."
+last_verified_at: 2027-01-01
 keywords: [T3 Code worktree, thread branch, parallel agents]
 links:
   - title: Working with threads
@@ -35,8 +35,7 @@ t3 thread start . "Fix login" --worktree main
 <!-- {: .-snippet} -->
 
 ```text
-New thread → pick a project
-Workspace → New worktree
+New thread → pick a project → New worktree
 Send the first prompt
 ```
 
@@ -50,7 +49,7 @@ Open a worktree thread
 New thread in this worktree
 ```
 
-**Shares one checkout.** Threads in the same worktree share its branch, so T3 Code blocks branch switches while one is running. See [Working with threads](https://t3.codes/docs/thread-sidebar#start-a-thread).
+**Shares one checkout.** Threads in the same worktree share its files and branch. See [Working with threads](https://t3.codes/docs/thread-sidebar#start-a-thread).
 
 ### Clean up on settle
 <!-- {: .-snippet} -->
@@ -59,4 +58,4 @@ New thread in this worktree
 cargo clean
 ```
 
-**Runs on settle.** Enable *Run in the thread's worktree when the thread settles* on a project action at Settings → Projects → `<project>` → Actions, or set `"runOnSettle": true` in `t3.json`. See [Settlement rules](https://t3.codes/docs/thread-sidebar#settlement-rules-and-hooks).
+**Runs on settle.** Enable *Run in the thread's worktree when the thread settles* on a project action at Settings → Projects → Actions, or set `"runOnSettle": true` in `t3.json`. See [Project actions](https://t3.codes/docs/t3-json#project-actions-scripts).

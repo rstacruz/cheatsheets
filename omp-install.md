@@ -8,8 +8,9 @@ layout: snippet
 parent: /oh-my-pi
 description: 'Run `curl -fsSL https://omp.sh/install | sh` on macOS or Linux, or `irm https://omp.sh/install.ps1 | iex` in Windows PowerShell.'
 created_at: 2026-12-07
-updated: 2026-12-07
-last_verified_with: "omp 19.4.4."
+updated: 2027-01-01
+last_verified_at: 2027-01-01
+last_verified_with: "omp 19.8.14."
 links:
   - title: Install & update
     url: https://omp.sh/docs/install
@@ -48,7 +49,7 @@ omp --version
 #### Output
 
 ```text
-omp/19.4.4
+omp/19.8.14
 ```
 
 **Prints the installed version.** The first launch opens the setup wizard. See [Quickstart](https://omp.sh/docs/quickstart).

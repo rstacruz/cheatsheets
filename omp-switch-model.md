@@ -9,7 +9,8 @@ parent: /oh-my-pi
 description: 'Use `omp --model opus` at launch or `/switch opus` inside a session; `/model` opens the role picker.'
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_with: "omp 19.4.4."
+last_verified_at: 2027-01-01
+last_verified_with: "omp 19.8.14."
 links:
   - title: Models & roles
     url: https://omp.sh/docs/roles

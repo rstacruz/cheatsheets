@@ -9,7 +9,8 @@ parent: /oh-my-pi
 description: 'Edit `~/.omp/agent/keybindings.yml` to map an action ID to one key or a list, then restart omp and run `/hotkeys`.'
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_with: "omp 19.4.4."
+last_verified_at: 2027-01-01
+last_verified_with: "omp 19.8.14."
 links:
   - title: Keybindings
     url: https://omp.sh/docs/keybindings

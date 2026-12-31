@@ -5,9 +5,9 @@ logo: { set: icon-park-outline, name: magic }
 description: One-page reference to OpenUI Lang, component libraries, generated prompts, streaming renderers, and the CLI.
 category: Agents
 created_at: 2026-12-07
-updated: 2026-12-07
-last_verified_at: 2026-12-07
-last_verified_with: "OpenUI Lang 1.0, @openuidev/lang-core 1.2.1, @openuidev/cli 0.6.3."
+updated: 2027-01-01
+last_verified_at: 2027-01-01
+last_verified_with: "OpenUI Lang 1.0, @openuidev/lang-core 1.4.3, @openuidev/react-lang 1.4.3, @openuidev/cli 0.6.7, @openuidev/a2ui 0.5.0."
 tier: t1
 intro: |
   OpenUI turns model output into native UI: models write a compact language that your renderer maps to components from your own library.
@@ -92,7 +92,7 @@ const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
 const prompt = generateSystemPrompt({ library: spec })
 
 const stream = await client.chat.completions.create({
-  model: "gpt-5",
+  model: "gpt-5.4-mini",
   stream: true,
   messages: [
     { role: "system", content: prompt },
@@ -312,7 +312,7 @@ See: [Extending a library](https://www.openui.com/docs/openui-lang/defining-comp
 | `@openuidev/cli` | Scaffold, prompt, and deploy |
 <!-- {: .-headers} -->
 
-Vue, Svelte, and Angular runtimes are on 0.4 and lack custom functions and actions.
+Vue, Svelte, and Angular 1.3 support custom functions and actions.
 
 See: [API reference](https://www.openui.com/docs/api-reference)
 
@@ -358,21 +358,21 @@ See: [Backend integration](https://www.openui.com/docs/openui-lang/system-prompt
 | `builtinFunctions` | `@Count`, `@Filter`, and the rest | true with toolCalls or bindings |
 <!-- {: .-headers} -->
 
-Gateway accepts only `preamble`, `examples`, and `additionalRules` from `promptOptions`.
+Gateway accepts every `promptOptions` flag, including tools, `editMode`, and `inlineMode`.
 
 See: [Prompt flags](https://www.openui.com/docs/openui-lang/system-prompts#2-generatesystemprompt-recommended-backend-integration)
 
-### Cloud prompt
+### Gateway prompt
 
 ```ts
-const instructions = generateSystemPrompt({
-  cloud: true,
+const prompt = generateSystemPrompt({
   library: spec,
+  promptOptions: { tools: myToolSpecs },
 })
 ```
-<!-- {: data-highlight="cloud: true"} -->
+<!-- {: data-highlight="tools: myToolSpecs"} -->
 
-`cloud: true` emits Gateway configuration; Gateway repairs invalid Lang as it streams.
+Gateway reads the library from the prompt and repairs invalid Lang as it streams; `cloud: true` is deprecated.
 
 See: [Gateway and Autofix](https://www.openui.com/docs/openui-lang/system-prompts#gateway-and-autofix)
 
@@ -391,7 +391,7 @@ See: [Gateway and Autofix](https://www.openui.com/docs/openui-lang/system-prompt
 | `initialState` | Hydrate saved form state |
 <!-- {: .-headers} -->
 
-Without `onError`, errors go to `console.warn`.
+Without `onError`, errors go to `console.error`.
 
 See: [Renderer props](https://www.openui.com/docs/openui-lang/renderer#props)
 

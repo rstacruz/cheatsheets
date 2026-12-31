@@ -7,9 +7,9 @@ layout: snippet
 parent: /t3-code
 description: "Run `claude mcp add --transport http t3 <url>` with the MCP URL from Settings → Sharing & access, or use the Codex equivalent."
 created_at: 2026-12-06
-updated: 2026-12-06
-last_verified_with: "T3 Code CLI 0.1.13."
-last_verified_at: 2026-12-06
+updated: 2027-01-01
+last_verified_with: "T3 Code CLI 0.1.18."
+last_verified_at: 2027-01-01
 keywords: [T3 Code MCP, Claude Code MCP, Codex MCP]
 links:
   - title: Outside agents
@@ -40,12 +40,20 @@ claude mcp login t3
 ### Copy the MCP URL
 <!-- {: .-snippet} -->
 
+#### Settings
+
 ```text
 Settings → Sharing & access → MCP URL
 ```
-<!-- {: data-highlight="MCP URL"} -->
 
-**OAuth needs `https://` or `localhost`.** The copied address ends in `/mcp`; a plain HTTP LAN address cannot complete sign-in. See [Outside agents](https://t3.codes/docs/outside-agents#quick-setup).
+#### CLI
+
+```sh
+t3 mcp url
+```
+<!-- {: data-highlight="t3 mcp url"} -->
+
+**OAuth needs `https://` or `localhost`.** The address ends in `/mcp`; a plain HTTP LAN address cannot complete sign-in. See [Outside agents](https://t3.codes/docs/outside-agents).
 
 ### Connect Codex
 <!-- {: .-snippet} -->

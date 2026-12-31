@@ -7,10 +7,10 @@ category: Agents
 layout: snippet
 parent: /grok-build
 description: 'Run `/import-claude` in the TUI to bring over permissions, MCP servers, and hooks; use `/resume-claude` to continue an old Claude Code session.'
-last_verified_with: "Grok Build CLI 2.0.13."
+last_verified_with: "Grok Build CLI 2.0.31 docs."
 created_at: 2026-12-08
 updated: 2026-12-08
-last_verified_at: 2026-12-08
+last_verified_at: 2027-01-01
 links:
   - title: Grok Build cheatsheet
     url: /grok-build

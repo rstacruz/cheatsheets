@@ -7,10 +7,10 @@ category: Agents
 layout: snippet
 parent: /grok-build
 description: 'Run `grok -p "your prompt"` for scripts; add `--output-format json` to parse results and `grok --no-auto-update` in CI.'
-last_verified_with: "Grok Build CLI 2.0.13."
+last_verified_with: "Grok Build CLI 2.0.31 docs."
 created_at: 2026-12-08
-updated: 2026-12-08
-last_verified_at: 2026-12-08
+updated: 2027-01-01
+last_verified_at: 2027-01-01
 links:
   - title: Grok Build cheatsheet
     url: /grok-build
@@ -53,4 +53,4 @@ grok --no-auto-update -p "run tests"
 ```
 <!-- {: data-highlight="XAI_API_KEY"} -->
 
-**Authenticates without a browser.** `--no-auto-update` skips update checks; `auto_update = false` in `config.toml` disables them. See [Headless & scripting](https://docs.grok.com/build/cli/headless-scripting).
+**Authenticates without a browser.** `--no-auto-update` skips update checks; `[cli] auto_update = false` in `~/.grok/config.toml` disables them. See [Headless & scripting](https://docs.grok.com/build/cli/headless-scripting).

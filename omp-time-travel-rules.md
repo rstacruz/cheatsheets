@@ -8,8 +8,9 @@ layout: snippet
 parent: /oh-my-pi
 description: 'Run `/omfg stop adding "as any" casts` to draft a stream rule, or write one in `.omp/rules/` with a `condition` and correction.'
 created_at: 2026-12-07
-updated: 2026-12-07
-last_verified_with: "omp 19.4.4."
+updated: 2027-01-01
+last_verified_at: 2027-01-01
+last_verified_with: "omp 19.8.14."
 links:
   - title: Stream rules
     url: https://omp.sh/docs/ttsr
@@ -49,7 +50,9 @@ Do not force-push; use --force-with-lease.
 <!-- {: .-snippet} -->
 
 ```bash
-omp ttsr test --source tool --tool bash \
+omp ttsr test \
+  --rule .omp/rules/no-force-push.md \
+  --source tool --tool bash \
   'git push origin main --force'
 ```
 
@@ -58,7 +61,7 @@ omp ttsr test --source tool --tool bash \
 ```text
   "git push origin main --force"
 
-No rules triggered. (evaluated 42)
+Triggered (1)
 ```
 
 **Checks rule matches.** Add `--verbose` to see why other rules did not match. See [Stream rules](https://omp.sh/docs/ttsr).

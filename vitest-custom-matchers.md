@@ -7,10 +7,10 @@ category: JavaScript testing
 layout: snippet
 parent: /vitest
 description: "Use `expect.extend` to register a matcher that returns `pass` and a `message` function for a reusable Vitest assertion."
-last_verified_with: "Vitest 5.1.2."
+last_verified_with: "Vitest 5.1.2, Node 26.15.1."
 created_at: 2026-11-29
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2027-01-01
 links:
   - title: Extending matchers
     url: https://vitest.dev/guide/extending-matchers

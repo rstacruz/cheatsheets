@@ -7,10 +7,10 @@ category: Agents
 layout: snippet
 parent: /grok-build
 description: 'Run `grok agent stdio` to speak JSON-RPC over stdin/stdout; authenticate first with `grok login` or the `XAI_API_KEY` environment variable.'
-last_verified_with: "Grok Build CLI 2.0.13."
+last_verified_with: "Grok Build CLI 2.0.31 docs."
 created_at: 2026-12-08
 updated: 2026-12-08
-last_verified_at: 2026-12-08
+last_verified_at: 2027-01-01
 links:
   - title: Grok Build cheatsheet
     url: /grok-build

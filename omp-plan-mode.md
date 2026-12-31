@@ -9,7 +9,8 @@ parent: /oh-my-pi
 description: 'Type `/plan` in omp to plan before edits, or launch with `omp --plan-yolo` to approve the first plan automatically.'
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_with: "omp 19.4.4."
+last_verified_at: 2027-01-01
+last_verified_with: "omp 19.8.14."
 links:
   - title: Plan mode
     url: https://omp.sh/docs/plan

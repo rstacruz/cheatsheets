@@ -6,9 +6,9 @@ subtitle: Terminal coding agent
 logo: { src: /assets/logos/oh-my-pi-v2.svg }
 category: Agents
 created_at: 2026-12-07
-updated: 2026-12-07
-last_verified_at: 2026-12-07
-last_verified_with: "omp 19.4.4."
+updated: 2027-01-01
+last_verified_at: 2027-01-01
+last_verified_with: "omp 19.8.14."
 tier: t1
 fragments:
   - "omp"
@@ -219,7 +219,7 @@ omp --version
 #### Output
 
 ```text
-omp/19.4.4
+omp/19.8.14
 ```
 
 See: [Install](https://omp.sh/docs/install)
@@ -269,7 +269,7 @@ See: [Sessions](https://omp.sh/docs/sessions)
 ```
 <!-- {: data-highlight="/tree; /branch"} -->
 
-`/tree` switches between turns; `/branch` rewinds into a new session.
+`/tree` jumps between turns; `/branch` rewinds this session in place.
 
 See: [Session tree](https://omp.sh/docs/session-tree)
 
@@ -487,7 +487,8 @@ Do not force-push; use --force-with-lease.
 #### Test it
 
 ```bash
-omp ttsr test --source tool --tool bash 'git push origin main --force'
+omp ttsr test --rule .omp/rules/no-force-push.md \
+  --source tool --tool bash 'git push origin main --force'
 ```
 
 #### Output
@@ -496,7 +497,7 @@ omp ttsr test --source tool --tool bash 'git push origin main --force'
 TTSR test — source=tool:bash agent=main snippet=28b
   "git push origin main --force"
 
-No rules triggered. (evaluated 42)
+Triggered (1)
 ```
 
 Time-traveling stream rules stop matching output and hand the model a correction before a tool call runs.

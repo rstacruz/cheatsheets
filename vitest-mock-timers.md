@@ -7,10 +7,10 @@ category: JavaScript testing
 layout: snippet
 parent: /vitest
 description: "Call `vi.useFakeTimers()` then `vi.advanceTimersByTime(1000)` to run timers due in the next second."
-last_verified_with: "Vitest 5.1.2."
+last_verified_with: "Vitest 5.1.2, Node 26.15.1."
 created_at: 2026-11-26
-updated: 2026-11-28
-last_verified_at: 2026-12-05
+updated: 2027-01-01
+last_verified_at: 2027-01-01
 links:
   - title: Mocking timers
     url: https://vitest.dev/guide/mocking/timers
@@ -108,4 +108,4 @@ afterEach(() => {
 ```
 <!-- {: data-highlight="vi.useRealTimers"} -->
 
-**Undoes fake timers after tests.** Pass `toFake: ['setTimeout']` to `useFakeTimers()` to fake fewer APIs; the reset runs after each test. See [`useRealTimers`](https://vitest.dev/api/vi#vi-userealtimers).
+**Undoes fake timers after tests.** Pass `toFake: ['setTimeout', 'clearTimeout']` to `useFakeTimers()` to fake fewer APIs; the reset runs after each test. See [`useRealTimers`](https://vitest.dev/api/vi#vi-userealtimers).

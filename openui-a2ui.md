@@ -9,7 +9,7 @@ description: 'Use `createA2UIClient({ schema, rootName, onMessage })` and `updat
 last_verified_with: "@openuidev/a2ui 0.5.0, OpenUI Lang 1.0."
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_at: 2026-12-07
+last_verified_at: 2027-01-01
 fragments:
   - "@openuidev/a2ui"
   - "npm install"

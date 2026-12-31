@@ -5,11 +5,11 @@ subtitle: Provider setup in T3 Code
 category: Agent IDEs
 layout: snippet
 parent: /t3-code
-description: "Run `claude auth login` or `codex login` on the host machine, then enable the CLI in Settings → Providers in T3 Code."
+description: "Run `claude auth login` or `codex login` on the host machine, then sign in via Settings → Providers in T3 Code."
 created_at: 2026-12-06
-updated: 2026-12-06
-last_verified_with: "T3 Code CLI 0.1.13."
-last_verified_at: 2026-12-06
+updated: 2027-01-01
+last_verified_with: "T3 Code CLI 0.1.18."
+last_verified_at: 2027-01-01
 keywords: [T3 Code providers, Claude Code, Codex login]
 links:
   - title: Provider setup
@@ -41,19 +41,19 @@ codex login
 
 ```text
 Settings → Providers → select the environment
-Enable the signed-in CLI
+Choose Set up / Sign in for the provider
 New thread → model picker → choose provider
 ```
 
-**Turns the signed-in CLI on.** The provider then appears in the model picker for new threads. See [User guide](https://t3.codes/docs).
+**Signs in a provider.** It then appears in the model picker for new threads. See [Providers](https://t3.codes/docs/install#providers).
 
 ### Fix a missing CLI
 <!-- {: .-snippet} -->
 
 ```text
 Settings → Providers → <provider>
-Binary path → /absolute/path/to/cli
-Use Update now on an outdated provider card
+Command → /absolute/path/to/cli
+Settings → Providers → Update for an agent
 ```
 
 **Helps version managers.** T3 Code cannot find CLIs that are absent from the server's `PATH`. See [Providers](https://t3.codes/docs/install#providers).

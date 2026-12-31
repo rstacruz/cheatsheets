@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /openui
 description: 'Run `npx @openuidev/cli@latest create --name my-app` to scaffold a Next.js generative UI agent with streaming and a component library.'
-last_verified_with: "@openuidev/cli 0.6.3."
+last_verified_with: "@openuidev/cli 0.6.7."
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_at: 2026-12-07
+last_verified_at: 2027-01-01
 fragments:
   - "@openuidev/cli"
   - "create --name"

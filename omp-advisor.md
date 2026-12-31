@@ -9,7 +9,8 @@ parent: /oh-my-pi
 description: 'Run `/advisor on` to pair the session with a second model that reviews each step, then `/advisor status` to check its notes.'
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_with: "omp 19.4.4."
+last_verified_at: 2027-01-01
+last_verified_with: "omp 19.8.14."
 links:
   - title: Advisor
     url: https://omp.sh/docs/advisor

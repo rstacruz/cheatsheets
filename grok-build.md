@@ -4,9 +4,9 @@ subtitle: Terminal coding agent
 logo: { src: /assets/logos/grok-build-v2.svg, mono: true }
 category: Agents
 created_at: 2026-11-15
-updated: 2026-12-08
-last_verified_at: 2026-12-08
-last_verified_with: "Grok Build CLI 2.0.13."
+updated: 2027-01-01
+last_verified_at: 2027-01-01
+last_verified_with: "Grok Build CLI 2.0.31 docs."
 tier: t1
 fragments:
   - "grok"
@@ -31,7 +31,7 @@ keywords:
   - headless
   - slash commands
 intro: |
-  [Grok Build CLI](https://docs.grok.com/build/overview), formerly Cursor CLI, is Grok Build's terminal agent, run as `grok`. This reference covers sessions, headless runs, modes, and configuration.
+  [Grok Build CLI](https://docs.grok.com/build/overview), which unifies the Grok CLI and the Cursor CLI (`agent`), runs as `grok`. This reference covers sessions, headless runs, modes, and configuration.
 links:
   - title: Terminal UI overview
     url: https://docs.grok.com/build/overview
@@ -95,7 +95,7 @@ grok update --channel unified        # legacy Grok CLI
 ```
 <!-- {: data-highlight="cursor-agent update --channel grok"} -->
 
-Formerly Cursor CLI: `agent` (also `cursor-agent`) and its API automations keep working; `grok agent stdio` is the ACP adapter. Switch `@Cursor` mentions to `@Build` from December 7.
+`agent` (`cursor-agent`) and its API automations keep working; `grok agent stdio` is the ACP adapter. Mention `@Build` in Slack and Teams; GitHub PRs still use `@cursor`.
 
 See: [Grok Build 2.0 guide](https://docs.grok.com/build/whats-new)
 
@@ -162,16 +162,17 @@ See: [Modes and commands](https://docs.grok.com/build/modes-and-commands)
 | `grok sessions <list\|search\|delete>` | Find or remove sessions |
 | `grok export <id> [file]` | Export a transcript to Markdown |
 | `grok import [targets...]` | Import Claude Code sessions |
-| `grok inspect [--json]` | Show rules, skills, plugins, and MCP servers |
+| `grok inspect [--json]` | Show rules, skills, plugins, hooks, and MCP servers |
 | --- | --- |
 | `grok mcp <list\|add\|remove\|doctor>` | Manage MCP servers |
 | `grok plugin <subcommand>` | Manage plugins and marketplaces |
 | `grok worktree <list\|show\|rm\|gc>` | Manage session worktrees |
-| `grok memory clear [--all]` | Clear cross-session memory |
+| `grok memory clear [--workspace\|--global\|--all]` | Clear cross-session memory |
 | `grok dashboard` | Open the Agent Dashboard |
 | `grok agent stdio` | Run as an ACP agent |
 | `grok update` | Update or pin a release |
 | `grok version` | Print version details |
+| `grok completions <shell>` | Generate shell completion scripts |
 
 See: [CLI reference](https://docs.grok.com/build/cli/reference)
 
@@ -405,7 +406,7 @@ See: [Terminal support](https://docs.grok.com/build/cli/terminal-support)
 
 ### Remote control
 
-![Grok Build for iOS steers a grok session while its commands, file edits, and tests stay on the laptop](/assets/illustrations/grok-remote-control.svg "The session runs locally; the phone only steers and approves.")
+![Grok Build app on iOS or Android steers a grok session while its commands, file edits, and tests stay on the laptop](/assets/illustrations/grok-remote-control.svg "The session runs locally; the phone only steers and approves.")
 <!-- {: .-figure} -->
 
 ```text
@@ -413,7 +414,7 @@ See: [Terminal support](https://docs.grok.com/build/cli/terminal-support)
 ```
 <!-- {: data-highlight="/remote"} -->
 
-A session starts on this machine and is steered from Grok Build for iOS while commands, file edits, and tests still run locally.
+A session starts on this machine and is steered from the Grok Build app on iOS or Android while commands, file edits, and tests still run locally.
 
 See: [Remote Control](https://docs.grok.com/build/features/remote-control)
 

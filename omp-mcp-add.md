@@ -9,7 +9,8 @@ parent: /oh-my-pi
 description: 'Run `/mcp add <name> --scope project` in omp to configure an MCP server, then `/mcp test <name>` to check the connection.'
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_with: "omp 19.4.4."
+last_verified_at: 2027-01-01
+last_verified_with: "omp 19.8.14."
 links:
   - title: MCP servers
     url: https://omp.sh/docs/mcp

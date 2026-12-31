@@ -7,9 +7,9 @@ layout: snippet
 parent: /t3-code
 description: "Run `t3 up` on the host, then sign in to the T3 Code mobile app with the same T3 Connect account and pick the environment."
 created_at: 2026-12-06
-updated: 2026-12-06
-last_verified_with: "T3 Code CLI 0.1.13."
-last_verified_at: 2026-12-06
+updated: 2027-01-01
+last_verified_with: "T3 Code CLI 0.1.18."
+last_verified_at: 2027-01-01
 keywords: [T3 Code remote access, T3 Connect, mobile app]
 links:
   - title: Remote access
@@ -29,7 +29,7 @@ t3 up
 ```
 <!-- {: data-highlight="t3 up"} -->
 
-**Enables T3 Connect.** Sign in through the printed link; the tunnel avoids router port-forwarding. See [T3 Connect](https://t3.codes/docs/remote-access#t3-connect-recommended).
+**Enables T3 Connect.** Sign in through the printed link; the tunnel avoids router port-forwarding. See [T3 Connect](https://t3.codes/docs/remote-access#t3-connect).
 
 ### Pair the phone
 <!-- {: .-snippet} -->

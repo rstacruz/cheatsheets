@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /openui
 description: 'Use `defineComponent({ name, props, description, component })` and `createLibrary({ root, components })` to register components a model may generate.'
-last_verified_with: "@openuidev/react-lang 1.2.1, zod 4."
+last_verified_with: "@openuidev/react-lang 1.4.3, zod 4."
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_at: 2026-12-07
+last_verified_at: 2027-01-01
 fragments:
   - "defineComponent("
   - "createLibrary("

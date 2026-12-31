@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /openui
 description: 'Run `npx @openuidev/cli@latest generate ./src/library.ts --out system-prompt.txt` to write a prompt and its `.spec.json` spec for `generateSystemPrompt`.'
-last_verified_with: "@openuidev/cli 0.6.3, @openuidev/lang-core 1.2.1."
+last_verified_with: "@openuidev/cli 0.6.7, @openuidev/lang-core 1.4.3."
 created_at: 2026-12-07
-updated: 2026-12-07
-last_verified_at: 2026-12-07
+updated: 2027-01-01
+last_verified_at: 2027-01-01
 fragments:
   - "system-prompt"
   - "--out"
@@ -17,7 +17,7 @@ fragments:
   - "system-prompt"
   - ".spec.json"
   - "library: spec"
-  - "cloud: true"
+  - "tools:"
   - "preamble"
   - "promptOptions"
   - "toolCalls"
@@ -82,16 +82,16 @@ const prompt = generateSystemPrompt({
 
 **Builds the prompt per request.** Add tools, `editMode`, or `inlineMode` through `promptOptions`. See [Backend integration](https://www.openui.com/docs/openui-lang/system-prompts#2-generatesystemprompt-recommended-backend-integration).
 
-### Use a Cloud prompt
+### Send through Gateway
 
 <!-- {: .-snippet} -->
 
 ```ts
 const prompt = generateSystemPrompt({
-  cloud: true,
   library: spec,
+  promptOptions: { tools: myToolSpecs },
 })
 ```
-<!-- {: data-highlight="cloud: true"} -->
+<!-- {: data-highlight="tools: myToolSpecs"} -->
 
-**Delegates prompt assembly.** Gateway accepts only `preamble`, `examples`, and `additionalRules`; it repairs invalid Lang as tokens stream. See [Gateway and Autofix](https://www.openui.com/docs/openui-lang/system-prompts#gateway-and-autofix).
+**Works with every flag.** Gateway reads the library from the prompt and repairs invalid Lang as tokens stream; `cloud: true` is deprecated. See [Gateway and Autofix](https://www.openui.com/docs/openui-lang/system-prompts#gateway-and-autofix).

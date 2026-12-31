@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /openui
 description: 'Pass accumulated OpenUI Lang text to `<Renderer library={library} response={text} isStreaming />` to show components as model tokens arrive.'
-last_verified_with: "@openuidev/react-lang 1.2.1, @openuidev/lang-core 1.2.1."
+last_verified_with: "@openuidev/react-lang 1.4.3, @openuidev/lang-core 1.4.3."
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_at: 2026-12-07
+last_verified_at: 2027-01-01
 fragments:
   - "<Renderer"
   - "library="

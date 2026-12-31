@@ -4,9 +4,9 @@ subtitle: Control plane for coding agents
 logo: { src: /assets/logos/t3-code.svg, mono: true }
 category: Agent IDEs
 created_at: 2026-12-06
-updated: 2026-12-06
-last_verified_at: 2026-12-06
-last_verified_with: "T3 Code CLI 0.1.13, t3.codes docs."
+updated: 2027-01-01
+last_verified_at: 2027-01-01
+last_verified_with: "T3 Code CLI 0.1.18, t3.codes docs."
 tier: t1
 fragments:
   - "t3"
@@ -185,7 +185,7 @@ See: [Host scripts](https://t3.codes/docs/outside-agents#host-scripts-t3-thread)
 | **Snooze** | Hide until wake time; keeps working |
 | **Archive** | Leave sidebar and search; refuse messages |
 
-Pin or drag threads between sections; `Cmd/Ctrl+K` jumps to any thread across environments. `mod+z` undoes settle, snooze, and archive for five seconds.
+Pin or drag threads between sections; `Cmd/Ctrl+K` jumps to any thread across environments. `mod+z` undoes settle, snooze, and archive while the notice is visible.
 
 See: [Working with threads](https://t3.codes/docs/thread-sidebar#settle-snooze-and-archive)
 
@@ -228,22 +228,22 @@ See: [Push hooks](https://t3.codes/docs/permission-modes#git-push-hooks-below-fu
 ![The Diff pane's source picker switches between turn changes, uncommitted edits, branch changes, and local commits; selecting a line attaches a review note to the composer.](/assets/illustrations/t3-code-diff-pane.svg "Pick a source, then select a line to attach a note.")
 <!-- {: .-figure } -->
 
-> Turn changes shows one turn; Changes compares the full branch.
+> Latest turn shows one turn; Changes compares against the base branch.
 
 Open the Diff pane in the right panel. Select lines to attach review comments to your composer.
 
-See: [Diffs](https://t3.codes/docs/diffs)
+See: [Git, diffs and pull requests](https://t3.codes/docs/source-control#review-turn-changes)
 
 ### Watch a PR
 
 ![A host watcher polls a watched PR every two minutes, while failed checks, new comments or reviews, and merge-queue drops wake the parent agent thread.](/assets/illustrations/t3-code-pr-watch.svg "Polling watches; events wake the parent thread.")
 <!-- {: .-figure } -->
 
-- Failed checks
-- New comments and reviews
-- Merge-queue drops
+- Required checks passing or failing
+- Approval requests, reviews, and comments
+- Conflicts and merge or closure
 
-Watching stops on merge or close. Subagents cannot watch; the parent thread does.
+Watching ends on merge, close, Stop, settlement, or archive. Ask the parent agent to watch a PR; toggle off to stop watching without stopping the thread.
 
 See: [Linked pull requests](https://t3.codes/docs/source-control#linked-pull-requests-and-watching)
 

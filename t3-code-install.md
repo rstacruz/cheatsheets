@@ -8,8 +8,8 @@ parent: /t3-code
 description: "Install the `t3` CLI with `curl -fsSL https://t3.codes/install.sh | sh`, or try `npx t3@latest` once without installing."
 created_at: 2026-12-06
 updated: 2026-12-06
-last_verified_with: "T3 Code CLI 0.1.13."
-last_verified_at: 2026-12-06
+last_verified_with: "T3 Code CLI 0.1.18."
+last_verified_at: 2027-01-01
 keywords: [T3 Code install, t3 CLI, npx t3]
 links:
   - title: Install T3 Code

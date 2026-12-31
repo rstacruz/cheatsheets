@@ -9,7 +9,8 @@ parent: /oh-my-pi
 description: 'Type `/vibe` to turn your session into a director; give each worker its own files, then run `/vibe` again to stop them.'
 created_at: 2026-12-07
 updated: 2026-12-07
-last_verified_with: "omp 19.4.4."
+last_verified_at: 2027-01-01
+last_verified_with: "omp 19.8.14."
 links:
   - title: Vibe mode
     url: https://omp.sh/docs/vibe

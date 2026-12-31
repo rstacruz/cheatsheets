@@ -9,7 +9,8 @@ parent: /starlight
 description: "Set `components: { SocialIcons: './src/components/Social.astro' }` in the Starlight config to replace a built-in UI."
 created_at: 2026-11-27
 updated: 2026-11-28
-last_verified_with: "Starlight 0.43.2, Astro 7.4.13."
+last_verified_at: 2026-12-28
+last_verified_with: "Starlight 0.43.4, Astro 7.5.3."
 links:
   - title: Overriding components
     url: https://starlight.astro.build/guides/overriding-components/

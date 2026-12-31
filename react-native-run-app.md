@@ -7,8 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /react-native
 description: "Run `npx expo run:android` to build and install the app on a connected Android device or emulator."
-last_verified_with: "React Native 0.88.1, Expo SDK 58.1.0."
-last_verified_at: 2026-11-28
+last_verified_with: "React Native 0.88.2, Expo SDK 58.1.5."
+last_verified_at: 2026-12-29
 created_at: 2026-11-28
 updated: 2026-11-28
 links:

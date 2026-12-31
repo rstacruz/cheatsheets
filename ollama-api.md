@@ -7,10 +7,10 @@ category: Agents
 layout: snippet
 parent: /ollama
 description: "Run `curl http://localhost:11434/api/chat` with a messages list to chat locally; the reply is in `message.content`."
-last_verified_with: "Ollama 0.40.21."
+last_verified_with: "Ollama 0.40.26."
 created_at: 2026-11-30
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-30
 links:
   - title: API introduction
     url: https://docs.ollama.com/api/introduction.md

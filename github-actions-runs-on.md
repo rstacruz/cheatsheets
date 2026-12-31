@@ -9,7 +9,7 @@ description: "Set `runs-on: ubuntu-latest` to run a job on GitHub's hosted Ubunt
 last_verified_with: "GitHub Actions runner images, ubuntu 26.04 and macos 26 labels."
 created_at: 2026-11-27
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-30
 links:
   - title: GitHub-hosted runners
     url: https://docs.github.com/en/actions/reference/runners/github-hosted-runners

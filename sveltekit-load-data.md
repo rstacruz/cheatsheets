@@ -7,7 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /sveltekit
 description: "Export a `PageServerLoad` function in `+page.server.ts` to fetch database or private data before rendering."
-last_verified_with: "SvelteKit 3.4.1, Svelte 5.59.2."
+last_verified_at: 2026-12-28
+last_verified_with: "SvelteKit 3.7.0, Svelte 5.63.0."
 created_at: 2026-11-26
 updated: 2026-11-28
 links:

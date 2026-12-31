@@ -6,10 +6,10 @@ category: Agents
 layout: snippet
 parent: /chrome-devtools-mcp
 description: 'Chrome DevTools MCP records traces and inspects DevTools data; Playwright MCP drives pages through accessibility snapshots.'
-last_verified_with: "chrome-devtools-mcp 1.15.0, @playwright/mcp 0.0.86."
+last_verified_with: "chrome-devtools-mcp 1.17.0, @playwright/mcp 0.0.88."
 created_at: 2026-12-05
 updated: 2026-12-05
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-30
 fragments:
   - "chrome-devtools"
   - "@playwright/mcp"

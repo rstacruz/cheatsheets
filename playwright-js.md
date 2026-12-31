@@ -28,9 +28,9 @@ keywords:
   - Playwright config
   - Playwright network mocking
 created_at: 2026-11-28
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "Playwright 1.65.1."
+updated: 2026-12-29
+last_verified_at: 2026-12-29
+last_verified_with: "Playwright 1.66.1."
 intro: |
   [Playwright](https://playwright.dev/) is a browser automation library and test runner for Chromium, Firefox, and WebKit. This covers the JavaScript and TypeScript API.
 links:
@@ -67,7 +67,7 @@ test('has a title', async ({ page }) => {
 ```
 <!-- {: data-highlight="test("} -->
 
-Tests live in `tests/` by default and each gets an isolated page.
+By default, Playwright scans the config directory for `*.spec.ts` and `*.test.ts` files; each test gets an isolated page.
 
 See: [First test](https://playwright.dev/docs/intro#running-the-example-test)
 

@@ -9,6 +9,7 @@ parent: /date-fns
 description: "Call `format(date, 'yyyy-MM-dd')` or `format(date, 'h:mm a')` to turn a Date into a string."
 created_at: 2026-11-29
 updated: 2026-12-31
+last_verified_at: 2026-12-31
 last_verified_with: "date-fns 4.4.0, Node 26.15.1."
 links:
   - title: date-fns format

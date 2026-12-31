@@ -8,6 +8,7 @@ parent: /date-fns
 description: "Call `addDays(date, 7)` to return a new Date shifted forward; negative amounts move backward without mutating the input."
 created_at: 2026-11-29
 updated: 2026-12-31
+last_verified_at: 2026-12-31
 last_verified_with: "date-fns 4.4.0, Node 26.15.1."
 links:
   - title: date-fns addDays

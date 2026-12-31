@@ -9,6 +9,7 @@ parent: /date-fns
 description: "Pass `in: tz('Asia/Tokyo')` to `format` to render a date in another IANA time zone."
 created_at: 2026-11-29
 updated: 2026-12-31
+last_verified_at: 2026-12-31
 last_verified_with: "date-fns 4.4.0, @date-fns/tz 1.5.0, @date-fns/utc 2.1.1, Node 26.15.1."
 links:
   - title: date-fns time zones

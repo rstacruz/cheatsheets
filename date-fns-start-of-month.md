@@ -9,6 +9,7 @@ parent: /date-fns
 description: "Run `format(startOfMonth(date), 'yyyy-MM-dd')` to snap a date to the first of its month at midnight."
 created_at: 2026-11-29
 updated: 2026-12-31
+last_verified_at: 2026-12-31
 last_verified_with: "date-fns 4.4.0, Node 26.15.1."
 links:
   - title: date-fns startOfMonth

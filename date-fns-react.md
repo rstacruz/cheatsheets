@@ -9,6 +9,7 @@ parent: /date-fns
 description: "Render a formatted date in React with `format(date, 'MMM d, yyyy')` inside `<time dateTime={createdAt}>`; keep the ISO value machine-readable."
 created_at: 2026-11-29
 updated: 2026-12-31
+last_verified_at: 2026-12-31
 last_verified_with: "date-fns 4.4.0, React 19.3.1, Node 26.15.1."
 links:
   - title: date-fns format

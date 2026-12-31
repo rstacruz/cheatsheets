@@ -19,13 +19,22 @@ A figure earns its place when the picture carries an idea the prose cannot: a su
 - **Before/after** — one state visibly becomes another.
 - **Topology** — what runs where, what contains what, what fans out and what waits.
 
+## UI screenshots and facsimiles
+
+Two ways to show a real surface:
+
+- **Cropped screenshot** — when upstream ships a current, licensed screenshot, crop it to the relevant surface and credit the source and license in the caption (the Jupyter sheet does this).
+- **Drawn facsimile** — when upstream screenshots lag UI renames or are unusable, draw the surface as SVG modeled on them, with labels from the current docs (the Herdr and Orca sheets draw theirs). Keep the layout recognizable; drop brand logos, real user data, and third-party icons.
+
+A form or dialog earns a figure when filling it is the task (fields, toggles, tabs a reader must find). A metrics dashboard or a grid of catalog cards rarely does.
+
 ## What doesn't
 
 - **A line of nouns.** Boxes joined by arrows that only mean "next" restate a list or table. If the boxes are flags or YAML keys, it is a config schema in a trench coat.
 - **A hierarchy list.** A stack of files where "nearest wins" is the only idea is still a list; the caption can carry it.
 - **A config schema re-laid out.** If every label is a field name, the figure adds no spatial idea.
 - **Decoration.** Logos, mood art, or screenshots of output the code already shows.
-- **UI chrome that will age** faster than the text.
+- **UI chrome that will age** faster than the text — unless the surface is the lesson (see UI screenshots and facsimiles above).
 - **A figure that needs a legend**, or repeats the caption. The H3 names the subject; the caption states the takeaway.
 
 Reference: Orca's split view is the strong case; the config stack, prompt pipeline, and trigger schema in boxes are the weak ones.

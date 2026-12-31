@@ -7,9 +7,10 @@ category: Agents
 layout: snippet
 parent: /ollama
 description: "Run `ollama serve` to start the local API on 127.0.0.1:11434, or use `OLLAMA_HOST=0.0.0.0:11434 ollama serve` to expose it."
-last_verified_with: "Ollama 0.40.16."
+last_verified_with: "Ollama 0.40.26."
 created_at: 2026-11-30
 updated: 2026-11-30
+last_verified_at: 2026-12-30
 links:
   - title: CLI reference
     url: https://docs.ollama.com/cli.md

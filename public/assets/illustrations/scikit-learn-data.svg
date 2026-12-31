@@ -1,0 +1,99 @@
+<svg class="scikit-data" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="load_iris bundles features and target together; return_X_y=True unpacks them into X (150, 4) and y (150,), aligned row by row">
+  <style>
+    .scikit-data .panel { fill: var(--card); stroke: var(--border); }
+    .scikit-data .heading { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-data .label { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+    .scikit-data .caption { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-data .mono { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
+    .scikit-data .mono-sm { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .scikit-data .arrow-label { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .scikit-data .cell { fill: none; stroke: var(--border); }
+    .scikit-data .primary-cell { fill: var(--primary); fill-opacity: 0.18; stroke: var(--primary); }
+    .scikit-data .target-strip { fill: var(--primary); fill-opacity: 0.18; stroke: var(--primary); }
+    .scikit-data .target-text { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .scikit-data .row-outline { fill: none; stroke: var(--primary); stroke-width: 1.4; }
+    .scikit-data .arrow { stroke: var(--primary); stroke-width: 1.6; fill: none; }
+    .scikit-data .head { fill: var(--primary); }
+    .scikit-data .dot { fill: var(--muted-foreground); }
+  </style>
+
+  <!-- Headings -->
+  <text class="heading" x="89" y="36" text-anchor="middle">BEFORE</text>
+  <text class="heading" x="328" y="36" text-anchor="middle">AFTER</text>
+
+  <!-- LEFT panel: bundled load_iris() -->
+  <rect class="panel" x="20" y="44" width="138" height="112" rx="6" />
+  <text class="mono" x="89" y="76" text-anchor="middle">load_iris()</text>
+
+  <!-- features grid: 4 columns x 2 rows -->
+  <g>
+    <rect class="cell" x="41" y="84" width="22" height="15" />
+    <rect class="cell" x="66" y="84" width="22" height="15" />
+    <rect class="cell" x="91" y="84" width="22" height="15" />
+    <rect class="cell" x="116" y="84" width="22" height="15" />
+    <rect class="cell" x="41" y="102" width="22" height="15" />
+    <rect class="cell" x="66" y="102" width="22" height="15" />
+    <rect class="cell" x="91" y="102" width="22" height="15" />
+    <rect class="cell" x="116" y="102" width="22" height="15" />
+  </g>
+
+  <!-- target strip -->
+  <rect class="target-strip" x="41" y="122" width="97" height="18" />
+  <text class="target-text" x="89" y="134" text-anchor="middle">target</text>
+
+  <!-- Arrow between panels, on shared centreline y=100 -->
+  <text class="arrow-label" x="207" y="86" text-anchor="middle">return_X_y=True</text>
+  <line class="arrow" x1="158" y1="100" x2="244" y2="100" />
+  <path class="head" d="M256 100 l-12 -5 v10 z" />
+
+  <!-- RIGHT panel: unpacked X and y -->
+  <rect class="panel" x="256" y="44" width="144" height="112" rx="6" />
+
+  <text class="mono" x="313" y="64" text-anchor="middle">X</text>
+  <text class="mono" x="374" y="64" text-anchor="middle">y</text>
+
+  <!-- X grid: 4 columns, rows with ellipsis row -->
+  <g>
+    <rect class="cell" x="276" y="72" width="17" height="11" />
+    <rect class="cell" x="295" y="72" width="17" height="11" />
+    <rect class="cell" x="314" y="72" width="17" height="11" />
+    <rect class="cell" x="333" y="72" width="17" height="11" />
+
+    <rect class="cell" x="276" y="85" width="17" height="11" />
+    <rect class="cell" x="295" y="85" width="17" height="11" />
+    <rect class="cell" x="314" y="85" width="17" height="11" />
+    <rect class="cell" x="333" y="85" width="17" height="11" />
+
+    <rect class="cell" x="276" y="111" width="17" height="11" />
+    <rect class="cell" x="295" y="111" width="17" height="11" />
+    <rect class="cell" x="314" y="111" width="17" height="11" />
+    <rect class="cell" x="333" y="111" width="17" height="11" />
+  </g>
+
+  <!-- y column -->
+  <g>
+    <rect class="primary-cell" x="366" y="72" width="17" height="11" />
+    <rect class="primary-cell" x="366" y="85" width="17" height="11" />
+    <rect class="primary-cell" x="366" y="111" width="17" height="11" />
+  </g>
+
+  <!-- ellipsis row -->
+  <g>
+    <circle class="dot" cx="305" cy="103" r="1.4" />
+    <circle class="dot" cx="313" cy="103" r="1.4" />
+    <circle class="dot" cx="321" cy="103" r="1.4" />
+    <circle class="dot" cx="374" cy="103" r="1.4" />
+  </g>
+
+  <!-- one-row outline spanning X row + y cell -->
+  <rect class="row-outline" x="273" y="69" width="113" height="17" rx="2" />
+
+  <!-- captions under X and y -->
+  <text class="label" x="313" y="136" text-anchor="middle">features</text>
+  <text class="label" x="313" y="148" text-anchor="middle">(150, 4)</text>
+  <text class="label" x="374" y="136" text-anchor="middle">target</text>
+  <text class="label" x="374" y="148" text-anchor="middle">(150,)</text>
+
+  <!-- caption below panel -->
+  <text class="caption" x="328" y="174" text-anchor="middle">one row = one sample + its label</text>
+</svg>

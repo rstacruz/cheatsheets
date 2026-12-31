@@ -18,7 +18,7 @@ links:
     url: https://code.visualstudio.com/docs/configure/keybindings
   - title: Command line interface
     url: https://code.visualstudio.com/docs/configure/command-line
-tier: t3
+tier: t4
 last_verified_with: "Visual Studio Code 1.148."
 created_at: 2018-02-01
 updated: 2026-11-26

@@ -1,0 +1,73 @@
+<svg class="ill-t3-diff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-t3-diff .ill-frame { fill: var(--card); stroke: var(--border); }
+    .ill-t3-diff .ill-tab { fill: var(--card); stroke: var(--border); }
+    .ill-t3-diff .ill-tab-on { fill: var(--card); stroke: var(--primary); }
+    .ill-t3-diff .ill-option { fill: var(--card); stroke: var(--border); }
+    .ill-t3-diff .ill-option-on { fill: var(--card); stroke: var(--primary); }
+    .ill-t3-diff .ill-marker { fill: var(--primary); }
+    .ill-t3-diff .ill-selected { fill: var(--primary); fill-opacity: .12; }
+    .ill-t3-diff .ill-chip { fill: var(--card); stroke: var(--primary); }
+    .ill-t3-diff .ill-rule { stroke: var(--border); }
+    .ill-t3-diff .ill-tie { stroke: var(--primary); stroke-opacity: .6; }
+    .ill-t3-diff .ill-ink { fill: var(--foreground); }
+    .ill-t3-diff .ill-mute { fill: var(--muted-foreground); }
+    .ill-t3-diff .ill-add { fill: var(--primary); }
+    .ill-t3-diff text { font-family: var(--font-body); font-size: 9px; }
+    .ill-t3-diff .mono { font-family: var(--font-mono); }
+  </style>
+
+  <rect class="ill-frame" x="8" y="10" width="404" height="180" rx="8" />
+
+  <!-- right-panel tabs -->
+  <rect class="ill-tab" x="20" y="18" width="66" height="24" rx="5" />
+  <text class="ill-mute" x="53" y="34" text-anchor="middle">Browser</text>
+  <rect class="ill-tab" x="90" y="18" width="66" height="24" rx="5" />
+  <text class="ill-mute" x="123" y="34" text-anchor="middle">Terminal</text>
+  <rect class="ill-tab" x="160" y="18" width="56" height="24" rx="5" />
+  <text class="ill-mute" x="188" y="34" text-anchor="middle">Files</text>
+  <rect class="ill-tab-on" x="220" y="18" width="52" height="24" rx="5" />
+  <text class="ill-ink" x="246" y="34" text-anchor="middle">Diff</text>
+  <line class="ill-rule" x1="8" y1="52" x2="412" y2="52" />
+
+  <!-- source picker -->
+  <text class="ill-mute" x="20" y="68" font-size="8">SOURCE</text>
+  <rect class="ill-option-on" x="18" y="74" width="106" height="20" rx="4" />
+  <rect class="ill-marker" x="22" y="81" width="4" height="6" rx="2" />
+  <text class="ill-ink" x="32" y="88">Turn changes</text>
+  <rect class="ill-option" x="18" y="98" width="106" height="20" rx="4" />
+  <text class="ill-mute" x="32" y="112">Uncommitted</text>
+  <rect class="ill-option" x="18" y="122" width="106" height="20" rx="4" />
+  <text class="ill-mute" x="32" y="136">Changes</text>
+  <rect class="ill-option" x="18" y="146" width="106" height="20" rx="4" />
+  <text class="ill-mute" x="32" y="160">Commits</text>
+  <line class="ill-rule" x1="134" y1="62" x2="134" y2="176" />
+
+  <!-- diff -->
+  <text class="ill-ink mono" x="146" y="70">src/auth.ts</text>
+  <text class="ill-mute" x="400" y="70" text-anchor="end" font-size="8">4 lines</text>
+  <text class="ill-mute mono" x="146" y="92">41</text>
+  <text class="ill-add mono" x="164" y="92">+</text>
+  <text class="ill-ink mono" x="178" y="92">return user.session</text>
+
+  <rect class="ill-selected" x="142" y="98" width="158" height="16" rx="3" />
+  <rect class="ill-marker" x="142" y="98" width="2" height="16" />
+  <text class="ill-mute mono" x="146" y="110">42</text>
+  <text class="ill-add mono" x="164" y="110">+</text>
+  <text class="ill-ink mono" x="178" y="110">// retry once</text>
+  <line class="ill-tie" x1="256" y1="106" x2="306" y2="106" />
+  <rect class="ill-chip" x="306" y="99" width="82" height="14" rx="7" />
+  <circle class="ill-marker" cx="318" cy="106" r="5" />
+  <text class="ill-ink" x="318" y="109" text-anchor="middle" font-size="7">2</text>
+  <text class="ill-ink" x="330" y="109" font-size="8">comments</text>
+
+  <text class="ill-mute mono" x="146" y="128">43</text>
+  <text class="ill-mute mono" x="164" y="128">-</text>
+  <text class="ill-mute mono" x="178" y="128">return user.token</text>
+  <text class="ill-mute mono" x="146" y="146">44</text>
+  <text class="ill-mute mono" x="164" y="146"> </text>
+  <text class="ill-ink mono" x="178" y="146">await save(user)</text>
+
+  <line class="ill-rule" x1="142" y1="158" x2="400" y2="158" />
+  <text class="ill-mute" x="146" y="174" font-size="8">selected line → review note</text>
+</svg>

@@ -3,7 +3,7 @@ title: Sinon-chai
 subtitle: Sinon assertions for Chai
 logo: { src: /assets/logos/sinon.svg }
 category: JavaScript testing
-tier: t3
+tier: t4
 last_verified_with: "Sinon-chai 4.0.1, Sinon 22.1.0."
 created_at: 2013-08-24
 updated: 2026-11-26

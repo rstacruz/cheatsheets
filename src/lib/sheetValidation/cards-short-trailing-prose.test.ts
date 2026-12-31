@@ -11,7 +11,7 @@ import {
 import { sheetSources } from './sheets'
 
 /** Prose after the last code block or table in an H3 card */
-const LIMIT = 40
+const LIMIT = 27
 
 const SEE_LINE = /^See:/
 
@@ -90,12 +90,12 @@ describe('findLongTrailingProse()', () => {
   const card = (trailing: string) =>
     ['### A', '', '```bash', 'ls', '```', '', trailing].join('\n')
 
-  test('flags 41 words after a code block', () => {
-    expect(findLongTrailingProse(card(prose(41)))).toHaveLength(1)
+  test('flags 28 words after a code block', () => {
+    expect(findLongTrailingProse(card(prose(28)))).toHaveLength(1)
   })
 
-  test('allows 40 words', () => {
-    expect(findLongTrailingProse(card(prose(40)))).toEqual([])
+  test('allows 27 words', () => {
+    expect(findLongTrailingProse(card(prose(27)))).toEqual([])
   })
 
   test('ignores prose before the block', () => {
@@ -106,7 +106,7 @@ describe('findLongTrailingProse()', () => {
   })
 
   test('ignores a See: line', () => {
-    const input = card(`${prose(29)}\n\nSee: ${prose(20)}`)
+    const input = card(`${prose(26)}\n\nSee: ${prose(20)}`)
     expect(findLongTrailingProse(input)).toEqual([])
   })
 
@@ -118,7 +118,7 @@ describe('findLongTrailingProse()', () => {
       '| --- |',
       '| x |',
       '',
-      prose(41)
+      prose(28)
     ].join('\n')
     expect(findLongTrailingProse(input)).toHaveLength(1)
   })
@@ -156,7 +156,7 @@ test('every card keeps trailing prose within the limit', async () => {
   for (const { slug, line, words, heading } of findings) {
     if (allowed.has(`${slug}#${heading}`)) continue
     unexpected.push(
-      `${slug}:${line}: ${words} words after the last block (${heading})`
+      `${slug}:${line}: ${words} words after the last block (${heading}) — needs more explanation? Split the H3 card`
     )
   }
   expect(unexpected).toEqual([])

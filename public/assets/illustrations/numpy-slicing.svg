@@ -1,0 +1,81 @@
+<svg class="fig-numpy-slicing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="The first slice keeps rows from index 1 onward and the second keeps columns before index 2, selecting 4, 5, 7 and 8.">
+  <style>
+    .fig-numpy-slicing .syntax { font-family: var(--font-mono); font-size: 26px; fill: var(--foreground); }
+    .fig-numpy-slicing .callout { fill: var(--primary); }
+    .fig-numpy-slicing .callout-num { font-family: var(--font-body); font-size: 11px; font-weight: 700; fill: var(--card); text-anchor: middle; }
+    .fig-numpy-slicing .tick { stroke: var(--primary); stroke-width: 1.5; }
+    .fig-numpy-slicing .underline { stroke: var(--primary); stroke-width: 2.5; stroke-linecap: round; }
+    .fig-numpy-slicing .legend { font-family: var(--font-body); font-size: 11px; fill: var(--foreground); }
+    .fig-numpy-slicing .panel-label { font-family: var(--font-body); font-size: 11px; fill: var(--muted-foreground); text-anchor: middle; }
+    .fig-numpy-slicing .panel-id { font-family: var(--font-mono); font-size: 12px; fill: var(--muted-foreground); text-anchor: middle; }
+    .fig-numpy-slicing .cell { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .fig-numpy-slicing .sel { fill: var(--primary); fill-opacity: 0.22; stroke: var(--border); stroke-width: 1; }
+    .fig-numpy-slicing .sel-frame { fill: none; stroke: var(--primary); stroke-width: 1.5; }
+    .fig-numpy-slicing .num { font-family: var(--font-mono); font-size: 13px; fill: var(--foreground); text-anchor: middle; }
+    .fig-numpy-slicing .arrow { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .fig-numpy-slicing .head { fill: var(--primary); }
+  </style>
+
+  <!-- Numbered callouts directly over the segments they name: "1:" centred at x=187, ":2" at x=249 -->
+  <circle class="callout" cx="187" cy="14" r="10" />
+  <text class="callout-num" x="187" y="18">1</text>
+  <circle class="callout" cx="249" cy="14" r="10" />
+  <text class="callout-num" x="249" y="18">2</text>
+  <line class="tick" x1="187" y1="24" x2="187" y2="30" />
+  <line class="tick" x1="249" y1="24" x2="249" y2="30" />
+
+  <!-- Syntax line, one segment per text element so callouts stay centred -->
+  <text class="syntax" x="140" y="54">a[</text>
+  <text class="syntax" x="171" y="54">1:</text>
+  <text class="syntax" x="202" y="54">, </text>
+  <text class="syntax" x="234" y="54">:2</text>
+  <text class="syntax" x="265" y="54">]</text>
+  <line class="underline" x1="171" y1="62" x2="202" y2="62" />
+  <line class="underline" x1="234" y1="62" x2="265" y2="62" />
+
+  <!-- Legend, in reading order -->
+  <circle class="callout" cx="82" cy="80" r="9" />
+  <text class="callout-num" x="82" y="84">1</text>
+  <text class="legend" x="96" y="84">rows from index 1</text>
+  <circle class="callout" cx="216" cy="80" r="9" />
+  <text class="callout-num" x="216" y="84">2</text>
+  <text class="legend" x="230" y="84">columns before index 2</text>
+
+  <!-- 3x3 source grid: rows 1-2, cols 0-1 tinted (cells 4, 5, 7, 8) -->
+  <text class="panel-id" x="137" y="102">a</text>
+  <g>
+    <rect class="cell" x="92" y="108" width="30" height="30" />
+    <rect class="cell" x="122" y="108" width="30" height="30" />
+    <rect class="cell" x="152" y="108" width="30" height="30" />
+    <rect class="sel" x="92" y="138" width="30" height="30" />
+    <rect class="sel" x="122" y="138" width="30" height="30" />
+    <rect class="cell" x="152" y="138" width="30" height="30" />
+    <rect class="sel" x="92" y="168" width="30" height="30" />
+    <rect class="sel" x="122" y="168" width="30" height="30" />
+    <rect class="cell" x="152" y="168" width="30" height="30" />
+  </g>
+  <rect class="sel-frame" x="92" y="138" width="60" height="60" />
+  <g class="num">
+    <text x="107" y="127">1</text><text x="137" y="127">2</text><text x="167" y="127">3</text>
+    <text x="107" y="157">4</text><text x="137" y="157">5</text><text x="167" y="157">6</text>
+    <text x="107" y="187">7</text><text x="137" y="187">8</text><text x="167" y="187">9</text>
+  </g>
+
+  <!-- Arrow on the shared centreline y=153, head on the result border -->
+  <line class="arrow" x1="184" y1="153" x2="250" y2="153" />
+  <path class="head" d="M258 153 l-8 -4 v8 z" />
+
+  <!-- 2x2 result -->
+  <text class="panel-label" x="288" y="116">result</text>
+  <g>
+    <rect class="sel" x="258" y="123" width="30" height="30" />
+    <rect class="sel" x="288" y="123" width="30" height="30" />
+    <rect class="sel" x="258" y="153" width="30" height="30" />
+    <rect class="sel" x="288" y="153" width="30" height="30" />
+  </g>
+  <rect class="sel-frame" x="258" y="123" width="60" height="60" />
+  <g class="num">
+    <text x="273" y="142">4</text><text x="303" y="142">5</text>
+    <text x="273" y="172">7</text><text x="303" y="172">8</text>
+  </g>
+</svg>

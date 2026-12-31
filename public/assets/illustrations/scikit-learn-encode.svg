@@ -1,0 +1,56 @@
+<svg class="scikit-encode" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="OneHotEncoder turns one category column with values red, blue, red into two 0/1 columns, one per category">
+  <style>
+    .scikit-encode .panel { fill: var(--card); stroke: var(--border); }
+    .scikit-encode .heading { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-encode .cell { fill: var(--card); stroke: var(--border); }
+    .scikit-encode .one-cell { fill: var(--primary); fill-opacity: 0.25; stroke: var(--primary); }
+    .scikit-encode .mono { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
+    .scikit-encode .mono-sm { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .scikit-encode .arrow-label { font-family: var(--font-mono); font-size: 10px; fill: var(--primary); }
+    .scikit-encode .arrow { stroke: var(--primary); stroke-width: 1.6; fill: none; }
+    .scikit-encode .head { fill: var(--primary); }
+  </style>
+
+  <!-- Headings -->
+  <text class="heading" x="75" y="36" text-anchor="middle">BEFORE</text>
+  <text class="heading" x="345" y="36" text-anchor="middle">AFTER</text>
+
+  <!-- LEFT panel: one category column -->
+  <rect class="panel" x="20" y="44" width="110" height="112" rx="6" />
+  <rect class="cell" x="50" y="63" width="50" height="25" />
+  <text class="mono" x="75" y="79" text-anchor="middle">red</text>
+  <rect class="cell" x="50" y="88" width="50" height="25" />
+  <text class="mono" x="75" y="104" text-anchor="middle">blue</text>
+  <rect class="cell" x="50" y="113" width="50" height="25" />
+  <text class="mono" x="75" y="129" text-anchor="middle">red</text>
+
+  <!-- Arrow between panels, on shared centreline y=100 -->
+  <text class="arrow-label" x="210" y="86" text-anchor="middle">OneHotEncoder</text>
+  <line class="arrow" x1="130" y1="100" x2="278" y2="100" />
+  <path class="head" d="M290 100 l-12 -5 v10 z" />
+
+  <!-- RIGHT panel: two 0/1 columns -->
+  <rect class="panel" x="290" y="44" width="110" height="112" rx="6" />
+
+  <!-- header row -->
+  <text class="mono-sm" x="330" y="71" text-anchor="middle">blue</text>
+  <text class="mono-sm" x="370" y="71" text-anchor="middle">red</text>
+
+  <!-- row 1: 0 1 -->
+  <rect class="cell" x="310" y="78" width="40" height="21" />
+  <text class="mono" x="330" y="92" text-anchor="middle">0</text>
+  <rect class="one-cell" x="350" y="78" width="40" height="21" />
+  <text class="mono" x="370" y="92" text-anchor="middle">1</text>
+
+  <!-- row 2: 1 0 -->
+  <rect class="one-cell" x="310" y="99" width="40" height="21" />
+  <text class="mono" x="330" y="113" text-anchor="middle">1</text>
+  <rect class="cell" x="350" y="99" width="40" height="21" />
+  <text class="mono" x="370" y="113" text-anchor="middle">0</text>
+
+  <!-- row 3: 0 1 -->
+  <rect class="cell" x="310" y="120" width="40" height="21" />
+  <text class="mono" x="330" y="134" text-anchor="middle">0</text>
+  <rect class="one-cell" x="350" y="120" width="40" height="21" />
+  <text class="mono" x="370" y="134" text-anchor="middle">1</text>
+</svg>

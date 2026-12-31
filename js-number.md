@@ -8,7 +8,7 @@ weight: -3
 created_at: 2026-10-04
 updated: 2026-11-25
 last_verified_with: "ECMAScript 2026."
-tier: t3
+tier: t4
 intro: |
   JavaScript numbers are 64-bit floats (IEEE 754), so `0.1 + 0.2` is not exactly
   `0.3`; use BigInt beyond 2^53.

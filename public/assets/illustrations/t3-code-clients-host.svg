@@ -1,0 +1,53 @@
+<svg class="ill-t3-code" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-t3-code .ill-host,
+    .ill-t3-code .ill-box { fill: var(--card); stroke: var(--border); }
+    .ill-t3-code .ill-server { fill: var(--card); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-t3-code .ill-ink { fill: var(--foreground); }
+    .ill-t3-code .ill-mute { fill: var(--muted-foreground); }
+    .ill-t3-code .ill-wire { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .ill-t3-code .ill-head { fill: var(--primary); }
+    .ill-t3-code text { font-family: var(--font-body); font-size: 10px; }
+    .ill-t3-code .mono { font-family: var(--font-mono); }
+  </style>
+
+  <!-- The host owns the code and the agent CLIs -->
+  <rect class="ill-host" x="126" y="8" width="286" height="184" rx="10" />
+  <text class="ill-mute" x="140" y="26" font-size="9">host</text>
+  <text class="ill-mute" x="398" y="26" font-size="9" text-anchor="end">keep awake</text>
+
+  <rect class="ill-box" x="8" y="41" width="88" height="34" rx="6" />
+  <text class="ill-ink" x="52" y="63" text-anchor="middle">Desktop</text>
+  <rect class="ill-box" x="8" y="83" width="88" height="34" rx="6" />
+  <text class="ill-ink" x="52" y="105" text-anchor="middle">Web</text>
+  <rect class="ill-box" x="8" y="125" width="88" height="34" rx="6" />
+  <text class="ill-ink" x="52" y="147" text-anchor="middle">Phone</text>
+
+  <rect class="ill-server" x="146" y="46" width="100" height="108" rx="8" />
+  <text class="ill-ink" x="196" y="83" text-anchor="middle" font-size="11">T3 Code</text>
+  <text class="ill-mute" x="196" y="97" text-anchor="middle" font-size="9">server</text>
+  <text class="ill-ink mono" x="196" y="117" text-anchor="middle">t3 serve</text>
+  <text class="ill-mute" x="196" y="133" text-anchor="middle" font-size="8">code lives here</text>
+
+  <rect class="ill-box" x="292" y="41" width="104" height="34" rx="6" />
+  <text class="ill-ink mono" x="344" y="63" text-anchor="middle">Claude Code</text>
+  <rect class="ill-box" x="292" y="83" width="104" height="34" rx="6" />
+  <text class="ill-ink mono" x="344" y="105" text-anchor="middle">Codex</text>
+  <rect class="ill-box" x="292" y="125" width="104" height="34" rx="6" />
+  <text class="ill-ink mono" x="344" y="147" text-anchor="middle">OpenCode</text>
+
+  <!-- Remote controls reach the server; the server drives the local CLIs -->
+  <path class="ill-wire" d="M96 58h44" />
+  <path class="ill-head" d="m140 54 6 4-6 4z" />
+  <path class="ill-wire" d="M96 100h44" />
+  <path class="ill-head" d="m140 96 6 4-6 4z" />
+  <path class="ill-wire" d="M96 142h44" />
+  <path class="ill-head" d="m140 138 6 4-6 4z" />
+
+  <path class="ill-wire" d="M246 58h40" />
+  <path class="ill-head" d="m286 54 6 4-6 4z" />
+  <path class="ill-wire" d="M246 100h40" />
+  <path class="ill-head" d="m286 96 6 4-6 4z" />
+  <path class="ill-wire" d="M246 142h40" />
+  <path class="ill-head" d="m286 138 6 4-6 4z" />
+</svg>

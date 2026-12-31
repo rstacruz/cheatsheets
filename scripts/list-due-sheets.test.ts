@@ -22,7 +22,9 @@ const SHEETS = {
   'recent-t1': fixture('t1', '2026-11-15'),
   hidden: fixture('t1', '2026-11-01', 'Hidden'),
   'older-t2': fixture('t2', '2026-10-31'),
-  'recent-t2': fixture('t2', '2026-11-01')
+  'recent-t2': fixture('t2', '2026-11-01'),
+  'older-t3': fixture('t3', '2026-10-03'),
+  'recent-t3': fixture('t3', '2026-10-04')
 }
 
 let root: string
@@ -42,6 +44,12 @@ it.each([[], ['--json'], ['--date', DATE]])(
     expect(() => parseOptions(args)).toThrow(/--tier is required/)
   }
 )
+
+test('rejects tiers without a cadence', () => {
+  expect(() => parseOptions(['--tier', 't4'])).toThrow(
+    /--tier must be t1, t2, or t3/
+  )
+})
 it.each(['2026-02-30', '2026-13-01', '26-11-28'])(
   'rejects invalid --date: %s',
   (date) => {
@@ -51,9 +59,15 @@ it.each(['2026-02-30', '2026-13-01', '26-11-28'])(
   }
 )
 
+test('parses --upcoming', () => {
+  const options = parseOptions(['--tier', 't2', '--date', DATE, '--upcoming'])
+  expect(options.upcoming).toBe(true)
+})
+
 it.each([
   ['t1', '2026-11-14'],
-  ['t2', '2026-10-31']
+  ['t2', '2026-10-31'],
+  ['t3', '2026-10-03']
 ] as const)('treats the %s cadence as inclusive', (tier, stamp) => {
   const rows = findDueSheets(loadSheets(root), { tier, date: DATE })
   expect(rows.map((row) => row.verifiedAt)).toContain(stamp)
@@ -66,6 +80,19 @@ test('t1 excludes sheets younger than 14 days', () => {
 
 test('t2 uses a 28-day cadence', () => {
   expect(dueRows(['--tier', 't2']).map((row) => row.slug)).toEqual(['older-t2'])
+})
+
+test('--upcoming includes sheets due next', () => {
+  const rows = findDueSheets(loadSheets(root), {
+    tier: 't2',
+    date: DATE,
+    upcoming: true
+  })
+  expect(rows.map((row) => row.slug)).toEqual(['older-t2', 'recent-t2'])
+})
+
+test('t3 uses a 56-day cadence', () => {
+  expect(dueRows(['--tier', 't3']).map((row) => row.slug)).toEqual(['older-t3'])
 })
 
 test('limits the oldest-first result', () => {
@@ -93,6 +120,11 @@ it.each([
     't1',
     DATE,
     '3 t1 sheets are due for verification, oldest first; sheets in open sheet-refresh PRs are excluded.'
+  ],
+  [
+    't3',
+    DATE,
+    '1 t3 sheet is due for verification, oldest first; sheets in open sheet-refresh PRs are excluded.'
   ]
 ])('prints the %s summary on %s', (tier, date, expected) => {
   const rows = findDueSheets(loadSheets(root), { tier: tier as Tier, date })
@@ -113,13 +145,30 @@ test('prints a TSV table with dated rows', () => {
   expect(lines[3]).toBe('oldest\t2026-11-01\t27d')
 })
 
+test('prints upcoming due dates with --upcoming', () => {
+  const output = run(['--tier', 't2', '--date', DATE, '--upcoming'], {
+    root,
+    excludedPaths: new Set(),
+    print: vi.fn()
+  })
+  const lines = output.split('\n')
+
+  expect(lines[0]).toBe(
+    '1 t2 sheet is due for verification; 1 is upcoming, oldest first. Sheets in open sheet-refresh PRs are excluded.'
+  )
+  expect(lines[2]).toBe('slug\tlast_verified_at\tage\tdue')
+  expect(lines[3]).toBe('older-t2\t2026-10-31\t28d\t2026-11-28')
+  expect(lines[4]).toBe('recent-t2\t2026-11-01\t27d\t2026-11-29')
+})
+
 test('prints dashes when a stamp is missing', () => {
   const rows = findDueSheets(
     [
       {
         slug: 'undated',
         frontmatter: { created_at: new Date(DATE), tier: 't1' },
-        tier: 't1'
+        tier: 't1',
+        verifiedAt: null
       }
     ],
     { tier: 't1', date: DATE }
@@ -141,11 +190,27 @@ describe('snippet tiers', () => {
       join(snippetRoot, 'orphan.md'),
       snippetFixture('missing', '2026-10-31')
     )
+    writeFileSync(
+      join(snippetRoot, 'fresh-parent.md'),
+      fixture('t2', '2026-11-20')
+    )
+    writeFileSync(
+      join(snippetRoot, 'fresh-child.md'),
+      snippetFixture('fresh-parent')
+    )
+    writeFileSync(
+      join(snippetRoot, 'stale-own-child.md'),
+      snippetFixture('fresh-parent', '2026-10-01')
+    )
+    writeFileSync(
+      join(snippetRoot, 'fresh-own-child.md'),
+      snippetFixture('parent', '2026-11-20')
+    )
   })
 
   afterAll(() => rmSync(snippetRoot, { recursive: true, force: true }))
 
-  test('lists snippets at their parent tier', () => {
+  test('lists snippets at their parent tier and cadence', () => {
     const output = run(['--tier', 't2', '--date', DATE, '--json'], {
       root: snippetRoot,
       excludedPaths: new Set(),
@@ -153,6 +218,7 @@ describe('snippet tiers', () => {
     })
     expect((JSON.parse(output) as DueSheet[]).map((row) => row.slug)).toEqual([
       'child',
+      'fresh-own-child',
       'parent'
     ])
   })
@@ -230,7 +296,7 @@ function dueRows(args: string[], excluded = new Set<string>()): DueSheet[] {
   return JSON.parse(output) as DueSheet[]
 }
 
-function snippetFixture(parent: string, stamp: string) {
+function snippetFixture(parent: string, stamp?: string) {
   return [
     '---',
     'category: Test',
@@ -240,8 +306,8 @@ function snippetFixture(parent: string, stamp: string) {
     '    url: https://example.com/docs',
     'layout: snippet',
     `parent: /${parent}`,
-    `updated: ${stamp}`,
-    `last_verified_at: ${stamp}`,
+    `updated: ${stamp ?? '2026-11-01'}`,
+    ...(stamp ? [`last_verified_at: ${stamp}`] : []),
     '---',
     '',
     '# Body'

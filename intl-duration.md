@@ -3,7 +3,7 @@ title: Intl.DurationFormat
 subtitle: Locale-aware duration formatter
 logo: { set: icon-park-outline, name: stopwatch }
 category: Internationalization
-tier: t2
+tier: t3
 created_at: 2026-11-18
 updated: 2026-11-18
 last_verified_at: 2026-11-18
@@ -118,7 +118,7 @@ df.format(duration)
 | `fractionalDigits` | `0` to `9` |
 <!-- {: .-headers} -->
 
-Per-unit styles default to `style`; under `'digital'`, the date units fall back to `'short'`. Setting a unit's style makes it display even at zero unless its `…Display` is `'auto'`.
+Per-unit styles default to `style`; under `'digital'`, date units fall back to `'short'`. Setting a unit's style makes it display at zero unless its `…Display` is `'auto'`.
 
 See: [DurationFormat() constructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DurationFormat/DurationFormat) _(developer.mozilla.org)_
 
@@ -155,7 +155,7 @@ format(5) // → '0:00:12.34500'
 ```
 <!-- {: data-highlight="fractionalDigits"} -->
 
-Digits are truncated toward zero, not rounded, and short values are padded with trailing zeros. Omit `fractionalDigits` to show as many digits as the input needs, up to nine.
+Digits are truncated toward zero, not rounded, and short values are padded with trailing zeros. Omit `fractionalDigits` to show all digits the input needs, up to nine.
 
 See: [Display fractional values](https://github.com/tc39/proposal-intl-duration-format#display-fractional-values) _(github.com)_
 

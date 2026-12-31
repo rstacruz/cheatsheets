@@ -3,7 +3,7 @@ title: Intl.Collator
 subtitle: Locale-aware string comparison
 logo: { set: icon-park-outline, name: sort }
 category: Internationalization
-tier: t2
+tier: t3
 created_at: 2026-11-26
 updated: 2026-11-26
 last_verified_at: 2026-11-26
@@ -153,7 +153,7 @@ files.sort(collator.compare)
 ```
 <!-- {: data-highlight="numeric: true"} -->
 
-Digit runs compare by value, so versions like `1.9` come before `1.10`. The minus sign is punctuation, so sort negative numeric strings with `(a, b) => Number(a) - Number(b)`.
+Digit runs compare by value, so versions `1.9` come before `1.10`. The minus sign is punctuation, so sort negative strings with `(a, b) => Number(a) - Number(b)`.
 
 See: [numeric](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator/Collator#numeric)
 

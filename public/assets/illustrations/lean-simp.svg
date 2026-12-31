@@ -1,0 +1,29 @@
+<svg class="lean-simp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="The goal n + 0 = n becomes no goals after simp.">
+  <style>
+    .lean-simp .panel { fill: var(--card); stroke: var(--border); }
+    .lean-simp .rule { stroke: var(--border); }
+    .lean-simp .header { font-family: var(--font-body); font-size: 8px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .lean-simp .ctx { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .lean-simp .goal { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .lean-simp .tactic { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .lean-simp .arrow { stroke: var(--primary); fill: none; }
+    .lean-simp .head { fill: var(--primary); }
+    .lean-simp .done { font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--primary); }
+  </style>
+
+  <!-- Before -->
+  <rect class="panel" x="12" y="16" width="396" height="82" rx="6" />
+  <text class="header" x="26" y="34">BEFORE</text>
+  <text class="ctx" x="26" y="54">n : Nat</text>
+  <line class="rule" x1="26" y1="62" x2="394" y2="62" />
+  <text class="goal" x="26" y="82">⊢ n + 0 = n</text>
+
+  <!-- Tactic -->
+  <line class="arrow" x1="210" y1="104" x2="210" y2="126" />
+  <path class="head" d="M210 128 l-4 -7 h8 z" />
+  <text class="tactic" x="220" y="118">simp</text>
+
+  <!-- After -->
+  <rect class="panel" x="12" y="132" width="396" height="52" rx="6" />
+  <text class="done" x="26" y="163">No goals</text>
+</svg>

@@ -7,7 +7,7 @@ created_at: 2018-12-06
 updated: 2026-12-03
 last_verified_at: 2026-12-03
 last_verified_with: "Kotlin 2.5.0."
-tier: t2
+tier: t3
 fragments:
   - "val"
   - "var"
@@ -30,7 +30,6 @@ keywords:
   - Functions
   - Classes
   - Lambdas
-prism_languages: [kotlin]
 intro: |
   [Kotlin](https://kotlinlang.org/) is a statically typed language targeting the JVM, Android, and multiplatform projects. This reference covers the essentials.
 links:

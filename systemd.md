@@ -3,7 +3,7 @@ title: systemd
 subtitle: Service and system manager
 logo: { set: icon-park-outline, name: control }
 category: Linux
-tier: t3
+tier: t4
 last_verified_with: "systemd 262."
 created_at: 2026-11-28
 updated: 2026-11-28

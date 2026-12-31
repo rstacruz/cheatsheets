@@ -3,12 +3,11 @@ title: Bulma
 subtitle: Flexbox-based CSS framework
 logo: { src: /assets/logos/bulma.svg }
 category: CSS
-prism_languages: [css, html]
 weight: -1
 last_verified_with: "Bulma 1.0."
 created_at: 2017-10-31
 updated: 2018-11-19
-tier: t3
+tier: t4
 authors:
   - github: benolot
 description: |

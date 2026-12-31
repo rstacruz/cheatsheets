@@ -7,7 +7,7 @@ weight: -1
 last_verified_with: "Erlang/OTP 29.1.2 (stdlib 8.1.1)."
 created_at: 2016-06-29
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   Erlang ETS in-memory tables: creation, insert and lookup, match patterns, table types, and ordered traversal.
 links:

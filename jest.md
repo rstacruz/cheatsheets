@@ -6,7 +6,7 @@ category: JavaScript testing
 created_at: 2017-03-14
 updated: 2026-11-25
 last_verified_with: "Jest 30.5.2."
-tier: t3
+tier: t4
 weight: -3
 intro: |
   A quick overview to [Jest](https://jestjs.io/), a test framework for Node.js.

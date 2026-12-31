@@ -3,12 +3,11 @@ title: Next.js
 subtitle: React framework for the web
 logo: { src: /assets/logos/nextjs.svg, mono: true }
 category: JavaScript frameworks
-tags: [Featured]
 tier: t2
 created_at: 2026-11-27
-updated: 2026-11-27
-last_verified_at: 2026-11-27
-last_verified_with: "Next.js 16.4.6, React 19.3.1."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "Next.js 16.5.3, React 19.3.1, TypeScript 7.1.2."
 fragments:
   - "next dev"
   - "app/page.tsx"
@@ -28,6 +27,7 @@ fragments:
   - "redirect()"
   - "layout.tsx"
   - "searchParams"
+  - "const metadata"
 keywords:
   - next.js app router
   - next.js server components
@@ -201,6 +201,21 @@ export default function Error({ reset }: { reset: () => void }) {
 
 See: [loading.js](https://nextjs.org/docs/app/api-reference/file-conventions/loading)
 
+### Set metadata
+
+#### app/blog/layout.tsx
+
+```tsx
+export const metadata = {
+  title: 'Blog',
+  description: 'All posts',
+}
+```
+
+Export `metadata` from `layout.tsx` or `page.tsx` for title and description; use `generateMetadata` for values from `params` or fetched data, in a Server Component.
+
+See: [Metadata](https://nextjs.org/docs/app/getting-started/metadata-and-og-images)
+
 ## Server and client components
 
 ### Server components
@@ -278,7 +293,7 @@ See: [Passing data](https://nextjs.org/docs/app/getting-started/server-and-clien
 | `next.revalidate` | Fetch options | Flag off |
 <!-- {: .-headers} -->
 
-Projects created with `create-next-app` in Next.js 16.4 enable `cacheComponents` and `partialPrefetching` by default. With `cacheComponents` on, exporting `dynamic` or `revalidate` fails the build; the fetch-option cards below apply only when the flag is off.
+Projects created with `create-next-app` in Next.js 16.5 enable `cacheComponents` and `partialPrefetching` by default. With `cacheComponents` on, exporting `dynamic` or `revalidate` fails the build; the fetch-option cards below apply only when the flag is off.
 
 See: [Cache Components](https://nextjs.org/docs/app/getting-started/caching)
 
@@ -296,7 +311,7 @@ async function getPosts() {
 ```
 <!-- {: data-highlight="'use cache'"} -->
 
-With Cache Components, `use cache` caches the result of an async function. Enable it with `cacheComponents: true` in `next.config.js`; 16.4 scaffolds also enable `partialPrefetching`. `cacheLife` sets the lifetime; without it, the default profile applies.
+With Cache Components, `use cache` caches the result of an async function. Enable it with `cacheComponents: true` in `next.config.js`; 16.5 scaffolds also enable `partialPrefetching`. `cacheLife` sets the lifetime; without it, the default profile applies.
 
 See: [use cache](https://nextjs.org/docs/app/api-reference/directives/use-cache)
 
@@ -311,7 +326,7 @@ export default async function Page() {
 ```
 <!-- {: data-highlight="await fetch"} -->
 
-`fetch` works in Server Components. Without Cache Components, requests are uncached but a static route still fetches once during `next build`. With `cacheComponents` on, data is dynamic by default.
+`fetch` works in Server Components. Without Cache Components, requests are uncached but static routes fetch once during `next build`. With `cacheComponents` on, data is dynamic by default.
 
 See: [fetch](https://nextjs.org/docs/app/api-reference/functions/fetch)
 
@@ -374,9 +389,9 @@ export async function savePost(title: string) {
 ```
 <!-- {: data-highlight="revalidateTag('posts', 'max')"} -->
 
-Tags mark cached data for on-demand invalidation. The second `revalidateTag` argument is part of the Next.js 16 signature; `'max'` serves stale content while the refresh runs. Under Cache Components, tag `use cache` with `cacheTag`.
+Tags mark cached data for on-demand invalidation. The second `revalidateTag` argument is part of the Next.js 16 signature; `'max'` serves stale content while the refresh runs. Inside a Server Action, `updateTag('posts')` instead expires the tag immediately and refreshes the current route, so the UI shows the write right away. Under Cache Components, tag `use cache` with `cacheTag`.
 
-See: [revalidateTag](https://nextjs.org/docs/app/api-reference/functions/revalidateTag)
+See: [revalidateTag](https://nextjs.org/docs/app/api-reference/functions/revalidateTag), [updateTag](https://nextjs.org/docs/app/api-reference/functions/updateTag)
 
 ## Route handlers
 
@@ -535,7 +550,7 @@ export function proxy(request: NextRequest) {
 ```
 <!-- {: data-highlight="NextResponse.redirect"} -->
 
-`proxy.ts` runs before a request reaches a route. The file replaces `middleware.ts`, which is deprecated in Next.js 16, and exports a function named `proxy`.
+`proxy.ts` runs before a route and replaces deprecated `middleware.ts` (Next.js 16); export a `proxy` function. It runs on Node.js by default, with no `runtime` option.
 
 See: [proxy.js](https://nextjs.org/docs/app/api-reference/file-conventions/proxy)
 

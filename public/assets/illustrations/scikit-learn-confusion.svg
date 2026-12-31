@@ -1,0 +1,50 @@
+<svg class="scikit-confusion" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="Confusion matrix with true labels as rows and predicted labels as columns; diagonal cells 1, 2, 1 are correct predictions and off-diagonal cells are mix-ups">
+  <style>
+    .scikit-confusion .cell-off { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .scikit-confusion .cell-diag { fill: var(--primary); fill-opacity: 0.22; stroke: var(--primary); stroke-width: 1.5; }
+    .scikit-confusion .num { font-family: var(--font-mono); font-size: 14px; fill: var(--foreground); }
+    .scikit-confusion .axis { font-family: var(--font-mono); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-confusion .axis-label { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-confusion .caption { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+  </style>
+
+  <!-- Axis titles -->
+  <text class="axis-label" x="150" y="20" text-anchor="start">true</text>
+  <text class="axis-label" x="302" y="20" text-anchor="end">predicted</text>
+
+  <!-- Column labels (predicted) -->
+  <text class="axis" x="192" y="36" text-anchor="middle">0</text>
+  <text class="axis" x="236" y="36" text-anchor="middle">1</text>
+  <text class="axis" x="280" y="36" text-anchor="middle">2</text>
+
+  <!-- Row labels (true) -->
+  <text class="axis" x="156" y="70" text-anchor="middle">0</text>
+  <text class="axis" x="156" y="114" text-anchor="middle">1</text>
+  <text class="axis" x="156" y="158" text-anchor="middle">2</text>
+
+  <!-- Off-diagonal cells -->
+  <rect class="cell-off" x="214" y="44" width="44" height="44" />
+  <rect class="cell-off" x="258" y="44" width="44" height="44" />
+  <rect class="cell-off" x="170" y="88" width="44" height="44" />
+  <rect class="cell-off" x="258" y="88" width="44" height="44" />
+  <rect class="cell-off" x="170" y="132" width="44" height="44" />
+  <rect class="cell-off" x="214" y="132" width="44" height="44" />
+
+  <!-- Diagonal cells: correct predictions -->
+  <rect class="cell-diag" x="170" y="44" width="44" height="44" />
+  <rect class="cell-diag" x="214" y="88" width="44" height="44" />
+  <rect class="cell-diag" x="258" y="132" width="44" height="44" />
+
+  <!-- Cell values: rows true 0/1/2, columns predicted 0/1/2 -->
+  <text class="num" x="192" y="71" text-anchor="middle">1</text>
+  <text class="num" x="236" y="71" text-anchor="middle">1</text>
+  <text class="num" x="280" y="71" text-anchor="middle">0</text>
+  <text class="num" x="192" y="115" text-anchor="middle">0</text>
+  <text class="num" x="236" y="115" text-anchor="middle">2</text>
+  <text class="num" x="280" y="115" text-anchor="middle">0</text>
+  <text class="num" x="192" y="159" text-anchor="middle">1</text>
+  <text class="num" x="236" y="159" text-anchor="middle">0</text>
+  <text class="num" x="280" y="159" text-anchor="middle">1</text>
+
+  <text class="caption" x="210" y="192" text-anchor="middle">diagonal = correct · off-diagonal = mix-ups</text>
+</svg>

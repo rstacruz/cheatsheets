@@ -101,6 +101,15 @@ Every `data-highlight` token must illustrate the card's main message. Tint the f
 
 **Anchor on the keyword the card is named after.** Start with the clause or command that gives the card its title: `WHERE` on "Filter rows", `ORDER BY` and `LIMIT` on "Sort and limit", `CREATE TABLE` on "Create table". A narrower option such as `DISTINCT`, `OFFSET`, or `PRIMARY KEY` is a bad default; tint it only when that option is the card's subject.
 
+**Tint the lesson, not the sample.** Never highlight incidental values from an example:
+
+- quoted literals or CSS classes (`"greeting"`, `'useTheme needs a provider'`, `online`)
+- placeholder or component names (`LoginButton`, `Avatar`)
+- DOM boilerplate (`document.getElementById`)
+- an anti-pattern the card warns against — tint the recommended code (`const fullName = …`)
+
+If nothing carries the lesson, leave the block unhighlighted. A token converted from a legacy `data-line` is not an author decision; check it against the title and prose.
+
 For CLI sheets, an H3 that names an everyday operation (`Upload`, `List`, `Delete`, `Presigned URLs`) takes the command that performs it; a flag explained in the prose is still secondary.
 
 **Good:** the card is about creating a table, so the command is tinted.
@@ -172,11 +181,41 @@ aws s3 cp dist/ s3://mybucket/dist/ --exclude "*" --include "*.js"
 <!-- {: data-highlight="--exclude; --include"} -->
 ````
 
+**In a hello-world card, the entry point is the lesson.** Tint `main()` (or `fun main`, `func main`), not the incidental `print(`/`echo` inside it — unless the card is about printing. Plumbing calls in setup blocks are never the tint.
+
+**Good:** the card teaches where execution starts, so `main()` is tinted.
+
+````md
+### Hello world
+
+```dart
+void main() {
+  print('Hello, Dart!');
+}
+```
+<!-- {: data-highlight="main()"} -->
+````
+
+**Bad:** the tint lands on the payload call instead of the entry point.
+
+````md
+### Hello world
+
+```dart
+void main() {
+  print('Hello, Dart!');
+}
+```
+<!-- {: data-highlight="print("} -->
+````
+
 ### code/no-install-highlight
 
 🤖 Check: `code/no-install-highlight`.
 
-An H3 titled `Install` carries no `data-highlight`. The commands in that card are the whole message; tinting a URL, flag or package name adds noise. Installation steps that teach a named option belong in a separate card.
+- An H3 titled `Install` carries no `data-highlight`: the commands are the whole message, so tinting a URL, flag or package name adds noise.
+- Installation steps that teach a named option belong in a separate card.
+- On other install cards (`Installing React`, `Install a package`), tint the taught command or option — never a trailing package list as one token (`react react-dom`).
 
 ````md
 ### Install
@@ -190,7 +229,13 @@ curl -fsSL https://bun.com/install | bash
 
 🤖 Check: `code/data-highlight-in-block`.
 
-Give every code block whose subject is named in its H3 a highlight: if the card is "Select lists", tint the `select_by_*` methods; if it is "Print a range", tint `-r 2:4`. Highlight what changes behaviour; tint the command name only when the command itself is the lesson. Tint the complete token the card teaches (`caps-type()`, `border-radius`), never a half token (`caps`, `-radius`). One token is usually enough; a card about sibling methods can tint up to four, semicolon-separated. Skip blocks that are a whole workflow or whose subject has no named token.
+Give every code block whose subject is named in its H3 a highlight.
+
+- "Select lists" → tint the `select_by_*` methods; "Print a range" → tint `-r 2:4`.
+- Highlight what changes behaviour; tint the command name only when the command itself is the lesson.
+- Tint the complete token (`caps-type()`, `border-radius`), never a half token (`caps`, `-radius`). Prefer full call syntax (`e.preventDefault()`, `connection.disconnect()`, `node.blur()`).
+- One token is usually enough; sibling methods can tint up to four, semicolon-separated (`code/highlight-limit`).
+- Skip whole-workflow blocks or blocks whose subject has no named token (`code/highlight-parallel-set`).
 
 ````md
 ```python
@@ -265,6 +310,49 @@ Don't add GitHub Actions workflow YAML to a sheet unless the sheet is about GitH
 
 **Bad:** the same sheet embeds a 30-line `deploy.yml` for GitHub Pages.
 
+### content/muscle-memory-first
+
+A reference sheet is read by someone returning to the tool, not only by a newcomer. Name the five things a regular user should remember tomorrow: the default command, keybindings, execution modes, resume, and review steps. Put those cards in the first screenful, before setup detail, reference tables, configuration, and comparisons.
+
+Ask: "If a reader remembers five things from this sheet tomorrow, what are they?" Those come first. Install can still open the sheet; the next section should be daily use, not taxonomy.
+
+**Good:** shortcuts and core `agy` commands before Agent Manager, artifacts, and settings.
+
+**Bad:** shortcuts after browser control, customization, and settings reference.
+
+### content/realistic-examples
+
+Use relatable, realistic examples even when upstream docs choose a toy one. Show a task a reader might actually write — an order, a price, a cart, a form field, a date range — instead of a math identity, `foo`/`bar`, or a placeholder. Keep the API and the claim faithful to upstream; only the scenario changes.
+
+A familiar noun is enough. Don't add setup or business rules the card isn't teaching.
+
+**Good:** the example tests a helper a reader could ship.
+
+````md
+```js
+const formatPrice = (cents) =>
+  `$${(cents / 100).toFixed(2)}`
+
+await fc.assert(
+  fc.property(fc.nat(), (cents) => {
+    expect(formatPrice(cents)).toMatch(
+      /^\$\d+\.\d{2}$/
+    )
+  })
+)
+```
+````
+
+**Bad:** the upstream quick-start toy property shows no task a reader recognises.
+
+````md
+```js
+await fc.assert(
+  fc.property(fc.integer(), (n) => n + 0 === n)
+)
+```
+````
+
 ### code/highlight-parallel-set
 
 When a block lists parallel alternatives — flags, expansion forms, quote
@@ -295,18 +383,27 @@ echo "${name:0:2}"
 <!-- {: data-highlight="${name/J/j}"} -->
 ````
 
-Long reference lists with no single lesson need no highlight; the card's
-`See:` line already points to the full reference.
+Reference lists with no single lesson need no highlight — long tables of flags, or short operator sets (`&&`, `==`, `>=`) alike; the card's `See:` line already points to the full reference.
 
 ### code/highlight-card-title
 
-When an H3 names several operations, tint each one: "Start and end of unit" marks `startOf` and `endOf`; "Min and max" marks both helpers. The title is the reader's checklist, so a method named there should be visible in the block. This is the title-driven case of `code/highlight-parallel-set`.
+When an H3 names several operations, tint each one: "Start and end of unit" marks `startOf` and `endOf`; "Min and max" marks both helpers. The title is the reader's checklist.
+
+- Tint every named API present in the block (`createContext; useContext`, `memo; useMemo; useCallback`).
+- If a named API is missing (`useDebugValue` under "useId and useDebugValue"), show it or split/retitle the card — don't tint an unrelated token.
+- If an earlier card already claims that API (`createRoot`), tint this card's own API (`hydrateRoot`) — see `code/vary-highlights`.
+
+This is the title-driven case of `code/highlight-parallel-set`.
 
 ### code/highlight-call-site
 
 🤖 Check: `code/highlight-call-site`.
 
-A bare-identifier highlight should land on the call, not the import. When a block imports a helper, tint `helper(` or `.helper(` rather than `helper`, or the tint stops on the setup line. A block that only imports has no call site and is left alone.
+A bare-identifier highlight must land on a use, not an import or setup line. A block that only imports has no call site and is left alone.
+
+- When a block imports a helper, include call syntax: `helper(`, `.helper(`, `createRoot(`, `preload(`, `renderToString(`, `prerender(`, `createPortal(`.
+- For JSX components include the tag: `<Activity`, `<ViewTransition`.
+- Don't let the first match land in a comment (`# mypy`) or quoted string (`online` inside `'online'`). Use an H4 label for a caption; tokens that appear only in a comment (`# type: ignore`) are fine.
 
 ````md
 ```js
@@ -362,7 +459,7 @@ Do not add an `### Updates` or `### Upgrading` card for generic install or updat
 
 🤖 Check: `cards/short-trailing-prose`.
 
-Prose after the last block stays under 40 words; a single sentence usually suffices.
+Prose after the last block stays within 27 words; a single sentence usually suffices. If a card needs more explanation than fits, split the H3 into two cards instead of stretching the prose.
 
 ````markdown
 ### Errors
@@ -454,6 +551,10 @@ command -a
 ### workflow/verify-output-against-runtime
 
 Run the example, capture its real output, and paste it verbatim. Watch for NBSP and other invisible characters.
+
+### figures/ui-surface
+
+When a card's task happens inside a web UI, show the surface: crop a current licensed upstream screenshot (credit it in the caption) or draw a facsimile modeled on the real page with current labels. A form or dialog a reader must fill earns a figure; prose steps alone make them hunt for fields. See [Figures](figures.md#ui-screenshots-and-facsimiles).
 
 ### prose/single-line
 
@@ -616,6 +717,23 @@ Integer.parse("34")      # → {34, ""}
 Float.parse("34.1")      # → {34.1, ""}
 ```
 ````
+
+### code/output-file-comments
+
+When a command creates a predictable file, put the filename in a `#` comment inside the code block instead of naming it in the prose. Keep the prose for behaviour the filename does not show.
+
+````md
+### Sign a file
+
+```bash
+minisign -S -m release.zip
+# creates release.zip.minisig2
+```
+
+Ed25519 keys write `.minisig`; pass several files after `-m` to sign each one.
+````
+
+A created file is not command output: don't add an `#### Output` block for it, and don't turn the comment into a second command.
 
 ### frontmatter/created-at
 
@@ -793,6 +911,44 @@ key = "value" # trailing comment
 quoted = "# not a comment"
 ````
 
+### prose/define-terms
+
+When a card teaches a concept a newcomer cannot infer from the code, add one plain-language sentence before the `See:` line. Say what the idea lets you do, not just what it is called. Keep the upstream term in the heading and code; explain it in the prose. If the H3 itself names the concept, the sentence belongs in this card, not only in a snippet or the `See:` link.
+
+````md
+// Good:
+`Named` is a checklist: any object with a `name: str` fits, even without inheriting.
+
+// Bad:
+Structural typing needs no base class or inheritance.
+````
+
+Terms like *protocol*, *generic*, *ParamSpec* and *structural typing* need this sentence. Obvious mechanics do not; see `prose/omit-redundant`.
+
+### prose/explain-the-choice
+
+When trailing prose is warranted, explain the choice the code leaves open: when to use this form, its limits, defaults, or failure modes. Restating the syntax adds nothing (`prose/omit-redundant`); saying when each form applies is the paragraph's job.
+
+**Bad:** restates the code; the reader still cannot choose between forms.
+
+````md
+```dart
+int add(int a, int b) => a + b;
+```
+
+Use `=>` when the body is a single expression; it returns implicitly.
+````
+
+**Good:** states the limit that decides between the forms.
+
+````md
+```dart
+int add(int a, int b) => a + b;
+```
+
+`=>` replaces braces and `return` for a single expression. It cannot hold statements, so keep multi-step bodies in `{...}`.
+````
+
 ### prose/no-marketing
 
 A reference sheet describes its own tool. Leave out bundle-size comparisons, competitor tables and "why choose us" claims: they date quickly and read as marketing. Put a library comparison in its own snippet (eg `dayjs-vs-moment`) or link the upstream project's status page.
@@ -829,6 +985,8 @@ intro: |
 Use H4s to split an H3 into labelled segments: concept variants, topics, or reference groups. Keep labels short and use 2–4 segments.
 
 Use H4s when a card shows two or more distinct variants or workflows, or two or more code blocks. Leave a single example, a sequence of steps, or alternative syntax for one step (package managers, values of one flag) unlabelled.
+
+H4s label variants of one idea. If the segments teach different ideas, split them into separate H3 cards.
 
 ````markdown
 ### Create
@@ -891,7 +1049,7 @@ Every listed H2 needs at least two H3 cards; a footer that only lists links is e
 
 ### cards/first-h2-first-journey
 
-The opening H2 should be the reader's first journey through the tool: the everyday action, not the API taxonomy. Defer configuration details and internals to later sections.
+The opening H2 should be the reader's first journey through the tool: the everyday action, not the API taxonomy. Lead with the handful of forms worth committing to muscle memory — the ones a reader copies without thinking. Everything after that is reference: configuration, internals and rare APIs should earn their place later or be cut.
 
 ### prose/paragraphs-last
 
@@ -959,6 +1117,12 @@ Duration.fromObject({ hours: 2, minutes: 30 })
 
 Two H2 or H3 headings with the same title in one sheet produce the same anchor, so the second link jumps to the first. Rename the later card, usually with the topic it belongs to, instead of repeating the word.
 
+### headings/max-length
+
+🤖 Check: `headings/max-length`.
+
+H2 and H3 headings stay within 33 characters. Long titles wrap in card headers and crowd out the content; shorten the title, or move the detail into the card.
+
 ### frontmatter/h3-links
 
 🤖 Check: `frontmatter/h3-links`.
@@ -981,6 +1145,18 @@ If no authoritative page covers the section, use a linkless `See:` line instead 
 ````md
 See: [get](/get), [post](/post), [patch](/patch)
 See: `:help motion.txt`
+````
+
+Linkless is fine except for man pages; see `prose/see-man-link`.
+
+### prose/see-man-link
+
+🤖 Check: `prose/see-man-link`.
+
+A `See:` line that names a man page links it; never leave a bare `` `man <page>` `` command for the reader to run. Link the man7.org page for Linux man pages, or the upstream project's man site otherwise (OpenBSD for `nc(1)`).
+
+````md
+See: [lsof(8)](https://man7.org/linux/man-pages/man8/lsof.8.html)
 ````
 
 ### crosslinks/directly-related
@@ -1104,6 +1280,36 @@ End the paragraph with `See [label](url)`, using an inline Markdown link. `See t
 
 ```md
 **Renders in place.** Sharing the caller's context. See [Include](https://jinja.palletsprojects.com/en/stable/templates/#include).
+```
+
+### skill-packs/prompt-card
+
+Start each workflow card with the prompt the user types, then an H4 `What it does`, then the actions the agent takes.
+
+````md
+### Review the branch
+
+```text
+Review the RSS feed branch before merging.
+```
+
+#### What it does
+
+1. Computes the base and head SHAs.
+2. Fills the reviewer brief.
+3. Reports findings by severity.
+````
+
+### skill-packs/single-invocation
+
+🤖 Check: `skill-packs/single-invocation`.
+
+A skill-pack sheet shows one invocation form per workflow card. Put alternate harness forms in the reference table, not beside the example. The check scans `Agent skills` sheets for the same skill invoked in more than one fenced block.
+
+```md
+### Brainstorm an idea
+
+superpowers:brainstorming add an RSS feed
 ```
 
 ## Checks

@@ -37,9 +37,7 @@ test('search', async ({ page }) => {
 
   const input = page.getByPlaceholder('Search...')
 
-  // The search widget attaches asynchronously (after an IntersectionObserver
-  // and a dynamic import), and marks the input as a combobox when ready.
-  // If the dev server is slow to serve the module, navigate afresh and retry.
+  // Search widget attaches asynchronously; retry navigation.
   await expect(async () => {
     await page.goto('/')
     await expect(input).toHaveAttribute('role', 'combobox', { timeout: 10_000 })
@@ -134,9 +132,15 @@ test('logo tiles expose sheet titles as accessible names', async ({ page }) => {
   ).toHaveAccessibleName('Bash scripting')
   await expect(
     featured
-      .locator('[data-slug="intl-datetime"]')
-      .getByRole('img', { name: 'Intl.DateTimeFormat' })
-  ).toHaveAccessibleName('Intl.DateTimeFormat')
+      .locator('[data-slug="rattle"]')
+      .getByRole('img', { name: 'Rattle' })
+  ).toHaveAccessibleName('Rattle')
+
+  for (const logo of await featured.locator('img').all()) {
+    const box = await logo.boundingBox()
+    expect(box?.width).toBeGreaterThanOrEqual(24)
+    expect(box?.height).toBeGreaterThanOrEqual(24)
+  }
 
   await page.goto('/bash')
   await expect(

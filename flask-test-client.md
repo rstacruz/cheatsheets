@@ -9,7 +9,7 @@ parent: /flask
 description: 'Call `app.test_client()` to test Flask routes in-process; use `client.post("/hello", json={"name": "Ada"})` for JSON requests.'
 last_verified_with: "Flask 3.1.3."
 created_at: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-13
 links:
   - title: Testing Flask applications
     url: https://flask.palletsprojects.com/en/stable/testing/
@@ -50,7 +50,7 @@ response = client.post(
 
 #### Output
 
-```text
+```json
 {"hello":"Ada"}
 ```
 

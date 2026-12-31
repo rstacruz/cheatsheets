@@ -4,9 +4,9 @@ subtitle: Documentation theme for Astro
 logo: { src: /assets/logos/astro.svg }
 category: JavaScript libraries
 created_at: 2026-11-27
-updated: 2026-11-27
-last_verified_at: 2026-11-27
-last_verified_with: "Starlight 0.43.2, Astro 7.4.13."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "Starlight 0.43.4, Astro 7.5.3."
 tier: t2
 fragments:
   - "starlight"
@@ -300,7 +300,7 @@ See: [Badges](https://starlight.astro.build/guides/sidebar/#badges)
 
 ```md
 :::note
-The CLI needs Node 22 or newer.
+The CLI needs Node 22.23.4 or newer.
 :::
 ```
 <!-- {: data-highlight=":::note"} -->
@@ -578,7 +578,7 @@ starlight({
 ```
 <!-- {: data-highlight="pagefind: false"} -->
 
-Starlight indexes the site with Pagefind at build time, so search is missing in `dev` and appears in `preview`. Set `pagefind: false` to remove the UI and index.
+Pagefind indexes at build time, so search works in `preview`; in `dev`, opening it shows a warning. `pagefind: false` removes the UI and index.
 
 See: [Site search](https://starlight.astro.build/guides/site-search/)
 

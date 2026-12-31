@@ -8,7 +8,6 @@
   "moment-timezone#Install#data-highlight=\"from 'moment-timezone'\"",
   "moment-timezone#Install#data-highlight=\"npm install\"",
   "ollama#Install#data-highlight=\"install.sh\"",
-  "orca#Install#data-highlight=\"brew install\"",
   "orca-cli#Install#data-highlight=\"brew install\"",
   "paseo-cli#Install#data-highlight=\"npm install\"",
   "playwright-js#Install#data-highlight=\"npm install\"",

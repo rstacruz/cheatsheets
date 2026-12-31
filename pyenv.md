@@ -7,7 +7,7 @@ created_at: 2026-11-21
 updated: 2026-11-21
 last_verified_at: 2026-11-22
 last_verified_with: "pyenv 2.8.15."
-tier: t2
+tier: t3
 fragments:
   - "pyenv install"
   - "pyenv global"
@@ -71,7 +71,7 @@ exec "$SHELL"
 ```
 <!-- {: data-highlight="--install"} -->
 
-This adds the init lines to the shell rc and puts shims first on `PATH`. For manual setup, use `eval "$(pyenv init - bash)"` in the interactive rc.
+This adds init lines to the shell rc and puts shims first on `PATH`. For manual setup, use `eval "$(pyenv init - bash)"` in the interactive rc.
 
 See: [pyenv init](https://github.com/pyenv/pyenv/blob/master/COMMANDS.md#pyenv-init)
 
@@ -311,8 +311,6 @@ pyenv install 3.12.16
 pyenv global 3.12.16
 pyenv uninstall 3.12.15
 ```
-
-Install the new patch release, move the version files, then remove the old one.
 
 See: [pyenv latest](https://github.com/pyenv/pyenv/blob/master/COMMANDS.md#pyenv-latest)
 

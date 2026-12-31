@@ -3,10 +3,9 @@ title: Bash scripting
 subtitle: Shell scripting language
 logo: { src: /assets/logos/bash.svg }
 category: Shell
-tags: [Featured]
 created_at: 2012-03-16
-updated: 2026-11-24
-last_verified_at: 2026-11-24
+updated: 2026-12-29
+last_verified_at: 2026-12-29
 last_verified_with: "Bash 5.3, Bash 5.3.20."
 tier: t2
 fragments:
@@ -15,7 +14,7 @@ fragments:
   - "$(pwd)"
   - "${name}"
   - "${food:-Cake}"
-  - "[[ -z \"$x\" ]]"
+  - "[[ -z STR ]]"
   - "get_name()"
   - "while true"
   - "trap traperr ERR"
@@ -719,7 +718,7 @@ Fruits=("${Fruits[@]}" "Watermelon")    # Push
 Fruits+=('Watermelon')                  # Also push
 Fruits=("${Fruits[@]/Ap*/}")            # Blank matching elements
 unset 'Fruits[2]'                       # Remove one item
-Fruits=("${Fruits[@]}")                 # Duplicate
+Fruits=("${Fruits[@]}" "${Fruits[@]}")  # Duplicate
 Fruits=("${Fruits[@]}" "${Veggies[@]}") # Concatenate
 mapfile -t lines < datafile             # One line per element
 ```
@@ -771,9 +770,9 @@ echo "${sounds[dog]}" # Dog's sound
 echo "${sounds[@]}"   # All values
 echo "${!sounds[@]}"  # All keys
 echo "${#sounds[@]}"  # Number of elements
-unset sounds[dog]     # Delete dog
+unset 'sounds[dog]'   # Delete dog
 ```
-<!-- {: data-highlight="${#sounds[@]}; unset sounds[dog]"} -->
+<!-- {: data-highlight="${#sounds[@]}; unset 'sounds[dog]'"} -->
 
 See: [Arrays](https://www.gnu.org/software/bash/manual/html_node/Arrays.html)
 
@@ -1001,13 +1000,13 @@ See: [Conditional constructs](https://www.gnu.org/software/bash/manual/html_node
 ### Source relative
 
 ```bash
-source "${BASH_SOURCE[0]%/*}/../share/foo.sh"
+source "$(dirname "${BASH_SOURCE[0]}")/../share/foo.sh"
 ```
-<!-- {: data-highlight="${BASH_SOURCE[0]%/*}"} -->
+<!-- {: data-highlight="BASH_SOURCE"} -->
 
 `BASH_SOURCE` points at the file even when the script is sourced.
 
-Bash 5.3 adds `source -p dirs` to search a colon-separated list instead of `$PATH`.
+Bash 5.3 adds `source -p dirs file` to search `dirs` instead of `$PATH`.
 
 See: [BASH_SOURCE](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-BASH_005fSOURCE)
 
@@ -1018,10 +1017,10 @@ printf "Hello %s, I'm %s" Sven Olga
 #=> Hello Sven, I'm Olga
 
 printf "1 + 1 = %d" 2
-#=> "1 + 1 = 2"
+#=> 1 + 1 = 2
 
 printf "This is how you print a float: %f" 2
-#=> "This is how you print a float: 2.000000"
+#=> This is how you print a float: 2.000000
 
 printf '%s\n' '#!/bin/bash' 'echo hello' >file
 # format string is applied to each group of arguments
@@ -1035,7 +1034,7 @@ See: [The printf builtin](https://www.gnu.org/software/bash/manual/html_node/Bas
 
 ```bash
 echo "Welcome To Devhints" | tr '[:lower:]' '[:upper:]'
-WELCOME TO DEVHINTS
+#=> WELCOME TO DEVHINTS
 ```
 <!-- {: data-highlight="tr '[:lower:]' '[:upper:]'"} -->
 
@@ -1067,7 +1066,7 @@ dir=${BASH_SOURCE[0]%/*}
 ```
 <!-- {: data-highlight="dir=${BASH_SOURCE[0]%/*}"} -->
 
-`BASH_SOURCE` is the path as invoked; `shopt -s bash_source_fullpath` (bash 5.3) makes it absolute.
+`BASH_SOURCE` is the path as invoked; `bash -O bash_source_fullpath` (bash 5.3) records full paths.
 
 See: [BASH_SOURCE](https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-BASH_005fSOURCE)
 
@@ -1191,7 +1190,7 @@ See: [The read builtin](https://www.gnu.org/software/bash/manual/html_node/Bash-
 | `$EPOCHSECONDS`    | Seconds since the Unix epoch           |
 | `$SRANDOM`         | 32-bit random number                   |
 
-See [Special parameters](https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html).
+See: [Special parameters](https://www.gnu.org/software/bash/manual/html_node/Special-Parameters.html)
 
 ### Go to previous directory
 

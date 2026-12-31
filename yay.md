@@ -5,8 +5,8 @@ logo: { src: /assets/logos/archlinux.svg }
 category: Package managers
 created_at: 2026-11-22
 updated: 2026-11-22
-last_verified_at: 2026-11-22
-last_verified_with: "yay v13.0.0."
+last_verified_at: 2026-12-14
+last_verified_with: "yay v13.1.0."
 tier: t2
 fragments:
   - "yay"

@@ -14,6 +14,16 @@ Prefer, in order:
 2. **A generic glyph** — an `icon-park-outline` icon for a topic with no brand.
 3. **An Iconify set icon** — last resort. No t1/t2 sheet currently uses one.
 
+### Fetch the brand mark first
+
+Before reaching for a glyph, look for the real mark: the project homepage's logo or icon assets, the GitHub organisation avatar, the repository's public logo or app icon files, then Simple Icons.
+
+- If only a wide horizontal logo exists, crop the square mark out of it: keep the defs and gradients, drop the wordmark paths, and set a square `viewBox` around the mark.
+- Prefer SVG. When the brand publishes raster only (press kit or app icon), a square PNG or WebP downscaled to at most 512px is fine; validation reads its pixel dimensions instead of a `viewBox`.
+- Save the result as a new file under `public/assets/logos/` and record the source URL in the pull request description.
+
+Use a glyph only when no brand mark can be found; say so in the pull request when that happens.
+
 ### Images
 
 ```yaml
@@ -25,10 +35,12 @@ logo: { src: /assets/logos/codex-v2.svg, mono: true }
   sources that usually work:
   - [Simple Icons](https://simpleicons.org/) — `https://cdn.simpleicons.org/<slug>`.
   - [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) for AWS services.
-- Save it as `public/assets/logos/<name>.svg`. File names are lowercase and
-  hyphenated: `nextjs.svg`, `csharp.svg`, `s3.svg`.
+- Save it as `public/assets/logos/<name>.svg` (or `<name>.png` / `<name>.webp`
+  for a raster-only mark). File names are lowercase and hyphenated:
+  `nextjs.svg`, `csharp.svg`, `s3.svg`, `rex.png`.
 - Keep the `viewBox`, remove scripts and external references, and strip any
   wordmark framing.
+- Prefer a `viewBox` with no fixed `width` or `height`. If dimensions are needed, use absolute units; relative units like `1em` shrink inside the card's image slot.
 - Add `mono: true` when the artwork is fixed dark; it is inverted in dark mode.
 - Reuse one file across a family: `git.svg` for `git`, `git-stash`,
   `git-rebase`, and the other `git-*` sheets.
@@ -88,10 +100,11 @@ A mark may appear on at most **3 non-snippet cheatsheets**.
 pnpm vitest run src/lib/sheetValidation/logos.test.ts
 ```
 
-The check verifies that every declared mark resolves, every file exists and has
-a `viewBox`, every `viewBox` is between `0.8` and `1.25`, every t1/t2/t3 sheet
-has a mark, every featured sheet has one, and no mark appears on more than 3
-non-snippet cheatsheets. `pnpm build` also resolves every mark.
+The check verifies that every declared mark resolves, every file exists and is
+square (SVG `viewBox` or PNG/WebP pixel dimensions, ratio between `0.8` and
+`1.25`), every tiered (t1–t4) sheet has a mark, every featured sheet has one, and
+no mark appears on more than 3 non-snippet cheatsheets. `pnpm build` also
+resolves every mark.
 
 ## Examples
 
@@ -102,3 +115,4 @@ non-snippet cheatsheets. `pnpm build` also resolves every mark.
 | `intl-numberformat`  | glyph `list-numbers`      |
 | `aws-s3`             | image `s3.svg`            |
 | `nextjs`             | image `nextjs.svg`        |
+| `rex`                | image `rex.png`           |

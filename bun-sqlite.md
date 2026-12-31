@@ -9,7 +9,7 @@ category: Node.js
 logo: { src: /assets/logos/bun-v2.svg }
 created_at: 2026-12-03
 updated: 2026-12-03
-last_verified_at: 2026-12-03
+last_verified_at: 2026-12-15
 last_verified_with: "Bun 1.4.5."
 links:
   - title: SQLite

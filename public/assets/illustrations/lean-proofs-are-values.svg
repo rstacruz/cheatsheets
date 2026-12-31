@@ -1,0 +1,24 @@
+<svg class="lean-proofs" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" role="img" aria-label="Syntax breakdown of a Lean proof: p is a proposition, hp is a proof of p, and hp is returned as the proof.">
+  <style>
+    .lean-proofs .panel { fill: var(--card); stroke: var(--border); }
+    .lean-proofs .code { font-family: var(--font-mono); font-size: 13px; fill: var(--foreground); }
+    .lean-proofs .kw { fill: var(--primary); }
+    .lean-proofs .underline { stroke: var(--primary); stroke-width: 2; stroke-linecap: round; stroke-opacity: .55; }
+    .lean-proofs .label { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+    .lean-proofs .note { font-family: var(--font-body); font-size: 8px; fill: var(--muted-foreground); }
+  </style>
+
+  <rect class="panel" x="12" y="16" width="396" height="48" rx="6" />
+  <text class="code" x="32" y="46"><tspan class="kw">example</tspan> (p : <tspan class="kw">Prop</tspan>) (hp : p) : p := hp</text>
+
+  <line class="underline" x1="102.2" y1="76" x2="164.6" y2="76" />
+  <line class="underline" x1="188" y1="76" x2="234.8" y2="76" />
+  <line class="underline" x1="305" y1="76" x2="320.6" y2="76" />
+
+  <text class="label" x="133.4" y="88" text-anchor="middle">Proposition</text>
+  <text class="note" x="133.4" y="101" text-anchor="middle">a type</text>
+  <text class="label" x="211.4" y="88" text-anchor="middle">Proof</text>
+  <text class="note" x="211.4" y="101" text-anchor="middle">a value</text>
+  <text class="label" x="312.8" y="88" text-anchor="middle">Returned proof</text>
+  <text class="note" x="312.8" y="101" text-anchor="middle">the body</text>
+</svg>

@@ -6,7 +6,7 @@ category: Apps
 last_verified_with: "macOS 27.2.1."
 created_at: 2012-03-16
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   macOS administration from the shell: launchd services, DNS and Spotlight maintenance, Finder defaults, and bundled utilities.
 links:

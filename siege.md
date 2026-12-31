@@ -3,7 +3,7 @@ title: Siege
 subtitle: HTTP load testing tool
 logo: { set: icon-park-outline, name: speed }
 category: Networking
-tier: t3
+tier: t4
 last_verified_with: "Siege 4.2.2."
 created_at: 2016-08-25
 updated: 2026-11-26

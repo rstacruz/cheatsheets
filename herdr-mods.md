@@ -4,9 +4,9 @@ subtitle: JavaScript panels for Herdr
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 created_at: 2026-12-04
-updated: 2026-12-04
-last_verified_at: 2026-12-04
-last_verified_with: "Herdr app 0.1.18."
+updated: 2026-12-28
+last_verified_at: 2026-12-28
+last_verified_with: "Herdr app 0.1.21."
 tier: t1
 fragments:
   - "mods/hello/"
@@ -107,22 +107,22 @@ See: [herdr.d.ts](https://github.com/herdrdev/herdr-app/blob/master/defaults/her
 ### Check and reload
 
 ```bash
-# check the mod
+# render once to validate the mod view
 herdr-app check ~/.config/herdr-app/mods/hello
 ```
 <!-- {: data-highlight="herdr-app check"} -->
 
 ```bash
-# show file and mod errors
+# list layout, overlays, and file/mod errors
 herdr-app status
 ```
 
 ```bash
-# capture the real frame
+# save the real window frame to a PNG
 herdr-app shot /tmp/window.png
 ```
 
-Saving reloads every copy in place. `check` renders the mod once; `status` lists file and mod errors; `shot` captures the real frame, even when covered.
+Saving reloads every copy in place. `shot` works even when covered.
 
 See: [Mods guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#changing-things-safely)
 
@@ -135,7 +135,7 @@ See: [Mods guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGE
   "content": { "mod": "hello" } }
 ```
 
-A layout block points at the mod folder by name. Give each node a unique `id`; layouts can place the same mod beside terminals or in a floating block.
+A layout block points at the mod folder by name. Give each node a unique `id`; layouts place the mod beside terminals or in a floating block.
 
 See: [Layouts guide](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#layouts-layoutsnamejson)
 

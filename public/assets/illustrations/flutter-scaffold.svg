@@ -1,0 +1,33 @@
+<svg class="ill-flutter-scaffold" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-flutter-scaffold .region { fill: var(--background); stroke: var(--border); stroke-width: 1.2; }
+    .ill-flutter-scaffold .phone { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-flutter-scaffold .bar { fill: var(--card); stroke: var(--primary); stroke-width: 1.2; }
+    .ill-flutter-scaffold .fab { fill: var(--primary); stroke: var(--primary); }
+    .ill-flutter-scaffold .fab-plus { stroke: var(--card); stroke-width: 2.4; stroke-linecap: round; }
+    .ill-flutter-scaffold .leader { stroke: var(--muted-foreground); stroke-width: 1; }
+    .ill-flutter-scaffold .ink { fill: var(--foreground); }
+    .ill-flutter-scaffold .mute { fill: var(--muted-foreground); }
+    .ill-flutter-scaffold text { font-family: var(--font-body); font-size: 11px; }
+    .ill-flutter-scaffold .mono { font-family: var(--font-mono); font-size: 10px; }
+  </style>
+
+  <!-- Phone outline -->
+  <rect class="phone" x="55" y="10" width="150" height="180" rx="14" />
+
+  <!-- AppBar region -->
+  <rect class="bar" x="66" y="21" width="128" height="30" rx="5" />
+  <text class="ink mono" x="130" y="40" text-anchor="middle">AppBar</text>
+
+  <!-- Body region -->
+  <rect class="region" x="66" y="57" width="128" height="122" rx="5" />
+  <text class="mute mono" x="130" y="88" text-anchor="middle">body</text>
+
+  <!-- Floating action button -->
+  <circle class="fab" cx="176" cy="156" r="16" />
+  <path class="fab-plus" d="M176 149v14M169 156h14" fill="none" />
+
+  <!-- FAB label leads out of the phone to the right -->
+  <line class="leader" x1="192" y1="156" x2="216" y2="156" />
+  <text class="ink mono" x="222" y="160">floatingActionButton</text>
+</svg>

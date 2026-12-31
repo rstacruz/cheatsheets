@@ -1,0 +1,56 @@
+<svg class="scikit-cluster" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="KMeans groups four points into two clusters without labels; fit_predict returns cluster ids and learned centres">
+  <style>
+    .scikit-cluster .panel { fill: var(--card); stroke: var(--border); }
+    .scikit-cluster .heading { font-family: var(--font-body); font-size: 10px; font-weight: 600; fill: var(--muted-foreground); }
+    .scikit-cluster .caption { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-cluster .mono { font-family: var(--font-mono); font-size: 9px; fill: var(--muted-foreground); }
+    .scikit-cluster .call { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .scikit-cluster .centre-label { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .scikit-cluster .unlabeled { fill: var(--muted-foreground); }
+    .scikit-cluster .cluster-a { fill: var(--primary); }
+    .scikit-cluster .cluster-b { fill: var(--foreground); }
+    .scikit-cluster .arrow { stroke: var(--primary); stroke-width: 2; fill: none; }
+    .scikit-cluster .head { fill: var(--primary); }
+    .scikit-cluster .centre { stroke: var(--primary); stroke-width: 2; stroke-linecap: round; fill: none; }
+    .scikit-cluster .tick { stroke: var(--muted-foreground); stroke-width: 1; fill: none; }
+  </style>
+
+  <!-- LEFT panel: data x 0..11 -> px 42..124, y 0..11 -> py 141..59 -->
+  <text class="heading" x="83" y="30" text-anchor="middle">BEFORE</text>
+  <rect class="panel" x="28" y="45" width="110" height="110"></rect>
+
+  <path class="tick" d="M42 155 v-5 M83 155 v-5 M124 155 v-5 M28 141 h5 M28 100 h5 M28 59 h5"></path>
+  <text class="mono" x="18" y="62" text-anchor="middle">y</text>
+  <text class="mono" x="83" y="168" text-anchor="middle">x</text>
+
+  <circle class="unlabeled" cx="42" cy="141" r="4.5"></circle>
+  <circle class="unlabeled" cx="42" cy="133.5" r="4.5"></circle>
+  <circle class="unlabeled" cx="116.5" cy="66.5" r="4.5"></circle>
+  <circle class="unlabeled" cx="116.5" cy="59" r="4.5"></circle>
+  <text class="caption" x="83" y="186" text-anchor="middle">no labels</text>
+
+  <!-- Arrow: right panel centreline y=100, head on right panel border x=282 -->
+  <line class="arrow" x1="154" y1="100" x2="274" y2="100"></line>
+  <path class="head" d="M282 100 l-10 -5 v10 z"></path>
+  <text class="call" x="218" y="88" text-anchor="middle">.fit_predict(...)</text>
+
+  <!-- RIGHT panel: data x 0..11 -> px 296..378, y 0..11 -> py 141..59 -->
+  <text class="heading" x="337" y="30" text-anchor="middle">AFTER</text>
+  <rect class="panel" x="282" y="45" width="110" height="110"></rect>
+
+  <path class="tick" d="M296 155 v-5 M337 155 v-5 M378 155 v-5 M282 141 h5 M282 100 h5 M282 59 h5"></path>
+  <text class="mono" x="272" y="62" text-anchor="middle">y</text>
+  <text class="mono" x="337" y="168" text-anchor="middle">x</text>
+
+  <circle class="cluster-a" cx="296" cy="141" r="4.5"></circle>
+  <circle class="cluster-a" cx="296" cy="133.5" r="4.5"></circle>
+  <circle class="cluster-b" cx="370.5" cy="66.5" r="4.5"></circle>
+  <circle class="cluster-b" cx="370.5" cy="59" r="4.5"></circle>
+
+  <!-- Centres at (0, 0.5) and (10, 10.5) -->
+  <path class="centre" d="M291 137.2 h10 M296 132.2 v10"></path>
+  <path class="centre" d="M365.5 62.8 h10 M370.5 57.8 v10"></path>
+  <text class="centre-label" x="308" y="140.5">centre</text>
+
+  <text class="caption" x="337" y="186" text-anchor="middle">group ids + centres</text>
+</svg>

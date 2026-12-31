@@ -8,7 +8,7 @@ intro: |
 links:
   - title: QUnit documentation
     url: https://qunitjs.com/
-tier: t3
+tier: t4
 last_verified_with: "QUnit 3.0.0."
 created_at: 2014-09-30
 updated: 2026-11-26

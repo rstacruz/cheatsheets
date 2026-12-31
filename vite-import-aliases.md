@@ -7,9 +7,10 @@ category: Build tools
 layout: snippet
 parent: /vite
 description: "Set `resolve.alias` with `fileURLToPath(new URL('./src', import.meta.url))` to import files as `@/lib/date.js`."
-last_verified_with: "Vite 8.3.8, Node 26.13.1."
+last_verified_at: 2026-12-28
+last_verified_with: "Vite 8.4.6, Node 26.15.1."
 created_at: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-28
 links:
   - title: resolve.alias
     url: https://vite.dev/config/shared-options#resolve-alias
@@ -100,7 +101,7 @@ resolve: {
 ```
 <!-- {: data-highlight="new URL('./src', import.meta.url)"} -->
 
-**Uses an absolute target.** A relative value is used as-is, so dev fails with `Failed to resolve import …` and build warns or fails with `Could not load ./src/…`. See [resolve.alias](https://vite.dev/config/shared-options#resolve-alias).
+**Uses an absolute target.** A relative value is used as-is, so the build warns it `was not an absolute path` and may duplicate modules for the same file. See [resolve.alias](https://vite.dev/config/shared-options#resolve-alias).
 
 ### Add a second alias
 <!-- {: .-snippet} -->

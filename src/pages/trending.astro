@@ -1,0 +1,62 @@
+---
+import { site } from '~/config'
+import { getPages } from '~/lib/page'
+import { getTrendingMonthPages, getTrendingPages } from '~/lib/trending'
+import { sectionHeadingStyles, typeStyles } from '~/styles/CommonStyles'
+import BaseLayout from '~/components/BaseLayout.astro'
+import TopNav from '~/components/TopNav.astro'
+import FeaturedPages from '~/components/V2017Home/FeaturedPages.astro'
+import TrendingPages from '~/components/V2017Home/TrendingPages.astro'
+import SEO from '~/components/SEO/SEO.astro'
+
+const pages = await getPages()
+const trendingPages = getTrendingPages(pages)
+const monthPages = getTrendingMonthPages(pages)
+const monthLabel = new Date().toLocaleDateString('en-US', {
+  month: 'short',
+  year: 'numeric'
+})
+
+const t = {
+  title: 'Trending',
+  description:
+    'What developers are reading this week, and what stayed popular this month.'
+}
+
+const styles = {
+  body: 'V2017Sheet__body max-w-home p-6 md:px-8 mx-auto'
+}
+
+const headingStyles = {
+  root: 'SiteHeading__root my-12 text-center',
+  h1: `SiteHeading__h1 ${typeStyles.manrope} text-5xl text-heading`
+}
+---
+
+<BaseLayout>
+  <Fragment slot="head">
+    <SEO
+      title="Trending — Devhints.io cheatsheets"
+      links={{ canonical: `${site.url}/trending` }}
+      meta={{ description: t.description }}
+    />
+  </Fragment>
+  <TopNav noEdit noShare />
+  <div class={styles.body}>
+    <div class={headingStyles.root}>
+      <h1 class={headingStyles.h1}>{t.title}</h1>
+    </div>
+    <div role="main">
+      <FeaturedPages pages={trendingPages.slice(0, 2)} />
+      <h2 class={sectionHeadingStyles.root}>Trending this week</h2>
+      <TrendingPages pages={trendingPages} showNotes />
+
+      {monthPages.length > 0 && (
+        <>
+          <h2 class={sectionHeadingStyles.root}>Trending {monthLabel}</h2>
+          <TrendingPages pages={monthPages} showNotes />
+        </>
+      )}
+    </div>
+  </div>
+</BaseLayout>

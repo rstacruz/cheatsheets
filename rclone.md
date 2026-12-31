@@ -8,7 +8,7 @@ category: Networking
 created_at: 2025-11-24
 updated: 2026-11-24
 last_verified_with: "rclone 1.76.0."
-tier: t3
+tier: t4
 intro: |
   rclone syncs files between cloud storage, local disks, and remote servers. This reference covers remotes, transfers, and common flags.
 links:

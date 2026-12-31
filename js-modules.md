@@ -8,7 +8,7 @@ weight: -3
 created_at: 2026-10-04
 updated: 2026-11-25
 last_verified_with: "ECMAScript 2026, Node.js 26.13.1."
-tier: t3
+tier: t4
 intro: |
   ES modules (ESM) use `import` and `export`; each module is its own file.
 links:

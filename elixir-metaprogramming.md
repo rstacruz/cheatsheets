@@ -6,7 +6,7 @@ category: Elixir
 last_verified_with: "Elixir 1.20.5."
 created_at: 2016-06-19
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   Elixir metaprogramming: quote and unquote, macro definitions, and compile-time environment access.
 links:

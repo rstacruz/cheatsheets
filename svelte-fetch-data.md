@@ -7,7 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /svelte
 description: "Run `fetch('/api/user')` inside `$effect` to load data once on mount; the effect tracks no state, and SvelteKit projects use `load` instead."
-last_verified_with: "Svelte 5.59.2."
+last_verified_at: 2026-12-28
+last_verified_with: "Svelte 5.63.0."
 created_at: 2026-11-26
 updated: 2026-11-28
 links:
@@ -74,7 +75,7 @@ links:
 {/if}
 ```
 
-**Keeps all three states explicit.** An async function keeps the flow readable and `finally` always clears the spinner; see [Await blocks](https://svelte.dev/docs/svelte/await) for the `{#await}` alternative to these three states.
+**Keeps all three states explicit.** An async function keeps the flow readable and `finally` clears the spinner; see [Await blocks](https://svelte.dev/docs/svelte/await) for the `{#await}` alternative to three states.
 
 ### Cancel on cleanup
 <!-- {: .-snippet} -->

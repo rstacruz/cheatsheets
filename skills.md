@@ -2,11 +2,10 @@
 title: Agent skills
 subtitle: On-demand agent instructions
 logo: { set: icon-park-outline, name: layers }
-category: Agents
-tags: [Featured]
+category: Agent skills
 created_at: 2026-11-11
-updated: 2026-12-05
-last_verified_at: 2026-12-05
+updated: 2026-12-31
+last_verified_at: 2026-12-31
 last_verified_with: "Agent Skills specification (unversioned), Claude Code 2.1.332, Codex 0.172.0."
 tier: t2
 fragments:

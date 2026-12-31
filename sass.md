@@ -18,7 +18,7 @@ intro: |
 links:
   - title: Sass documentation
     url: https://sass-lang.com/documentation
-tier: t3
+tier: t4
 last_verified_with: "Dart Sass 1.108.2."
 ---
 

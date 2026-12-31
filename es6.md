@@ -7,7 +7,7 @@ parent: /javascript
 last_verified_with: "ECMAScript 2018."
 created_at: 2015-01-20
 updated: 2026-11-25
-tier: t3
+tier: t4
 weight: -10
 intro: |
   A quick overview of new JavaScript features in ES2015, ES2016, ES2017, ES2018 and beyond.

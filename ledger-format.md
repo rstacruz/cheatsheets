@@ -6,7 +6,7 @@ category: Plain-text accounting
 last_verified_with: "Ledger 3.4.1."
 created_at: 2015-12-04
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   [Ledger](https://ledger-cli.org/) stores double-entry transactions in plain-text journals. This sheet covers journal syntax, balance assertions, account names, and directives.
 links:

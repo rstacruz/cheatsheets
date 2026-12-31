@@ -6,7 +6,7 @@ category: Linux
 last_verified_with: "GNU coreutils 9.12, procps-ng 4.0.7, util-linux 2.42.4, sudo 1.9.17p2."
 created_at: 2012-03-16
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   Linux commands for files, processes, disks, and sudo. This reference covers the everyday tools from coreutils, procps, and util-linux.
 links:

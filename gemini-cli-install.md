@@ -7,16 +7,16 @@ category: Agents
 layout: snippet
 parent: /gemini-cli
 description: 'Install with `npm install -g @google/gemini-cli`, run once with `npx @google/gemini-cli`, or use Homebrew; Node 20+ is required.'
-last_verified_with: "Gemini CLI 0.72.0."
+last_verified_with: "Gemini CLI 0.73.0."
 created_at: 2026-12-02
-updated: 2026-12-02
-last_verified_at: 2026-12-02
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 fragments:
   - "npm install -g"
   - "npx @google"
   - "brew install"
   - "gemini --version"
-  - "0.72.0"
+  - "0.73.0"
   - "@preview"
   - "@nightly"
   - "Node 20+"
@@ -98,7 +98,7 @@ gemini --version
 #### Output
 
 ```text
-0.72.0
+0.73.0
 ```
 
 **Prints the installed version.** Reinstall with `npm install -g @google/gemini-cli@latest` to move to the latest stable release. See [installation](https://geminicli.com/docs/get-started/installation/).

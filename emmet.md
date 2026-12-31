@@ -5,11 +5,10 @@ description: "Emmet abbreviations: HTML and CSS nesting, numbering and attribute
 subtitle: HTML abbreviation expander
 logo: { src: /assets/logos/emmet.svg }
 category: Markup
-prism_languages: [html, css]
 last_verified_with: "Emmet 2.4."
 created_at: 2018-12-07
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   Emmet is a markup language for expanding CSS rules into HTML
 links:

@@ -26,10 +26,10 @@ export const SheetLogoSchema = z.union([
   z.object({
     src: z
       .string()
-      .regex(/^\/assets\/logos\/[a-z0-9-]+\.svg$/, {
-        message: 'Logo src must be an SVG under /assets/logos/'
+      .regex(/^\/assets\/logos\/[a-z0-9-]+\.(?:svg|png|webp)$/, {
+        message: 'Logo src must be an SVG, PNG or WebP under /assets/logos/'
       })
-      .describe('SVG path under `/assets/logos/`.'),
+      .describe('Image path under `/assets/logos/`.'),
     mono: z
       .boolean()
       .optional()
@@ -67,7 +67,7 @@ export const SheetFrontmatterSchema = z
       .describe('One-line description shown under the title (max 5 words).'),
 
     logo: SheetLogoSchema.optional().describe(
-      'Square mark shown on homepage cards. Use `{ set, name }` for an Iconify mark or `{ src }` for an SVG under `/assets/logos/`; add `mono: true` for fixed-dark artwork.'
+      'Square mark shown on homepage cards. Use `{ set, name }` for an Iconify mark or `{ src }` for an image under `/assets/logos/`; add `mono: true` for fixed-dark artwork.'
     ),
 
     category: z
@@ -95,7 +95,7 @@ export const SheetFrontmatterSchema = z
       .string()
       .array()
       .optional()
-      .describe('`Featured` puts the sheet on the home page.'),
+      .describe('Free-form labels for the sheet.'),
     created_at: z
       .date()
       .describe('Date the sheet was first added. Required on every sheet.'),
@@ -123,13 +123,13 @@ export const SheetFrontmatterSchema = z
       .date()
       .optional()
       .describe(
-        'Date the sheet was last checked against upstream. Required for t1 and t2 sheets; never before `updated`.'
+        'Date the sheet was last checked against upstream. Required for t1, t2, and t3 sheets; never before `updated`.'
       ),
     tier: z
-      .enum(['t1', 't2', 't3'])
+      .enum(['t1', 't2', 't3', 't4'])
       .optional()
       .describe(
-        'Review tier: t1 weekly, t2 every six weeks, t3 best effort; see `_docs/tiers.md`. Snippets inherit it from `parent` and must not set it. A t1 <title> ends with the `updated` month and year.'
+        'Review tier: t1 every 14 days, t2 every 28 days, t3 every 56 days, t4 best effort; see `_docs/tiers.md`. Snippets inherit it from `parent` and must not set it. A t1, t2, or t3 title updated in the last six weeks ends with the `updated` month and year.'
       ),
     layout: z
       .enum(['snippet'])
@@ -143,7 +143,7 @@ export const SheetFrontmatterSchema = z
       .max(20)
       .optional()
       .describe(
-        'Short fragments shown muted with a bottom fade on the homepage card. Required for t1 and t2 sheets.'
+        'Short fragments shown muted with a bottom fade on the homepage card. Required for t1, t2, and t3 sheets.'
       ),
     keywords: z
       .string()
@@ -232,13 +232,13 @@ export const SheetFrontmatterSchema = z
     }
 
     if (
-      (value.tier === 't1' || value.tier === 't2') &&
+      (value.tier === 't1' || value.tier === 't2' || value.tier === 't3') &&
       !value.last_verified_at
     ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['last_verified_at'],
-        message: '`last_verified_at` is required for t1 and t2 sheets'
+        message: '`last_verified_at` is required for t1, t2, and t3 sheets'
       })
     }
 
@@ -275,11 +275,14 @@ export const SheetFrontmatterSchema = z
     }
 
     if (!value.tier) return
-    if (value.tier !== 't3' && !value.fragments) {
+    if (
+      (value.tier === 't1' || value.tier === 't2' || value.tier === 't3') &&
+      !value.fragments
+    ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['fragments'],
-        message: '`fragments` is required for t1 and t2 sheets'
+        message: '`fragments` is required for t1, t2, and t3 sheets'
       })
     }
 

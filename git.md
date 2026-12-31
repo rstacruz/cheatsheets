@@ -3,7 +3,6 @@ title: Git
 subtitle: Everyday version control
 logo: { src: /assets/logos/git.svg }
 category: Git
-tags: [Featured]
 weight: -10
 tier: t2
 fragments:
@@ -24,9 +23,9 @@ fragments:
   - "git worktree add"
   - "git bisect"
 created_at: 2013-01-08
-updated: 2026-11-23
-last_verified_at: 2026-11-23
-last_verified_with: "git 2.56.0."
+updated: 2026-12-15
+last_verified_at: 2026-12-15
+last_verified_with: "git 2.56.1."
 intro: |
   Git tracks source changes as commits on branches, synced through remotes. This reference covers the everyday commands, with links to the fuller Git sheets.
 links:
@@ -73,8 +72,6 @@ git add .
 # stage hunks one at a time
 git add -p
 ```
-
-`-p` stages hunks one at a time.
 
 See: [git add](https://git-scm.com/docs/git-add)
 
@@ -599,10 +596,6 @@ git fetch --all
 
 ```sh
 # drop stale remote refs
-```
-
-```sh
-# drop stale remote refs
 git fetch --prune
 ```
 <!-- {: data-highlight="--prune"} -->
@@ -665,10 +658,6 @@ See: [git tag](https://git-scm.com/docs/git-tag)
 ### Configure identity
 
 #### Author
-
-```sh
-# set author details
-```
 
 ```sh
 # set author name

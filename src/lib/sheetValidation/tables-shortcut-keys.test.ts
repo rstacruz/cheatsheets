@@ -14,7 +14,7 @@ type TableKind = 'option' | 'slash' | 'shortcut' | 'none'
 const OPTION = /^-{1,2}[a-z]/i
 const SLASH = /^\/[a-z]/i
 const NAMED_KEY =
-  /^(?:[CSM]-)*(?:Tab|Esc(?:ape)?|Enter|Return|Home|End|Page(?:Up|Down)|Backspace|Delete|Arrow(?:Up|Down|Left|Right)|Up|Down|Left|Right|F(?:[1-9]|1[0-2]))\b/i
+  /^(?:[CSM]-)*(?:Tab|Esc(?:ape)?|Enter|Return|Home|End|Page(?:Up|Down)|Backspace|Delete|Arrow(?:Up|Down|Left|Right)|Up|Down|Left|Right|Space|F(?:[1-9]|1[0-2]))\b/i
 
 const SHORTCUT_PATTERNS = [
   /ctrl[-+]/i,
@@ -28,6 +28,22 @@ const SHORTCUT_PATTERNS = [
   NAMED_KEY,
   /[←→↑↓]/
 ]
+const KEY_HEADER = /^(?:keys?|shortcuts?|keybinds?|keybindings?|bindings?)$/i
+const KEY_TOKEN = /^(?:.$|[A-Za-z]{2}|,\S)$/
+
+function isKeyCell(cell: string) {
+  if (KEY_TOKEN.test(cell)) return true
+  const tokens = cell.split(/\s*[/-]\s*|\s+/).filter(Boolean)
+  return (
+    tokens.length > 0 &&
+    tokens.every(
+      (token) =>
+        KEY_TOKEN.test(token) ||
+        NAMED_KEY.test(token) ||
+        SHORTCUT_PATTERNS.some((pattern) => pattern.test(token))
+    )
+  )
+}
 
 /** Strip the markup used around key names so hints compare as plain text */
 function keyText(cell: string) {
@@ -76,7 +92,7 @@ function matches(keys: string[], pattern: (key: string) => boolean) {
   return keys.length > 0 && keys.filter(pattern).length / keys.length >= 0.8
 }
 
-function classify(keys: string[]): TableKind {
+function classify(keys: string[], header: string): TableKind {
   if (matches(keys, (key) => OPTION.test(key))) return 'option'
   if (matches(keys, (key) => SLASH.test(key))) return 'slash'
   if (
@@ -86,6 +102,7 @@ function classify(keys: string[]): TableKind {
   ) {
     return 'shortcut'
   }
+  if (KEY_HEADER.test(header) && matches(keys, isKeyCell)) return 'shortcut'
   return 'none'
 }
 
@@ -114,6 +131,8 @@ function findShortcutTableClasses(source: string): Finding[] {
       (name) => name === '-shortcuts' || name === '-shortcuts-right'
     )
     const keyOnRight = classes.includes('-shortcuts-right')
+    const headerCells = cellsOf(lines[index])
+    const keyHeader = keyOnRight ? headerCells.at(-1) : headerCells[0]
     const keys: string[] = []
     for (let row = index + 2; row < end; row++) {
       if (SEP_LINE.test(lines[row].trim())) continue
@@ -122,7 +141,7 @@ function findShortcutTableClasses(source: string): Finding[] {
       if (key) keys.push(key)
     }
 
-    const kind = classify(keys)
+    const kind = classify(keys, keyHeader ?? '')
     if (kind === 'option' || kind === 'slash') {
       if (styled) {
         found.push({
@@ -141,9 +160,13 @@ function findShortcutTableClasses(source: string): Finding[] {
 }
 
 describe('tables/shortcut-keys: findShortcutTableClasses()', () => {
-  const table = (keys: string[], comment = '') =>
+  const table = (
+    keys: string[],
+    comment = '',
+    header = '| Key | Description |'
+  ) =>
     [
-      '| Key | Description |',
+      header,
       '| --- | --- |',
       ...keys.map((key) => `| ${key} | Action |`),
       '',
@@ -173,7 +196,12 @@ describe('tables/shortcut-keys: findShortcutTableClasses()', () => {
     '`Tab`',
     '<C-R>',
     '<C-[>',
-    '<Tab>'
+    '<Tab>',
+    '`Space`',
+    '`k`',
+    '`p`',
+    '<C-x>',
+    '<Esc>'
   ])('flags an unstyled shortcut row %s', (key) => {
     const input = table([key, '`⌘D`'])
     expect(findShortcutTableClasses(input)).toEqual([
@@ -188,6 +216,33 @@ describe('tables/shortcut-keys: findShortcutTableClasses()', () => {
       expect(findShortcutTableClasses(input)).toEqual([])
     }
   )
+
+  it.each(['Key', 'Keys', 'Shortcut', 'Keybind'])(
+    'flags single-letter shortcuts under a %s header',
+    (header) => {
+      const input = table(['`k`', '`p`'], '', `| ${header} | Description |`)
+      expect(findShortcutTableClasses(input)).toEqual([
+        { line: 1, text: 'add .-shortcuts to shortcut table' }
+      ])
+    }
+  )
+
+  it.each([
+    { header: 'Option', rows: ['`z`', '`c`', '`u`'] },
+    { header: 'Token', rows: ['`Y`', '`M`', '`D`'] }
+  ])(
+    'ignores single-letter values under a $header header',
+    ({ header, rows }) => {
+      expect(
+        findShortcutTableClasses(table(rows, '', `| ${header} | Description |`))
+      ).toEqual([])
+    }
+  )
+
+  it('ignores config keys with long values', () => {
+    const input = table(['`permissions.allow`', '`sandbox.mode`'])
+    expect(findShortcutTableClasses(input)).toEqual([])
+  })
 
   it('reads the last column of a -shortcuts-right table', () => {
     const input = [

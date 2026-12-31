@@ -59,7 +59,7 @@ test('typing filters in place without autocomplete suggestions', async ({
   const input = page.getByPlaceholder('Search...')
 
   await input.fill('git stash')
-  await waitForResults(page, 8)
+  await waitForResults(page, 10)
   await expect(page.getByRole('option')).toHaveCount(0)
   await expect(page).toHaveURL(/\/search$/)
 
@@ -79,7 +79,7 @@ test('a single result redirects straight to the sheet', async ({ page }) => {
 test('cards and snippets are ranked in separate sections', async ({ page }) => {
   await page.goto('/search?q=git%20stash')
 
-  await waitForResults(page, 8)
+  await waitForResults(page, 10)
   expect(await visibleSlugsInGroup(page, 'Git')).toEqual(['git-stash'])
   expect((await visibleSlugsInGroup(page, 'Recipes')).slice(0, 3)).toEqual([
     'git-stash-show',
@@ -96,7 +96,7 @@ test('clearing the query restores the original browse order', async ({
   const original = await visibleSlugsInGroup(page, 'Git')
 
   await page.goto('/search?q=git%20stash')
-  await waitForResults(page, 8)
+  await waitForResults(page, 10)
 
   const input = page.getByPlaceholder('Search...')
   await input.fill('')
@@ -110,7 +110,7 @@ test('typed refinement updates in place and Back restores the query', async ({
   page
 }) => {
   await page.goto('/search?q=git%20stash')
-  await waitForResults(page, 8)
+  await waitForResults(page, 10)
 
   const input = page.getByPlaceholder('Search...')
   await input.fill('git rebase')
@@ -125,12 +125,12 @@ test('typed refinement updates in place and Back restores the query', async ({
 
   await page.goBack()
   await expect(page).toHaveURL(/\/search\?q=git%20stash$/)
-  await waitForResults(page, 8)
+  await waitForResults(page, 10)
 })
 
 test('refining to a single hit stays on the search page', async ({ page }) => {
   await page.goto('/search?q=git%20stash')
-  await waitForResults(page, 8)
+  await waitForResults(page, 10)
 
   const input = page.getByPlaceholder('Search...')
   await input.fill('es6')
@@ -164,7 +164,7 @@ test('homepage search button submits the typed query', async ({ page }) => {
   await button.click()
 
   await expect(page).toHaveURL(/\/search\?q=git%20stash$/)
-  await waitForResults(page, 8)
+  await waitForResults(page, 10)
 })
 
 test('sheet footer search sits between comments and related posts', async ({

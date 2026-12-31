@@ -4,9 +4,9 @@ subtitle: Cursor terminal agent
 logo: { src: /assets/logos/cursor.svg, mono: true }
 category: Agents
 created_at: 2026-11-15
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "Cursor CLI 2026.11.22."
+updated: 2026-12-12
+last_verified_at: 2026-12-12
+last_verified_with: "Cursor CLI 2026.12.10."
 tier: t1
 fragments:
   - "agent"
@@ -22,6 +22,9 @@ fragments:
   - "agent login"
   - "agent status"
   - "agent update"
+  - "agent team"
+  - "agent bedrock"
+  - "agent plugin"
   - "agent sandbox"
 keywords:
   - AI assistant
@@ -58,6 +61,8 @@ irm 'https://cursor.com/install?win32=true' | iex  # Windows
 
 On macOS, Linux, and WSL the installer symlinks `agent` into `~/.local/bin`; add it to `PATH` if it is missing.
 
+`agent update --channel <cursor|prod|lab>` picks a channel. Docs now redirect to Grok Build; this sheet covers `agent`.
+
 See: [Installation](https://cursor.com/docs/cli/installation)
 
 ### Sign in
@@ -70,7 +75,7 @@ agent logout    # clear stored credentials
 ```
 <!-- {: data-highlight="agent login"} -->
 
-For scripts, export `CURSOR_API_KEY` or pass `--api-key`. `NO_OPEN_BROWSER=1 agent login` prints the URL instead of opening it.
+For scripts, export `CURSOR_API_KEY` or pass `--api-key`. `NO_OPEN_BROWSER=1 agent login` prints the URL instead of opening it. `--api-key` also accepts the `GROK_BUILD_API_KEY` env var.
 
 See: [Authentication](https://cursor.com/docs/cli/reference/authentication)
 
@@ -128,12 +133,12 @@ See: [Changelog](https://cursor.com/docs/cli/changelog)
 | `agent logout`                      | Clear stored credentials          |
 | `agent status`                      | Show auth status (`whoami`)       |
 | `agent about`                       | Version, system, and account info |
+| `agent team`                      | List or switch the active team      |
+| `agent bedrock`                   | Configure AWS Bedrock model access  |
 | --- | --- |
 | `agent models`                      | List models for this account      |
 | `agent update`                      | Update to the latest build        |
 | `agent generate-rule`               | Generate a `.cursor/rules` file   |
-| `agent uninstall-shell-integration` | Remove shell integration          |
-| `agent help [command]`              | Show help for a command           |
 
 <!-- {: .-shortcuts} -->
 
@@ -142,6 +147,7 @@ See: [Changelog](https://cursor.com/docs/cli/changelog)
 | Command                           | Description                         |
 | --------------------------------- | ----------------------------------- |
 | `agent mcp`                       | Manage MCP servers                  |
+| `agent plugin`                    | Manage plugins and marketplaces     |
 | `agent sandbox`                   | Configure the sandbox, or run in it |
 | `agent acp`                       | Run as an ACP server over stdio     |
 | `agent worker start`              | Run a private Cloud Agent worker    |
@@ -180,6 +186,7 @@ See: [Parameters](https://cursor.com/docs/cli/reference/parameters)
 | Flag                    | Description                           |
 | ----------------------- | ------------------------------------- |
 | `--api-key <key>`       | API key instead of a stored login     |
+| `-e, --endpoint <url>`    | API endpoint (or `CURSOR_API_ENDPOINT`)   |
 | `-H, --header <header>` | Add a request header, repeatable      |
 | `--approve-mcps`        | Approve every MCP server              |
 | `--trust`               | Trust the workspace without prompting |
@@ -204,7 +211,7 @@ agent -p --force "upgrade the test runner"
 ```
 <!-- {: data-highlight="-p"} -->
 
-Print mode follows session approval rules but cannot ask: allowlisted edits run, the rest is rejected.
+Print mode follows approval rules but cannot ask: allowlisted edits run, the rest is rejected.
 
 Add `--force` to run what it would reject; outside-workspace writes stay blocked.
 
@@ -439,7 +446,7 @@ See: [Changelog](https://cursor.com/docs/cli/changelog)
 
 <!-- {: .-shortcuts} -->
 
-Auto-review sandboxes shell commands and sends the rest to a classifier. Set the mode with `approvalMode`, `--auto-review`, or `/auto-review`; `--force` (or `--yolo`) runs everything `permissions.deny` and team policy allow.
+Auto-review sandboxes commands and sends the rest to a classifier. Set mode with `approvalMode`, `--auto-review`, or `/auto-review`; `--force` (or `--yolo`) runs everything `permissions.deny` and team policy allow.
 
 See: [Run modes](https://cursor.com/docs/agent/security/run-modes)
 
@@ -479,6 +486,8 @@ See: [Permissions](https://cursor.com/docs/cli/reference/permissions)
 ```bash
 agent --sandbox disabled        # use allowlist mode instead
 agent sandbox enable            # keep it on for every run
+agent sandbox disable       # back to allowlist mode (default)
+agent sandbox reset         # restore sandbox defaults
 agent sandbox run ls --network  # one command, network allowed
 ```
 <!-- {: data-highlight="--sandbox disabled; sandbox enable; --network"} -->
@@ -655,4 +664,7 @@ See: [Cloud Agent](https://cursor.com/docs/cloud-agent)
 <!-- {: .-crosslink} -->
 
 [OpenCode cheatsheet](./opencode)
+<!-- {: .-crosslink} -->
+
+[Grok Build cheatsheet](./grok-build)
 <!-- {: .-crosslink} -->

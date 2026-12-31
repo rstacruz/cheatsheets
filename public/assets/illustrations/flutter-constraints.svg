@@ -1,0 +1,37 @@
+<svg class="ill-flutter-constraints" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-flutter-constraints .parent { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-flutter-constraints .child { fill: var(--background); stroke: var(--primary); stroke-width: 1.4; }
+    .ill-flutter-constraints .arrow { fill: none; stroke: var(--primary); stroke-width: 1.8; }
+    .ill-flutter-constraints .arrow-head { fill: var(--primary); }
+    .ill-flutter-constraints .ink { fill: var(--foreground); }
+    .ill-flutter-constraints .mute { fill: var(--muted-foreground); }
+    .ill-flutter-constraints text { font-family: var(--font-body); font-size: 11px; }
+    .ill-flutter-constraints .mono { font-family: var(--font-mono); font-size: 10px; }
+    .ill-flutter-constraints .small { font-size: 9px; }
+  </style>
+  <defs>
+    <marker id="flc-down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow-head" d="M0 0L10 5L0 10z" />
+    </marker>
+    <marker id="flc-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="arrow-head" d="M0 0L10 5L0 10z" />
+    </marker>
+  </defs>
+
+  <!-- Parent and child boxes -->
+  <rect class="parent" x="60" y="15" width="300" height="170" rx="8" />
+  <rect class="child" x="155" y="70" width="130" height="60" rx="6" />
+  <text class="mute mono" x="74" y="172">parent</text>
+  <text class="ink mono" x="220" y="105" text-anchor="middle">child</text>
+
+  <!-- Constraints flow down to the child's top border -->
+  <line class="arrow" x1="200" y1="15" x2="200" y2="70" marker-end="url(#flc-down)" />
+  <text class="ink" x="192" y="44" text-anchor="end">constraints go down</text>
+  <text class="mute small" x="192" y="58" text-anchor="end">max width / height</text>
+
+  <!-- The child's chosen size flows up to the parent's top border -->
+  <line class="arrow" x1="245" y1="70" x2="245" y2="15" marker-end="url(#flc-up)" />
+  <text class="ink" x="255" y="44">size goes up</text>
+  <text class="mute small" x="255" y="58">chosen size</text>
+</svg>

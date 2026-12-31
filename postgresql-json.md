@@ -16,7 +16,7 @@ links:
     url: https://www.postgresql.org/docs/current/datatype-json.html
   - title: Indexing jsonb
     url: https://www.postgresql.org/docs/current/datatype-json.html#JSON-INDEXING
-tier: t3
+tier: t4
 ---
 
 ## Query JSON

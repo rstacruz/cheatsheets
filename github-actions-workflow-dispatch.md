@@ -6,9 +6,10 @@ category: Devops
 layout: snippet
 parent: /github-actions
 description: "Add `workflow_dispatch:` under `on:` to show a Run workflow button for manual runs on the default branch."
-last_verified_with: "GitHub Actions workflow schema, gh 2.104.0."
+last_verified_with: "GitHub Actions workflow schema, gh 2.107.0."
 created_at: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-30
+last_verified_at: 2026-12-30
 links:
   - title: workflow_dispatch
     url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch
@@ -53,7 +54,7 @@ on:
 ```
 <!-- {: data-highlight="inputs.level"} -->
 
-**Reads an input.** Use it in a step; `inputs` keeps booleans as booleans, while `github.event.inputs` converts everything to strings. See [inputs context](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#inputs-context).
+**Reads an input.** Use it in a step; `inputs` keeps booleans as booleans and other types as strings, while `github.event.inputs` converts everything to strings. See [inputs context](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#inputs-context).
 
 ### Trigger from the CLI
 <!-- {: .-snippet} -->
@@ -63,7 +64,7 @@ gh workflow run ci.yml -f level=debug
 ```
 <!-- {: data-highlight="-f level=debug"} -->
 
-**Starts a run locally.** Run it from your terminal: `-f` passes an input, and `--ref` runs another branch. See [gh workflow run](https://cli.github.com/manual/gh_workflow_run).
+**Starts a run on GitHub.** Run it from your terminal: `-f` passes an input, and `--ref` runs another branch. See [gh workflow run](https://cli.github.com/manual/gh_workflow_run).
 
 ### Wait for the run
 <!-- {: .-snippet} -->

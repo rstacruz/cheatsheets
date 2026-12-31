@@ -1,0 +1,99 @@
+<svg class="ill-numpy-views" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="A reshape views the same buffer as x, so writing through it rewrites x; a copy owns a separate buffer, so writing through it rewrites only the copy.">
+  <style>
+    .ill-numpy-views .ill-buffer {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.2;
+    }
+    .ill-numpy-views .ill-buffer-shared { stroke: var(--primary); stroke-width: 1.5; }
+    .ill-numpy-views .ill-divider { stroke: var(--border); stroke-width: 1; }
+    .ill-numpy-views .ill-name {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .ill-numpy-views .ill-num {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .ill-numpy-views .ill-num-copy { fill: var(--muted-foreground); }
+    .ill-numpy-views .ill-box {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1.2;
+    }
+    .ill-numpy-views .ill-box-view { stroke: var(--primary); stroke-width: 1.5; }
+    .ill-numpy-views .ill-code {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .ill-numpy-views .ill-link {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ill-numpy-views .ill-head { fill: var(--primary); }
+    .ill-numpy-views .ill-link-copy { stroke: var(--muted-foreground); stroke-width: 1.5; }
+    .ill-numpy-views .ill-head-copy { fill: var(--muted-foreground); }
+    .ill-numpy-views .ill-link-label {
+      fill: var(--primary);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .ill-numpy-views .ill-link-label-copy {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .ill-numpy-views .ill-note {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 10.5px;
+    }
+    .ill-numpy-views .ill-note-code {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+    }
+  </style>
+
+  <!-- Shared buffer for x, centre-top: [0,1,2,3,4,5] -->
+  <text class="ill-name" x="210" y="22" text-anchor="middle">x</text>
+  <rect class="ill-buffer ill-buffer-shared" x="126" y="32" width="168" height="28" rx="4" />
+  <path class="ill-divider" d="M154 32v28M182 32v28M210 32v28M238 32v28M266 32v28" />
+  <g class="ill-num" text-anchor="middle">
+    <text x="140" y="50">0</text><text x="168" y="50">1</text><text x="196" y="50">2</text>
+    <text x="224" y="50">3</text><text x="252" y="50">4</text><text x="280" y="50">5</text>
+  </g>
+
+  <!-- v: a view onto the same buffer (elbow up into the buffer's bottom border) -->
+  <path class="ill-link" d="M105 92V76h63v-8" />
+  <path class="ill-head" d="M164 68l4-8 4 8z" />
+  <text class="ill-link-label" x="141" y="89" text-anchor="middle">same buffer</text>
+
+  <!-- c: a copy with its own buffer, centred below it -->
+  <path class="ill-link ill-link-copy" d="M315 124v16" />
+  <path class="ill-head-copy" d="M311 140h8l-4 8z" />
+  <text class="ill-link-label-copy" x="323" y="137">own buffer</text>
+  <rect class="ill-buffer" x="243" y="148" width="144" height="28" rx="4" />
+  <path class="ill-divider" d="M267 148v28M291 148v28M315 148v28M339 148v28M363 148v28" />
+  <g class="ill-num ill-num-copy" text-anchor="middle">
+    <text x="255" y="166">0</text><text x="279" y="166">1</text><text x="303" y="166">2</text>
+    <text x="327" y="166">3</text><text x="351" y="166">4</text><text x="375" y="166">5</text>
+  </g>
+
+  <!-- Array boxes -->
+  <rect class="ill-box ill-box-view" x="20" y="92" width="170" height="32" rx="6" />
+  <text class="ill-code" x="105" y="112" text-anchor="middle">v = x.reshape(2, 3)</text>
+  <rect class="ill-box" x="230" y="92" width="170" height="32" rx="6" />
+  <text class="ill-code" x="315" y="112" text-anchor="middle">c = v.copy()</text>
+
+  <!-- Consequence -->
+  <text class="ill-note" x="210" y="193" text-anchor="middle"><tspan class="ill-note-code">v[0,0]=99</tspan> rewrites x; <tspan class="ill-note-code">c[0,0]=99</tspan> does not</text>
+</svg>

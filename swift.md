@@ -7,7 +7,7 @@ created_at: 2026-12-03
 updated: 2026-12-03
 last_verified_at: 2026-12-03
 last_verified_with: "Swift 6.4.2."
-tier: t2
+tier: t3
 fragments:
   - "swift hello.s"
   - "swiftc hello.s"
@@ -35,7 +35,6 @@ keywords:
   - Closures
   - Structs
   - Concurrency
-prism_languages: [swift]
 intro: |
   [Swift](https://www.swift.org/) is a general-purpose compiled language for Apple platforms and servers. This reference covers syntax, optionals, collections, closures, and concurrency.
 links:

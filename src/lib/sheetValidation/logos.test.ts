@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { featured } from '~/data/featured'
 import { getPages } from '../page'
 import { isListed, isSnippet } from '../page/accessors'
 import { resolveLogo } from '../logo-render'
@@ -25,7 +26,8 @@ describe('logo frontmatter', () => {
     { set: 'logos', name: 'react' },
     { set: 'icon-park-outline', name: 'layers' },
     { set: 'logos', name: 'codex', mono: true },
-    { src: '/assets/logos/herdr.svg', mono: true }
+    { src: '/assets/logos/herdr.svg', mono: true },
+    { src: '/assets/logos/rex.png' }
   ])('accepts %j', (logo) => {
     expect(SheetFrontmatterSchema.parse({ ...CREATED, logo }).logo).toEqual(
       logo
@@ -51,7 +53,7 @@ test('every logo resolves at build time', async () => {
   }
 })
 
-// A fixed px width/height leaves an inline mark short of its card slot
+// Fixed size can clip an inline mark.
 it.each([
   { set: 'icon-park-outline', name: 'layers' },
   { set: 'simple-icons', name: 'zod' }
@@ -73,21 +75,34 @@ test('every file logo exists under public/', async () => {
   }
 })
 
-// Tiers are broad review cadences, not a logo shortlist. The homepage's
-// featured cards are the set that always renders a mark.
+// Relative dimensions shrink inside the fixed-size image slot.
+test('file logos use absolute dimensions or viewBox only', async () => {
+  for (const page of await pagesWithLogos()) {
+    const logo = page.frontmatter.logo!
+    if (!('src' in logo)) continue
+    const path = join(process.cwd(), 'public', logo.src.replace(/^\//, ''))
+    const root = readFileSync(path, 'utf8').match(/<svg\b[^>]*>/i)?.[0] ?? ''
+
+    expect(root, `${page.slug} uses a relative width or height`).not.toMatch(
+      /\b(?:width|height)\s*=\s*["'][^"']*(?:em|rem|ex|ch|%)[^"']*["']/i
+    )
+  }
+})
+
+// Tiers mark review cadence, not logo coverage.
 test('every featured sheet has a logo', async () => {
-  const pages = Object.values(await getPages())
-  const featured = pages.filter(
-    (page) =>
-      isListed(page) && page.frontmatter.tags?.some((tag) => tag === 'Featured')
-  )
+  const pages = await getPages()
 
   expect(featured.length).toBeGreaterThan(0)
 
-  for (const page of featured) {
+  for (const { slug } of featured) {
+    const page = pages[slug]
+
+    if (!page) throw new Error(`Missing featured sheet: ${slug}`)
+
     expect(
       page.frontmatter.logo,
-      `${page.slug} is featured but has no logo`
+      `${slug} is featured but has no logo`
     ).toBeDefined()
   }
 })
@@ -129,6 +144,22 @@ test('no mark appears on more than three cheatsheets', async () => {
   }
 })
 
+// SVG marks size by viewBox; raster marks (press-kit PNGs) by pixel dimensions.
+// PNG: width/height are big-endian 32-bit ints in IHDR. WebP (VP8X):
+// width/height minus one as 24-bit little-endian ints.
+const rasterDimensions = (bytes: Buffer): [number, number] | undefined => {
+  if (bytes[0] === 0x89 && bytes[1] === 0x50) {
+    return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)]
+  }
+  if (
+    bytes.toString('ascii', 0, 4) === 'RIFF' &&
+    bytes.toString('ascii', 12, 16) === 'VP8X'
+  ) {
+    return [1 + bytes.readUIntLE(24, 3), 1 + bytes.readUIntLE(27, 3)]
+  }
+  return undefined
+}
+
 test('all logo marks are square', async () => {
   for (const page of await pagesWithLogos()) {
     const logo = page.frontmatter.logo!
@@ -136,18 +167,37 @@ test('all logo marks are square', async () => {
     expect(resolved, `${page.slug} did not resolve`).not.toBeNull()
     if (!resolved) continue
 
-    const viewBox =
-      resolved.kind === 'svg'
-        ? resolved.attributes.viewBox
-        : readFileSync(
-            join(process.cwd(), 'public', resolved.src.replace(/^\//, '')),
-            'utf8'
-          ).match(/viewBox="([^"]+)"/)?.[1]
+    let width: number | undefined
+    let height: number | undefined
+    if (resolved.kind === 'svg') {
+      const parts = resolved.attributes.viewBox.split(/[ ,]+/).map(Number)
+      width = parts[2]
+      height = parts[3]
+    } else {
+      const path = join(
+        process.cwd(),
+        'public',
+        resolved.src.replace(/^\//, '')
+      )
+      const bytes = readFileSync(path)
+      const raster = rasterDimensions(bytes)
+      if (raster) {
+        ;[width, height] = raster
+      } else {
+        const viewBox = bytes.toString('utf8').match(/viewBox="([^"]+)"/)?.[1]
+        if (viewBox) {
+          const parts = viewBox.split(/[ ,]+/).map(Number)
+          width = parts[2]
+          height = parts[3]
+        }
+      }
+    }
 
-    expect(viewBox, `${page.slug} has no viewBox`).toBeDefined()
-    if (!viewBox) continue
-
-    const [, , width, height] = viewBox.split(/[ ,]+/).map(Number)
+    expect(
+      width,
+      `${page.slug} logo has no readable dimensions (viewBox or PNG/WebP size)`
+    ).toBeDefined()
+    if (!width || !height) continue
     const ratio = width / height
 
     expect(ratio, `${page.slug} is ${width}x${height}`).toBeGreaterThanOrEqual(

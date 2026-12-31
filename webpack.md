@@ -10,7 +10,7 @@ links:
     url: https://webpack.js.org/concepts/
   - title: GitHub repository
     url: https://github.com/webpack/webpack
-tier: t3
+tier: t4
 last_verified_with: "webpack 5.113.0, webpack-cli 7.3.1."
 created_at: 2014-03-26
 updated: 2026-11-26
@@ -130,7 +130,7 @@ mode: 'production'   // => NODE_ENV=production, minified
 mode: 'none'         // => no defaults, NODE_ENV untouched
 ```
 
-Production mode also turns on tree shaking and deterministic module IDs. `mode` selects one of three default configurations; read it from an env var rather than hardcoding it twice.
+Production mode also turns on tree shaking and deterministic module IDs. `mode` selects one of three configurations; read it from an env var rather than hardcoding twice.
 
 See: [Mode](https://webpack.js.org/configuration/mode/)
 

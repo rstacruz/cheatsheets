@@ -13,7 +13,7 @@ created_at: 2013-03-26
 updated: 2026-12-01
 last_verified_with: "rsync 3.5.2."
 last_verified_at: 2026-12-01
-tier: t3
+tier: t4
 ---
 
 ### Trailing slashes

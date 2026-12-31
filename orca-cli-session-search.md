@@ -2,15 +2,15 @@
 title: How to search Orca agent sessions
 link_title: Search Orca agent sessions
 subtitle: Find past agent transcripts
-description: Search indexed agent transcripts with `orca search --query`, narrowing by `--agent codex --since 30d --scope conversation`.
+description: Search indexed agent transcripts with `orca search --query`, narrowing by `--agent codex --since 2026-11-01T00:00:00Z --scope conversation`.
 logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet
 parent: /orca-cli
-last_verified_with: "Orca 1.4.282."
+last_verified_with: "Orca 1.4.310."
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_at: 2026-11-29
+updated: 2026-12-15
+last_verified_at: 2026-12-15
 links:
   - title: Session search
     url: https://orca.dev/docs/cli/reference#session-search
@@ -30,7 +30,7 @@ orca search --query "rate limit" \
 ```
 <!-- {: data-highlight="--scope conversation"} -->
 
-**Searches indexed transcripts.** `--scope conversation` skips tool output; the default `all` includes it. See [session search](https://orca.dev/docs/cli/reference#session-search).
+**Searches indexed transcripts.** `--scope conversation` and the default `all` both search user and assistant turns; tool output is excluded. See [session search](https://orca.dev/docs/cli/reference#session-search).
 
 ### Filter by agent
 <!-- {: .-snippet} -->

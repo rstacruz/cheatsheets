@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: text }
 last_verified_with: "figlet 2.2.5."
 created_at: 2017-10-08
 updated: 2026-11-25
-tier: t3
+tier: t4
 introduction: |
   [Figlet] renders text as ASCII art. Here's a list of Figlet fonts for Figlet 2.2.5.
   [Figlet]: http://www.figlet.org/
@@ -77,7 +77,7 @@ echo "Hello" | \
   figlet -f smmono12 -d /usr/local/share/figlet
 ```
 
-Figlet comes with support for Toilet fonts, which are in `{share}/figlet`. This is not the default font dir, so you'll have to use `-d <path>` to access it.
+Figlet reads installed Toilet fonts from `{share}/figlet`. This is not the default font dir, so you'll have to use `-d <path>` to access it.
 
 See: [toilet manual](https://manpages.debian.org/toilet/toilet.1.en.html)
 

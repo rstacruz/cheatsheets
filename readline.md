@@ -3,7 +3,7 @@ title: Readline
 subtitle: Line editing for CLI prompts
 logo: { set: icon-park-outline, name: enter-key }
 category: Shell
-tier: t2
+tier: t3
 last_verified_with: "GNU Readline 8.3."
 fragments:
   - "~/.inputrc"
@@ -22,7 +22,7 @@ fragments:
   - "set -o vi"
 created_at: 2026-11-16
 updated: 2026-11-16
-last_verified_at: 2026-12-05
+last_verified_at: 2026-12-31
 intro: |
   [GNU Readline](https://tiswww.case.edu/php/chet/readline/rltop.html) edits
   the input line in bash, psql, python, and most REPLs. This reference covers
@@ -100,7 +100,7 @@ See: [Readline killing commands](https://tiswww.case.edu/php/chet/readline/readl
 
 <!-- {: .-shortcuts} -->
 
-Undo is remembered per history line and steps all the way back to an empty line. `M-r` discards the whole edit instead of one step at a time.
+Undo is remembered per history line and steps all the way back to an empty line. `M-r` discards the edit instead of one step at a time.
 
 See: [Miscellaneous commands](https://tiswww.case.edu/php/chet/readline/readline.html#Some-Miscellaneous-Commands)
 

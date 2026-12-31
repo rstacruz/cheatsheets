@@ -7,7 +7,8 @@ category: JavaScript libraries
 layout: snippet
 parent: /vuepress
 description: "Wrap text in `::: tip` and `:::` to render a green tip box in VuePress; add a title after `tip` to override it."
-last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.142."
+last_verified_at: 2026-12-28
+last_verified_with: "VuePress 2.0.0-rc.33, @vuepress/theme-default 2.0.0-rc.144."
 created_at: 2026-11-27
 updated: 2026-11-28
 links:
@@ -52,4 +53,4 @@ The output is in `docs/.vuepress/dist`.
 ```
 <!-- {: data-highlight="::: details"} -->
 
-**Starts collapsed.** It expands on click; add a title after `details` to label the toggle, which defaults to `Details`, and `{no-title}` is ignored for this container. See [details](https://ecosystem.vuejs.press/themes/default/markdown.html#hint-containers).
+**Starts collapsed.** It expands on click; add a title after `details` to label the toggle, which defaults to `Details`, and `{no-title}` is ignored. See [details](https://ecosystem.vuejs.press/themes/default/markdown.html#hint-containers).

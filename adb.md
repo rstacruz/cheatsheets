@@ -9,7 +9,7 @@ authors:
 last_verified_with: "Android SDK Platform-Tools 37.0.3."
 created_at: 2018-03-06
 updated: 2026-12-01
-tier: t3
+tier: t4
 intro: |
   [adb](https://developer.android.com/tools/adb) runs commands on Android
   devices over USB or Wi-Fi. This sheet covers the commands used most.

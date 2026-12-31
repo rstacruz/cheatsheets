@@ -6,7 +6,7 @@ category: CLI
 last_verified_with: "GNU findutils 4.11."
 created_at: 2013-09-17
 updated: 2026-10-31
-tier: t3
+tier: t4
 intro: |
   Search directories with GNU find using name, type, size, time, and action conditions.
 links:

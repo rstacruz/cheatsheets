@@ -12,7 +12,7 @@ links:
 created_at: 2017-07-30
 updated: 2026-11-22
 last_verified_with: "Node.js 26.13.1."
-tier: t3
+tier: t4
 ---
 
 ## Reading streams

@@ -4,9 +4,9 @@ subtitle: Terminal workspace with panes
 logo: { src: /assets/logos/zellij.svg }
 category: Terminal
 created_at: 2026-11-21
-updated: 2026-11-21
-last_verified_at: 2026-11-22
-last_verified_with: "zellij 0.46.0."
+updated: 2026-12-15
+last_verified_at: 2026-12-15
+last_verified_with: "zellij 0.46.1."
 tier: t2
 fragments:
   - "C-p"
@@ -51,31 +51,102 @@ links:
 <!-- {: .-prime} -->
 
 ```bash
-zellij                      # Start a new session
-zellij -s work              # Name it
-zellij -l compact           # Load a layout
-zellij -s work -l compact   # Both
+# start a new session
+zellij
 ```
-<!-- {: data-highlight="-s work; -l compact"} -->
+<!-- {: data-highlight="zellij"} -->
+
+```bash
+# name it
+zellij -s work
+```
+<!-- {: data-highlight="-s work"} -->
+
+```bash
+# load a layout
+zellij -l compact
+```
+<!-- {: data-highlight="-l compact"} -->
+
+```bash
+# name it and load a layout
+zellij -s work -l compact
+```
+<!-- {: data-highlight="-s work -l compact"} -->
 
 `-s` names the session; `-l` loads a built-in or saved layout.
 
 See: [Documentation](https://zellij.dev/documentation/)
 
-### Attach, list, and kill
+### List sessions
 
 ```bash
-zellij ls                    # List sessions
-zellij ls -s                 # Names only
-zellij list-sessions -s      # Long form
-zellij a                     # Attach to last session
-zellij a work                # Attach by name
-zellij attach -c work        # Create if missing
-zellij k work                # Kill a session
+# show all sessions
+zellij ls
 ```
-<!-- {: data-highlight="zellij ls; zellij a; zellij k"} -->
+<!-- {: data-highlight="zellij ls"} -->
 
-`ls` aliases `list-sessions`; `a` aliases `attach`.
+```bash
+# list names only
+zellij ls -s
+```
+<!-- {: data-highlight="zellij ls -s"} -->
+
+```bash
+# long form
+zellij list-sessions -s
+```
+<!-- {: data-highlight="zellij list-sessions -s"} -->
+
+`ls` aliases `list-sessions`.
+
+See: [Documentation](https://zellij.dev/documentation/)
+
+### Attach to a session
+
+```bash
+# attach to the last session
+zellij a
+```
+<!-- {: data-highlight="zellij a"} -->
+
+```bash
+# attach by name
+zellij a work
+```
+<!-- {: data-highlight="zellij a work"} -->
+
+```bash
+# create if missing
+zellij attach -c work
+```
+<!-- {: data-highlight="zellij attach -c"} -->
+
+`a` aliases `attach`.
+
+See: [Documentation](https://zellij.dev/documentation/)
+
+### Kill a session
+
+```bash
+# kill by name
+zellij k work
+```
+<!-- {: data-highlight="zellij k"} -->
+
+```bash
+# kill all sessions
+zellij ka
+```
+<!-- {: data-highlight="zellij ka"} -->
+
+```bash
+# delete a saved session so it cannot resurrect
+zellij d work
+```
+<!-- {: data-highlight="zellij d"} -->
+
+`d` deletes the saved session; add `-f` to delete a running one.
 
 See: [Documentation](https://zellij.dev/documentation/)
 
@@ -226,8 +297,6 @@ See: [Keybindings](https://zellij.dev/documentation/keybindings)
 
 <!-- {: .-shortcuts} -->
 
-Break a pane into a tab, or cycle the tab's swap layout.
-
 See: [Keybindings](https://zellij.dev/documentation/keybindings)
 
 ## Scrolling and search
@@ -317,7 +386,7 @@ layout {
 ```
 <!-- {: data-highlight="compact-bar"} -->
 
-No built-in `stacked` layout in 0.46.0; use `C-p s` or `zellij run --stacked`.
+No built-in `stacked` layout; use `C-p s` or `zellij run --stacked`.
 
 See: [Layouts](https://zellij.dev/documentation/layouts)
 
@@ -379,11 +448,22 @@ See: [Keybindings](https://zellij.dev/documentation/keybindings)
 ### Session commands
 
 ```bash
-zellij a -c work       # Attach or create
-zellij a -c -b work    # Create detached
-zellij w work          # Watch read-only
+# attach or create
+zellij a -c work
 ```
-<!-- {: data-highlight="-c work; -b work; zellij w"} -->
+<!-- {: data-highlight="zellij a -c"} -->
+
+```bash
+# create detached
+zellij a -c -b work
+```
+<!-- {: data-highlight="-c -b"} -->
+
+```bash
+# watch read-only
+zellij w work
+```
+<!-- {: data-highlight="zellij w"} -->
 
 See: [Documentation](https://zellij.dev/documentation/)
 
@@ -398,6 +478,12 @@ zellij run -n build -- cargo build
 zellij run --stacked -- tail -f log
 ```
 <!-- {: data-highlight="-d down; --stacked"} -->
+
+```bash
+# open a file in $EDITOR in a new pane
+zellij edit notes.md
+```
+<!-- {: data-highlight="zellij edit"} -->
 
 `run` returns a pane ID; `-d` takes `down`, `right`, `left`, or `up`.
 
@@ -473,7 +559,12 @@ See: [Configuration](https://zellij.dev/documentation/configuration)
 | --- | --- |
 | `-s, --session <NAME>` | Name a new session |
 | `-l, --layout <LAYOUT>` | Start with a layout |
+| `--layout-string <LAYOUT_STRING>` | Start with a raw KDL layout string |
+| `-n, --new-session-with-layout <LAYOUT>` | Always start a new session with this layout |
+| --- | --- |
 | `-c, --config <FILE>` | Use another config file |
+| `--config-dir <DIR>` | Use another config directory |
+| `--data-dir <DIR>` | Change where zellij looks for plugins |
 | `--max-panes <N>` | Cap visible panes |
 | `-d, --debug` | Emit debug output |
 

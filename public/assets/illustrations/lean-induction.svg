@@ -1,0 +1,44 @@
+<svg class="lean-induction" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" role="img" aria-label="One goal splits into a nil case and a cons case with an induction hypothesis after induction xs with.">
+  <style>
+    .lean-induction .panel { fill: var(--card); stroke: var(--border); }
+    .lean-induction .rule { stroke: var(--border); }
+    .lean-induction .header { font-family: var(--font-body); font-size: 8px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .lean-induction .ctx { font-family: var(--font-mono); font-size: 8.5px; fill: var(--foreground); }
+    .lean-induction .goal { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .lean-induction .tactic { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .lean-induction .arrow { stroke: var(--primary); fill: none; }
+    .lean-induction .head { fill: var(--primary); }
+    .lean-induction .note { font-family: var(--font-body); font-size: 8.5px; fill: var(--muted-foreground); }
+    .lean-induction .new { fill: var(--primary); }
+  </style>
+
+  <!-- Before -->
+  <rect class="panel" x="12" y="16" width="396" height="74" rx="6" />
+  <text class="header" x="26" y="32">BEFORE</text>
+  <text class="ctx" x="26" y="50">xs ys : List Nat</text>
+  <line class="rule" x1="26" y1="58" x2="394" y2="58" />
+  <text class="goal" x="26" y="76">⊢ (xs ++ ys).length = xs.length + ys.length</text>
+
+  <!-- Tactic -->
+  <line class="arrow" x1="210" y1="98" x2="210" y2="120" />
+  <path class="head" d="M210 122 l-4 -7 h8 z" />
+  <text class="tactic" x="220" y="112">induction xs with</text>
+
+  <!-- nil case -->
+  <rect class="panel" x="12" y="128" width="190" height="130" rx="6" />
+  <text class="header" x="26" y="146">CASE nil</text>
+  <text class="goal" x="26" y="170">⊢ ([] ++ ys).length =</text>
+  <text class="goal" x="26" y="186">  [].length + ys.length</text>
+  <text class="note" x="26" y="216">simp closes this case.</text>
+
+  <!-- cons case -->
+  <rect class="panel" x="218" y="128" width="190" height="130" rx="6" />
+  <text class="header" x="232" y="146">CASE cons</text>
+  <text class="ctx" x="232" y="168">x : Nat</text>
+  <text class="ctx" x="232" y="182">xs : List Nat</text>
+  <text class="ctx new" x="232" y="196">ih : (xs ++ ys).length =</text>
+  <text class="ctx new" x="232" y="210">     xs.length + ys.length</text>
+  <line class="rule" x1="232" y1="218" x2="396" y2="218" />
+  <text class="goal" x="232" y="234">⊢ ((x :: xs) ++ ys).length =</text>
+  <text class="goal" x="232" y="248">  (x :: xs).length + ys.length</text>
+</svg>

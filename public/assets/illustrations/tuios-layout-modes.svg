@@ -1,0 +1,123 @@
+<svg class="ill-tuios-layouts" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-tuios-layouts .frame { fill: var(--background); stroke: var(--border); }
+    .ill-tuios-layouts .pane { fill: var(--card); stroke: var(--border); }
+    .ill-tuios-layouts .pane-focus { fill: var(--card); stroke: var(--primary); }
+    .ill-tuios-layouts .rule { stroke: var(--border); }
+    .ill-tuios-layouts .dot { fill: var(--muted-foreground); }
+    .ill-tuios-layouts .line {
+      stroke: var(--muted-foreground);
+      stroke-width: 1.4;
+      stroke-linecap: round;
+    }
+    .ill-tuios-layouts .line-focus {
+      stroke: var(--primary);
+      stroke-width: 1.4;
+      stroke-linecap: round;
+    }
+    .ill-tuios-layouts text {
+      font-family: var(--font-body);
+      fill: var(--foreground);
+    }
+    .ill-tuios-layouts .label {
+      font-size: 11px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+  </style>
+
+  <defs>
+    <clipPath id="ill-tuios-scroll-clip">
+      <rect x="288" y="28" width="120" height="156" rx="5" />
+    </clipPath>
+  </defs>
+
+  <!-- BSP: left tall pane, right split top/bottom -->
+  <text class="label" x="72" y="16">BSP</text>
+  <rect class="frame" x="12" y="28" width="120" height="156" rx="5" stroke-width="1.2" />
+
+  <rect class="pane-focus" x="17" y="33" width="54" height="146" rx="3" stroke-width="1.2" />
+  <line class="rule" x1="19" y1="44" x2="69" y2="44" />
+  <circle class="dot" cx="22" cy="38.5" r="1.2" />
+  <line class="line-focus" x1="23" y1="54" x2="43" y2="54" />
+  <line class="line" x1="23" y1="63" x2="57" y2="63" />
+  <line class="line" x1="23" y1="72" x2="45" y2="72" />
+  <line class="line" x1="23" y1="81" x2="60" y2="81" />
+  <line class="line" x1="23" y1="90" x2="50" y2="90" />
+
+  <rect class="pane" x="75" y="33" width="52" height="70" rx="3" stroke-width="1" />
+  <line class="rule" x1="77" y1="44" x2="125" y2="44" />
+  <circle class="dot" cx="80" cy="38.5" r="1.2" />
+  <line class="line" x1="80" y1="54" x2="112" y2="54" />
+  <line class="line" x1="80" y1="63" x2="98" y2="63" />
+  <line class="line" x1="80" y1="72" x2="107" y2="72" />
+
+  <rect class="pane" x="75" y="107" width="52" height="72" rx="3" stroke-width="1" />
+  <line class="rule" x1="77" y1="118" x2="125" y2="118" />
+  <circle class="dot" cx="80" cy="112.5" r="1.2" />
+  <line class="line" x1="80" y1="130" x2="114" y2="130" />
+  <line class="line" x1="80" y1="139" x2="100" y2="139" />
+  <line class="line" x1="80" y1="148" x2="110" y2="148" />
+
+  <!-- Master-stack: wide master left, two stacked panes right -->
+  <text class="label" x="210" y="16">Master-stack</text>
+  <rect class="frame" x="150" y="28" width="120" height="156" rx="5" stroke-width="1.2" />
+
+  <rect class="pane-focus" x="155" y="33" width="66" height="146" rx="3" stroke-width="1.2" />
+  <line class="rule" x1="157" y1="44" x2="219" y2="44" />
+  <circle class="dot" cx="160" cy="38.5" r="1.2" />
+  <line class="line-focus" x1="161" y1="54" x2="181" y2="54" />
+  <line class="line" x1="161" y1="63" x2="207" y2="63" />
+  <line class="line" x1="161" y1="72" x2="193" y2="72" />
+  <line class="line" x1="161" y1="81" x2="209" y2="81" />
+  <line class="line" x1="161" y1="90" x2="197" y2="90" />
+  <line class="line" x1="161" y1="99" x2="204" y2="99" />
+
+  <rect class="pane" x="225" y="33" width="40" height="70" rx="3" stroke-width="1" />
+  <line class="rule" x1="227" y1="44" x2="263" y2="44" />
+  <circle class="dot" cx="230" cy="38.5" r="1.2" />
+  <line class="line" x1="230" y1="54" x2="256" y2="54" />
+  <line class="line" x1="230" y1="63" x2="247" y2="63" />
+  <line class="line" x1="230" y1="72" x2="254" y2="72" />
+
+  <rect class="pane" x="225" y="107" width="40" height="72" rx="3" stroke-width="1" />
+  <line class="rule" x1="227" y1="118" x2="263" y2="118" />
+  <circle class="dot" cx="230" cy="112.5" r="1.2" />
+  <line class="line" x1="230" y1="130" x2="257" y2="130" />
+  <line class="line" x1="230" y1="139" x2="248" y2="139" />
+  <line class="line" x1="230" y1="148" x2="255" y2="148" />
+
+  <!-- Scrolling: full-height columns on a horizontal strip, third clipped at the edge -->
+  <text class="label" x="348" y="16">Scrolling</text>
+  <rect class="frame" x="288" y="28" width="120" height="156" rx="5" stroke-width="1.2" />
+
+  <g clip-path="url(#ill-tuios-scroll-clip)">
+    <rect class="pane-focus" x="293" y="33" width="44" height="146" rx="3" stroke-width="1.2" />
+    <line class="rule" x1="295" y1="44" x2="335" y2="44" />
+    <circle class="dot" cx="298" cy="38.5" r="1.2" />
+    <line class="line-focus" x1="299" y1="54" x2="317" y2="54" />
+    <line class="line" x1="299" y1="63" x2="328" y2="63" />
+    <line class="line" x1="299" y1="72" x2="315" y2="72" />
+    <line class="line" x1="299" y1="81" x2="329" y2="81" />
+    <line class="line" x1="299" y1="90" x2="321" y2="90" />
+    <line class="line" x1="299" y1="99" x2="326" y2="99" />
+
+    <rect class="pane" x="341" y="33" width="44" height="146" rx="3" stroke-width="1" />
+    <line class="rule" x1="343" y1="44" x2="383" y2="44" />
+    <circle class="dot" cx="346" cy="38.5" r="1.2" />
+    <line class="line" x1="347" y1="54" x2="369" y2="54" />
+    <line class="line" x1="347" y1="63" x2="377" y2="63" />
+    <line class="line" x1="347" y1="72" x2="362" y2="72" />
+    <line class="line" x1="347" y1="81" x2="376" y2="81" />
+    <line class="line" x1="347" y1="90" x2="368" y2="90" />
+    <line class="line" x1="347" y1="99" x2="375" y2="99" />
+
+    <rect class="pane" x="389" y="33" width="44" height="146" rx="3" stroke-width="1" />
+    <line class="rule" x1="391" y1="44" x2="431" y2="44" />
+    <circle class="dot" cx="394" cy="38.5" r="1.2" />
+    <line class="line" x1="395" y1="54" x2="420" y2="54" />
+    <line class="line" x1="395" y1="63" x2="428" y2="63" />
+    <line class="line" x1="395" y1="72" x2="414" y2="72" />
+    <line class="line" x1="395" y1="81" x2="427" y2="81" />
+  </g>
+</svg>

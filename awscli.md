@@ -6,7 +6,7 @@ category: Devops
 last_verified_with: "AWS CLI 2.42."
 created_at: 2015-07-17
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   AWS CLI reference for EC2, S3, ECS, installation, configuration profiles, deployments, and settings.
 links:

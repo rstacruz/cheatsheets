@@ -22,7 +22,6 @@ fragments:
   - "docker buildx"
   - "docker rmi"
   - "docker system df"
-tags: [Featured]
 created_at: 2013-08-24
 updated: 2026-11-30
 last_verified_at: 2026-11-30

@@ -5,9 +5,8 @@ logo: { set: icon-park-outline, name: code }
 last_verified_with: "AppleScript 2.8."
 created_at: 2015-05-06
 updated: 2018-12-06
-tier: t3
+tier: t4
 category: Apps
-prism_languages: [applescript]
 intro: |
   AppleScript reference for running scripts, showing notifications, writing comments, speech, beeps, delays, and handlers.
 links:

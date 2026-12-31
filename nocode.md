@@ -6,7 +6,7 @@ logo: { set: icon-park-outline, name: forbid }
 created_at: 2018-03-17
 updated: 2026-11-25
 last_verified_with: "Nocode 1.0.0."
-tier: t3
+tier: t4
 intro: |
   [Nocode](https://github.com/kelseyhightower/nocode) is the best way to write secure and reliable applications. Write nothing; deploy nowhere.
 links:

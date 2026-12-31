@@ -1,0 +1,39 @@
+<svg class="scikit-proba" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="predict_proba returns one probability per class and predict picks the highest: class 1 at 0.828 wins over class 0 at 0.004 and class 2 at 0.168">
+  <style>
+    .scikit-proba .panel { fill: var(--card); stroke: var(--border); }
+    .scikit-proba .title { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .scikit-proba .class-label { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
+    .scikit-proba .class-win { font-family: var(--font-mono); font-size: 10px; font-weight: 600; fill: var(--primary); }
+    .scikit-proba .value { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
+    .scikit-proba .value-win { font-family: var(--font-mono); font-size: 10px; font-weight: 600; fill: var(--primary); }
+    .scikit-proba .track { fill: none; stroke: var(--border); }
+    .scikit-proba .bar-win { fill: var(--primary); }
+    .scikit-proba .bar-lo { fill: var(--muted-foreground); fill-opacity: 0.35; }
+    .scikit-proba .check { stroke: var(--primary); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .scikit-proba .annotation { font-family: var(--font-body); font-size: 10px; fill: var(--foreground); }
+  </style>
+
+  <rect class="panel" x="16" y="16" width="388" height="128" rx="6" />
+  <text class="title" x="32" y="40">predict_proba(row).round(3)</text>
+
+  <!-- class 0: 0.004 -> 1px at scale, drawn at 3px minimum -->
+  <text class="class-label" x="40" y="69" text-anchor="middle">0</text>
+  <rect class="track" x="56" y="56" width="278" height="18" rx="3" />
+  <rect class="bar-lo" x="56" y="56" width="3" height="18" rx="1.5" />
+  <text class="value" x="67" y="69">0.004</text>
+
+  <!-- class 1: 0.828 -> 230px, winner -->
+  <text class="class-win" x="40" y="99" text-anchor="middle">1</text>
+  <rect class="track" x="56" y="86" width="278" height="18" rx="3" />
+  <rect class="bar-win" x="56" y="86" width="230" height="18" rx="3" />
+  <text class="value-win" x="294" y="99">0.828</text>
+  <path class="check" d="M338 95 l4 4 l7 -8" />
+
+  <!-- class 2: 0.168 -> 47px -->
+  <text class="class-label" x="40" y="129" text-anchor="middle">2</text>
+  <rect class="track" x="56" y="116" width="278" height="18" rx="3" />
+  <rect class="bar-lo" x="56" y="116" width="47" height="18" rx="3" />
+  <text class="value" x="111" y="129">0.168</text>
+
+  <text class="annotation" x="210" y="172" text-anchor="middle">predict() picks the largest → 1</text>
+</svg>

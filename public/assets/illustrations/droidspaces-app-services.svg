@@ -1,0 +1,70 @@
+<svg class="ill-droid-svc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380">
+  <style>
+    .ill-droid-svc .phone { fill: var(--card); stroke: var(--border-strong); stroke-width: 1.6; }
+    .ill-droid-svc .card { fill: var(--card); stroke: var(--border); stroke-width: 1; }
+    .ill-droid-svc .chip { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+    .ill-droid-svc .chip-on { fill: var(--muted); stroke: var(--primary); stroke-width: 1.4; }
+    .ill-droid-svc .field { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+    .ill-droid-svc .btn { fill: var(--muted); stroke: var(--border-strong); stroke-width: 1; }
+    .ill-droid-svc .btn-off { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+    .ill-droid-svc .rule { stroke: var(--border); stroke-width: 1; }
+    .ill-droid-svc .ink { fill: var(--foreground); }
+    .ill-droid-svc .mute { fill: var(--muted-foreground); }
+    .ill-droid-svc .prim { fill: var(--primary); }
+    .ill-droid-svc .prim-stroke { stroke: var(--primary); fill: none; }
+    .ill-droid-svc text { font-family: var(--font-body); font-size: 13px; }
+    .ill-droid-svc .mono { font-family: var(--font-mono); font-size: 12px; }
+    .ill-droid-svc .small { font-size: 11px; }
+    .ill-droid-svc .pill-t { font-size: 9px; font-weight: 700; letter-spacing: 0.5px; }
+  </style>
+
+  <rect class="phone" x="30" y="14" width="360" height="352" rx="28" />
+  <text class="ink" x="54" y="52" font-size="18" font-weight="600">Services</text>
+  <text class="mute small" x="366" y="52" text-anchor="end">ubuntu</text>
+
+  <!-- Search stub -->
+  <rect class="field" x="48" y="64" width="324" height="34" rx="9" />
+  <circle class="prim-stroke" cx="68" cy="81" r="6" stroke-width="1.6" />
+  <path class="prim-stroke" d="M73 86l5 5" stroke-width="1.6" stroke-linecap="round" />
+  <text class="mute" x="86" y="86">Search services…</text>
+
+  <!-- Filter chips : Running active -->
+  <rect class="chip-on" x="48" y="110" width="78" height="26" rx="13" />
+  <text class="prim small" x="87" y="127" text-anchor="middle" font-weight="600">Running</text>
+  <rect class="chip" x="134" y="110" width="78" height="26" rx="13" />
+  <text class="mute small" x="173" y="127" text-anchor="middle">Enabled</text>
+  <rect class="chip" x="220" y="110" width="82" height="26" rx="13" />
+  <text class="mute small" x="261" y="127" text-anchor="middle">Disabled</text>
+  <rect class="chip" x="310" y="110" width="62" height="26" rx="13" />
+  <text class="mute small" x="341" y="127" text-anchor="middle">All</text>
+
+  <!-- Service row : running + enabled -->
+  <rect class="card" x="48" y="150" width="324" height="64" rx="10" />
+  <circle class="prim" cx="66" cy="172" r="4" />
+  <text class="ink mono" x="78" y="176" font-weight="600">ssh</text>
+  <text class="mute small" x="356" y="176" text-anchor="end">running · enabled</text>
+  <rect class="btn" x="66" y="186" width="62" height="22" rx="7" />
+  <text class="ink small" x="97" y="201" text-anchor="middle">Stop</text>
+  <rect class="btn-off" x="136" y="186" width="82" height="22" rx="7" />
+  <text class="mute small" x="177" y="201" text-anchor="middle">Disable</text>
+  <rect class="btn-off" x="282" y="186" width="72" height="22" rx="7" />
+  <text class="mute small" x="318" y="201" text-anchor="middle">Restart</text>
+
+  <!-- Service row : stopped + disabled -->
+  <rect class="card" x="48" y="224" width="324" height="64" rx="10" />
+  <circle class="mute" cx="66" cy="246" r="4" />
+  <text class="ink mono" x="78" y="250" font-weight="600">cron</text>
+  <text class="mute small" x="356" y="250" text-anchor="end">stopped · disabled</text>
+  <rect class="btn" x="66" y="260" width="62" height="22" rx="7" />
+  <text class="ink small" x="97" y="275" text-anchor="middle">Start</text>
+  <rect class="btn-off" x="136" y="260" width="72" height="22" rx="7" />
+  <text class="mute small" x="172" y="275" text-anchor="middle">Enable</text>
+
+  <!-- Masked row -->
+  <rect class="card" x="48" y="298" width="324" height="46" rx="10" />
+  <circle class="mute" cx="66" cy="321" r="4" />
+  <text class="ink mono" x="78" y="325" font-weight="600">avahi-daemon</text>
+  <text class="mute small" x="238" y="325">Masked</text>
+  <rect class="btn" x="292" y="308" width="62" height="24" rx="7" />
+  <text class="ink small" x="323" y="324" text-anchor="middle">Unmask</text>
+</svg>

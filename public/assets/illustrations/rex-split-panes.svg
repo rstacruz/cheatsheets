@@ -1,0 +1,76 @@
+<svg class="rex-figure" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .rex-figure .rex-frame { fill: var(--card); stroke: var(--border); }
+    .rex-figure .rex-bar { fill: var(--muted); }
+    .rex-figure .rex-side { fill: var(--background); }
+    .rex-figure .rex-rule { stroke: var(--border); }
+    .rex-figure .rex-rule-strong { stroke: var(--border-strong); }
+    .rex-figure .rex-pane-head { stroke: var(--border); }
+    .rex-figure .rex-session-on { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .rex-figure .rex-pane { fill: var(--background); stroke: var(--border); }
+    .rex-figure .rex-pane-focus { fill: var(--background); stroke: var(--primary); }
+    .rex-figure .rex-tab-on { fill: var(--card); stroke: var(--primary); }
+    .rex-figure .rex-dot-on { fill: var(--primary); }
+    .rex-figure .rex-mute-dot { fill: var(--muted-foreground); }
+    .rex-figure .rex-ink { fill: var(--foreground); }
+    .rex-figure .rex-mute { fill: var(--muted-foreground); }
+    .rex-figure .rex-ok { fill: var(--primary); }
+    .rex-figure .rex-fail { fill: var(--destructive); }
+    .rex-figure .rex-grip { fill: var(--border-strong); }
+    .rex-figure .rex-line { fill: var(--muted); }
+    .rex-figure text {
+      font-family: var(--font-body);
+      font-size: 10px;
+    }
+    .rex-figure .mono { font-family: var(--font-mono); font-size: 11px; }
+    .rex-figure .group {
+      font-size: 8.5px;
+      letter-spacing: 0.6px;
+    }
+  </style>
+
+  <!-- Window frame and title bar -->
+  <rect class="rex-frame" x="8" y="10" width="404" height="180" rx="8" stroke-width="1.2" />
+  <path class="rex-bar" d="M8 18a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v20H8z" />
+  <circle class="rex-mute-dot" cx="22" cy="24" r="3.5" />
+  <circle class="rex-mute-dot" cx="34" cy="24" r="3.5" />
+  <circle class="rex-mute-dot" cx="46" cy="24" r="3.5" />
+  <text class="rex-ink" x="210" y="27.5" text-anchor="middle" font-weight="600">Rex</text>
+  <line class="rex-rule" x1="8" y1="38" x2="412" y2="38" stroke-width="1" />
+
+  <!-- Sidebar: sessions -->
+  <path class="rex-side" d="M8 38h110v144a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" />
+  <line class="rex-rule" x1="118" y1="38" x2="118" y2="190" stroke-width="1" />
+  <text class="rex-mute group" x="20" y="56">sessions</text>
+  <rect class="rex-session-on" x="16" y="62" width="94" height="22" rx="5" stroke-width="1" />
+  <circle class="rex-dot-on" cx="28" cy="73" r="3" />
+  <text class="rex-ink" x="38" y="76.5" font-weight="600">work</text>
+  <circle class="rex-mute-dot" cx="28" cy="97" r="3" />
+  <text class="rex-ink" x="38" y="100.5">build</text>
+
+  <!-- Tab strip -->
+  <rect class="rex-tab-on" x="128" y="44" width="66" height="20" rx="4" stroke-width="1.2" />
+  <text class="rex-ink" x="161" y="57.5" text-anchor="middle">api.ts</text>
+  <text class="rex-mute" x="204" y="57.5">terminal</text>
+  <text class="rex-mute" x="252" y="58" font-size="12">+</text>
+  <line class="rex-rule" x1="118" y1="70" x2="412" y2="70" stroke-width="1" />
+
+  <!-- Top pane: editor -->
+  <rect class="rex-pane-focus" x="128" y="78" width="276" height="48" rx="5" stroke-width="1.4" />
+  <text class="rex-ink" x="138" y="93" font-size="10" font-weight="600">editor</text>
+  <line class="rex-pane-head" x1="128" y1="99" x2="404" y2="99" stroke-width="1" />
+  <text class="rex-ink mono" x="138" y="113">nvim src/api.ts</text>
+  <rect class="rex-line" x="252" y="106" width="58" height="6" rx="3" />
+  <rect class="rex-line" x="138" y="118" width="84" height="5" rx="2.5" />
+
+  <!-- Split divider -->
+  <line class="rex-rule-strong" x1="128" y1="132" x2="404" y2="132" stroke-width="2.5" />
+  <rect class="rex-grip" x="252" y="129" width="28" height="6" rx="3" />
+
+  <!-- Bottom pane: tests -->
+  <rect class="rex-pane" x="128" y="138" width="276" height="44" rx="5" stroke-width="1" />
+  <text class="rex-mute" x="138" y="153" font-size="10" font-weight="600">tests</text>
+  <text class="rex-mute mono" x="180" y="153">$ make test</text>
+  <text class="rex-ok mono" x="138" y="169">ok examples</text>
+  <text class="rex-fail mono" x="226" y="169">FAIL TestSyncResume</text>
+</svg>

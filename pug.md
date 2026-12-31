@@ -10,11 +10,10 @@ links:
     url: https://pugjs.org/language/tags.html
   - title: Pug API getting started
     url: https://pugjs.org/api/getting-started.html
-prism_languages: [jade]
 created_at: 2017-08-31
 updated: 2026-11-26
 weight: -3
-tier: t3
+tier: t4
 last_verified_with: "Pug 3.0.4."
 ---
 

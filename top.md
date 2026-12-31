@@ -9,7 +9,7 @@ intro: See the processes in your Unix machine.
 links:
   - title: top(1) man page
     url: https://man7.org/linux/man-pages/man1/top.1.html
-tier: t3
+tier: t4
 last_verified_with: "procps-ng top 4.0.7."
 ---
 

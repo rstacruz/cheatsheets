@@ -5,7 +5,7 @@ logo: { set: icon-park-outline, name: book }
 category: Plain-text accounting
 created_at: 2015-12-04
 updated: 2026-12-03
-tier: t3
+tier: t4
 last_verified_with: "hledger 2.0."
 last_verified_at: 2026-12-03
 intro: |

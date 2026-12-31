@@ -3,7 +3,7 @@ title: HTTP Status
 subtitle: Three-digit response code list
 logo: { set: icon-park-outline, name: info }
 category: API
-tier: t2
+tier: t3
 fragments:
   - "200 OK"
   - "201 Created"

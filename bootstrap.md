@@ -2,7 +2,6 @@
 title: Bootstrap
 created_at: 2014-04-28
 subtitle: CSS component framework
-prism_languages: [scss, haml, html]
 weight: -1
 category: Hidden
 # Documents Bootstrap 3, end-of-life 2019-07-24; its LESS vars and classes were removed in 4/5.

@@ -4,9 +4,9 @@ subtitle: Slash command reference
 logo: { src: /assets/logos/claude.svg }
 category: Agents
 created_at: 2026-11-18
-updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "Claude Code 2.1.331."
+updated: 2026-12-12
+last_verified_at: 2026-12-12
+last_verified_with: "Claude Code 2.1.345."
 tier: t1
 fragments:
   - "/claude-api"
@@ -153,7 +153,7 @@ See: [Agent view](https://code.claude.com/docs/en/agent-view)
 | `/stats`               | Alias of `/usage`, stats tab    |
 | `/insights`            | Analyze your recent sessions    |
 | ---------------------- | ------------------------------- |
-| `/release-notes`       | Browse the changelog            |
+| `/changelog`       | Browse release notes (`/release-notes`) |
 | `/rate-limit-options`  | Options when a limit hits       |
 | `/usage-credits`       | Configure usage credits         |
 | `/upgrade`             | Upgrade your plan               |
@@ -211,6 +211,7 @@ See: [Commands](https://code.claude.com/docs/en/commands)
 | `/skill-doctor`       | Show skill context cost             |
 | `/auto-mode-setup`    | Draft auto-mode entries             |
 | `/claude-approvals`   | Edit approval policies (v2.1.331+)  |
+| `/powerup`            | Learn features with guided lessons  |
 
 `/heapdump` writes a `.heapsnapshot` with your full conversation and credentials; don't share it.
 
@@ -264,7 +265,7 @@ See: [Memory](https://code.claude.com/docs/en/memory)
 | `/setup-bedrock`      | Configure Amazon Bedrock          |
 | `/setup-vertex`       | Configure Google Cloud            |
 | `/team-onboarding`    | Generate a team onboarding guide  |
-| `/list-agents`        | List messageable sessions         |
+| `/list-agents`        | List subagents and sessions         |
 
 See: [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
 
@@ -278,7 +279,13 @@ See: [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the
 | `/deep-research`            | Research with cited sources    |
 | `/dataviz`                  | Design charts and dashboards   |
 | `/design`                   | Draft UI artboards             |
+| `/design-sync`              | Publish your React design system |
+| `/design-login`             | Sign in for `/design-sync`      |
 | --------------------------- | ------------------------------ |
+| `/motion`                   | Make an animation from a brief  |
+| `/whiteboard`               | Make a whiteboard from a brief  |
+| `/plugin-authoring`         | Reference for writing plugins   |
+| `/workflow-authoring`       | Reference for writing workflows |
 | `/slides`                   | Build a presentation           |
 | `/claude-api`               | Load Claude API reference      |
 | `/claude-in-chrome`         | Drive a task in the browser    |

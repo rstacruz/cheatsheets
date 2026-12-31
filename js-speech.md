@@ -7,7 +7,7 @@ weight: -1
 created_at: 2016-07-06
 updated: 2026-11-25
 last_verified_with: "ECMAScript 2026."
-tier: t3
+tier: t4
 intro: |
   Build an utterance, pick a voice, and pass it to `speechSynthesis.speak()`.
 links:

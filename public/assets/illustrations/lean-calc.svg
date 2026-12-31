@@ -1,0 +1,32 @@
+<svg class="lean-calc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="A chain of equalities: a = b, then b = c, therefore a = c.">
+  <style>
+    .lean-calc .panel { fill: var(--card); stroke: var(--border); }
+    .lean-calc .node { fill: var(--card); stroke: var(--primary); }
+    .lean-calc .node-text { font-family: var(--font-mono); font-size: 13px; fill: var(--foreground); }
+    .lean-calc .step { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .lean-calc .arrow { stroke: var(--primary); fill: none; }
+    .lean-calc .head { fill: var(--primary); }
+    .lean-calc .label { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+  </style>
+
+  <!-- Nodes -->
+  <circle class="node" cx="70" cy="80" r="22" />
+  <text class="node-text" x="70" y="85" text-anchor="middle">a</text>
+  <circle class="node" cx="210" cy="80" r="22" />
+  <text class="node-text" x="210" y="85" text-anchor="middle">b</text>
+  <circle class="node" cx="350" cy="80" r="22" />
+  <text class="node-text" x="350" y="85" text-anchor="middle">c</text>
+
+  <!-- Steps -->
+  <line class="arrow" x1="94" y1="80" x2="184" y2="80" />
+  <path class="head" d="M186 80 l-7 -4 v8 z" />
+  <text class="step" x="140" y="68" text-anchor="middle">h1</text>
+
+  <line class="arrow" x1="234" y1="80" x2="324" y2="80" />
+  <path class="head" d="M326 80 l-7 -4 v8 z" />
+  <text class="step" x="280" y="68" text-anchor="middle">h2</text>
+
+  <!-- Composite -->
+  <path class="arrow" d="M70 104 C70 156, 350 156, 350 104" />
+  <text class="label" x="210" y="168" text-anchor="middle">a = c</text>
+</svg>

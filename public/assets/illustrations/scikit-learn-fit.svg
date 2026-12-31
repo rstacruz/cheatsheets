@@ -1,0 +1,44 @@
+<svg class="scikit-fit" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="fit() changes an unfitted estimator (parameters only) into a fitted one with learned coef_ and classes_">
+  <style>
+    .scikit-fit .panel { fill: var(--card); stroke: var(--border); }
+    .scikit-fit .heading { font-family: var(--font-body); font-size: 10px; font-weight: 600; letter-spacing: 1px; fill: var(--muted-foreground); }
+    .scikit-fit .name { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
+    .scikit-fit .param { font-family: var(--font-mono); font-size: 9px; fill: var(--muted-foreground); }
+    .scikit-fit .caption { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+    .scikit-fit .learned { font-family: var(--font-mono); font-size: 10px; font-weight: 600; fill: var(--primary); }
+    .scikit-fit .chip { fill: none; stroke: var(--muted-foreground); stroke-dasharray: 3 2; }
+    .scikit-fit .chip-text { font-family: var(--font-mono); font-size: 9px; fill: var(--muted-foreground); }
+    .scikit-fit .arrow { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .scikit-fit .head { fill: var(--primary); }
+    .scikit-fit .fit-label { font-family: var(--font-mono); font-size: 9px; font-weight: 600; fill: var(--primary); }
+  </style>
+
+  <!-- Headings -->
+  <text class="heading" x="80" y="24" text-anchor="middle">BEFORE</text>
+  <text class="heading" x="340" y="24" text-anchor="middle">AFTER</text>
+
+  <!-- Panels -->
+  <rect class="panel" x="10" y="35" width="140" height="130" rx="8" />
+  <rect class="panel" x="270" y="35" width="140" height="130" rx="8" />
+
+  <!-- Left: unfitted -->
+  <text class="name" x="80" y="62" text-anchor="middle">LogisticRegression</text>
+  <text class="param" x="80" y="82" text-anchor="middle">max_iter=1000</text>
+  <text class="caption" x="80" y="102" text-anchor="middle">parameters only -</text>
+  <text class="caption" x="80" y="114" text-anchor="middle">not fitted yet</text>
+  <rect class="chip" x="28" y="128" width="48" height="20" rx="10" />
+  <text class="chip-text" x="52" y="141" text-anchor="middle">coef_</text>
+  <rect class="chip" x="84" y="128" width="48" height="20" rx="10" />
+  <text class="chip-text" x="108" y="141" text-anchor="middle">classes_</text>
+
+  <!-- Right: fitted -->
+  <text class="name" x="340" y="62" text-anchor="middle">LogisticRegression</text>
+  <text class="learned" x="340" y="86" text-anchor="middle">coef_ (3, 4)</text>
+  <text class="learned" x="340" y="106" text-anchor="middle">classes_ [0 1 2]</text>
+  <text class="caption" x="340" y="132" text-anchor="middle">fitted - ready to predict</text>
+
+  <!-- Arrow on shared centreline y=100; head touches right panel border -->
+  <line class="arrow" x1="150" y1="100" x2="262" y2="100" />
+  <path class="head" d="M270 100 l-8 -4.5 v9 z" />
+  <text class="fit-label" x="210" y="88" text-anchor="middle" textLength="108" lengthAdjust="spacingAndGlyphs">.fit(X_train, y_train)</text>
+</svg>

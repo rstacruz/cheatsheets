@@ -1,0 +1,33 @@
+<svg class="lean-unpack" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 230" role="img" aria-label="The hypothesis h : p ∧ q becomes two hypotheses hp : p and hq : q after cases h with; the goal q is unchanged.">
+  <style>
+    .lean-unpack .panel { fill: var(--card); stroke: var(--border); }
+    .lean-unpack .rule { stroke: var(--border); }
+    .lean-unpack .header { font-family: var(--font-body); font-size: 8px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .lean-unpack .ctx { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .lean-unpack .goal { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .lean-unpack .tactic { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .lean-unpack .arrow { stroke: var(--primary); fill: none; }
+    .lean-unpack .head { fill: var(--primary); }
+    .lean-unpack .new { fill: var(--primary); }
+  </style>
+
+  <!-- Before -->
+  <rect class="panel" x="12" y="16" width="396" height="82" rx="6" />
+  <text class="header" x="26" y="34">BEFORE</text>
+  <text class="ctx" x="26" y="54">h : p ∧ q</text>
+  <line class="rule" x1="26" y1="62" x2="394" y2="62" />
+  <text class="goal" x="26" y="82">⊢ q</text>
+
+  <!-- Tactic -->
+  <line class="arrow" x1="210" y1="104" x2="210" y2="126" />
+  <path class="head" d="M210 128 l-4 -7 h8 z" />
+  <text class="tactic" x="220" y="118">cases h with</text>
+
+  <!-- After -->
+  <rect class="panel" x="12" y="132" width="396" height="92" rx="6" />
+  <text class="header" x="26" y="150">AFTER</text>
+  <text class="ctx new" x="26" y="170">hp : p</text>
+  <text class="ctx new" x="26" y="184">hq : q</text>
+  <line class="rule" x1="26" y1="192" x2="394" y2="192" />
+  <text class="goal" x="26" y="212">⊢ q</text>
+</svg>

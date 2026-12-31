@@ -12,7 +12,7 @@ intro: |
 links:
   - title: PostgreSQL documentation
     url: https://www.postgresql.org/docs/
-tier: t3
+tier: t4
 last_verified_with: "PostgreSQL 19.0, psql 19.0."
 ---
 

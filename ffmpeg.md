@@ -6,7 +6,7 @@ category: Media tools
 last_verified_with: "FFmpeg 9.1."
 created_at: 2014-02-25
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   Transcode audio and video with FFmpeg using codec, bitrate, video, and audio options.
 links:

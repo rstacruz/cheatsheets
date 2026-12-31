@@ -6,7 +6,7 @@ category: Build tools
 last_verified_with: "Flow 0.342."
 created_at: 2017-08-29
 updated: 2026-11-25
-tier: t3
+tier: t4
 weight: -3
 intro: |
   Add static types to JavaScript with Flow annotations, inference, aliases, and generics.

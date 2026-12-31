@@ -7,7 +7,8 @@ category: Git
 layout: snippet
 parent: /git
 description: "Run `git diff --staged` to review staged changes against HEAD; `git diff --cached` is an exact synonym."
-last_verified_with: "git 2.56.0."
+last_verified_at: 2026-12-15
+last_verified_with: "git 2.56.1."
 created_at: 2026-11-29
 updated: 2026-11-29
 links:

@@ -3,7 +3,7 @@ title: SSH keygen
 subtitle: Key generation utility
 logo: { set: icon-park-outline, name: key }
 category: Networking
-tier: t2
+tier: t3
 created_at: 2026-12-04
 updated: 2026-12-04
 last_verified_at: 2026-12-04

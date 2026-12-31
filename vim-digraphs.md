@@ -10,7 +10,7 @@ links:
     url: https://vimhelp.org/digraph.txt.html#digraph-table
   - title: Using digraphs
     url: https://vimhelp.org/digraph.txt.html#digraphs-use
-tier: t3
+tier: t4
 last_verified_with: "Vim 9.2."
 created_at: 2015-04-19
 updated: 2026-11-26

@@ -37,7 +37,7 @@ links:
   - title: MetaTags README
     url: https://github.com/kpumuk/meta-tags
 last_verified_with: "MetaTags 2.24.0."
-tier: t3
+tier: t4
 ---
 
 ## Titles

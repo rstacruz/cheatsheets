@@ -7,7 +7,7 @@ html_class: key-codes
 last_verified_with: "vim-rails 5.4."
 created_at: 2015-04-21
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   vim-rails commands for alternate files, abbreviations, extraction, and loading Rails files by type.
 links:

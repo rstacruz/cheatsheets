@@ -1,0 +1,63 @@
+<svg class="ill-inertia-go" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-inertia-go .ill-box { fill: var(--card); stroke: var(--border); stroke-width: 1.2; }
+    .ill-inertia-go .ill-card { fill: var(--card); }
+    .ill-inertia-go .ill-frame { fill: none; stroke: var(--border); stroke-width: 1.2; }
+    .ill-inertia-go .ill-band { fill: var(--muted-foreground); fill-opacity: .07; }
+    .ill-inertia-go .ill-rule { stroke: var(--border); stroke-width: 1; }
+    .ill-inertia-go .ill-root { fill: none; stroke: var(--border); stroke-width: 1; }
+    .ill-inertia-go .ill-ghost { fill: none; stroke: var(--muted-foreground); stroke-opacity: .35; stroke-width: 1.2; }
+    .ill-inertia-go .ill-slot { fill: var(--card); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-inertia-go .ill-ink { fill: var(--foreground); }
+    .ill-inertia-go .ill-mute { fill: var(--muted-foreground); }
+    .ill-inertia-go .ill-primary { fill: var(--primary); }
+    .ill-inertia-go .ill-bar { fill: var(--muted-foreground); fill-opacity: .3; }
+    .ill-inertia-go .ill-accent { stroke: var(--primary); fill: none; stroke-width: 1.5; }
+    .ill-inertia-go text { font-family: var(--font-body); font-size: 9px; }
+    .ill-inertia-go .mono { font-family: var(--font-mono); font-size: 8.5px; }
+    .ill-inertia-go .label { font-size: 11px; font-weight: 600; }
+    .ill-inertia-go .verb { fill: var(--primary); font-size: 8px; }
+  </style>
+
+  <rect class="ill-box" x="10" y="18" width="124" height="64" rx="6" />
+  <text class="ill-mute" x="20" y="34">first visit</text>
+  <text class="ill-ink label" x="20" y="52">HTML root view</text>
+  <text class="ill-mute mono" x="20" y="70">&lt;html&gt; + &lt;script&gt;</text>
+
+  <rect class="ill-box" x="10" y="100" width="124" height="64" rx="6" />
+  <text class="ill-mute" x="20" y="116">later visits</text>
+  <text class="ill-ink label" x="20" y="134">JSON page data</text>
+  <text class="ill-mute mono" x="20" y="152">{ props }</text>
+
+  <rect class="ill-card" x="176" y="14" width="234" height="172" rx="8" />
+  <path class="ill-band" d="M176 22a8 8 0 0 1 8-8h218a8 8 0 0 1 8 8v20H176z" />
+  <path class="ill-rule" d="M176 42h234" />
+  <circle class="ill-mute" cx="188" cy="28" r="2" fill-opacity=".35" />
+  <circle class="ill-mute" cx="197" cy="28" r="2" fill-opacity=".35" />
+  <circle class="ill-mute" cx="206" cy="28" r="2" fill-opacity=".35" />
+
+  <rect class="ill-root" x="190" y="54" width="206" height="122" rx="6" />
+  <text class="ill-mute" x="200" y="70">root view</text>
+  <text class="ill-mute mono" x="386" y="70" text-anchor="end">id="app"</text>
+
+  <rect class="ill-ghost" x="210" y="106" width="178" height="64" rx="6" />
+  <rect class="ill-slot" x="204" y="100" width="178" height="64" rx="6" />
+  <text class="ill-mute" x="216" y="116">page component</text>
+  <text class="ill-ink" x="216" y="142" font-size="12" font-weight="600">Users/Show</text>
+  <rect class="ill-bar" x="288" y="134" width="48" height="5" rx="2.5" />
+  <rect class="ill-bar" x="288" y="144" width="32" height="5" rx="2.5" />
+  <text class="ill-mute mono" x="372" y="142" text-anchor="end">{ user }</text>
+  <path class="ill-accent" d="M356 106a10 10 0 1 1-10 10" stroke-width="1.4" />
+  <path class="ill-primary" d="m342 112 4 4 4-4z" />
+
+  <path class="ill-accent" d="M134 50h42" />
+  <path class="ill-primary" d="m170 46 6 4-6 4z" />
+  <text class="verb" x="155" y="42" text-anchor="middle">boot</text>
+
+  <path class="ill-accent" d="M134 132h70" />
+  <path class="ill-primary" d="m198 128 6 4-6 4z" />
+  <text class="verb" x="155" y="124" text-anchor="middle">props</text>
+
+  <rect class="ill-frame" x="176" y="14" width="234" height="172" rx="8" />
+  <rect class="ill-root" x="190" y="54" width="206" height="122" rx="6" />
+</svg>

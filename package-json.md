@@ -3,11 +3,10 @@ title: package.json
 subtitle: Manifest for npm packages
 logo: { src: /assets/logos/npm.svg }
 category: Node.js libraries
-prism_languages: [json]
 created_at: 2013-05-29
 updated: 2026-11-25
 last_verified_with: "npm 12.2.3."
-tier: t3
+tier: t4
 weight: -3
 intro: |
   A `package.json` file declares a Node.js package's metadata, dependencies, scripts, and entry points. This sheet covers common fields and version ranges.

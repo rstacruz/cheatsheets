@@ -12,7 +12,7 @@ links:
     url: https://ractive.js.org/
   - title: GitHub repository
     url: https://github.com/ractivejs/ractive
-tier: t3
+tier: t4
 last_verified_with: "Ractive 1.4.4."
 ---
 

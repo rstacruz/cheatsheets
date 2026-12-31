@@ -2,11 +2,11 @@
 title: Ollama
 subtitle: Local LLM runner
 logo: { set: icon-park-outline, name: robot }
-category: Agents
+category: Local LLMs
 created_at: 2026-11-30
 updated: 2026-11-30
-last_verified_at: 2026-11-30
-last_verified_with: "Ollama 0.40.16."
+last_verified_at: 2026-12-30
+last_verified_with: "Ollama 0.40.26."
 tier: t1
 fragments:
   - "ollama pull"

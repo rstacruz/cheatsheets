@@ -6,7 +6,7 @@ category: CLI
 tags: []
 created_at: 2017-10-18
 updated: 2026-11-25
-tier: t3
+tier: t4
 last_verified_with: "GnuPG 2.5.24."
 weight: 0
 intro: |

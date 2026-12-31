@@ -7,10 +7,10 @@ category: Build tools
 layout: snippet
 parent: /rollup
 description: 'Set `external: [''react'']` in rollup.config.mjs to keep imports out of the bundle, or pass `-e react` on the CLI.'
-last_verified_with: 'Rollup 4.69.1.'
+last_verified_with: 'Rollup 4.71.0.'
 created_at: 2026-12-01
 updated: 2026-12-01
-last_verified_at: 2026-12-01
+last_verified_at: 2026-12-14
 fragments:
   - "external:"
   - "'react'"

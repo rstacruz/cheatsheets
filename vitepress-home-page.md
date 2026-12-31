@@ -7,7 +7,8 @@ category: JavaScript libraries
 layout: snippet
 parent: /vitepress
 description: "Set `layout: home` in `index.md` to build a landing page; `name` and `text` form the headline and each action becomes a button."
-last_verified_with: "VitePress 1.6.4, Node 26.13.1."
+last_verified_at: 2026-12-28
+last_verified_with: "VitePress 1.6.4, Node 26.15.1."
 created_at: 2026-11-27
 updated: 2026-11-28
 links:
@@ -57,7 +58,7 @@ features:
 ```
 <!-- {: data-highlight="features:"} -->
 
-**Renders feature cards.** A card grid appears below the hero. Each item takes a `title` and one line of `details`; `icon` accepts an emoji. See [home page features](https://vitepress.dev/reference/default-theme-home-page#features-section).
+**Renders feature cards.** A card grid appears below the hero. Each item takes a `title` and one line of `details`; `icon` accepts emoji. See [home page features](https://vitepress.dev/reference/default-theme-home-page#features-section).
 
 ### Use a hero image
 <!-- {: .-snippet} -->

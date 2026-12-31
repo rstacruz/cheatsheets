@@ -5,8 +5,8 @@ logo: { src: /assets/logos/s3.svg }
 category: Devops
 created_at: 2026-11-03
 updated: 2026-11-28
-last_verified_at: 2026-11-28
-last_verified_with: "AWS CLI 2.42.4."
+last_verified_at: 2026-12-28
+last_verified_with: "AWS CLI 2.44.8."
 tier: t2
 fragments:
   - "aws s3 cp"
@@ -351,7 +351,7 @@ aws s3api put-public-access-block --bucket mybucket \
 ```
 <!-- {: data-highlight="s3:GetObject"} -->
 
-Public sites need this policy with `BlockPublicPolicy` and `RestrictPublicBuckets` off at both bucket and account level. For private hosting, use CloudFront with an S3 REST origin and OAC.
+Apply this policy with `BlockPublicPolicy` and `RestrictPublicBuckets` off, at bucket and account level.
 
 See: [Hosting a static website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)
 

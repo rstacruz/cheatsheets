@@ -3,7 +3,7 @@ title: Conventional Commits
 subtitle: Structured messages that drive releases
 logo: { set: icon-park-outline, name: message }
 category: Git
-tier: t2
+tier: t3
 last_verified_with: "Conventional Commits 1.0.0, commitlint 21.3.0."
 fragments:
   - "feat:"
@@ -21,8 +21,8 @@ fragments:
   - "style:"
   - "revert:"
 created_at: 2026-11-16
-updated: 2026-12-05
-last_verified_at: 2026-12-05
+updated: 2026-12-31
+last_verified_at: 2026-12-31
 intro: |
   [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) maps commit messages to SemVer releases. This reference covers message grammar, recommended types, breaking-change markers, and the tooling that reads them.
 links:
@@ -259,7 +259,7 @@ git log --no-merges --format='%s' v1.2.0..HEAD |
 ```
 <!-- {: data-highlight="sed -nE"} -->
 
-Replace the range with your last tag. The expression drops the scope and `!` and skips subjects that do not parse, so the output is a count per type.
+Replace the range with your last tag. The expression drops the scope and `!` and skips unparseable subjects, so the output is a count per type.
 
 See: [git log](https://git-scm.com/docs/git-log)
 

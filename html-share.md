@@ -6,7 +6,7 @@ category: HTML
 created_at: 2017-09-04
 updated: 2026-11-24
 last_verified_with: "X intent, Facebook sharer.php, LinkedIn share-offsite, wa.me, t.me."
-tier: t3
+tier: t4
 intro: |
   Share-link URLs for social networks, messaging apps, and email.
 links:

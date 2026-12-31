@@ -3,7 +3,7 @@ title: Intl.NumberFormat
 subtitle: Locale-aware number formatter
 logo: { set: icon-park-outline, name: list-numbers }
 category: Internationalization
-tier: t2
+tier: t3
 created_at: 2026-11-18
 updated: 2026-11-18
 last_verified_at: 2026-11-26

@@ -9,8 +9,8 @@ category: Agent IDEs
 logo: { src: /assets/logos/herdr.svg, mono: true }
 created_at: 2026-12-04
 updated: 2026-12-04
-last_verified_at: 2026-12-04
-last_verified_with: "Herdr app 0.1.18."
+last_verified_at: 2026-12-15
+last_verified_with: "Herdr app 0.1.21."
 links:
   - title: The look
     url: https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#the-look-on-the-layout-cascading
@@ -37,7 +37,7 @@ links:
 ```
 <!-- {: data-highlight="ansi" } -->
 
-**Fills the 16 ANSI colors.** Save it as `~/.config/herdr-app/themes/catppuccin-mocha.json`; panel colors derive from these; add a `colors` object to override names such as `canvas` or `accent`. See [the look](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#the-look-on-the-layout-cascading).
+**Fills the 16 ANSI colors.** Save as `~/.config/herdr-app/themes/catppuccin-mocha.json`; panel colors derive from these; add a `colors` object to override names like `canvas` or `accent`. See [the look](https://github.com/herdrdev/herdr-app/blob/master/defaults/AGENTS.md#the-look-on-the-layout-cascading).
 
 ### Pick it
 <!-- {: .-snippet} -->

@@ -6,7 +6,7 @@ category: Rails
 last_verified_with: "Rails 8.1.4.1."
 created_at: 2012-10-11
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   Rails view helpers for dates, numbers, tags, caching, translation, and date and time selects.
 links:

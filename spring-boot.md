@@ -7,7 +7,7 @@ created_at: 2026-11-29
 updated: 2026-11-29
 last_verified_at: 2026-11-29
 last_verified_with: "Spring Boot 4.2.0, Java 21, Maven 3.9.9."
-tier: t2
+tier: t3
 fragments:
   - "@SpringBootApp"
   - "starter-webmvc"

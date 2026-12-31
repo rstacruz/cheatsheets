@@ -9,7 +9,8 @@ parent: /express
 description: "Add an error handler after your routes to catch `next(err)` errors and send a JSON response with `err.status`."
 created_at: 2026-11-26
 updated: 2026-11-28
-last_verified_with: "Express 5.3.0, Node 26.13.1."
+last_verified_at: 2026-12-28
+last_verified_with: "Express 5.3.0, Node 26.15.1."
 keywords: [express error handling, express error middleware, express 404]
 links:
   - title: Error handling guide
@@ -32,7 +33,7 @@ app.use((err, req, res, next) => {
 ```
 <!-- {: data-highlight="(err, req, res, next)"} -->
 
-**Catches errors.** It receives errors passed with `next(err)`; register it last, after routes, and give it four parameters to mark it as an error handler. See [error handling](https://expressjs.com/en/5x/guide/error-handling.html).
+**Catches errors.** It receives errors passed with `next(err)`; register it last, after routes, and give four parameters to mark it as an error handler. See [error handling](https://expressjs.com/en/5x/guide/error-handling.html).
 
 ### Async errors
 <!-- {: .-snippet} -->

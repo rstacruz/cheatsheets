@@ -1,0 +1,35 @@
+<svg class="lean-intro" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" role="img" aria-label="The goal p → r gains a hypothesis hp : p after intro hp, and the goal becomes r.">
+  <style>
+    .lean-intro .panel { fill: var(--card); stroke: var(--border); }
+    .lean-intro .rule { stroke: var(--border); }
+    .lean-intro .header { font-family: var(--font-body); font-size: 8px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .lean-intro .ctx { font-family: var(--font-mono); font-size: 9px; fill: var(--foreground); }
+    .lean-intro .goal { font-family: var(--font-mono); font-size: 11px; fill: var(--foreground); }
+    .lean-intro .tactic { font-family: var(--font-mono); font-size: 9px; fill: var(--primary); }
+    .lean-intro .arrow { stroke: var(--primary); fill: none; }
+    .lean-intro .head { fill: var(--primary); }
+    .lean-intro .new { fill: var(--primary); }
+  </style>
+
+  <!-- Before -->
+  <rect class="panel" x="12" y="16" width="396" height="88" rx="6" />
+  <text class="header" x="26" y="34">BEFORE</text>
+  <text class="ctx" x="26" y="54">h1 : p → q</text>
+  <text class="ctx" x="26" y="68">h2 : q → r</text>
+  <line class="rule" x1="26" y1="76" x2="394" y2="76" />
+  <text class="goal" x="26" y="96">⊢ p → r</text>
+
+  <!-- Tactic -->
+  <line class="arrow" x1="210" y1="110" x2="210" y2="132" />
+  <path class="head" d="M210 134 l-4 -7 h8 z" />
+  <text class="tactic" x="220" y="124">intro hp</text>
+
+  <!-- After -->
+  <rect class="panel" x="12" y="138" width="396" height="94" rx="6" />
+  <text class="header" x="26" y="156">AFTER</text>
+  <text class="ctx" x="26" y="176">h1 : p → q</text>
+  <text class="ctx" x="26" y="190">h2 : q → r</text>
+  <text class="ctx new" x="26" y="204">hp : p</text>
+  <line class="rule" x1="26" y1="212" x2="394" y2="212" />
+  <text class="goal" x="26" y="228">⊢ r</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg class="ill-ag-review" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-ag-review .ill-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-ag-review .ill-band { fill: var(--muted-foreground); fill-opacity: .1; }
+    .ill-ag-review .ill-shadow { fill: var(--muted-foreground); fill-opacity: .12; }
+    .ill-ag-review .ill-panel { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-ag-review .ill-rule { stroke: var(--border); stroke-width: 1; fill: none; }
+    .ill-ag-review .ill-ink { fill: var(--foreground); }
+    .ill-ag-review .ill-mute { fill: var(--muted-foreground); }
+    .ill-ag-review .ill-accent-fill { fill: var(--primary); }
+    .ill-ag-review .ill-key { fill: var(--muted-foreground); fill-opacity: .1; stroke: var(--border); }
+    .ill-ag-review text { font-family: var(--font-body); font-size: 10px; }
+    .ill-ag-review .mono { font-family: var(--font-mono); font-size: 9px; }
+  </style>
+
+  <!-- Terminal beneath the review panel -->
+  <rect class="ill-frame" x="8" y="18" width="404" height="164" rx="8" />
+  <path class="ill-band" d="M8 26a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v14H8z" />
+  <path class="ill-rule" d="M8 40h404" />
+  <text class="ill-ink" x="20" y="33" font-size="9">antigravity</text>
+  <text class="ill-mute" x="400" y="33" text-anchor="end" font-size="8">terminal</text>
+
+  <text class="ill-mute mono" x="20" y="64">$ agy -p</text>
+  <text class="ill-mute mono" x="20" y="84">→ artifact ready</text>
+  <text class="ill-mute mono" x="20" y="104">3 files</text>
+  <rect class="ill-accent-fill" x="20" y="118" width="5" height="10" rx="1" />
+
+  <!-- Opened review panel, offset over the session -->
+  <rect class="ill-shadow" x="130" y="38" width="276" height="124" rx="6" />
+  <rect class="ill-panel" x="126" y="34" width="276" height="124" rx="6" />
+  <path class="ill-band" d="M126 40a6 6 0 0 1 6-6h264a6 6 0 0 1 6 6v12H126z" />
+  <path class="ill-rule" d="M126 52h276" />
+  <text class="ill-ink" x="138" y="47">Artifact Review</text>
+  <text class="ill-mute mono" x="390" y="47" text-anchor="end" font-size="8">1 / 2</text>
+
+  <path class="ill-accent-fill" d="M138 66l5 4-5 4z" />
+  <text class="ill-ink" x="150" y="74">Implementation plan</text>
+  <text class="ill-mute" x="150" y="91" font-size="9">Multi-file diff</text>
+  <text class="ill-mute mono" x="390" y="91" text-anchor="end" font-size="8">3 files</text>
+  <path class="ill-rule" d="M138 100h252" />
+
+  <text class="ill-accent-fill mono" x="138" y="116">+ retry checkout once</text>
+  <text class="ill-mute mono" x="138" y="131">- fail on first attempt</text>
+  <path class="ill-rule" d="M138 138h252" />
+
+  <rect class="ill-key" x="138" y="141" width="18" height="13" rx="3" />
+  <text class="ill-ink mono" x="147" y="151" text-anchor="middle" font-size="8">y</text>
+  <text class="ill-ink" x="164" y="151" font-size="9">approve</text>
+
+  <rect class="ill-key" x="240" y="141" width="18" height="13" rx="3" />
+  <text class="ill-ink mono" x="249" y="151" text-anchor="middle" font-size="8">n</text>
+  <text class="ill-ink" x="266" y="151" font-size="9">reject</text>
+
+  <!-- Status-bar notification -->
+  <path class="ill-band" d="M8 164h404v10a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" />
+  <path class="ill-rule" d="M8 164h404" />
+  <circle class="ill-accent-fill" cx="24" cy="174" r="3" />
+  <text class="ill-mute" x="36" y="177" font-size="9">artifacts ready</text>
+  <rect class="ill-key" x="240" y="168" width="62" height="12" rx="3" />
+  <text class="ill-ink mono" x="271" y="177" text-anchor="middle" font-size="8">Ctrl+R</text>
+  <text class="ill-ink" x="310" y="177" font-size="9">Artifact Review</text>
+</svg>

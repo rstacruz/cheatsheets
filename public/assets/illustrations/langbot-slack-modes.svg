@@ -1,0 +1,48 @@
+<svg class="lb-slack-modes" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .lb-slack-modes .lb-box { fill: var(--card); stroke: var(--border); }
+    .lb-slack-modes .lb-ink { fill: var(--foreground); }
+    .lb-slack-modes .lb-mute { fill: var(--muted-foreground); }
+    .lb-slack-modes .lb-title { fill: var(--foreground); font-weight: 600; }
+    .lb-slack-modes .lb-divider { stroke: var(--border); stroke-dasharray: 3 4; }
+    .lb-slack-modes .lb-arrow { stroke: var(--primary); fill: none; }
+    .lb-slack-modes .lb-head { fill: var(--primary); }
+    .lb-slack-modes text {
+      font-family: var(--font-body);
+      font-size: 9px;
+    }
+  </style>
+
+  <line class="lb-divider" x1="210" y1="16" x2="210" y2="162" stroke-width="1" />
+
+  <!-- Socket Mode: LangBot (left) connects out to Slack (right) -->
+  <text class="lb-title" x="105" y="32" text-anchor="middle" font-size="11">Socket Mode</text>
+
+  <rect class="lb-box" x="14" y="68" width="58" height="36" rx="7" />
+  <text class="lb-ink" x="43" y="91" text-anchor="middle" font-size="10">LangBot</text>
+
+  <rect class="lb-box" x="138" y="68" width="58" height="36" rx="7" />
+  <text class="lb-ink" x="167" y="91" text-anchor="middle" font-size="10">Slack</text>
+
+  <path class="lb-arrow" d="M72 86h58" stroke-width="1.5" />
+  <path class="lb-head" d="m130 81 8 5-8 5z" />
+  <text class="lb-mute" x="105" y="102" text-anchor="middle" font-size="8">connects out</text>
+
+  <text class="lb-mute" x="105" y="150" text-anchor="middle" font-size="8">no public URL</text>
+
+  <!-- Webhook: Slack (right) posts to LangBot (left); boxes stay put, only the arrow flips -->
+  <text class="lb-title" x="315" y="32" text-anchor="middle" font-size="11">Webhook</text>
+
+  <rect class="lb-box" x="224" y="68" width="58" height="36" rx="7" />
+  <text class="lb-ink" x="253" y="91" text-anchor="middle" font-size="10">LangBot</text>
+
+  <rect class="lb-box" x="348" y="68" width="58" height="36" rx="7" />
+  <text class="lb-ink" x="377" y="91" text-anchor="middle" font-size="10">Slack</text>
+
+  <path class="lb-arrow" d="M348 86h-58" stroke-width="1.5" />
+  <path class="lb-head" d="m290 81-8 5 8 5z" />
+  <text class="lb-mute" x="315" y="100" text-anchor="middle" font-size="8">posts to your</text>
+  <text class="lb-mute" x="315" y="112" text-anchor="middle" font-size="8">HTTPS URL</text>
+
+  <text class="lb-mute" x="315" y="150" text-anchor="middle" font-size="8">public HTTPS needed</text>
+</svg>

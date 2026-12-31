@@ -1,0 +1,52 @@
+<svg class="scikit-scale" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="StandardScaler rescales each column by its training mean and spread, so columns spanning 1-3 and 10-30 both centre on zero after fitting">
+  <style>
+    .scikit-scale .heading { font-family: var(--font-body); font-size: 10px; font-weight: 600; fill: var(--muted-foreground); }
+    .scikit-scale .bar-before { fill: var(--card); stroke: var(--muted-foreground); stroke-width: 1.2; }
+    .scikit-scale .bar-after { fill: var(--card); stroke: var(--primary); stroke-width: 1.2; }
+    .scikit-scale .mono { font-family: var(--font-mono); font-size: 10px; fill: var(--foreground); }
+    .scikit-scale .mono-muted { font-family: var(--font-mono); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-scale .caption { font-family: var(--font-body); font-size: 10px; fill: var(--muted-foreground); }
+    .scikit-scale .zero-line { stroke: var(--border); stroke-width: 1.2; stroke-dasharray: 4 3; }
+    .scikit-scale .arrow { stroke: var(--primary); stroke-width: 1.5; fill: none; }
+    .scikit-scale .head { fill: var(--primary); }
+    .scikit-scale .tick { stroke: var(--muted-foreground); stroke-width: 1.2; }
+    .scikit-scale .tick-after { stroke: var(--primary); stroke-width: 1.2; }
+  </style>
+
+  <!-- BEFORE -->
+  <text class="heading" x="20" y="18">BEFORE</text>
+
+  <rect class="bar-before" x="20" y="38" width="60" height="14" rx="3" />
+  <line class="tick" x1="20" y1="35" x2="20" y2="55" />
+  <line class="tick" x1="80" y1="35" x2="80" y2="55" />
+  <text class="mono" x="92" y="49">col 1: 1 to 3</text>
+
+  <rect class="bar-before" x="20" y="68" width="210" height="14" rx="3" />
+  <line class="tick" x1="20" y1="65" x2="20" y2="85" />
+  <line class="tick" x1="230" y1="65" x2="230" y2="85" />
+  <text class="mono" x="240" y="79">col 2: 10 to 30</text>
+
+  <!-- Arrow -->
+  <line class="arrow" x1="300" y1="88" x2="300" y2="112" />
+  <path class="head" d="M300 120 l-5 -8 h10 z" />
+  <text class="mono" x="312" y="102">StandardScaler</text>
+  <text class="mono" x="312" y="115">.fit(train)</text>
+
+  <!-- AFTER -->
+  <text class="heading" x="20" y="132">AFTER</text>
+  <text class="mono-muted" x="170" y="132" text-anchor="middle">0</text>
+
+  <line class="zero-line" x1="170" y1="138" x2="170" y2="180" />
+
+  <rect class="bar-after" x="95" y="140" width="150" height="12" rx="3" />
+  <line class="tick-after" x1="95" y1="137" x2="95" y2="155" />
+  <line class="tick-after" x1="245" y1="137" x2="245" y2="155" />
+  <text class="mono" x="255" y="150">-1.22 to 1.22</text>
+
+  <rect class="bar-after" x="95" y="164" width="150" height="12" rx="3" />
+  <line class="tick-after" x1="95" y1="161" x2="95" y2="179" />
+  <line class="tick-after" x1="245" y1="161" x2="245" y2="179" />
+  <text class="mono" x="255" y="174">-1.22 to 1.22</text>
+
+  <text class="caption" x="170" y="194" text-anchor="middle">every column centred on 0</text>
+</svg>

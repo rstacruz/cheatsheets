@@ -3,12 +3,11 @@ title: Vim
 subtitle: Modal text editor
 logo: { src: /assets/logos/vim.svg }
 category: Vim
-tags: [Featured]
 created_at: 2012-03-16
-updated: 2026-11-11
-last_verified_at: 2026-12-05
+updated: 2026-12-13
+last_verified_at: 2026-12-13
 last_verified_with: "Vim 9.2."
-tier: t2
+tier: t3
 fragments:
   - ":wq"
   - ":q!"
@@ -599,7 +598,7 @@ See: [Insert completion](https://vimhelp.org/insert.txt.html#ins-completion)
 
 ### Text alignment
 
-```
+```vim
 :center [width]
 :right [width]
 :left
@@ -622,7 +621,7 @@ See: [Expression register](https://vimhelp.org/insert.txt.html#i_CTRL-R_%3D)
 
 ### Exiting with an error
 
-```
+```vim
 :cq
 :cquit
 ```

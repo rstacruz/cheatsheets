@@ -2,12 +2,11 @@
 title: Makefile
 subtitle: Build automation file
 logo: { set: icon-park-outline, name: tool }
-prism_languages: [makefile]
 category: Build tools
 last_verified_with: "GNU Make 4.4.1."
 created_at: 2012-03-16
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   GNU make builds targets from dependency rules. This reference covers variables, pattern rules, functions, and running make.
 links:

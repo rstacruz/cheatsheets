@@ -7,10 +7,10 @@ logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet
 parent: /orca-cli
-last_verified_with: "Orca 1.4.282."
+last_verified_with: "Orca 1.4.310."
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_at: 2026-11-29
+updated: 2026-12-15
+last_verified_at: 2026-12-15
 links:
   - title: Orchestration
     url: https://orca.dev/docs/cli/orchestration
@@ -64,7 +64,7 @@ orca orchestration check --wait \
 ```
 <!-- {: data-highlight="--wait"} -->
 
-**Blocks on the next delivery.** Ack with `--ack <deliveryId>` on the next call. See [messaging notes](https://orca.dev/docs/cli/orchestration#messaging-notes).
+**Blocks on the next delivery.** A consuming check marks the batch handled, so no `--ack` is needed on current Orca. See [messaging notes](https://orca.dev/docs/cli/orchestration#messaging-notes).
 
 ### Report done
 <!-- {: .-snippet} -->

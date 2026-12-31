@@ -7,7 +7,8 @@ category: JavaScript frameworks
 layout: snippet
 parent: /svelte
 description: "Use `$derived` for values computed from state; it re-evaluates lazily and also runs during server rendering, unlike an effect."
-last_verified_with: "Svelte 5.59.2."
+last_verified_at: 2026-12-28
+last_verified_with: "Svelte 5.63.0."
 created_at: 2026-11-26
 updated: 2026-11-28
 links:
@@ -113,4 +114,4 @@ links:
 ```
 <!-- {: data-highlight="$effect.pre"} -->
 
-**Reads the pre-update DOM.** `$effect.pre` runs before Svelte applies the update: `height` is the pre-update measurement, which a plain `$effect` reports only once the DOM has grown. See [`$effect.pre`](https://svelte.dev/docs/svelte/$effect#$effect.pre).
+**Reads the pre-update DOM.** `$effect.pre` runs before Svelte applies the update: `height` is the pre-update measurement, which a `$effect` reports once the DOM has grown. See [`$effect.pre`](https://svelte.dev/docs/svelte/$effect#$effect.pre).

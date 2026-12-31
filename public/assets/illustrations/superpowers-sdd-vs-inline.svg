@@ -1,0 +1,53 @@
+<svg class="ill-sdd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100">
+  <style>
+    .ill-sdd .box { fill: var(--card); stroke: var(--border); }
+    .ill-sdd .lead { fill: var(--primary-surface); stroke: var(--primary-muted); }
+    .ill-sdd .ink { fill: var(--foreground); }
+    .ill-sdd .mute { fill: var(--muted-foreground); }
+    .ill-sdd .arrow { stroke: var(--primary); fill: none; stroke-width: 1.5; }
+    .ill-sdd .head { fill: var(--primary); }
+    .ill-sdd text {
+      font-family: var(--font-body);
+      font-size: 13px;
+    }
+    .ill-sdd .small { font-size: 10px; }
+    .ill-sdd .mono { font-family: var(--font-mono); font-size: 10px; }
+  </style>
+
+  <text class="ink" x="8" y="18" font-weight="700">subagent-driven</text>
+  <text class="ink" x="220" y="18" font-weight="700">inline</text>
+
+  <rect class="lead" x="8" y="30" width="64" height="54" rx="5" />
+  <text class="ink" x="40" y="54" text-anchor="middle">lead</text>
+  <text class="mute small" x="40" y="70" text-anchor="middle">fresh context</text>
+
+  <rect class="box" x="96" y="30" width="46" height="24" rx="4" />
+  <text class="ink" x="119" y="47" text-anchor="middle">impl</text>
+  <rect class="box" x="158" y="30" width="52" height="24" rx="4" />
+  <text class="ink" x="184" y="47" text-anchor="middle">review</text>
+
+  <rect class="box" x="96" y="60" width="46" height="24" rx="4" />
+  <text class="ink" x="119" y="77" text-anchor="middle">impl</text>
+  <rect class="box" x="158" y="60" width="52" height="24" rx="4" />
+  <text class="ink" x="184" y="77" text-anchor="middle">review</text>
+
+  <path class="arrow" d="M72 42 H96" />
+  <path class="head" d="m91 38 5 4-5 4z" />
+  <path class="arrow" d="M72 72 H96" />
+  <path class="head" d="m91 68 5 4-5 4z" />
+  <path class="arrow" d="M142 42 H158" />
+  <path class="head" d="m153 38 5 4-5 4z" />
+  <path class="arrow" d="M142 72 H158" />
+  <path class="head" d="m153 68 5 4-5 4z" />
+
+  <rect class="box" x="220" y="30" width="76" height="54" rx="5" />
+  <text class="ink" x="258" y="52" text-anchor="middle">one context</text>
+  <text class="mute mono" x="258" y="68" text-anchor="middle">task 1</text>
+  <text class="mute mono" x="258" y="80" text-anchor="middle">task 2</text>
+
+  <path class="arrow" d="M296 57 H322" />
+  <path class="head" d="m317 53 5 4-5 4z" />
+
+  <rect class="box" x="322" y="43" width="84" height="28" rx="5" />
+  <text class="ink" x="364" y="61" text-anchor="middle">final review</text>
+</svg>

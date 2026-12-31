@@ -210,8 +210,6 @@ dayjs('2014-06-09T09:32:05Z')
 | `x`   | `1402306325123` | Unix timestamp, milliseconds |
 <!-- {: .-headers} -->
 
-`Do` adds the ordinal suffix, `Q` emits the quarter, and `X`/`x` emit Unix seconds and milliseconds.
-
 See: [Advanced format](https://day.js.org/docs/en/plugin/advanced-format)
 
 ## Formatting

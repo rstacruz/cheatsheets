@@ -3,7 +3,7 @@ title: jq
 subtitle: JSON processor
 logo: { set: icon-park-outline, name: terminal }
 category: CLI
-tier: t2
+tier: t3
 created_at: 2026-11-18
 updated: 2026-11-18
 last_verified_at: 2026-11-18

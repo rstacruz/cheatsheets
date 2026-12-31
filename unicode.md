@@ -6,7 +6,7 @@ logo: { src: /assets/logos/unicode.svg }
 created_at: 2014-09-17
 updated: 2026-11-24
 last_verified_with: "Unicode 18.0.0 charts."
-tier: t3
+tier: t4
 intro: |
   Codepoints for common symbols, shapes, arrows and keyboard keys, plus
   JavaScript and HTML ways to write them.

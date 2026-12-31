@@ -1,0 +1,47 @@
+<svg class="weave-session-pin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img" aria-label="The session pin keeps a session on its first-routed model">
+  <style>
+    .weave-session-pin .panel { fill: var(--card); stroke: var(--border); }
+    .weave-session-pin .box { fill: var(--card); stroke: var(--border); }
+    .weave-session-pin .chip { fill: var(--card); stroke: var(--primary); }
+    .weave-session-pin .header { font-family: var(--font-body); font-size: 8px; letter-spacing: .08em; fill: var(--muted-foreground); }
+    .weave-session-pin .prompt { font-family: var(--font-body); font-size: 9px; fill: var(--muted-foreground); }
+    .weave-session-pin .model { font-family: var(--font-body); font-size: 10px; font-weight: 600; fill: var(--foreground); }
+    .weave-session-pin .pin { font-family: var(--font-body); font-size: 8px; fill: var(--primary); }
+    .weave-session-pin .note { font-family: var(--font-body); font-size: 8px; fill: var(--muted-foreground); }
+    .weave-session-pin .arrow { stroke: var(--primary); fill: none; stroke-width: 1.5; }
+    .weave-session-pin .head { fill: var(--primary); }
+    .weave-session-pin .reuse { font-family: var(--font-body); font-size: 8px; fill: var(--primary); }
+    .weave-session-pin .dot { fill: var(--primary); }
+  </style>
+
+  <!-- Turn 1 -->
+  <rect class="panel" x="10" y="32" width="148" height="140" rx="8" />
+  <text class="header" x="24" y="52">TURN 1</text>
+  <rect class="box" x="24" y="62" width="120" height="26" rx="6" />
+  <text class="prompt" x="84" y="79" text-anchor="middle">your prompt</text>
+  <line class="arrow" x1="84" y1="88" x2="84" y2="97" />
+  <path class="head" d="M84 104 l-4 -7 h8 z" />
+  <rect class="chip" x="24" y="104" width="120" height="40" rx="6" />
+  <text class="model" x="84" y="122" text-anchor="middle">Model A</text>
+  <circle class="dot" cx="64" cy="135" r="2.5" />
+  <text class="pin" x="70" y="138">pin stored</text>
+  <text class="note" x="84" y="162" text-anchor="middle">stored for this session</text>
+
+  <!-- Pin reuse between panels -->
+  <line class="arrow" x1="158" y1="124" x2="255" y2="124" />
+  <path class="head" d="M262 124 l-7 -4 v8 z" />
+  <text class="reuse" x="210" y="114" text-anchor="middle">session pin reuses it</text>
+
+  <!-- Turn 2 -->
+  <rect class="panel" x="262" y="32" width="148" height="140" rx="8" />
+  <text class="header" x="276" y="52">TURN 2 · same session</text>
+  <rect class="box" x="276" y="62" width="120" height="26" rx="6" />
+  <text class="prompt" x="336" y="79" text-anchor="middle">your prompt</text>
+  <line class="arrow" x1="336" y1="88" x2="336" y2="97" />
+  <path class="head" d="M336 104 l-4 -7 h8 z" />
+  <rect class="chip" x="276" y="104" width="120" height="40" rx="6" />
+  <text class="model" x="336" y="122" text-anchor="middle">Model A</text>
+  <circle class="dot" cx="315" cy="135" r="2.5" />
+  <text class="pin" x="321" y="138">pin reused</text>
+  <text class="note" x="336" y="162" text-anchor="middle">no re-routing</text>
+</svg>

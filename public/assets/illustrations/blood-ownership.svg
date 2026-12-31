@@ -1,0 +1,69 @@
+<svg class="ill-blood-ownership" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-blood-ownership .ill-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .ill-blood-ownership .ill-owner { fill: var(--background); stroke: var(--primary); stroke-width: 1.5; }
+    .ill-blood-ownership .ill-empty { fill: none; stroke: var(--muted-foreground); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .ill-blood-ownership .ill-wire { stroke: var(--primary); stroke-width: 1.5; fill: none; stroke-linecap: round; }
+    .ill-blood-ownership .ill-head { fill: var(--primary); }
+    .ill-blood-ownership .ill-ink { fill: var(--foreground); }
+    .ill-blood-ownership .ill-mute { fill: var(--muted-foreground); }
+    .ill-blood-ownership .ill-accent { fill: var(--primary); }
+    .ill-blood-ownership text { font-family: var(--font-body); font-size: 10px; }
+    .ill-blood-ownership .mono { font-family: var(--font-mono); font-size: 10px; }
+    .ill-blood-ownership .ill-tag { font-size: 9px; }
+  </style>
+
+  <!-- before / after labels -->
+  <text class="ill-mute ill-tag" x="64" y="15" text-anchor="middle">before</text>
+  <text class="ill-mute ill-tag" x="304" y="15" text-anchor="middle">after</text>
+  <text class="ill-mute ill-tag" x="64" y="107" text-anchor="middle">before</text>
+  <text class="ill-mute ill-tag" x="304" y="107" text-anchor="middle">after</text>
+
+  <!-- move: caller before -->
+  <rect class="ill-frame" x="12" y="24" width="104" height="64" rx="8" />
+  <text class="ill-mute mono" x="22" y="40">caller</text>
+  <rect class="ill-owner" x="20" y="44" width="88" height="36" rx="6" />
+  <text class="ill-ink mono" x="28" y="67">name</text>
+  <text class="ill-accent mono" x="100" y="67" text-anchor="end">"Ada"</text>
+
+  <!-- move: transfer arrow -->
+  <path class="ill-wire" d="M116 56 H197" />
+  <polygon class="ill-head" points="204,56 197,52.5 197,59.5" />
+  <text class="ill-ink mono" x="160" y="47" text-anchor="middle">move name</text>
+
+  <!-- move: greet owns the string -->
+  <rect class="ill-frame" x="204" y="24" width="100" height="64" rx="8" />
+  <text class="ill-mute mono" x="214" y="40">greet</text>
+  <rect class="ill-owner" x="212" y="44" width="84" height="36" rx="6" />
+  <text class="ill-ink mono" x="220" y="67">name</text>
+  <text class="ill-accent mono" x="288" y="67" text-anchor="end">"Ada"</text>
+
+  <!-- move: caller slot left empty -->
+  <rect class="ill-frame" x="320" y="24" width="84" height="64" rx="8" />
+  <text class="ill-mute mono" x="330" y="40">caller</text>
+  <rect class="ill-empty" x="328" y="44" width="68" height="36" rx="6" />
+  <text class="ill-mute mono" x="336" y="67">name</text>
+  <text class="ill-mute mono" x="388" y="67" text-anchor="end">—</text>
+
+  <!-- clone: caller before -->
+  <rect class="ill-frame" x="12" y="116" width="104" height="64" rx="8" />
+  <text class="ill-mute mono" x="22" y="132">caller</text>
+  <rect class="ill-owner" x="20" y="136" width="88" height="36" rx="6" />
+  <text class="ill-ink mono" x="28" y="159">name</text>
+  <text class="ill-accent mono" x="100" y="159" text-anchor="end">"Ada"</text>
+
+  <!-- clone: second owner arrow -->
+  <path class="ill-wire" d="M116 148 H197" />
+  <polygon class="ill-head" points="204,148 197,144.5 197,151.5" />
+  <text class="ill-ink mono" x="160" y="139" text-anchor="middle">name.clone()</text>
+
+  <!-- clone: caller holds both independent owners -->
+  <rect class="ill-frame" x="204" y="116" width="200" height="64" rx="8" />
+  <text class="ill-mute mono" x="214" y="132">caller</text>
+  <rect class="ill-owner" x="212" y="136" width="84" height="36" rx="6" />
+  <text class="ill-ink mono" x="220" y="159">name</text>
+  <text class="ill-accent mono" x="288" y="159" text-anchor="end">"Ada"</text>
+  <rect class="ill-owner" x="312" y="136" width="84" height="36" rx="6" />
+  <text class="ill-ink mono" x="320" y="159">copy</text>
+  <text class="ill-accent mono" x="388" y="159" text-anchor="end">"Ada"</text>
+</svg>

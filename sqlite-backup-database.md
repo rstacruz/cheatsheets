@@ -58,4 +58,4 @@ sqlite3 app.db ".restore backup.db"
 ```
 <!-- {: data-highlight=".restore backup.db"} -->
 
-**Restores a copy.** It copies a SQLite database file into the current database; unlike `.dump`, the source must be a database file, not a SQL script. See [restore](https://sqlite.org/cli.html#other_dot_commands).
+**Restores a copy.** It copies a SQLite database file into the database; unlike `.dump`, the source must be a database file, not a SQL script. See [restore](https://sqlite.org/cli.html#other_dot_commands).

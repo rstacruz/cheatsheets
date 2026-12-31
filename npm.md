@@ -6,7 +6,7 @@ category: Package managers
 weight: -1
 created_at: 2013-06-20
 updated: 2026-11-28
-last_verified_at: 2026-11-28
+last_verified_at: 2026-12-09
 last_verified_with: "npm 12.2.3."
 tier: t1
 fragments:

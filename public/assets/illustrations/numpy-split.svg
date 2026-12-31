@@ -1,0 +1,108 @@
+<svg class="ill-numpy-split" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img">
+  <style>
+    .ill-numpy-split .ill-cell {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .ill-numpy-split .ill-tint {
+      fill: var(--primary);
+      fill-opacity: 0.22;
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .ill-numpy-split .ill-num {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .ill-numpy-split .ill-op {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .ill-numpy-split .ill-out {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .ill-numpy-split .ill-note {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 11px;
+    }
+    .ill-numpy-split .ill-cut {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+    .ill-numpy-split .ill-arrow {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+  </style>
+  <defs>
+    <marker id="ill-numpy-split-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="var(--primary)" />
+    </marker>
+  </defs>
+
+  <!-- Operation centred over the segment between the cuts -->
+  <text class="ill-op" x="210" y="18" text-anchor="middle">np.split(x, 3)</text>
+
+  <!-- Source strip [0,1,2,3,4,5]: x=60..360, y=36..64; middle pair tinted -->
+  <g>
+    <rect class="ill-cell" x="60" y="36" width="50" height="28" />
+    <rect class="ill-cell" x="110" y="36" width="50" height="28" />
+    <rect class="ill-tint" x="160" y="36" width="50" height="28" />
+    <rect class="ill-tint" x="210" y="36" width="50" height="28" />
+    <rect class="ill-cell" x="260" y="36" width="50" height="28" />
+    <rect class="ill-cell" x="310" y="36" width="50" height="28" />
+  </g>
+  <g class="ill-num" text-anchor="middle" dominant-baseline="middle">
+    <text x="85" y="50">0</text>
+    <text x="135" y="50">1</text>
+    <text x="185" y="50">2</text>
+    <text x="235" y="50">3</text>
+    <text x="285" y="50">4</text>
+    <text x="335" y="50">5</text>
+  </g>
+
+  <!-- Cut marks between 1|2 (x=160) and 3|4 (x=260) -->
+  <line class="ill-cut" x1="160" y1="28" x2="160" y2="72" />
+  <line class="ill-cut" x1="260" y1="28" x2="260" y2="72" />
+
+  <!-- Drop arrows on each pair centreline (x=110, 210, 310) to the outcomes below -->
+  <line class="ill-arrow" x1="110" y1="72" x2="110" y2="102" marker-end="url(#ill-numpy-split-arrow)" />
+  <line class="ill-arrow" x1="210" y1="72" x2="210" y2="102" marker-end="url(#ill-numpy-split-arrow)" />
+  <line class="ill-arrow" x1="310" y1="72" x2="310" y2="102" marker-end="url(#ill-numpy-split-arrow)" />
+
+  <!-- Outcomes: strips centred on x=110, 210, 310, y=102..134; middle tinted -->
+  <g>
+    <rect class="ill-cell" x="68" y="102" width="42" height="32" />
+    <rect class="ill-cell" x="110" y="102" width="42" height="32" />
+    <rect class="ill-tint" x="168" y="102" width="42" height="32" />
+    <rect class="ill-tint" x="210" y="102" width="42" height="32" />
+    <rect class="ill-cell" x="268" y="102" width="42" height="32" />
+    <rect class="ill-cell" x="310" y="102" width="42" height="32" />
+  </g>
+  <g class="ill-num" text-anchor="middle" dominant-baseline="middle">
+    <text x="89" y="118">0</text>
+    <text x="131" y="118">1</text>
+    <text x="189" y="118">2</text>
+    <text x="231" y="118">3</text>
+    <text x="289" y="118">4</text>
+    <text x="331" y="118">5</text>
+  </g>
+
+  <!-- Piece labels under each outcome, centred on its strip -->
+  <g class="ill-out" text-anchor="middle">
+    <text x="110" y="152">array([0, 1])</text>
+    <text x="210" y="152">array([2, 3])</text>
+    <text x="310" y="152">array([4, 5])</text>
+  </g>
+
+  <text class="ill-note" x="210" y="180" text-anchor="middle">one array in, three equal pieces out</text>
+</svg>

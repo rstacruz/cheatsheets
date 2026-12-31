@@ -5,7 +5,7 @@ logo: { src: /assets/logos/backbone.svg, mono: true }
 last_verified_with: "Backbone.js 1.6."
 created_at: 2013-03-26
 updated: 2018-12-06
-tier: t3
+tier: t4
 category: JavaScript libraries
 intro: |
   Backbone.js reference for event binding, models, views, collections, validation, and custom URLs.

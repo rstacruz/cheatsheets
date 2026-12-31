@@ -9,7 +9,7 @@ created_at: 2026-11-26
 updated: 2026-11-26
 last_verified_at: 2026-11-26
 last_verified_with: "C# 15, .NET 11.0.100."
-tier: t2
+tier: t3
 fragments:
   - "dotnet new"
   - "dotnet run"
@@ -39,7 +39,6 @@ keywords:
   - pattern matching
   - generics
   - dotnet CLI
-prism_languages: [csharp]
 intro: |
   [C#](https://learn.microsoft.com/en-us/dotnet/csharp/) is a statically typed language for .NET. This reference covers syntax, types, nullables, collections, LINQ, async, records, patterns, generics and the CLI.
 links:

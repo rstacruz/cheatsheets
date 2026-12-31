@@ -5,7 +5,7 @@ logo: { set: icon-park-outline, name: router }
 category: Elixir
 parent: /phoenix
 weight: -1
-tier: t3
+tier: t4
 last_verified_with: "Phoenix 1.8.17."
 created_at: 2016-06-02
 updated: 2026-11-25

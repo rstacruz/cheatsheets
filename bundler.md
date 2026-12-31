@@ -6,7 +6,7 @@ category: Ruby
 last_verified_with: "Bundler 4.1."
 created_at: 2012-12-15
 updated: 2026-11-25
-tier: t3
+tier: t4
 intro: |
   Bundler reference for installing and updating gems, Gemfile groups, Git sources, deployment, and local development.
 links:

@@ -5,7 +5,7 @@ logo: { set: icon-park-outline, name: monkey }
 category: JavaScript testing
 created_at: 2014-03-22
 updated: 2026-11-25
-tier: t3
+tier: t4
 last_verified_with: "Gremlins.js 2.2.0."
 weight: -1
 intro: |

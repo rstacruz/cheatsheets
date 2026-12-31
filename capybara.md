@@ -7,7 +7,7 @@ weight: -5
 last_verified_with: "Capybara 3.40."
 created_at: 2012-03-16
 updated: 2020-06-13
-tier: t3
+tier: t4
 intro: |
   Capybara reference for browser navigation, form interaction, queries, selectors, matchers, and debugging in Ruby tests.
 links:

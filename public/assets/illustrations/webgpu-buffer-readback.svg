@@ -1,0 +1,123 @@
+<svg class="ill-webgpu-readback" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-webgpu-readback .ill-zone {
+      fill: var(--card);
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+    .ill-webgpu-readback .ill-zone-label {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: .1em;
+    }
+    .ill-webgpu-readback .ill-box {
+      fill: var(--card);
+      stroke: var(--border-strong);
+      stroke-width: 1.25;
+    }
+    .ill-webgpu-readback .ill-cell {
+      fill: var(--primary);
+      fill-opacity: .1;
+      stroke: var(--primary);
+      stroke-opacity: .45;
+    }
+    .ill-webgpu-readback .ill-name {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+    }
+    .ill-webgpu-readback .ill-note {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 8px;
+    }
+    .ill-webgpu-readback .ill-value {
+      fill: var(--foreground);
+      font-family: var(--font-mono);
+      font-size: 8px;
+    }
+    .ill-webgpu-readback .ill-call {
+      fill: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+    }
+    .ill-webgpu-readback .ill-back-call {
+      fill: var(--muted-foreground);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+    }
+    .ill-webgpu-readback .ill-state {
+      fill: var(--muted-foreground);
+      font-family: var(--font-body);
+      font-size: 8.5px;
+    }
+    .ill-webgpu-readback .ill-arrow {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.6;
+    }
+    .ill-webgpu-readback .ill-head { fill: var(--primary); }
+    .ill-webgpu-readback .ill-back {
+      fill: none;
+      stroke: var(--muted-foreground);
+      stroke-width: 1.4;
+    }
+    .ill-webgpu-readback .ill-back-head { fill: var(--muted-foreground); }
+  </style>
+
+  <!-- Two address spaces, one boundary between them -->
+  <rect class="ill-zone" x="8" y="24" width="230" height="162" rx="12" />
+  <rect class="ill-zone" x="296" y="24" width="116" height="162" rx="12" />
+  <text class="ill-zone-label" x="20" y="44">GPU MEMORY</text>
+  <text class="ill-zone-label" x="308" y="44">CPU MEMORY</text>
+
+  <!-- GPU-private source, a mappable staging buffer, and the CPU's view of it -->
+  <rect class="ill-box" x="18" y="72" width="96" height="66" rx="8" />
+  <rect class="ill-box" x="132" y="72" width="96" height="66" rx="8" />
+  <rect class="ill-box" x="306" y="72" width="96" height="66" rx="8" />
+
+  <text class="ill-name" x="66" y="88" text-anchor="middle">storage</text>
+  <text class="ill-name" x="180" y="88" text-anchor="middle">staging</text>
+  <text class="ill-name" x="354" y="88" text-anchor="middle">mapped view</text>
+  <text class="ill-note" x="66" y="130" text-anchor="middle">GPUBuffer</text>
+  <text class="ill-note" x="180" y="130" text-anchor="middle">MAP_READ|COPY_DST</text>
+  <text class="ill-note" x="354" y="130" text-anchor="middle">Float32Array</text>
+
+  <!-- The same bytes at each stop, so the copy is the thing that moves -->
+  <g class="ill-cell">
+    <rect x="24" y="96" width="18" height="18" rx="2" />
+    <rect x="46" y="96" width="18" height="18" rx="2" />
+    <rect x="68" y="96" width="18" height="18" rx="2" />
+    <rect x="90" y="96" width="18" height="18" rx="2" />
+    <rect x="138" y="96" width="18" height="18" rx="2" />
+    <rect x="160" y="96" width="18" height="18" rx="2" />
+    <rect x="182" y="96" width="18" height="18" rx="2" />
+    <rect x="204" y="96" width="18" height="18" rx="2" />
+    <rect x="312" y="96" width="18" height="18" rx="2" />
+    <rect x="334" y="96" width="18" height="18" rx="2" />
+    <rect x="356" y="96" width="18" height="18" rx="2" />
+    <rect x="378" y="96" width="18" height="18" rx="2" />
+  </g>
+
+  <g class="ill-value">
+    <text x="321" y="108" text-anchor="middle">1.0</text>
+    <text x="343" y="108" text-anchor="middle">2.0</text>
+    <text x="365" y="108" text-anchor="middle">3.0</text>
+    <text x="387" y="108" text-anchor="middle">4.0</text>
+  </g>
+
+  <!-- GPU-side copy, then the crossing that hands the memory to the CPU -->
+  <text class="ill-call" x="123" y="62" text-anchor="middle">copyBufferToBuffer</text>
+  <text class="ill-call" x="267" y="121" text-anchor="middle">mapAsync</text>
+  <path class="ill-arrow" d="M114 105H124" />
+  <path class="ill-head" d="M132 105 124 100.5 124 109.5Z" />
+  <path class="ill-arrow" d="M228 105H298" />
+  <path class="ill-head" d="M306 105 298 100.5 298 109.5Z" />
+
+  <!-- unmap releases the staging buffer so the next readback can reuse it -->
+  <path class="ill-back" d="M354 138V158H180V146" />
+  <path class="ill-back-head" d="M180 138 176 146 184 146Z" />
+  <text class="ill-back-call" x="267" y="151" text-anchor="middle">unmap</text>
+  <text class="ill-state" x="267" y="169" text-anchor="middle">for reuse</text>
+</svg>

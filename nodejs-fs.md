@@ -6,7 +6,7 @@ category: Node.js
 created_at: 2014-10-23
 updated: 2026-11-24
 last_verified_with: "Node.js 26.13.1."
-tier: t3
+tier: t4
 intro: |
   Promise, sync, and callback APIs for reading, inspecting, and changing files and directories.
 links:

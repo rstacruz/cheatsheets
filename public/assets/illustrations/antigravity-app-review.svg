@@ -1,0 +1,82 @@
+<svg class="ill-ag-app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .ill-ag-app .ill-frame { fill: var(--card); stroke: var(--border); }
+    .ill-ag-app .ill-band { fill: var(--muted-foreground); fill-opacity: .07; }
+    .ill-ag-app .ill-user { fill: var(--muted-foreground); fill-opacity: .12; }
+    .ill-ag-app .ill-rule { stroke: var(--border); fill: none; }
+    .ill-ag-app .ill-ink { fill: var(--foreground); }
+    .ill-ag-app .ill-mute { fill: var(--muted-foreground); }
+    .ill-ag-app .ill-dot { fill: var(--muted-foreground); fill-opacity: .35; }
+    .ill-ag-app .ill-accent-fill { fill: var(--primary); }
+    .ill-ag-app .ill-mark { fill: var(--primary); fill-opacity: .14; }
+    .ill-ag-app .ill-bubble { fill: var(--card); stroke: var(--border); }
+    .ill-ag-app .ill-caret-fill { fill: var(--card); }
+    .ill-ag-app .ill-caret-line { fill: none; stroke: var(--border); }
+    .ill-ag-app .ill-arrow { fill: none; stroke: var(--card); stroke-linecap: round; stroke-linejoin: round; }
+    .ill-ag-app text { font-family: var(--font-body); font-size: 9px; }
+    .ill-ag-app .head { font-size: 10px; font-weight: 600; }
+    .ill-ag-app .tiny { font-size: 8px; }
+    .ill-ag-app .group { font-size: 8px; letter-spacing: .4px; }
+    .ill-ag-app .mono { font-family: var(--font-mono); font-size: 8px; }
+  </style>
+
+  <!-- App window -->
+  <rect class="ill-frame" x="8" y="10" width="404" height="180" rx="8" stroke-width="1.5" />
+  <path class="ill-band" d="M8 18a8 8 0 0 1 8-8h388a8 8 0 0 1 8 8v16H8z" />
+  <path class="ill-rule" d="M8 34h404" />
+  <circle class="ill-dot" cx="20" cy="22" r="2" />
+  <circle class="ill-dot" cx="29" cy="22" r="2" />
+  <circle class="ill-dot" cx="38" cy="22" r="2" />
+  <text class="ill-ink" x="50" y="26">Antigravity</text>
+  <text class="ill-mute" x="112" y="26">Checkout tests</text>
+  <text class="ill-mute tiny" x="400" y="26" text-anchor="end">App</text>
+
+  <!-- Conversation column -->
+  <path class="ill-rule" d="M218 34v156" />
+  <text class="ill-mute group" x="20" y="50">CONVERSATION</text>
+
+  <rect class="ill-user" x="20" y="58" width="178" height="24" rx="6" />
+  <text class="ill-ink" x="30" y="73">Fix the failing checkout tests</text>
+
+  <text class="ill-ink" x="20" y="100">Plan ready.</text>
+
+  <rect class="ill-bubble" x="20" y="116" width="170" height="30" rx="6" stroke-width="1.2" />
+  <circle class="ill-accent-fill" cx="31" cy="131" r="3" />
+  <text class="ill-ink" x="40" y="129">Implementation plan</text>
+  <text class="ill-mute tiny" x="40" y="140">3 steps</text>
+  <text class="ill-mute" x="182" y="133" font-size="10">›</text>
+
+  <circle class="ill-accent-fill" cx="24" cy="160" r="2.5" />
+  <text class="ill-mute tiny" x="32" y="163">Awaiting approval</text>
+
+  <!-- Artifact panel -->
+  <path class="ill-band" d="M218 34h186a8 8 0 0 1 8 8v33H218z" />
+  <text class="ill-ink head" x="230" y="49">Overview</text>
+  <text class="ill-mute tiny" x="400" y="49" text-anchor="end">3 artifacts</text>
+
+  <text class="ill-ink" x="230" y="66">Plan</text>
+  <rect class="ill-accent-fill" x="230" y="71" width="24" height="2" rx="1" />
+  <text class="ill-mute" x="268" y="66">Diff</text>
+  <text class="ill-mute" x="306" y="66">Recording</text>
+  <path class="ill-rule" d="M218 75h194" />
+
+  <circle class="ill-dot" cx="234" cy="87" r="1.5" />
+  <text class="ill-ink" x="241" y="90">Read the checkout tests</text>
+  <circle class="ill-dot" cx="234" cy="101" r="1.5" />
+  <text class="ill-ink" x="241" y="104">Add a regression test</text>
+
+  <rect class="ill-mark" x="236" y="111" width="88" height="16" rx="3" />
+  <text class="ill-ink mono" x="241" y="122">src/checkout.ts</text>
+  <text class="ill-mute tiny" x="330" y="122">retry once</text>
+
+  <!-- Inline comment on the path -->
+  <rect class="ill-bubble" x="246" y="135" width="154" height="22" rx="5" stroke-width="1.2" />
+  <path class="ill-caret-fill" d="M254 136.5 260 129l6 7.5z" />
+  <path class="ill-caret-line" d="M254 136.5 260 129l6 7.5" />
+  <text class="ill-ink" x="272" y="149">Fail fast — skip the retry</text>
+
+  <rect class="ill-bubble" x="230" y="163" width="170" height="20" rx="5" stroke-width="1.2" />
+  <text class="ill-mute tiny" x="238" y="176">Add a comment…</text>
+  <circle class="ill-accent-fill" cx="390" cy="173" r="7" />
+  <path class="ill-arrow" d="M387 173h6m-2.5-2.5 2.5 2.5-2.5 2.5" stroke-width="1.2" />
+</svg>

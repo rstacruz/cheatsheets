@@ -7,10 +7,10 @@ category: Agents
 layout: snippet
 parent: /opencode
 description: "Run `opencode run` with a prompt to execute it non-interactively, print the reply, and exit without opening the TUI."
-last_verified_with: "opencode 2.4.1."
+last_verified_with: "opencode 2.5.1."
 created_at: 2026-11-23
-updated: 2026-11-23
-last_verified_at: 2026-11-26
+updated: 2026-12-12
+last_verified_at: 2026-12-12
 fragments:
   - "opencode run"
   - "opencode"

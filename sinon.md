@@ -4,7 +4,7 @@ subtitle: Test double library for JavaScript
 logo: { src: /assets/logos/sinon.svg }
 category: JavaScript testing
 weight: -1
-tier: t3
+tier: t4
 last_verified_with: "Sinon 22.1.0."
 created_at: 2013-05-29
 updated: 2026-11-26

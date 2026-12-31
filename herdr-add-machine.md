@@ -9,8 +9,8 @@ category: Agent IDEs
 logo: { src: /assets/logos/herdr.svg, mono: true }
 created_at: 2026-12-04
 updated: 2026-12-04
-last_verified_at: 2026-12-04
-last_verified_with: "Herdr app 0.1.18, herdr-core 0.1.19."
+last_verified_at: 2026-12-15
+last_verified_with: "Herdr app 0.1.21, herdr-core 0.1.23."
 links:
   - title: herdr-core
     url: https://herdr.dev/core/

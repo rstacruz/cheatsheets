@@ -14,7 +14,7 @@ keywords:
   - "display: block, inline, flex"
   - Selectors
   - Properties
-tier: t3
+tier: t4
 intro: |
   CSS selectors, fonts, backgrounds, and animations, with the shorthand forms.
 links:

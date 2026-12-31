@@ -6,8 +6,9 @@ category: Git
 parent: /git
 created_at: 2014-09-11
 updated: 2026-11-23
-tier: t3
-last_verified_with: "Git 2.56.0."
+tier: t4
+last_verified_at: 2026-12-15
+last_verified_with: "Git 2.56.1."
 intro: |
   Create, list, switch, merge, and delete Git branches locally and on remotes.
 links:

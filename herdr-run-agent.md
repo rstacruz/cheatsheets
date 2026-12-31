@@ -9,8 +9,8 @@ category: Agent IDEs
 logo: { src: /assets/logos/herdr.svg, mono: true }
 created_at: 2026-12-04
 updated: 2026-12-04
-last_verified_at: 2026-12-04
-last_verified_with: "herdr-core 0.1.19."
+last_verified_at: 2026-12-15
+last_verified_with: "herdr-core 0.1.23."
 links:
   - title: herdr-core
     url: https://herdr.dev/core/
@@ -32,7 +32,7 @@ hc read --lines 60 review
 ```
 <!-- {: data-highlight="hc run --bg" } -->
 
-**Returns and keeps it running.** `wait` returns when the agent stops working, and `read` shows its screen. Started from a shell, add `--outlive-parent` to survive that shell. See [herdr-core](https://herdr.dev/core/).
+**Returns and keeps it running.** `wait` returns when the agent stops, and `read` shows its screen. Started in a shell, add `--outlive-parent` to survive it. See [herdr-core](https://herdr.dev/core/).
 
 ### Send another turn
 <!-- {: .-snippet} -->

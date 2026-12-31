@@ -6,7 +6,7 @@ category: HTML
 last_verified_with: "App Links 1.0 metadata spec."
 created_at: 2014-06-07
 updated: 2026-11-24
-tier: t3
+tier: t4
 intro: |
   App Links meta tags for deep linking from a web page into mobile apps.
 links:

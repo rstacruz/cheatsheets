@@ -1,0 +1,70 @@
+<svg class="lb-add-model" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" role="img">
+  <title>Add Model dialog: Chat tab selected, model name, provider, request URL, masked API key, Vision and Tool Use enabled, with Add and Test buttons.</title>
+  <style>
+    .lb-add-model .backdrop { fill: var(--muted-foreground); fill-opacity: 0.12; stroke: var(--border); }
+    .lb-add-model .frame { fill: var(--card); stroke: var(--border); }
+    .lb-add-model .card { fill: var(--card); stroke: var(--border); }
+    .lb-add-model .track { fill: var(--muted-foreground); fill-opacity: 0.12; }
+    .lb-add-model .ink { fill: var(--foreground); }
+    .lb-add-model .mute { fill: var(--muted-foreground); }
+    .lb-add-model .primary { fill: var(--primary); }
+    .lb-add-model .primary-text { fill: var(--card); }
+    .lb-add-model .check { fill: none; stroke: var(--card); }
+    .lb-add-model text { font-family: var(--font-body); font-size: 10px; }
+    .lb-add-model .mono { font-family: var(--font-mono); font-size: 9.5px; }
+    .lb-add-model .small { font-size: 9px; }
+  </style>
+
+  <!-- Dimmed Models page behind the dialog -->
+  <rect class="backdrop" x="6" y="4" width="408" height="192" rx="10" stroke-width="1.2" />
+  <rect class="track" x="22" y="20" width="52" height="10" rx="3" />
+  <rect class="track" x="22" y="170" width="44" height="10" rx="3" />
+  <rect class="track" x="346" y="20" width="52" height="10" rx="3" />
+  <rect class="track" x="354" y="170" width="44" height="10" rx="3" />
+
+  <!-- Dialog -->
+  <rect class="frame" x="60" y="6" width="300" height="188" rx="10" stroke-width="1.2" />
+
+  <!-- Header -->
+  <text class="ink" x="74" y="23" font-size="12" font-weight="600">Add Model</text>
+  <text class="mute" x="346" y="24" text-anchor="end" font-size="13">×</text>
+
+  <!-- Tabs -->
+  <rect class="track" x="74" y="29" width="272" height="19" rx="9.5" />
+  <rect class="card" x="77" y="32" width="133" height="13" rx="6.5" stroke-width="0.8" />
+  <text class="ink small" x="143.5" y="41.5" text-anchor="middle" font-weight="600">Chat</text>
+  <text class="mute small" x="279" y="41.5" text-anchor="middle">Embedding</text>
+
+  <!-- Model Name -->
+  <text class="mute small" x="74" y="60">Model Name</text>
+  <rect class="card" x="74" y="63" width="272" height="16" rx="4" stroke-width="1" />
+  <text class="ink mono" x="82" y="74.5">deepseek-chat</text>
+
+  <!-- Provider and Request URL -->
+  <text class="mute small" x="74" y="91">Provider</text>
+  <text class="mute small" x="214" y="91">Request URL</text>
+  <rect class="card" x="74" y="94" width="132" height="16" rx="4" stroke-width="1" />
+  <text class="ink" x="82" y="105.5">DeepSeek</text>
+  <rect class="card" x="214" y="94" width="132" height="16" rx="4" stroke-width="1" />
+  <text class="ink mono" x="222" y="105.5">api.deepseek.com</text>
+
+  <!-- API Key -->
+  <text class="mute small" x="74" y="122">API Key</text>
+  <rect class="card" x="74" y="125" width="272" height="16" rx="4" stroke-width="1" />
+  <text class="ink mono" x="82" y="136.5">••••••••••</text>
+
+  <!-- Abilities -->
+  <text class="mute small" x="74" y="154">Abilities</text>
+  <rect class="primary" x="124" y="144" width="11" height="11" rx="2.5" />
+  <path class="check" d="M126.8 149.6l2 2 3.4-3.8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+  <text class="ink small" x="139" y="153.5">Vision</text>
+  <rect class="primary" x="188" y="144" width="11" height="11" rx="2.5" />
+  <path class="check" d="M190.8 149.6l2 2 3.4-3.8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+  <text class="ink small" x="203" y="153.5">Tool Use</text>
+
+  <!-- Buttons -->
+  <rect class="primary" x="74" y="162" width="132" height="20" rx="5" />
+  <text class="primary-text" x="140" y="175.5" text-anchor="middle" font-weight="600">Add</text>
+  <rect class="card" x="214" y="162" width="132" height="20" rx="5" stroke-width="1" />
+  <text class="ink" x="280" y="175.5" text-anchor="middle">Test</text>
+</svg>

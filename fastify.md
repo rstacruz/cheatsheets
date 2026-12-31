@@ -6,7 +6,7 @@ category: Node.js libraries
 last_verified_with: "Fastify 5.12."
 created_at: 2017-09-21
 updated: 2026-11-26
-tier: t3
+tier: t4
 intro: |
   [Fastify](https://fastify.dev) is a Node.js web framework with a fast router, JSON-schema validation, and a pino logger. This reference targets Fastify v5.
 links:

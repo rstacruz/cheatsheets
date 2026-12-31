@@ -19,6 +19,7 @@ export async function GET() {
   }
 
   lines.push(sitemapEntry(`${site.url}/latest`))
+  lines.push(sitemapEntry(`${site.url}/trending`))
   lines.push(`</urlset>`)
 
   const data = lines.join('\n') + '\n'

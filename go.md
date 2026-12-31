@@ -2,14 +2,13 @@
 title: Go
 subtitle: Compiled language for services
 logo: { src: /assets/logos/go.svg }
-prism_languages: [go, bash]
 weight: -3
 category: C-like
 created_at: 2017-09-15
 updated: 2026-11-28
 last_verified_at: 2026-11-28
 last_verified_with: "Go 1.27.4."
-tier: t2
+tier: t3
 fragments:
   - "package main"
   - "func main()"
@@ -325,9 +324,9 @@ q := new(42)  // pointer to 42
 ```
 <!-- {: data-highlight="new(42)"} -->
 
-Pointers point to a memory location of a variable. Go is fully garbage-collected and has no pointer arithmetic.
+Pointers point to a memory location of a variable. Go is garbage-collected and has no pointer arithmetic.
 
-Since Go 1.26, `new` accepts an expression as the initial value.
+Since Go 1.26, `new` accepts an expression for initialization.
 
 See: [Pointers](https://go.dev/tour/moretypes/1)
 

@@ -6,7 +6,7 @@ category: JavaScript
 created_at: 2016-09-26
 updated: 2026-11-25
 last_verified_with: "JSDoc 4.0.5, TypeScript 7.0.2."
-tier: t3
+tier: t4
 weight: -1
 intro: |
   JSDoc annotates JavaScript with `/** */` doc comments.

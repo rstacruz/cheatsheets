@@ -7,7 +7,7 @@ created_at: 2026-11-27
 updated: 2026-11-27
 last_verified_at: 2026-11-27
 last_verified_with: "Redis 8.10.3, redis-cli 8.10.3, Docker 29.9.3."
-tier: t2
+tier: t3
 fragments:
   - "redis-cli PING"
   - "redis-cli -h"

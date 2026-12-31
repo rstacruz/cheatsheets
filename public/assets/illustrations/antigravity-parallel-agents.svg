@@ -1,0 +1,115 @@
+<svg class="ill-ag-par" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300">
+  <style>
+    .ill-ag-par .ill-frame { fill: var(--card); stroke: var(--border); }
+    .ill-ag-par .ill-band { fill: var(--muted-foreground); fill-opacity: .07; }
+    .ill-ag-par .ill-side { fill: var(--background); }
+    .ill-ag-par .ill-row-on { fill: var(--card); stroke: var(--border); }
+    .ill-ag-par .ill-card { fill: var(--background); stroke: var(--border); }
+    .ill-ag-par .ill-root { fill: var(--primary); fill-opacity: .07; stroke: var(--border-strong); }
+    .ill-ag-par .ill-rule { stroke: var(--border); fill: none; }
+    .ill-ag-par .ill-branch { fill: none; stroke: var(--border-strong); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .ill-ag-par .ill-ink { fill: var(--foreground); }
+    .ill-ag-par .ill-mute { fill: var(--muted-foreground); }
+    .ill-ag-par .ill-accent { fill: var(--primary); }
+    .ill-ag-par .ill-chip { fill: var(--muted-foreground); fill-opacity: .12; stroke: var(--border); }
+    .ill-ag-par .ill-badge { fill: var(--primary); fill-opacity: .12; stroke: var(--primary); stroke-opacity: .55; }
+    .ill-ag-par text { font-family: var(--font-body); font-size: 11px; }
+    .ill-ag-par .head { font-size: 14px; font-weight: 600; }
+    .ill-ag-par .title { font-size: 12px; font-weight: 600; }
+    .ill-ag-par .tiny { font-size: 9px; }
+    .ill-ag-par .small { font-size: 10px; }
+    .ill-ag-par .group { font-size: 9px; letter-spacing: .5px; }
+    .ill-ag-par .mono { font-family: var(--font-mono); font-size: 9.5px; }
+  </style>
+
+  <!-- App window -->
+  <rect class="ill-frame" x="10" y="10" width="700" height="280" rx="10" stroke-width="1.5" />
+  <path class="ill-band" d="M10 20a10 10 0 0 1 10-10h680a10 10 0 0 1 10 10v20H10z" />
+  <path class="ill-rule" d="M10 40h700" />
+  <circle class="ill-mute" cx="24" cy="25" r="2.5" fill-opacity=".35" />
+  <circle class="ill-mute" cx="34" cy="25" r="2.5" fill-opacity=".35" />
+  <circle class="ill-mute" cx="44" cy="25" r="2.5" fill-opacity=".35" />
+  <text class="ill-ink" x="58" y="29" font-size="13" font-weight="600">Antigravity</text>
+  <text class="ill-mute" x="142" y="29" font-size="10">Agent Manager</text>
+  <text class="ill-mute" x="696" y="29" font-size="9.5" text-anchor="end">App</text>
+
+  <!-- Sidebar: three conversations, one selected -->
+  <path class="ill-side" d="M10 40h208v250H20a10 10 0 0 1-10-10z" />
+  <path class="ill-rule" d="M218 40v250" />
+  <text class="ill-mute group" x="24" y="60">AGENTS</text>
+  <text class="ill-mute" x="202" y="61" font-size="14" text-anchor="end">+</text>
+
+  <!-- Running agent on its own branch -->
+  <rect class="ill-row-on" x="16" y="68" width="194" height="64" rx="7" />
+  <rect class="ill-accent" x="16" y="74" width="3" height="52" rx="1.5" />
+  <text class="ill-ink title" x="28" y="87">Fix login redirect</text>
+  <rect class="ill-chip" x="28" y="96" width="72" height="17" rx="4" />
+  <text class="ill-ink mono" x="35" y="108">feat/login</text>
+  <circle class="ill-accent" cx="198" cy="103.5" r="3" />
+  <text class="ill-mute" x="190" y="107" font-size="9.5" text-anchor="end">running</text>
+  <text class="ill-mute" x="28" y="123" font-size="10">own conversation</text>
+
+  <!-- Awaiting approval -->
+  <text class="ill-ink title" x="28" y="159">Checkout tests</text>
+  <rect class="ill-badge" x="142" y="151" width="64" height="18" rx="9" />
+  <circle class="ill-accent" cx="151" cy="160" r="2.5" />
+  <text class="ill-accent" x="158" y="163.5" font-size="9">needs you</text>
+  <rect class="ill-chip" x="28" y="168" width="38" height="17" rx="4" />
+  <text class="ill-ink mono" x="35" y="180">main</text>
+  <text class="ill-mute" x="28" y="195" font-size="10">awaiting approval</text>
+
+  <!-- Idle agent -->
+  <text class="ill-ink title" x="28" y="231">Docs sweep</text>
+  <circle class="ill-mute" cx="190" cy="227.5" r="2.5" fill-opacity=".45" />
+  <text class="ill-mute" x="182" y="231" font-size="9.5" text-anchor="end">idle</text>
+  <rect class="ill-chip" x="28" y="240" width="68" height="17" rx="4" />
+  <text class="ill-ink mono" x="35" y="252">feat/docs</text>
+  <text class="ill-mute" x="28" y="267" font-size="10">own conversation</text>
+  <text class="ill-mute" x="24" y="284" font-size="9">3 worktrees · synced</text>
+
+  <!-- Project overview -->
+  <text class="ill-ink head" x="234" y="60">Project overview</text>
+  <text class="ill-mute" x="696" y="60" font-size="10" text-anchor="end">3 agents · 3 worktrees</text>
+  <text class="ill-mute" x="234" y="78" font-size="11">Each agent keeps its own conversation and worktree.</text>
+
+  <!-- Repo root, fanning out to three isolated worktrees -->
+  <rect class="ill-root" x="234" y="151" width="122" height="64" rx="7" />
+  <text class="ill-mute group" x="246" y="167">REPO</text>
+  <text class="ill-ink mono" x="246" y="186" font-size="11.5">acme/store</text>
+  <rect class="ill-chip" x="246" y="192" width="40" height="17" rx="4" />
+  <text class="ill-ink mono" x="253" y="204">main</text>
+  <text class="ill-mute" x="294" y="204" font-size="9">root</text>
+
+  <path class="ill-branch" d="M356 183H386M386 111V255M386 111H412M386 183H412M386 255H412" />
+
+  <!-- Worktree 1: running -->
+  <rect class="ill-card" x="412" y="84" width="282" height="54" rx="6" />
+  <text class="ill-ink title" x="426" y="101">Fix login redirect</text>
+  <circle class="ill-accent" cx="633" cy="97.5" r="3" />
+  <text class="ill-mute" x="641" y="101" font-size="9.5">running</text>
+  <rect class="ill-chip" x="426" y="107" width="72" height="17" rx="4" />
+  <text class="ill-ink mono" x="433" y="119">feat/login</text>
+  <text class="ill-mute" x="508" y="119" font-size="10">own conversation</text>
+  <text class="ill-mute mono" x="426" y="133" font-size="9">wt/feat-login</text>
+
+  <!-- Worktree 2: awaiting approval -->
+  <rect class="ill-card" x="412" y="156" width="282" height="54" rx="6" />
+  <text class="ill-ink title" x="426" y="173">Checkout tests</text>
+  <rect class="ill-badge" x="604" y="162" width="78" height="18" rx="9" />
+  <circle class="ill-accent" cx="613" cy="171" r="2.5" />
+  <text class="ill-accent" x="620" y="174.5" font-size="9">needs you</text>
+  <rect class="ill-chip" x="426" y="179" width="38" height="17" rx="4" />
+  <text class="ill-ink mono" x="433" y="191">main</text>
+  <text class="ill-mute" x="474" y="191" font-size="10">own conversation</text>
+  <text class="ill-mute mono" x="426" y="205" font-size="9">wt/main</text>
+
+  <!-- Worktree 3: idle -->
+  <rect class="ill-card" x="412" y="228" width="282" height="54" rx="6" />
+  <text class="ill-ink title" x="426" y="245">Docs sweep</text>
+  <circle class="ill-mute" cx="648" cy="241.5" r="2.5" fill-opacity=".45" />
+  <text class="ill-mute" x="656" y="245" font-size="9.5">idle</text>
+  <rect class="ill-chip" x="426" y="251" width="68" height="17" rx="4" />
+  <text class="ill-ink mono" x="433" y="263">feat/docs</text>
+  <text class="ill-mute" x="502" y="263" font-size="10">own conversation</text>
+  <text class="ill-mute mono" x="426" y="276" font-size="9">wt/feat-docs</text>
+</svg>

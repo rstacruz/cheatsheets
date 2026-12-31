@@ -7,7 +7,8 @@ category: Containers
 layout: snippet
 parent: /kubectl
 description: "Run `kubectl port-forward svc/web 8080:80` to map a service port to localhost until you press Ctrl+C."
-last_verified_with: "kubectl 1.37.2, Kubernetes 1.32."
+last_verified_at: 2026-12-28
+last_verified_with: "kubectl 1.38.0, Kubernetes 1.38."
 created_at: 2026-11-27
 updated: 2026-11-28
 links:
@@ -36,7 +37,7 @@ kubectl port-forward deploy/web 8080:80
 ```
 <!-- {: data-highlight="deploy/web"} -->
 
-**Targets a workload.** Use a workload instead of a service; kubectl picks a running pod for a deployment, or use `pod/web-0` for a named pod. See [kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/).
+**Targets a workload.** Use a workload instead of a service; kubectl picks a pod for a deployment, or use `pod/web-0` for a named pod. See [kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/).
 
 ### Pick a local port
 <!-- {: .-snippet} -->

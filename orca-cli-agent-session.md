@@ -7,10 +7,10 @@ logo: { set: icon-park-outline, name: code-brackets }
 category: Agent IDEs
 layout: snippet
 parent: /orca-cli
-last_verified_with: "Orca 1.4.282."
+last_verified_with: "Orca 1.4.310."
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_at: 2026-11-29
+updated: 2026-12-15
+last_verified_at: 2026-12-15
 links:
   - title: Orca CLI reference
     url: https://orca.dev/docs/cli/reference#terminals
@@ -65,7 +65,7 @@ orca terminal send --terminal <handle> \
 ```
 <!-- {: data-highlight="--wait-submit 30"} -->
 
-**Waits for turn proof.** `--wait-submit` observes the same prompt without resending it. See [terminal rules](https://raw.githubusercontent.com/stablyai/orca/main/skill-guides/orca-cli.md).
+**Waits for turn proof.** `--wait-submit` observes the same prompt without resending it. See [terminal rules](https://raw.githubusercontent.com/stablyai/orca/main/src/cli/skills/guides/orca-cli.md).
 
 ### Wait for idle
 <!-- {: .-snippet} -->

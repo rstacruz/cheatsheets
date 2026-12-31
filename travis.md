@@ -3,13 +3,12 @@ title: Travis.yml
 subtitle: Travis CI YAML configuration
 logo: { src: /assets/logos/travisci.svg }
 category: Devops
-prism_languages: [yaml]
 intro: |
   Quick reference for [Travis CI](https://travis-ci.com/) yaml configuration. See [official documentation](https://docs.travis-ci.com/user/customizing-the-build/).
 links:
   - title: Travis CI documentation
     url: https://docs.travis-ci.com/
-tier: t3
+tier: t4
 last_verified_with: "Travis CI build config schema."
 created_at: 2013-05-29
 updated: 2026-11-26

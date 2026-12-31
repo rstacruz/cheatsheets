@@ -1,0 +1,49 @@
+<svg class="uil-reactive" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200">
+  <style>
+    .uil-reactive .uir-frame { fill: var(--card); stroke: var(--border); stroke-width: 1.5; }
+    .uil-reactive .uir-select { fill: var(--card); stroke: var(--border); }
+    .uil-reactive .uir-rule { stroke: var(--border); fill: none; stroke-width: 1.5; }
+    .uil-reactive .uir-ink { fill: var(--foreground); }
+    .uil-reactive .uir-mute { fill: var(--muted-foreground); }
+    .uil-reactive .uir-bar { fill: var(--muted-foreground); fill-opacity: .3; }
+    .uil-reactive .uir-slim { stroke: var(--muted-foreground); stroke-opacity: .3; stroke-width: 3; fill: none; }
+    .uil-reactive .uir-accent { fill: var(--primary); }
+    .uil-reactive .uir-accent-stroke { stroke: var(--primary); stroke-width: 3; fill: none; }
+    .uil-reactive .uir-arrow { stroke: var(--primary); stroke-width: 2; fill: none; }
+    .uil-reactive .uir-head { fill: var(--primary); }
+    .uil-reactive text { font-family: var(--font-body); font-size: 10px; }
+    .uil-reactive .uir-title { font-size: 12px; font-weight: 600; }
+    .uil-reactive .uir-code { font-family: var(--font-mono); font-size: 10px; fill: var(--muted-foreground); }
+  </style>
+
+  <!-- Seven days -->
+  <rect class="uir-frame" x="8" y="28" width="182" height="144" rx="8" />
+  <rect class="uir-select" x="20" y="40" width="104" height="26" rx="5" />
+  <text class="uir-ink" x="30" y="57">7 days</text>
+  <path class="uir-rule" d="m112 51 5 5 5-5" />
+  <text class="uir-code" x="134" y="57">$days</text>
+  <text class="uir-ink uir-title" x="20" y="88">Last 7 days</text>
+  <path class="uir-rule" d="M20 156h158" />
+  <rect class="uir-bar" x="22" y="138" width="14" height="18" rx="2" />
+  <rect class="uir-bar" x="44" y="130" width="14" height="26" rx="2" />
+  <rect class="uir-bar" x="66" y="134" width="14" height="22" rx="2" />
+  <rect class="uir-bar" x="88" y="122" width="14" height="34" rx="2" />
+  <rect class="uir-bar" x="110" y="128" width="14" height="28" rx="2" />
+  <rect class="uir-bar" x="132" y="116" width="14" height="40" rx="2" />
+  <rect class="uir-accent" x="154" y="124" width="14" height="32" rx="2" />
+
+  <!-- One gesture changes the selected value -->
+  <path class="uir-arrow" d="M190 53h34" />
+  <path class="uir-head" d="m224 48 6 5-6 5z" />
+
+  <!-- Thirty days: the same view, rewritten -->
+  <rect class="uir-frame" x="230" y="28" width="182" height="144" rx="8" />
+  <rect class="uir-select" x="242" y="40" width="104" height="26" rx="5" />
+  <text class="uir-ink" x="252" y="57">30 days</text>
+  <path class="uir-rule" d="m334 51 5 5 5-5" />
+  <text class="uir-code" x="356" y="57">$days</text>
+  <text class="uir-ink uir-title" x="242" y="88">Last 30 days</text>
+  <path class="uir-rule" d="M242 156h158" />
+  <path class="uir-slim" d="M244 146v10M249 142v14M254 144v12M259 138v18M264 140v16M269 134v22M274 138v18M279 130v26M284 136v20M289 128v28M294 132v24M299 124v32M304 130v26M309 122v34M314 126v30M319 118v38M324 124v32M329 116v40M334 122v34M339 112v44M344 118v38M349 110v46M354 116v40M359 106v50M364 114v42M369 108v48M374 112v44M379 102v54M384 110v46" />
+  <path class="uir-accent-stroke" d="M389 100v56" />
+</svg>

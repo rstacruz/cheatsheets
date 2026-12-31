@@ -7,9 +7,10 @@ category: JavaScript frameworks
 layout: snippet
 parent: /sveltekit
 description: "Export `actions` in `+page.server.ts` and read fields from `request.formData()` to handle form posts."
-last_verified_with: "SvelteKit 3.4.1, Svelte 5.59.2."
+last_verified_at: 2026-12-28
+last_verified_with: "SvelteKit 3.7.0, Svelte 5.63.0."
 created_at: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-28
 links:
   - title: Form actions
     url: https://svelte.dev/docs/kit/form-actions
@@ -118,4 +119,4 @@ export const actions = {
 ```
 <!-- {: data-highlight="use:enhance"} -->
 
-**Submits in place.** Field values are kept. `form` holds the failed action's return data until the next submit; see [use:enhance](https://svelte.dev/docs/kit/form-actions#Progressive-enhancement-use:enhance).
+**Submits in place.** Field values are kept. `form` holds the failed action's return data until the next submit; see [use:enhance](https://svelte.dev/docs/kit/form-actions#Progressive-enhancement-enhance).

@@ -6,7 +6,7 @@ category: Package managers
 weight: -3
 created_at: 2016-10-12
 updated: 2026-11-26
-tier: t3
+tier: t4
 last_verified_with: "Yarn 4.19.0."
 intro: |
   [Yarn](https://yarnpkg.com/) is a package manager for JavaScript.

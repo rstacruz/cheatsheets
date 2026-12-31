@@ -4,7 +4,7 @@ subtitle: Shelve work in progress
 logo: { set: icon-park-outline, name: inbox }
 category: Git
 parent: /git
-tier: t2
+tier: t3
 fragments:
   - "git stash"
   - "stash push -m"
@@ -24,8 +24,8 @@ fragments:
   - "--unreachable"
 created_at: 2026-11-27
 updated: 2026-11-27
-last_verified_at: 2026-11-27
-last_verified_with: "git 2.56.0."
+last_verified_at: 2026-12-15
+last_verified_with: "git 2.56.1."
 intro: |
   `git stash` shelves uncommitted changes so you can switch tasks, then restores them later. This reference covers saving, inspecting, restoring, and recovering stashes.
 links:
@@ -267,7 +267,7 @@ unreachable commit bc2e2d9819a396a80c2ee502fb6aadfb636e923c
 ```
 <!-- {: data-highlight="git fsck --unreachable"} -->
 
-A dropped or popped entry becomes unreachable, not deleted. Only the `WIP on`/`On` merge commit is stash-like; `index on` and `untracked files on` commits are rejected by `stash store`.
+Dropped or popped entries become unreachable, not deleted. Only `WIP on`/`On` merge commits are stash-like; `index on` and `untracked files on` are rejected by `stash store`.
 
 See: [Recovering stashed changes](https://git-scm.com/docs/git-stash#Documentation/git-stash.txt-Recoveringstashentriesthatwerecleareddroppederroneously)
 

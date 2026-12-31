@@ -3,7 +3,7 @@ title: Sequel
 subtitle: Ruby database toolkit
 logo: { set: icon-park-outline, name: data-server }
 category: Ruby libraries
-tier: t3
+tier: t4
 last_verified_with: "Sequel 5.110.0."
 created_at: 2013-10-14
 updated: 2026-11-26

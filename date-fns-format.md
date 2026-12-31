@@ -8,8 +8,9 @@ layout: snippet
 parent: /date-fns
 description: "Call `format(date, 'yyyy-MM-dd')` or `format(date, 'h:mm a')` to turn a Date into a string."
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_with: "date-fns 4.4.0, Node 26.13.1."
+updated: 2026-12-31
+last_verified_at: 2026-12-31
+last_verified_with: "date-fns 4.4.0, Node 26.15.1."
 links:
   - title: date-fns format
     url: https://date-fns.org/docs/format
@@ -24,7 +25,7 @@ links:
 ```js
 import { format } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9, 9, 32)
 
 format(date, 'yyyy-MM-dd') // '2014-06-09'
 format(date, 'h:mm a')     // '9:32 AM'
@@ -39,7 +40,7 @@ format(date, 'h:mm a')     // '9:32 AM'
 ```js
 import { format } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9, 9, 32)
 
 format(date, 'EEEE, MMMM do')
 // 'Monday, June 9th'
@@ -54,7 +55,7 @@ format(date, 'EEEE, MMMM do')
 ```js
 import { format } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9, 9, 32)
 
 format(date, "'on' EEEE") // 'on Monday'
 format(date, 'MM/mm')     // '06/32'
@@ -70,7 +71,7 @@ format(date, 'MM/mm')     // '06/32'
 import { format } from 'date-fns'
 import { fr } from 'date-fns/locale/fr'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9, 9, 32)
 
 format(date, 'EEEE, MMMM d', { locale: fr })
 // 'lundi, juin 9'

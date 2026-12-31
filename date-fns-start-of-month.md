@@ -8,8 +8,9 @@ layout: snippet
 parent: /date-fns
 description: "Run `format(startOfMonth(date), 'yyyy-MM-dd')` to snap a date to the first of its month at midnight."
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_with: "date-fns 4.4.0, Node 26.13.1."
+updated: 2026-12-31
+last_verified_at: 2026-12-31
+last_verified_with: "date-fns 4.4.0, Node 26.15.1."
 links:
   - title: date-fns startOfMonth
     url: https://date-fns.org/docs/startOfMonth
@@ -26,7 +27,7 @@ links:
 ```js
 import { format, startOfMonth } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9)
 
 format(startOfMonth(date), 'yyyy-MM-dd')
 // '2014-06-01'
@@ -41,7 +42,7 @@ format(startOfMonth(date), 'yyyy-MM-dd')
 ```js
 import { endOfMonth, format } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9)
 
 format(endOfMonth(date), 'yyyy-MM-dd')
 // '2014-06-30'
@@ -58,7 +59,7 @@ import {
   endOfDay, format, startOfDay
 } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9)
 
 format(startOfDay(date), 'HH:mm') // '00:00'
 format(endOfDay(date), 'HH:mm:ss.SSS')
@@ -76,7 +77,7 @@ import {
   format, startOfISOWeek, startOfWeek
 } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9)
 
 format(startOfISOWeek(date), 'yyyy-MM-dd')
 // '2014-06-09'

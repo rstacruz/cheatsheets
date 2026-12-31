@@ -7,8 +7,9 @@ layout: snippet
 parent: /date-fns
 description: "Call `differenceInDays(end, start)` to count full 24-hour spans; swapping the arguments flips the sign."
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_with: "date-fns 4.4.0, Node 26.13.1."
+updated: 2026-12-31
+last_verified_at: 2026-12-31
+last_verified_with: "date-fns 4.4.0, Node 26.15.1."
 links:
   - title: date-fns differenceInDays
     url: https://date-fns.org/docs/differenceInDays
@@ -25,8 +26,8 @@ links:
 ```js
 import { differenceInDays } from 'date-fns'
 
-const start = new Date('2014-06-09')
-const end = new Date('2014-06-16')
+const start = new Date(2014, 5, 9)
+const end = new Date(2014, 5, 16)
 
 differenceInDays(end, start) // 7
 ```
@@ -43,8 +44,8 @@ import {
   differenceInDays
 } from 'date-fns'
 
-const start = new Date('2014-06-09T23:00:00Z')
-const end = new Date('2014-06-10T01:00:00Z')
+const start = new Date(2014, 5, 9, 23)
+const end = new Date(2014, 5, 10, 1)
 
 differenceInDays(end, start) // 0
 differenceInCalendarDays(end, start) // 1
@@ -62,8 +63,8 @@ import {
 } from 'date-fns'
 
 differenceInBusinessDays(
-  new Date('2014-06-16'),
-  new Date('2014-06-09')
+  new Date(2014, 5, 16),
+  new Date(2014, 5, 9)
 )
 // 5
 ```

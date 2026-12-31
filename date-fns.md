@@ -24,9 +24,9 @@ fragments:
   - "date-fns/locale"
   - "startOfISOWeek"
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_at: 2026-11-29
-last_verified_with: "date-fns 4.4.0, @date-fns/tz 1.5.0, @date-fns/utc 2.1.1, Node 26.13.1."
+updated: 2026-12-31
+last_verified_at: 2026-12-31
+last_verified_with: "date-fns 4.4.0, @date-fns/tz 1.5.0, @date-fns/utc 2.1.1, Node 26.15.1."
 intro: |
   [date-fns](https://date-fns.org/) is a collection of pure, immutable functions for native `Date` objects. Import only the helpers you use.
 links:
@@ -45,7 +45,7 @@ links:
 ```js
 import { format } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9, 9, 32)
 
 format(date, 'yyyy-MM-dd')    // '2014-06-09'
 format(date, 'EEEE, MMMM do') // 'Monday, June 9th'
@@ -62,7 +62,7 @@ See: [format](https://date-fns.org/docs/format)
 ```js
 import { format } from 'date-fns'
 
-const date = new Date('2014-06-09T09:32:00Z')
+const date = new Date(2014, 5, 9, 9, 32)
 
 format(date, 'MM/mm')     // '06/32'
 format(date, "'on' EEEE") // 'on Monday'
@@ -94,7 +94,7 @@ See: [format](https://date-fns.org/docs/format), [I18n](https://date-fns.org/doc
 | `EEE`  | `Mon`    | Weekday name, short      |
 <!-- {: .-headers} -->
 
-Outputs assume 9 June 2014, 09:32:05.123 UTC.
+Outputs assume 9 June 2014, 09:32:05.123 local time.
 
 See: [format](https://date-fns.org/docs/format)
 
@@ -131,10 +131,10 @@ See: [format](https://date-fns.org/docs/format)
 | `xxx` | `+00:00` | Offset, with colon              |
 | --- | --- | --- |
 | `O`   | `GMT+0` | GMT offset                        |
-| `z`   | `GMT+0` | GMT offset, short                 |
+| `z`   | `GMT+0` | Timezone name (falls back to GMT) |
 <!-- {: .-headers} -->
 
-Uppercase `X` tokens print `Z` at UTC; lowercase `x` tokens always print an offset.
+Zone outputs assume a UTC instant. Uppercase `X` tokens print `Z` at UTC; lowercase `x` always print an offset.
 
 See: [format](https://date-fns.org/docs/format)
 
@@ -182,9 +182,7 @@ import {
   format, subMonths
 } from 'date-fns'
 
-const date = new Date(
-  '2014-06-09T09:32:00Z'
-)
+const date = new Date(2014, 5, 9, 9, 32)
 
 format(addDays(date, 7), 'yyyy-MM-dd')
 // '2014-06-16'
@@ -192,7 +190,7 @@ format(addDays(date, 7), 'yyyy-MM-dd')
 format(subMonths(date, 2), 'yyyy-MM-dd')
 // '2014-04-09'
 
-const friday = new Date('2014-06-06')
+const friday = new Date(2014, 5, 6)
 
 format(
   addBusinessDays(friday, 3),
@@ -215,9 +213,7 @@ import {
   startOfMonth
 } from 'date-fns'
 
-const date = new Date(
-  '2014-06-09T09:32:00Z'
-)
+const date = new Date(2014, 5, 9, 9, 32)
 
 format(startOfDay(date), 'HH:mm')
 // '00:00'
@@ -248,12 +244,8 @@ import {
   differenceInDays
 } from 'date-fns'
 
-const start = new Date(
-  '2014-06-09T23:00:00Z'
-)
-const end = new Date(
-  '2014-06-10T01:00:00Z'
-)
+const start = new Date(2014, 5, 9, 23)
+const end = new Date(2014, 5, 10, 1)
 
 differenceInDays(end, start) // 0
 
@@ -261,8 +253,8 @@ differenceInCalendarDays(end, start)
 // 1
 
 differenceInDays(
-  new Date('2014-06-16'),
-  new Date('2014-06-09')
+  new Date(2014, 5, 16),
+  new Date(2014, 5, 9)
 )
 // 7
 ```
@@ -345,7 +337,7 @@ See: [@date-fns/utc](https://github.com/date-fns/utc)
 ```js
 import { format, addDays } from 'date-fns'
 
-format(new Date('2014-06-09'), 'yyyy-MM-dd')
+format(new Date(2014, 5, 9), 'yyyy-MM-dd')
 // '2014-06-09'
 ```
 <!-- {: data-highlight="import { format"} -->
@@ -360,7 +352,7 @@ See: [Getting started](https://date-fns.org/docs/Getting-Started)
 import { format } from 'date-fns'
 import { fr } from 'date-fns/locale/fr'
 
-format(new Date('2014-06-09'), 'EEEE, MMMM d', { locale: fr })
+format(new Date(2014, 5, 9), 'EEEE, MMMM d', { locale: fr })
 // 'lundi, juin 9'
 ```
 <!-- {: data-highlight="date-fns/locale/fr"} -->

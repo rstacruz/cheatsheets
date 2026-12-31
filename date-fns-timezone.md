@@ -8,8 +8,9 @@ layout: snippet
 parent: /date-fns
 description: "Pass `in: tz('Asia/Tokyo')` to `format` to render a date in another IANA time zone."
 created_at: 2026-11-29
-updated: 2026-11-29
-last_verified_with: "date-fns 4.4.0, @date-fns/tz 1.5.0, @date-fns/utc 2.1.1, Node 26.13.1."
+updated: 2026-12-31
+last_verified_at: 2026-12-31
+last_verified_with: "date-fns 4.4.0, @date-fns/tz 1.5.0, @date-fns/utc 2.1.1, Node 26.15.1."
 links:
   - title: date-fns time zones
     url: https://github.com/date-fns/tz#readme
@@ -36,7 +37,7 @@ format(date, 'yyyy-MM-dd HH:mm', {
 ```
 <!-- {: data-highlight="tz("} -->
 
-**Passes the zone as context.** The `in` option applies to any date-fns helper. See [tz](https://github.com/date-fns/tz#tz).
+**Passes the zone as context.** The `in` option applies to helpers whose result depends on the time zone. See [tz](https://github.com/date-fns/tz#tz).
 
 ### Build a zoned date
 <!-- {: .-snippet} -->

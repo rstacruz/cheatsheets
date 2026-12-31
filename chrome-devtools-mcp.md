@@ -5,8 +5,8 @@ logo: { set: icon-park-outline, name: browser }
 description: "MCP client config, the chrome-devtools CLI, --slim, --headless, --isolated, performance traces, and agent skills."
 category: CLI
 created_at: 2026-12-05
-updated: 2026-12-05
-last_verified_at: 2026-12-30
+updated: 2026-12-31
+last_verified_at: 2026-12-31
 last_verified_with: "chrome-devtools-mcp 1.17.0."
 tier: t1
 fragments:
@@ -29,6 +29,7 @@ fragments:
   - "/plugin install"
   - "--sessionId"
   - "--idleTimeout"
+  - "--rpc-timeout"
 keywords:
   - Chrome DevTools MCP
   - chrome-devtools CLI
@@ -133,6 +134,18 @@ chrome-devtools start --idleTimeout=30m
 The first tool call starts a background daemon, reused until `stop`. `close_page 1` closes a tab instead; `--idleTimeout` exits the daemon after inactivity.
 
 See: [CLI guide](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#timeouts)
+
+### Extend the CLI wait
+
+```bash
+chrome-devtools lighthouse_audit 1 \
+  --rpc-timeout=5m
+```
+<!-- {: data-highlight="--rpc-timeout"} -->
+
+The CLI waits 180s by default; a tool's `--timeout` does not extend it. Pass `--rpc-timeout` for long audits or heap snapshots.
+
+See: [Timeouts](https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/cli.md#timeouts)
 
 ### Isolate sessions
 

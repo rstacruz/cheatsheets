@@ -176,7 +176,7 @@ Iteration 2/2
   ✓  user has a name
 ```
 
-`-n` sets the iteration count; `--folder` narrows the output to one request.
+`-n` sets the iteration count; `--folder` runs only the named folder or request(s).
 
 See: [Command-line options](https://github.com/postmanlabs/newman#newman-run-collection-file-source-options)
 

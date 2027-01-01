@@ -7,9 +7,10 @@ category: Date libraries
 layout: snippet
 parent: /dayjs
 description: "Import `dayjs/locale/fr.js` and call `dayjs.locale('fr')` to set French as the global default."
-last_verified_with: "Day.js 1.11.23, Node 26.13.1."
+last_verified_with: "Day.js 1.11.23, Node 26.15.1."
 created_at: 2026-11-26
 updated: 2026-11-28
+last_verified_at: 2027-01-01
 links:
   - title: Day.js i18n
     url: https://day.js.org/docs/en/i18n/i18n

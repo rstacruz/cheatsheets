@@ -7,9 +7,10 @@ layout: snippet
 parent: /magnitude
 description: 'Install the CLI with `curl -fsSL https://magnitude.dev/install.sh | sh`, then serve models with `magnitude serve`.'
 logo: { set: icon-park-outline, name: download }
-last_verified_with: "Magnitude CLI 0.3.20."
+last_verified_with: "Magnitude CLI 0.3.60."
 created_at: 2026-12-09
-updated: 2026-12-09
+updated: 2027-01-03
+last_verified_at: 2027-01-03
 links:
   - title: CLI-only installation
     url: https://docs.magnitude.dev/installation/cli-only
@@ -55,8 +56,8 @@ magnitude serve
 
 ```sh
 curl -fsSL https://magnitude.dev/install.sh \
-  | sh -s -- --version 0.3.20
+  | sh -s -- --version 0.3.60
 ```
-<!-- {: data-highlight="--version 0.3.20"} -->
+<!-- {: data-highlight="--version 0.3.60"} -->
 
 **Installs one release.** Rerun without `--version` to follow the latest release again. See [CLI-only installation](https://docs.magnitude.dev/installation/cli-only#pinning-a-specific-version).

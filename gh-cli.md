@@ -6,9 +6,9 @@ subtitle: GitHub from the terminal
 logo: { src: /assets/logos/github.svg, mono: true }
 category: Git
 created_at: 2026-11-24
-updated: 2026-12-09
-last_verified_at: 2026-12-09
-last_verified_with: "gh 2.106.0."
+updated: 2027-01-03
+last_verified_at: 2027-01-03
+last_verified_with: "gh 2.108.0."
 tier: t1
 fragments:
   - "gh auth login"
@@ -80,7 +80,7 @@ gh auth setup-git
 ```
 <!-- {: data-highlight="gh auth login; gh auth setup-git"} -->
 
-`gh auth login` walks through a browser or token flow. `setup-git` wires git to use gh as its credential helper.
+`gh auth login` requests expiring credentials by default; `setup-git` wires git to gh as its credential helper. `gh auth logout` revokes them.
 
 See: [gh auth login](https://cli.github.com/manual/gh_auth_login)
 
@@ -320,7 +320,16 @@ gh pr comment --edit-last -F -
 ```
 <!-- {: data-highlight="gh pr comment"} -->
 
-`gh pr review` approves or requests changes; `gh pr comment` leaves a plain comment, and `--edit-last` updates your last one.
+#### Attach an image
+
+```bash
+gh pr review 123 \
+  --request-changes \
+  --attach './login.png#Error state'
+```
+<!-- {: data-highlight="--attach"} -->
+
+`gh pr review` approves or requests changes; `--attach` adds images or videos. `gh pr comment --edit-last` updates your last comment.
 
 See: [gh pr review](https://cli.github.com/manual/gh_pr_review)
 
@@ -414,7 +423,7 @@ gh issue list --state all -L 50
 ```
 <!-- {: data-highlight="--state all"} -->
 
-`-a @me` filters to your issues; `--search` takes GitHub search syntax such as `no:assignee`.
+`-a @me` filters to issues assigned to you; `--search` takes GitHub search syntax such as `no:assignee`.
 
 See: [gh issue list](https://cli.github.com/manual/gh_issue_list)
 
@@ -924,7 +933,16 @@ gh event listen \
 ```
 <!-- {: data-highlight="--jq .data.conclusion"} -->
 
-`gh event listen` exits after the event; `--follow` keeps listening, and `--timeout 30m` gives up. It is a preview on github.com for accounts enabled for event subscriptions.
+#### PR comment
+
+```bash
+gh event listen \
+  --resource https://github.com/cli/cli/pull/123 \
+  --event com.github.pull_request.comment.created.v1
+```
+<!-- {: data-highlight="com.github.pull_request.comment.created.v1"} -->
+
+`gh event listen` is a github.com preview; `--follow` keeps listening, `--count N` limits events, and `--timeout 30m` exits with status 8.
 
 See: [gh event listen](https://cli.github.com/manual/gh_event_listen)
 

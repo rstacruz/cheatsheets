@@ -7,9 +7,10 @@ layout: snippet
 parent: /magnitude
 description: 'Run `docker run -d --name magnitude -p 10100:10100 -v magnitude:/data magnitudedev/magnitude` to serve Magnitude in Docker.'
 logo: { set: icon-park-outline, name: box }
-last_verified_with: "magnitudedev/magnitude, CLI 0.3.20."
+last_verified_with: "magnitudedev/magnitude, CLI 0.3.60."
 created_at: 2026-12-09
 updated: 2026-12-09
+last_verified_at: 2027-01-03
 links:
   - title: Docker installation
     url: https://docs.magnitude.dev/installation/docker

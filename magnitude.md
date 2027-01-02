@@ -4,9 +4,9 @@ subtitle: Local model runner
 category: Local LLMs
 tier: t1
 created_at: 2026-12-09
-updated: 2026-12-09
-last_verified_at: 2026-12-09
-last_verified_with: "Magnitude CLI 0.3.20."
+updated: 2027-01-03
+last_verified_at: 2027-01-03
+last_verified_with: "Magnitude CLI 0.3.60."
 logo: { src: /assets/logos/magnitude.svg, mono: true }
 fragments:
   - "magnitude serve"
@@ -65,7 +65,7 @@ docker run -d --name magnitude --restart unless-stopped \
   magnitudedev/magnitude
 ```
 
-Keep `-v magnitude:/data`; it holds models, settings, and the network key.
+Keep `-v magnitude:/data`; it holds models, settings, the network key, and the installation's identity.
 
 See: [Docker](https://docs.magnitude.dev/installation/docker)
 
@@ -101,7 +101,7 @@ magnitude app open
 ```
 <!-- {: data-highlight="magnitude app open"} -->
 
-Opens `http://127.0.0.1:10100` in a browser while the service runs.
+Shows the desktop window, or in a CLI-only install opens `http://127.0.0.1:10100` in a browser, while the service runs.
 
 See: [CLI-only install](https://docs.magnitude.dev/installation/cli-only)
 
@@ -145,7 +145,7 @@ magnitude models pull "MODEL_ID"
 ```
 <!-- {: data-highlight="models pull"} -->
 
-A quant is a compressed copy of a model, chosen to fit your hardware; `pull` also takes Hugging Face links.
+A quant is a compressed copy of a model, chosen to fit your hardware; `pull` also takes Hugging Face links and `owner/repo[:QUANT]`.
 
 See: [Models](https://docs.magnitude.dev/models)
 
@@ -223,6 +223,7 @@ Inkling 2: inkling2, inkling2_loop
 DeepSeek V4.1: deepseek41
 GLM-5.3 Flash: glm5-next
 Amazon Ergo: ergo
+Mistral 5: nemochonk, mistral5
 ```
 
 Plain `magnitude models families` prints the full table; quants and fine-tunes run too.
@@ -308,7 +309,7 @@ http://127.0.0.1:10100/inference/anthropic
 ```
 <!-- {: data-highlight="http://127.0.0.1:10100/inference/anthropic"} -->
 
-Clients append paths such as `/chat/completions`; check with `curl 127.0.0.1:10100/inference/v1/models` and use an exact `id` from the response.
+Clients append paths such as `/chat/completions` or `/v1/messages`; check with `curl 127.0.0.1:10100/inference/v1/models` and use an exact `id` from the response.
 
 See: [API overview](https://docs.magnitude.dev/api/overview)
 
@@ -379,14 +380,14 @@ See: [Configuration file](https://docs.magnitude.dev/reference/configuration-fil
 
 | Command | Purpose |
 | --- | --- |
-| `magnitude models list --all` | Include hidden models |
+| `magnitude models list --all` | Include models that can't run and hidden ones |
 | `magnitude models recommend --country US` | Filter by developer country |
 | `magnitude models search --more CURSOR` | Next results page |
 | `magnitude models pull --drafter auto` | Choose a drafter |
 | `magnitude models pull --force` | Allow an oversized quant |
 <!-- {: .-headers} -->
 
-Every `hardware` and `models` command also accepts `--json`.
+Every `hardware`, `devices`, `memory`, and `models` command also accepts `--json`.
 
 See: [CLI reference](https://docs.magnitude.dev/reference)
 
@@ -396,9 +397,9 @@ See: [CLI reference](https://docs.magnitude.dev/reference)
 
 ```sh
 curl -fsSL https://magnitude.dev/install.sh | sh \
-  -s -- --version 0.3.20
+  -s -- --version 0.3.60
 ```
-<!-- {: data-highlight="--version 0.3.20"} -->
+<!-- {: data-highlight="--version 0.3.60"} -->
 
 #### CLI
 
@@ -407,7 +408,7 @@ magnitude update pin
 ```
 <!-- {: data-highlight="update pin"} -->
 
-`magnitude update install 0.3.20` switches to and pins a version; `magnitude update unpin` resumes normal updates.
+`magnitude update install 0.3.60` switches to and pins a version; `magnitude update unpin` resumes normal updates.
 
 See: [CLI-only install](https://docs.magnitude.dev/installation/cli-only#pinning-a-specific-version)
 

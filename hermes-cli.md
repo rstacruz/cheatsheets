@@ -20,9 +20,9 @@ fragments:
   - "--cli"
   - "--usage-file"
 created_at: 2026-11-05
-updated: 2026-12-09
-last_verified_at: 2026-12-09
-last_verified_with: "Hermes Agent 1.0.0."
+updated: 2027-01-03
+last_verified_at: 2027-01-03
+last_verified_with: "Hermes Agent 1.1.3."
 keywords:
   - AI assistant
   - CLI
@@ -48,7 +48,7 @@ links:
 curl -fsSL https://hermesagent.com/install.sh | bash
 ```
 
-On Windows, run `iex (irm https://hermesagent.com/install.ps1)` in PowerShell. macOS and Windows also ship a desktop package; `hermes desktop` builds it from a CLI install.
+On Windows, run `iex (irm https://hermesagent.com/install.ps1)` in PowerShell. macOS, Windows, and Linux also ship a desktop package; `hermes desktop` builds and launches it from a CLI install.
 
 See: [Installation](https://hermesagent.com/docs/getting-started/installation)
 
@@ -164,7 +164,7 @@ hermes -z "review this diff" --usage-file usage.json
 | Code  | `-z`                     | `chat -q`              |
 | ----- | ------------------------ | ---------------------- |
 | `0`   | Turn completed           | Turn completed         |
-| `1`   | Completed with no text   | Failed or never ran    |
+| `1`   | Completed with no text   | Failed, partial, or never ran |
 | `2`   | Failed or usage error    | —                      |
 | `130` | Interrupted              | Interrupted            |
 
@@ -245,7 +245,7 @@ See: [`hermes auth`](https://hermesagent.com/docs/reference/cli-commands#hermes-
 | `restart`     | Restart the service                          |
 | ------------- | -------------------------------------------- |
 | `status`      | Show service status                          |
-| `list`        | List profiles and whether their gateway runs |
+| `list`        | List agents and whether their gateway runs   |
 | `install`     | Install a systemd or launchd service         |
 | `uninstall`   | Remove the installed service                 |
 | `setup`       | Set up messaging platforms interactively     |
@@ -345,7 +345,7 @@ See: [CLI slash commands](https://hermesagent.com/docs/reference/slash-commands#
 
 `/heartbeat` is now `/loop 10m <prompt> --later --forever`.
 
-See: [Session commands](https://hermesagent.com/docs/reference/slash-commands#session)
+See: [Session commands](https://hermesagent.com/docs/reference/slash-commands#session), [CLI slash commands](https://hermesagent.com/docs/reference/slash-commands#interactive-cli-slash-commands)
 
 ### Tools and skills
 
@@ -458,7 +458,7 @@ See: [`hermes profile`](https://hermesagent.com/docs/reference/cli-commands#herm
 | `HERMES_INFERENCE_MODEL`   | Model override for `-z` runs        |
 | -------------------------- | ----------------------------------- |
 | `--ignore-user-config`     | Skip `config.yaml`; `.env` still loads |
-| `--ignore-rules`           | Skip AGENTS.md, memory, and skills  |
+| `--ignore-rules`           | Skip AGENTS.md, SOUL.md, .cursorrules, memory, and preloaded skills |
 
 <!-- {: .-shortcuts} -->
 
@@ -502,7 +502,7 @@ hermes -w -z "Fix issue #123"
 ```
 <!-- {: data-highlight="/worktree new"} -->
 
-Exiting a session asks whether to keep or archive a dirty tree. One-shot runs keep it for the stale sweep; `hermes worktree restore` brings an archive back.
+One-shot runs keep the worktree for the stale sweep; `hermes worktree restore <name>` brings an archive back.
 
 See: [Git worktrees](https://hermesagent.com/docs/user-guide/git-worktrees)
 

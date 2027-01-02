@@ -6,9 +6,9 @@ subtitle: GitLab from the terminal
 logo: { src: /assets/logos/gitlab.svg }
 category: Git
 created_at: 2026-11-25
-updated: 2026-12-09
-last_verified_at: 2026-12-09
-last_verified_with: "glab 1.136.0."
+updated: 2027-01-03
+last_verified_at: 2027-01-03
+last_verified_with: "glab 1.141.0."
 tier: t1
 fragments:
   - "glab auth login"
@@ -331,7 +331,7 @@ glab mr note resolve 123 abc12345
 ```
 <!-- {: data-highlight="glab mr note resolve"} -->
 
-The merge request comes first, then the discussion ID or an 8-character prefix; `note list` shows the threads.
+The merge request comes first (or is detected from the branch), then a full, 8+-character, or numeric discussion ID; `note list` shows the threads.
 
 See: [glab mr note](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/mr/note/_index.md)
 
@@ -467,7 +467,7 @@ glab ci status --wait \
 ```
 <!-- {: data-highlight="--live; --wait; --fail-on-manual"} -->
 
-Reports the branch's pipeline. `--live` redraws until it ends; `--wait` returns without redrawing. `--fail-on-manual blocking` exits 1 when a blocking manual job did not run.
+`--live` redraws until it ends; `--wait` also updates live and waits to finish without prompting. `--fail-on-manual blocking` exits 1 on a skipped blocking manual job.
 
 See: [glab ci status](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/status.md)
 
@@ -493,7 +493,7 @@ glab ci run --variables STAGE:staging
 ```
 <!-- {: data-highlight="glab ci run"} -->
 
-`--variables` passes CI variables, repeatable or comma-separated. `--mr` runs a merge request pipeline.
+`--variables` passes CI variables, repeatable or comma-separated, and cannot be combined with `--mr`, which runs a merge request pipeline.
 
 See: [glab ci run](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/run.md)
 
@@ -532,12 +532,12 @@ See: [glab variable set](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/sour
 ```bash
 glab ci trace
 glab ci trace lint
-glab ci trace 224356863 \
-  --pipeline-id 42
+glab ci trace lint --pipeline-id 42
+glab ci trace 224356863
 ```
 <!-- {: data-highlight="glab ci trace"} -->
 
-Without a job, `trace` prompts from the current branch. The log streams while the job runs.
+Without a job, `trace` prompts from the current branch. `--branch` and `--pipeline-id` apply only when selecting by name; a numeric job ID ignores them.
 
 See: [glab ci trace](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/trace.md)
 
@@ -550,7 +550,7 @@ glab ci cancel pipeline 42
 ```
 <!-- {: data-highlight="glab ci retry; glab ci cancel"} -->
 
-`retry` takes a job name or ID; `cancel` takes `job <id>` or `pipeline <id>`. `--dry-run` previews a job cancel.
+`retry` takes a job name or ID; `cancel` takes `job <id>` or `pipeline <id>`. `--dry-run` previews a job or pipeline cancel.
 
 See: [glab ci retry](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/retry.md), [glab ci cancel](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/ci/cancel/_index.md)
 
@@ -637,10 +637,11 @@ See: [glab release list](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/sour
 glab api projects/:fullpath
 glab api projects/:fullpath/issues
 glab api projects/gitlab-org%2Fcli
+glab api user --jq .username
 ```
-<!-- {: data-highlight=":fullpath"} -->
+<!-- {: data-highlight=":fullpath; --jq"} -->
 
-`:fullpath` expands from the current project. A path written by hand needs its slash encoded as `%2F`.
+`:fullpath` expands from the current project; encode hand-written slashes as `%2F`. `--jq` filters the JSON response.
 
 See: [glab api](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/api/_index.md)
 
@@ -668,7 +669,7 @@ glab api graphql \
 ```
 <!-- {: data-highlight="graphql"} -->
 
-The `query` field holds the document; any other field becomes a GraphQL variable. Paginated queries need an `$endCursor` variable.
+The `query` field holds the document; `operationName` is special too, and other fields become variables. Paginated queries need `$endCursor` and `pageInfo { hasNextPage endCursor }`.
 
 See: [GraphQL API](https://docs.gitlab.com/api/graphql/)
 
@@ -682,7 +683,7 @@ glab api issues --paginate \
 ```
 <!-- {: data-highlight="--paginate"} -->
 
-`--output ndjson` prints one object per line, which streams straight into `jq`.
+`--output ndjson` prints one object per line, which streams straight into `jq`; `--jq` filters each page.
 
 See: [Pagination](https://docs.gitlab.com/api/rest/#pagination)
 
@@ -736,11 +737,12 @@ See: [glab alias set](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/
 ```bash
 glab config set -g editor nvim
 glab config get -g host
+glab config edit --local
 glab config path
 ```
 <!-- {: data-highlight="glab config set"} -->
 
-`-g` writes the global file; without it the setting goes to `.git/glab-cli/config.yml` for this repository. `config edit` opens the global file; add `--local` for the repository file.
+`-g` writes globally; without it general keys go to `.git/glab-cli/config.yml`, while `host` and program keys such as `editor` stay global.
 
 See: [glab config set](https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/config/set.md)
 

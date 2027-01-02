@@ -7,9 +7,10 @@ layout: snippet
 parent: /magnitude
 description: 'Run `magnitude connections connect codex --set-model MODEL_ID` to point Codex at a local Magnitude model.'
 logo: { set: icon-park-outline, name: link }
-last_verified_with: "Magnitude CLI 0.3.20."
+last_verified_with: "Magnitude CLI 0.3.60."
 created_at: 2026-12-09
 updated: 2026-12-09
+last_verified_at: 2027-01-03
 links:
   - title: Codex integration
     url: https://docs.magnitude.dev/integrations/codex
